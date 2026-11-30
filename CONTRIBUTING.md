@@ -5,6 +5,9 @@ Full procedure: [docs/BLUEPRINT.md](docs/BLUEPRINT.md), section 4.
 
 ## Коротко / In short
 
+0. **Рецензія зіставлень** не потребує Excel чи терміналу: на сайті «Як долучитися → Рецензувати зіставлення» оберіть акт, позначте рядки й підпишіть рецензію через GitHub. Сайт відкриє GitHub із готовим файлом у `reviews/` (формат: [reviews/README.md](reviews/README.md)).
+   **Reviewing mappings** needs no Excel or terminal: on the site, How to contribute → Review mappings, pick an act, mark the rows and sign the review with GitHub. The site opens GitHub with the file for `reviews/` ready (format: [reviews/README.md](reviews/README.md)).
+
 1. Одна зміна - один pull request: новий акт, зміна статусу, нові положення або зіставлення.
    One change per pull request: a new act, a status change, new provisions or mappings.
 2. **Зіставлення** редагуйте в Excel у `mappings/*.xlsx`: аркуш «Вимоги» і аркуш стандарту (`iso27001-2022`, `csf-2.0`). Підказки - у примітках до заголовків, значення - у випадних списках. Без терміналу: на GitHub відкрийте файл → «Download raw file», змініть, завантажте з тією самою назвою («Add file → Upload files») і зробіть commit; помилки покаже вкладка Actions. Поруч із кожною книгою лежить її читабельна копія `mappings/<книга>.csv`: її оновлює CI, вручну не редагуйте; у pull request саме в ній видно, які рядки змінилися.

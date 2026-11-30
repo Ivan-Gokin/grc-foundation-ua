@@ -28,6 +28,23 @@ jobs:
       - run: pip install openpyxl==3.1.5 pyyaml==6.0.2
       - name: Check data (CSV and mapping workbooks)
         run: python3 scripts/validate.py --stats
+      # Signed reviews: a new file in reviews/ must be signed by the pull request author in every row,
+      # and only the maintainer edits files already there (to fill in «outcome»).
+      - name: Check signed reviews (reviews/*.csv)
+        if: github.event_name == 'pull_request'
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          edited=$(git diff --name-only --diff-filter=MDR "$BASE" HEAD -- 'reviews/*.csv')
+          if [ -n "$edited" ] && [ "$AUTHOR" != "$OWNER" ]; then
+            echo "::error::only the maintainer changes existing review files: $edited"; exit 1
+          fi
+          added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'reviews/*.csv')
+          if [ -n "$added" ]; then python3 scripts/reviews.py check --author "$AUTHOR" $added; fi
+          python3 scripts/reviews.py check
       - name: Build the site into _site/ (also writes mappings/*.csv)
         run: python3 scripts/build.py
       # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.

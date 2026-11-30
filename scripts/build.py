@@ -29,6 +29,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 
 import export_ciso_assistant
 import mapdata
+import reviews
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -393,6 +394,8 @@ def main():
     write_readable(sources, sectors, provisions, mappings, frameworks, controls)
     write_csv(OUT / "data" / "provisions.csv", mapdata.PROVISION_FIELDS, provisions)
     write_csv(OUT / "data" / "mappings.csv", mapdata.MAPPING_FIELDS, mappings)
+    # signed reviews (reviews/*.csv), one file for the site: each mapping's status, history and the reviewers it credits
+    write_csv(OUT / "data" / "reviews.csv", reviews.FIELDS + ["file"], reviews.read_log())
 
     doc = eli_document(meta, sources, types, relations)
     (OUT / "data" / "eli.jsonld").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

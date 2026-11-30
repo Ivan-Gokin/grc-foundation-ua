@@ -15,7 +15,7 @@
 <ul class="help-list" id="ways">
 <li><a href="#/controls"><b>Знайшли хибне зіставлення?</b><span>Натисніть «Повідомити про помилку» поруч із ним у Заходах: форма відкриється із заповненими положенням і заходом</span></a></li>
 <li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=new-or-changed-act.yml" target="_blank" rel="noopener"><b>Бракує акта або його змінено?</b><span>Повідомте через коротку форму на GitHub</span></a></li>
-<li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener"><b>Добре знаєте акти?</b><span>Станьте другим рецензентом у робочих книгах зіставлень</span></a></li>
+<li><a href="#/review?step=pick"><b>Добре знаєте акти?</b><span>Перевірте 10 зіставлень у своїй галузі: у браузері або в Excel. Рецензію ви підписуєте обліковим записом GitHub, а ваше ім'я з'явиться в подяках</span></a></li>
 <li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=report.yml" target="_blank" rel="noopener"><b>Чогось бракує для вашої роботи?</b><span>Запропонуйте</span></a></li>
 </ul>
 

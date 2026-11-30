@@ -1,0 +1,23 @@
+# Рецензії зіставлень / Mapping reviews
+
+Кожен файл тут - одна підписана рецензія: один pull request від однієї людини. Файли лише додаються; наявні файли не редагують, крім стовпців `outcome` і `note`, які заповнює супровідник.
+Each file here is one signed review: one pull request from one person. Files are only added; existing files are not edited, except the `outcome` and `note` columns, which the maintainer fills in.
+
+Зазвичай файл створює сайт (Як долучитися → Рецензувати зіставлення). Назва: `РРРР-ММ-ДД_<акт>_<логін>.csv`, UTF-8 без BOM.
+The site normally writes the file (How to contribute → Review mappings). Name: `YYYY-MM-DD_<act>_<login>.csv`, UTF-8 without BOM.
+
+| Стовпець / Column | Що це / What it is |
+|---|---|
+| `provision_id` | Положення акта / Provision of the act: `ua-nbu-95-2017:el-032` |
+| `framework` | `iso27001-2022` або / or `csf-2.0` |
+| `control` | Захід, до якого зіставлено положення; `—` - «немає відповідника» / The mapped control; `—` for «no matching control» |
+| `verdict` | `correct`, `wrong` або / or `unsure` |
+| `proposed_control` | Для `wrong`: правильний захід / For `wrong`: the right control |
+| `comment` | Чому, з посиланням на пункт. Обов'язково для `unsure` / Why, citing the paragraph. Required for `unsure` |
+| `reviewer` | Ваш логін GitHub. Має збігатися з автором pull request / Your GitHub login. Must match the pull request author |
+| `credit` | Ім'я для подяки на сайті, якщо ви згодні його оприлюднити; порожньо - не згадувати / The name to credit on the site, if you agree to publish it; empty - not listed |
+| `data_version` | Версія даних, з якою ви працювали / The data version you reviewed: `data-2026.11.19` |
+| `outcome` | Заповнює супровідник / Filled in by the maintainer: `accepted`, `rejected`, `superseded:<id рішення / decision id>` |
+| `note` | Примітка супровідника / Maintainer's note |
+
+Перевірка / Check: `python3 scripts/reviews.py check`. Скринька супровідника / Maintainer's inbox: `python3 scripts/reviews.py inbox --out inbox.md`.

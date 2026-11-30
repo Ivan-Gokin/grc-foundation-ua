@@ -854,6 +854,77 @@
       "x-source": "mappings"
     },
     {
+      "name": "reviews",
+      "path": "reviews.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Signed reviews of mappings: one row per reviewer's verdict on one link (provision, framework, control), from the files in reviews/. A mapping's status on the site (checked once, reviewed, under discussion) and its review history are computed from these rows. Generated at publication by scripts/build.py.",
+      "x-source": "reviews",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework",
+            "type": "string"
+          },
+          {
+            "name": "control",
+            "type": "string",
+            "description": "«—» for «no matching control»"
+          },
+          {
+            "name": "verdict",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "correct",
+                "wrong",
+                "unsure"
+              ]
+            }
+          },
+          {
+            "name": "proposed_control",
+            "type": "string"
+          },
+          {
+            "name": "comment",
+            "type": "string"
+          },
+          {
+            "name": "reviewer",
+            "type": "string",
+            "description": "GitHub login of the reviewer, the author of the pull request that added the row"
+          },
+          {
+            "name": "credit",
+            "type": "string",
+            "description": "name the reviewer agreed to have published; empty: not listed"
+          },
+          {
+            "name": "data_version",
+            "type": "string"
+          },
+          {
+            "name": "outcome",
+            "type": "string",
+            "description": "set by the maintainer: accepted, rejected or superseded:<decision id>"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          },
+          {
+            "name": "file",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
       "name": "frameworks",
       "path": "frameworks.csv",
       "format": "csv",
