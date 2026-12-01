@@ -38,7 +38,7 @@
     });
   }
   if (DARK && DARK.addEventListener) DARK.addEventListener("change", themeButton);
-  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute"];
+  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping"];
   const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
   const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview"];
   // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
@@ -151,6 +151,11 @@
       D.meta = meta; D.pkg = pkg;
     } catch (e) { D.meta = null; D.pkg = null; }
     D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f, tables[i].length]));
+    // signed reviews: optional, so a site built before they existed still opens
+    let revs = [];
+    try { revs = await loadCsv("reviews.csv"); } catch (e) { revs = []; }
+    indexReviews(revs);
+    D.rowCounts["reviews.csv"] = revs.length;
   }
 
   // ------------------------------------------------------------------ state <-> URL
@@ -191,6 +196,12 @@
     S.all = p.get("all") === "1";
     S.by = p.get("by") === "act" ? "act" : "control";
     S.chains = p.get("chains") === "1";
+    if (S.view === "review") {
+      S.rstep = ["pick", "run", "sign"].includes(p.get("step")) ? p.get("step") : "pick";
+      S.ract = p.get("act") || ""; // applied once the data is loaded (renderReview)
+      if (ORG_FWS.includes(p.get("fw"))) RV.fw = p.get("fw");
+    }
+    if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
     return true;
   }
   function writeHash() {
@@ -216,6 +227,8 @@
     if (S.view === "craft") { p.set("step", S.step); if (S.step >= 4) { p.set("fw", S.fw); if (CR.fwChosen) p.set("fwc", "1"); } }
     if (S.view === "controls" && S.fw === SYSTEM_FW) { p.set("fw", S.fw); p.set("b", S.baseline); if (S.sprofile !== "none") p.set("gp", S.sprofile); ["sb", "sp", "sl", "drafts"].forEach((k) => p.set(k, S[k] ? "1" : "0")); }
     if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
+    if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }
+    if (S.view === "mapping" && S.mid) { p.delete("s"); p.set("id", S.mid.id); p.set("fw", S.mid.fw); p.set("c", S.mid.c); }
     const next = `#/${S.view}?${p.toString().replace(/%2C/g, ",")}`; // plain commas: s=finance,personal-data
     if (location.hash !== next) history.replaceState(null, "", next);
   }
@@ -493,7 +506,7 @@
   function render() {
     renderShell();
     writeHash();
-    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute })[S.view]();
+    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping })[S.view]();
     if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   }
 
@@ -635,7 +648,7 @@
     const mapped = open.filter(isMapped);
     const reviewed = mapped.filter((x) => {
       const ms = D.mappings.filter((m) => m.control_id && D.provById[m.provision_id] && D.provById[m.provision_id].source_id === x.id);
-      return ms.length && ms.every((m) => m.review_status === "reviewed");
+      return ms.length && ms.every(isReviewed);
     });
     return { acts, open, mapped, reviewed };
   }
@@ -653,10 +666,12 @@
   // How many mappings a second person has checked, counted from the data
   function homeReview() {
     const total = D.mappings.length;
-    const done = D.mappings.filter((m) => m.review_status === "reviewed").length;
+    const done = D.mappings.filter(isReviewed).length;
+    const once = D.mappings.filter(isChecked).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
     return `<div class="meter-box"><p class="meter-line">${esc(t("homeReviewedLabel"))}<span class="muted">${pct}%</span></p>
-      ${meterHtml("", done, total, "teal")}<p class="dmeter-legend">${esc(t("meterLegend"))}</p></div>`;
+      ${meterHtml("", done, total, "teal")}<p class="dmeter-legend">${esc(t("meterLegend"))}${once > done ? " " + esc(fmt(t("homeCheckedOnce"), once)) : ""}</p>
+      <p class="meter-cta"><a class="btn btn-primary" href="#/review?lang=${S.lang}&step=pick">${esc(t("rvCta"))}</a></p></div>`;
   }
   // The current data version and what it changed; the full history is the changelog
   function homeChanges() {
@@ -1745,7 +1760,7 @@
     if (!gaps.length) return "";
     const items = gaps.map((m) => {
       const p = D.provById[m.provision_id]; const src = D.sourceById[p.source_id];
-      const badge = m.review_status === "reviewed" ? `<span class="badge cov-full">${esc(t("reviewed"))}</span>` : "";
+      const badge = statusBadge(m);
       return `<li><span class="driver-ref">${esc(sourceRef(src))}, ${esc(L(p, "ref"))}</span> ${badge}
         <p${isFallback(p, "summary") ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}</p>${L(m, "parameter") ? `<p><b>${esc(t("colParam"))}:</b> <span${isFallback(m, "parameter") ? ' lang="uk"' : ""}>${esc(L(m, "parameter"))}</span></p>` : ""}${policyText(m) ? `<p class="muted"><b>${esc(t("driverPolicy"))}:</b> ${policyLinks(idsOfList(m.policies))}</p>` : ""}
         <p class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${reportLink(m, "")}</p></li>`;
@@ -1790,7 +1805,7 @@
   }
   function actHead(src, extra) {
     const am = amendedBy(src.id);
-    return `<p class="act-head"><span class="act-name">${esc(sourceRef(src))}</span>${extra || ""}${am.length ? ` <span class="act-amended">${esc(t("relIn_amends"))} ${esc(am.map((x) => shortRef(x, true)).join("; "))}</span>` : ""}</p>`;
+    return `<p class="act-head"><a class="act-name" href="${actHref(src)}">${esc(sourceRef(src))}</a>${extra || ""}${am.length ? ` <span class="act-amended">${esc(t("relIn_amends"))} ${esc(am.map((x) => shortRef(x, true)).join("; "))}</span>` : ""}</p>`;
   }
   // The legal-basis hierarchy of the register (the same relations the chains view draws)
   const HIER_REL = new Set(["based_on", "transposes", "applies", "ensures_implementation_of"]);
@@ -1857,8 +1872,8 @@
     ].join("");
     return `<div class="prov">
       <div class="prov-line"><span class="prov-fit">${glyph(m.relationship)} ${esc(covLabel(m.coverage))}</span>
-        <span class="prov-ref">${esc(L(p, "ref"))}${m.review_status === "reviewed" ? ` <span class="badge cov-full">${esc(t("reviewed"))}</span>` : ""}${p.provision_type === "recommendation" ? ` <span class="badge">${esc(t("bRecommended"))}</span>` : ""}${groundsBadge(groundsOf(m))}</span>
-        <span class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${reportLink(m, ctlId)}</span></div>
+        <span class="prov-ref">${esc(L(p, "ref"))}${statusBadge(m)}${p.provision_type === "recommendation" ? ` <span class="badge">${esc(t("bRecommended"))}</span>` : ""}${groundsBadge(groundsOf(m))}</span>
+        <span class="prov-links"><a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${reportLink(m, ctlId)}</span></div>
       ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
       ${L(m, "notes") ? `<p class="prov-note"><b>${esc(t("driverNote"))}:</b> <span${isFallback(m, "notes") ? ' lang="uk"' : ""}>${esc(L(m, "notes"))}</span></p>` : ""}
       <details class="prov-more"><summary>${esc(t("provMore"))}</summary>${more}</details></div>`;
@@ -1903,6 +1918,436 @@
       ${body}</div>`;
   }
 
+  // ------------------------------------------------------------------ signed reviews
+  // reviews/*.csv, built into data/reviews.csv: one reviewer's verdict on one link (provision, framework, control).
+  // A link's status and its history come from them; the reviewer signs with the GitHub account that adds the file.
+  const NONE_CTL = "—";
+  const linkKey = (pid, fw, ctl) => `${pid}|${fw}|${ctl || NONE_CTL}`;
+  const mKey = (m) => linkKey(m.provision_id, m.framework_id, m.control_id);
+  const verDate = (v) => { const x = /^data-(\d{4})\.(\d{2})\.(\d{2})$/.exec(v || ""); return x ? `${x[1]}-${x[2]}-${x[3]}` : ""; };
+  const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+  const REVIEW_HEAD = ["provision_id", "framework", "control", "verdict", "proposed_control", "comment", "reviewer", "credit", "data_version", "outcome", "note"];
+  function indexReviews(rows) {
+    D.reviews = rows;
+    D.revByLink = {};
+    D.mapByKey = {};
+    D.mappings.forEach((m) => { D.mapByKey[mKey(m)] = m; });
+    // the latest verdict of each reviewer on each link: the newest data version, then the newest file
+    rows.slice().sort((a, b) => verDate(a.data_version).localeCompare(verDate(b.data_version)) || (a.file || "").localeCompare(b.file || ""))
+      .forEach((r) => {
+        const k = linkKey(r.provision_id, r.framework, r.control);
+        (D.revByLink[k] = D.revByLink[k] || {})[(r.reviewer || "").toLowerCase()] = r;
+      });
+  }
+  // The workbook's «перевірено» wins. Otherwise two confirmations make a link reviewed and one makes it checked once;
+  // an open «wrong» or «unsure» puts it under discussion. A verdict given before the row last changed does not count,
+  // nor does one the maintainer rejected or replaced by a decision.
+  const infoCache = new Map();
+  function reviewInfo(m) {
+    const k = mKey(m);
+    if (infoCache.has(k)) return infoCache.get(k);
+    const all = Object.values((D.revByLink || {})[k] || {});
+    const live = all.filter((r) => !/^(rejected|superseded)/.test(r.outcome || "") && !(!r.outcome && (m.date || "") > verDate(r.data_version)));
+    const yes = live.filter((r) => r.verdict === "correct").length;
+    const against = live.filter((r) => !r.outcome && r.verdict !== "correct").length;
+    const state = m.review_status === "reviewed" ? "reviewed" : against ? "disputed" : yes >= 2 ? "reviewed" : yes ? "checked" : "";
+    const out = { state, all, yes };
+    infoCache.set(k, out);
+    return out;
+  }
+  const isReviewed = (m) => reviewInfo(m).state === "reviewed";
+  const isChecked = (m) => ["reviewed", "checked"].includes(reviewInfo(m).state);
+  const statusBadge = (m) => { const st = reviewInfo(m).state; return st ? ` <span class="badge rs-${st}">${esc(t("rs_" + st))}</span>` : ""; };
+  const mappingHref = (m) => `#/mapping?lang=${S.lang}&id=${encodeURIComponent(m.provision_id)}&fw=${encodeURIComponent(m.framework_id)}&c=${encodeURIComponent(m.control_id || NONE_CTL)}`;
+  const actHref = (src) => `#/sources?lang=${S.lang}&act=${encodeURIComponent(src.id)}`;
+  const ghProfile = (login) => `https://github.com/${encodeURIComponent(login)}`;
+
+  // The reviewer's work in progress lives in this browser only: the batch, the verdicts and the signing details
+  const RV = (() => { try { return JSON.parse(store.get("grc-review") || "{}") || {}; } catch (e) { return {}; } })();
+  RV.fw = ORG_FWS.includes(RV.fw) ? RV.fw : "iso27001-2022";
+  RV.n = [10, 25].includes(+RV.n) ? +RV.n : 10;
+  RV.v = RV.v || {};
+  RV.keys = RV.keys || [];
+  if (RV.consent === undefined) RV.consent = true;
+  const saveRV = () => store.set("grc-review", JSON.stringify(RV));
+  const markedKeys = () => RV.keys.filter((k) => RV.v[k] && RV.v[k].v);
+
+  // Acts of each area (the roadmap's milestones) with mappings in a framework, and the batch to review: links no person
+  // has reviewed yet, those with the fewest verdicts first, without the ones this reviewer already judged
+  function reviewActs(area, fw) {
+    const ms = milestoneStats().find((x) => x.id === area);
+    if (!ms) return [];
+    return ms.xs.map((src) => {
+      const links = D.mappings.filter((m) => m.framework_id === fw && m.control_id && D.provById[m.provision_id] && D.provById[m.provision_id].source_id === src.id);
+      return { src, links, done: links.filter(isReviewed).length, checked: links.filter(isChecked).length };
+    }).filter((x) => x.links.length);
+  }
+  function batchFor(act, fw, n) {
+    const me = (RV.login || "").toLowerCase();
+    const seen = (m) => Object.keys((D.revByLink || {})[mKey(m)] || {});
+    return D.mappings
+      .filter((m) => m.framework_id === fw && m.control_id && D.provById[m.provision_id] && D.provById[m.provision_id].source_id === act && !isReviewed(m))
+      .map((m, i) => ({ m, i, n: seen(m).length, mine: me && seen(m).includes(me) }))
+      .filter((x) => !x.mine)
+      .sort((a, b) => a.n - b.n || a.i - b.i)
+      .slice(0, n)
+      .map((x) => mKey(x.m));
+  }
+
+  function renderReview() {
+    setTitle(t("rvTitle"));
+    if (S.ract && D.sourceById[S.ract]) { // a link to one act: "Review this act"
+      RV.act = S.ract;
+      const ms = milestoneStats().find((x) => x.xs.some((src) => src.id === S.ract));
+      if (ms) RV.area = ms.id;
+      saveRV();
+    }
+    S.ract = "";
+    const step = S.rstep || "pick";
+    app.innerHTML = `<article class="page review">${step === "run" ? reviewRunHtml() : step === "sign" ? reviewSignHtml() : reviewPickHtml()}</article>`;
+    if (step === "run") bindReviewRun(); else if (step === "sign") bindReviewSign(); else bindReviewPick();
+    focusHeading();
+  }
+  const reviewCrumbs = (here) => `<p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${here ? `<a href="#/review?lang=${S.lang}&step=pick">${esc(t("rvTitle"))}</a> › ${esc(here)}` : esc(t("rvTitle"))}</p>`;
+  const reviewStep = (step) => `#/review?lang=${S.lang}&step=${step}`;
+
+  function reviewPickHtml() {
+    const areas = milestoneStats().filter((x) => x.ms.length);
+    if (!areas.some((x) => x.id === RV.area)) RV.area = areas.length ? areas[0].id : "";
+    const acts = reviewActs(RV.area, RV.fw);
+    if (!acts.some((x) => x.src.id === RV.act)) RV.act = acts.length ? acts[0].src.id : "";
+    const cur = acts.find((x) => x.src.id === RV.act);
+    const batch = RV.act ? batchFor(RV.act, RV.fw, RV.n) : [];
+    const inProgress = markedKeys().length;
+    const area = areas.find((x) => x.id === RV.area);
+    return `${reviewCrumbs("")}
+      <h1>${esc(fmt(t("rvH1"), RV.n))}</h1>
+      <p class="lead">${esc(t("rvLead"))}</p>
+      ${inProgress ? `<p class="notice rv-resume">${esc(fmt(t("rvResume"), inProgress, RV.keys.length))} <a href="${reviewStep("run")}">${esc(t("rvContinue"))}</a></p>` : ""}
+      <div class="rv-layout">
+        <section class="rv-box">
+          <fieldset class="rv-field"><legend>${esc(t("rvArea"))}</legend><div class="rv-pills">${areas.map((x) =>
+            `<button type="button" class="rv-pill" data-area="${esc(x.id)}" aria-pressed="${x.id === RV.area}">${esc(t("ms_" + x.id))}</button>`).join("")}</div></fieldset>
+          <div class="rv-field"><label for="rv-act">${esc(t("rvAct"))}</label>
+            <select id="rv-act">${acts.map((x) => `<option value="${esc(x.src.id)}"${x.src.id === RV.act ? " selected" : ""}>${esc(fmt(t("rvActOpt"), sourceRef(x.src), x.links.length, x.done))}</option>`).join("")}</select></div>
+          <div class="rv-row">
+            <fieldset class="rv-field"><legend>${esc(t("rvFw"))}</legend>${D.orgFrameworks.map((f) =>
+              `<label class="rv-radio"><input type="radio" name="rvfw" value="${esc(f.id)}"${f.id === RV.fw ? " checked" : ""}> ${esc(fwLabel(f))}</label>`).join("")}</fieldset>
+            <fieldset class="rv-field"><legend>${esc(t("rvSize"))}</legend>${[10, 25].map((n) =>
+              `<label class="rv-radio"><input type="radio" name="rvn" value="${n}"${n === RV.n ? " checked" : ""}> ${esc(fmt(t("rvSizeOpt"), n, n * 2))}</label>`).join("")}</fieldset>
+          </div>
+          ${batch.length ? `<p class="rv-actions"><button type="button" class="btn btn-primary" id="rv-start">${esc(t("rvStart"))}</button>
+            <button type="button" class="btn" id="rv-xlsx">${esc(t("rvXlsx"))}</button></p>` : `<p class="notice">${esc(t("rvNoneLeft"))}</p>`}
+          <p><a href="${reviewStep("sign")}">${esc(t("rvHaveFile"))}</a></p>
+          ${area ? meterHtml(fmt(t("rvAreaMeter"), t("ms_" + area.id)), area.ms.filter(isChecked).length, area.ms.length, "teal") : ""}
+          ${cur ? `<p class="hint">${esc(fmt(t("rvActChecked"), cur.checked, cur.links.length))}</p>` : ""}
+        </section>
+        <aside class="rv-aside">
+          <h2>${esc(t("rvBefore"))}</h2>
+          <h3>${esc(t("rvAccountH"))}</h3><p>${esc(t("rvAccount"))}</p>
+          <p><a href="https://github.com/signup" target="_blank" rel="noopener">${esc(t("rvAccountLink"))}</a></p>
+          <h3>${esc(t("rvCheckH"))}</h3><ul>${(t("rvCheck") || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          <h3>${esc(t("rvNoAccountH"))}</h3><p>${esc(t("rvNoAccount"))}</p>
+        </aside>
+      </div>`;
+  }
+  function bindReviewPick() {
+    const rerender = () => { saveRV(); renderReview(); };
+    app.querySelectorAll("[data-area]").forEach((b) => { b.onclick = () => { RV.area = b.dataset.area; RV.act = ""; rerender(); }; });
+    const sel = app.querySelector("#rv-act");
+    if (sel) sel.onchange = () => { RV.act = sel.value; rerender(); };
+    app.querySelectorAll('input[name="rvfw"]').forEach((x) => { x.onchange = () => { RV.fw = x.value; rerender(); }; });
+    app.querySelectorAll('input[name="rvn"]').forEach((x) => { x.onchange = () => { RV.n = +x.value; rerender(); }; });
+    const take = () => { RV.keys = batchFor(RV.act, RV.fw, RV.n); RV.ver = D.meta ? D.meta.version : ""; saveRV(); };
+    const start = app.querySelector("#rv-start");
+    if (start) start.onclick = () => { take(); location.hash = reviewStep("run"); };
+    const xlsx = app.querySelector("#rv-xlsx");
+    if (xlsx) xlsx.onclick = () => { take(); reviewWorkbook(); };
+  }
+
+  // One link as two sides: the ISMS requirement (the control) and the external requirement (the act and its paragraph)
+  function linkSides(m, extra) {
+    const p = D.provById[m.provision_id], src = D.sourceById[p.source_id];
+    const c = (D.controlById[m.framework_id] || {})[m.control_id];
+    const orig = isFallback(p, "summary");
+    return `<div class="rv-sides">
+      <div class="rv-side"><span class="rv-label">${esc(t("rvIsms"))} · ${esc(fwLabel(fwRow(m.framework_id)))}</span>
+        <p class="rv-ctl"><b>${esc(m.control_id || NONE_CTL)}</b> ${c ? esc(controlName(m.framework_id, c)) : ""}</p>
+        <p class="rv-rel">${glyph(m.relationship)} ${esc(relWords(m.relationship))}</p>
+        ${L(m, "parameter") ? `<p class="hint"><b>${esc(t("colParam"))}:</b> <span${isFallback(m, "parameter") ? ' lang="uk"' : ""}>${esc(L(m, "parameter"))}</span></p>` : ""}
+        ${extra && extra.isms || ""}</div>
+      <div class="rv-side rv-ext"><span class="rv-label rv-label-ext">${esc(t("rvExternal"))}</span>
+        <p class="rv-act"><a href="${actHref(src)}">${esc(sourceRef(src))}</a>, <b>${esc(L(p, "ref"))}</b>${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}</p>
+        ${L(p, "summary") ? `<p class="rv-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
+        ${extra && extra.ext || ""}</div></div>`;
+  }
+  function reviewCard(k) {
+    const m = D.mapByKey[k];
+    if (!m || !D.provById[m.provision_id]) return `<article class="rv-card rv-gone" data-card="${esc(k)}"><p>${esc(t("rvGone"))} <code>${esc(k)}</code></p></article>`;
+    const v = RV.v[k] || {};
+    const btn = (val) => `<button type="button" class="rv-v rv-v-${val}" data-k="${esc(k)}" data-v="${val}" aria-pressed="${v.v === val}">${esc(t("rv_" + val))}</button>`;
+    const fields = v.v === "wrong" || v.v === "unsure" ? `<div class="rv-fields">
+        ${v.v === "wrong" ? `<label>${esc(t("rvProposed"))}<input type="text" list="rv-ctls" data-k="${esc(k)}" data-f="p" value="${esc(v.p || "")}" autocomplete="off"></label>` : ""}
+        <label>${esc(t("rvWhy"))}<textarea rows="2" data-k="${esc(k)}" data-f="c">${esc(v.c || "")}</textarea></label></div>` : "";
+    return `<article class="rv-card${v.v ? " rv-is-" + v.v : ""}" data-card="${esc(k)}">
+      ${linkSides(m, { ext: `<p class="hint">${esc(m.provision_id)} · <a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${statusBadge(m)}</p>` })}
+      <div class="rv-verdicts" role="group" aria-label="${esc(t("rvVerdicts"))}">${btn("correct")}${btn("wrong")}${btn("unsure")}</div>
+      ${fields}</article>`;
+  }
+  function reviewRunHtml() {
+    if (!RV.keys.length) return `${reviewCrumbs(t("rvRunCrumb"))}<h1>${esc(t("rvTitle"))}</h1><p class="notice">${esc(t("rvEmpty"))} <a href="${reviewStep("pick")}">${esc(t("rvBack"))}</a></p>`;
+    const first = D.mapByKey[RV.keys[0]];
+    const src = first && D.provById[first.provision_id] ? D.sourceById[D.provById[first.provision_id].source_id] : null;
+    const fw = first ? first.framework_id : RV.fw;
+    const ctls = (D.controls[fw] || []).filter((c) => fw !== "csf-2.0" || c.level === "subcategory").filter((c) => fw !== "iso27001-2022" || /^(A\.|\d+\.\d)/.test(c.id));
+    return `${reviewCrumbs(t("rvRunCrumb"))}
+      <h1>${esc(fmt(t("rvRunH"), src ? sourceRef(src) : "", fwLabel(fwRow(fw))))}</h1>
+      <p class="lead">${esc(t("rvRunHint"))}</p>
+      <div class="rv-bar" id="rv-bar">${rvProgress()}</div>
+      <datalist id="rv-ctls">${ctls.map((c) => `<option value="${esc(c.id)}">${esc(controlName(fw, c))}</option>`).join("")}</datalist>
+      <div class="rv-cards">${RV.keys.map(reviewCard).join("")}</div>
+      <p class="rv-actions"><a class="btn btn-primary" href="${reviewStep("sign")}">${esc(t("rvFinish"))}</a> <a class="btn" href="${reviewStep("pick")}">${esc(t("rvBack"))}</a></p>
+      <p class="hint">${esc(t("rvNoAccount"))}</p>`;
+  }
+  const rvProgress = () => `${meterHtml(fmt(t("rvProgress"), markedKeys().length, RV.keys.length), markedKeys().length, RV.keys.length, "teal")}<a class="btn btn-primary" href="${reviewStep("sign")}">${esc(t("rvFinish"))}</a>`;
+  function bindReviewRun() {
+    const bindCard = (card) => {
+      card.querySelectorAll("button[data-v]").forEach((b) => {
+        b.onclick = () => {
+          const k = b.dataset.k, cur = RV.v[k] || {};
+          RV.v[k] = { ...cur, v: cur.v === b.dataset.v ? "" : b.dataset.v };
+          saveRV();
+          const fresh = document.createElement("div");
+          fresh.innerHTML = reviewCard(k);
+          const next = fresh.firstElementChild;
+          card.replaceWith(next);
+          bindCard(next);
+          const sel = next.querySelector(`button[data-v="${b.dataset.v}"]`);
+          if (sel) sel.focus();
+          const bar = app.querySelector("#rv-bar");
+          if (bar) bar.innerHTML = rvProgress();
+        };
+      });
+      card.querySelectorAll("[data-f]").forEach((x) => {
+        x.oninput = () => { const k = x.dataset.k; RV.v[k] = { ...(RV.v[k] || {}), [x.dataset.f]: x.value }; saveRV(); };
+      });
+    };
+    app.querySelectorAll(".rv-card").forEach(bindCard);
+  }
+
+  // Compare and sign: an uploaded workbook or review file is read in the browser and merged into the batch; the
+  // review then becomes a CSV that GitHub's "new file" page receives ready to commit (a fork and a pull request
+  // for anyone without write access)
+  function reviewProblems() {
+    const out = [];
+    if (!LOGIN_RE.test((RV.login || "").trim())) out.push(t("rvNeedLogin"));
+    const ms = markedKeys();
+    if (!ms.length) out.push(t("rvNeedVerdict"));
+    const bad = ms.filter((k) => { const v = RV.v[k]; return (v.v === "wrong" && !(v.p || "").trim() && !(v.c || "").trim()) || (v.v === "unsure" && !(v.c || "").trim()); });
+    if (bad.length) out.push(fmt(t("rvNeedWhy"), bad.length));
+    return out;
+  }
+  function reviewCsv() {
+    const ver = RV.ver || (D.meta && D.meta.version) || "";
+    const credit = RV.consent ? (RV.credit || "").trim() : "";
+    const rows = markedKeys().map((k) => {
+      const [pid, fw, ctl] = k.split("|"), v = RV.v[k];
+      return [pid, fw, ctl, v.v, v.v === "wrong" ? (v.p || "").trim() : "", (v.c || "").replace(/\s+/g, " ").trim(), (RV.login || "").trim(), credit, ver, "", ""];
+    });
+    return [REVIEW_HEAD, ...rows].map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
+  }
+  function reviewFileName() {
+    const first = D.mapByKey[markedKeys()[0] || RV.keys[0]];
+    const act = first && D.provById[first.provision_id] ? D.provById[first.provision_id].source_id.replace(/^ua-/, "") : "review";
+    return `${new Date().toISOString().slice(0, 10)}_${act}_${(RV.login || "reviewer").trim()}.csv`;
+  }
+  function reviewSignHtml() {
+    const ver = RV.ver || (D.meta && D.meta.version) || "";
+    const since = verDate(ver);
+    const ms = markedKeys();
+    const count = (v) => ms.filter((k) => RV.v[k].v === v).length;
+    const changed = RV.keys.filter((k) => D.mapByKey[k] && since && (D.mapByKey[k].date || "") > since);
+    const missing = RV.keys.length - ms.length;
+    const attention = RV.keys.filter((k) => RV.v[k] && (RV.v[k].v === "wrong" || RV.v[k].v === "unsure") || changed.includes(k));
+    const tile = (n, label, cls) => `<div class="rv-tile rv-tile-${cls}"><b>${n}</b><span>${esc(label)}</span></div>`;
+    const problems = reviewProblems();
+    const repo = (CFG.repoUrl || "").replace(/\/$/, "");
+    const branch = CFG.branch || "main";
+    const csv = reviewCsv();
+    const url = repo ? `${repo}/new/${branch}/reviews?filename=${encodeURIComponent(reviewFileName())}&value=${encodeURIComponent(csv)}` : "";
+    const tooLong = url.length > 7500;
+    const row = (k) => {
+      const m = D.mapByKey[k], v = RV.v[k] || {};
+      if (!m) return "";
+      const p = D.provById[m.provision_id];
+      const what = changed.includes(k) && !(v.v === "wrong" || v.v === "unsure") ? t("rvChangedNote")
+        : [v.v === "wrong" && v.p ? `→ ${v.p}` : "", v.c || ""].filter(Boolean).join(" · ");
+      return `<tr><td><b>${esc(m.control_id)}</b></td><td>${esc(sourceRef(D.sourceById[p.source_id]))}, ${esc(L(p, "ref"))}</td>
+        <td>${v.v ? `<span class="badge rv-b-${esc(v.v)}">${esc(t("rv_" + v.v))}</span>` : ""}${changed.includes(k) ? ` <span class="badge rv-b-changed">${esc(t("rvChanged"))}</span>` : ""}</td><td>${esc(what)}</td></tr>`;
+    };
+    return `${reviewCrumbs(t("rvSignCrumb"))}
+      <h1>${esc(t("rvSignH"))}</h1>
+      <label class="rv-drop" id="rv-drop"><input type="file" id="rv-file" accept=".xlsx,.csv"><b>${esc(t("rvDrop"))}</b><span class="hint">${esc(t("rvDropNote"))}</span></label>
+      <p class="hint" id="rv-file-msg" role="status">${RV.fileMsg ? esc(RV.fileMsg) : ""}</p>
+      ${RV.keys.length ? `<div class="rv-tiles">${tile(count("correct"), t("rvSumCorrect"), "ok")}${tile(count("wrong"), t("rvSumWrong"), "bad")}${tile(count("unsure"), t("rvSumUnsure"), "warn")}${tile(changed.length, t("rvSumChanged"), "violet")}${missing ? tile(missing, t("rvSumMissing"), "muted") : ""}</div>` : ""}
+      ${RV.unknown && RV.unknown.length ? `<p class="notice">${esc(fmt(t("rvSumUnknown"), RV.unknown.length))} <code>${esc(RV.unknown.slice(0, 5).join(", "))}</code></p>` : ""}
+      ${attention.length ? `<h2>${esc(t("rvAttention"))}</h2><div class="table-wrap"><table class="rv-table"><tbody>${attention.map(row).join("")}</tbody></table></div>` : ""}
+      ${RV.keys.length ? `<p><a href="${reviewStep("run")}">${esc(t("rvEdit"))}</a></p>` : ""}
+      <div class="rv-layout">
+        <section class="rv-box">
+          <h2>${esc(t("rvSignWith"))}</h2>
+          <div class="rv-field"><label for="rv-login">${esc(t("rvLogin"))}</label><input id="rv-login" type="text" autocomplete="username" spellcheck="false" value="${esc(RV.login || "")}" aria-describedby="rv-login-hint"><span class="hint" id="rv-login-hint">${esc(t("rvLoginHint"))}</span></div>
+          <div class="rv-field"><label for="rv-credit">${esc(t("rvCredit"))}</label><input id="rv-credit" type="text" autocomplete="name" value="${esc(RV.credit || "")}"></div>
+          <label class="rv-check"><input type="checkbox" id="rv-consent"${RV.consent ? " checked" : ""}> ${esc(t("rvConsent"))}</label>
+          ${problems.length ? `<p class="notice" id="rv-problems">${esc(t("rvNeedIntro"))} ${esc(problems.join("; "))}.</p>` : ""}
+          <p class="rv-actions">${!problems.length && url && !tooLong ? `<a class="btn btn-primary" id="rv-pr" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("rvOpenPr"))}</a>` : `<button type="button" class="btn btn-primary" disabled>${esc(t("rvOpenPr"))}</button>`}
+            <button type="button" class="btn" id="rv-csv"${problems.length ? " disabled" : ""}>${esc(t("rvCsv"))}</button></p>
+          ${tooLong && !problems.length ? `<p class="notice">${esc(t("rvTooLong"))} <a href="${esc(repo)}/upload/${esc(branch)}/reviews" target="_blank" rel="noopener">${esc(t("rvUpload"))}</a></p>` : `<p class="hint">${esc(t("rvPrNote"))}</p>`}
+        </section>
+        <section class="rv-box rv-file">
+          <h2>${esc(t("rvPreview"))}</h2>
+          <p class="hint"><code>reviews/${esc(reviewFileName())}</code></p>
+          <pre class="rv-pre">${esc(csv)}</pre>
+          <p><button type="button" class="link-btn" id="rv-reset">${esc(t("rvStartOver"))}</button></p>
+        </section>
+      </div>`;
+  }
+  function bindReviewSign() {
+    // redraw after the event has finished (a change fires on blur), keeping the scroll position and the focused field
+    let queued = false;
+    const rerender = () => {
+      saveRV();
+      if (queued) return;
+      queued = true;
+      setTimeout(() => {
+        queued = false;
+        const y = window.scrollY, focus = document.activeElement && document.activeElement.id;
+        renderReview();
+        window.scrollTo(0, y);
+        const f = focus && document.getElementById(focus);
+        if (f) f.focus({ preventScroll: true });
+      }, 0);
+    };
+    const login = app.querySelector("#rv-login"), credit = app.querySelector("#rv-credit"), consent = app.querySelector("#rv-consent");
+    login.oninput = () => { RV.login = login.value.trim(); saveRV(); };
+    credit.oninput = () => { RV.credit = credit.value.trim(); saveRV(); };
+    login.onchange = credit.onchange = rerender;
+    consent.onchange = () => { RV.consent = consent.checked; rerender(); };
+    const csvBtn = app.querySelector("#rv-csv");
+    if (csvBtn) csvBtn.onclick = () => download(reviewFileName(), reviewCsv(), "text/csv;charset=utf-8");
+    app.querySelector("#rv-reset").onclick = () => {
+      Object.assign(RV, { keys: [], v: {}, unknown: [], fileMsg: "", ver: "" });
+      saveRV();
+      location.hash = reviewStep("pick");
+    };
+    const file = app.querySelector("#rv-file"), drop = app.querySelector("#rv-drop");
+    const take = async (f) => {
+      if (!f) return;
+      try { await readReviewFile(f); } catch (e) { RV.fileMsg = fmt(t("rvFileErr"), e.message || e); }
+      rerender();
+    };
+    file.onchange = () => take(file.files[0]);
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("rv-over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("rv-over"));
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("rv-over"); take(e.dataTransfer.files[0]); });
+  }
+  // The verdict as a reviewer may type it in the workbook, in either language
+  const VERDICT_WORDS = { correct: "correct", "правильно": "correct", "вірно": "correct", wrong: "wrong", "неправильно": "wrong", "хибно": "wrong", unsure: "unsure", "не впевнений": "unsure", "не впевнена": "unsure", "сумнів": "unsure" };
+  async function readReviewFile(f) {
+    let rows = [];
+    const meta = {};
+    if (/\.csv$/i.test(f.name)) {
+      rows = Papa.parse((await f.text()).replace(/^﻿/, ""), { header: true, skipEmptyLines: true }).data;
+    } else {
+      await loadXlsx();
+      const wb = XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: "array" });
+      const sh = wb.Sheets.Review || wb.Sheets[wb.SheetNames[0]];
+      rows = XLSX.utils.sheet_to_json(sh, { defval: "" });
+      const rm = wb.Sheets["Read me"];
+      if (rm) XLSX.utils.sheet_to_json(rm, { header: 1, defval: "" }).forEach((r) => { if (r[0]) meta[String(r[0]).trim()] = String(r[1] == null ? "" : r[1]).trim(); });
+    }
+    let read = 0;
+    const unknown = [];
+    rows.forEach((r) => {
+      const pid = String(r.provision_id || "").trim();
+      if (!pid) return;
+      const k = linkKey(pid, String(r.framework || "").trim(), String(r.control || "").trim());
+      const v = VERDICT_WORDS[String(r.verdict || "").trim().toLowerCase()] || "";
+      if (!D.mapByKey[k]) { if (v) unknown.push(k.split("|").slice(0, 3).join(" ")); return; }
+      if (!RV.keys.includes(k)) RV.keys.push(k);
+      if (v) { RV.v[k] = { v, p: String(r.proposed_control || "").trim(), c: String(r.comment || "").trim() }; read++; }
+      if (!meta.github_login && r.reviewer) meta.github_login = String(r.reviewer).trim();
+      if (!meta.credit_name && r.credit) meta.credit_name = String(r.credit).trim();
+      if (!meta.data_version && r.data_version) meta.data_version = String(r.data_version).trim();
+    });
+    if (meta.github_login) RV.login = meta.github_login;
+    if (meta.credit_name) RV.credit = meta.credit_name;
+    if (meta.publish_name) RV.consent = /^(yes|так|y|1|true)$/i.test(meta.publish_name);
+    if (meta.data_version) RV.ver = meta.data_version;
+    RV.unknown = unknown;
+    RV.fileMsg = fmt(t("rvFileRead"), f.name, read, RV.ver || (D.meta && D.meta.version) || "");
+  }
+  // The offline route: the batch in a workbook, keyed by the link, with a drop-down for the verdict
+  function reviewWorkbook() {
+    const ver = D.meta ? D.meta.version : "";
+    const head = ["provision_id", "framework", "control", "act", "paragraph", "requirement", "control_name", "relationship", "legal_value", "verdict", "proposed_control", "comment"];
+    const rows = RV.keys.map((k) => {
+      const m = D.mapByKey[k], p = D.provById[m.provision_id], src = D.sourceById[p.source_id];
+      const c = (D.controlById[m.framework_id] || {})[m.control_id];
+      const v = RV.v[k] || {};
+      return [m.provision_id, m.framework_id, m.control_id, rawRef(src), L(p, "ref"), L(p, "summary"), c ? controlName(m.framework_id, c) : "", relWords(m.relationship), L(m, "parameter"), v.v || "", v.p || "", v.c || ""];
+    });
+    const readme = [
+      ["github_login", RV.login || "", t("rvWbLogin")],
+      ["credit_name", RV.credit || "", t("rvWbCredit")],
+      ["publish_name", RV.consent ? "yes" : "no", t("rvWbPublish")],
+      ["data_version", ver, t("rvWbVersion")],
+      ["", "", ""],
+      ...(t("rvWbHow") || []).map((x, i) => [i ? "" : "how", "", x]),
+    ];
+    const first = D.mapByKey[RV.keys[0]];
+    const act = first ? D.provById[first.provision_id].source_id.replace(/^ua-/, "") : "review";
+    return downloadWorkbook(`kreslenyk-review_${act}_${RV.fw}_${new Date().toISOString().slice(0, 10)}.xlsx`, [
+      { name: "Review", header: head, rows, widths: [26, 14, 10, 30, 22, 60, 36, 22, 30, 12, 16, 50], freeze: [3, 1], lists: [{ col: 9, values: ["correct", "wrong", "unsure"] }] },
+      { name: "Read me", header: ["field", "value", "help"], rows: readme, widths: [16, 30, 90], noFilter: true, freeze: [0, 0], lists: [{ ref: "B4", values: ["yes", "no"] }] },
+    ], { noAbout: true });
+  }
+
+  // One mapping: the two sides, its status and its review history
+  function renderMapping() {
+    const m = D.mapByKey[linkKey(S.mid.id, S.mid.fw, S.mid.c)];
+    setTitle(t("mpTitle"));
+    if (!m || !D.provById[m.provision_id]) {
+      app.innerHTML = `<article class="page review"><h1>${esc(t("mpTitle"))}</h1><p class="notice">${esc(t("mpNotFound"))}</p></article>`;
+      return;
+    }
+    const p = D.provById[m.provision_id], src = D.sourceById[p.source_id];
+    const info = reviewInfo(m);
+    const nActs = uniq(D.mappings.filter((x) => x.framework_id === m.framework_id && x.control_id === m.control_id && D.provById[x.provision_id])
+      .map((x) => D.provById[x.provision_id].source_id)).length;
+    const ctlLink = `#/controls?lang=${S.lang}&fw=${encodeURIComponent(m.framework_id)}&only=0&all=1#ctl-${encodeURIComponent(m.control_id)}`;
+    const hist = info.all.slice().sort((a, b) => (b.file || "").localeCompare(a.file || ""));
+    const outcome = (o) => (o ? ` <span class="hint">(${esc(t("mpOutcome_" + o.split(":")[0]) || o)}${o.includes(":") ? " " + esc(o.split(":")[1]) : ""})</span>` : "");
+    const repo = (CFG.repoUrl || "").replace(/\/$/, "");
+    app.innerHTML = `<article class="page review mapping">
+      <p class="crumbs"><a href="${ctlLink}">${esc(t("navControls"))}</a> › ${esc(m.control_id)} › ${esc(sourceRef(src))}, ${esc(L(p, "ref"))}</p>
+      <h1>${esc(t("mpTitle"))} <span class="mp-id">${esc(m.provision_id)} → ${esc(m.control_id || NONE_CTL)}</span>${statusBadge(m)}</h1>
+      <section class="rv-card mp-card">${linkSides(m, {
+        isms: `<p class="hint">${esc(fmt(t("mpReqBy"), nActs))}${policyText(m) ? ` ${esc(t("driverPolicy"))}: ${policyLinks(idsOfList(m.policies))}.` : ""}</p><p class="rv-links"><a href="${ctlLink}">${esc(t("mpOpenCtl"))}</a></p>`,
+        ext: `<p class="hint">${esc(statusLabel(src.status))}${src.checked_edition ? ` · <span lang="uk">${esc(src.checked_edition)}</span>` : ""}</p><p class="rv-links"><a href="${actHref(src)}">${esc(t("mpOpenAct"))}</a></p>`,
+      })}
+      <p class="mp-next">${esc(info.state === "reviewed" ? t("mpDone") : info.state === "disputed" ? t("mpDisputed") : t("mpNext"))} <a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(src.id)}&fw=${encodeURIComponent(m.framework_id)}">${esc(t("mpReviewIt"))}</a>${repo ? ` · ${reportLink(m, "")}` : ""}</p></section>
+      <h2>${esc(t("mpHistory"))}</h2>
+      ${hist.length ? `<div class="table-wrap"><table class="rv-table"><thead><tr><th>${esc(t("mpColWho"))}</th><th>${esc(t("mpColVerdict"))}</th><th>${esc(t("mpColNote"))}</th><th>${esc(t("mpColData"))}</th></tr></thead><tbody>${hist.map((r) =>
+        `<tr><td><a href="${esc(ghProfile(r.reviewer))}" target="_blank" rel="noopener">${esc(r.credit || r.reviewer)}</a></td>
+          <td><span class="badge rv-b-${esc(r.verdict)}">${esc(t("rv_" + r.verdict) || r.verdict)}</span>${outcome(r.outcome)}</td>
+          <td>${r.proposed_control ? `→ ${esc(r.proposed_control)} ` : ""}${esc(r.comment)}</td>
+          <td>${esc(r.data_version)}${(m.date || "") > verDate(r.data_version) && !r.outcome ? ` <span class="badge rv-b-changed">${esc(t("rvChanged"))}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      <p class="hint">${esc(fmt(t("mpDraft"), reviewLabel(m.review_status), m.mapped_by, m.date))}</p>
+      </article>`;
+    focusHeading();
+  }
+
   // ------------------------------------------------------------------ exports
   function csvCell(v) {
     const s = String(v == null ? "" : v);
@@ -1943,6 +2388,7 @@
     const wb = XLSX.utils.book_new();
     const all = sheets.map((sh) => ({ freeze: [1, 1], ...sh }));
     all.forEach(({ name: sheet, header, rows, widths, noFilter, links }) => {
+      if (!rows.length) rows = [header.map(() => "")];
       const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
       // columns whose https values become clickable links
       (links || []).forEach((c) => rows.forEach((row, y) => {
@@ -1962,14 +2408,28 @@
     let out = XLSX.write(wb, { type: "array", bookType: "xlsx" });
     try {
       const zip = XLSX.CFB.read(new Uint8Array(out), { type: "array" });
-      all.forEach(({ freeze: [x, y] }, i) => {
-        if (!x && !y) return;
+      all.forEach(({ freeze: [x, y], lists, rows }, i) => {
+        if (!x && !y && !(lists && lists.length)) return;
         const e = XLSX.CFB.find(zip, `/xl/worksheets/sheet${i + 1}.xml`);
         if (!e) return;
-        const cell = XLSX.utils.encode_cell({ r: y, c: x });
-        const pane = x && y ? "bottomRight" : y ? "bottomLeft" : "topRight";
-        const xml = new TextDecoder().decode(new Uint8Array(e.content)).replace(/<sheetView([^>]*)\/>/,
-          `<sheetView$1><pane${x ? ` xSplit="${x}"` : ""}${y ? ` ySplit="${y}"` : ""} topLeftCell="${cell}" activePane="${pane}" state="frozen"/><selection pane="${pane}" activeCell="${cell}" sqref="${cell}"/></sheetView>`);
+        let xml = new TextDecoder().decode(new Uint8Array(e.content));
+        if (x || y) {
+          const cell = XLSX.utils.encode_cell({ r: y, c: x });
+          const pane = x && y ? "bottomRight" : y ? "bottomLeft" : "topRight";
+          xml = xml.replace(/<sheetView([^>]*)\/>/,
+            `<sheetView$1><pane${x ? ` xSplit="${x}"` : ""}${y ? ` ySplit="${y}"` : ""} topLeftCell="${cell}" activePane="${pane}" state="frozen"/><selection pane="${pane}" activeCell="${cell}" sqref="${cell}"/></sheetView>`);
+        }
+        // drop-down lists (SheetJS CE does not write data validation): a whole data column, or one cell by ref
+        if (lists && lists.length) {
+          const dv = lists.map((l) => {
+            const col = XLSX.utils.encode_col(l.col || 0);
+            const ref = l.ref || `${col}2:${col}${Math.max(2, (rows || []).length + 1)}`;
+            return `<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${ref}"><formula1>"${l.values.join(",")}"</formula1></dataValidation>`;
+          }).join("");
+          const block = `<dataValidations count="${lists.length}">${dv}</dataValidations>`;
+          const at = xml.search(/<(hyperlinks|printOptions|pageMargins|pageSetup|headerFooter|rowBreaks|colBreaks|customProperties|cellWatches|ignoredErrors|smartTags|drawing|legacyDrawing|picture|oleObjects|controls|webPublishItems|tableParts|extLst)[ >\/]/); // schema order: before all of these
+          xml = at >= 0 ? xml.slice(0, at) + block + xml.slice(at) : xml.replace("</worksheet>", block + "</worksheet>");
+        }
         e.content = new TextEncoder().encode(xml);
         e.size = e.content.length;
       });
@@ -2564,6 +3024,16 @@
   async function thanksHtml() {
     const text = await loadMd("content/contributors.csv");
     const rows = text ? Papa.parse(text, { header: true, skipEmptyLines: true }).data.filter((r) => (r.name || "").trim()) : [];
+    // reviewers who agreed to be credited (reviews/*.csv, «credit»): one line each, with how many verdicts they gave
+    const byLogin = new Map();
+    (D.reviews || []).forEach((r) => {
+      if (!r.credit || /^(rejected)/.test(r.outcome || "")) return;
+      const k = r.reviewer.toLowerCase();
+      const cur = byLogin.get(k) || { name: r.credit, url: ghProfile(r.reviewer), n: 0 };
+      cur.name = r.credit; cur.n++;
+      byLogin.set(k, cur);
+    });
+    byLogin.forEach((x) => rows.push({ name: x.name, url: x.url, contribution_uk: fmt(I18N.uk.thanksReviewed, x.n), contribution_en: fmt(I18N.en.thanksReviewed, x.n) }));
     if (!rows.length) return `<div class="thanks-empty"><p><b>${esc(t("thanksEmpty"))}</b> ${esc(t("thanksEmptyText"))}</p><p><a href="#ways">${esc(t("thanksHow"))}</a></p></div>`;
     return `<table class="thanks"><thead><tr><th>${esc(t("thanksName"))}</th><th>${esc(t("thanksWhat"))}</th></tr></thead><tbody>${rows.map((r) => {
       const name = r.url && /^https?:\/\//.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name);
@@ -2614,7 +3084,7 @@
       const xs = buckets[i];
       const ids = new Set(xs.map((x) => x.id));
       const ms = D.mappings.filter((m) => m.control_id && D.provById[m.provision_id] && ids.has(D.provById[m.provision_id].source_id));
-      return { id, xs, done: xs.filter((x) => D.mappedProvs[x.id] && D.mappedProvs[x.id].size).length, ms, rev: ms.filter((m) => m.review_status === "reviewed").length };
+      return { id, xs, done: xs.filter((x) => D.mappedProvs[x.id] && D.mappedProvs[x.id].size).length, ms, rev: ms.filter(isReviewed).length };
     });
   }
   // How to contribute: mappings checked by a person, by area (the roadmap's milestones)

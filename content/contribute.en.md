@@ -15,7 +15,7 @@ The order in which acts are mapped (laws first, then regulations sector by secto
 <ul class="help-list" id="ways">
 <li><a href="#/controls"><b>Found a wrong mapping?</b><span>Use "Report an error" next to it in Controls: the form opens with the provision and the control filled in</span></a></li>
 <li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=new-or-changed-act.yml" target="_blank" rel="noopener"><b>An act is missing or has changed?</b><span>Tell us through a short GitHub form</span></a></li>
-<li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener"><b>Know the acts well?</b><span>Become a second reviewer in the mapping workbooks</span></a></li>
+<li><a href="#/review?step=pick"><b>Know the acts well?</b><span>Review 10 mappings in your sector, in the browser or in Excel. You sign the review with your GitHub account, and your name appears in the acknowledgements</span></a></li>
 <li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=report.yml" target="_blank" rel="noopener"><b>Missing something for your work?</b><span>Suggest it</span></a></li>
 </ul>
 
