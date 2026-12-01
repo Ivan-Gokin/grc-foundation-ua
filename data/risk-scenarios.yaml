@@ -1,0 +1,569 @@
+# Risk scenarios: WORK IN PROGRESS.
+# A scenario says who exploits which weakness, in which kind of system, to gain what, and which control
+# objectives would have prevented or detected it. Likelihood, impact and applicability are left to each reader.
+# Model: "From Shared Threat Knowledge to Risk Decisions: Risk Scenarios as an Exchange Layer" (I. Gokin, draft).
+# Every scenario below was drafted with AI from public reports of CERT-UA advisories and is not reviewed yet.
+# Titles, statements and events name no group, malware or victim; groups appear only in profiles.
+# Format, lists and rules: scenarios/README.md. Checked by scripts/validate.py.
+
+meta:
+  status: wip
+  library_version: 1
+  note_en: "The scenario library, its format and the feeds may still change. All scenarios are AI drafts that no person has reviewed yet."
+  note_uk: "Бібліотека сценаріїв, її формат і стрічки ще можуть змінитися. Усі сценарії - чернетки ШІ, яких ще не перевіряла людина."
+
+lists:
+  actors:
+    state-espionage: {en: "A state-affiliated espionage actor", uk: "Державне шпигунське угруповання", label_en: "State-affiliated espionage", label_uk: "Державне шпигунство"}
+    state-sabotage: {en: "A state-affiliated sabotage actor", uk: "Державне диверсійне угруповання", label_en: "State-affiliated sabotage", label_uk: "Державні диверсії"}
+    financial-crime: {en: "A financially motivated criminal group", uk: "Фінансово вмотивоване злочинне угруповання", label_en: "Financially motivated crime", label_uk: "Фінансово вмотивована злочинність"}
+    unattributed: {en: "An unattributed actor", uk: "Невстановлений зловмисник", label_en: "Not attributed", label_uk: "Не встановлено"}
+  gains:
+    information: {en: "Information", uk: "Інформація"}
+    money: {en: "Money", uk: "Гроші"}
+    control: {en: "Control", uk: "Контроль"}
+    foothold: {en: "Foothold", uk: "Плацдарм"}
+    disruption: {en: "Disruption", uk: "Порушення роботи"}
+  affects:
+    confidentiality: {en: "confidentiality", uk: "конфіденційність"}
+    integrity: {en: "integrity", uk: "цілісність"}
+    availability: {en: "availability", uk: "доступність"}
+  threat_actions:
+    initial-access: {en: "Initial access", uk: "Початковий доступ"}
+    credential-abuse: {en: "Credential abuse", uk: "Зловживання обліковими даними"}
+    execution-persistence: {en: "Execution and persistence", uk: "Виконання й закріплення"}
+    privilege-evasion: {en: "Privilege escalation and evasion", uk: "Підвищення привілеїв та ухилення"}
+    lateral-movement: {en: "Lateral movement", uk: "Горизонтальне переміщення"}
+    remote-control: {en: "Remote control", uk: "Віддалене керування"}
+    data-theft: {en: "Collection and data theft", uk: "Збирання й викрадення даних"}
+    disruption: {en: "Disruption and destruction", uk: "Порушення роботи й знищення"}
+    extortion: {en: "Extortion", uk: "Вимагання"}
+    fraud: {en: "Fraud and manipulation", uk: "Шахрайство й маніпулювання"}
+  system_classes:
+    identity-access: {group: trust, en: "Identity and access", uk: "Ідентифікація та доступ"}
+    network-edge: {group: trust, en: "Network edge and remote access", uk: "Мережевий периметр і віддалений доступ"}
+    remote-management: {group: trust, en: "Remote management and configuration", uk: "Віддалене керування й конфігурування"}
+    virtualisation: {group: trust, en: "Virtualisation and container platforms", uk: "Віртуалізація та контейнерні платформи"}
+    security-monitoring: {group: trust, en: "Security monitoring and protection", uk: "Моніторинг і захист безпеки"}
+    backup: {group: trust, en: "Backup and recovery", uk: "Резервне копіювання й відновлення"}
+    erp-finance: {group: business, en: "ERP and finance", uk: "ERP і фінанси"}
+    crm: {group: business, en: "CRM and customer data", uk: "CRM і дані клієнтів"}
+    hr-payroll: {group: business, en: "HR and payroll", uk: "Кадри та зарплата"}
+    email-collaboration: {group: business, en: "E-mail and collaboration", uk: "Пошта й спільна робота"}
+    file-transfer: {group: business, en: "File sharing and file transfer", uk: "Обмін і передавання файлів"}
+    public-web: {group: business, en: "Public web applications and portals", uk: "Публічні вебзастосунки й портали"}
+    software-delivery: {group: business, en: "Software development and delivery", uk: "Розроблення й постачання ПЗ"}
+    data-platforms: {group: business, en: "Data platforms", uk: "Платформи даних"}
+    end-user-devices: {group: devices, en: "End-user devices", uk: "Кінцеві пристрої користувачів"}
+    core-business: {group: devices, en: "Core business system", uk: "Основна бізнес-система"}
+    supporting: {group: devices, en: "Supporting system", uk: "Допоміжна система"}
+
+scenarios:
+
+- id: S1
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Spear-phishing from a compromised internal mailbox"
+  title_uk: "Цільовий фішинг зі скомпрометованої внутрішньої скриньки"
+  actor: state-espionage
+  exploits_en: "a mailbox protected by a password alone"
+  exploits_uk: "поштову скриньку, захищену лише паролем"
+  in_en: "in e-mail"
+  in_uk: "в електронній пошті"
+  gain: foothold
+  gain_en: "a trusted sender inside the organisation"
+  gain_uk: "довіреного відправника всередині організації"
+  affects: [confidentiality]
+  threat_action: initial-access
+  system_classes: [email-collaboration]
+  event_en: "An attacker holding an employee's e-mail password resends a recent legitimate message to dozens of colleagues, replacing its attachment with a macro-enabled document. Recipients trust the sender and the thread, and open it."
+  event_uk: "Зловмисник, який має пароль до пошти працівника, пересилає нещодавній справжній лист десяткам колег, замінивши вкладення документом із макросом. Одержувачі довіряють відправникові й листуванню та відкривають його."
+  vulnerabilities:
+  - {en: "Mailbox access needs only a password", uk: "Для доступу до скриньки достатньо пароля"}
+  - {en: "Unusual mass sending from one account goes unnoticed", uk: "Незвичну масову розсилку з одного облікового запису ніхто не помічає"}
+  - {en: "Attachments in internal mail are not scanned", uk: "Вкладення у внутрішній пошті не перевіряються"}
+  objectives:
+  - {id: CO1, en: "Require multi-factor authentication for mailbox access", uk: "Вимагати багатофакторну автентифікацію для доступу до пошти", gap_en: "A stolen password alone lets an attacker send as the user", gap_uk: "Самого викраденого пароля досить, щоб надсилати листи від імені користувача", iso: [A.8.5], nist: ["IA-2(2)"], cis: ["6.3"], category: technical, csf: protect}
+  - {id: CO2, en: "Monitor accounts for atypical sending and sign-in behaviour", uk: "Відстежувати нетипові розсилки та входи в облікові записи", gap_en: "Mass internal sending from a compromised account goes unnoticed", gap_uk: "Масова внутрішня розсилка зі скомпрометованого облікового запису лишається непоміченою", iso: [A.8.16], nist: ["AC-2(12)"], cis: ["8.11"], category: technical, csf: detect}
+  - {id: CO3, en: "Scan attachments in internal as well as external mail", uk: "Перевіряти вкладення і у внутрішній, і в зовнішній пошті", gap_en: "Weaponised attachments from internal senders bypass filtering", gap_uk: "Шкідливі вкладення від внутрішніх відправників оминають фільтрацію", iso: [A.8.7], nist: ["SI-3"], cis: ["9.7"], category: technical, csf: protect}
+  - {id: CO4, en: "Train staff to verify unexpected attachments, including from known colleagues", uk: "Навчити працівників перевіряти неочікувані вкладення, зокрема від знайомих колег", gap_en: "Lures exploit trust in known senders and active threads", gap_uk: "Приманки використовують довіру до знайомих відправників і чинного листування", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
+  attack: [T1078, T1534]
+  sectors: [M]
+  sources:
+  - {ref: "CERT-UA#10356", date: 2024-07, via: "The Hacker News", url: "https://thehackernews.com/2024/07/ukrainian-institutions-targeted-using.html"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory (the paper's demonstration case)", uk: "Перша чернетка за повідомленням (приклад зі статті)"}
+
+- id: S2
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Exploitation of a vulnerable internet-facing file server"
+  title_uk: "Використання вразливого файлового сервера, доступного з інтернету"
+  actor: state-espionage
+  exploits_en: "an unpatched internet-facing service"
+  exploits_uk: "невиправлену службу, доступну з інтернету"
+  in_en: "on a file server"
+  in_uk: "на файловому сервері"
+  gain: foothold
+  gain_en: "a way into the network"
+  gain_uk: "вхід до мережі"
+  affects: [confidentiality]
+  threat_action: initial-access
+  system_classes: [file-transfer]
+  event_en: "An attacker exploits a known, critical vulnerability in a web-based file-sharing server exposed to the internet and installs a backdoor on it."
+  event_uk: "Зловмисник використовує відому критичну вразливість у вебсервері для обміну файлами, доступному з інтернету, і встановлює на нього бекдор."
+  vulnerabilities:
+  - {en: "A known vulnerability in an internet-facing service is not patched", uk: "Відому вразливість у службі, доступній з інтернету, не виправлено"}
+  - {en: "A service that need not be public is reachable from the internet", uk: "Службу, якій не потрібно бути публічною, видно з інтернету"}
+  objectives:
+  - {id: CO1, en: "Patch internet-facing services promptly", uk: "Своєчасно оновлювати служби, доступні з інтернету", gap_en: "A known vulnerability is exploited", gap_uk: "Використано відому вразливість", iso: [A.8.8], nist: ["SI-2"], cis: ["7.7"], category: technical, csf: protect}
+  - {id: CO2, en: "Scan internet-facing services for known vulnerabilities", uk: "Сканувати доступні з інтернету служби на відомі вразливості", gap_en: "Exposed vulnerable services go unnoticed", gap_uk: "Вразливі публічні служби лишаються непоміченими", iso: [A.8.8], nist: ["RA-5"], cis: ["7.6"], category: technical, csf: identify}
+  - {id: CO3, en: "Remove or restrict internet-facing services that are not needed", uk: "Прибрати або обмежити непотрібні служби, доступні з інтернету", gap_en: "Unnecessary exposure widens the attack surface", gap_uk: "Зайва відкритість розширює поверхню атаки", iso: [A.8.9], nist: ["CM-7"], cis: ["4.8"], category: technical, csf: protect}
+  attack: [T1190]
+  sectors: [M]
+  sources:
+  - {ref: "CERT-UA#10356", date: 2024-07, via: "The Hacker News", url: "https://thehackernews.com/2024/07/ukrainian-institutions-targeted-using.html"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory (the paper's demonstration case)", uk: "Перша чернетка за повідомленням (приклад зі статті)"}
+
+- id: S3
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Macro-launched backdoor with scheduled-task persistence"
+  title_uk: "Бекдор, запущений макросом і закріплений запланованим завданням"
+  actor: state-espionage
+  exploits_en: "unblocked macros and unmonitored scheduled tasks"
+  exploits_uk: "незаблоковані макроси й непідконтрольні заплановані завдання"
+  in_en: "on end-user devices"
+  in_uk: "на кінцевих пристроях користувачів"
+  gain: control
+  gain_en: "lasting, hidden control of the device"
+  gain_uk: "тривалий прихований контроль над пристроєм"
+  affects: [confidentiality]
+  threat_action: execution-persistence
+  system_classes: [end-user-devices]
+  event_en: "A staff member opens a document whose macro drops and launches a script-based backdoor. The backdoor survives restarts through a scheduled task and later downloads a second backdoor that runs commands sent from a remote server."
+  event_uk: "Працівник відкриває документ, макрос якого створює й запускає бекдор-скрипт. Бекдор переживає перезавантаження завдяки запланованому завданню, а згодом завантажує другий бекдор, що виконує команди з віддаленого сервера."
+  vulnerabilities:
+  - {en: "Macros in documents from untrusted sources are not blocked", uk: "Макроси в документах із ненадійних джерел не заблоковано"}
+  - {en: "Office applications can launch script interpreters", uk: "Офісні застосунки можуть запускати інтерпретатори скриптів"}
+  - {en: "Endpoint protection does not detect the payloads", uk: "Захист кінцевих пристроїв не виявляє шкідливого коду"}
+  - {en: "Creation of scheduled tasks is neither logged nor alerted on", uk: "Створення запланованих завдань не журналюється й не викликає сповіщень"}
+  objectives:
+  - {id: CO1, en: "Block macros in documents from untrusted sources", uk: "Блокувати макроси в документах із ненадійних джерел", gap_en: "The first-stage macro executes", gap_uk: "Виконується макрос першого етапу", iso: [A.8.9], nist: ["CM-6"], cis: ["4.1"], category: technical, csf: protect}
+  - {id: CO2, en: "Prevent office applications from launching script interpreters", uk: "Не дозволяти офісним застосункам запускати інтерпретатори скриптів", gap_en: "The macro-to-script chain runs unhindered", gap_uk: "Ланцюжок від макросу до скрипту виконується безперешкодно", iso: [A.8.9], nist: ["CM-7(2)"], cis: ["2.7"], category: technical, csf: protect}
+  - {id: CO3, en: "Detect malicious payloads on endpoints", uk: "Виявляти шкідливий код на кінцевих пристроях", gap_en: "The backdoors run undetected", gap_uk: "Бекдори працюють непоміченими", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
+  - {id: CO4, en: "Log and alert on scheduled task creation", uk: "Журналювати створення запланованих завдань і сповіщати про нього", gap_en: "Persistence goes unnoticed", gap_uk: "Закріплення лишається непоміченим", iso: [A.8.15, A.8.16], nist: ["AU-12", "SI-4"], cis: ["8.2"], category: technical, csf: detect}
+  attack: [T1204.002, T1059.005, T1218.005, T1053.005]
+  sectors: [M]
+  sources:
+  - {ref: "CERT-UA#10356", date: 2024-07, via: "The Hacker News", url: "https://thehackernews.com/2024/07/ukrainian-institutions-targeted-using.html"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory (the paper's demonstration case)", uk: "Перша чернетка за повідомленням (приклад зі статті)"}
+
+- id: S4
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Covert remote control over web traffic"
+  title_uk: "Приховане віддалене керування через вебтрафік"
+  actor: state-espionage
+  exploits_en: "unrestricted outbound web traffic"
+  exploits_uk: "необмежений вихідний вебтрафік"
+  in_en: "on devices and file servers"
+  in_uk: "на пристроях і файлових серверах"
+  gain: information
+  gain_en: "a channel to direct them and take data out"
+  gain_uk: "канал для керування ними й виносу даних"
+  affects: [confidentiality]
+  threat_action: remote-control
+  system_classes: [end-user-devices, file-transfer]
+  event_en: "Backdoors on compromised devices and servers reach the attacker's servers over ordinary web traffic, receive commands and send data back."
+  event_uk: "Бекдори на скомпрометованих пристроях і серверах звертаються до серверів зловмисника звичайним вебтрафіком, отримують команди й надсилають дані."
+  vulnerabilities:
+  - {en: "Devices and servers can reach any internet destination", uk: "Пристрої й сервери можуть звертатися до будь-якої адреси в інтернеті"}
+  - {en: "Outbound traffic is not monitored for command-and-control patterns", uk: "Вихідний трафік не перевіряється на ознаки каналів керування"}
+  objectives:
+  - {id: CO1, en: "Restrict outbound traffic to approved destinations", uk: "Обмежити вихідний трафік дозволеними адресами", gap_en: "The backdoor reaches attacker infrastructure freely", gap_uk: "Бекдор вільно звертається до інфраструктури зловмисника", iso: [A.8.20], nist: ["SC-7(5)"], cis: ["9.3"], category: technical, csf: protect}
+  - {id: CO2, en: "Monitor outbound traffic for command-and-control patterns", uk: "Відстежувати у вихідному трафіку ознаки каналів керування", gap_en: "Command-and-control traffic goes unnoticed", gap_uk: "Трафік каналу керування лишається непоміченим", iso: [A.8.16], nist: ["SI-4(4)"], cis: ["13.3"], category: technical, csf: detect}
+  attack: [T1071.001]
+  sectors: [M]
+  sources:
+  - {ref: "CERT-UA#10356", date: 2024-07, via: "The Hacker News", url: "https://thehackernews.com/2024/07/ukrainian-institutions-targeted-using.html"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory (the paper's demonstration case)", uk: "Перша чернетка за повідомленням (приклад зі статті)"}
+
+- id: S5
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Remote administration tool installed through tax-authority-themed phishing"
+  title_uk: "Засіб віддаленого адміністрування, встановлений через фішинг від імені податкової"
+  actor: financial-crime
+  exploits_en: "users being able to install remote administration tools"
+  exploits_uk: "можливість користувачів самим установлювати засоби віддаленого адміністрування"
+  in_en: "on end-user devices"
+  in_uk: "на кінцевих пристроях користувачів"
+  gain: control
+  gain_en: "remote control of an accountant's workstation"
+  gain_uk: "віддалений контроль над робочим місцем бухгалтера"
+  affects: [integrity, confidentiality]
+  threat_action: remote-control
+  system_classes: [end-user-devices]
+  event_en: "Mass e-mails imitating requests from the tax authority carry a document that leads the reader to install a legitimate remote administration tool. Accountants who use remote banking are the main target."
+  event_uk: "Масові листи, що імітують запити податкової служби, містять документ, який спонукає встановити легітимний засіб віддаленого адміністрування. Головна ціль - бухгалтери, що працюють із системами дистанційного банківського обслуговування."
+  vulnerabilities:
+  - {en: "Users can install remote administration tools themselves", uk: "Користувачі можуть самі встановлювати засоби віддаленого адміністрування"}
+  - {en: "Staff take tax-authority-themed e-mails at face value", uk: "Працівники сприймають листи «від податкової» без перевірки"}
+  objectives:
+  - {id: CO1, en: "Allow only approved remote administration tools", uk: "Дозволяти лише затверджені засоби віддаленого адміністрування", gap_en: "A user can install a remote access tool", gap_uk: "Користувач може встановити засіб віддаленого доступу", iso: [A.8.19], nist: ["CM-7(5)"], cis: ["2.5"], category: technical, csf: protect}
+  - {id: CO2, en: "Remove local administrator rights from everyday accounts", uk: "Забрати права локального адміністратора у звичайних облікових записів", gap_en: "Installing software needs no extra approval", gap_uk: "Для встановлення програм не потрібен додатковий дозвіл", iso: [A.8.2], nist: ["AC-6(5)"], cis: ["5.4"], category: technical, csf: protect}
+  - {id: CO3, en: "Alert on remote administration tools that connect to the internet", uk: "Сповіщати про засоби віддаленого адміністрування, що з'єднуються з інтернетом", gap_en: "A new remote session from outside goes unnoticed", gap_uk: "Новий віддалений сеанс ззовні лишається непоміченим", iso: [A.8.16], nist: ["SI-4"], cis: [], category: technical, csf: detect}
+  - {id: CO4, en: "Train finance staff on tax-authority-themed lures", uk: "Навчити фінансових працівників розпізнавати приманки «від податкової»", gap_en: "The lure matches the reader's daily work", gap_uk: "Приманка збігається з повсякденною роботою читача", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
+  attack: [T1566.001, T1219]
+  sectors: []
+  sources:
+  - {ref: "CERT-UA#11776", date: 2024-10, via: "SOC Prime", url: "https://socprime.com/blog/uac-0050-financially-motivated-attack-detection/"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory", uk: "Перша чернетка за повідомленням"}
+
+- id: S6
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Unauthorised payments from a compromised remote-banking workstation"
+  title_uk: "Несанкціоновані платежі зі скомпрометованого робочого місця дистанційного банкінгу"
+  actor: financial-crime
+  exploits_en: "payments that one workstation can send without a second confirmation"
+  exploits_uk: "платежі, які можна надіслати з одного робочого місця без другого підтвердження"
+  in_en: "in remote banking"
+  in_uk: "у системі дистанційного банківського обслуговування"
+  gain: money
+  gain_en: "money, through unauthorised transfers"
+  gain_uk: "гроші через несанкціоновані перекази"
+  affects: [integrity]
+  threat_action: fraud
+  system_classes: [erp-finance, end-user-devices]
+  event_en: "Having compromised the computer an accountant uses for remote banking, the attacker steals the banking credentials or uses the session directly, and sends payments. CERT-UA warns that such access is used to steal credentials and certificates and make unauthorised payments."
+  event_uk: "Скомпрометувавши комп'ютер, з якого бухгалтер працює з дистанційним банкінгом, зловмисник викрадає облікові дані або користується сеансом напряму й надсилає платежі. CERT-UA попереджає, що такий доступ використовують, щоб викрасти облікові дані й сертифікати та здійснити несанкціоновані платежі."
+  vulnerabilities:
+  - {en: "A payment can be sent from one workstation without a second confirmation", uk: "Платіж можна надіслати з одного робочого місця без другого підтвердження"}
+  - {en: "Remote banking runs on a computer also used for e-mail and the web", uk: "Дистанційний банкінг працює на комп'ютері, з якого також користуються поштою й вебом"}
+  - {en: "Signing keys stay connected to the computer", uk: "Ключі підпису постійно під'єднані до комп'ютера"}
+  objectives:
+  - {id: CO1, en: "Confirm remote-banking payments out of band or by a second person", uk: "Підтверджувати платежі в дистанційному банкінгу іншим каналом або другою особою", gap_en: "One compromised workstation is enough to pay", gap_uk: "Одного скомпрометованого робочого місця досить, щоб заплатити", iso: [A.5.3], nist: ["AC-5"], cis: [], category: process, csf: protect}
+  - {id: CO2, en: "Use a dedicated device for remote banking", uk: "Використовувати для дистанційного банкінгу окремий пристрій", gap_en: "Malware from e-mail reaches the banking session", gap_uk: "Шкідливе ПЗ з пошти дістається до банківського сеансу", iso: [A.8.1], nist: ["CM-7"], cis: [], category: technical, csf: protect}
+  - {id: CO3, en: "Keep signing keys on hardware tokens, connected only when signing", uk: "Зберігати ключі підпису на апаратних носіях і під'єднувати їх лише для підписання", gap_en: "An attacker signs with keys left connected", gap_uk: "Зловмисник підписує ключами, які лишилися під'єднаними", iso: [A.5.17], nist: ["IA-5(2)"], cis: [], category: technical, csf: protect}
+  - {id: CO4, en: "Agree payment limits and alerts on unusual payments with the bank", uk: "Погодити з банком ліміти платежів і сповіщення про незвичні платежі", gap_en: "An unusual payment goes through unchecked", gap_uk: "Незвичний платіж проходить без перевірки", iso: [A.8.16], nist: ["SI-4"], cis: [], category: process, csf: detect}
+  attack: [T1219]
+  sectors: []
+  sources:
+  - {ref: "CERT-UA#11776", date: 2024-10, via: "SOC Prime", url: "https://socprime.com/blog/uac-0050-financially-motivated-attack-detection/"}
+  - {ref: "CERT-UA, May 2024 (SmokeLoader campaigns against accountants)", date: 2024-05, via: "Security Affairs", url: "https://securityaffairs.com/163711/cyber-warfare-2/cert-ua-warns-uac-0006-massive-campaigns.html"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from two advisories", uk: "Перша чернетка за двома повідомленнями"}
+
+- id: S7
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Malware installed as \"protection software\" from an e-mail impersonating a security authority"
+  title_uk: "Шкідливе ПЗ, встановлене як «засіб захисту» з листа від імені органу кібербезпеки"
+  actor: unattributed
+  exploits_en: "staff trust in a security authority's name"
+  exploits_uk: "довіру працівників до імені органу кібербезпеки"
+  in_en: "on end-user devices"
+  in_uk: "на кінцевих пристроях користувачів"
+  gain: control
+  gain_en: "a remote access trojan the user installs themselves"
+  gain_uk: "троян віддаленого доступу, який користувач встановлює сам"
+  affects: [confidentiality, integrity]
+  threat_action: initial-access
+  system_classes: [end-user-devices]
+  event_en: "E-mails posing as the national cyber response team urge recipients to download a password-protected archive from a file-sharing service and install \"specialised protection software\". The program is a remote access trojan."
+  event_uk: "Листи від імені національної команди реагування на кіберінциденти закликають завантажити захищений паролем архів із файлообмінника й установити «спеціалізоване програмне забезпечення для захисту». Насправді це троян віддаленого доступу."
+  vulnerabilities:
+  - {en: "Staff install software sent by e-mail when it looks official", uk: "Працівники встановлюють надіслане поштою ПЗ, якщо лист має офіційний вигляд"}
+  - {en: "Executables in password-protected archives from file-sharing services reach users", uk: "Виконувані файли в захищених паролем архівах із файлообмінників доходять до користувачів"}
+  objectives:
+  - {id: CO1, en: "Install software only through IT, never from links in e-mail", uk: "Встановлювати ПЗ лише через ІТ-підрозділ, ніколи за посиланнями з листів", gap_en: "A user installs a program on an e-mail's instruction", gap_uk: "Користувач установлює програму на прохання листа", iso: [A.8.19], nist: ["CM-11"], cis: ["2.5"], category: policy, csf: protect}
+  - {id: CO2, en: "Tell staff that security authorities never send software to install", uk: "Пояснити працівникам, що органи кібербезпеки ніколи не надсилають ПЗ для встановлення", gap_en: "The authority's name lends the lure credibility", gap_uk: "Ім'я органу додає приманці переконливості", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
+  - {id: CO3, en: "Block executables and password-protected archives downloaded from file-sharing services", uk: "Блокувати виконувані файли й захищені паролем архіви, завантажені з файлообмінників", gap_en: "The payload arrives through an allowed web service", gap_uk: "Шкідливий файл надходить через дозволений вебсервіс", iso: [A.8.23], nist: ["SC-7"], cis: ["9.3"], category: technical, csf: protect}
+  - {id: CO4, en: "Detect malicious programs on endpoints", uk: "Виявляти шкідливі програми на кінцевих пристроях", gap_en: "The trojan runs undetected", gap_uk: "Троян працює непоміченим", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
+  attack: [T1566.002, T1204.002]
+  sectors: []
+  sources:
+  - {ref: "CERT-UA#21075", date: 2026-03, via: "Security Affairs", url: "https://securityaffairs.com/190287/hacking/threat-actor-uac-0255-impersonate-cert-ua-to-spread-agewheeze-malware-via-phishing.html"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory", uk: "Перша чернетка за повідомленням"}
+
+- id: S8
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Document exploiting a newly disclosed office-suite vulnerability"
+  title_uk: "Документ, що використовує щойно оприлюднену вразливість офісного пакета"
+  actor: state-espionage
+  exploits_en: "an office-suite vulnerability not yet patched"
+  exploits_uk: "ще не виправлену вразливість офісного пакета"
+  in_en: "on end-user devices"
+  in_uk: "на кінцевих пристроях користувачів"
+  gain: control
+  gain_en: "remote control of the device without needing a macro"
+  gain_uk: "віддалений контроль над пристроєм без жодного макросу"
+  affects: [confidentiality]
+  threat_action: execution-persistence
+  system_classes: [end-user-devices]
+  event_en: "Within days of the vendor disclosing an actively exploited office-suite flaw, the attacker sends state bodies documents that exploit it to install a command-and-control implant. The same documents are later seen against organisations in other countries."
+  event_uk: "Через кілька днів після того, як виробник оприлюднив вразливість офісного пакета, що вже активно використовується, зловмисник надсилає державним органам документи, які через неї встановлюють імплант для віддаленого керування. Згодом ті самі документи помічають в атаках на організації інших країн."
+  vulnerabilities:
+  - {en: "Office-suite updates for actively exploited flaws are not applied within days", uk: "Оновлення офісного пакета для вразливостей, що активно використовуються, не встановлюються за лічені дні"}
+  - {en: "Vendor mitigations are not applied while a fix is pending", uk: "Поки виправлення немає, тимчасові заходи виробника не застосовуються"}
+  - {en: "Office applications may start other programs and reach the internet", uk: "Офісні застосунки можуть запускати інші програми й звертатися до інтернету"}
+  objectives:
+  - {id: CO1, en: "Apply updates for actively exploited flaws within days", uk: "Встановлювати оновлення для вразливостей, що активно використовуються, за лічені дні", gap_en: "The document exploits a flaw a patch already fixes", gap_uk: "Документ використовує вразливість, яку вже виправляє оновлення", iso: [A.8.8], nist: ["SI-2"], cis: ["7.4"], category: technical, csf: protect}
+  - {id: CO2, en: "Apply the vendor's interim mitigation until the fix is installed", uk: "Застосовувати тимчасові заходи виробника, доки не встановлено виправлення", gap_en: "The window between disclosure and patching stays open", gap_uk: "Вікно між оприлюдненням і оновленням лишається відкритим", iso: [A.8.8], nist: ["SI-2"], cis: [], category: process, csf: protect}
+  - {id: CO3, en: "Restrict office applications from starting other programs", uk: "Обмежити офісним застосункам запуск інших програм", gap_en: "The exploit chain launches its implant", gap_uk: "Ланцюжок експлойту запускає імплант", iso: [A.8.9], nist: ["CM-7(2)"], cis: ["2.7"], category: technical, csf: protect}
+  - {id: CO4, en: "Monitor outbound connections started by office applications", uk: "Відстежувати вихідні з'єднання, які починають офісні застосунки", gap_en: "The implant's first contact goes unnoticed", gap_uk: "Перше з'єднання імпланта лишається непоміченим", iso: [A.8.16], nist: ["SI-4(4)"], cis: ["13.3"], category: technical, csf: detect}
+  attack: [T1203]
+  sectors: [O]
+  sources:
+  - {ref: "CERT-UA#19542", date: 2026-02, via: "The Register", url: "https://www.theregister.com/2026/02/02/russialinked_apt28_microsoft_office_bug"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory", uk: "Перша чернетка за повідомленням"}
+
+- id: S9
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Information stealer disguised as an app update from a government body"
+  title_uk: "Викрадач даних під виглядом оновлення застосунку від державного органу"
+  actor: unattributed
+  exploits_en: "staff running executables sent as official updates"
+  exploits_uk: "те, що працівники запускають виконувані файли, надіслані як офіційні оновлення"
+  in_en: "on end-user devices"
+  in_uk: "на кінцевих пристроях користувачів"
+  gain: information
+  gain_en: "stored passwords and data"
+  gain_uk: "збережені паролі й дані"
+  affects: [confidentiality]
+  threat_action: credential-abuse
+  system_classes: [end-user-devices]
+  event_en: "E-mails posing as central or regional authorities ask recipients to update an app widely used in civil and military systems. An attached archive, or a link to a legitimate code-hosting service, delivers a disguised executable that steals stored credentials and data."
+  event_uk: "Листи від імені центральних або обласних органів влади просять оновити застосунок, яким широко користуються в цивільних і військових системах. Вкладений архів або посилання на легітимний сервіс зберігання коду доставляє замаскований виконуваний файл, що викрадає збережені облікові дані й дані."
+  vulnerabilities:
+  - {en: "Staff run executables that arrive as updates in e-mail", uk: "Працівники запускають виконувані файли, що надходять поштою як оновлення"}
+  - {en: "Downloads from legitimate code-hosting services are trusted", uk: "Завантаженням із легітимних сервісів зберігання коду довіряють"}
+  - {en: "A stolen password alone opens accounts", uk: "Самого викраденого пароля досить, щоб увійти в обліковий запис"}
+  objectives:
+  - {id: CO1, en: "Update software only through official stores and IT", uk: "Оновлювати ПЗ лише через офіційні магазини та ІТ-підрозділ", gap_en: "A user installs an update from an e-mail", gap_uk: "Користувач встановлює оновлення з листа", iso: [A.8.19], nist: ["CM-11"], cis: ["2.5"], category: policy, csf: protect}
+  - {id: CO2, en: "Block executable files in e-mail and in archives attached to it", uk: "Блокувати виконувані файли в листах і вкладених архівах", gap_en: "The disguised executable reaches the user", gap_uk: "Замаскований виконуваний файл доходить до користувача", iso: [A.8.7], nist: ["SI-3"], cis: ["9.6"], category: technical, csf: protect}
+  - {id: CO3, en: "Require multi-factor authentication so stolen passwords alone do not work", uk: "Вимагати багатофакторну автентифікацію, щоб самих викрадених паролів було замало", gap_en: "Stolen passwords open accounts", gap_uk: "Викрадені паролі відкривають облікові записи", iso: [A.8.5], nist: ["IA-2(1)"], cis: ["6.3"], category: technical, csf: protect}
+  - {id: CO4, en: "Detect credential-stealing behaviour on endpoints", uk: "Виявляти на кінцевих пристроях дії з викрадення облікових даних", gap_en: "The stealer runs undetected", gap_uk: "Викрадач даних працює непоміченим", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
+  attack: [T1566.001, T1204.002, T1555.003]
+  sectors: []
+  sources:
+  - {ref: "CERT-UA#20032", date: 2026-02, via: "SOC Prime", url: "https://socprime.com/blog/uac-0252-attacks-using-shadowsniff-salatstealer/"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory", uk: "Перша чернетка за повідомленням"}
+
+- id: S10
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Humanitarian-aid lure leading to theft of browser and messenger data"
+  title_uk: "Приманка про гуманітарну допомогу, що веде до викрадення даних браузера й месенджера"
+  actor: unattributed
+  exploits_en: "shortcut files and remote HTML applications that run unchecked"
+  exploits_uk: "ярлики й віддалені HTML-застосунки, що запускаються без перевірки"
+  in_en: "on end-user devices"
+  in_uk: "на кінцевих пристроях користувачів"
+  gain: information
+  gain_en: "credentials and messages from browsers and messengers"
+  gain_uk: "облікові дані й повідомлення з браузерів і месенджерів"
+  affects: [confidentiality]
+  threat_action: data-theft
+  system_classes: [end-user-devices, email-collaboration]
+  event_en: "An e-mail offering humanitarian aid links to a compromised legitimate site or a convincing fake one. The download is a shortcut that runs a remote HTML application, shows a decoy form and starts a loader through a scheduled task. The attacker then steals browser and messenger data and moves to other computers."
+  event_uk: "Лист із пропозицією гуманітарної допомоги веде на зламаний легітимний або переконливий підроблений сайт. Завантажений ярлик запускає віддалений HTML-застосунок, показує форму-приманку й через заплановане завдання запускає завантажувач. Далі зловмисник викрадає дані браузерів і месенджерів і переходить на інші комп'ютери."
+  vulnerabilities:
+  - {en: "Shortcut files and HTML applications from the internet can run", uk: "Ярлики й HTML-застосунки з інтернету можуть запускатися"}
+  - {en: "Passwords and sessions are stored in browsers and messenger apps", uk: "Паролі й сеанси зберігаються в браузерах і месенджерах"}
+  - {en: "Workstations can reach each other and tunnelling tools go unnoticed", uk: "Робочі станції можуть звертатися одна до одної, а засоби тунелювання лишаються непоміченими"}
+  objectives:
+  - {id: CO1, en: "Block shortcut files and HTML applications from the internet", uk: "Блокувати ярлики й HTML-застосунки, отримані з інтернету", gap_en: "The download chain runs on a click", gap_uk: "Ланцюжок завантаження запускається одним кліком", iso: [A.8.9], nist: ["CM-7(2)"], cis: ["2.7"], category: technical, csf: protect}
+  - {id: CO2, en: "Train staff on aid-themed and other topical lures", uk: "Навчити працівників розпізнавати приманки про допомогу та інші актуальні теми", gap_en: "The lure plays on the recipient's work", gap_uk: "Приманка грає на роботі одержувача", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
+  - {id: CO3, en: "Keep passwords in a managed password store, not in browsers", uk: "Зберігати паролі в керованому сховищі паролів, а не в браузерах", gap_en: "Browser-stored passwords are easy to take", gap_uk: "Паролі, збережені в браузері, легко забрати", iso: [A.5.17], nist: ["IA-5"], cis: [], category: technical, csf: protect}
+  - {id: CO4, en: "Restrict traffic between workstations and alert on tunnelling tools", uk: "Обмежити трафік між робочими станціями й сповіщати про засоби тунелювання", gap_en: "The attacker moves to other computers unnoticed", gap_uk: "Зловмисник непомітно переходить на інші комп'ютери", iso: [A.8.22, A.8.16], nist: ["SC-7", "SI-4"], cis: ["12.2", "13.3"], category: technical, csf: detect}
+  attack: [T1204.001, T1218.005, T1053.005, T1555.003]
+  sectors: [Q, O]
+  sources:
+  - {ref: "CERT-UA, April 2026 (attacks on clinics and local authorities)", date: 2026-04, via: "The Hacker News", url: "https://thehackernews.com/2026/04/uac-0247-targets-ukrainian-clinics-and.html"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the advisory", uk: "Перша чернетка за повідомленням"}
+
+- id: S11
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Supplier software or support access used to reach utility control systems"
+  title_uk: "Програмне забезпечення чи доступ постачальника як шлях до систем керування комунальних підприємств"
+  actor: state-sabotage
+  exploits_en: "a supplier's software and remote support access trusted without checks"
+  exploits_uk: "програмне забезпечення й віддалений доступ постачальника, яким довіряють без перевірки"
+  in_en: "in process automation systems"
+  in_uk: "у системах автоматизації технологічних процесів"
+  gain: disruption
+  gain_en: "the ability to stop energy, water or heat supply"
+  gain_uk: "змогу зупинити постачання енергії, води чи тепла"
+  affects: [availability, integrity]
+  threat_action: disruption
+  system_classes: [core-business, remote-management]
+  event_en: "Through compromised suppliers, whose software carried backdoors or vulnerabilities or whose staff had remote support access, the attacker reaches the information and control systems of energy, water and heating companies and plants tools to disrupt them, apparently timed to support physical strikes."
+  event_uk: "Через скомпрометованих постачальників, чиє програмне забезпечення містило бекдори чи вразливості або чиї працівники мали віддалений доступ для супроводу, зловмисник дістається до інформаційних і керувальних систем підприємств енерго-, водо- й теплопостачання та закладає засоби для порушення їхньої роботи, імовірно приурочені до фізичних ударів."
+  vulnerabilities:
+  - {en: "Supplier software is installed without verification", uk: "ПЗ постачальника встановлюють без перевірки"}
+  - {en: "Suppliers keep standing remote access to production systems", uk: "Постачальники мають постійний віддалений доступ до виробничих систем"}
+  - {en: "Process automation networks are reachable from office networks", uk: "Мережі автоматизації процесів досяжні з офісних мереж"}
+  objectives:
+  - {id: CO1, en: "Give suppliers remote access only on request, time-limited and monitored", uk: "Надавати постачальникам віддалений доступ лише на запит, на обмежений час і під наглядом", gap_en: "Supplier access is always open", gap_uk: "Доступ постачальника відкритий завжди", iso: [A.5.21, A.8.2], nist: ["AC-17", "SA-9"], cis: [], category: process, csf: protect}
+  - {id: CO2, en: "Check supplier software and updates before installing them", uk: "Перевіряти ПЗ й оновлення постачальника перед встановленням", gap_en: "Backdoored software is installed as delivered", gap_uk: "ПЗ з бекдором встановлюють як є", iso: [A.5.21, A.8.19], nist: ["SR-3"], cis: [], category: process, csf: protect}
+  - {id: CO3, en: "Separate process automation networks from office networks and the internet", uk: "Відокремити мережі автоматизації процесів від офісних мереж та інтернету", gap_en: "Access to the office network reaches control systems", gap_uk: "Доступ до офісної мережі веде до систем керування", iso: [A.8.22], nist: ["SC-7"], cis: ["12.2"], category: technical, csf: protect}
+  - {id: CO4, en: "Monitor control systems for unauthorised changes and new software", uk: "Відстежувати несанкціоновані зміни й нове ПЗ в системах керування", gap_en: "Planted tools go unnoticed", gap_uk: "Закладені засоби лишаються непоміченими", iso: [A.8.16], nist: ["SI-4", "CM-3"], cis: [], category: technical, csf: detect}
+  - {id: CO5, en: "Keep offline backups and manual operating procedures for core processes", uk: "Мати резервні копії поза мережею та ручні процедури роботи для основних процесів", gap_en: "Disruption cannot be recovered quickly", gap_uk: "Після порушення роботи не вдається швидко відновитися", iso: [A.8.13, A.5.30], nist: ["CP-9", "CP-10"], cis: ["11.4"], category: process, csf: recover}
+  attack: [T1195.002, T1199]
+  sectors: [D, E]
+  sources:
+  - {ref: "CERT-UA, April 2024 (planned sabotage of about 20 energy, water and heating companies)", date: 2024-04, via: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/russian-sandworm-hackers-targeted-20-critical-orgs-in-ukraine/"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the report", uk: "Перша чернетка за звітом"}
+
+- id: S12
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Wiper pushed to every computer through group policy"
+  title_uk: "Програма-знищувач, розіслана на всі комп'ютери через групову політику"
+  actor: state-sabotage
+  exploits_en: "control of the directory and its group policy"
+  exploits_uk: "контроль над каталогом і його груповою політикою"
+  in_en: "in identity and access systems"
+  in_uk: "у системах ідентифікації та доступу"
+  gain: disruption
+  gain_en: "the power to make computers across the organisation inoperable"
+  gain_uk: "змогу вивести з ладу комп'ютери по всій організації"
+  affects: [availability, integrity]
+  threat_action: disruption
+  system_classes: [identity-access, end-user-devices]
+  event_en: "Having controlled the network for weeks, the attacker adds a group policy that copies a wiper from a domain controller to computers and schedules it to run. The wiper erases data and partition information, leaving machines unrecoverable, and is timed to hinder recovery from a wider attack."
+  event_uk: "Тижнями контролюючи мережу, зловмисник додає групову політику, яка копіює програму-знищувач із контролера домену на комп'ютери й планує її запуск. Знищувач стирає дані й інформацію про розділи, після чого машини неможливо відновити, а час запуску обрано, щоб завадити відновленню після ширшої атаки."
+  vulnerabilities:
+  - {en: "Domain administrator accounts are reachable from ordinary workstations", uk: "Облікові записи адміністраторів домену доступні зі звичайних робочих станцій"}
+  - {en: "Changes to group policy and new scheduled tasks raise no alert", uk: "Зміни групової політики й нові заплановані завдання не викликають сповіщень"}
+  - {en: "There are no offline backups or a tested plan to rebuild the directory", uk: "Немає резервних копій поза мережею чи перевіреного плану відновлення каталогу"}
+  objectives:
+  - {id: CO1, en: "Separate and protect domain administrator accounts", uk: "Відокремити й захистити облікові записи адміністраторів домену", gap_en: "Control of the directory is within the attacker's reach", gap_uk: "Контроль над каталогом досяжний для зловмисника", iso: [A.8.2], nist: ["AC-6(5)"], cis: ["5.4"], category: technical, csf: protect}
+  - {id: CO2, en: "Alert on changes to group policy and on tasks pushed from domain controllers", uk: "Сповіщати про зміни групової політики та завдання, розіслані з контролерів домену", gap_en: "The destructive policy goes out unnoticed", gap_uk: "Руйнівна політика поширюється непомітно", iso: [A.8.15, A.8.16], nist: ["AU-12", "SI-4"], cis: ["8.2"], category: technical, csf: detect}
+  - {id: CO3, en: "Keep offline, tested backups and a plan to rebuild the directory", uk: "Мати перевірені резервні копії поза мережею та план відновлення каталогу", gap_en: "Wiped systems cannot be restored", gap_uk: "Стерті системи неможливо відновити", iso: [A.8.13, A.5.30], nist: ["CP-9", "CP-10"], cis: ["11.4"], category: process, csf: recover}
+  - {id: CO4, en: "Detect destructive programs on endpoints", uk: "Виявляти руйнівні програми на кінцевих пристроях", gap_en: "The wiper runs unchecked", gap_uk: "Знищувач працює без перешкод", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
+  attack: [T1484.001, T1561]
+  sectors: [D]
+  sources:
+  - {ref: "CERT-UA, April 2022 (attack on an energy company)", date: 2022-04, via: "ESET WeLiveSecurity", url: "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the report", uk: "Перша чернетка за звітом"}
+
+- id: S13
+  version: 1
+  added: 2026-12-01
+  changed: 2026-12-01
+  title_en: "Malicious control commands scheduled to switch off electrical substations"
+  title_uk: "Шкідливі керувальні команди, заплановані для вимкнення електропідстанцій"
+  actor: state-sabotage
+  exploits_en: "control traffic that any host on the network may send"
+  exploits_uk: "керувальний трафік, який може надсилати будь-який вузол мережі"
+  in_en: "in power grid control systems"
+  in_uk: "у системах керування електромережею"
+  gain: disruption
+  gain_en: "the ability to cut power to a region"
+  gain_uk: "змогу знеструмити регіон"
+  affects: [availability]
+  threat_action: disruption
+  system_classes: [core-business]
+  event_en: "An attacker already inside an energy company plants a program built with the parameters of specific high-voltage substations and schedules it to send commands that switch them off, followed by wipers to slow recovery. The attack was prevented before it ran."
+  event_uk: "Зловмисник, який уже має доступ до мережі енергокомпанії, закладає програму з параметрами конкретних високовольтних підстанцій і планує надсилання команд на їхнє вимкнення, а слідом - знищувачі, щоб уповільнити відновлення. Атаку зупинили до виконання."
+  vulnerabilities:
+  - {en: "Control commands are accepted from any host that reaches the substation network", uk: "Керувальні команди приймаються від будь-якого вузла, що дістається до мережі підстанцій"}
+  - {en: "Unexpected control commands and new programs on control hosts raise no alert", uk: "Неочікувані керувальні команди й нові програми на керувальних вузлах не викликають сповіщень"}
+  objectives:
+  - {id: CO1, en: "Allow control commands only from approved control hosts", uk: "Дозволяти керувальні команди лише із затверджених керувальних вузлів", gap_en: "Any compromised host can command substations", gap_uk: "Будь-який скомпрометований вузол може керувати підстанціями", iso: [A.8.20, A.8.22], nist: ["SC-7", "AC-4"], cis: [], category: technical, csf: protect}
+  - {id: CO2, en: "Monitor industrial networks for unexpected control commands", uk: "Відстежувати в промислових мережах неочікувані керувальні команди", gap_en: "Malicious commands go unnoticed", gap_uk: "Шкідливі команди лишаються непоміченими", iso: [A.8.16], nist: ["SI-4"], cis: [], category: technical, csf: detect}
+  - {id: CO3, en: "Keep procedures and staff ready to restore supply manually", uk: "Мати процедури й людей, готових відновити постачання вручну", gap_en: "Supply stays off while systems are rebuilt", gap_uk: "Постачання не відновлюється, доки системи відбудовують", iso: [A.5.30], nist: ["CP-2", "CP-10"], cis: [], category: process, csf: recover}
+  attack: []
+  sectors: [D]
+  sources:
+  - {ref: "CERT-UA, April 2022 (attack on an energy company)", date: 2022-04, via: "ESET WeLiveSecurity", url: "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/"}
+  history:
+  - {version: 1, date: 2026-12-01, en: "First draft from the report", uk: "Перша чернетка за звітом"}
+
+# Intrusion set profiles: the only place where groups are named, with the attribution the source gives
+profiles:
+- id: UAC-0063
+  confidence_en: "linked by CERT-UA with medium confidence to APT28"
+  confidence_uk: "CERT-UA із середнім ступенем упевненості пов'язує з APT28"
+  scenarios: [S1, S2, S3, S4]
+- id: UAC-0050
+  confidence_en: "financially motivated; CERT-UA attribution"
+  confidence_uk: "фінансово вмотивоване; атрибуція CERT-UA"
+  scenarios: [S5, S6]
+- id: UAC-0006
+  confidence_en: "financially motivated; CERT-UA attribution"
+  confidence_uk: "фінансово вмотивоване; атрибуція CERT-UA"
+  scenarios: [S6]
+- id: UAC-0001
+  confidence_en: "APT28; CERT-UA attribution"
+  confidence_uk: "APT28; атрибуція CERT-UA"
+  scenarios: [S8]
+- id: UAC-0255
+  confidence_en: "CERT-UA attribution; origin unclear"
+  confidence_uk: "атрибуція CERT-UA; походження не встановлено"
+  scenarios: [S7]
+- id: UAC-0252
+  confidence_en: "CERT-UA attribution; origin unclear"
+  confidence_uk: "атрибуція CERT-UA; походження не встановлено"
+  scenarios: [S9]
+- id: UAC-0247
+  confidence_en: "CERT-UA attribution, later linked to UAC-0244; origin unclear"
+  confidence_uk: "атрибуція CERT-UA, згодом пов'язана з UAC-0244; походження не встановлено"
+  scenarios: [S10]
+- id: Sandworm (UAC-0002, UAC-0133)
+  confidence_en: "CERT-UA attribution"
+  confidence_uk: "атрибуція CERT-UA"
+  scenarios: [S11, S12, S13]
+
+# Attack paths: an objective and a plain sequence of scenarios
+paths:
+- id: P1
+  profile: UAC-0063
+  objective: information
+  steps_en: "initial access (S1 then S3, or S2), then remote control (S4)"
+  steps_uk: "початковий доступ (S1, потім S3, або S2), далі віддалене керування (S4)"
+  note_en: "S4 lies on both routes: restricting and monitoring outbound traffic breaks the path whichever way the attacker comes in."
+  note_uk: "S4 є на обох маршрутах: обмеження й моніторинг вихідного трафіку перериває шлях, хоч би як зловмисник зайшов."
+- id: P2
+  profile: UAC-0050
+  objective: money
+  steps_en: "remote control of the accountant's workstation (S5), then payments (S6)"
+  steps_uk: "віддалений контроль над робочим місцем бухгалтера (S5), далі платежі (S6)"
+  note_en: "A second confirmation of payments (S6) stops the loss even when the workstation is already lost."
+  note_uk: "Друге підтвердження платежів (S6) зупиняє втрати, навіть коли робоче місце вже скомпрометовано."
+- id: P3
+  profile: Sandworm (UAC-0002, UAC-0133)
+  objective: disruption
+  steps_en: "earlier access to the network (not described), then substation commands (S13) and a wiper across the domain (S12)"
+  steps_uk: "попередній доступ до мережі (не описано), далі команди підстанціям (S13) і знищувач по всьому домену (S12)"
+  note_en: "Recovery objectives (S12 CO3, S13 CO3) limit the outage even if the attack runs."
+  note_uk: "Заходи з відновлення (S12 CO3, S13 CO3) обмежують наслідки, навіть якщо атака відбулася."
