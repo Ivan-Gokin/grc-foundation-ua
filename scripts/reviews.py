@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mapdata  # noqa: E402
+import scenarios  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -39,6 +40,7 @@ OUTCOME = re.compile(r"^(|accepted|rejected|superseded:[A-Z][A-Za-z0-9-]*)$")  #
 VERSION = re.compile(r"^data-(\d{4})\.(\d{2})\.(\d{2})$")
 LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")  # GitHub login rules
 NONE = "—"  # a link that says «no matching control»
+SCENARIO, SCENARIO_SRC = "scenario", "risk-scenarios"  # risk scenarios (work in progress) in the same log
 
 # order of the inbox sections: what needs the maintainer first
 STATES = [
@@ -72,8 +74,28 @@ def load_dataset():
     controls = {f["id"]: {c["id"]: c for c in read_csv(DATA / f["controls_file"])} for f in frameworks}
     sources = {s["id"]: s for s in read_csv(DATA / "sources.csv")}
     meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
-    return {"links": links, "provisions": {p["id"]: p for p in provisions}, "controls": controls,
-            "sources": sources, "frameworks": {f["id"] for f in frameworks}, "version": meta.get("version", "")}
+    ds = {"links": links, "provisions": {p["id"]: p for p in provisions}, "controls": controls,
+          "sources": sources, "frameworks": {f["id"] for f in frameworks}, "version": meta.get("version", "")}
+    add_scenarios(ds)
+    return ds
+
+
+def add_scenarios(ds):
+    """Risk scenarios (work in progress) are reviewed in the same log: provision_id scenario:S1, framework
+    scenario, control statement or a control objective (CO1, ...). A proposed rewording goes in the comment."""
+    d = scenarios.load()
+    ds["frameworks"].add(SCENARIO)
+    ds["sources"][SCENARIO_SRC] = {"id": SCENARIO_SRC, "short_ref_en": "Risk scenarios", "short_ref_uk": "Сценарії ризиків"}
+    ctl = ds["controls"].setdefault(SCENARIO, {"statement": {"name_en": "Scenario statement", "name_uk": "Формулювання сценарію"}})
+    for sc in d.get("scenarios") or []:
+        pid = f"{SCENARIO}:{sc['id']}"
+        ds["provisions"][pid] = {"id": pid, "source_id": SCENARIO_SRC, "ref_en": f"{sc['id']} {sc['title_en']}",
+                                 "ref_uk": f"{sc['id']} {sc['title_uk']}"}
+        changed = str(sc.get("changed", ""))
+        ds["links"][(pid, SCENARIO, "statement")] = {"date": changed, "review_status": "ai_draft"}
+        for o in sc.get("objectives") or []:
+            ctl.setdefault(o["id"], {"name_en": "Control objective", "name_uk": "Ціль контролю"})
+            ds["links"][(pid, SCENARIO, o["id"])] = {"date": changed, "review_status": "ai_draft"}
 
 
 def load_reviews(files, ds, author=None):
@@ -122,6 +144,11 @@ def load_reviews(files, ds, author=None):
                 errors.append(f"{where}: «outcome» is filled in by the maintainer, leave it empty")
             if r["framework"] and r["framework"] not in ds["frameworks"]:
                 errors.append(f"{where}: unknown framework «{r['framework']}»")
+            if r["framework"] == SCENARIO:
+                if r["proposed_control"]:
+                    errors.append(f"{where}: for a risk scenario put the proposed wording in «comment», leave «proposed_control» empty")
+                if author and r["provision_id"] and (r["provision_id"], SCENARIO, r["control"]) not in ds["links"]:
+                    errors.append(f"{where}: risk scenario part «{r['provision_id']} {r['control']}» does not exist")
             fw_controls = ds["controls"].get(r["framework"], {})
             for c in ("control", "proposed_control"):
                 if r[c] and r[c] != NONE and fw_controls and r[c] not in fw_controls:

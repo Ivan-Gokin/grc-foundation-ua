@@ -45,6 +45,15 @@ jobs:
           added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'reviews/*.csv')
           if [ -n "$added" ]; then python3 scripts/reviews.py check --author "$AUTHOR" $added; fi
           python3 scripts/reviews.py check
+      # Proposed risk scenarios: a new file in scenarios/proposals/ must be signed by the pull request author.
+      - name: Check proposed risk scenarios (scenarios/proposals/*.json)
+        if: github.event_name == 'pull_request'
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'scenarios/proposals/*.json')
+          if [ -n "$added" ]; then python3 scripts/scenarios.py proposals --author "$AUTHOR" $added; fi
       - name: Build the site into _site/ (also writes mappings/*.csv)
         run: python3 scripts/build.py
       # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.

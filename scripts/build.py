@@ -30,6 +30,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 import export_ciso_assistant
 import mapdata
 import reviews
+import scenarios
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -410,7 +411,15 @@ def main():
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(OUT / "data" / "ciso-assistant" / f, f)
-    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources")
+    # risk scenarios (work in progress): site JSON, Atom feeds, a static MISP feed and a CISO Assistant library
+    sc = scenarios.load()
+    sc_err, _ = scenarios.check(sc)
+    if sc_err:
+        raise SystemExit("data/risk-scenarios.yaml has errors, run scripts/validate.py:\n" + "\n".join(sc_err[:20]))
+    sc_files = scenarios.export(OUT, sc, meta["site_url"])
+    with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
+        z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
+    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources, {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files)")
 
 
 if __name__ == "__main__":

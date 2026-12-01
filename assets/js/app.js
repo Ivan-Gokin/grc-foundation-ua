@@ -38,7 +38,7 @@
     });
   }
   if (DARK && DARK.addEventListener) DARK.addEventListener("change", themeButton);
-  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox"];
+  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "scenarios"];
   const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
   const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview"];
   // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
@@ -202,6 +202,12 @@
       if (ORG_FWS.includes(p.get("fw"))) RV.fw = p.get("fw");
     }
     if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
+    if (S.view === "scenarios") {
+      S.sid = p.get("id") || "";
+      S.stab = SC_TABS.includes(p.get("tab")) ? p.get("tab") : "library";
+      S.scClass = p.get("cls") || "";
+      S.scGain = p.get("gain") || "";
+    }
     return true;
   }
   function writeHash() {
@@ -229,6 +235,15 @@
     if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
     if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }
     if (S.view === "inbox") p.delete("s");
+    if (S.view === "scenarios") {
+      p.delete("s");
+      if (S.sid) p.set("id", S.sid);
+      else {
+        if (S.stab && S.stab !== "library") p.set("tab", S.stab);
+        if (S.stab === "library" && S.scClass) p.set("cls", S.scClass);
+        if (S.stab === "library" && S.scGain) p.set("gain", S.scGain);
+      }
+    }
     if (S.view === "mapping" && S.mid) { p.delete("s"); p.set("id", S.mid.id); p.set("fw", S.mid.fw); p.set("c", S.mid.c); }
     const next = `#/${S.view}?${p.toString().replace(/%2C/g, ",")}`; // plain commas: s=finance,personal-data
     if (location.hash !== next) history.replaceState(null, "", next);
@@ -435,8 +450,9 @@
     const sub = ([v, k]) => `<li><a href="#/${v}"${cur(S.view === v)}>${esc(t(k))}</a></li>`;
     // Intro, the baseline wizard, the register to explore freely, and the help chapters; Methodology is also in the footer
     const nav = link(["home", "navIntro"]) + link(["craft", "navCraft"])
-      + menu("explore-menu", t("navExplore"), S.view === "sources" || S.view === "controls", `<ul>${[["sources", "navSources"], ["controls", "navControls"]].map(sub).join("")}
-          <li><a href="#/sources?mode=map"${cur(S.view === "sources" && S.mode === "map")}>${esc(t("navMap"))}</a></li></ul>`)
+      + menu("explore-menu", t("navExplore"), ["sources", "controls", "scenarios"].includes(S.view), `<ul>${[["sources", "navSources"], ["controls", "navControls"]].map(sub).join("")}
+          <li><a href="#/sources?mode=map"${cur(S.view === "sources" && S.mode === "map")}>${esc(t("navMap"))}</a></li>
+          <li><a href="#/scenarios"${cur(S.view === "scenarios")}>${esc(t("navScenarios"))} <span class="badge sc-wip-badge">${esc(t("scWip"))}</span></a></li></ul>`)
       + menu("help-menu", t("navHelp"), ["guide", "articles", "method", "about"].includes(S.view), guideLinks(false))
       + link(["contribute", "navContribute"]);
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
@@ -507,7 +523,7 @@
   function render() {
     renderShell();
     writeHash();
-    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, inbox: renderInbox })[S.view]();
+    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, inbox: renderInbox, scenarios: renderScenarios })[S.view]();
     if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   }
 
@@ -2377,6 +2393,7 @@
     let closed = 0;
     const reviewers = new Set();
     Object.entries(D.revByLink || {}).forEach(([k, per]) => {
+      if (k.split("|")[1] === SC_FW) return; // risk scenario verdicts are shown on the scenario pages
       const all = Object.values(per);
       all.forEach((r) => reviewers.add((r.reviewer || "").toLowerCase()));
       closed += all.filter((r) => r.outcome).length;
@@ -2665,6 +2682,396 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     download(name, new Blob([out instanceof ArrayBuffer || ArrayBuffer.isView(out) ? out : new Uint8Array(out)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
   }
   const stamp = () => `${S.fw}${S.sectors.length ? "_" + S.sectors.join("-") : ""}_${new Date().toISOString().slice(0, 10)}`;
+
+  // ------------------------------------------------------------------ risk scenarios (work in progress)
+  // data/risk-scenarios.json (built from data/risk-scenarios.yaml): who exploits which weakness, in which kind of
+  // system, to gain what, and the control objectives that would have prevented or detected it. Likelihood, impact and
+  // applicability stay with the reader. Loaded on the first visit to #/scenarios only.
+  const SC_TABS = ["library", "subscribe", "ciso", "propose"];
+  const SC_FW = "scenario"; // reviews/*.csv: provision_id scenario:S1, framework scenario, control statement or CO1...
+  const SC = (() => { try { return JSON.parse(store.get("grc-scenarios") || "{}") || {}; } catch (e) { return {}; } })();
+  SC.v = SC.v || {}; SC.pick = SC.pick || null; SC.p = SC.p || {};
+  const saveSC = () => store.set("grc-scenarios", JSON.stringify(SC));
+  let scData = null, scLoading = null;
+  function loadScenarios() {
+    if (!scLoading) scLoading = fetch("data/risk-scenarios.json", { cache: "no-cache" })
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then((d) => { scData = d; d.byId = Object.fromEntries(d.scenarios.map((s) => [s.id, s])); return d; })
+      .catch((e) => { scLoading = null; throw e; });
+    return scLoading;
+  }
+  const scHref = (o = {}) => {
+    const p = new URLSearchParams({ lang: S.lang });
+    Object.entries(o).forEach(([k, v]) => { if (v) p.set(k, v); });
+    return `#/scenarios?${p}`;
+  };
+  const scList = (name, key) => (scData.lists[name][key] || {})[S.lang] || key;
+  const siteBase = () => location.origin + location.pathname.replace(/[^/]*$/, "");
+  // the version a reviewer saw: the scenario's own date (the data version of the acts says nothing about it)
+  const scVersion = (s) => `data-${s.changed.replace(/-/g, ".")}`;
+  // review state of one part of a scenario, as for mappings: two confirmations make it reviewed, an open
+  // «wrong» or «unsure» puts it under discussion; a verdict given before the scenario last changed does not count
+  function scState(s, part) {
+    const all = Object.values((D.revByLink || {})[linkKey(`${SC_FW}:${s.id}`, SC_FW, part)] || {});
+    const live = all.filter((r) => !/^(rejected|superseded)/.test(r.outcome || "") && !(!r.outcome && s.changed > verDate(r.data_version)));
+    const yes = live.filter((r) => r.verdict === "correct").length;
+    const against = live.filter((r) => !r.outcome && r.verdict !== "correct").length;
+    return { state: against ? "disputed" : yes >= 2 ? "reviewed" : yes ? "checked" : "", all };
+  }
+  const scBadge = (st) => `<span class="badge ${st ? "rs-" + st : "sc-ai"}">${esc(st ? t("rs_" + st) : t("scAiDraft"))}</span>`;
+  function scWip() {
+    return `<p class="sc-wip" role="note"><span class="badge sc-wip-badge">${esc(t("scWip"))}</span> ${esc(scData ? scData.meta["note_" + S.lang] || scData.meta.note_uk : t("scWipNote"))}</p>`;
+  }
+  function scTabs() {
+    return `<nav class="sc-tabs" aria-label="${esc(t("scTitle"))}">${SC_TABS.map((tab) =>
+      `<a href="${scHref({ tab: tab === "library" ? "" : tab })}"${S.stab === tab && !S.sid ? ' aria-current="page"' : ""}>${esc(t("scTab_" + tab))}</a>`).join("")}</nav>`;
+  }
+
+  function renderScenarios() {
+    setTitle(t("scTitle"));
+    if (!scData) {
+      app.innerHTML = `<article class="page review scenarios"><h1>${esc(t("scTitle"))}</h1>${scWip()}<p class="muted">${esc(t("loading"))}</p></article>`;
+      loadScenarios().then(() => { if (S.view === "scenarios") renderScenarios(); })
+        .catch((e) => { app.innerHTML = `<article class="page"><h1>${esc(t("scTitle"))}</h1><p class="notice">${esc(t("scLoadErr"))} ${esc(e.message)}</p></article>`; });
+      return;
+    }
+    const s = S.sid && scData.byId[S.sid];
+    const body = s ? scenarioHtml(s) : S.sid ? `<p class="notice">${esc(fmt(t("scUnknown"), S.sid))}</p>`
+      : { library: scLibraryHtml, subscribe: scSubscribeHtml, ciso: scCisoHtml, propose: scProposeHtml }[S.stab]();
+    app.innerHTML = `<article class="page review scenarios">${s ? "" : `<h1>${esc(t("scTitle"))} <span class="badge sc-wip-badge">${esc(t("scWip"))}</span></h1>`}
+      ${scWip()}${scTabs()}${body}</article>`;
+    if (s) { setTitle(`${s.id} ${s["title_" + S.lang]}`); bindScenarioReview(s); }
+    else if (S.stab === "library") bindScLibrary();
+    else if (S.stab === "ciso") bindScCiso();
+    else if (S.stab === "propose") bindScPropose();
+    focusHeading();
+  }
+
+  function scFiltered() {
+    const q = (S.scq || "").toLowerCase().trim();
+    return scData.scenarios.filter((s) => (!S.scClass || s.system_classes.includes(S.scClass)) && (!S.scGain || s.gain === S.scGain)
+      && (!q || [s.id, s.title_en, s.title_uk, s.statement_en, s.statement_uk, s.event_en, s.event_uk].join(" ").toLowerCase().includes(q)));
+  }
+  function scClassOptions(sel, withCount) {
+    const groups = {};
+    Object.entries(scData.lists.system_classes).forEach(([k, v]) => (groups[v.group] = groups[v.group] || []).push([k, v]));
+    return Object.entries(groups).map(([g, items]) => `<optgroup label="${esc(t("scGroup_" + g))}">${items.map(([k, v]) => {
+      const n = scData.scenarios.filter((s) => s.system_classes.includes(k)).length;
+      return `<option value="${esc(k)}"${sel === k ? " selected" : ""}>${esc(v[S.lang])}${withCount ? ` (${n})` : ""}</option>`;
+    }).join("")}</optgroup>`).join("");
+  }
+  function scCard(s) {
+    const st = scState(s, "statement").state;
+    return `<li class="sc-card"><h2><a href="${scHref({ id: s.id })}"><span class="mp-id">${esc(s.id)}</span> ${esc(s["title_" + S.lang])}</a></h2>
+      <p class="sc-stmt">${esc(s["statement_" + S.lang])}</p>
+      <p class="sc-meta"><span class="sc-gain sc-gain-${esc(s.gain)}">${esc(scList("gains", s.gain))}</span>
+        ${s.system_classes.map((c) => `<a class="sc-chip" href="${scHref({ cls: c })}">${esc(scList("system_classes", c))}</a>`).join("")}
+        <span class="muted">${esc(fmt(t("scObjCount"), s.objectives.length))} · v${s.version} · ${esc(s.changed)}</span> ${scBadge(st)}</p></li>`;
+  }
+  function scLibraryHtml() {
+    const list = scFiltered();
+    const gains = Object.keys(scData.lists.gains);
+    const paths = (scData.paths || []).map((p) => `<li><b>${esc(p.profile)}</b> → ${esc(scList("gains", p.objective))}: ${scLinkIds(p["steps_" + S.lang])}<br><span class="hint">${esc(p["note_" + S.lang])}</span></li>`).join("");
+    return `<p class="lead">${esc(t("scLead"))}</p>
+      <p class="sc-formula">${esc(t("scFormula"))}</p>
+      <div class="sc-filters">
+        <label class="field"><span>${esc(t("scClass"))}</span><select id="sc-class"><option value="">${esc(fmt(t("scAllClasses"), scData.scenarios.length))}</option>${scClassOptions(S.scClass, true)}</select></label>
+        <div class="field"><span>${esc(t("scGain"))}</span><div class="sc-pills" role="group">${["", ...gains].map((g) =>
+          `<button type="button" class="rv-pill" data-gain="${esc(g)}" aria-pressed="${(S.scGain || "") === g}">${esc(g ? scList("gains", g) : t("scAny"))}</button>`).join("")}</div></div>
+        <label class="field"><span>${esc(t("search"))}</span><input id="sc-q" type="search" value="${esc(S.scq || "")}"></label>
+      </div>
+      <p class="hint" role="status">${esc(fmt(t("scShown"), list.length, scData.scenarios.length))}
+        ${S.scClass ? ` · <a href="${esc(siteBase())}feeds/scenarios/${S.lang}/${esc(S.scClass)}.xml">${esc(fmt(t("scFeedFor"), scList("system_classes", S.scClass)))}</a>` : ""}</p>
+      <ul class="sc-list">${list.map(scCard).join("") || `<li class="empty">${esc(t("scNone"))}</li>`}</ul>
+      ${paths ? `<h2>${esc(t("scPathsH"))}</h2><p class="hint">${esc(t("scPathsHint"))}</p><ul class="sc-paths">${paths}</ul>` : ""}`;
+  }
+  const scLinkIds = (text) => esc(text).replace(/\bS(\d+)\b/g, (m) => (scData.byId[m] ? `<a href="${scHref({ id: m })}">${m}</a>` : m));
+  function bindScLibrary() {
+    const cls = app.querySelector("#sc-class"), q = app.querySelector("#sc-q");
+    cls.onchange = () => { S.scClass = cls.value; render(); };
+    app.querySelectorAll("button[data-gain]").forEach((b) => { b.onclick = () => { S.scGain = b.dataset.gain; render(); }; });
+    let timer;
+    q.oninput = () => { clearTimeout(timer); timer = setTimeout(() => { S.scq = q.value; const pos = q.selectionStart; render(); const n = app.querySelector("#sc-q"); n.focus(); n.setSelectionRange(pos, pos); }, 250); };
+  }
+
+  // one scenario: the statement taken apart, how it unfolded, the weaknesses, the objectives with their crosswalks,
+  // where it was seen, sources and history, and a review form signed with a GitHub login
+  function scenarioHtml(s) {
+    const lang = S.lang, iso = D.controlById ? D.controlById["iso27001-2022"] || {} : {};
+    const parts = [["scWho", scList("actors", s.actor)], ["scExploits", s["exploits_" + lang]], ["scWhere", s["in_" + lang]],
+      ["scToGain", `${s["gain_" + lang]} (${scList("gains", s.gain)})`], ["scAffects", s.affects.map((a) => scList("affects", a)).join(", ")]];
+    const isoCell = (ids) => ids.map((c) => `<span class="sc-iso" title="${esc(iso[c] ? L(iso[c], "name") : "")}"><a href="#/controls?lang=${lang}&fw=iso27001-2022&q=${encodeURIComponent(c)}">${esc(c)}</a>${iso[c] ? ` <span class="muted">${esc(L(iso[c], "name"))}</span>` : ""}</span>`).join("<br>");
+    const objRows = s.objectives.map((o) => `<tr><th scope="row">${esc(o.id)}</th><td><b>${esc(o[lang])}</b><br><span class="hint">${esc(t("scGapPrefix"))} ${esc(o["gap_" + lang])}</span></td>
+      <td>${isoCell(o.iso)}</td><td>${esc((o.nist || []).join(", ") || "—")}</td><td>${esc((o.cis || []).join(", ") || "—")}</td>
+      <td>${esc(t("scCsf_" + o.csf))}</td><td>${scBadge(scState(s, o.id).state)}</td></tr>`).join("");
+    const attack = (s.attack || []).map((x) => `<a href="https://attack.mitre.org/techniques/${esc(x.replace(".", "/"))}/" target="_blank" rel="noopener">${esc(x)}</a>`).join(", ");
+    const profiles = (scData.profiles || []).filter((p) => (p.scenarios || []).includes(s.id));
+    const paths = (scData.paths || []).filter((p) => new RegExp(`\\b${s.id}\\b`).test(p.steps_en));
+    const ids = scData.scenarios.map((x) => x.id), i = ids.indexOf(s.id);
+    const nav = (j, k) => (ids[j] ? `<a href="${scHref({ id: ids[j] })}">${esc(t(k))} ${ids[j]}</a>` : "<span></span>");
+    return `<p class="crumbs"><a href="${scHref()}">${esc(t("scTitle"))}</a> › ${esc(s.id)}</p>
+      <h1><span class="mp-id sc-id">${esc(s.id)}</span> ${esc(s["title_" + lang])} <span class="badge">v${s.version}</span> ${scBadge(scState(s, "statement").state)}</h1>
+      <section class="sc-statement" aria-labelledby="sc-st-h"><h2 id="sc-st-h">${esc(t("scStatementH"))}</h2>
+        <p class="sc-sentence">${esc(s["statement_" + lang])}</p>
+        <dl class="sc-parts">${parts.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        <p class="sc-meta">${s.system_classes.map((c) => `<a class="sc-chip" href="${scHref({ cls: c })}">${esc(scList("system_classes", c))}</a>`).join("")}
+          <span class="sc-chip sc-chip-plain">${esc(scList("threat_actions", s.threat_action))}</span>
+          ${(s.sectors || []).length ? `<span class="muted">${esc(t("scSectors"))} ${esc(s.sectors.join(", "))}</span>` : ""}</p></section>
+      <h2>${esc(t("scEventH"))}</h2><p>${esc(s["event_" + lang])}</p>
+      <h2>${esc(t("scVulnH"))}</h2><ul>${s.vulnerabilities.map((v) => `<li>${esc(v[lang])}</li>`).join("")}</ul>
+      <h2>${esc(t("scObjH"))}</h2><p class="hint">${esc(t("scObjHint"))}</p>
+      <div class="table-wrap"><table class="sc-obj"><thead><tr><th>#</th><th>${esc(t("scObjCol"))}</th><th>ISO/IEC 27001:2022</th><th>NIST SP 800-53</th><th>CIS v8.1</th><th>${esc(t("scCsfCol"))}</th><th>${esc(t("scStatusCol"))}</th></tr></thead><tbody>${objRows}</tbody></table></div>
+      ${attack ? `<p class="hint">MITRE ATT&amp;CK: ${attack}</p>` : ""}
+      <section class="sc-left"><h2>${esc(t("scLeftH"))}</h2><p>${esc(t("scLeft"))}</p></section>
+      ${profiles.length ? `<h2>${esc(t("scSeenH"))}</h2><ul>${profiles.map((p) => `<li><b>${esc(p.id)}</b>: ${esc(p["confidence_" + lang])}. ${esc(t("scAlso"))} ${scLinkIds(p.scenarios.filter((x) => x !== s.id).join(", ") || "—")}</li>`).join("")}</ul>` : ""}
+      ${paths.length ? `<ul class="sc-paths">${paths.map((p) => `<li>${esc(t("scPath"))} ${esc(scList("gains", p.objective))}: ${scLinkIds(p["steps_" + lang])}<br><span class="hint">${esc(p["note_" + lang])}</span></li>`).join("")}</ul>` : ""}
+      <h2>${esc(t("scSourcesH"))}</h2><ul>${s.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref)}</a> <span class="muted">(${esc(x.date)}, ${esc(t("scVia"))} ${esc(x.via)})</span></li>`).join("")}</ul>
+      <h2>${esc(t("scHistoryH"))}</h2><ul>${s.history.slice().reverse().map((h) => `<li>v${h.version}, ${esc(h.date)}: ${esc(h[lang])}</li>`).join("")}</ul>
+      ${scReviewHtml(s)}
+      <p class="sc-prevnext">${nav(i - 1, "scPrev")}${nav(i + 1, "scNext")}</p>`;
+  }
+
+  // the review form: a verdict on the statement and on each objective, signed with a GitHub login, sent as a CSV to
+  // reviews/ through GitHub's "new file" page; the same log as mapping reviews, so the same CI check applies
+  const scParts = (s) => [["statement", t("scStatementH")], ...s.objectives.map((o) => [o.id, `${o.id}: ${o[S.lang]}`])];
+  const scKey = (s, part) => `${s.id}|${part}`;
+  function scMarked(s) { return scParts(s).map(([p]) => p).filter((p) => (SC.v[scKey(s, p)] || {}).v); }
+  function scProblems(s) {
+    const out = [];
+    if (!LOGIN_RE.test((RV.login || "").trim())) out.push(t("rvNeedLogin"));
+    const ms = scMarked(s);
+    if (!ms.length) out.push(t("rvNeedVerdict"));
+    if (ms.some((p) => { const v = SC.v[scKey(s, p)]; return v.v !== "correct" && !(v.c || "").trim(); })) out.push(t("scNeedWhy"));
+    return out;
+  }
+  function scCsv(s) {
+    const credit = RV.consent ? (RV.credit || "").trim() : "";
+    const rows = scMarked(s).map((p) => { const v = SC.v[scKey(s, p)];
+      return [`${SC_FW}:${s.id}`, SC_FW, p, v.v, "", (v.c || "").replace(/\s+/g, " ").trim(), (RV.login || "").trim(), credit, scVersion(s), "", ""]; });
+    return [REVIEW_HEAD, ...rows].map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
+  }
+  const scFileName = (s) => `${new Date().toISOString().slice(0, 10)}_scenario-${s.id}_${(RV.login || "reviewer").trim()}.csv`;
+  function scReviewHtml(s) {
+    const lang = S.lang;
+    const others = (part) => scState(s, part).all.map((r) => `<li><a href="${esc(ghProfile(r.reviewer))}" target="_blank" rel="noopener">${esc(r.reviewer)}</a>: <span class="badge rv-b-${esc(r.verdict)}">${esc(t("rv_" + r.verdict))}</span>${r.comment ? ` ${esc(r.comment)}` : ""}${s.changed > verDate(r.data_version) && !r.outcome ? ` <span class="badge rv-b-changed">${esc(t("rvChanged"))}</span>` : ""}${r.outcome ? ` <span class="muted">(${esc(r.outcome)})</span>` : ""}</li>`).join("");
+    const rows = scParts(s).map(([p, label]) => {
+      const v = SC.v[scKey(s, p)] || {};
+      const radio = (x) => `<label class="sc-v"><input type="radio" name="scv-${esc(p)}" value="${x}"${v.v === x ? " checked" : ""}> ${esc(t("rv_" + x))}</label>`;
+      const prev = others(p);
+      return `<fieldset class="sc-rv-row"><legend>${esc(label)}</legend>${["correct", "wrong", "unsure"].map(radio).join("")}
+        <label class="sc-rv-c"><span class="sr-only">${esc(t("scComment"))}</span><textarea data-part="${esc(p)}" rows="2" placeholder="${esc(t(p === "statement" ? "scCommentStmt" : "scCommentObj"))}">${esc(v.c || "")}</textarea></label>
+        ${prev ? `<ul class="sc-prev">${prev}</ul>` : ""}</fieldset>`;
+    }).join("");
+    const problems = scProblems(s), csv = scCsv(s);
+    const repo = (CFG.repoUrl || "").replace(/\/$/, ""), branch = CFG.branch || "main";
+    const url = repo ? `${repo}/new/${branch}/reviews?filename=${encodeURIComponent(scFileName(s))}&value=${encodeURIComponent(csv)}` : "";
+    return `<details class="sc-review" id="sc-review"${SC.open ? " open" : ""}><summary><h2>${esc(t("scReviewH"))}</h2></summary>
+      <p class="hint">${esc(t("scReviewHint"))}</p>
+      ${rows}
+      <div class="rv-layout"><section class="rv-box"><h3>${esc(t("rvSignWith"))}</h3>
+        <div class="rv-field"><label for="rv-login">${esc(t("rvLogin"))}</label><input id="rv-login" type="text" autocomplete="username" spellcheck="false" value="${esc(RV.login || "")}"><span class="hint">${esc(t("rvLoginHint"))}</span></div>
+        <div class="rv-field"><label for="rv-credit">${esc(t("rvCredit"))}</label><input id="rv-credit" type="text" autocomplete="name" value="${esc(RV.credit || "")}"></div>
+        <label class="rv-check"><input type="checkbox" id="rv-consent"${RV.consent ? " checked" : ""}> ${esc(t("rvConsent"))}</label>
+        ${problems.length ? `<p class="notice">${esc(t("rvNeedIntro"))} ${esc(problems.join("; "))}.</p>` : ""}
+        <p class="rv-actions">${!problems.length && url ? `<a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("rvOpenPr"))}</a>` : `<button type="button" class="btn btn-primary" disabled>${esc(t("rvOpenPr"))}</button>`}
+          <button type="button" class="btn" id="sc-csv"${problems.length ? " disabled" : ""}>${esc(t("rvCsv"))}</button></p>
+        <p class="hint">${esc(t("rvPrNote"))}</p></section>
+        <section class="rv-box rv-file"><h3>${esc(t("rvPreview"))}</h3><p class="hint"><code>reviews/${esc(scFileName(s))}</code></p><pre class="rv-pre">${esc(csv)}</pre></section></div>
+    </details>`;
+  }
+  function bindScenarioReview(s) {
+    let queued = false;
+    const rerender = () => {
+      saveSC(); saveRV();
+      if (queued) return;
+      queued = true;
+      setTimeout(() => { // after the event finishes (a change fires on blur), keeping scroll and focus
+        queued = false;
+        const y = window.scrollY, focus = document.activeElement;
+        const key = focus && (focus.id || (focus.dataset && focus.dataset.part ? "part:" + focus.dataset.part : ""));
+        renderScenarios();
+        window.scrollTo(0, y);
+        const f = key && (key.startsWith("part:") ? app.querySelector(`textarea[data-part="${key.slice(5)}"]`) : document.getElementById(key));
+        if (f) f.focus({ preventScroll: true });
+      }, 0);
+    };
+    const det = app.querySelector("#sc-review");
+    det.addEventListener("toggle", () => { SC.open = det.open; saveSC(); });
+    app.querySelectorAll('.sc-rv-row input[type="radio"]').forEach((r) => { r.onchange = () => {
+      const p = r.name.slice(4), k = scKey(s, p);
+      SC.v[k] = { ...(SC.v[k] || {}), v: r.value }; rerender(); }; });
+    app.querySelectorAll(".sc-rv-row textarea").forEach((ta) => {
+      ta.oninput = () => { const k = scKey(s, ta.dataset.part); SC.v[k] = { ...(SC.v[k] || {}), c: ta.value }; saveSC(); };
+      ta.onchange = rerender;
+    });
+    const login = app.querySelector("#rv-login"), credit = app.querySelector("#rv-credit"), consent = app.querySelector("#rv-consent");
+    login.oninput = () => { RV.login = login.value.trim(); saveRV(); };
+    credit.oninput = () => { RV.credit = credit.value.trim(); saveRV(); };
+    login.onchange = credit.onchange = rerender;
+    consent.onchange = () => { RV.consent = consent.checked; rerender(); };
+    const csvBtn = app.querySelector("#sc-csv");
+    if (csvBtn) csvBtn.onclick = () => download(scFileName(s), scCsv(s), "text/csv;charset=utf-8");
+  }
+
+  // subscribe: Atom feeds (all, and one per system class, in both languages), OPML to import them all, a static MISP
+  // feed, and GitHub for proposals under discussion
+  function scSubscribeHtml() {
+    const base = siteBase(), lang = S.lang;
+    const feed = (l, name) => `${base}feeds/scenarios/${l}/${name}.xml`;
+    const copy = (u) => `<code class="sc-url">${esc(u)}</code> <button type="button" class="link-btn" data-copy="${esc(u)}">${esc(t("scCopy"))}</button>`;
+    const classes = Object.entries(scData.lists.system_classes).map(([k, v]) => {
+      const n = scData.scenarios.filter((s) => s.system_classes.includes(k)).length;
+      return `<li><a href="${esc(feed(lang, k))}">${esc(v[lang])}</a> <span class="muted">${n}</span></li>`;
+    }).join("");
+    const repo = (CFG.repoUrl || "").replace(/\/$/, "");
+    return `<p class="lead">${esc(t("scSubLead"))}</p>
+      <section class="rv-box"><h2>${esc(t("scSubFeedH"))}</h2><p>${esc(t("scSubFeed"))}</p>
+        <p><b>${esc(t("scSubAll"))}</b><br>${copy(feed(lang, "all"))}</p>
+        <p class="hint">${esc(t("scSubOther"))} <a href="${esc(feed(lang === "uk" ? "en" : "uk", "all"))}">${esc(lang === "uk" ? "English" : "Українською")}</a> ·
+          <a href="${esc(base)}feeds/scenarios/${lang}/scenarios.opml" download>${esc(t("scSubOpml"))}</a></p>
+        <h3>${esc(t("scSubByClass"))}</h3><p class="hint">${esc(t("scSubByClassHint"))}</p><ul class="sc-feeds">${classes}</ul>
+        <p class="hint">${esc(t("scSubReaders"))}</p></section>
+      <section class="rv-box"><h2>${esc(t("scSubMispH"))}</h2><p>${esc(t("scSubMisp"))}</p><p>${copy(`${base}data/misp/`)}</p>
+        <ol class="hint"><li>${esc(t("scSubMisp1"))}</li><li>${esc(t("scSubMisp2"))}</li><li>${esc(t("scSubMisp3"))}</li></ol></section>
+      ${repo ? `<section class="rv-box"><h2>${esc(t("scSubGhH"))}</h2><p>${esc(t("scSubGh"))}</p><p><a href="${esc(repo)}/pulls?q=is%3Apr+scenarios%2Fproposals" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p></section>` : ""}`;
+  }
+
+  // CISO Assistant: the library (a threat per scenario, a reference control per objective), and a risk assessment
+  // sheet for the import (CLI on Community, wizard on Pro) whose rows link to those threats by ref_id
+  function scCisoHtml() {
+    const picked = SC.pick || scData.scenarios.map((s) => s.id);
+    return `<p class="lead">${esc(t("scCaLead"))}</p>
+      <section class="rv-box"><h2>1. ${esc(t("scCaLibH"))}</h2><p>${esc(t("scCaLib"))}</p>
+        <p><a class="btn btn-primary" href="data/ciso-assistant/risk-scenarios.yaml" download>${esc(t("scCaLibBtn"))}</a>
+          <span class="hint">${esc(fmt(t("scCaLibCount"), scData.scenarios.length, scData.scenarios.reduce((n, s) => n + s.objectives.length, 0)))}</span></p>
+        <p class="hint">${esc(t("scCaLibHint"))}</p></section>
+      <section class="rv-box"><h2>2. ${esc(t("scCaRaH"))}</h2><p>${esc(t("scCaRa"))}</p>
+        <fieldset class="sc-pick"><legend>${esc(t("scCaPick"))}</legend>
+          <p><button type="button" class="link-btn" data-all="1">${esc(t("scCaAll"))}</button> · <button type="button" class="link-btn" data-all="0">${esc(t("scCaNone"))}</button></p>
+          ${scData.scenarios.map((s) => `<label class="sc-pick-row"><input type="checkbox" value="${esc(s.id)}"${picked.includes(s.id) ? " checked" : ""}> <b>${esc(s.id)}</b> ${esc(s["title_" + S.lang])}</label>`).join("")}</fieldset>
+        <p><button type="button" class="btn btn-primary" id="sc-ra"${picked.length ? "" : " disabled"}>${esc(fmt(t("scCaRaBtn"), picked.length))}</button></p>
+        <ul class="hint"><li>${esc(t("scCaRaNote1"))}</li><li>${esc(t("scCaRaNote2"))}</li><li>${esc(t("scCaRaNote3"))}</li></ul></section>`;
+  }
+  function bindScCiso() {
+    const boxes = [...app.querySelectorAll(".sc-pick input")];
+    const save = () => { SC.pick = boxes.filter((b) => b.checked).map((b) => b.value); saveSC(); render(); };
+    boxes.forEach((b) => { b.onchange = save; });
+    app.querySelectorAll("button[data-all]").forEach((b) => { b.onclick = () => { boxes.forEach((x) => { x.checked = b.dataset.all === "1"; }); save(); }; });
+    const btn = app.querySelector("#sc-ra");
+    btn.onclick = async () => {
+      const ids = SC.pick || scData.scenarios.map((s) => s.id);
+      const header = ["ref_id", "name", "description", "inherent_impact", "inherent_proba", "existing_controls", "current_impact", "current_proba",
+        "additional_controls", "residual_impact", "residual_proba", "treatment", "assets", "threats", "justification"];
+      const rows = scData.scenarios.filter((s) => ids.includes(s.id)).map((s) => [`R-${s.id}`, s["title_" + S.lang], s["statement_" + S.lang],
+        "", "", "", "", "", "", "", "", "open", "", s.id, ""]);
+      btn.disabled = true;
+      try { await downloadWorkbook(`risk-assessment_scenarios_${new Date().toISOString().slice(0, 10)}.xlsx`, [{ name: "risk_scenarios", header, rows, widths: [10, 40, 80, 12, 12, 30, 12, 12, 30, 12, 12, 12, 24, 10, 30], freeze: [0, 1] }], { noAbout: true }); }
+      finally { btn.disabled = false; }
+    };
+  }
+
+  // propose: a structured form that composes the statement as you type and sends a JSON file to
+  // scenarios/proposals/ through GitHub's "new file" page; the pull request is the discussion
+  function scProposal() {
+    const p = SC.p, lines = (x) => (x || "").split("\n").map((l) => l.trim()).filter(Boolean);
+    return {
+      format: "grc-foundation-ua/risk-scenario-proposal@1", language: S.lang, proposed_by: (RV.login || "").trim(), date: new Date().toISOString().slice(0, 10),
+      title: (p.title || "").trim(), actor: p.actor || "", exploits: (p.exploits || "").trim(), in: (p.in || "").trim(),
+      system_classes: p.classes || [], gain: p.gain || "", gain_text: (p.gain_text || "").trim(), affects: p.affects || [],
+      threat_action: p.action || "", event: (p.event || "").trim(), vulnerabilities: lines(p.vulns),
+      objectives: lines(p.objectives).map((l) => { const [text, iso] = l.split("|"); return { text: text.trim(), iso: (iso || "").split(/[,;\s]+/).filter(Boolean) }; }),
+      sources: (p.source_url || "").trim() ? [{ url: p.source_url.trim(), ref: (p.source_ref || "").trim() }] : [],
+    };
+  }
+  function scProposalProblems(x) {
+    const out = [];
+    if (!LOGIN_RE.test(x.proposed_by)) out.push(t("rvNeedLogin"));
+    if (!x.title || !x.exploits || !x.in || !x.gain_text || !x.actor || !x.gain) out.push(t("scPrNeedStmt"));
+    if (!x.system_classes.length) out.push(t("scPrNeedClass"));
+    if (!x.affects.length) out.push(t("scPrNeedAffects"));
+    if (!x.event) out.push(t("scPrNeedEvent"));
+    if (!x.objectives.length) out.push(t("scPrNeedObj"));
+    if (x.objectives.length > 8) out.push(t("scPrTooMany"));
+    if (!x.sources.length || !/^https:\/\//.test(x.sources[0].url)) out.push(t("scPrNeedSource"));
+    return out;
+  }
+  function scProposeHtml() {
+    const p = SC.p, x = scProposal(), lists = scData.lists, lang = S.lang;
+    const opts = (name, sel) => Object.entries(lists[name]).map(([k, v]) => `<option value="${esc(k)}"${sel === k ? " selected" : ""}>${esc(v["label_" + lang] || v[lang])}</option>`).join("");
+    const stmt = x.actor && x.exploits && x.in && x.gain_text
+      ? (lang === "en" ? `${lists.actors[x.actor].en} exploits ${x.exploits} ${x.in} to gain ${x.gain_text}${x.affects.length ? ", affecting " + x.affects.map((a) => lists.affects[a].en).join(" and ") : ""}.`
+        : `${lists.actors[x.actor].uk} використовує ${x.exploits}${x.exploits.includes(",") ? "," : ""} ${x.in}, щоб здобути ${x.gain_text}.${x.affects.length ? " Під загрозою " + x.affects.map((a) => lists.affects[a].uk).join(" і ") + "." : ""}`)
+      : t("scPrStmtEmpty");
+    const problems = scProposalProblems(x);
+    const json = JSON.stringify(x, null, 1) + "\n";
+    const slug = (x.title || "scenario").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "scenario";
+    const name = `${x.date}_${slug}_${x.proposed_by || "you"}.json`;
+    const repo = (CFG.repoUrl || "").replace(/\/$/, ""), branch = CFG.branch || "main";
+    const url = repo ? `${repo}/new/${branch}/scenarios/proposals?filename=${encodeURIComponent(name)}&value=${encodeURIComponent(json)}` : "";
+    const field = (id, label, input, hint) => `<div class="rv-field"><label for="scp-${id}">${esc(label)}</label>${input}${hint ? `<span class="hint">${esc(hint)}</span>` : ""}</div>`;
+    const text = (id, ph) => `<input id="scp-${id}" data-p="${id}" type="text" value="${esc(p[id] || "")}" placeholder="${esc(ph || "")}">`;
+    const area = (id, ph, rows = 3) => `<textarea id="scp-${id}" data-p="${id}" rows="${rows}" placeholder="${esc(ph || "")}">${esc(p[id] || "")}</textarea>`;
+    return `<p class="lead">${esc(t("scPrLead"))}</p>
+      <div class="sc-preview" aria-live="polite"><span class="muted">${esc(t("scPrPreview"))}</span><p class="sc-sentence">${esc(stmt)}</p></div>
+      <div class="rv-layout"><section class="rv-box sc-form">
+        <h2>${esc(t("scPrStmtH"))}</h2>
+        ${field("title", t("scPrTitle"), text("title", t("scPrTitlePh")))}
+        ${field("actor", t("scWho"), `<select id="scp-actor" data-p="actor"><option value=""></option>${opts("actors", p.actor)}</select>`)}
+        ${field("exploits", t("scExploits"), text("exploits", t("scPrExploitsPh")), t("scPrExploitsHint"))}
+        ${field("in", t("scWhere"), text("in", t("scPrInPh")), t("scPrInHint"))}
+        <fieldset class="sc-checks"><legend>${esc(t("scClass"))}</legend>${Object.entries(lists.system_classes).map(([k, v]) => `<label><input type="checkbox" data-list="classes" value="${esc(k)}"${(p.classes || []).includes(k) ? " checked" : ""}> ${esc(v[lang])}</label>`).join("")}</fieldset>
+        ${field("gain", t("scGain"), `<select id="scp-gain" data-p="gain"><option value=""></option>${opts("gains", p.gain)}</select>`)}
+        ${field("gain_text", t("scToGain"), text("gain_text", t("scPrGainPh")))}
+        <fieldset class="sc-checks"><legend>${esc(t("scAffects"))}</legend>${Object.entries(lists.affects).map(([k, v]) => `<label><input type="checkbox" data-list="affects" value="${esc(k)}"${(p.affects || []).includes(k) ? " checked" : ""}> ${esc(v[lang])}</label>`).join("")}</fieldset>
+        ${field("action", t("scPrAction"), `<select id="scp-action" data-p="action"><option value=""></option>${opts("threat_actions", p.action)}</select>`)}
+        <h2>${esc(t("scPrDetailsH"))}</h2>
+        ${field("event", t("scEventH"), area("event", t("scPrEventPh"), 4), t("scPrEventHint"))}
+        ${field("vulns", t("scVulnH"), area("vulns", t("scPrVulnsPh")), t("scPrOnePerLine"))}
+        ${field("objectives", t("scObjH"), area("objectives", t("scPrObjPh"), 4), t("scPrObjHint"))}
+        ${field("source_url", t("scPrSource"), text("source_url", "https://"))}
+        ${field("source_ref", t("scPrSourceRef"), text("source_ref", "CERT-UA#…"))}
+      </section>
+      <section class="rv-box"><h2>${esc(t("rvSignWith"))}</h2>
+        <div class="rv-field"><label for="rv-login">${esc(t("rvLogin"))}</label><input id="rv-login" type="text" autocomplete="username" spellcheck="false" value="${esc(RV.login || "")}"><span class="hint">${esc(t("rvLoginHint"))}</span></div>
+        ${problems.length ? `<p class="notice">${esc(t("rvNeedIntro"))} ${esc(problems.join("; "))}.</p>` : ""}
+        <p class="rv-actions">${!problems.length && url ? `<a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("rvOpenPr"))}</a>` : `<button type="button" class="btn btn-primary" disabled>${esc(t("rvOpenPr"))}</button>`}
+          <button type="button" class="link-btn" id="scp-reset">${esc(t("rvStartOver"))}</button></p>
+        <p class="hint">${esc(t("scPrNote"))}</p>
+        <p class="hint"><code>scenarios/proposals/${esc(name)}</code></p><pre class="rv-pre">${esc(json)}</pre></section></div>`;
+  }
+  function bindScPropose() {
+    let queued = false;
+    const rerender = () => {
+      saveSC(); saveRV();
+      if (queued) return;
+      queued = true;
+      setTimeout(() => {
+        queued = false;
+        const y = window.scrollY, focus = document.activeElement && document.activeElement.id;
+        renderScenarios();
+        window.scrollTo(0, y);
+        const f = focus && document.getElementById(focus);
+        if (f) f.focus({ preventScroll: true });
+      }, 0);
+    };
+    app.querySelectorAll("[data-p]").forEach((el) => {
+      el.oninput = () => { SC.p[el.dataset.p] = el.value; saveSC(); };
+      el.onchange = () => { SC.p[el.dataset.p] = el.value; rerender(); };
+    });
+    app.querySelectorAll("input[data-list]").forEach((el) => { el.onchange = () => {
+      SC.p[el.dataset.list] = [...app.querySelectorAll(`input[data-list="${el.dataset.list}"]:checked`)].map((x) => x.value); rerender(); }; });
+    const login = app.querySelector("#rv-login");
+    login.oninput = () => { RV.login = login.value.trim(); saveRV(); };
+    login.onchange = rerender;
+    app.querySelector("#scp-reset").onclick = () => { SC.p = {}; rerender(); };
+  }
+  // copy buttons (subscribe page)
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button[data-copy]");
+    if (!b) return;
+    const done = () => { b.textContent = t("scCopied"); setTimeout(() => { b.textContent = t("scCopy"); }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, () => {});
+  });
 
   // ------------------------------------------------------------------ sources
   function renderSources() {

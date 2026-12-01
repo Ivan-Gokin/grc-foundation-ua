@@ -15,6 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 import mapdata
+import scenarios
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 errors, warnings = [], []
@@ -426,6 +427,16 @@ def main():
     if grounds:
         warnings.append("rows that rest on an interpretation, not the act text: "
                         + ", ".join(f"{mapdata.GROUNDS.get(k, k)} {n}" for k, n in sorted(grounds.items())))
+
+    # risk scenarios (work in progress): data/risk-scenarios.yaml
+    sc = scenarios.load()
+    iso = {k for k, r in controls.get("iso27001-2022", {}).items() if r.get("level") == "control"}
+    sc_err, sc_warn = scenarios.check(sc, iso)
+    errors.extend(sc_err)
+    warnings.extend(sc_warn)
+    warnings.append(f"risk-scenarios.yaml: {len(sc.get('scenarios') or [])} scenarios, all AI drafts (work in progress)")
+    for f in sorted(scenarios.PROPOSALS.glob("*.json")):
+        errors.extend(f"scenarios/proposals/{x}" for x in scenarios.check_proposal(f, sc))
 
     if not errors:
         # mappings/<workbook>.csv: the readable copies that make pull requests reviewable; build.py writes them
