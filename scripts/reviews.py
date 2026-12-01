@@ -7,7 +7,8 @@ Files are only ever added; the maintainer fills «outcome» when a round is proc
 
     python3 scripts/reviews.py check                       # every file in reviews/
     python3 scripts/reviews.py check --author LOGIN FILE…  # CI: rows must be signed by the PR author
-    python3 scripts/reviews.py inbox [--out inbox.md] [--json inbox.json]
+    python3 scripts/reviews.py inbox [--by act|control] [--out inbox.md] [--json inbox.json]
+    python3 scripts/reviews.py apply outcomes.csv          # a round: write the maintainer's outcomes into reviews/*.csv
 
 Columns (reviews/README.md explains them):
     provision_id, framework, control, verdict, proposed_control, comment, reviewer, credit, data_version, outcome, note
@@ -34,7 +35,7 @@ FIELDS = ["provision_id", "framework", "control", "verdict", "proposed_control",
 REQUIRED = ["provision_id", "framework", "control", "verdict", "reviewer", "data_version"]
 VERDICTS = {"correct", "wrong", "unsure"}
 # outcome is set by the maintainer: accepted, rejected or superseded:<decision id>
-OUTCOME = re.compile(r"^(|accepted|rejected|superseded:[A-Z]+-\d+)$")
+OUTCOME = re.compile(r"^(|accepted|rejected|superseded:[A-Z][A-Za-z0-9-]*)$")  # decision ids as in data/decisions.csv
 VERSION = re.compile(r"^data-(\d{4})\.(\d{2})\.(\d{2})$")
 LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")  # GitHub login rules
 NONE = "—"  # a link that says «no matching control»
@@ -228,7 +229,7 @@ def build_inbox(rows, ds):
     }
 
 
-def to_markdown(inbox):
+def to_markdown(inbox, by="act"):
     s = inbox["stats"]
     out = [f"# Review inbox · {inbox['data_version']}", "",
            f"{s['verdicts']} verdicts from {s['reviewers']} reviewers in {s['review_files']} files "
@@ -253,14 +254,19 @@ def to_markdown(inbox):
                 out.append(f"- {it['act']} {it['paragraph']} → {it['control']} · "
                            f"{', '.join(v['reviewer'] for v in it['verdicts'])}")
             continue
-        acts = defaultdict(lambda: defaultdict(list))
+        # by act: act, then control; by control: control (across acts), then act
+        outer = defaultdict(lambda: defaultdict(list))
         for it in group:
-            acts[it["act"]][(it["framework"], it["control"], it["control_title"])].append(it)
-        for act in sorted(acts):
-            out += ["", f"### {act}"]
-            for (fw, ctl, ctitle) in sorted(acts[act]):
-                out += ["", f"**{ctl}** {ctitle} · {fw}"]
-                for it in acts[act][(fw, ctl, ctitle)]:
+            ctl = (it["framework"], it["control"], it["control_title"])
+            if by == "control":
+                outer[ctl][it["act"]].append(it)
+            else:
+                outer[it["act"]][ctl].append(it)
+        for key in sorted(outer):
+            out += ["", f"### {key[1]} {key[2]} · {key[0]}" if by == "control" else f"### {key}"]
+            for inner in sorted(outer[key]):
+                out += ["", f"**{inner}**" if by == "control" else f"**{inner[1]}** {inner[2]} · {inner[0]}"]
+                for it in outer[key][inner]:
                     out.append(f"- {it['paragraph'] or 'provision removed'} (`{it['provision_id']}`), row changed {it['changed'] or '—'}")
                     for v in it["verdicts"]:
                         fix = f" → {v['proposed_control']}" if v["proposed_control"] else ""
@@ -269,6 +275,69 @@ def to_markdown(inbox):
                         out.append(f"  - {v['reviewer']}: **{v['verdict']}**{fix}{note} "
                                    f"({v['data_version']}, {v['_file']}{old})")
     return "\n".join(out) + "\n"
+
+
+OUTCOME_FIELDS = ["file", "provision_id", "framework", "control", "reviewer", "outcome", "note"]
+
+
+def apply_outcomes(path, ds, directory=REVIEWS, dry_run=False):
+    """Write the outcomes of a round (outcomes.csv from the site's inbox) into the review files.
+    Returns (changed rows, errors, workbook changes still to make by hand). Writes nothing if any row has a problem."""
+    decisions = {r["id"] for r in read_csv(DATA / "decisions.csv")}
+    todo, errors = defaultdict(dict), []
+    for i, r in enumerate(read_csv(path), start=2):
+        r = {k: (r.get(k) or "").strip() for k in OUTCOME_FIELDS}
+        where = f"{Path(path).name}, line {i}"
+        if not OUTCOME.match(r["outcome"]) or not r["outcome"]:
+            errors.append(f"{where}: outcome «{r['outcome']}» should be accepted, rejected or superseded:<decision id>")
+            continue
+        if r["outcome"].startswith("superseded:") and r["outcome"].split(":", 1)[1] not in decisions:
+            errors.append(f"{where}: decision «{r['outcome'].split(':', 1)[1]}» is not in data/decisions.csv yet; add it first")
+            continue
+        key = (r["provision_id"], r["framework"], r["control"] or NONE, r["reviewer"].lower())
+        todo[r["file"]][key] = r
+    changed, workbook, writes = 0, [], []
+    for name, rows in todo.items():
+        f = Path(directory) / name
+        if not f.exists() or f.parent.resolve() != Path(directory).resolve():
+            errors.append(f"{name}: no such review file in {Path(directory).name}/")
+            continue
+        with open(f, encoding="utf-8", newline="") as fh:
+            reader = csv.DictReader(fh)
+            fields = list(reader.fieldnames or [])
+            data = list(reader)
+        for c in ("outcome", "note"):
+            if c not in fields:
+                fields.append(c)
+        found = set()
+        for r in data:
+            key = ((r.get("provision_id") or "").strip(), (r.get("framework") or "").strip(),
+                   (r.get("control") or "").strip() or NONE, (r.get("reviewer") or "").strip().lower())
+            o = rows.get(key)
+            if not o:
+                continue
+            found.add(key)
+            if r.get("outcome") != o["outcome"] or (o["note"] and r.get("note") != o["note"]):
+                r["outcome"] = o["outcome"]
+                if o["note"]:
+                    r["note"] = o["note"]
+                changed += 1
+            if o["outcome"] == "accepted" and (r.get("verdict") or "").lower() == "wrong" and r.get("proposed_control"):
+                link = ds["links"].get(key[:3])
+                wb = link.get("_where", "") if link else ""  # «nbu.xlsx / iso27001-2022, row 41»
+                line = f"{key[0]} · {key[1]}: {key[2]} → {r['proposed_control']}" + (f" ({wb})" if wb else "")
+                if line not in workbook:
+                    workbook.append(line)
+        for key in set(rows) - found:
+            errors.append(f"{name}: no verdict of «{key[3]}» on {key[0]} → {key[2]}")
+        writes.append((f, fields, data))
+    if not dry_run and not errors:  # all or nothing: a round is never half applied
+        for f, fields, data in writes:
+            with open(f, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
+                w.writeheader()
+                w.writerows(data)
+    return changed, errors, workbook
 
 
 def review_files(paths):
@@ -287,6 +356,11 @@ def main():
     i.add_argument("--out", help="write Markdown here (default: print)")
     i.add_argument("--json", help="also write the inbox as JSON here")
     i.add_argument("--dir", help="read review files from this folder instead of reviews/")
+    i.add_argument("--by", choices=["act", "control"], default="act", help="group by act, then control (default), or by control across acts")
+    ap_ = sub.add_parser("apply", help="write a round's outcomes (outcomes.csv from the site's inbox) into reviews/*.csv")
+    ap_.add_argument("outcomes", help="outcomes.csv")
+    ap_.add_argument("--dir", help="review files are in this folder instead of reviews/")
+    ap_.add_argument("--dry-run", action="store_true", help="report what would change, write nothing")
     a = ap.parse_args()
 
     ds = load_dataset()
@@ -298,12 +372,24 @@ def main():
         print(f"{len(files)} review files, {len(rows)} verdicts, {len(errors)} errors")
         sys.exit(1 if errors else 0)
 
+    if a.cmd == "apply":
+        changed, errors, workbook = apply_outcomes(a.outcomes, ds, Path(a.dir) if a.dir else REVIEWS, a.dry_run)
+        for e in errors:
+            print(e)
+        if errors and not a.dry_run:
+            print(f"{len(errors)} problems: nothing written. Fix outcomes.csv (or data/decisions.csv) and run again.")
+        else:
+            print(f"{changed} verdicts {'would get' if a.dry_run else 'got'} an outcome")
+        if workbook:
+            print("\nAccepted fixes to make in the workbooks (mappings/*.xlsx):", *workbook, sep="\n  ")
+        sys.exit(1 if errors else 0)
+
     files = sorted(Path(a.dir).glob("*.csv")) if a.dir else review_files([])
     rows, errors = load_reviews(files, ds)
     if errors:
         print("Some review rows have problems (run «reviews.py check»):", *errors[:10], sep="\n  ", file=sys.stderr)
     inbox = build_inbox(rows, ds)
-    md = to_markdown(inbox)
+    md = to_markdown(inbox, a.by)
     if a.out:
         Path(a.out).write_text(md, encoding="utf-8")
     else:

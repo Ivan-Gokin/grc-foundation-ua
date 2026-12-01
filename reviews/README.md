@@ -20,4 +20,6 @@ The site normally writes the file (How to contribute → Review mappings). Name:
 | `outcome` | Заповнює супровідник / Filled in by the maintainer: `accepted`, `rejected`, `superseded:<id рішення / decision id>` |
 | `note` | Примітка супровідника / Maintainer's note |
 
-Перевірка / Check: `python3 scripts/reviews.py check`. Скринька супровідника / Maintainer's inbox: `python3 scripts/reviews.py inbox --out inbox.md`.
+Перевірка / Check: `python3 scripts/reviews.py check`. Скринька супровідника / Maintainer's inbox: `python3 scripts/reviews.py inbox --out inbox.md` (`--by control` - за заходом / by control), або сторінка `#/inbox` на сайті / or the site's `#/inbox` page.
+
+Раунд / A round: у скриньці на сайті позначте результати й завантажте `outcomes.csv`, потім / in the site's inbox record outcomes and download `outcomes.csv`, then `python3 scripts/reviews.py apply outcomes.csv` (спершу / first `--dry-run`). Скрипт заповнює `outcome` і `note` у цих файлах або, якщо є помилка, не змінює нічого, і перелічує прийняті виправлення для робочих книг / The script fills `outcome` and `note` in these files, or changes nothing if any row has a problem, and lists the accepted fixes to make in the workbooks.
