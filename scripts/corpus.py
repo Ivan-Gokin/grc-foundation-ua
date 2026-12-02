@@ -87,16 +87,18 @@ class _Text(HTMLParser):
         self.out, self.skip = [], 0
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style"):
+        if tag in ("script", "style", "title"):
             self.skip += 1
         if tag in self.BLOCK:
             self.out.append("\n")
 
     def handle_endtag(self, tag):
-        if tag in ("script", "style"):
+        if tag in ("script", "style", "title"):
             self.skip -= 1
         if tag in self.BLOCK:
             self.out.append("\n")
+        elif tag in ("td", "th"):  # EUR-Lex lays out numbered points as table cells: "(a)" | text
+            self.out.append(" ")
 
     def handle_data(self, data):
         if not self.skip:
@@ -108,6 +110,17 @@ def tidy(text):
     text = re.sub(r"[ \t]+", " ", text)
     text = "\n".join(line.strip() for line in text.split("\n"))
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+
+
+def from_html(raw):
+    """zakon.rada.gov.ua print pages (see from_rada_html); otherwise the whole document text (EUR-Lex TXT/HTML)."""
+    if "Постійна адреса".encode() in raw:
+        return from_rada_html(raw)
+    p = _Text()
+    p.feed(raw.decode("utf-8", "replace"))
+    text = tidy(html.unescape("".join(p.out)))
+    # EUR-Lex puts a point's label and its text in separate table cells: "(a)\n\ntext" -> "(a) text"
+    return re.sub(r"(?m)^(\([a-z0-9]{1,5}\)|\d{1,3}\.|—|–)\n+(?=\S)", r"\1 ", text), ""
 
 
 def from_rada_html(raw):
@@ -158,7 +171,7 @@ def extract(path):
     raw = path.read_bytes()
     ext = path.suffix.lower()
     if ext in (".html", ".htm"):
-        return (*from_rada_html(raw), "html")
+        return (*from_html(raw), "html")
     if ext == ".docx":
         return from_docx(raw), "", "docx"
     if ext == ".pdf":
