@@ -1,10 +1,32 @@
 {
+ "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-1062-2018": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "9178b232d32e1c69b244d6c7711126df56f7b7cff82a3dbaec10b5097f35ae23",
+  "items": {
+   "p4": "09f7bff19a п. 4–8 Основних засад"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
  "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-1109-2020": {
   "data": "data-2026.11.19",
   "date": "2026-11-19",
   "fingerprint": "f4aab154a649a7b07119ea674a0b634ca516f507f701a7e0124d219d31d7513b",
   "items": {
    "m3": "242cd916de п. 5, 6 Порядку; п. 3, 4 Методики"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-119-2024": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "3f5e23d760c6d50da1c4a363ff3c4b60f859371d993a7eb77b03969674e1f997",
+  "items": {
+   "p9": "0be217b110 п. 9 Положення про формування та виконання Національної…"
   },
   "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
   "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
@@ -2008,12 +2030,34 @@
   "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
   "version": 2026111900
  },
+ "urn:grc-foundation-ua:risk:library:ua-cmu-1062-2018": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "93acacd89e5787d2544bb860a15c35cdb33e28bcc53990bdb331cefff38b81de",
+  "items": {
+   "p4": "dddbf9fd2f п. 4–8 Основних засад"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1109-2020": {
   "data": "data-2026.11.19",
   "date": "2026-11-19",
   "fingerprint": "c6359801c6a0652eca6b1ab4ecbcfe8abd92a0edec67819d1204fe281699d78b",
   "items": {
    "m3": "9d828d16bd п. 5, 6 Порядку; п. 3, 4 Методики"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
+ "urn:grc-foundation-ua:risk:library:ua-cmu-119-2024": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "4c8c9eb964c298ea77f16a1ff37845c244d4ea4ba6724869d4dea218cd9e1c0d",
+  "items": {
+   "p9": "0488d9d62b п. 9 Положення про формування та виконання Національної…"
   },
   "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
   "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
