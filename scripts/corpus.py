@@ -50,7 +50,8 @@ GROUP = {"law": "ua/law", "presidential_decree": "ua/president", "cmu_resolution
          "guidance": "ua/other", "ua_bill": "ua/bills", "international_agreement": "intl",
          "nato_policy": "nato", "eu_act": "eu", "eu_proposal": "eu"}
 NO_TEXT_TYPES = {"dstu": "стандарт: тексти стандартів продаються, не публікуємо", "vst": "відомчий стандарт з обмеженим доступом"}
-METADATA_ONLY_TYPES = {"nato_policy": "умови повторного поширення документів НАТО не перевірено"}
+METADATA_ONLY_TYPES = {"nato_policy": "умови повторного поширення документів НАТО не перевірено",
+                       "ua_bill": "законопроєкт: ще не акт органу влади, текст не публікуємо; документи — на картці законопроєкту"}
 TEXT_VALUES = {"published", "metadata"}
 SHEET = {"ua/law": "Закони", "ua/president": "Укази Президента", "ua/cmu": "КМУ", "ua/nbu": "НБУ", "ua/ssscip": "Держспецзв'язку",
          "ua/ndtzi": "НД ТЗІ", "ua/other": "Інші органи", "ua/bills": "Законопроєкти", "intl": "Міжнародні договори",
@@ -205,17 +206,18 @@ def add(a):
     if a.id not in reg:
         sys.exit(f"{a.id}: not in data/sources.csv")
     src = reg[a.id]
-    path = Path(a.file)
-    raw = path.read_bytes()
-    sha = hashlib.sha256(raw).hexdigest()
     text_mode = a.text or ("metadata" if src["type"] in METADATA_ONLY_TYPES else "published")
+    if not a.file and text_mode != "metadata":
+        sys.exit(f"{a.id}: a file is needed unless --text metadata")
+    path = Path(a.file) if a.file else None
+    sha = hashlib.sha256(path.read_bytes()).hexdigest() if path else ""  # a ledger-only row may record a source without a copy
     if src["type"] in NO_TEXT_TYPES or src["text_access"] != "public":
         sys.exit(f"{a.id}: {NO_TEXT_TYPES.get(src['type'], 'access ' + src['text_access'])} — not added")
     group = GROUP.get(src["type"], "other")
     part = a.part or ""
     rel = ""
     edition = a.edition or ""
-    fmt = path.suffix.lower().lstrip(".")
+    fmt = path.suffix.lower().lstrip(".") if path else ""
     if text_mode == "published":
         text, ed_found, fmt = extract(path, a.ocr)
         edition = edition or ed_found
@@ -253,8 +255,8 @@ def check():
             continue
         if r["text"] not in TEXT_VALUES:
             errors.append(f"{where}: text must be one of {sorted(TEXT_VALUES)}")
-        if not re.fullmatch(r"[0-9a-f]{64}", r["sha256"]):
-            errors.append(f"{where}: sha256 of the original is missing")
+        if not re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and not (r["text"] == "metadata" and not r["format"] and not r["sha256"]):
+            errors.append(f"{where}: sha256 of the original is missing (only a ledger-only row without a copy may leave it and format empty)")
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["retrieved"]):
             errors.append(f"{where}: retrieved date YYYY-MM-DD is missing")
         if not r["url"].startswith("http") or not r["retrieved_from"].startswith("http"):
@@ -370,7 +372,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("add")
     p.add_argument("id")
-    p.add_argument("file")
+    p.add_argument("file", nargs="?", help="the original file; may be left out for a ledger-only row with no copy")
     p.add_argument("--url", required=True)
     p.add_argument("--from", dest="from_")
     p.add_argument("--retrieved", default=dt.date.today().isoformat())
