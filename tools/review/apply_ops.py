@@ -19,8 +19,8 @@ import json, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import wbio
 
-DATE = "2026-11-14"
-BY = "AI (Claude, hostile review 2026-11)"
+DATE = os.environ.get("REVIEW_DATE", "2026-11-14")  # the date and author written on new and edited rows
+BY = os.environ.get("REVIEW_BY", "AI (Claude, hostile review 2026-11)")
 REL = {"equal", "subset_of", "superset_of", "intersects_with", "no_relationship"}
 COV = {"full", "partial", "none", ""}
 TYPES = {"substantive", "recommendation", "delegating", "definitional"}
