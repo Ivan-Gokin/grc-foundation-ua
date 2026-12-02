@@ -32,11 +32,13 @@ mappings/*.csv             readable copies of the workbooks, written by build.py
 mappings/ciso-assistant-versions.json  versions of the CISO Assistant libraries, written by build.py (and by CI): do not edit
 data/*.csv                 everything else: sources, chains, entity types, framework controls
 data/sp800-53/             system-level data (phase 2)
+corpus/                    texts of the register's acts and the source ledger corpus/index.csv (corpus/README.md)
 data/datapackage.json      column descriptions of the published files (Frictionless Data Package)
 data/meta.json             data version and date shown on the site
 scripts/validate.py        data checks
 scripts/build.py           builds the site into _site/ (adds the generated files, see below)
 scripts/mapdata.py         reads and writes the mapping workbooks
+scripts/corpus.py          adds texts to corpus/, checks the ledger, writes the source ledger workbook
 docs/                      this blueprint, the reuse guide (REUSE.md), review records (review-YYYY-MM/)
 tools/review/              AI review tooling: segment views, prompt templates, edit operations, ledger
 data/retired_provisions.csv  provision codes deleted during review: never reused (validate.py enforces it)
@@ -285,6 +287,7 @@ Ukrainian is the primary language of the data. English titles, descriptions and 
 - NIST publications are US government works in the public domain.
 - **ISO text is copyrighted.** Only control identifiers and the project's own short labels are published. Never paste ISO wording into the data.
 - NATO documents: list only what is publicly available. Restricted documents are listed by reference only.
+- The text corpus (`corpus/`) holds only texts that are public and may be republished: Ukrainian official documents yes; NATO documents ledger-only (no reuse terms found); standards (DSTU, ISO, VST) and restricted documents never. `scripts/corpus.py check` enforces it in CI; rules in `corpus/README.md`.
 
 ## 5. How the site works
 
@@ -331,7 +334,7 @@ The site serves one path, shown on the start page as a diagram ("How to build a 
 | 1. Profile: the questionnaire gives the requirements | here | done |
 | 2. Download: the draft SoA or CSF target profile in Excel, or the CISO Assistant libraries | here | done |
 | 3. Import into CISO Assistant or a similar tool | the user's tool | libraries done; a how-to and a per-profile preset planned |
-| 4. Updates: hear about a release and pull it without losing one's own work | here and the user's tool | CISO Assistant library versions done; release feed, Excel changes sheet and URN guard planned |
+| 4. Updates: hear about a release and pull it without losing one's own work | here and the user's tool | CISO Assistant library versions, laws and scenario feeds, and a sync script that pulls new versions into the user's CISO Assistant done; Excel changes sheet and URN guard planned |
 | 5. Risk assessment beyond the legal minimum | the user's tool | guide done; reference risk scenarios in progress (`#/scenarios`, AI drafts) |
 | 6. Policies: CIS templates or one's own | the user's tool | policy names and CIS template links done; a guide planned |
 | 7. Implementation: GRC engineering | the user's tool | guide done |
@@ -340,7 +343,7 @@ Planned, roughly in order:
 
 1. **URN guard** (before going public; held during alpha, owner's decision of 2026-11-19). The build fails if a requirement URN or an implementation group of the last release disappears without being listed as retired. CISO Assistant deletes a requirement missing from a new version together with its assessments, and drops a missing group from the audits that selected it. A repealed provision stays in the library, marked as repealed.
 2. **Policy links** (done 2026-11-19). A `url` column in `data/policies.csv`, taken from the hyperlinks in the CIS/MS-ISAC NIST CSF Policy Template Guide (2024); a "Documents" sheet in the SoA export with clickable links (34 of the 36 CIS documents; the guide gives none for "802.11 Wireless" and "Secure Coding"); the links in the CISO Assistant `typical_evidence`. Links only: the templates are not copied.
-3. **Release feed and Excel changes sheet.** An Atom feed of releases (data version, date, note, libraries changed), so users can subscribe; a "Changes since version X" sheet in the SoA export, keyed by the permanent provision IDs, so a user can merge a new download into the old one by hand. CISO Assistant does not check our site for new releases; the user uploads the new zip.
+3. **Release feed and Excel changes sheet.** An Atom feed of releases (data version, date, note, libraries changed), so users can subscribe; a "Changes since version X" sheet in the SoA export, keyed by the permanent provision IDs, so a user can merge a new download into the old one by hand. CISO Assistant does not check our site for new releases. Since 2026-12-02 `scripts/ciso_assistant_sync.py` does it on the user's side: it reads `data/ciso-assistant/index.json` (written by `build.py`), uploads the newer libraries and applies the update, holding any update that removes requirements (`docs/CISO_ASSISTANT_SYNC.md`).
 4. **A CISO Assistant preset per profile.** CISO Assistant presets (library object `preset`) scaffold objects and a guided journey: compliance assessments with implementation groups already selected, a risk assessment, applied controls, policies. The site would generate one at step 6 from the user's answers: an audit for each applicable act with that profile's groups, and an empty risk assessment. This carries the profile into the tool, which a framework library alone cannot.
-5. **Reference risk scenarios** from the techniques used against Ukrainian organisations. A threats library (MITRE ATT&CK techniques, each tied to the public reports that show its use in Ukraine) and a risk-scenario sheet for CISO Assistant's import of a risk assessment (it matches scenarios by `ref_id`, so a re-import updates them). No likelihood or impact values: the analyst decides whether a scenario applies, rates it and compares it with the risk appetite. Each scenario lists the mitigating controls, and marks those the profile already requires by law. This content goes stale in months, so it needs an owner and a review cycle before it ships. **Work in progress since 2026-12-01:** 13 AI-drafted scenarios from CERT-UA advisories in `data/risk-scenarios.yaml`, following the exchange-layer model (who exploits which weakness, in which system class, to gain what; control objectives with ISO/IEC 27001, NIST SP 800-53 and CIS crosswalks), with Atom and MISP feeds, a CISO Assistant library and risk assessment sheet, signed reviews and proposals (`scenarios/README.md`). Marking the objectives a profile already requires by law, and an owner with a review cycle, are still open.
+5. **Reference risk scenarios** from the techniques used against Ukrainian organisations. A threats library (MITRE ATT&CK techniques, each tied to the public reports that show its use in Ukraine) and a risk-scenario sheet for CISO Assistant's import of a risk assessment (it matches scenarios by `ref_id`, so a re-import updates them). No likelihood or impact values: the analyst decides whether a scenario applies, rates it and compares it with the risk appetite. Each scenario lists the mitigating controls, and marks those the profile already requires by law. This content goes stale in months, so it needs an owner and a review cycle before it ships. **Work in progress since 2026-12-01:** 13 AI-drafted scenarios from CERT-UA advisories in `data/risk-scenarios.yaml`, following the exchange-layer model (who exploits which weakness, in which system class, to gain what; control objectives with ISO/IEC 27001, NIST SP 800-53 and CIS crosswalks), with Atom feeds, a CISO Assistant library and risk assessment sheet, signed reviews and proposals (`scenarios/README.md`). Marking the objectives a profile already requires by law, and an owner with a review cycle, are still open.
 6. **Guides:** importing into CISO Assistant, and writing policies from the templates.

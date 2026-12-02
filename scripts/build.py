@@ -7,6 +7,7 @@ What it adds to the files kept in the repository (nothing generated is stored in
                                            ELI ontology 1.5 and, for bills and EU proposals, ELI-DL
   data/grc-foundation-ua.xlsx              one readable workbook for people: register, chains and
                                            mappings with names and texts joined in
+  data/sources-ledger.xlsx, corpus-index.csv  the source ledger: where each text in corpus/ came from
 
 ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:Work). Official ELIs
 (EU acts) are absolute; the project's ELI-pattern identifiers are written relative to the file
@@ -17,6 +18,7 @@ the official language; this project's translations go to rdfs:label only.
 Usage:  python3 scripts/build.py            # then: python3 -m http.server 8000 -d _site
 """
 import csv
+import hashlib
 import io
 import datetime as dt
 import json
@@ -25,8 +27,10 @@ import zipfile
 from pathlib import Path
 
 import openpyxl
+import yaml
 from openpyxl.styles import Alignment, Font, PatternFill
 
+import corpus
 import export_ciso_assistant
 import mapdata
 import reviews
@@ -367,6 +371,30 @@ def write_readable(*args):
             print(f"updated {path.relative_to(ROOT)}")
 
 
+def write_ca_index(folder):
+    """data/ciso-assistant/index.json: every library with its urn, version, kind, dependencies and the note on what
+    changed in that version (mappings/ciso-assistant-versions.json), for scripts/ciso_assistant_sync.py."""
+    state = json.loads((ROOT / "mappings" / "ciso-assistant-versions.json").read_text(encoding="utf-8"))
+    order = {"framework": 0, "risk": 1, "mapping": 2}
+    libs = []
+    for f in sorted(folder.glob("*.yaml")):
+        y = yaml.safe_load(f.read_text(encoding="utf-8"))
+        objs = y.get("objects") or {}
+        kind = "framework" if "framework" in objs else "mapping" if "requirement_mapping_sets" in objs or "requirement_mapping_set" in objs else "risk"
+        st = state.get(y["urn"], {})
+        libs.append({"file": f.name, "urn": y["urn"], "version": int(y["version"]), "locale": y.get("locale", "uk"),
+                     "kind": kind, "ref_id": y.get("ref_id", ""), "name": y.get("name", ""),
+                     "name_en": ((y.get("translations") or {}).get("en") or {}).get("name", ""),
+                     "dependencies": y.get("dependencies") or [],
+                     "note_uk": st.get("note_uk", ""), "note_en": st.get("note_en", ""),
+                     "removals": st.get("removals", []),
+                     "sha256": hashlib.sha256(f.read_bytes()).hexdigest()})
+    libs.sort(key=lambda x: (order[x["kind"]], x["ref_id"]))
+    index = {"format": "grc-foundation-ua/ciso-assistant-index@1", "generated": dt.date.today().isoformat(), "libraries": libs}
+    (folder / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return index
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -405,6 +433,10 @@ def main():
     readable_workbook(OUT / "data" / "grc-foundation-ua.xlsx", meta, sources, types, sectors, read_csv("applicability.csv"),
                       relations, provisions, mappings, frameworks, controls, read_csv("decisions.csv"))
 
+    # the source ledger (scripts/corpus.py, corpus/README.md): official link, where the text came from, edition, hash
+    ledger_rows = corpus.ledger(OUT / "data" / "sources-ledger.xlsx")
+    shutil.copy2(corpus.INDEX, OUT / "data" / "corpus-index.csv")
+
     # CISO Assistant libraries (YAML), one framework and one mapping library per act, plus a zip of all of them
     files = export_ciso_assistant.export(OUT / "data", meta, sources, types, sectors, provisions, mappings,
                                          read_csv("applicability.csv"), read_csv("decisions.csv"), read_csv("policies.csv"),
@@ -418,11 +450,14 @@ def main():
     if sc_err:
         raise SystemExit("data/risk-scenarios.yaml has errors, run scripts/validate.py:\n" + "\n".join(sc_err[:20]))
     sc_files = scenarios.export(OUT, sc, meta["site_url"])
+    # the manifest the CISO Assistant sync script reads (scripts/ciso_assistant_sync.py, docs/CISO_ASSISTANT_SYNC.md)
+    ca_index = write_ca_index(OUT / "data" / "ciso-assistant")
+    shutil.copy2(ROOT / "scripts" / "ciso_assistant_sync.py", OUT / "data" / "ciso-assistant" / "ciso_assistant_sync.py")
     # what changed in the register and the mappings: data/updates.json and the laws feeds (git history: fetch-depth 0)
     up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m))
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
         z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
-    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources, {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
+    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
 
 
 if __name__ == "__main__":
