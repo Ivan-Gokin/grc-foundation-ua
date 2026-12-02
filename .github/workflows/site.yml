@@ -38,7 +38,7 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE"
+          git fetch --no-tags origin "$BASE"  # no --depth: it would make the clone shallow and drop the history the laws feeds need
           edited=$(git diff --name-only --diff-filter=MDR "$BASE" HEAD -- 'reviews/*.csv')
           if [ -n "$edited" ] && [ "$AUTHOR" != "$OWNER" ]; then
             echo "::error::only the maintainer changes existing review files: $edited"; exit 1
