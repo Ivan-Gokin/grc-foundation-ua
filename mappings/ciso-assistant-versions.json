@@ -531,6 +531,32 @@
   "note_uk": "Зміни у версії 2026101700 (дані data-2026.10.11): перша версія з журналом змін.",
   "version": 2026101700
  },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-law-2939-vi": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "3261767d11f599d49049a268aa3a056d209a44237625daa02e653548909e1b61",
+  "items": {
+   "a18": "d25cc737be ст. 14 ч. 1 п. 2; ст. 18",
+   "a6": "cb6fd4580b ст. 6 ч. 1, 2",
+   "a9": "98402943cc ст. 9 ч. 2, 3"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-law-3855-xii": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "c22e2327b1c5b4d51a145983c8ced3dddf3592fd005c0cbe9ab5205c162dbaf6",
+  "items": {
+   "a20": "3355bdfd0e ст. 20",
+   "a21": "b96624a8ca ст. 21",
+   "a27": "6ae6048e74 ст. 27, 28"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-80-94-vr": {
   "data": "data-2026.10.11",
   "date": "2026-10-17",
@@ -2608,6 +2634,32 @@
   "note_en": "Changes in version 2026101701 (data data-2026.10.11), requirements: 42 changed (ст. 4 ч. 3; ст. 4 ч. 4; ст. 4 ч. 5; ст. 6 ч. 1 абз. перший – другий; ст. 6 ч. 1 абз. третій; ст. 6 ч. 2; ст. 6 ч. 3; ст. 6 ч. 5; ст. 6 ч. 6; ст. 6 ч. 8 and 32 more).",
   "note_uk": "Зміни у версії 2026101701 (дані data-2026.10.11), вимоги: змінено 42 (ст. 4 ч. 3; ст. 4 ч. 4; ст. 4 ч. 5; ст. 6 ч. 1 абз. перший – другий; ст. 6 ч. 1 абз. третій; ст. 6 ч. 2; ст. 6 ч. 3; ст. 6 ч. 5; ст. 6 ч. 6; ст. 6 ч. 8 і ще 32).",
   "version": 2026101701
+ },
+ "urn:grc-foundation-ua:risk:library:ua-law-2939-vi": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "f74b61d381a3f20a1d3a4526e66e44974d20f6f581cc606bd08c69e543e6a2a5",
+  "items": {
+   "a18": "7a2ab47303 ст. 14 ч. 1 п. 2; ст. 18",
+   "a6": "95d61668e9 ст. 6 ч. 1, 2",
+   "a9": "b23f868ee1 ст. 9 ч. 2, 3"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
+ "urn:grc-foundation-ua:risk:library:ua-law-3855-xii": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "43c9f4fa9029bd2a60dc4d3ad77bf98f383b0dc1909b92e4082bab16f8d59333",
+  "items": {
+   "a20": "ec7c829ea5 ст. 20",
+   "a21": "d87184ee65 ст. 21",
+   "a27": "faf04ea880 ст. 27, 28"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
  },
  "urn:grc-foundation-ua:risk:library:ua-law-80-94-vr": {
   "data": "data-2026.10.11",
