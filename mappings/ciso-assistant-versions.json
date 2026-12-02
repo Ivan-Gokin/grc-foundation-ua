@@ -374,6 +374,20 @@
   "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
   "version": 2026111900
  },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-764-2024": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "e6ae1599a0785df6f08b5586d28368aec88612f9778fe68dada74704d33ae225",
+  "items": {
+   "v16": "229dda6cee п. 16–20 Вимог",
+   "v22": "494c1a3e24 п. 22–26 Вимог",
+   "v45": "df7fee6948 п. 37, 45 Вимог",
+   "v8": "397c745102 п. 8, 15, 31 Вимог"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
  "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-818-2023": {
   "data": "data-2026.11.19",
   "date": "2026-11-19",
@@ -2450,6 +2464,20 @@
    "p56": "94303682b9 п. 56–58, 61, 62 Порядку",
    "p59": "ef0b3f3685 п. 59, додаток 5 Порядку",
    "p6": "0ad29adee0 п. 6, 7, 21–23, 63 Порядку"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
+ "urn:grc-foundation-ua:risk:library:ua-cmu-764-2024": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "2be20ea85824a7939e9a18ef01bbb0b6e280d2c76724e03199c5b16e915434f4",
+  "items": {
+   "v16": "1c33c1216a п. 16–20 Вимог",
+   "v22": "2b346618da п. 22–26 Вимог",
+   "v45": "e5e2b81472 п. 37, 45 Вимог",
+   "v8": "dbee4b1bec п. 8, 15, 31 Вимог"
   },
   "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
   "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
