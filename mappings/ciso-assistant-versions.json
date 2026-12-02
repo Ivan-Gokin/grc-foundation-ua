@@ -275,6 +275,33 @@
   "note_uk": "Зміни у версії 2026101700 (дані data-2026.10.11): перша версія з журналом змін.",
   "version": 2026101700
  },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-818-2023": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "3b5af11ed0342df0fa9fa228178ae5d64759fb1e2ea0a06ab034d262778859a1",
+  "items": {
+   "p1": "25fe522a4e п. 1 Порядку",
+   "p12": "a4cbca9f1d п. 12, 16 Порядку",
+   "p3": "ce7079ddbd п. 2 постанови; п. 3, 4, 13, 18 Порядку",
+   "p5": "5ed87a99bd п. 5–7, 10 Порядку"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-943-2020": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "c494ade15a940e38e1a8b2c7709c9fcc36cb3750ed646c08e3e5c54c993ec565",
+  "items": {
+   "p16": "1da56fb67a п. 16–19 Порядку",
+   "p20": "63657d6813 п. 12, 20, 21 Порядку",
+   "p22": "37cbfce850 п. 22 Порядку"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-1882-ix": {
   "data": "data-2026.10.11",
   "date": "2026-10-17",
@@ -2069,6 +2096,33 @@
   "note_en": "Changes in version 2026101701 (data data-2026.10.11), requirements: 22 changed (пп. 34–41; пп. 42–53; пп. 54–62; пп. 95–99; пп. 100–107; п. 14; пп. 18–33; пп. 74–85; пп. 3–4, 4-1; пп. 86–91 and 12 more).",
   "note_uk": "Зміни у версії 2026101701 (дані data-2026.10.11), вимоги: змінено 22 (пп. 34–41; пп. 42–53; пп. 54–62; пп. 95–99; пп. 100–107; п. 14; пп. 18–33; пп. 74–85; пп. 3–4, 4-1; пп. 86–91 і ще 12).",
   "version": 2026101701
+ },
+ "urn:grc-foundation-ua:risk:library:ua-cmu-818-2023": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "49456f492a4424b6d226bce95c338396057c7d7b5975ef566b404dbfa3e4c884",
+  "items": {
+   "p1": "a7e51ff3c3 п. 1 Порядку",
+   "p12": "648ec2232c п. 12, 16 Порядку",
+   "p3": "1f6ea8b432 п. 2 постанови; п. 3, 4, 13, 18 Порядку",
+   "p5": "96ceb7a53f п. 5–7, 10 Порядку"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
+ "urn:grc-foundation-ua:risk:library:ua-cmu-943-2020": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "2c8ce2e43217bfcdf50c14072f80cc22ab38d955635143f554ca6249d5b149fa",
+  "items": {
+   "p16": "aa4a4e9191 п. 16–19 Порядку",
+   "p20": "b49252d56e п. 12, 20, 21 Порядку",
+   "p22": "5ee73cd367 п. 22 Порядку"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
  },
  "urn:grc-foundation-ua:risk:library:ua-law-1882-ix": {
   "data": "data-2026.10.11",
