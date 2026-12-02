@@ -50,7 +50,8 @@ GROUP = {"law": "ua/law", "presidential_decree": "ua/president", "cmu_resolution
          "guidance": "ua/other", "ua_bill": "ua/bills", "international_agreement": "intl",
          "nato_policy": "nato", "eu_act": "eu", "eu_proposal": "eu"}
 NO_TEXT_TYPES = {"dstu": "стандарт: тексти стандартів продаються, не публікуємо", "vst": "відомчий стандарт з обмеженим доступом"}
-METADATA_ONLY_TYPES = {"nato_policy": "умови повторного поширення документів НАТО не перевірено"}
+METADATA_ONLY_TYPES = {"nato_policy": "умови повторного поширення документів НАТО не перевірено",
+                       "ua_bill": "законопроєкт: ще не акт органу влади, текст не публікуємо; документи — на картці законопроєкту"}
 TEXT_VALUES = {"published", "metadata"}
 SHEET = {"ua/law": "Закони", "ua/president": "Укази Президента", "ua/cmu": "КМУ", "ua/nbu": "НБУ", "ua/ssscip": "Держспецзв'язку",
          "ua/ndtzi": "НД ТЗІ", "ua/other": "Інші органи", "ua/bills": "Законопроєкти", "intl": "Міжнародні договори",
@@ -87,16 +88,18 @@ class _Text(HTMLParser):
         self.out, self.skip = [], 0
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style"):
+        if tag in ("script", "style", "title"):
             self.skip += 1
         if tag in self.BLOCK:
             self.out.append("\n")
 
     def handle_endtag(self, tag):
-        if tag in ("script", "style"):
+        if tag in ("script", "style", "title"):
             self.skip -= 1
         if tag in self.BLOCK:
             self.out.append("\n")
+        elif tag in ("td", "th"):  # EUR-Lex lays out numbered points as table cells: "(a)" | text
+            self.out.append(" ")
 
     def handle_data(self, data):
         if not self.skip:
@@ -108,6 +111,17 @@ def tidy(text):
     text = re.sub(r"[ \t]+", " ", text)
     text = "\n".join(line.strip() for line in text.split("\n"))
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+
+
+def from_html(raw):
+    """zakon.rada.gov.ua print pages (see from_rada_html); otherwise the whole document text (EUR-Lex TXT/HTML)."""
+    if "Постійна адреса".encode() in raw:
+        return from_rada_html(raw)
+    p = _Text()
+    p.feed(raw.decode("utf-8", "replace"))
+    text = tidy(html.unescape("".join(p.out)))
+    # EUR-Lex puts a point's label and its text in separate table cells: "(a)\n\ntext" -> "(a) text"
+    return re.sub(r"(?m)^(\([a-z0-9]{1,5}\)|\d{1,3}\.|—|–)\n+(?=\S)", r"\1 ", text), ""
 
 
 def from_rada_html(raw):
@@ -137,10 +151,21 @@ def from_docx(raw):
     return tidy("\n".join(paras))
 
 
-def from_pdf(path):
+def from_pdf(path, ocr=False):
     if not shutil.which("pdftotext"):
         sys.exit("pdftotext (poppler-utils) is needed for PDF files")
-    return tidy(subprocess.run(["pdftotext", "-layout", str(path), "-"], check=True, capture_output=True).stdout.decode("utf-8", "replace"))
+    if not ocr:
+        return tidy(subprocess.run(["pdftotext", "-layout", str(path), "-"], check=True, capture_output=True).stdout.decode("utf-8", "replace"))
+    # a scan: render the pages and recognise them (tesseract with the ukr model; TESSDATA_PREFIX may point to it)
+    if not (shutil.which("pdftoppm") and shutil.which("tesseract")):
+        sys.exit("--ocr needs pdftoppm and tesseract with the ukr language model")
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", str(path), f"{tmp}/p"], check=True, capture_output=True)
+        pages = []
+        for img in sorted(Path(tmp).glob("p*.png")):
+            pages.append(subprocess.run(["tesseract", str(img), "-", "-l", "ukr+eng", "--psm", "4"], check=True,
+                                        capture_output=True).stdout.decode("utf-8", "replace"))
+        return tidy("\n\n".join(pages))
 
 
 def from_doc(path):
@@ -154,15 +179,15 @@ def from_doc(path):
         return tidy(out.read_text(encoding="utf-8", errors="replace"))
 
 
-def extract(path):
+def extract(path, ocr=False):
     raw = path.read_bytes()
     ext = path.suffix.lower()
     if ext in (".html", ".htm"):
-        return (*from_rada_html(raw), "html")
+        return (*from_html(raw), "html")
     if ext == ".docx":
         return from_docx(raw), "", "docx"
     if ext == ".pdf":
-        return from_pdf(path), "", "pdf"
+        return from_pdf(path, ocr), "", "pdf"
     if ext == ".doc":
         return from_doc(path), "", "doc"
     if ext == ".txt":
@@ -181,19 +206,20 @@ def add(a):
     if a.id not in reg:
         sys.exit(f"{a.id}: not in data/sources.csv")
     src = reg[a.id]
-    path = Path(a.file)
-    raw = path.read_bytes()
-    sha = hashlib.sha256(raw).hexdigest()
     text_mode = a.text or ("metadata" if src["type"] in METADATA_ONLY_TYPES else "published")
+    if not a.file and text_mode != "metadata":
+        sys.exit(f"{a.id}: a file is needed unless --text metadata")
+    path = Path(a.file) if a.file else None
+    sha = hashlib.sha256(path.read_bytes()).hexdigest() if path else ""  # a ledger-only row may record a source without a copy
     if src["type"] in NO_TEXT_TYPES or src["text_access"] != "public":
         sys.exit(f"{a.id}: {NO_TEXT_TYPES.get(src['type'], 'access ' + src['text_access'])} — not added")
     group = GROUP.get(src["type"], "other")
     part = a.part or ""
     rel = ""
     edition = a.edition or ""
-    fmt = path.suffix.lower().lstrip(".")
+    fmt = path.suffix.lower().lstrip(".") if path else ""
     if text_mode == "published":
-        text, ed_found, fmt = extract(path)
+        text, ed_found, fmt = extract(path, a.ocr)
         edition = edition or ed_found
         if len(text) < 200:
             sys.exit(f"{a.id}: extracted only {len(text)} characters (scanned PDF or script-loaded page?)")
@@ -206,7 +232,8 @@ def add(a):
     rows = [r for r in read_index() if not (r["source_id"] == a.id and r["part"] == part)]
     rows.append({"source_id": a.id, "part": part, "file": rel, "title": a.title or src["title_uk"] or src["short_ref_uk"],
                  "url": a.url, "retrieved_from": a.from_ or a.url, "retrieved": a.retrieved, "edition": edition, "sha256": sha,
-                 "format": fmt, "text": text_mode, "note": a.note or METADATA_ONLY_TYPES.get(src["type"], "") if text_mode == "metadata" else a.note or ""})
+                 "format": fmt, "text": text_mode, "note": a.note or METADATA_ONLY_TYPES.get(src["type"], "") if text_mode == "metadata"
+                 else a.note or ("скан: текст розпізнано OCR, можливі помилки розпізнавання" if a.ocr else "")})
     write_index(rows)
     print(f"{a.id}{'/' + part if part else ''}: {text_mode}{' -> corpus/' + rel if rel else ''}")
 
@@ -228,8 +255,8 @@ def check():
             continue
         if r["text"] not in TEXT_VALUES:
             errors.append(f"{where}: text must be one of {sorted(TEXT_VALUES)}")
-        if not re.fullmatch(r"[0-9a-f]{64}", r["sha256"]):
-            errors.append(f"{where}: sha256 of the original is missing")
+        if not re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and not (r["text"] == "metadata" and not r["format"] and not r["sha256"]):
+            errors.append(f"{where}: sha256 of the original is missing (only a ledger-only row without a copy may leave it and format empty)")
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["retrieved"]):
             errors.append(f"{where}: retrieved date YYYY-MM-DD is missing")
         if not r["url"].startswith("http") or not r["retrieved_from"].startswith("http"):
@@ -345,7 +372,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("add")
     p.add_argument("id")
-    p.add_argument("file")
+    p.add_argument("file", nargs="?", help="the original file; may be left out for a ledger-only row with no copy")
     p.add_argument("--url", required=True)
     p.add_argument("--from", dest="from_")
     p.add_argument("--retrieved", default=dt.date.today().isoformat())
@@ -354,6 +381,7 @@ def main(argv=None):
     p.add_argument("--title")
     p.add_argument("--text", choices=sorted(TEXT_VALUES))
     p.add_argument("--note")
+    p.add_argument("--ocr", action="store_true", help="the PDF is a scan: recognise its text (tesseract, ukr+eng)")
     sub.add_parser("check")
     p = sub.add_parser("ledger")
     p.add_argument("out")
