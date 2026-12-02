@@ -361,6 +361,19 @@
   "note_uk": "Зміни у версії 2026101700 (дані data-2026.10.11): перша версія з журналом змін.",
   "version": 2026101700
  },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-75-2025": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "f82b4bafabda0a4ba6229a9656cd3144b57b8d937c2586b01766d55a1dde33b0",
+  "items": {
+   "p56": "fe9853f488 п. 56–58, 61, 62 Порядку",
+   "p59": "bf0405f0df п. 59, додаток 5 Порядку",
+   "p6": "810b4e42f4 п. 6, 7, 21–23, 63 Порядку"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
  "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-818-2023": {
   "data": "data-2026.11.19",
   "date": "2026-11-19",
@@ -2377,6 +2390,19 @@
   "note_en": "Changes in version 2026101701 (data data-2026.10.11), requirements: 22 changed (пп. 34–41; пп. 42–53; пп. 54–62; пп. 95–99; пп. 100–107; п. 14; пп. 18–33; пп. 74–85; пп. 3–4, 4-1; пп. 86–91 and 12 more).",
   "note_uk": "Зміни у версії 2026101701 (дані data-2026.10.11), вимоги: змінено 22 (пп. 34–41; пп. 42–53; пп. 54–62; пп. 95–99; пп. 100–107; п. 14; пп. 18–33; пп. 74–85; пп. 3–4, 4-1; пп. 86–91 і ще 12).",
   "version": 2026101701
+ },
+ "urn:grc-foundation-ua:risk:library:ua-cmu-75-2025": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "3bb09972ce034b5bcdd1dd0c12566615c3e047a8cf06235f433120c5e08f205e",
+  "items": {
+   "p56": "94303682b9 п. 56–58, 61, 62 Порядку",
+   "p59": "ef0b3f3685 п. 59, додаток 5 Порядку",
+   "p6": "0ad29adee0 п. 6, 7, 21–23, 63 Порядку"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-818-2023": {
   "data": "data-2026.11.19",
