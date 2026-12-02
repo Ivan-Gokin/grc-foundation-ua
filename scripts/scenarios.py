@@ -7,9 +7,8 @@ Format and rules: scenarios/README.md.
 Outputs (under <out>, normally _site/):
   data/risk-scenarios.json                     everything the site needs, statements composed in both languages
   feeds/scenarios/<lang>/all.xml               Atom feed of all scenarios, newest change first
-  feeds/scenarios/<lang>/<system-class>.xml    one Atom feed per system class
-  feeds/scenarios/<lang>/scenarios.opml        every feed of that language, for importing into a feed reader
-  data/misp/                                   a static MISP feed (manifest.json, hashes.csv, one event per scenario)
+  feeds/scenarios/<lang>/<sector>.xml          one Atom feed per questionnaire sector: scenarios seen against it (or a
+                                               broader or narrower sector) and those seen against any organisation
   data/ciso-assistant/risk-scenarios.yaml      a CISO Assistant library: a threat per scenario, a reference control
                                                per control objective
 
@@ -22,12 +21,10 @@ usage: python3 scripts/scenarios.py export [outdir=_site]           # check, the
 import argparse
 import csv
 import datetime as dt
-import hashlib
 import io
 import json
 import re
 import sys
-import uuid
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -61,6 +58,11 @@ def iso_ids():
         return {r["id"] for r in csv.DictReader(f) if r["level"] == "control"}
 
 
+def sectors():
+    with open(ROOT / "data" / "sectors.csv", encoding="utf-8") as f:
+        return {r["id"] for r in csv.DictReader(f)}
+
+
 def check(d, iso=None):
     """Return (errors, warnings) for the scenario file."""
     errors, warnings = [], []
@@ -79,6 +81,7 @@ def check(d, iso=None):
             if not (v.get("en") and v.get("uk")):
                 E(f"lists.{name}.{key}", "needs en and uk")
     seen, today = set(), dt.date.today()
+    sector_ids = sectors()
     for i, s in enumerate(d.get("scenarios") or []):
         sid = s.get("id", f"#{i + 1}")
         w = f"scenario {sid}"
@@ -106,6 +109,11 @@ def check(d, iso=None):
             for v in vals:
                 if v not in (lists.get(lst) or {}):
                     E(w, f"{f}: '{v}' is not in lists.{lst}")
+        for v in s.get("seen_against") or []:
+            if v != "any" and v not in sector_ids:
+                E(w, f"seen_against: '{v}' is not a sector id in data/sectors.csv (or 'any')")
+        if "seen_against" not in s or not (s.get("seen_en") and s.get("seen_uk")):
+            E(w, "seen_against, seen_en and seen_uk are required (seen_against may be [])")
         for v in s.get("sectors") or []:
             if v not in NACE:
                 E(w, f"sectors: '{v}' is not a NACE section letter (A-U)")
@@ -220,7 +228,7 @@ def site_data(d):
 # ---------- Atom feeds ----------
 
 def page_url(site, sid=None):
-    return site.rstrip("/") + "/#/scenarios" + (f"?id={sid}" if sid else "")
+    return site.rstrip("/") + "/#/risks" + (f"?id={sid}" if sid else "")
 
 
 def entry_html(s, lists, lang):
@@ -269,88 +277,29 @@ def atom(site, lang, title, feed_path, scenarios, lists):
     return "\n".join(x) + "\n"
 
 
+def relevant(s, want):
+    """A scenario belongs in a sector's feed if its advisory named that sector (or a broader or narrower one), or none."""
+    seen = set(s.get("seen_against") or [])
+    return "any" in seen or bool(seen & want)
+
+
 def write_feeds(out, d, site):
+    import updates  # the same sector tree as the laws feeds
     lists, files = d["lists"], []
+    tree, sector_rows = updates.sector_tree()
     for lang in LANGS:
         base = Path("feeds") / "scenarios" / lang
         (out / base).mkdir(parents=True, exist_ok=True)
         head = "Risk scenarios" if lang == "en" else "Сценарії ризиків"
         feeds = [("all", f"{head} ({WIP[lang].lower()})", d["scenarios"])]
-        for c, v in lists["system_classes"].items():
-            feeds.append((c, f"{head}: {v[lang]} ({WIP[lang].lower()})",
-                          [s for s in d["scenarios"] if c in s["system_classes"]]))
-        outline = []
+        for r in sector_rows:
+            label = r.get(f"label_{lang}") or r["label_uk"]
+            feeds.append((r["id"], f"{head}: {label} ({WIP[lang].lower()})", [s for s in d["scenarios"] if relevant(s, tree[r["id"]])]))
         for name, title, items in feeds:
             path = (base / f"{name}.xml").as_posix()
             (out / path).write_text(atom(site, lang, title, path, items, lists), encoding="utf-8")
             files.append(path)
-            outline.append(f'<outline type="rss" text="{escape(title)}" title="{escape(title)}" '
-                           f'xmlUrl="{escape(site.rstrip("/") + "/" + path)}" htmlUrl="{escape(page_url(site))}"/>')
-        opml = ['<?xml version="1.0" encoding="utf-8"?>', '<opml version="2.0">',
-                f"<head><title>{escape(head)}</title></head>", "<body>", *outline, "</body>", "</opml>"]
-        (out / base / "scenarios.opml").write_text("\n".join(opml) + "\n", encoding="utf-8")
-        files.append((base / "scenarios.opml").as_posix())
     return files
-
-
-# ---------- MISP static feed ----------
-
-def write_misp(out, d, site):
-    """A static MISP feed (the format MISP's "Feeds" fetch: manifest.json, hashes.csv, <uuid>.json).
-    MISP has no standard object for a risk scenario yet, so each scenario is an event of plain attributes:
-    the statement, the event, each vulnerability and objective as text, the sources as links."""
-    lists = d["lists"]
-    ns = uuid.uuid5(uuid.NAMESPACE_URL, site)
-    org = {"name": "grc-foundation-ua", "uuid": str(uuid.uuid5(ns, "org"))}
-    base = out / "data" / "misp"
-    base.mkdir(parents=True, exist_ok=True)
-    manifest, hashes = {}, []
-    for s in d["scenarios"]:
-        ev_uuid = str(uuid.uuid5(ns, f"scenario/{s['id']}"))
-        ts = str(int(dt.datetime.combine(s["changed"], dt.time(), dt.timezone.utc).timestamp()))
-        tags = [{"name": "tlp:clear", "colour": "#ffffff"},
-                {"name": 'workflow:state="draft"', "colour": "#b0b0b0"},
-                {"name": f'{PACKAGER}:status="work-in-progress"', "colour": "#e0a100"}]
-        tags += [{"name": f'{PACKAGER}:system-class="{c}"', "colour": "#3b6ea5"} for c in s["system_classes"]]
-        tags.append({"name": f'{PACKAGER}:gain="{s["gain"]}"', "colour": "#3b6ea5"})
-        attrs = []
-
-        def add(kind, category, value, comment):
-            a_uuid = str(uuid.uuid5(uuid.UUID(ev_uuid), f"{kind}|{comment}|{value}"))
-            attrs.append({"uuid": a_uuid, "type": kind, "category": category, "value": value, "comment": comment,
-                          "to_ids": False, "distribution": "5", "timestamp": ts})
-            hashes.append((hashlib.md5(value.encode("utf-8")).hexdigest(), ev_uuid))
-
-        add("text", "Other", statement(s, lists, "en"), "risk scenario statement (en)")
-        add("text", "Other", statement(s, lists, "uk"), "risk scenario statement (uk)")
-        add("text", "Other", s["event_en"], "how it unfolded (en)")
-        for v in s["vulnerabilities"]:
-            add("text", "Other", v["en"], "vulnerability condition")
-        for o in s["objectives"]:
-            cross = f"ISO/IEC 27001:2022 {', '.join(o['iso'])}"
-            if o.get("nist"):
-                cross += f"; NIST SP 800-53 {', '.join(o['nist'])}"
-            if o.get("cis"):
-                cross += f"; CIS Controls v8.1 {', '.join(o['cis'])}"
-            add("text", "Other", f"{o['id']}: {o['en']} ({cross})", "control objective")
-        for t in s.get("attack") or []:
-            add("text", "Other", t, "MITRE ATT&CK technique")
-        for x in s["sources"]:
-            add("link", "External analysis", x["url"], f"source: {x['ref']}")
-        add("link", "External analysis", page_url(site, s["id"]), "scenario page")
-        info = f"[WIP] Risk scenario {s['id']} v{s['version']}: {s['title_en']}"
-        event = {"uuid": ev_uuid, "info": info, "date": iso_date(s["added"]), "timestamp": ts,
-                 "publish_timestamp": ts, "published": True, "analysis": "1", "threat_level_id": "4",
-                 "distribution": "3", "Orgc": org, "Tag": tags, "Attribute": attrs}
-        (base / f"{ev_uuid}.json").write_text(json.dumps({"Event": event}, ensure_ascii=False, indent=1) + "\n",
-                                              encoding="utf-8")
-        manifest[ev_uuid] = {"info": info, "Orgc": org, "analysis": "1", "threat_level_id": "4", "timestamp": ts,
-                             "date": iso_date(s["added"]), "Tag": tags}
-    (base / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    buf = io.StringIO()
-    csv.writer(buf, lineterminator="\n").writerows(hashes)
-    (base / "hashes.csv").write_text(buf.getvalue(), encoding="utf-8")
-    return ["data/misp/manifest.json", "data/misp/hashes.csv"] + [f"data/misp/{u}.json" for u in manifest]
 
 
 # ---------- CISO Assistant library ----------
@@ -411,7 +360,7 @@ def export(out, d, site):
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "data" / "risk-scenarios.json").write_text(json.dumps(site_data(d), ensure_ascii=False, indent=1) + "\n",
                                                       encoding="utf-8")
-    files = ["data/risk-scenarios.json"] + write_feeds(out, d, site) + write_misp(out, d, site)
+    files = ["data/risk-scenarios.json"] + write_feeds(out, d, site)
     (out / "data" / "ciso-assistant").mkdir(parents=True, exist_ok=True)
     (out / "data" / "ciso-assistant" / "risk-scenarios.yaml").write_text(
         yaml.safe_dump(ca_library(d, site), allow_unicode=True, sort_keys=False, width=110), encoding="utf-8")

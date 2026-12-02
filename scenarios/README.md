@@ -20,10 +20,9 @@ The scenario leaves to the reader: the evidence that it applies to them, likelih
 |---|---|
 | The library (source) | `data/risk-scenarios.yaml` |
 | Checks and exports | `scripts/scenarios.py` (validate.py and build.py call it) |
-| Site | `#/scenarios`: library, scenario pages, subscribe, CISO Assistant, propose |
-| Atom feeds | `feeds/scenarios/<uk\|en>/all.xml`, one per system class, `scenarios.opml` |
-| MISP feed | `data/misp/` (manifest.json, hashes.csv, one event per scenario) |
-| CISO Assistant library | `data/ciso-assistant/risk-scenarios.yaml`, also in `ciso-assistant-libraries.zip` |
+| Site | `#/risks` (Cyber risks): your threat landscape, your cyber risk register, the library, scenario pages, propose; `#/subscribe` |
+| Atom feeds | `feeds/scenarios/<uk\|en>/all.xml` and one per questionnaire sector; the laws feeds are `feeds/laws/<uk\|en>/…` (`scripts/updates.py`) |
+| CISO Assistant library | `data/ciso-assistant/risk-scenarios.yaml`, also in `ciso-assistant-libraries.zip` and in the register's zip |
 | Proposals | `scenarios/proposals/*.json`, one per pull request |
 | Reviews | `reviews/*.csv`, the same signed log as mapping reviews |
 
@@ -40,6 +39,7 @@ The scenario leaves to the reader: the evidence that it applies to them, likelih
 | `gain`, `gain_*` | what the attacker gains: a category from `lists.gains` and the words |
 | `affects` | confidentiality, integrity, availability |
 | `threat_action`, `system_classes`, `sectors` | closed lists; sectors are NACE section letters, optional |
+| `seen_against`, `seen_*` | questionnaire sector ids (`data/sectors.csv`) the advisory names, `[any]` when it names none or the lure targets a role every organisation has (an accountant), `[]` when it names a sector the questionnaire lacks; and the words shown ("state bodies") |
 | `event_*` | how it unfolded, anonymised |
 | `vulnerabilities` | the conditions that made it possible |
 | `objectives` | up to 8, each one passes the test "would it have prevented or detected this event?"; with the gap it closes, ISO/IEC 27001 Annex A (required), NIST SP 800-53, CIS Controls v8.1, CISO Assistant category and CSF function |
@@ -75,14 +75,26 @@ The site's form writes `scenarios/proposals/<date>_<title>_<login>.json` through
 checks the file (`scripts/scenarios.py proposals --author <PR author>`). A maintainer translates an accepted
 proposal into `data/risk-scenarios.yaml`, gives it the next id and closes the pull request.
 
+## On the site
+
+- **Your threat landscape**: the groups of the profiles, by where their scenarios were seen against the reader's
+  questionnaire answers (their sector with the broader and narrower ones, any organisation, other sectors), with what
+  they were after and their latest advisory. Groups are named only here and on profiles.
+- **Your cyber risk register**: every scenario in three groups (your industry, any organisation, other sectors); the
+  first two are ticked. Columns follow CISO Assistant's risk assessment, cut to what public sources fill: ID,
+  the scenario (title, weakness and where, threat, where seen, source), and the controls to consider. Five steps:
+  select, export (here); map assets, evaluate severity, probability, risk level and appetite, consider the controls
+  (in the reader's tool). Exports: Excel (with empty columns for the reader's part) and a CISO Assistant zip
+  (the library, a risk assessment of the selected scenarios linked to their threats by `ref_id`, and a README).
+- **Controls page**: an ISO/IEC 27001 control lists the scenarios whose objectives point to it, after the acts.
+- **Subscribe**: laws and regulations, threat scenarios, or both; one feed per questionnaire answer and an OPML file.
+
 ## Outputs
 
 - **Atom**: one entry per scenario, `id` stable (`urn:grc-foundation-ua:scenario:S1`), `updated` = `changed`, so a
-  new version shows as an update.
-- **MISP**: a static feed. MISP has no standard object for a risk scenario yet, so each scenario is an event of
-  text and link attributes, tagged `tlp:clear`, `workflow:state="draft"`, `grc-foundation-ua:status="work-in-progress"`,
-  the system classes and the gain. UUIDs are derived from the site URL and the scenario id, so they stay stable.
+  new version shows as an update. One feed for all, and one per questionnaire sector: the scenarios seen against it
+  (or a broader or narrower sector) and those seen against any organisation.
 - **CISO Assistant**: a threat per scenario (`ref_id` S1, ...) and a reference control per objective (S1-CO1, ...).
-  The library version is the date of the newest change. The site also builds a risk assessment sheet for the
-  CISO Assistant import (wizard on Pro, CLI on Community) that links each row to its threat by `ref_id`, with
-  likelihood and impact left blank.
+  The library version is the date of the newest change. The register's zip adds a risk assessment (`ref_id` R-S1, ...)
+  of the selected scenarios, linked to their threats, with likelihood and impact left blank.
+- No MISP feed for now: MISP has no approved object for a risk scenario yet.

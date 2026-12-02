@@ -31,6 +31,7 @@ import export_ciso_assistant
 import mapdata
 import reviews
 import scenarios
+import updates
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -417,9 +418,11 @@ def main():
     if sc_err:
         raise SystemExit("data/risk-scenarios.yaml has errors, run scripts/validate.py:\n" + "\n".join(sc_err[:20]))
     sc_files = scenarios.export(OUT, sc, meta["site_url"])
+    # what changed in the register and the mappings: data/updates.json and the laws feeds (git history: fetch-depth 0)
+    up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m))
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
         z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
-    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources, {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files)")
+    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources, {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
 
 
 if __name__ == "__main__":
