@@ -4,6 +4,8 @@
 # Model: "From Shared Threat Knowledge to Risk Decisions: Risk Scenarios as an Exchange Layer" (I. Gokin, draft).
 # Every scenario below was drafted with AI from public reports of CERT-UA advisories and is not reviewed yet.
 # Titles, statements and events name no group, malware or victim; groups appear only in profiles.
+# seen_against: questionnaire sector ids (data/sectors.csv) named in the advisory, or [any] when it names none or the
+# lure targets a role every organisation has; [] when the advisory names a sector the questionnaire does not have.
 # Format, lists and rules: scenarios/README.md. Checked by scripts/validate.py.
 
 meta:
@@ -90,6 +92,9 @@ scenarios:
   - {id: CO4, en: "Train staff to verify unexpected attachments, including from known colleagues", uk: "Навчити працівників перевіряти неочікувані вкладення, зокрема від знайомих колег", gap_en: "Lures exploit trust in known senders and active threads", gap_uk: "Приманки використовують довіру до знайомих відправників і чинного листування", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
   attack: [T1078, T1534]
   sectors: [M]
+  seen_against: []
+  seen_en: "a research institution"
+  seen_uk: "науково-дослідна установа"
   sources:
   - {ref: "CERT-UA#10356", date: 2024-07, via: "The Hacker News", url: "https://thehackernews.com/2024/07/ukrainian-institutions-targeted-using.html"}
   history:
@@ -123,6 +128,9 @@ scenarios:
   - {id: CO3, en: "Remove or restrict internet-facing services that are not needed", uk: "Прибрати або обмежити непотрібні служби, доступні з інтернету", gap_en: "Unnecessary exposure widens the attack surface", gap_uk: "Зайва відкритість розширює поверхню атаки", iso: [A.8.9], nist: ["CM-7"], cis: ["4.8"], category: technical, csf: protect}
   attack: [T1190]
   sectors: [M]
+  seen_against: []
+  seen_en: "a research institution"
+  seen_uk: "науково-дослідна установа"
   sources:
   - {ref: "CERT-UA#10356", date: 2024-07, via: "The Hacker News", url: "https://thehackernews.com/2024/07/ukrainian-institutions-targeted-using.html"}
   history:
@@ -159,6 +167,9 @@ scenarios:
   - {id: CO4, en: "Log and alert on scheduled task creation", uk: "Журналювати створення запланованих завдань і сповіщати про нього", gap_en: "Persistence goes unnoticed", gap_uk: "Закріплення лишається непоміченим", iso: [A.8.15, A.8.16], nist: ["AU-12", "SI-4"], cis: ["8.2"], category: technical, csf: detect}
   attack: [T1204.002, T1059.005, T1218.005, T1053.005]
   sectors: [M]
+  seen_against: []
+  seen_en: "a research institution"
+  seen_uk: "науково-дослідна установа"
   sources:
   - {ref: "CERT-UA#10356", date: 2024-07, via: "The Hacker News", url: "https://thehackernews.com/2024/07/ukrainian-institutions-targeted-using.html"}
   history:
@@ -191,6 +202,9 @@ scenarios:
   - {id: CO2, en: "Monitor outbound traffic for command-and-control patterns", uk: "Відстежувати у вихідному трафіку ознаки каналів керування", gap_en: "Command-and-control traffic goes unnoticed", gap_uk: "Трафік каналу керування лишається непоміченим", iso: [A.8.16], nist: ["SI-4(4)"], cis: ["13.3"], category: technical, csf: detect}
   attack: [T1071.001]
   sectors: [M]
+  seen_against: []
+  seen_en: "a research institution"
+  seen_uk: "науково-дослідна установа"
   sources:
   - {ref: "CERT-UA#10356", date: 2024-07, via: "The Hacker News", url: "https://thehackernews.com/2024/07/ukrainian-institutions-targeted-using.html"}
   history:
@@ -225,6 +239,9 @@ scenarios:
   - {id: CO4, en: "Train finance staff on tax-authority-themed lures", uk: "Навчити фінансових працівників розпізнавати приманки «від податкової»", gap_en: "The lure matches the reader's daily work", gap_uk: "Приманка збігається з повсякденною роботою читача", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
   attack: [T1566.001, T1219]
   sectors: []
+  seen_against: [any]
+  seen_en: "accountants in any sector"
+  seen_uk: "бухгалтери будь-якої галузі"
   sources:
   - {ref: "CERT-UA#11776", date: 2024-10, via: "SOC Prime", url: "https://socprime.com/blog/uac-0050-financially-motivated-attack-detection/"}
   history:
@@ -260,6 +277,9 @@ scenarios:
   - {id: CO4, en: "Agree payment limits and alerts on unusual payments with the bank", uk: "Погодити з банком ліміти платежів і сповіщення про незвичні платежі", gap_en: "An unusual payment goes through unchecked", gap_uk: "Незвичний платіж проходить без перевірки", iso: [A.8.16], nist: ["SI-4"], cis: [], category: process, csf: detect}
   attack: [T1219]
   sectors: []
+  seen_against: [any]
+  seen_en: "accountants in any sector"
+  seen_uk: "бухгалтери будь-якої галузі"
   sources:
   - {ref: "CERT-UA#11776", date: 2024-10, via: "SOC Prime", url: "https://socprime.com/blog/uac-0050-financially-motivated-attack-detection/"}
   - {ref: "CERT-UA, May 2024 (SmokeLoader campaigns against accountants)", date: 2024-05, via: "Security Affairs", url: "https://securityaffairs.com/163711/cyber-warfare-2/cert-ua-warns-uac-0006-massive-campaigns.html"}
@@ -295,6 +315,9 @@ scenarios:
   - {id: CO4, en: "Detect malicious programs on endpoints", uk: "Виявляти шкідливі програми на кінцевих пристроях", gap_en: "The trojan runs undetected", gap_uk: "Троян працює непоміченим", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
   attack: [T1566.002, T1204.002]
   sectors: []
+  seen_against: [any]
+  seen_en: "public and private sectors"
+  seen_uk: "державний і приватний сектори"
   sources:
   - {ref: "CERT-UA#21075", date: 2026-03, via: "Security Affairs", url: "https://securityaffairs.com/190287/hacking/threat-actor-uac-0255-impersonate-cert-ua-to-spread-agewheeze-malware-via-phishing.html"}
   history:
@@ -330,6 +353,9 @@ scenarios:
   - {id: CO4, en: "Monitor outbound connections started by office applications", uk: "Відстежувати вихідні з'єднання, які починають офісні застосунки", gap_en: "The implant's first contact goes unnoticed", gap_uk: "Перше з'єднання імпланта лишається непоміченим", iso: [A.8.16], nist: ["SI-4(4)"], cis: ["13.3"], category: technical, csf: detect}
   attack: [T1203]
   sectors: [O]
+  seen_against: [state-bodies]
+  seen_en: "state bodies"
+  seen_uk: "державні органи"
   sources:
   - {ref: "CERT-UA#19542", date: 2026-02, via: "The Register", url: "https://www.theregister.com/2026/02/02/russialinked_apt28_microsoft_office_bug"}
   history:
@@ -365,6 +391,9 @@ scenarios:
   - {id: CO4, en: "Detect credential-stealing behaviour on endpoints", uk: "Виявляти на кінцевих пристроях дії з викрадення облікових даних", gap_en: "The stealer runs undetected", gap_uk: "Викрадач даних працює непоміченим", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
   attack: [T1566.001, T1204.002, T1555.003]
   sectors: []
+  seen_against: [any]
+  seen_en: "organisations in Ukraine, no sector named"
+  seen_uk: "організації в Україні, галузь не названо"
   sources:
   - {ref: "CERT-UA#20032", date: 2026-02, via: "SOC Prime", url: "https://socprime.com/blog/uac-0252-attacks-using-shadowsniff-salatstealer/"}
   history:
@@ -400,6 +429,9 @@ scenarios:
   - {id: CO4, en: "Restrict traffic between workstations and alert on tunnelling tools", uk: "Обмежити трафік між робочими станціями й сповіщати про засоби тунелювання", gap_en: "The attacker moves to other computers unnoticed", gap_uk: "Зловмисник непомітно переходить на інші комп'ютери", iso: [A.8.22, A.8.16], nist: ["SC-7", "SI-4"], cis: ["12.2", "13.3"], category: technical, csf: detect}
   attack: [T1204.001, T1218.005, T1053.005, T1555.003]
   sectors: [Q, O]
+  seen_against: [state-bodies, health]
+  seen_en: "local authorities and clinics"
+  seen_uk: "органи місцевого самоврядування й клініки"
   sources:
   - {ref: "CERT-UA, April 2026 (attacks on clinics and local authorities)", date: 2026-04, via: "The Hacker News", url: "https://thehackernews.com/2026/04/uac-0247-targets-ukrainian-clinics-and.html"}
   history:
@@ -436,6 +468,9 @@ scenarios:
   - {id: CO5, en: "Keep offline backups and manual operating procedures for core processes", uk: "Мати резервні копії поза мережею та ручні процедури роботи для основних процесів", gap_en: "Disruption cannot be recovered quickly", gap_uk: "Після порушення роботи не вдається швидко відновитися", iso: [A.8.13, A.5.30], nist: ["CP-9", "CP-10"], cis: ["11.4"], category: process, csf: recover}
   attack: [T1195.002, T1199]
   sectors: [D, E]
+  seen_against: [ki, ics]
+  seen_en: "energy, water and heating suppliers"
+  seen_uk: "підприємства енерго-, водо- й теплопостачання"
   sources:
   - {ref: "CERT-UA, April 2024 (planned sabotage of about 20 energy, water and heating companies)", date: 2024-04, via: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/russian-sandworm-hackers-targeted-20-critical-orgs-in-ukraine/"}
   history:
@@ -471,6 +506,9 @@ scenarios:
   - {id: CO4, en: "Detect destructive programs on endpoints", uk: "Виявляти руйнівні програми на кінцевих пристроях", gap_en: "The wiper runs unchecked", gap_uk: "Знищувач працює без перешкод", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
   attack: [T1484.001, T1561]
   sectors: [D]
+  seen_against: [ki, ics]
+  seen_en: "an energy company"
+  seen_uk: "енергокомпанія"
   sources:
   - {ref: "CERT-UA, April 2022 (attack on an energy company)", date: 2022-04, via: "ESET WeLiveSecurity", url: "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/"}
   history:
@@ -504,6 +542,9 @@ scenarios:
   - {id: CO3, en: "Keep procedures and staff ready to restore supply manually", uk: "Мати процедури й людей, готових відновити постачання вручну", gap_en: "Supply stays off while systems are rebuilt", gap_uk: "Постачання не відновлюється, доки системи відбудовують", iso: [A.5.30], nist: ["CP-2", "CP-10"], cis: [], category: process, csf: recover}
   attack: []
   sectors: [D]
+  seen_against: [ki, ics]
+  seen_en: "an energy company"
+  seen_uk: "енергокомпанія"
   sources:
   - {ref: "CERT-UA, April 2022 (attack on an energy company)", date: 2022-04, via: "ESET WeLiveSecurity", url: "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/"}
   history:

@@ -38,7 +38,7 @@
     });
   }
   if (DARK && DARK.addEventListener) DARK.addEventListener("change", themeButton);
-  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "scenarios"];
+  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios"];
   const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
   const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview"];
   // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
@@ -167,6 +167,7 @@
     if (view === "start") { S.view = "craft"; S.step = 1; } // the old questionnaire
     if (view === "system") { S.view = "controls"; S.fw = SYSTEM_FW; } // old links
     if (view === "data") S.view = "about";
+    if (view === "scenarios") S.view = "risks"; // the first address of the risk scenarios (feeds of 2026-12-01 link to it)
     try { S.anchor = anchor ? decodeURIComponent(anchor) : ""; } catch (e) { S.anchor = ""; }
     const p = new URLSearchParams(query || "");
     if (p.has("lang") && I18N[p.get("lang")]) S.lang = p.get("lang");
@@ -202,9 +203,11 @@
       if (ORG_FWS.includes(p.get("fw"))) RV.fw = p.get("fw");
     }
     if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
-    if (S.view === "scenarios") {
+    if (S.view === "risks") {
       S.sid = p.get("id") || "";
-      S.stab = SC_TABS.includes(p.get("tab")) ? p.get("tab") : "library";
+      const tab = p.get("tab");
+      if (tab === "subscribe") S.view = "subscribe"; // tabs of the first version
+      S.stab = SC_TABS.includes(tab) ? tab : tab === "ciso" ? "register" : view === "scenarios" && !tab ? "library" : "landscape";
       S.scClass = p.get("cls") || "";
       S.scGain = p.get("gain") || "";
     }
@@ -235,11 +238,11 @@
     if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
     if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }
     if (S.view === "inbox") p.delete("s");
-    if (S.view === "scenarios") {
+    if (S.view === "risks") {
       p.delete("s");
       if (S.sid) p.set("id", S.sid);
       else {
-        if (S.stab && S.stab !== "library") p.set("tab", S.stab);
+        if (S.stab && S.stab !== "landscape") p.set("tab", S.stab);
         if (S.stab === "library" && S.scClass) p.set("cls", S.scClass);
         if (S.stab === "library" && S.scGain) p.set("gain", S.scGain);
       }
@@ -450,9 +453,10 @@
     const sub = ([v, k]) => `<li><a href="#/${v}"${cur(S.view === v)}>${esc(t(k))}</a></li>`;
     // Intro, the baseline wizard, the register to explore freely, and the help chapters; Methodology is also in the footer
     const nav = link(["home", "navIntro"]) + link(["craft", "navCraft"])
-      + menu("explore-menu", t("navExplore"), ["sources", "controls", "scenarios"].includes(S.view), `<ul>${[["sources", "navSources"], ["controls", "navControls"]].map(sub).join("")}
-          <li><a href="#/sources?mode=map"${cur(S.view === "sources" && S.mode === "map")}>${esc(t("navMap"))}</a></li>
-          <li><a href="#/scenarios"${cur(S.view === "scenarios")}>${esc(t("navScenarios"))} <span class="badge sc-wip-badge">${esc(t("scWip"))}</span></a></li></ul>`)
+      + menu("explore-menu", t("navExplore"), ["sources", "controls"].includes(S.view), `<ul>${[["sources", "navSources"], ["controls", "navControls"]].map(sub).join("")}
+          <li><a href="#/sources?mode=map"${cur(S.view === "sources" && S.mode === "map")}>${esc(t("navMap"))}</a></li></ul>`)
+      + `<a href="#/risks" data-view="risks"${cur(S.view === "risks")}>${esc(t("navRisks"))} <span class="badge sc-wip-badge">${esc(t("scWipShort"))}</span></a>`
+      + link(["subscribe", "navSubscribe"])
       + menu("help-menu", t("navHelp"), ["guide", "articles", "method", "about"].includes(S.view), guideLinks(false))
       + link(["contribute", "navContribute"]);
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
@@ -523,7 +527,7 @@
   function render() {
     renderShell();
     writeHash();
-    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, inbox: renderInbox, scenarios: renderScenarios })[S.view]();
+    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, inbox: renderInbox, risks: renderScenarios, subscribe: renderSubscribe })[S.view]();
     if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   }
 
@@ -1830,7 +1834,15 @@
   function driversBody(ctlId, ds) {
     const cis = S.fw === "csf-2.0" && D.cisBySub[ctlId]
       ? `<p class="muted cis-base"><b>${esc(t("cisBase"))}:</b> ${policyLinks(D.cisBySub[ctlId])}</p>` : "";
-    return cis + driversActs(ctlId, ds);
+    return cis + driversActs(ctlId, ds) + scenariosFor(ctlId);
+  }
+  // threat scenarios whose control objectives point to this ISO/IEC 27001 control (work in progress; loaded at start)
+  function scenariosFor(ctlId) {
+    if (S.fw !== "iso27001-2022" || !scData) return "";
+    const hits = scData.scenarios.flatMap((s) => s.objectives.filter((o) => o.iso.includes(ctlId)).map((o) => ({ s, o })));
+    if (!hits.length) return "";
+    return `<div class="act-block ctl-scen"><p class="ctl-scen-head"><b>${esc(fmt(t("ctlScenH"), uniq(hits.map((h) => h.s.id)).length))}</b> <span class="badge sc-wip-badge">${esc(t("scWip"))}</span></p>
+      <ul>${hits.map(({ s, o }) => `<li><a href="${scHref({ id: s.id })}">${esc(s.id)}</a> ${esc(s["title_" + S.lang])}<br><span class="hint">${esc(o.id)}: ${esc(o[S.lang])}</span></li>`).join("")}</ul></div>`;
   }
   function driversActs(ctlId, ds) {
     const bySrc = new Map();
@@ -2679,7 +2691,9 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       });
       out = XLSX.CFB.write(zip, { fileType: "zip", type: "array" });
     } catch (err) { /* the file still opens, only without frozen panes */ }
-    download(name, new Blob([out instanceof ArrayBuffer || ArrayBuffer.isView(out) ? out : new Uint8Array(out)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    const bytes = out instanceof ArrayBuffer || ArrayBuffer.isView(out) ? new Uint8Array(out.buffer || out) : new Uint8Array(out);
+    if (opts.bytes) return bytes; // for a file that goes inside a zip
+    download(name, new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
   }
   const stamp = () => `${S.fw}${S.sectors.length ? "_" + S.sectors.join("-") : ""}_${new Date().toISOString().slice(0, 10)}`;
 
@@ -2687,7 +2701,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   // data/risk-scenarios.json (built from data/risk-scenarios.yaml): who exploits which weakness, in which kind of
   // system, to gain what, and the control objectives that would have prevented or detected it. Likelihood, impact and
   // applicability stay with the reader. Loaded on the first visit to #/scenarios only.
-  const SC_TABS = ["library", "subscribe", "ciso", "propose"];
+  const SC_TABS = ["landscape", "register", "library", "propose"];
   const SC_FW = "scenario"; // reviews/*.csv: provision_id scenario:S1, framework scenario, control statement or CO1...
   const SC = (() => { try { return JSON.parse(store.get("grc-scenarios") || "{}") || {}; } catch (e) { return {}; } })();
   SC.v = SC.v || {}; SC.pick = SC.pick || null; SC.p = SC.p || {};
@@ -2703,7 +2717,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   const scHref = (o = {}) => {
     const p = new URLSearchParams({ lang: S.lang });
     Object.entries(o).forEach(([k, v]) => { if (v) p.set(k, v); });
-    return `#/scenarios?${p}`;
+    return `#/risks?${p}`;
   };
   const scList = (name, key) => (scData.lists[name][key] || {})[S.lang] || key;
   const siteBase = () => location.origin + location.pathname.replace(/[^/]*$/, "");
@@ -2730,20 +2744,23 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   function renderScenarios() {
     setTitle(t("scTitle"));
     if (!scData) {
-      app.innerHTML = `<article class="page review scenarios"><h1>${esc(t("scTitle"))}</h1>${scWip()}<p class="muted">${esc(t("loading"))}</p></article>`;
-      loadScenarios().then(() => { if (S.view === "scenarios") renderScenarios(); })
-        .catch((e) => { app.innerHTML = `<article class="page"><h1>${esc(t("scTitle"))}</h1><p class="notice">${esc(t("scLoadErr"))} ${esc(e.message)}</p></article>`; });
+      app.innerHTML = `<article class="page review scenarios"><h1>${esc(t("rkTitle"))}</h1>${scWip()}<p class="muted">${esc(t("loading"))}</p></article>`;
+      loadScenarios().then(() => { if (S.view === "risks") renderScenarios(); })
+        .catch((e) => { app.innerHTML = `<article class="page"><h1>${esc(t("rkTitle"))}</h1><p class="notice">${esc(t("scLoadErr"))} ${esc(e.message)}</p></article>`; });
       return;
     }
     const s = S.sid && scData.byId[S.sid];
     const body = s ? scenarioHtml(s) : S.sid ? `<p class="notice">${esc(fmt(t("scUnknown"), S.sid))}</p>`
-      : { library: scLibraryHtml, subscribe: scSubscribeHtml, ciso: scCisoHtml, propose: scProposeHtml }[S.stab]();
-    app.innerHTML = `<article class="page review scenarios">${s ? "" : `<h1>${esc(t("scTitle"))} <span class="badge sc-wip-badge">${esc(t("scWip"))}</span></h1>`}
+      : { landscape: scLandscapeHtml, register: scRegisterHtml, library: scLibraryHtml, propose: scProposeHtml }[S.stab]();
+    app.innerHTML = `<article class="page review scenarios">${s ? "" : `<h1>${esc(t("rkTitle"))} <span class="badge sc-wip-badge">${esc(t("scWip"))}</span></h1>`}
       ${scWip()}${scTabs()}${body}</article>`;
     if (s) { setTitle(`${s.id} ${s["title_" + S.lang]}`); bindScenarioReview(s); }
-    else if (S.stab === "library") bindScLibrary();
-    else if (S.stab === "ciso") bindScCiso();
-    else if (S.stab === "propose") bindScPropose();
+    else {
+      setTitle(t("scTab_" + S.stab));
+      if (S.stab === "library") bindScLibrary();
+      else if (S.stab === "register") bindScRegister();
+      else if (S.stab === "propose") bindScPropose();
+    }
     focusHeading();
   }
 
@@ -2780,8 +2797,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
           `<button type="button" class="rv-pill" data-gain="${esc(g)}" aria-pressed="${(S.scGain || "") === g}">${esc(g ? scList("gains", g) : t("scAny"))}</button>`).join("")}</div></div>
         <label class="field"><span>${esc(t("search"))}</span><input id="sc-q" type="search" value="${esc(S.scq || "")}"></label>
       </div>
-      <p class="hint" role="status">${esc(fmt(t("scShown"), list.length, scData.scenarios.length))}
-        ${S.scClass ? ` · <a href="${esc(siteBase())}feeds/scenarios/${S.lang}/${esc(S.scClass)}.xml">${esc(fmt(t("scFeedFor"), scList("system_classes", S.scClass)))}</a>` : ""}</p>
+      <p class="hint" role="status">${esc(fmt(t("scShown"), list.length, scData.scenarios.length))}</p>
       <ul class="sc-list">${list.map(scCard).join("") || `<li class="empty">${esc(t("scNone"))}</li>`}</ul>
       ${paths ? `<h2>${esc(t("scPathsH"))}</h2><p class="hint">${esc(t("scPathsHint"))}</p><ul class="sc-paths">${paths}</ul>` : ""}`;
   }
@@ -2913,61 +2929,291 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     if (csvBtn) csvBtn.onclick = () => download(scFileName(s), scCsv(s), "text/csv;charset=utf-8");
   }
 
-  // subscribe: Atom feeds (all, and one per system class, in both languages), OPML to import them all, a static MISP
-  // feed, and GitHub for proposals under discussion
-  function scSubscribeHtml() {
-    const base = siteBase(), lang = S.lang;
-    const feed = (l, name) => `${base}feeds/scenarios/${l}/${name}.xml`;
-    const copy = (u) => `<code class="sc-url">${esc(u)}</code> <button type="button" class="link-btn" data-copy="${esc(u)}">${esc(t("scCopy"))}</button>`;
-    const classes = Object.entries(scData.lists.system_classes).map(([k, v]) => {
-      const n = scData.scenarios.filter((s) => s.system_classes.includes(k)).length;
-      return `<li><a href="${esc(feed(lang, k))}">${esc(v[lang])}</a> <span class="muted">${n}</span></li>`;
+  // ------------------------------------------------------------------ explore your cyber risks: landscape and register
+  // Where a scenario was seen, against the reader's profile from the questionnaire: their sectors with the broader and
+  // narrower ones. "sector": the advisory named one of them; "any": it named none, or a role every organisation has;
+  // "other": it named sectors outside the profile.
+  function scProfileSet() {
+    if (!S.sectors.length) return null;
+    const out = new Set([...expandedSectors(), ...selectedDown()]);
+    out.delete("general");
+    return out;
+  }
+  function scWhere(s, prof) {
+    const seen = s.seen_against || [];
+    if (prof && seen.some((x) => prof.has(x))) return "sector";
+    return seen.includes("any") ? "any" : "other";
+  }
+  const SC_WHERE = ["sector", "any", "other"];
+  function scProfileChips() {
+    if (!S.sectors.length) return `<p class="notice">${esc(t("rkNoProfile"))} <a href="${craftHref(2)}">${esc(t("rkAnswer"))}</a></p>`;
+    return `<p class="rk-profile"><span class="muted">${esc(t("rkFromAnswers"))}</span> ${S.sectors.map((id) => `<span class="rk-chip">${esc(secLabel(id))}</span>`).join("")}
+      <span class="rk-chip rk-chip-plain">${esc(t("rkUkraine"))}</span> <a href="${craftHref(2)}">${esc(t("rkChange"))}</a></p>`;
+  }
+  // one line under the title: the weakness and where, in the same order as the statement
+  function scBrief(s) {
+    if (S.lang === "en") return `Exploits ${s.exploits_en} ${s.in_en}.`;
+    return `Використовує ${s.exploits_uk}${s.exploits_uk.includes(",") ? "," : ""} ${s.in_uk}.`;
+  }
+  const scYear = (src) => String(src.date || "").slice(0, 4);
+  const scSourceLine = (s) => `${esc(t("rkSeenAgainst"))} ${esc(s["seen_" + S.lang] || s.seen_uk)} · ${s.sources.map((x) =>
+    `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref.split(" (")[0])}</a>${x.ref.split(" (")[0].includes(scYear(x)) ? "" : `, ${esc(scYear(x))}`}`).join("; ")}`;
+
+  // Your threat landscape: the groups behind the scenarios, by where they were seen, with what they were after
+  function scLandscapeHtml() {
+    const prof = scProfileSet();
+    const groups = { sector: [], any: [], other: [] };
+    (scData.profiles || []).forEach((p) => {
+      const scs = (p.scenarios || []).map((id) => scData.byId[id]).filter(Boolean);
+      const wh = scs.map((s) => scWhere(s, prof));
+      const where = SC_WHERE.find((w) => wh.includes(w));
+      if (!where) return;
+      const latest = scs.flatMap((s) => s.sources).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+      groups[where].push({ p, scs, latest, gains: uniq(scs.map((s) => s.gain)) });
+    });
+    Object.values(groups).forEach((g) => g.sort((a, b) => String(b.latest.date).localeCompare(String(a.latest.date))));
+    const aims = Object.keys(scData.lists.gains).map((g) => {
+      const mine = groups.sector.filter((x) => x.gains.includes(g)), any = groups.any.filter((x) => x.gains.includes(g));
+      const elsewhere = groups.other.filter((x) => x.gains.includes(g));
+      if (!mine.length && !any.length && !elsewhere.length) return "";
+      const line = mine.length || any.length
+        ? [mine.length ? fmt(t("rkAimMine"), mine.length) : "", any.length ? fmt(t("rkAimAny"), any.length) : ""].filter(Boolean).join(" · ")
+        : t("rkAimNone");
+      return `<div class="rk-aim sc-gain-edge-${esc(g)}${mine.length || any.length ? "" : " rk-aim-off"}"><span class="rk-aim-name">${esc(scList("gains", g))}</span>
+        <span>${esc(line)}</span><span class="muted">${esc([...mine, ...any].map((x) => x.p.id).join(", ") || elsewhere.map((x) => x.p.id).join(", "))}</span></div>`;
     }).join("");
-    const repo = (CFG.repoUrl || "").replace(/\/$/, "");
-    return `<p class="lead">${esc(t("scSubLead"))}</p>
-      <section class="rv-box"><h2>${esc(t("scSubFeedH"))}</h2><p>${esc(t("scSubFeed"))}</p>
-        <p><b>${esc(t("scSubAll"))}</b><br>${copy(feed(lang, "all"))}</p>
-        <p class="hint">${esc(t("scSubOther"))} <a href="${esc(feed(lang === "uk" ? "en" : "uk", "all"))}">${esc(lang === "uk" ? "English" : "Українською")}</a> ·
-          <a href="${esc(base)}feeds/scenarios/${lang}/scenarios.opml" download>${esc(t("scSubOpml"))}</a></p>
-        <h3>${esc(t("scSubByClass"))}</h3><p class="hint">${esc(t("scSubByClassHint"))}</p><ul class="sc-feeds">${classes}</ul>
-        <p class="hint">${esc(t("scSubReaders"))}</p></section>
-      <section class="rv-box"><h2>${esc(t("scSubMispH"))}</h2><p>${esc(t("scSubMisp"))}</p><p>${copy(`${base}data/misp/`)}</p>
-        <ol class="hint"><li>${esc(t("scSubMisp1"))}</li><li>${esc(t("scSubMisp2"))}</li><li>${esc(t("scSubMisp3"))}</li></ol></section>
-      ${repo ? `<section class="rv-box"><h2>${esc(t("scSubGhH"))}</h2><p>${esc(t("scSubGh"))}</p><p><a href="${esc(repo)}/pulls?q=is%3Apr+scenarios%2Fproposals" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p></section>` : ""}`;
+    const card = ({ p, scs, latest, gains }) => `<article class="rk-group">
+      <div class="rk-group-id"><b>${esc(p.id)}</b><span class="muted">${esc(p["confidence_" + S.lang] || p.confidence_uk)}</span>
+        <span>${gains.map((g) => `<span class="sc-gain sc-gain-${esc(g)}">${esc(scList("gains", g))}</span>`).join(" ")}</span></div>
+      <ul class="rk-group-sc">${scs.map((s) => `<li><a href="${scHref({ id: s.id })}">${esc(s.id)}</a> ${esc(s["title_" + S.lang])}<br><span class="hint">${esc(t("rkSeenAgainst"))} ${esc(s["seen_" + S.lang])}</span></li>`).join("")}</ul>
+      <div class="rk-group-src">${esc(t("rkLatest"))}<br><a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(latest.ref.split(" (")[0])}</a>${latest.ref.split(" (")[0].includes(scYear(latest)) ? "" : `, ${esc(latest.date)}`}</div></article>`;
+    const section = (key, list) => list.length ? `<h3>${esc(t("rkGroups_" + key))}</h3>${key === "any" ? `<p class="hint">${esc(t("rkGroupsAnyHint"))}</p>` : ""}${list.map(card).join("")}` : "";
+    return `<p class="lead">${esc(t("rkLandLead"))}</p>
+      <div class="rk-head">${scProfileChips()}
+        <label class="field rk-country"><span>${esc(t("rkCountry"))}</span><select><option>${esc(t("rkUkraine"))}</option><option disabled>${esc(t("rkCountryMore"))}</option></select></label></div>
+      <h2>${esc(t("rkAimsH"))}</h2><div class="rk-aims">${aims}</div>
+      <h2>${esc(t("rkGroupsH"))}</h2>
+      ${prof && !groups.sector.length ? `<p class="hint">${esc(t("rkNoneInSector"))}</p>` : ""}
+      ${section("sector", groups.sector)}${section("any", groups.any)}
+      ${groups.other.length ? `<details class="rk-other"><summary>${esc(fmt(t("rkGroups_other"), groups.other.length))}</summary>${groups.other.map(card).join("")}</details>` : ""}
+      <div class="rk-next"><span>${esc(t("rkNext"))}</span><a class="btn btn-primary" href="${scHref({ tab: "register" })}">${esc(t("scTab_register"))}</a>
+        <a class="btn" href="#/subscribe">${esc(t("rkNextSub"))}</a></div>
+      <p class="hint">${esc(fmt(t("rkBuiltFrom"), uniq(scData.scenarios.flatMap((s) => s.sources.map((x) => x.ref))).length))}</p>`;
   }
 
-  // CISO Assistant: the library (a threat per scenario, a reference control per objective), and a risk assessment
-  // sheet for the import (CLI on Community, wizard on Pro) whose rows link to those threats by ref_id
-  function scCisoHtml() {
-    const picked = SC.pick || scData.scenarios.map((s) => s.id);
-    return `<p class="lead">${esc(t("scCaLead"))}</p>
-      <section class="rv-box"><h2>1. ${esc(t("scCaLibH"))}</h2><p>${esc(t("scCaLib"))}</p>
-        <p><a class="btn btn-primary" href="data/ciso-assistant/risk-scenarios.yaml" download>${esc(t("scCaLibBtn"))}</a>
-          <span class="hint">${esc(fmt(t("scCaLibCount"), scData.scenarios.length, scData.scenarios.reduce((n, s) => n + s.objectives.length, 0)))}</span></p>
-        <p class="hint">${esc(t("scCaLibHint"))}</p></section>
-      <section class="rv-box"><h2>2. ${esc(t("scCaRaH"))}</h2><p>${esc(t("scCaRa"))}</p>
-        <fieldset class="sc-pick"><legend>${esc(t("scCaPick"))}</legend>
-          <p><button type="button" class="link-btn" data-all="1">${esc(t("scCaAll"))}</button> · <button type="button" class="link-btn" data-all="0">${esc(t("scCaNone"))}</button></p>
-          ${scData.scenarios.map((s) => `<label class="sc-pick-row"><input type="checkbox" value="${esc(s.id)}"${picked.includes(s.id) ? " checked" : ""}> <b>${esc(s.id)}</b> ${esc(s["title_" + S.lang])}</label>`).join("")}</fieldset>
-        <p><button type="button" class="btn btn-primary" id="sc-ra"${picked.length ? "" : " disabled"}>${esc(fmt(t("scCaRaBtn"), picked.length))}</button></p>
-        <ul class="hint"><li>${esc(t("scCaRaNote1"))}</li><li>${esc(t("scCaRaNote2"))}</li><li>${esc(t("scCaRaNote3"))}</li></ul></section>`;
+  // Your cyber risk register: the scenarios to take into a risk assessment. The columns follow CISO Assistant's risk
+  // assessment, cut down to what public sources can fill; assets, ratings, appetite and treatment are the reader's work
+  const scRegKey = () => S.sectors.slice().sort().join(",");
+  function scRegPicked() {
+    const prof = scProfileSet();
+    if (!SC.reg || SC.reg.key !== scRegKey()) {
+      SC.reg = { key: scRegKey(), ids: scData.scenarios.filter((s) => scWhere(s, prof) !== "other").map((s) => s.id) };
+      saveSC();
+    }
+    return new Set(SC.reg.ids);
   }
-  function bindScCiso() {
-    const boxes = [...app.querySelectorAll(".sc-pick input")];
-    const save = () => { SC.pick = boxes.filter((b) => b.checked).map((b) => b.value); saveSC(); render(); };
-    boxes.forEach((b) => { b.onchange = save; });
-    app.querySelectorAll("button[data-all]").forEach((b) => { b.onclick = () => { boxes.forEach((x) => { x.checked = b.dataset.all === "1"; }); save(); }; });
-    const btn = app.querySelector("#sc-ra");
-    btn.onclick = async () => {
-      const ids = SC.pick || scData.scenarios.map((s) => s.id);
-      const header = ["ref_id", "name", "description", "inherent_impact", "inherent_proba", "existing_controls", "current_impact", "current_proba",
-        "additional_controls", "residual_impact", "residual_proba", "treatment", "assets", "threats", "justification"];
-      const rows = scData.scenarios.filter((s) => ids.includes(s.id)).map((s) => [`R-${s.id}`, s["title_" + S.lang], s["statement_" + S.lang],
-        "", "", "", "", "", "", "", "", "open", "", s.id, ""]);
-      btn.disabled = true;
-      try { await downloadWorkbook(`risk-assessment_scenarios_${new Date().toISOString().slice(0, 10)}.xlsx`, [{ name: "risk_scenarios", header, rows, widths: [10, 40, 80, 12, 12, 30, 12, 12, 30, 12, 12, 12, 24, 10, 30], freeze: [0, 1] }], { noAbout: true }); }
-      finally { btn.disabled = false; }
+  // acts in the reader's profile that set duties when an incident happens, or for personal data: for weighing consequences
+  function scLegalActs() {
+    const exp = expandedSectors();
+    if (!exp) return [];
+    const out = new Map();
+    D.mappings.forEach((m) => {
+      if (m.framework_id !== "iso27001-2022" || !["A.5.24", "A.5.26", "A.5.34"].includes(m.control_id)) return;
+      const pr = D.provById[m.provision_id], src = pr && D.sourceById[pr.source_id];
+      if (src && sourceVisible(src, exp, false)) out.set(src.id, src);
+    });
+    return [...out.values()].slice(0, 4);
+  }
+  function scRegisterHtml() {
+    const prof = scProfileSet(), picked = scRegPicked();
+    const iso = D.controlById["iso27001-2022"] || {};
+    const legal = scLegalActs();
+    const step = (n, where, title, body) => `<li class="rk-step rk-step-${where}"><span class="rk-step-n">${n}</span><span class="rk-step-where">${esc(t("rkWhere_" + where))}</span>
+      <b>${esc(title)}</b>${body}</li>`;
+    const steps = `<ol class="rk-steps" aria-label="${esc(t("rkStepsLabel"))}">
+      ${step(1, "here", t("rkS1"), `<span>${esc(t("rkS1b"))}</span>`)}
+      ${step(2, "here", t("rkS2"), `<span>${esc(t("rkS2b"))}</span>`)}
+      ${step(3, "tool", t("rkS3"), `<span>${esc(t("rkS3b"))}</span>`)}
+      ${step(4, "tool", t("rkS4"), `<span>${esc(t("rkS4b"))}</span>
+        <details class="rk-weigh"><summary>${esc(t("rkWeigh"))}</summary>
+          <p><b>${esc(t("rkProbH"))}</b></p><ul>${["rkP1", "rkP2", "rkP3", "rkP4", "rkP5"].map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul>
+          <p><b>${esc(t("rkConsH"))}</b></p><ul>${["rkC1", "rkC2", "rkC3"].map((k) => `<li>${esc(t(k))}</li>`).join("")}
+            <li>${esc(t("rkC4"))}${legal.length ? ` ${legal.map((x) => `<a href="#/sources?act=${esc(x.id)}">${esc(shortRef(x))}</a>`).join(", ")}` : ""}</li></ul></details>`)}
+      ${step(5, "tool", t("rkS5"), `<span>${esc(t("rkS5b"))}</span>`)}</ol>`;
+    const row = (s, on) => `<tr class="rk-row${on ? "" : " rk-off"}">
+      <td class="rk-sel"><input type="checkbox" data-reg="${esc(s.id)}"${on ? " checked" : ""} aria-label="${esc(fmt(t("rkApplies"), s.id))}"></td>
+      <th scope="row"><a href="${scHref({ id: s.id })}">R-${esc(s.id)}</a></th>
+      <td class="rk-sc"><b>${esc(s["title_" + S.lang])}</b><span>${esc(scBrief(s))}</span>
+        <span class="rk-threat">${esc(scData.lists.actors[s.actor]["label_" + S.lang])} · ${esc(fmt(t("rkAfter"), scList("gains", s.gain).toLowerCase()))}</span>
+        <span class="hint">${scSourceLine(s)}</span></td>
+      <td><ul class="rk-ctl">${s.objectives.map((o) => `<li><span class="rk-ctl-id" title="${esc(o.iso.map((c) => iso[c] ? `${c} ${L(iso[c], "name")}` : c).join("; "))}">${esc(o.iso.join(", "))}</span> ${esc(o[S.lang])}</li>`).join("")}</ul></td></tr>`;
+    const body = SC_WHERE.map((w) => {
+      const list = scData.scenarios.filter((s) => scWhere(s, prof) === w);
+      if (!list.length) return "";
+      return `<tr class="rk-grp"><th colspan="4" scope="colgroup">${esc(t("rkGrp_" + w))} <span class="muted">(${list.length})</span></th></tr>${list.map((s) => row(s, picked.has(s.id))).join("")}`;
+    }).join("");
+    return `<div class="rk-intro"><h2>${esc(t("rkRegH"))}</h2><p>${esc(t("rkRegLead"))}</p>${scProfileChips()}</div>
+      ${steps}
+      <section class="craft-card rk-reg" aria-labelledby="rk-reg-h">
+        <div class="rk-reg-head"><h2 id="rk-reg-h" class="level-title level-org"><span class="level-tag">${esc(t("rkRegTag"))}</span><span class="level-name">${esc(t("rkRegName"))}</span>
+          <span class="level-count" id="rk-count">${esc(fmt(t("levelPicked"), picked.size, scData.scenarios.length))}</span></h2>
+          <span class="soa-bulk"><button type="button" class="link-btn" id="rk-all">${esc(t("soaPickAll"))}</button><button type="button" class="link-btn" id="rk-none">${esc(t("rkClear"))}</button></span></div>
+        <div class="table-wrap"><table class="rk-table"><thead><tr><th class="rk-sel"><span class="sr-only">${esc(t("rkAppliesCol"))}</span></th>
+          <th scope="col">${esc(t("rkColId"))}<code>ref_id</code></th><th scope="col">${esc(t("rkColScenario"))}<code>name, description, threats</code></th>
+          <th scope="col">${esc(t("rkColControls"))}<code>additional_controls</code></th></tr></thead><tbody>${body}</tbody></table></div>
+        <p class="hint">${esc(t("rkLeftOut"))}</p></section>
+      <div class="soa-bar" role="region" aria-label="${esc(t("rkExport"))}"><span class="soa-bar-count"><span class="level-count" id="rk-bar-count">${esc(fmt(t("levelPicked"), picked.size, scData.scenarios.length))}</span></span>
+        <button type="button" class="btn" id="rk-xlsx">${esc(t("rkExcel"))}</button>
+        <button type="button" class="btn btn-primary" id="rk-ca" title="${esc(t("rkCaHint"))}">${esc(t("caBtnShort"))}</button></div>`;
+  }
+  function scRegRows(ids) {
+    return scData.scenarios.filter((s) => ids.has(s.id));
+  }
+  const scDescription = (s) => `${scBrief(s)} ${scData.lists.actors[s.actor]["label_" + S.lang]}, ${fmt(t("rkAfter"), scList("gains", s.gain).toLowerCase())}. ${t("rkSeenAgainst")} ${s["seen_" + S.lang]}. ${s.sources.map((x) => `${x.ref.split(" (")[0]}${x.ref.split(" (")[0].includes(scYear(x)) ? "" : `, ${scYear(x)}`}: ${x.url}`).join("; ")}`;
+  function bindScRegister() {
+    const count = () => {
+      const n = fmt(t("levelPicked"), SC.reg.ids.length, scData.scenarios.length);
+      ["#rk-count", "#rk-bar-count"].forEach((q) => { const x = app.querySelector(q); if (x) x.textContent = n; });
+      const none = !SC.reg.ids.length;
+      app.querySelector("#rk-xlsx").disabled = none;
+      app.querySelector("#rk-ca").disabled = none;
     };
+    app.querySelectorAll("input[data-reg]").forEach((c) => { c.onchange = () => {
+      const ids = new Set(SC.reg.ids);
+      if (c.checked) ids.add(c.dataset.reg); else ids.delete(c.dataset.reg);
+      SC.reg.ids = scData.scenarios.map((s) => s.id).filter((id) => ids.has(id));
+      saveSC();
+      c.closest("tr").classList.toggle("rk-off", !c.checked);
+      count();
+    }; });
+    const bulk = (on) => { SC.reg.ids = on ? scData.scenarios.map((s) => s.id) : []; saveSC(); renderScenarios(); };
+    app.querySelector("#rk-all").onclick = () => bulk(true);
+    app.querySelector("#rk-none").onclick = () => bulk(false);
+    const date = new Date().toISOString().slice(0, 10);
+    const xl = app.querySelector("#rk-xlsx"), ca = app.querySelector("#rk-ca");
+    xl.onclick = async () => {
+      const rows = scRegRows(new Set(SC.reg.ids)).map((s) => [`R-${s.id}`, s["title_" + S.lang], scBrief(s), scData.lists.actors[s.actor]["label_" + S.lang],
+        scList("gains", s.gain), s["seen_" + S.lang], s.sources.map((x) => x.ref.split(" (")[0]).join("; "), s.sources[0].url,
+        s.objectives.map((o) => `${o.iso.join(", ")} ${o[S.lang]}`).join("\n"), "", "", "", "", "", "", "", ""]);
+      const header = ["rxId", "rxName", "rxDesc", "rxThreat", "rxGain", "rxSeen", "rxSource", "rxLink", "rxControls", "rxAssets", "rxExisting", "rxProb", "rxSev", "rxLevel", "rxAppetite", "rxTreat", "rxOwner"].map((k) => t(k));
+      xl.disabled = true;
+      try { await downloadWorkbook(`cyber-risk-register_${date}.xlsx`, [{ name: "cyber_risks", header, rows, links: [7], widths: [8, 36, 50, 26, 12, 24, 24, 30, 60, 24, 24, 12, 12, 12, 14, 14, 16], freeze: [2, 1] }]); }
+      finally { xl.disabled = false; }
+    };
+    // a zip CISO Assistant takes in two steps: the library (load it first: the import links threats, it does not create
+    // them), then the risk assessment of the selected scenarios, each row linked to its threat by ref_id
+    ca.onclick = async () => {
+      ca.disabled = true;
+      try {
+        const sel = scRegRows(new Set(SC.reg.ids));
+        const header = ["ref_id", "name", "description", "inherent_impact", "inherent_proba", "existing_controls", "current_impact", "current_proba",
+          "additional_controls", "residual_impact", "residual_proba", "treatment", "assets", "threats", "justification"];
+        const rows = sel.map((s) => [`R-${s.id}`, s["title_" + S.lang], scDescription(s), "", "", "", "", "", "", "", "", "open", "", s.id, ""]);
+        const ra = await downloadWorkbook("", [{ name: "risk_assessment", header, rows, widths: [8, 40, 80, 12, 12, 24, 12, 12, 24, 12, 12, 12, 24, 10, 24], freeze: [0, 1] }], { noAbout: true, bytes: true });
+        const res = await fetch("data/ciso-assistant/risk-scenarios.yaml", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const lib = new Uint8Array(await res.arrayBuffer());
+        const z = XLSX.CFB.utils.cfb_new();
+        XLSX.CFB.utils.cfb_add(z, "1-library-risk-scenarios.yaml", lib);
+        XLSX.CFB.utils.cfb_add(z, "2-risk-assessment.xlsx", ra);
+        XLSX.CFB.utils.cfb_add(z, "README.txt", new TextEncoder().encode(t("rkZipReadme").replace(/\\n/g, "\n") + "\n"));
+        try { XLSX.CFB.utils.cfb_del(z, "\u0001Sh33tJ5"); } catch (e) { /* not there */ }
+        const out = XLSX.CFB.write(z, { fileType: "zip", type: "array" });
+        download(`ciso-assistant_cyber-risks_${date}.zip`, new Blob([new Uint8Array(out)], { type: "application/zip" }));
+      } catch (e) { alertBox(fmt(t("rkZipErr"), e.message)); }
+      finally { ca.disabled = false; }
+    };
+    count();
+  }
+  function alertBox(msg) {
+    const bar = app.querySelector(".soa-bar");
+    if (!bar) return;
+    let p = app.querySelector("#rk-err");
+    if (!p) { p = document.createElement("p"); p.id = "rk-err"; p.className = "notice"; p.setAttribute("role", "alert"); bar.after(p); }
+    p.textContent = msg;
+  }
+
+  // ------------------------------------------------------------------ subscribe: laws and regulations, threat scenarios
+  // Atom feeds per questionnaire sector, built with the site: feeds/laws/<lang>/<sector>.xml (scripts/updates.py) and
+  // feeds/scenarios/<lang>/<sector>.xml (scripts/scenarios.py). The reader picks one stream or both; the page lists one
+  // feed per answer and makes an OPML file of them. Nothing about the reader is sent anywhere.
+  const SUB = (() => { try { return JSON.parse(store.get("grc-subscribe") || "{}") || {}; } catch (e) { return {}; } })();
+  if (SUB.laws === undefined) SUB.laws = true;
+  if (SUB.scen === undefined) SUB.scen = true;
+  const saveSUB = () => store.set("grc-subscribe", JSON.stringify(SUB));
+  let updData = null, updLoading = null;
+  function loadUpdates() {
+    if (!updLoading) updLoading = fetch("data/updates.json", { cache: "no-cache" })
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then((d) => (updData = d))
+      .catch((e) => { updLoading = null; throw e; });
+    return updLoading;
+  }
+  function subFeeds() {
+    const sectors = S.sectors.length ? S.sectors : ["all"];
+    const out = [];
+    [["laws", SUB.laws], ["scenarios", SUB.scen]].forEach(([stream, on]) => {
+      if (!on) return;
+      sectors.forEach((id) => out.push({ stream, id, label: `${t("subStream_" + stream)} · ${id === "all" ? t("subAllOrgs") : secLabel(id)}`,
+        url: `${siteBase()}feeds/${stream}/${S.lang}/${id}.xml` }));
+    });
+    return out;
+  }
+  function subRecent() {
+    const exp = expandedSectors(), prof = scProfileSet();
+    const items = [];
+    if (SUB.laws && updData) updData.forEach((e) => {
+      const src = D.sourceById[e.source_id];
+      if (!src || (exp && !sourceApplies(src, exp))) return;
+      const extra = e.kind === "mapped" ? fmt(t("subMappedN"), e.count) : e.kind === "edition" ? e.note || "" : e.kind === "reviewed" ? e.reviewer || "" : "";
+      items.push({ date: e.date, kind: t("upd_" + e.kind), cls: "laws", html: `<a href="#/sources?act=${esc(src.id)}">${esc(shortRef(src))}</a>${extra ? ` <span class="muted">${esc(extra)}</span>` : ""}` });
+    });
+    if (SUB.scen && scData) scData.scenarios.forEach((s) => {
+      if (prof && scWhere(s, prof) === "other") return;
+      items.push({ date: s.version > 1 ? s.changed : s.added, kind: t(s.version > 1 ? "upd_scenario_v" : "upd_scenario"), cls: "scen",
+        html: `<a href="${scHref({ id: s.id })}">${esc(s.id)} ${esc(s["title_" + S.lang])}</a>` });
+    });
+    return items.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
+  }
+  function renderSubscribe() {
+    setTitle(t("subTitle"));
+    if (!updData || !scData) {
+      app.innerHTML = `<article class="page"><h1>${esc(t("subTitle"))}</h1><p class="muted">${esc(t("loading"))}</p></article>`;
+      Promise.allSettled([loadUpdates(), loadScenarios()]).then(() => { if (S.view === "subscribe") { if (!updData) updData = []; renderSubscribeNow(); } });
+      return;
+    }
+    renderSubscribeNow();
+  }
+  function renderSubscribeNow() {
+    const feeds = subFeeds(), recent = subRecent();
+    const pick = (key, stream, extra) => `<label class="sub-pick${SUB[key] ? " on" : ""}"><input type="checkbox" data-sub="${key}"${SUB[key] ? " checked" : ""}>
+      <span><b>${esc(t("subStream_" + stream))}</b>${extra}<span>${esc(t("subWhat_" + stream))}</span><span class="muted">${esc(t("subEvents_" + stream))}</span></span></label>`;
+    const others = (stream) => `<li><a href="${esc(siteBase())}feeds/${stream}/${S.lang}/all.xml">${esc(t("subAllOrgs"))}</a></li>` + D.sectors.filter((x) => x.id !== "general").map((x) =>
+      `<li><a href="${esc(siteBase())}feeds/${stream}/${S.lang}/${esc(x.id)}.xml">${esc(L(x, "label"))}</a></li>`).join("");
+    const repo = (CFG.repoUrl || "").replace(/\/$/, "");
+    app.innerHTML = `<article class="page subscribe"><h1>${esc(t("subTitle"))}</h1>
+      <p class="lead">${esc(t("subLead"))}</p>
+      ${scProfileChips()}
+      <fieldset class="sub-picks"><legend>${esc(t("subPickLegend"))}</legend>
+        ${pick("laws", "laws", "")}${pick("scen", "scenarios", ` <span class="badge sc-wip-badge">${esc(t("scWip"))}</span>`)}</fieldset>
+      ${feeds.length ? `<section class="craft-card sub-feeds"><h2>${esc(fmt(t("subYourFeeds"), feeds.length))}</h2>
+        <ul>${feeds.map((f) => `<li><span class="sub-feed-label">${esc(f.label)}</span><code class="sc-url">${esc(f.url)}</code>
+          <button type="button" class="link-btn" data-copy="${esc(f.url)}">${esc(t("scCopy"))}</button></li>`).join("")}</ul>
+        <p><button type="button" class="btn btn-primary" id="sub-opml">${esc(fmt(t("subOpml"), feeds.length))}</button> <span class="hint">${esc(t("subOpmlHint"))}</span></p>
+        <p class="hint">${esc(t("scSubReaders"))}</p></section>` : `<p class="notice">${esc(t("subPickOne"))}</p>`}
+      ${feeds.length ? `<h2>${esc(t("subRecentH"))}</h2>${recent.length ? `<ol class="sub-recent">${recent.map((r) => `<li class="sub-${r.cls}"><span class="muted">${esc(r.date)}</span><span class="sub-kind">${esc(r.kind)}</span><span>${r.html}</span></li>`).join("")}</ol>` : `<p class="hint">${esc(t("subRecentNone"))}</p>`}` : ""}
+      <h2>${esc(t("subOtherH"))}</h2>
+      <details class="sub-all"><summary>${esc(t("subAllFeeds"))}</summary><div class="sub-all-cols">
+        <div><h3>${esc(t("subStream_laws"))}</h3><ul>${others("laws")}</ul></div><div><h3>${esc(t("subStream_scenarios"))}</h3><ul>${others("scenarios")}</ul></div></div></details>
+      ${repo ? `<p>${esc(t("scSubGh"))} <a href="${esc(repo)}/pulls" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p>` : ""}</article>`;
+    app.querySelectorAll("input[data-sub]").forEach((c) => { c.onchange = () => { SUB[c.dataset.sub] = c.checked; saveSUB(); renderSubscribeNow(); }; });
+    const opml = app.querySelector("#sub-opml");
+    if (opml) opml.onclick = () => {
+      const xml = `<?xml version="1.0" encoding="utf-8"?>\n<opml version="2.0"><head><title>${esc(t("siteName"))}</title></head><body>\n${feeds.map((f) =>
+        `<outline type="rss" text="${esc(f.label)}" title="${esc(f.label)}" xmlUrl="${esc(f.url)}" htmlUrl="${esc(siteBase())}"/>`).join("\n")}\n</body></opml>\n`;
+      download(`kreslenyk-feeds_${S.lang}.opml`, xml, "text/x-opml;charset=utf-8");
+    };
+    focusHeading();
   }
 
   // propose: a structured form that composes the statement as you type and sends a JSON file to
@@ -3775,6 +4021,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       app.innerHTML = `<p class="notice">${esc(fmt(t("loadError"), e.message))}</p>`;
       return;
     }
+    loadScenarios().catch(() => {}); // control details list the scenarios that point to them
     window.addEventListener("hashchange", () => { if (readHash()) { focusNext = true; render(); window.scrollTo(0, 0); } });
     // the header menus close on a click outside them or on Escape; opening one closes the other
     const menus = () => [...document.querySelectorAll(".nav-menu")];
