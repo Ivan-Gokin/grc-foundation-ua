@@ -331,6 +331,18 @@
   "note_uk": "Зміни у версії 2026101700 (дані data-2026.10.11): перша версія з журналом змін.",
   "version": 2026101700
  },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-55-2018": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "cf6486e57f91cf96b3fd0ecf22f28a1a458ad95cf67c174cc935c917c5701394",
+  "items": {
+   "p11": "12f0f47591 п. 11, 13 Типової інструкції",
+   "p60": "9ebb569b3a п. 60 Типової інструкції"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
  "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-712-2025": {
   "data": "data-2026.10.11",
   "date": "2026-10-17",
@@ -648,6 +660,17 @@
   "note_en": "Changes in version 2026101700 (data data-2026.10.11): first version with a change log.",
   "note_uk": "Зміни у версії 2026101700 (дані data-2026.10.11): перша версія з журналом змін.",
   "version": 2026101700
+ },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-moj-1000-2015": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "7cb161589b5b65ea7575e3a03e3b362bbc6105a405e3bd03a7536216bcce8dd9",
+  "items": {
+   "r3-p2": "47aa4cf643 розд. II п. 11; розд. III п. 2"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-nbu-143-2025": {
   "data": "data-2026.10.11",
@@ -2434,6 +2457,18 @@
   "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): вимоги без змін, змінено опис акта або групи впровадження.",
   "version": 2026111900
  },
+ "urn:grc-foundation-ua:risk:library:ua-cmu-55-2018": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "abeb8e0cc5162b0777d7d4b8c80047b7968ac78ba4ecf98fdce875eb3a46eaa0",
+  "items": {
+   "p11": "a37ed17d5b п. 11, 13 Типової інструкції",
+   "p60": "69d7bcf1cb п. 60 Типової інструкції"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
+ },
  "urn:grc-foundation-ua:risk:library:ua-cmu-712-2025": {
   "data": "data-2026.10.11",
   "date": "2026-10-17",
@@ -2831,6 +2866,17 @@
   "note_en": "Changes in version 2026101701 (data data-2026.10.11), requirements: 22 changed (ст. 4 ч. 1; ст. 4 ч. 2; ст. 5 ч. 1; ст. 5 ч. 2; ст. 6; ст. 7 ч. 1; ст. 7 ч. 2; ст. 8 ч. 1; ст. 8 ч. 2; ст. 8 ч. 3 and 12 more).",
   "note_uk": "Зміни у версії 2026101701 (дані data-2026.10.11), вимоги: змінено 22 (ст. 4 ч. 1; ст. 4 ч. 2; ст. 5 ч. 1; ст. 5 ч. 2; ст. 6; ст. 7 ч. 1; ст. 7 ч. 2; ст. 8 ч. 1; ст. 8 ч. 2; ст. 8 ч. 3 і ще 12).",
   "version": 2026101701
+ },
+ "urn:grc-foundation-ua:risk:library:ua-moj-1000-2015": {
+  "data": "data-2026.11.19",
+  "date": "2026-11-19",
+  "fingerprint": "f2b86ba3797a737b49cdeec542a71b6c818d1e78364f16d7afc53d262eb20dd7",
+  "items": {
+   "r3-p2": "1960a7aafb розд. II п. 11; розд. III п. 2"
+  },
+  "note_en": "Changes in version 2026111900 (data data-2026.11.19): first version with a change log.",
+  "note_uk": "Зміни у версії 2026111900 (дані data-2026.11.19): перша версія з журналом змін.",
+  "version": 2026111900
  },
  "urn:grc-foundation-ua:risk:library:ua-nbu-143-2025": {
   "data": "data-2026.10.11",
