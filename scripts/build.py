@@ -7,6 +7,7 @@ What it adds to the files kept in the repository (nothing generated is stored in
                                            ELI ontology 1.5 and, for bills and EU proposals, ELI-DL
   data/grc-foundation-ua.xlsx              one readable workbook for people: register, chains and
                                            mappings with names and texts joined in
+  data/sources-ledger.xlsx, corpus-index.csv  the source ledger: where each text in corpus/ came from
 
 ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:Work). Official ELIs
 (EU acts) are absolute; the project's ELI-pattern identifiers are written relative to the file
@@ -29,6 +30,7 @@ import openpyxl
 import yaml
 from openpyxl.styles import Alignment, Font, PatternFill
 
+import corpus
 import export_ciso_assistant
 import mapdata
 import reviews
@@ -431,6 +433,10 @@ def main():
     readable_workbook(OUT / "data" / "grc-foundation-ua.xlsx", meta, sources, types, sectors, read_csv("applicability.csv"),
                       relations, provisions, mappings, frameworks, controls, read_csv("decisions.csv"))
 
+    # the source ledger (scripts/corpus.py, corpus/README.md): official link, where the text came from, edition, hash
+    ledger_rows = corpus.ledger(OUT / "data" / "sources-ledger.xlsx")
+    shutil.copy2(corpus.INDEX, OUT / "data" / "corpus-index.csv")
+
     # CISO Assistant libraries (YAML), one framework and one mapping library per act, plus a zip of all of them
     files = export_ciso_assistant.export(OUT / "data", meta, sources, types, sectors, provisions, mappings,
                                          read_csv("applicability.csv"), read_csv("decisions.csv"), read_csv("policies.csv"),
@@ -451,7 +457,7 @@ def main():
     up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m))
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
         z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
-    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources, {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
+    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
 
 
 if __name__ == "__main__":

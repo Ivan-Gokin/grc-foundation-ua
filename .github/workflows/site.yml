@@ -55,6 +55,9 @@ jobs:
         run: |
           added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'scenarios/proposals/*.json')
           if [ -n "$added" ]; then python3 scripts/scenarios.py proposals --author "$AUTHOR" $added; fi
+      # corpus/: only public texts that may be republished, each with its source (corpus/README.md)
+      - name: Check the text corpus and source ledger (corpus/)
+        run: python3 scripts/corpus.py check
       - name: Build the site into _site/ (also writes mappings/*.csv)
         run: python3 scripts/build.py
       - name: Test the CISO Assistant sync script against a stand-in instance

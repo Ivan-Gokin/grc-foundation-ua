@@ -32,11 +32,13 @@ mappings/*.csv             readable copies of the workbooks, written by build.py
 mappings/ciso-assistant-versions.json  versions of the CISO Assistant libraries, written by build.py (and by CI): do not edit
 data/*.csv                 everything else: sources, chains, entity types, framework controls
 data/sp800-53/             system-level data (phase 2)
+corpus/                    texts of the register's acts and the source ledger corpus/index.csv (corpus/README.md)
 data/datapackage.json      column descriptions of the published files (Frictionless Data Package)
 data/meta.json             data version and date shown on the site
 scripts/validate.py        data checks
 scripts/build.py           builds the site into _site/ (adds the generated files, see below)
 scripts/mapdata.py         reads and writes the mapping workbooks
+scripts/corpus.py          adds texts to corpus/, checks the ledger, writes the source ledger workbook
 docs/                      this blueprint, the reuse guide (REUSE.md), review records (review-YYYY-MM/)
 tools/review/              AI review tooling: segment views, prompt templates, edit operations, ledger
 data/retired_provisions.csv  provision codes deleted during review: never reused (validate.py enforces it)
@@ -285,6 +287,7 @@ Ukrainian is the primary language of the data. English titles, descriptions and 
 - NIST publications are US government works in the public domain.
 - **ISO text is copyrighted.** Only control identifiers and the project's own short labels are published. Never paste ISO wording into the data.
 - NATO documents: list only what is publicly available. Restricted documents are listed by reference only.
+- The text corpus (`corpus/`) holds only texts that are public and may be republished: Ukrainian official documents yes; NATO documents ledger-only (no reuse terms found); standards (DSTU, ISO, VST) and restricted documents never. `scripts/corpus.py check` enforces it in CI; rules in `corpus/README.md`.
 
 ## 5. How the site works
 

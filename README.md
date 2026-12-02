@@ -27,7 +27,7 @@
 
 Сторонні матеріали зберігають власний статус:
 
-- тексти офіційних документів України не є об'єктами авторського права;
+- тексти офіційних документів України не є об'єктами авторського права; їх копії з офіційних джерел — у `corpus/`, звідки взято кожну — в `corpus/index.csv`; тексти стандартів і документів НАТО там не публікуються (`corpus/README.md`);
 - тексти NIST CSF 2.0, SP 800-53 і відповідність CSF 2.0 до SP 800-53 — роботи уряду США;
 - український текст CSF 2.0 взято з наказу Держспецзв'язку № 75 від 30.01.2026;
 - ISO/IEC 27001 не відтворюється: лише ідентифікатори заходів і власні короткі назви;
@@ -63,7 +63,7 @@ The whole project — data, texts and code — is under [CC BY 4.0](LICENSE): yo
 
 Third-party material keeps its own status:
 
-- texts of Ukrainian official documents are not subject to copyright;
+- texts of Ukrainian official documents are not subject to copyright; copies from official sources are in `corpus/`, and where each came from in `corpus/index.csv`; standards and NATO documents are not published there (`corpus/README.md`);
 - NIST CSF 2.0, SP 800-53 and the CSF 2.0 to SP 800-53 mapping are works of the US government;
 - the Ukrainian CSF 2.0 text comes from SSSCIP Order No. 75 of 30.01.2026;
 - ISO/IEC 27001 is not reproduced: only control identifiers and the project's own short labels;
