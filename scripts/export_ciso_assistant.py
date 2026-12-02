@@ -108,6 +108,13 @@ def settle(state, lib_urn, body, items, refs, kind, meta):
     rec = {"version": version, "fingerprint": fp, "data": meta["version"], "date": meta["date"],
            "note_uk": note_uk, "note_en": note_en,
            "items": {k: f"{h} {short(refs[k], 60)}" for k, h in items.items()}}  # "hash ref"
+    # versions that dropped an item: CISO Assistant deletes a dropped requirement with its assessments, so the sync
+    # script (ciso_assistant_sync.py) holds an update that crosses one of these until a person allows it
+    removals = list((prev or {}).get("removals", []))
+    if prev and any(k not in items for k in prev.get("items", {})):
+        removals.append(version)
+    if removals:
+        rec["removals"] = removals
     state[lib_urn] = rec
     return rec
 

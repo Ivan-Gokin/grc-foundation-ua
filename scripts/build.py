@@ -17,6 +17,7 @@ the official language; this project's translations go to rdfs:label only.
 Usage:  python3 scripts/build.py            # then: python3 -m http.server 8000 -d _site
 """
 import csv
+import hashlib
 import io
 import datetime as dt
 import json
@@ -25,6 +26,7 @@ import zipfile
 from pathlib import Path
 
 import openpyxl
+import yaml
 from openpyxl.styles import Alignment, Font, PatternFill
 
 import export_ciso_assistant
@@ -367,6 +369,30 @@ def write_readable(*args):
             print(f"updated {path.relative_to(ROOT)}")
 
 
+def write_ca_index(folder):
+    """data/ciso-assistant/index.json: every library with its urn, version, kind, dependencies and the note on what
+    changed in that version (mappings/ciso-assistant-versions.json), for scripts/ciso_assistant_sync.py."""
+    state = json.loads((ROOT / "mappings" / "ciso-assistant-versions.json").read_text(encoding="utf-8"))
+    order = {"framework": 0, "risk": 1, "mapping": 2}
+    libs = []
+    for f in sorted(folder.glob("*.yaml")):
+        y = yaml.safe_load(f.read_text(encoding="utf-8"))
+        objs = y.get("objects") or {}
+        kind = "framework" if "framework" in objs else "mapping" if "requirement_mapping_sets" in objs or "requirement_mapping_set" in objs else "risk"
+        st = state.get(y["urn"], {})
+        libs.append({"file": f.name, "urn": y["urn"], "version": int(y["version"]), "locale": y.get("locale", "uk"),
+                     "kind": kind, "ref_id": y.get("ref_id", ""), "name": y.get("name", ""),
+                     "name_en": ((y.get("translations") or {}).get("en") or {}).get("name", ""),
+                     "dependencies": y.get("dependencies") or [],
+                     "note_uk": st.get("note_uk", ""), "note_en": st.get("note_en", ""),
+                     "removals": st.get("removals", []),
+                     "sha256": hashlib.sha256(f.read_bytes()).hexdigest()})
+    libs.sort(key=lambda x: (order[x["kind"]], x["ref_id"]))
+    index = {"format": "grc-foundation-ua/ciso-assistant-index@1", "generated": dt.date.today().isoformat(), "libraries": libs}
+    (folder / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return index
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -418,6 +444,9 @@ def main():
     if sc_err:
         raise SystemExit("data/risk-scenarios.yaml has errors, run scripts/validate.py:\n" + "\n".join(sc_err[:20]))
     sc_files = scenarios.export(OUT, sc, meta["site_url"])
+    # the manifest the CISO Assistant sync script reads (scripts/ciso_assistant_sync.py, docs/CISO_ASSISTANT_SYNC.md)
+    ca_index = write_ca_index(OUT / "data" / "ciso-assistant")
+    shutil.copy2(ROOT / "scripts" / "ciso_assistant_sync.py", OUT / "data" / "ciso-assistant" / "ciso_assistant_sync.py")
     # what changed in the register and the mappings: data/updates.json and the laws feeds (git history: fetch-depth 0)
     up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m))
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
