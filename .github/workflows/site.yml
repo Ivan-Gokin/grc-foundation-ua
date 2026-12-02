@@ -57,6 +57,8 @@ jobs:
           if [ -n "$added" ]; then python3 scripts/scenarios.py proposals --author "$AUTHOR" $added; fi
       - name: Build the site into _site/ (also writes mappings/*.csv)
         run: python3 scripts/build.py
+      - name: Test the CISO Assistant sync script against a stand-in instance
+        run: python3 scripts/test_ciso_assistant_sync.py
       # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.
       # CI commits them when they changed; a pull request from a fork cannot be updated and must include them.
       - name: Commit the readable copies of the workbooks
