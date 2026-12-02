@@ -60,7 +60,7 @@ python3 scripts/corpus.py add nato-c-m-2002-49-rev1 C-M2002-49.pdf --text metada
 python3 scripts/corpus.py check
 ```
 
-`add` витягує текст (сторінка друку zakon.rada — від назви органу до «Постійна адреса»; docx; pdf через `pdftotext`; doc через LibreOffice), сам знаходить редакцію на сторінці zakon.rada, рахує хеш і перезаписує рядок цього документа (і частини) в обліку. Нова редакція — новий коміт: історія git показує, що змінилося в тексті. Документ має бути в реєстрі до того, як його текст потрапить сюди.
+`add` витягує текст (сторінка друку zakon.rada — від назви органу до «Постійна адреса»; сторінка EUR-Lex; docx; pdf через `pdftotext`, а скан — з `--ocr` через tesseract з українською моделлю, і такий текст позначається в обліку як розпізнаний; doc через LibreOffice), сам знаходить редакцію на сторінці zakon.rada, рахує хеш і перезаписує рядок цього документа (і частини) в обліку. Нова редакція — новий коміт: історія git показує, що змінилося в тексті. Документ має бути в реєстрі до того, як його текст потрапить сюди.
 
 Сайти zakon.rada.gov.ua, cip.gov.ua і bank.gov.ua не віддають сторінки скриптам, тож файли зберігаються браузером, а потім передаються в `add`.
 
@@ -80,6 +80,6 @@ The texts of the register's documents that the mappings were made from, and a le
 
 **What may go in:** only texts that are public and may lawfully be republished, from official sources. Ukrainian laws, decrees, resolutions, NBU acts, orders, NDTZI and official translations of treaties are official documents and are not subject to copyright (Civil Code of Ukraine, Art. 434). EU acts and Commission proposals (in English, from EUR-Lex: the Official Journal text and, for amended acts, the current consolidated version) may be reused with acknowledgement (Commission Decision 2011/833/EU); only the Official Journal text is authentic. **NATO documents are ledger-only** (`text=metadata`): no reuse terms were found, and copies often come from national security authorities' sites rather than nato.int; the ledger records which. **Standards (DSTU, ISO/IEC, VST) and restricted documents never go in.** `scripts/corpus.py check` enforces this in CI.
 
-**Adding a text:** `python3 scripts/corpus.py add <source_id> <file> --url <official URL> [--from <where the file came from>] [--part <part>] [--text metadata]`, then `check`. It extracts the text (zakon.rada print page, docx, pdf, doc), reads the edition from the zakon.rada page, hashes the original and replaces that document's row. A new edition is a new commit. The original files are not kept; their sha256 is.
+**Adding a text:** `python3 scripts/corpus.py add <source_id> <file> --url <official URL> [--from <where the file came from>] [--part <part>] [--text metadata] [--ocr]` (`--ocr` for a scanned PDF: tesseract with the Ukrainian model; the ledger marks the text as OCR), then `check`. It extracts the text (zakon.rada print page, docx, pdf, doc), reads the edition from the zakon.rada page, hashes the original and replaces that document's row. A new edition is a new commit. The original files are not kept; their sha256 is.
 
 **Another country** replaces `data/`, `mappings/` and `corpus/` and keeps `scripts/` and the site. The folder per document type, and which types are ledger-only or never get text, are set in `GROUP`, `METADATA_ONLY_TYPES` and `NO_TEXT_TYPES` in `scripts/corpus.py`.

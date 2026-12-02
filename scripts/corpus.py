@@ -150,10 +150,21 @@ def from_docx(raw):
     return tidy("\n".join(paras))
 
 
-def from_pdf(path):
+def from_pdf(path, ocr=False):
     if not shutil.which("pdftotext"):
         sys.exit("pdftotext (poppler-utils) is needed for PDF files")
-    return tidy(subprocess.run(["pdftotext", "-layout", str(path), "-"], check=True, capture_output=True).stdout.decode("utf-8", "replace"))
+    if not ocr:
+        return tidy(subprocess.run(["pdftotext", "-layout", str(path), "-"], check=True, capture_output=True).stdout.decode("utf-8", "replace"))
+    # a scan: render the pages and recognise them (tesseract with the ukr model; TESSDATA_PREFIX may point to it)
+    if not (shutil.which("pdftoppm") and shutil.which("tesseract")):
+        sys.exit("--ocr needs pdftoppm and tesseract with the ukr language model")
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", str(path), f"{tmp}/p"], check=True, capture_output=True)
+        pages = []
+        for img in sorted(Path(tmp).glob("p*.png")):
+            pages.append(subprocess.run(["tesseract", str(img), "-", "-l", "ukr+eng", "--psm", "4"], check=True,
+                                        capture_output=True).stdout.decode("utf-8", "replace"))
+        return tidy("\n\n".join(pages))
 
 
 def from_doc(path):
@@ -167,7 +178,7 @@ def from_doc(path):
         return tidy(out.read_text(encoding="utf-8", errors="replace"))
 
 
-def extract(path):
+def extract(path, ocr=False):
     raw = path.read_bytes()
     ext = path.suffix.lower()
     if ext in (".html", ".htm"):
@@ -175,7 +186,7 @@ def extract(path):
     if ext == ".docx":
         return from_docx(raw), "", "docx"
     if ext == ".pdf":
-        return from_pdf(path), "", "pdf"
+        return from_pdf(path, ocr), "", "pdf"
     if ext == ".doc":
         return from_doc(path), "", "doc"
     if ext == ".txt":
@@ -206,7 +217,7 @@ def add(a):
     edition = a.edition or ""
     fmt = path.suffix.lower().lstrip(".")
     if text_mode == "published":
-        text, ed_found, fmt = extract(path)
+        text, ed_found, fmt = extract(path, a.ocr)
         edition = edition or ed_found
         if len(text) < 200:
             sys.exit(f"{a.id}: extracted only {len(text)} characters (scanned PDF or script-loaded page?)")
@@ -219,7 +230,8 @@ def add(a):
     rows = [r for r in read_index() if not (r["source_id"] == a.id and r["part"] == part)]
     rows.append({"source_id": a.id, "part": part, "file": rel, "title": a.title or src["title_uk"] or src["short_ref_uk"],
                  "url": a.url, "retrieved_from": a.from_ or a.url, "retrieved": a.retrieved, "edition": edition, "sha256": sha,
-                 "format": fmt, "text": text_mode, "note": a.note or METADATA_ONLY_TYPES.get(src["type"], "") if text_mode == "metadata" else a.note or ""})
+                 "format": fmt, "text": text_mode, "note": a.note or METADATA_ONLY_TYPES.get(src["type"], "") if text_mode == "metadata"
+                 else a.note or ("скан: текст розпізнано OCR, можливі помилки розпізнавання" if a.ocr else "")})
     write_index(rows)
     print(f"{a.id}{'/' + part if part else ''}: {text_mode}{' -> corpus/' + rel if rel else ''}")
 
@@ -367,6 +379,7 @@ def main(argv=None):
     p.add_argument("--title")
     p.add_argument("--text", choices=sorted(TEXT_VALUES))
     p.add_argument("--note")
+    p.add_argument("--ocr", action="store_true", help="the PDF is a scan: recognise its text (tesseract, ukr+eng)")
     sub.add_parser("check")
     p = sub.add_parser("ledger")
     p.add_argument("out")
