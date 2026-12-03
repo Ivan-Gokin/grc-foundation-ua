@@ -173,7 +173,6 @@
     if (view === "start") { S.view = "craft"; S.step = 1; } // the old questionnaire
     if (view === "system") { S.view = "controls"; S.fw = SYSTEM_FW; } // old links
     if (view === "data") S.view = "about";
-    if (view === "scenarios") S.view = "risks"; // the first address of the risk scenarios (feeds of 2026-12-01 link to it)
     try { S.anchor = anchor ? decodeURIComponent(anchor) : ""; } catch (e) { S.anchor = ""; }
     const p = new URLSearchParams(query || "");
     if (p.has("lang") && I18N[p.get("lang")]) S.lang = p.get("lang");
@@ -214,13 +213,26 @@
     if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
     // a mapping address without its key (a cut link, or typed by hand) opens the list of controls, where every mapping is
     if (S.view === "mapping" && !S.mid.id) { S.view = "controls"; S.mid = null; history.replaceState(null, "", "#/controls" + (p.has("fw") ? `?fw=${encodeURIComponent(p.get("fw"))}` : "")); }
+    // Risks: a wizard of three steps, like the SoA. The scenario library and its pages live under Explore (#/scenarios),
+    // the proposal form under Contribute (#/scenarios?tab=propose). Addresses of the earlier tabs still land in the right place.
+    const rtab = p.get("tab");
+    if (S.view === "risks" && rtab === "subscribe") S.view = "subscribe"; // tabs of the first version
+    if (S.view === "risks" && (p.get("id") || rtab === "library" || rtab === "propose")) S.view = "scenarios";
+    if (S.view === "scenarios" && ["landscape", "register", "ciso"].includes(rtab)) S.view = "risks";
     if (S.view === "risks") {
+      S.rkStep = rtab === "landscape" ? 2 : rtab === "register" || rtab === "ciso" ? 3 : Math.min(Math.max(parseInt(p.get("step"), 10) || 0, 0), RK_STEPS.length);
+      if (p.has("s")) W.sectors = S.sectors.slice(); else if (W.sectors) S.sectors = W.sectors.slice();
+      if (!S.rkStep) S.rkStep = S.sectors.length ? 2 : 1; // the header link: straight to the landscape once the profile is known
+    }
+    if (S.view === "scenarios") {
       S.sid = p.get("id") || "";
-      const tab = p.get("tab");
-      if (tab === "subscribe") S.view = "subscribe"; // tabs of the first version
-      S.stab = SC_TABS.includes(tab) ? tab : tab === "ciso" ? "register" : view === "scenarios" && !tab ? "library" : "landscape";
+      S.stab = rtab === "propose" ? "propose" : "library";
       S.scClass = p.get("cls") || "";
       S.scGain = p.get("gain") || "";
+    }
+    if (S.view === "craft") {
+      if (p.get("then") === "risks") CR.then = "risks"; // came from the risks wizard to answer the questions: go back there
+      if (SOA_FILTERS.includes(p.get("sf"))) soaFilter = p.get("sf");
     }
     return true;
   }
@@ -249,11 +261,12 @@
     if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
     if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }
     if (S.view === "inbox") { p.delete("s"); if (S.ibTab === "owner") p.set("tab", "owner"); }
-    if (S.view === "risks") {
+    if (S.view === "risks") p.set("step", S.rkStep);
+    if (S.view === "scenarios") {
       p.delete("s");
       if (S.sid) p.set("id", S.sid);
       else {
-        if (S.stab && S.stab !== "landscape") p.set("tab", S.stab);
+        if (S.stab === "propose") p.set("tab", "propose");
         if (S.stab === "library" && S.scClass) p.set("cls", S.scClass);
         if (S.stab === "library" && S.scGain) p.set("gain", S.scGain);
       }
@@ -467,11 +480,12 @@
     // the reader's path: the SoA, then the risks that go with it, then the register to explore freely
     const nav = link(["home", "navIntro"]) + link(["craft", "navCraftShort"])
       + `<a href="#/risks" data-view="risks"${cur(S.view === "risks")}>${esc(t("navRisks"))}</a>`
-      + menu("explore-menu", t("navExplore"), ["sources", "controls"].includes(S.view), `<ul>${[["sources", "navSources"], ["controls", "navControls"]].map(sub).join("")}
+      + menu("explore-menu", t("navExplore"), ["sources", "controls"].includes(S.view) || (S.view === "scenarios" && S.stab !== "propose"), `<ul>${[["sources", "navSources"], ["controls", "navControls"]].map(sub).join("")}
+          <li><a href="#/scenarios"${cur(S.view === "scenarios" && S.stab !== "propose")}>${esc(t("navScenarios"))}</a></li>
           <li><a href="#/sources?mode=map"${cur(S.view === "sources" && S.mode === "map")}>${esc(t("navMap"))}</a></li></ul>`)
       + link(["subscribe", "navSubscribe"])
       + menu("help-menu", t("navHelp"), ["guide", "articles", "method", "about"].includes(S.view), guideLinks(false))
-      + link(["contribute", "navContributeShort"]);
+      + `<a href="#/contribute" data-view="contribute"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${esc(t("navContributeShort"))}</a>`;
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
     document.getElementById("header").innerHTML = `
       <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="#/home" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag-ua" role="img" aria-label="${esc(t("flagUa"))}"></span></a></div></div>
@@ -545,7 +559,7 @@
   function render() {
     renderShell();
     writeHash();
-    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, inbox: renderInbox, risks: renderScenarios, subscribe: renderSubscribe })[S.view]();
+    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, inbox: renderInbox, risks: renderRisks, scenarios: renderScenarios, subscribe: renderSubscribe })[S.view]();
     if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   }
 
@@ -788,21 +802,25 @@
   // Only step 1 asks questions; steps 2–5 are filled in from the answers (the reader reviews them and may adjust);
   // step 6 is the file. The rail shows these three groups on one connected line.
   const CRAFT_GROUP = { about: "answer", profile: "review", soa: "take" };
+  // The risks wizard has the same frame: the profile (shared with the SoA), who attacks organisations like yours, the register
+  const RK_STEPS = ["profile", "landscape", "register"];
+  const RK_GROUP = { profile: "answer", landscape: "review", register: "take" };
+  const rkHref = (n) => `#/risks?step=${n}${S.sectors.length ? `&s=${encodeURIComponent(S.sectors.join(",")).replace(/%2C/g, ",")}` : ""}`;
   const CRAFT_FROM = { context: 2, actors: 3, standard: 4, requirements: 5, soa: 6 }; // old guide chapters now live here
-  const CR = { recActs: new Set(), euActs: new Set(), picked: new Set(), unpicked: new Set(), fwChosen: false, dirty: false };
+  const CR = { recActs: new Set(), euActs: new Set(), picked: new Set(), unpicked: new Set(), fwChosen: false, dirty: false, then: "" };
   const W = { sectors: null, fw: null }; // the wizard's own profile and framework (Explore keeps its filters in S)
   const ORG_FWS = ["iso27001-2022", "csf-2.0"];
   const QA_START = { q1: [], q2: ["pd"], q3: "no", q4: [], touched: false };
   // choices made after the questions; once there are any, leaving the page asks first
   const markDirty = () => { CR.dirty = true; };
   window.addEventListener("beforeunload", (e) => { if (CR.dirty) { e.preventDefault(); e.returnValue = ""; } });
-  // the risk register for the current profile: the next thing after the SoA
-  const riskHref = () => `#/risks?lang=${S.lang}&tab=register${S.sectors.length ? `&s=${S.sectors.join(",")}` : ""}`;
+  // the risks wizard for the current profile: the next thing after the SoA
+  const riskHref = () => rkHref(S.sectors.length ? 2 : 1);
   // The profile is remembered in this browser only when the reader asks (the box in the profile line); reset forgets it
   const PROFILE_KEY = "grc-profile";
   const rememberedProfile = () => { try { const v = JSON.parse(store.get(PROFILE_KEY) || "null"); return v && Array.isArray(v.sectors) ? v : null; } catch (e) { return null; } };
   const saveProfile = () => store.set(PROFILE_KEY, JSON.stringify({ sectors: S.sectors, fw: CR.fwChosen ? S.fw : "" }));
-  function craftReset() {
+  function craftReset(to) {
     store.set(PROFILE_KEY, "");
     Object.assign(QA, JSON.parse(JSON.stringify(QA_START)));
     ["recActs", "euActs", "picked", "unpicked"].forEach((k) => CR[k].clear());
@@ -810,7 +828,9 @@
     Object.assign(W, { sectors: null, fw: null });
     S.sectors = [];
     sysBaseGuessed = false;
-    location.hash = "#/craft?step=1";
+    CR.then = "";
+    if (scData) SC.reg = null;
+    location.hash = to || "#/craft?step=1";
   }
   const CSF_SECTORS = ["public-sector", "state-bodies", "defence", "defence-industry", "cii-1-2", "cii-3-4", "ki"];
   // How many controls of a framework have legal drivers for this profile (mandatory acts only)
@@ -857,69 +877,85 @@
           ${n > 1 ? `<a class="pager-prev" href="${craftHref(n - 1)}"><span>${esc(t("chPrev"))}</span>${esc(t("cs_" + CRAFT_STEPS[n - 2]))}</a>` : "<span></span>"}
           ${n < CRAFT_STEPS.length && n > 1 ? `<a class="pager-next" href="${craftHref(n + 1)}"><span>${esc(t("chNext"))}</span>${esc(t("cs_" + CRAFT_STEPS[n]))}</a>` : ""}
           ${n === CRAFT_STEPS.length ? `<a class="pager-next" href="${riskHref()}"><span>${esc(t("craftAfter"))}</span>${esc(t("craftToRisks"))}</a>` : ""}</nav>`;
-    app.innerHTML = `<article class="craft"><div class="craft-body">
-      <nav class="craft-steps" aria-label="${esc(t("navCraft"))}"><p class="craft-label">${esc(t("navCraft"))}</p>
-        <ol>${CRAFT_STEPS.map((k, i) => `${CRAFT_GROUP[k] ? `<li class="craft-group" role="presentation">${esc(t("cg_" + CRAFT_GROUP[k]))}</li>` : ""}<li${i + 1 === n ? ' class="current"' : ""}><a href="${craftHref(i + 1)}"${i + 1 === n ? ' aria-current="step"' : ""}><span class="craft-num">${i + 1}</span><span>${esc(t("cs_" + k))}</span></a></li>`).join("")}</ol>
-        ${n === 1 || n === CRAFT_STEPS.length ? `<p class="craft-note">${esc(t("craftNote"))}</p>` : ""}
+    app.innerHTML = wizardHtml({ label: t("navCraft"), n, href: craftHref, note: n === 1 || n === CRAFT_STEPS.length,
+      steps: CRAFT_STEPS.map((k) => ({ name: t("cs_" + k), group: CRAFT_GROUP[k] })),
+      top: n > 1 && n < CRAFT_STEPS.length ? pager("top") : "", bottom: pager("bottom") });
+    setTitle(`${t("cs_" + step)} · ${t("navCraft")}`);
+    bindWizard("#/craft?step=1");
+    const box = document.getElementById("craft-answer");
+    if (step !== "about" && !S.sectors.length) box.innerHTML = craftPick();
+    else ({ about: craftAbout, profile: craftProfile, actors: craftActors, framework: craftFramework, acts: craftActs, soa: craftSoa })[step](box);
+    if (S.sectors.length && !["about", "profile"].includes(step)) profileLine(box, craftHref(2));
+    if (!(await wizardGuide(`content/craft/${step}.${S.lang}.md`, step === "soa", () => S.view === "craft" && S.step === n))) return;
+    // arriving from the home page's first question: continue at question 2
+    const q = /^q-\d$/.test(S.anchor) && document.getElementById(S.anchor);
+    if (q && focusNext) { focusNext = false; const first = q.querySelector("input"); if (first) first.focus({ preventScroll: true }); }
+    focusHeading(document.getElementById("craft-guide"));
+    scrollToAnchor();
+  }
+  let craftWhyOpen = false;
+  // The frame both wizards share: the rail of steps in three groups (you answer, you review, you take away), the step
+  // heading with its first paragraph, «Why this, and what to do» folded, the step's own content, and the pager
+  function wizardHtml(w) {
+    const n = w.n;
+    return `<article class="craft"><div class="craft-body">
+      <nav class="craft-steps" aria-label="${esc(w.label)}"><p class="craft-label">${esc(w.label)}</p>
+        <ol>${w.steps.map((x, i) => `${x.group ? `<li class="craft-group" role="presentation">${esc(t("cg_" + x.group))}</li>` : ""}<li${i + 1 === n ? ' class="current"' : ""}><a href="${w.href(i + 1)}"${i + 1 === n ? ' aria-current="step"' : ""}><span class="craft-num">${i + 1}</span><span>${esc(x.name)}</span></a></li>`).join("")}</ol>
+        ${w.note ? `<p class="craft-note">${esc(t("craftNote"))}</p>` : ""}
         <p class="craft-reset"><button type="button" class="link-btn" id="craft-reset">${esc(t("craftReset"))}</button></p></nav>
       <div class="craft-main">
-        <p class="kicker">${esc(fmt(t("craftStepOf"), n, CRAFT_STEPS.length))}</p>
-        ${n > 1 && n < CRAFT_STEPS.length ? pager("top") : ""}
-        <div class="prose craft-guide" id="craft-guide"><h1>${esc(t("cs_" + step))}</h1></div>
+        <p class="kicker">${esc(fmt(t("craftStepOf"), n, w.steps.length))}</p>
+        ${w.top || ""}
+        <div class="prose craft-guide" id="craft-guide"><h1>${esc(w.steps[n - 1].name)}</h1></div>
         <details class="craft-why" id="craft-why" hidden${craftWhyOpen ? " open" : ""}><summary>${esc(t("craftWhy"))}</summary><div class="prose" id="craft-why-body"></div></details>
         <section class="craft-answer" id="craft-answer" aria-live="polite"></section>
-        ${pager("bottom")}
+        ${w.bottom || ""}
       </div></div></article>`;
-    setTitle(`${t("cs_" + step)} · ${t("navCraft")}`);
+  }
+  // «Start again» asks once more before it forgets the answers; «Why this» remembers whether the reader keeps it open
+  function bindWizard(resetTo) {
     const reset = document.getElementById("craft-reset");
     let armed = null;
     reset.onclick = () => {
-      if (armed) { clearTimeout(armed); craftReset(); return; }
+      if (armed) { clearTimeout(armed); craftReset(resetTo); return; }
       reset.textContent = t("craftResetConfirm");
       armed = setTimeout(() => { armed = null; reset.textContent = t("craftReset"); }, 4000);
     };
     const why = document.getElementById("craft-why");
     why.addEventListener("toggle", () => { craftWhyOpen = why.open; });
-    const box = document.getElementById("craft-answer");
-    if (step !== "about" && !S.sectors.length) box.innerHTML = craftPick();
-    else ({ about: craftAbout, profile: craftProfile, actors: craftActors, framework: craftFramework, acts: craftActs, soa: craftSoa })[step](box);
-    if (S.sectors.length && !["about", "profile"].includes(step)) {
-      // steps 3-6: the profile in one line (a side-pick pill or a shared link skips step 2), and the bare-parent notice
-      const note = parentNoteHtml();
-      const line = `<p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref(2)}">${esc(t("craftAdjust"))}</a>
-        <label class="remember"><input type="checkbox" id="remember"${rememberedProfile() ? " checked" : ""}> ${esc(t("craftRemember"))}</label></p>${note}`;
-      // step 6 has one strip for the profile and the status of the data; steps 3-5 get the profile as its own card
-      const strip = box.querySelector("#strip-profile");
-      if (strip) { strip.innerHTML = line; strip.classList.add("craft-profile-line"); }
-      else box.insertAdjacentHTML("afterbegin", `<div class="craft-card craft-profile-line">${line}</div>`);
-      const rem = box.querySelector("#remember");
-      rem.onchange = () => { if (rem.checked) saveProfile(); else store.set(PROFILE_KEY, ""); };
-      if (rem.checked) saveProfile(); // the profile changed on an earlier step: keep the remembered one current
-      if (note) bindSwap(box.querySelector(".craft-profile-line"), () => { QA.touched = false; render(); });
-    }
-    const md =await loadMd(`content/craft/${step}.${S.lang}.md`);
+  }
+  // the step's text: the heading and the first paragraph stay on top, the rest waits behind «Why this»; on the last step
+  // the answer comes first, so its first paragraph goes behind «Why this» too. Returns false if the reader moved on.
+  async function wizardGuide(path, leadToWhy, still) {
+    const md = await loadMd(path);
     const g = document.getElementById("craft-guide");
-    if (!g || S.view !== "craft" || S.step !== n) return;
-    // the heading and the first paragraph stay on top; everything else waits behind "Why this, and what to do"
+    if (!g || !still()) return false;
     const tmp = document.createElement("div");
     renderMarkdown(tmp, md);
     const h1 = tmp.querySelector("h1");
     const lead = h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : null;
     g.innerHTML = "";
     if (h1) g.appendChild(h1);
-    // step 6: the answer comes first; its introduction waits behind «Навіщо це» with the rest
-    if (lead && step !== "soa") g.appendChild(lead);
-    else if (lead) document.getElementById("craft-why-body").appendChild(lead);
     const body = document.getElementById("craft-why-body");
+    if (lead && !leadToWhy) g.appendChild(lead);
+    else if (lead) body.appendChild(lead);
     while (tmp.firstChild) body.appendChild(tmp.firstChild);
-    why.hidden = !body.textContent.trim();
-    // arriving from the home page's first question: continue at question 2
-    const q = /^q-\d$/.test(S.anchor) && document.getElementById(S.anchor);
-    if (q && focusNext) { focusNext = false; const first = q.querySelector("input"); if (first) first.focus({ preventScroll: true }); }
-    focusHeading(g);
-    scrollToAnchor();
+    document.getElementById("craft-why").hidden = !body.textContent.trim();
+    return true;
   }
-  let craftWhyOpen = false;
+  // the profile in one line with «adjust» and «remember», and the bare-parent notice; on a last step it fills the strip
+  function profileLine(box, adjustHref) {
+    const note = parentNoteHtml();
+    const line = `<p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${adjustHref}">${esc(t("craftAdjust"))}</a>
+      <label class="remember"><input type="checkbox" id="remember"${rememberedProfile() ? " checked" : ""}> ${esc(t("craftRemember"))}</label></p>${note}`;
+    const strip = box.querySelector("#strip-profile");
+    if (strip) { strip.innerHTML = line; strip.classList.add("craft-profile-line"); }
+    else box.insertAdjacentHTML("afterbegin", `<div class="craft-card craft-profile-line">${line}</div>`);
+    const rem = box.querySelector("#remember");
+    rem.onchange = () => { if (rem.checked) saveProfile(); else store.set(PROFILE_KEY, ""); };
+    if (rem.checked) saveProfile(); // the profile changed on an earlier step: keep the remembered one current
+    if (note) bindSwap(box.querySelector(".craft-profile-line"), () => { QA.touched = false; render(); });
+  }
   // No answers yet
   function craftPick() {
     // an industry code's narrower industry codes (Банки, Небанківські фінансові установи under «Фінансовий сектор») are
@@ -946,7 +982,7 @@
       ${t(q + "Hint") !== q + "Hint" ? `<details class="q-help"><summary><span aria-hidden="true">?</span><span class="sr-only">${esc(t("qHelp"))}</span><span class="q-help-label">${esc(t("qHelp"))}</span></summary><p class="hint">${esc(t(q + "Hint"))}</p></details>` : ""}
       <div class="q-opts${QUIZ[q].opts.length > 6 ? " q-opts-wide" : ""}">${QUIZ[q].opts.map((o) => opt(q, o)).join("")}</div></fieldset>`;
     box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz" onsubmit="return false">${["q1", "q2", "q3", "q4"].map((q, i) => question(q, i + 1)).join("")}
-      <div class="q-actions"><button type="submit" class="btn btn-primary btn-lg" id="q-go">${esc(t("craftToProfile"))}</button>
+      <div class="q-actions"><button type="submit" class="btn btn-primary btn-lg" id="q-go">${esc(t(CR.then === "risks" ? "craftGoRisks" : "craftToProfile"))}</button>
         <button type="button" class="btn btn-lg" id="q-soa">${esc(t("craftToSoa"))}</button>
         <span class="hint q-actions-hint">${esc(t("craftToSoaHint"))}</span></div></form>`;
     const form = box.querySelector("#quiz");
@@ -966,6 +1002,8 @@
       S.sectors = quizSectors();
       if (!S.sectors.length) S.sectors = ["general"];
       if (!CR.fwChosen) S.fw = recFw()[0];
+      // the reader came from the risks wizard: the answers take them back there, to who attacks organisations like theirs
+      if (step === 2 && CR.then === "risks") { CR.then = ""; location.hash = rkHref(2); return; }
       location.hash = craftHref(step);
     };
     box.querySelector("#q-go").addEventListener("click", () => go(2));
@@ -973,12 +1011,13 @@
   }
 
   // 2. The profile the answers give, grouped as in the register; adjustable here
+  const profGroupsHtml = () => D.groups.map((g) => {
+    const items = S.sectors.map((id) => D.sectorById[id]).filter((x) => x && x.group === g.id);
+    if (!items.length) return "";
+    return `<div class="prof-group"><p class="prof-group-label">${esc(L(g, "label"))}</p><ul>${items.map((x) => `<li><b>${esc(L(x, "label"))}</b>${L(x, "description") ? `<span>${esc(L(x, "description"))}</span>` : ""}</li>`).join("")}</ul></div>`;
+  }).join("");
   function craftProfile(box) {
-    const groups = D.groups.map((g) => {
-      const items = S.sectors.map((id) => D.sectorById[id]).filter((x) => x && x.group === g.id);
-      if (!items.length) return "";
-      return `<div class="prof-group"><p class="prof-group-label">${esc(L(g, "label"))}</p><ul>${items.map((x) => `<li><b>${esc(L(x, "label"))}</b>${L(x, "description") ? `<span>${esc(L(x, "description"))}</span>` : ""}</li>`).join("")}</ul></div>`;
-    }).join("");
+    const groups = profGroupsHtml();
     const acts = withS(MANDATORY, () => listedActs("core")).length;
     const exp = expandedSectors() || new Set();
     // CI operator and CII owner brought only by a category code from question 3 (cii-1-2, cii-3-4 have both as parents):
@@ -996,7 +1035,7 @@
     // a non-bank FI that participates in NBU information systems also applies НБУ № 95 розд. III (п. 5 розд. I)
     const nbuIsNote = exp.has("nonbank-fi") && !exp.has("nbu-is-participants") && !exp.has("banks") && D.sectorById["nbu-is-participants"]
       ? `<p class="craft-notice">${esc(t("craftNbuIsHint"))} <button type="button" class="link-btn" id="add-nbuis">${esc(fmt(t("craftAddCode"), secLabel("nbu-is-participants")))}</button></p>` : "";
-    box.innerHTML = `<div class="craft-card">${answerHead("craftYourAnswer")}
+    box.innerHTML = `${CR.then === "risks" ? `<p class="craft-notice">${esc(t("craftThenRisks"))} <a href="${rkHref(2)}">${esc(t("craftBackRisks"))}</a></p>` : ""}<div class="craft-card">${answerHead("craftYourAnswer")}
       <div class="prof-groups">${groups || `<p>${esc(t("orgTypeGeneral"))}</p>`}</div>
       ${implied.length ? `<p class="hint">${esc(fmt(t("craftImplied"), implied.map(secLabel).join(", ")))}</p>` : ""}
       <p class="craft-figure">${esc(fmt(t("craftProfileActs"), acts))}</p>
@@ -1109,11 +1148,23 @@
   const noCategory = () => { const e = expandedSectors() || new Set(); return e.has("ki") && !CATEGORY_CODES.some((id) => e.has(id)); };
   const SYS_STATE = { drafts: true, sb: true, sp: true, sl: true, sprofile: "none" };
   let craftTab = "org";
-  const SOA_FILTERS = ["all", "required", "recommended", "off"];
+  const SOA_FILTERS = ["all", "required", "recommended", "off", "risks"];
   let soaFilter = "all";
+  // The controls the reader's risk register names (step 3 of the risks wizard), control → scenario ids. The scenarios name
+  // ISO/IEC 27001 controls, so only an ISO SoA gets them; null until the scenarios have loaded.
+  let soaRisk = null;
+  function soaRiskMap() {
+    if (!scData || S.fw !== "iso27001-2022" || !S.sectors.length) return null;
+    const ids = scRegPicked(), m = new Map();
+    scData.scenarios.filter((x) => ids.has(x.id)).forEach((x) => rkIso(x).forEach((c) => { if (!m.has(c)) m.set(c, []); m.get(c).push(x.id); }));
+    return m;
+  }
   const soaOpen = new Set(); // groups the reader opened, kept across redraws of step 6
   function craftSoa(box) {
     const rows = craftRows();
+    soaRisk = soaRiskMap();
+    if (!scData) loadScenarios().then(() => { if (scData && S.view === "craft" && CRAFT_STEPS[S.step - 1] === "soa") render(); }).catch(() => {});
+    if (soaFilter === "risks" && !soaRisk) soaFilter = "all";
     const fw = fwRow(S.fw);
     const sys = needsSystems();
     if (sys) guessBaseline();
@@ -1134,6 +1185,7 @@
     box.innerHTML = `<div class="craft-card craft-strip"><div id="strip-profile"></div>
         ${sys ? `<p class="hint">${esc(t("levelLeadBoth"))}</p>` : ""}
         ${ai || rows.some((r) => r.ds.some((m) => groundsOf(m))) ? dataStatus(rows.flatMap((r) => r.ds)) : ""}
+        ${soaRisk && soaRisk.size ? `<p class="data-status" id="soa-risk-line"></p>` : ""}
         ${noCategory() ? `<p class="craft-notice">${esc(t("craftNoCategory"))}</p>` : ""}
         ${byLaw ? "" : `<p class="craft-notice">${esc(fmt(t("soaNoLaw"), fwLabel(fw)))}${otherN ? ` <button type="button" class="link-btn" id="soa-switch">${esc(fmt(t("soaSwitch"), fwLabel(fwRow(otherFw)), otherN))}</button>` : ""}</p>`}
         <p class="craft-links"><a href="${craftHref(4)}">${esc(t("craftChangeFw"))}</a><a href="#soa-xlsx" class="skip-dl" id="skip-dl">${esc(t("craftSkipDl"))}</a></p></div>
@@ -1144,7 +1196,7 @@
         ${sys ? "" : `<h3 class="level-title" id="org-title">${level("levelOrg", orgName, orgDoc, fmt(t("levelPicked"), picked, soaRows.length))}</h3>`}
         <div class="soa-legend"><span>${ICON_LOCK} ${esc(t("soaLocked"))}</span><span class="badge">${esc(t("soaRecommended"))}</span>
           <span class="soa-bulk"><button type="button" class="link-btn" id="pick-all">${esc(t("soaPickAll"))}</button><button type="button" class="link-btn" id="pick-none">${esc(t("soaPickNone"))}</button></span></div>
-        <div class="soa-tools"><span class="soa-filter" role="group" aria-label="${esc(t("soaShow"))}"><span class="muted">${esc(t("soaShow"))}:</span>${SOA_FILTERS.map((f) =>
+        <div class="soa-tools"><span class="soa-filter" role="group" aria-label="${esc(t("soaShow"))}"><span class="muted">${esc(t("soaShow"))}:</span>${SOA_FILTERS.filter((f) => f !== "risks" || (soaRisk && soaRisk.size)).map((f) =>
           `<button type="button" class="rv-pill" data-sf="${f}" aria-pressed="${soaFilter === f}">${esc(t("soaF_" + f))} <span class="soa-fn" data-fn="${f}"></span></button>`).join("")}</span>
           <span class="soa-fold"><button type="button" class="link-btn" id="soa-open">${esc(t("soaOpenAll"))}</button><button type="button" class="link-btn" id="soa-close">${esc(t("soaCloseAll"))}</button></span></div>
         ${clauses.length ? `<details class="soa-clauses"><summary>${esc(fmt(t("soaClauses"), clauses.length))}</summary><p class="hint">${esc(t("soaClausesHint"))}</p><div class="soa-list ctl-list" id="soa-clauses"></div></details>
@@ -1160,8 +1212,17 @@
     const list = box.querySelector("#pane-org");
     // the controls fold into their groups (A.5…A.8, or the CSF functions) with what is picked in each; a filter shows
     // only what the law requires, what is recommended, or what the reader left out, with those groups open
+    const byRisk = (r) => !!soaRisk && soaRisk.has(r.c.id);
     const inFilter = (r) => soaFilter === "all" || (soaFilter === "required" ? r.kind === "required"
-      : soaFilter === "recommended" ? r.kind === "recommended" : soaFilter === "off" ? !isPicked(r) : true);
+      : soaFilter === "recommended" ? r.kind === "recommended" : soaFilter === "off" ? !isPicked(r) : soaFilter === "risks" ? byRisk(r) : true);
+    // one line on what the risk register asks of this SoA: how many of its controls are not picked, with a filter for them
+    const riskLine = () => {
+      const el = box.querySelector("#soa-risk-line");
+      if (!el) return;
+      const xs = soaRows.filter(byRisk), off = xs.filter((r) => !isPicked(r)).length;
+      el.innerHTML = `${esc(off ? fmt(t("soaRiskLine"), xs.length, off) : fmt(t("soaRiskLineAll"), xs.length))} · <button type="button" class="link-btn" id="soa-risk-show">${esc(t("soaRiskShow"))}</button> · <a href="${rkHref(3)}">${esc(t("rs_register"))}</a>`;
+      el.querySelector("#soa-risk-show").onclick = () => { soaFilter = "risks"; drawList(); box.querySelector("#soa-list").scrollIntoView({ block: "start" }); };
+    };
     const groupSum = (xs) => fmt(t("soaGroupSum"), xs.filter(isPicked).length, xs.length, xs.filter((r) => r.kind === "required").length);
     const listHtml = (xs, fold) => {
       const groups = [];
@@ -1181,7 +1242,7 @@
       }).join("");
     };
     const filterCounts = () => SOA_FILTERS.forEach((f) => {
-      const n = f === "all" ? soaRows.length : soaRows.filter((r) => (f === "required" ? r.kind === "required" : f === "recommended" ? r.kind === "recommended" : !isPicked(r))).length;
+      const n = f === "all" ? soaRows.length : soaRows.filter((r) => (f === "required" ? r.kind === "required" : f === "recommended" ? r.kind === "recommended" : f === "risks" ? byRisk(r) : !isPicked(r))).length;
       const el = box.querySelector(`[data-fn="${f}"]`);
       if (el) el.textContent = n;
     });
@@ -1191,6 +1252,7 @@
       if (cl) cl.innerHTML = listHtml(clauses, false);
       box.querySelectorAll("[data-sf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sf === soaFilter)));
       filterCounts();
+      riskLine();
     };
     box.querySelector("#soa-list").addEventListener("toggle", (e) => {
       const d = e.target;
@@ -1207,6 +1269,7 @@
     const sumOrg = () => {
       box.querySelectorAll("[data-gs]").forEach((el) => { el.textContent = groupSum(soaRows.filter((r) => ((topGroup(r.c) || {}).id || "") === el.dataset.gs)); });
       filterCounts();
+      riskLine();
       const n = fmt(t("levelPicked"), soaRows.filter(isPicked).length, soaRows.length);
       box.querySelectorAll(".level-org .level-count").forEach((x) => { x.textContent = n; });
       if (craftTab === "org") box.querySelector("#bar-count").textContent = n;
@@ -1259,7 +1322,9 @@
     const acts = uniq(r.ds.map((m) => D.provById[m.provision_id].source_id));
     const note = r.kind === "standard" ? `<span class="ctl-acts soa-std">${esc(t("soaStandard"))}</span>`
       : actsInline(acts);
+    const risk = soaRisk && soaRisk.get(r.c.id);
     const mark = (r.kind === "recommended" ? `<span class="badge">${esc(t("soaRecommended"))}</span>` : "")
+      + (risk ? `<span class="badge rk-risk" title="${esc(fmt(t("soaRiskTitle"), risk.join(", ")))}">${esc(t("soaRiskBadge"))}</span>` : "")
       + uniq(r.ds.map(groundsOf).filter(Boolean)).map(groundsBadge).join("");
     const head = `<span class="ctl-id">${esc(r.c.id)}</span><span class="ctl-name">${esc(controlName(S.fw, r.c))}</span>${note}<span class="soa-mark">${mark}</span>`;
     const main = r.ds.length
@@ -3019,7 +3084,6 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   // data/risk-scenarios.json (built from data/risk-scenarios.yaml): who exploits which weakness, in which kind of
   // system, to gain what, and the control objectives that would have prevented or detected it. Likelihood, impact and
   // applicability stay with the reader. Loaded on the first visit to #/scenarios only.
-  const SC_TABS = ["landscape", "register", "library", "propose"];
   const SC_FW = "scenario"; // reviews/*.csv: provision_id scenario:S1, framework scenario, control statement or CO1...
   const SC = (() => { try { return JSON.parse(store.get("grc-scenarios") || "{}") || {}; } catch (e) { return {}; } })();
   SC.v = SC.v || {}; SC.pick = SC.pick || null; SC.p = SC.p || {};
@@ -3035,7 +3099,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   const scHref = (o = {}) => {
     const p = new URLSearchParams({ lang: S.lang });
     Object.entries(o).forEach(([k, v]) => { if (v) p.set(k, v); });
-    return `#/risks?${p}`;
+    return `#/scenarios?${p}`;
   };
   const scList = (name, key) => (scData.lists[name][key] || {})[S.lang] || key;
   const siteBase = () => location.origin + location.pathname.replace(/[^/]*$/, "");
@@ -3054,30 +3118,27 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   function scWip() {
     return `<p class="sc-wip" role="note"><span class="badge sc-wip-badge">${esc(t("scWip"))}</span> ${esc(scData ? scData.meta["note_" + S.lang] || scData.meta.note_uk : t("scWipNote"))}</p>`;
   }
-  function scTabs() {
-    return `<nav class="sc-tabs" aria-label="${esc(t("scTitle"))}">${SC_TABS.map((tab) =>
-      `<a href="${scHref({ tab: tab === "library" ? "" : tab })}"${S.stab === tab && !S.sid ? ' aria-current="page"' : ""}>${esc(t("scTab_" + tab))}</a>`).join("")}</nav>`;
-  }
-
+  // The library of scenarios (Explore), one scenario with its review form, and the proposal form (Contribute)
   function renderScenarios() {
-    setTitle(t("scTitle"));
+    const head = S.sid ? t("scLibTitle") : t(S.stab === "propose" ? "scTab_propose" : "scLibTitle");
     if (!scData) {
-      app.innerHTML = `<article class="page review scenarios"><h1>${esc(t("rkTitle"))}</h1>${scWip()}<p class="muted">${esc(t("loading"))}</p></article>`;
-      loadScenarios().then(() => { if (S.view === "risks") renderScenarios(); })
-        .catch((e) => { app.innerHTML = `<article class="page"><h1>${esc(t("rkTitle"))}</h1><p class="notice">${esc(t("scLoadErr"))} ${esc(e.message)}</p></article>`; });
+      app.innerHTML = `<article class="page review scenarios"><h1>${esc(head)}</h1><p class="muted">${esc(t("loading"))}</p></article>`;
+      loadScenarios().then(() => { if (S.view === "scenarios") renderScenarios(); })
+        .catch((e) => { app.innerHTML = `<article class="page"><h1>${esc(head)}</h1><p class="notice">${esc(t("scLoadErr"))} ${esc(e.message)}</p></article>`; });
       return;
     }
     const s = S.sid && scData.byId[S.sid];
+    const crumbs = S.stab === "propose" && !S.sid
+      ? `<p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("scTab_propose"))}</p>`
+      : s ? "" : `<p class="crumbs">${esc(t("navExplore"))} › ${esc(t("scLibTitle"))}</p>`;
     const body = s ? scenarioHtml(s) : S.sid ? `<p class="notice">${esc(fmt(t("scUnknown"), S.sid))}</p>`
-      : { landscape: scLandscapeHtml, register: scRegisterHtml, library: scLibraryHtml, propose: scProposeHtml }[S.stab]();
-    app.innerHTML = `<article class="page review scenarios">${s ? "" : `<h1>${esc(t("rkTitle"))}</h1>`}
-      ${scWip()}${scTabs()}${body}</article>`;
+      : S.stab === "propose" ? scProposeHtml() : scLibraryHtml();
+    app.innerHTML = `<article class="page review scenarios">${crumbs}${s ? "" : `<h1>${esc(head)}</h1>`}
+      ${s ? "" : rkStatus(true)}${body}</article>`;
     if (s) { setTitle(`${s.id} ${s["title_" + S.lang]}`); bindScenarioReview(s); }
     else {
-      setTitle(t("scTab_" + S.stab));
-      if (S.stab === "library") bindScLibrary();
-      else if (S.stab === "register") bindScRegister();
-      else if (S.stab === "propose") bindScPropose();
+      setTitle(head);
+      if (S.stab === "propose") bindScPropose(); else bindScLibrary();
     }
     focusHeading();
   }
@@ -3117,7 +3178,8 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       </div>
       <p class="hint" role="status">${esc(fmt(t("scShown"), list.length, scData.scenarios.length))}</p>
       <ul class="sc-list">${list.map(scCard).join("") || `<li class="empty">${esc(t("scNone"))}</li>`}</ul>
-      ${paths ? `<h2>${esc(t("scPathsH"))}</h2><p class="hint">${esc(t("scPathsHint"))}</p><ul class="sc-paths">${paths}</ul>` : ""}`;
+      ${paths ? `<h2>${esc(t("scPathsH"))}</h2><p class="hint">${esc(t("scPathsHint"))}</p><ul class="sc-paths">${paths}</ul>` : ""}
+      <p class="hint">${esc(t("scLibToWizard"))} <a href="${riskHref()}">${esc(t("rkWizard"))}</a> · <a href="${scHref({ tab: "propose" })}">${esc(t("scTab_propose"))}</a></p>`;
   }
   const scLinkIds = (text) => esc(text).replace(/\bS(\d+)\b/g, (m) => (scData.byId[m] ? `<a href="${scHref({ id: m })}">${m}</a>` : m));
   function bindScLibrary() {
@@ -3143,7 +3205,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     const paths = (scData.paths || []).filter((p) => new RegExp(`\\b${s.id}\\b`).test(p.steps_en));
     const ids = scData.scenarios.map((x) => x.id), i = ids.indexOf(s.id);
     const nav = (j, k) => (ids[j] ? `<a href="${scHref({ id: ids[j] })}">${esc(t(k))} ${ids[j]}</a>` : "<span></span>");
-    return `<p class="crumbs"><a href="${scHref()}">${esc(t("scTitle"))}</a> › ${esc(s.id)}</p>
+    return `<p class="crumbs">${esc(t("navExplore"))} › <a href="${scHref()}">${esc(t("scLibTitle"))}</a> › ${esc(s.id)}</p>
       <h1><span class="mp-id sc-id">${esc(s.id)}</span> ${esc(s["title_" + lang])} <span class="badge">v${s.version}</span> ${scBadge(scState(s, "statement").state)}</h1>
       <section class="sc-statement" aria-labelledby="sc-st-h"><h2 id="sc-st-h">${esc(t("scStatementH"))}</h2>
         <p class="sc-sentence">${esc(s["statement_" + lang])}</p>
@@ -3267,9 +3329,8 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     // no profile yet: pick an industry right here (one click), or answer the four questions
     if (!S.sectors.length) {
       const items = D.sectors.filter((x) => x.selectable === "yes" && x.group === "industry");
-      const tab = S.stab && S.stab !== "landscape" ? `&tab=${S.stab}` : "";
       return `<div class="notice rk-pick"><p>${esc(t("rkNoProfile"))} ${esc(t("rkPickHere"))}</p>
-        <div class="pills">${items.map((x) => `<a class="pill" href="#/risks?lang=${S.lang}${tab}&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div>
+        <div class="pills">${items.map((x) => `<a class="pill" href="#/${S.view}?lang=${S.lang}&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div>
         <p class="hint"><a href="#/craft?step=1">${esc(t("rkAnswer"))}</a></p></div>`;
     }
     return `<p class="rk-profile"><span class="muted">${esc(t("rkFromAnswers"))}</span> ${S.sectors.map((id) => `<span class="rk-chip">${esc(secLabel(id))}</span>`).join("")}
@@ -3284,8 +3345,65 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   const scSourceLine = (s) => `${esc(t("rkSeenAgainst"))} ${esc(s["seen_" + S.lang] || s.seen_uk)} · ${s.sources.map((x) =>
     `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref.split(" (")[0])}</a>${x.ref.split(" (")[0].includes(scYear(x)) ? "" : `, ${esc(scYear(x))}`}`).join("; ")}`;
 
-  // Your threat landscape: the groups behind the scenarios, by where they were seen, with what they were after
-  function scLandscapeHtml() {
+  // ------------------------------------------------------------------ the risks wizard
+  // Three steps in the frame of the SoA wizard: the profile (shared with the SoA), who attacks organisations like yours,
+  // and the register to take away. The library of scenarios is under Explore, the proposal form under Contribute.
+  async function renderRisks() {
+    if (!scData) {
+      app.innerHTML = `<article class="page"><h1>${esc(t("rkWizard"))}</h1><p class="muted">${esc(t("loading"))}</p></article>`;
+      loadScenarios().then(() => { if (S.view === "risks") renderRisks(); })
+        .catch((e) => { app.innerHTML = `<article class="page"><h1>${esc(t("rkWizard"))}</h1><p class="notice">${esc(t("scLoadErr"))} ${esc(e.message)}</p></article>`; });
+      return;
+    }
+    W.sectors = S.sectors.slice();
+    CR.then = "";
+    const n = S.rkStep, step = RK_STEPS[n - 1], name = (k) => t("rs_" + k);
+    const pager = (where) => `<nav class="pager craft-pager craft-pager-${where}" aria-label="${esc(t("rkWizard"))}${where === "top" ? "" : " " + t("craftPagerEnd")}">
+          ${n > 1 ? `<a class="pager-prev" href="${rkHref(n - 1)}"><span>${esc(t("chPrev"))}</span>${esc(name(RK_STEPS[n - 2]))}</a>` : "<span></span>"}
+          ${n < RK_STEPS.length && S.sectors.length ? `<a class="pager-next" href="${rkHref(n + 1)}"><span>${esc(t("chNext"))}</span>${esc(name(RK_STEPS[n]))}</a>` : ""}
+          ${n === RK_STEPS.length && S.sectors.length ? `<a class="pager-next" href="${craftHref(6)}&sf=risks"><span>${esc(t("craftAfter"))}</span>${esc(t("rkToSoa"))}</a>` : ""}</nav>`;
+    app.innerHTML = wizardHtml({ label: t("rkWizard"), n, href: rkHref, note: n === 1 || n === RK_STEPS.length,
+      steps: RK_STEPS.map((k) => ({ name: name(k), group: RK_GROUP[k] })),
+      top: n > 1 && n < RK_STEPS.length ? pager("top") : "", bottom: pager("bottom") });
+    setTitle(`${name(step)} · ${t("rkWizard")}`);
+    bindWizard("#/risks?step=1");
+    const box = document.getElementById("craft-answer");
+    if (!S.sectors.length) box.innerHTML = rkPick();
+    else ({ profile: rkProfile, landscape: rkLandscape, register: rkRegister })[step](box);
+    if (S.sectors.length && step !== "profile") profileLine(box, rkHref(1));
+    if (!(await wizardGuide(`content/risks/${step}.${S.lang}.md`, step === "register", () => S.view === "risks" && S.rkStep === n))) return;
+    // the duties an incident brings in this profile, for weighing consequences: after the text of the last step
+    const legal = step === "register" ? scLegalActs() : [];
+    if (legal.length) document.getElementById("craft-why-body").insertAdjacentHTML("beforeend",
+      `<p>${esc(t("rkLegalLine"))} ${legal.map((x) => `<a href="#/sources?act=${esc(x.id)}">${esc(shortRef(x))}</a>`).join(", ")}.</p>`);
+    focusHeading(document.getElementById("craft-guide"));
+    scrollToAnchor();
+  }
+  // no profile yet: an industry in one click, or the four questions of the SoA (they bring the reader back here)
+  function rkPick() {
+    const items = D.sectors.filter((x) => x.selectable === "yes" && x.group === "industry");
+    return `<div class="craft-card side-pick"><p>${esc(t("rkPickText"))}</p>
+      <div class="pills">${items.map((x) => `<a class="pill" href="#/risks?step=2&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div>
+      <p class="hint">${esc(t("rkOrQuiz"))}</p><p><a class="btn" href="#/craft?step=1&then=risks">${esc(t("rkQuiz"))}</a></p></div>`;
+  }
+  // the scenarios' state in one line, as the acts' on the SoA steps: how many a person has checked, and that it may change
+  function rkStatus(noLink) {
+    const all = scData.scenarios, rev = all.filter((s) => scState(s, "statement").state === "reviewed").length;
+    return `<p class="data-status">${esc(fmt(t("rkStatus"), rev, all.length))} · ${esc(t("rkStatusWip"))}${noLink ? "" : ` · <a href="#/scenarios?lang=${S.lang}">${esc(t("rkLibLink"))}</a>`}</p>`;
+  }
+  // 1. The profile: the same answers as the SoA's, with the country
+  function rkProfile(box) {
+    box.innerHTML = `<div class="craft-card">${answerHead("craftYourAnswer")}
+      <div class="prof-groups">${profGroupsHtml() || `<p>${esc(t("orgTypeGeneral"))}</p>`}</div>${parentNoteHtml()}
+      <label class="field rk-country"><span>${esc(t("rkCountry"))}</span><select><option>${esc(t("rkUkraine"))}</option><option disabled>${esc(t("rkCountryMore"))}</option></select></label>
+      <p class="craft-links"><a href="#/craft?step=1&then=risks">${esc(t("rkRefine"))}</a><a href="#/craft?step=2&then=risks">${esc(t("craftAdjust"))}</a>
+        <label class="remember"><input type="checkbox" id="remember"${rememberedProfile() ? " checked" : ""}> ${esc(t("craftRemember"))}</label></p></div>`;
+    const rem = box.querySelector("#remember");
+    rem.onchange = () => { if (rem.checked) saveProfile(); else store.set(PROFILE_KEY, ""); };
+    bindSwap(box, () => render());
+  }
+  // 2. Who attacks organisations like yours: the groups behind the scenarios, by where they were seen, with what they were after
+  function rkLandscape(box) {
     const prof = scProfileSet();
     const groups = { sector: [], any: [], other: [] };
     (scData.profiles || []).forEach((p) => {
@@ -3313,17 +3431,13 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       <ul class="rk-group-sc">${scs.map((s) => `<li><a href="${scHref({ id: s.id })}">${esc(s.id)}</a> ${esc(s["title_" + S.lang])}<br><span class="hint">${esc(t("rkSeenAgainst"))} ${esc(s["seen_" + S.lang])}</span></li>`).join("")}</ul>
       <div class="rk-group-src">${esc(t("rkLatest"))}<br><a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(latest.ref.split(" (")[0])}</a>${latest.ref.split(" (")[0].includes(scYear(latest)) ? "" : `, ${esc(latest.date)}`}</div></article>`;
     const section = (key, list) => list.length ? `<h3>${esc(t("rkGroups_" + key))}</h3>${key === "any" ? `<p class="hint">${esc(t("rkGroupsAnyHint"))}</p>` : ""}${list.map(card).join("")}` : "";
-    return `<p class="lead">${esc(t("rkLandLead"))}</p>
-      <div class="rk-head">${scProfileChips()}
-        <label class="field rk-country"><span>${esc(t("rkCountry"))}</span><select><option>${esc(t("rkUkraine"))}</option><option disabled>${esc(t("rkCountryMore"))}</option></select></label></div>
+    box.innerHTML = `<div class="craft-card craft-strip"><div id="strip-profile"></div>${rkStatus()}</div>
       <h2>${esc(t("rkAimsH"))}</h2><div class="rk-aims">${aims}</div>
       <h2>${esc(t("rkGroupsH"))}</h2>
       ${prof && !groups.sector.length ? `<p class="hint">${esc(t("rkNoneInSector"))}</p>` : ""}
       ${section("sector", groups.sector)}${section("any", groups.any)}
       ${groups.other.length ? `<details class="rk-other"><summary>${esc(fmt(t("rkGroups_other"), groups.other.length))}</summary>${groups.other.map(card).join("")}</details>` : ""}
-      <div class="rk-next"><span>${esc(t("rkNext"))}</span><a class="btn btn-primary" href="${scHref({ tab: "register" })}">${esc(t("scTab_register"))}</a>
-        <a class="btn" href="#/subscribe">${esc(t("rkNextSub"))}</a></div>
-      <p class="hint">${esc(fmt(t("rkBuiltFrom"), uniq(scData.scenarios.flatMap((s) => s.sources.map((x) => x.ref))).length))}</p>`;
+      <p class="hint">${esc(fmt(t("rkBuiltFrom"), uniq(scData.scenarios.flatMap((s) => s.sources.map((x) => x.ref))).length))} <a href="#/subscribe">${esc(t("rkNextSub"))}</a></p>`;
   }
 
   // Your cyber risk register: the scenarios to take into a risk assessment. The columns follow CISO Assistant's risk
@@ -3349,82 +3463,125 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     });
     return [...out.values()].slice(0, 4);
   }
-  function scRegisterHtml() {
-    const prof = scProfileSet(), picked = scRegPicked();
+  // The ISO/IEC 27001 controls of the reader's SoA as step 6 would pick them now (what the law requires, the recommended
+  // ones not unticked, the ones ticked). Null when the reader's SoA is in NIST CSF 2.0: the scenarios name ISO controls.
+  function rkSoaSet() {
+    const fw = W.fw || recFw()[0];
+    if (fw !== "iso27001-2022") return null;
+    return withS({ fw }, () => new Set(craftRows().filter(isPicked).map((r) => r.c.id)));
+  }
+  const rkIso = (s) => uniq(s.objectives.flatMap((o) => o.iso));
+  const RK_FILTERS = ["all", "on", "off", "gap"];
+  let rkFilter = "all";
+  const rkOpen = new Set(["sector", "any"]); // groups open, kept across redraws; the other sectors start folded
+  // 3. The register: the scenarios to take into a risk assessment, in the layout of the SoA on step 6. The columns of the
+  // download follow CISO Assistant's risk assessment, cut down to what public sources can fill
+  function rkRegister(box) {
+    const prof = scProfileSet(), picked = scRegPicked(), soa = rkSoaSet();
     const iso = D.controlById["iso27001-2022"] || {};
-    const legal = scLegalActs();
-    const step = (n, where, title, body) => `<li class="rk-step rk-step-${where}"><span class="rk-step-n">${n}</span><span class="rk-step-where">${esc(t("rkWhere_" + where))}</span>
-      <b>${esc(title)}</b>${body}</li>`;
-    const steps = `<ol class="rk-steps" aria-label="${esc(t("rkStepsLabel"))}">
-      ${step(1, "here", t("rkS1"), `<span>${esc(t("rkS1b"))}</span>`)}
-      ${step(2, "here", t("rkS2"), `<span>${esc(t("rkS2b"))}</span>`)}
-      ${step(3, "tool", t("rkS3"), `<span>${esc(t("rkS3b"))}</span>`)}
-      ${step(4, "tool", t("rkS4"), `<span>${esc(t("rkS4b"))}</span>
-        <details class="rk-weigh"><summary>${esc(t("rkWeigh"))}</summary>
-          <p><b>${esc(t("rkProbH"))}</b></p><ul>${["rkP1", "rkP2", "rkP3", "rkP4", "rkP5"].map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul>
-          <p><b>${esc(t("rkConsH"))}</b></p><ul>${["rkC1", "rkC2", "rkC3"].map((k) => `<li>${esc(t(k))}</li>`).join("")}
-            <li>${esc(t("rkC4"))}${legal.length ? ` ${legal.map((x) => `<a href="#/sources?act=${esc(x.id)}">${esc(shortRef(x))}</a>`).join(", ")}` : ""}</li></ul></details>`)}
-      ${step(5, "tool", t("rkS5"), `<span>${esc(t("rkS5b"))}</span>`)}</ol>`;
-    const row = (s, on) => `<tr class="rk-row${on ? "" : " rk-off"}">
-      <td class="rk-sel"><input type="checkbox" data-reg="${esc(s.id)}"${on ? " checked" : ""} aria-label="${esc(fmt(t("rkApplies"), s.id))}"></td>
-      <th scope="row"><a href="${scHref({ id: s.id })}">R-${esc(s.id)}</a></th>
-      <td class="rk-sc"><b>${esc(s["title_" + S.lang])}</b><span>${esc(scBrief(s))}</span>
-        <span class="rk-threat">${esc(scData.lists.actors[s.actor]["label_" + S.lang])} · ${esc(fmt(t("rkAfter"), scList("gains", s.gain).toLowerCase()))}</span>
-        <span class="hint">${scSourceLine(s)}</span></td>
-      <td><ul class="rk-ctl">${s.objectives.map((o) => `<li><span class="rk-ctl-id" title="${esc(o.iso.map((c) => iso[c] ? `${c} ${L(iso[c], "name")}` : c).join("; "))}">${esc(o.iso.join(", "))}</span> ${esc(o[S.lang])}</li>`).join("")}</ul></td></tr>`;
-    const body = SC_WHERE.map((w) => {
-      const list = scData.scenarios.filter((s) => scWhere(s, prof) === w);
-      if (!list.length) return "";
-      return `<tr class="rk-grp"><th colspan="4" scope="colgroup">${esc(t("rkGrp_" + w))} <span class="muted">(${list.length})</span></th></tr>${list.map((s) => row(s, picked.has(s.id))).join("")}`;
-    }).join("");
-    return `<div class="rk-intro"><h2>${esc(t("rkRegH"))}</h2><p>${esc(t("rkRegLead"))}</p>${scProfileChips()}</div>
-      ${steps}
-      <section class="craft-card rk-reg" aria-labelledby="rk-reg-h">
-        <div class="rk-reg-head"><h2 id="rk-reg-h" class="level-title level-org"><span class="level-tag">${esc(t("rkRegTag"))}</span><span class="level-name">${esc(t("rkRegName"))}</span>
-          <span class="level-count" id="rk-count">${esc(fmt(t("levelPicked"), picked.size, scData.scenarios.length))}</span></h2>
+    const all = scData.scenarios;
+    const isOn = (s) => SC.reg.ids.includes(s.id);
+    const gaps = (s) => (soa ? rkIso(s).filter((c) => !soa.has(c)) : []);
+    const count = () => fmt(t("levelPicked"), SC.reg.ids.length, all.length);
+    box.innerHTML = `<div class="craft-card craft-strip"><div id="strip-profile"></div>${rkStatus()}
+        ${soa ? "" : `<p class="hint">${esc(t("rkSoaCsf"))}</p>`}</div>
+      <section class="craft-card level-pane level-org" aria-labelledby="rk-title">
+        <h3 class="level-title" id="rk-title"><span class="level-tag">${esc(t("rkRegTag"))}</span><span class="level-name">${esc(t("rkRegName"))}</span><span class="level-count" id="rk-count">${esc(count())}</span></h3>
+        <div class="soa-legend">${soa ? `<span><span class="ctl-id rk-in">A.8.5</span> ${esc(t("rkCtlIn"))}</span><span><span class="ctl-id rk-out">A.8.5</span> ${esc(t("rkCtlOut"))}</span>` : ""}
           <span class="soa-bulk"><button type="button" class="link-btn" id="rk-all">${esc(t("soaPickAll"))}</button><button type="button" class="link-btn" id="rk-none">${esc(t("rkClear"))}</button></span></div>
-        <div class="table-wrap"><table class="rk-table"><thead><tr><th class="rk-sel"><span class="sr-only">${esc(t("rkAppliesCol"))}</span></th>
-          <th scope="col">${esc(t("rkColId"))}<code>ref_id</code></th><th scope="col">${esc(t("rkColScenario"))}<code>name, description, threats</code></th>
-          <th scope="col">${esc(t("rkColControls"))}<code>additional_controls</code></th></tr></thead><tbody>${body}</tbody></table></div>
+        <div class="soa-tools"><span class="soa-filter" role="group" aria-label="${esc(t("soaShow"))}"><span class="muted">${esc(t("soaShow"))}:</span>${RK_FILTERS.filter((f) => f !== "gap" || soa).map((f) =>
+          `<button type="button" class="rv-pill" data-rf="${f}" aria-pressed="${rkFilter === f}">${esc(t("rkF_" + f))} <span class="soa-fn" data-rn="${f}"></span></button>`).join("")}</span>
+          <span class="soa-fold"><button type="button" class="link-btn" id="rk-open">${esc(t("soaOpenAll"))}</button><button type="button" class="link-btn" id="rk-close">${esc(t("soaCloseAll"))}</button></span></div>
+        <div class="soa-list ctl-list" id="rk-list"></div>
         <p class="hint">${esc(t("rkLeftOut"))}</p></section>
-      <div class="soa-bar" role="region" aria-label="${esc(t("rkExport"))}"><span class="soa-bar-count"><span class="level-count" id="rk-bar-count">${esc(fmt(t("levelPicked"), picked.size, scData.scenarios.length))}</span></span>
-        <button type="button" class="btn" id="rk-xlsx">${esc(t("rkExcel"))}</button>
-        <button type="button" class="btn btn-primary" id="rk-ca" title="${esc(t("rkCaHint"))}">${esc(t("caBtnShort"))}</button></div>`;
+      <div class="soa-bar" role="region" aria-label="${esc(t("rkExport"))}"><span class="soa-bar-count"><span class="level-count" id="rk-bar-count">${esc(count())}</span></span>
+        <button type="button" class="btn btn-primary" id="rk-xlsx">${esc(t("rkDownload"))}</button><button type="button" class="btn" id="rk-csv">CSV</button>
+        <button type="button" class="btn" id="rk-ca" title="${esc(t("rkCaHint"))}">${esc(t("caBtnShort"))}</button></div>`;
+    if (soa === null && rkFilter === "gap") rkFilter = "all";
+    const inFilter = (s) => rkFilter === "all" || (rkFilter === "on" ? isOn(s) : rkFilter === "off" ? !isOn(s) : gaps(s).length > 0);
+    const ctlId = (c) => `<span class="ctl-id${soa ? (soa.has(c) ? " rk-in" : " rk-out") : ""}" title="${esc(`${c}${iso[c] ? " " + L(iso[c], "name") : ""}${soa ? " · " + t(soa.has(c) ? "rkCtlIn" : "rkCtlOut") : ""}`)}">${esc(c)}</span>`;
+    const row = (s) => {
+      const miss = gaps(s).length;
+      const mark = miss ? `<span class="badge rk-gap">${esc(fmt(t("rkGapN"), miss))}</span>` : ""; // only the gaps are marked
+      return `<div class="soa-row${isOn(s) ? "" : " soa-off"}"><div class="soa-sel"><input type="checkbox" data-reg="${esc(s.id)}"${isOn(s) ? " checked" : ""} aria-label="${esc(fmt(t("rkApplies"), s.id))}"></div>
+        <details class="soa-detail"><summary class="ctl-head"><span class="ctl-id">R-${esc(s.id)}</span><span class="ctl-name">${esc(s["title_" + S.lang])}</span>
+          <span class="ctl-acts">${esc(scData.lists.actors[s.actor]["label_" + S.lang])} · ${esc(fmt(t("rkAfter"), scList("gains", s.gain).toLowerCase()))}</span><span class="soa-mark">${mark}</span><span class="chev" aria-hidden="true"></span></summary>
+          <div class="ctl-body rk-body"><p>${esc(scBrief(s))}</p><p class="hint">${scSourceLine(s)}</p>
+            <p class="craft-answer-label">${esc(t("rkColControls"))}</p>
+            <ul class="rk-ctl">${s.objectives.map((o) => `<li>${o.iso.map(ctlId).join(" ")} ${esc(o[S.lang])}</li>`).join("")}</ul>
+            <p><a href="#/scenarios?lang=${S.lang}&id=${esc(s.id)}">${esc(t("rkOpen"))}</a></p></div></details></div>`;
+    };
+    const groupSum = (xs) => fmt(t("levelPicked"), xs.filter(isOn).length, xs.length);
+    const draw = () => {
+      const html = SC_WHERE.map((w) => {
+        const xs = all.filter((s) => scWhere(s, prof) === w);
+        const shown = xs.filter(inFilter);
+        if (!shown.length) return "";
+        const open = rkFilter !== "all" || rkOpen.has(w);
+        return `<details class="soa-group" data-g="${w}"${open ? " open" : ""}><summary class="ctl-group"><span>${esc(t("rkGrp_" + w))}</span>
+          <span class="soa-group-sum" data-gs="${w}">${esc(groupSum(xs))}</span></summary>${shown.map(row).join("")}</details>`;
+      }).join("");
+      box.querySelector("#rk-list").innerHTML = html || `<p class="empty">${esc(t("soaFilterNone"))}</p>`;
+      box.querySelectorAll("[data-rf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rf === rkFilter)));
+      sums();
+    };
+    const sums = () => {
+      RK_FILTERS.forEach((f) => {
+        const el = box.querySelector(`[data-rn="${f}"]`);
+        if (el) el.textContent = all.filter((s) => (f === "all" ? true : f === "on" ? isOn(s) : f === "off" ? !isOn(s) : gaps(s).length > 0)).length;
+      });
+      box.querySelectorAll("[data-gs]").forEach((el) => { el.textContent = groupSum(all.filter((s) => scWhere(s, prof) === el.dataset.gs)); });
+      ["#rk-count", "#rk-bar-count"].forEach((q) => { box.querySelector(q).textContent = count(); });
+      const none = !SC.reg.ids.length;
+      ["#rk-xlsx", "#rk-csv", "#rk-ca"].forEach((q) => { box.querySelector(q).disabled = none; });
+    };
+    box.querySelector("#rk-list").addEventListener("toggle", (e) => {
+      const d = e.target;
+      if (!d.matches || !d.matches("details.soa-group") || rkFilter !== "all") return;
+      if (d.open) rkOpen.add(d.dataset.g); else rkOpen.delete(d.dataset.g);
+    }, true);
+    box.querySelector("#rk-list").addEventListener("change", (e) => {
+      const c = e.target.closest("input[data-reg]");
+      if (!c) return;
+      const ids = new Set(SC.reg.ids);
+      if (c.checked) ids.add(c.dataset.reg); else ids.delete(c.dataset.reg);
+      SC.reg.ids = all.map((s) => s.id).filter((id) => ids.has(id));
+      saveSC();
+      c.closest(".soa-row").classList.toggle("soa-off", !c.checked);
+      sums();
+    });
+    box.querySelectorAll("[data-rf]").forEach((b) => { b.onclick = () => { rkFilter = b.dataset.rf; draw(); }; });
+    const bulk = (on) => { SC.reg.ids = on ? all.map((s) => s.id) : []; saveSC(); draw(); };
+    box.querySelector("#rk-all").onclick = () => bulk(true);
+    box.querySelector("#rk-none").onclick = () => bulk(false);
+    const fold = (on) => { box.querySelectorAll("details.soa-group").forEach((d) => { d.open = on; }); if (rkFilter === "all") SC_WHERE.forEach((w) => (on ? rkOpen.add(w) : rkOpen.delete(w))); };
+    box.querySelector("#rk-open").onclick = () => fold(true);
+    box.querySelector("#rk-close").onclick = () => fold(false);
+    draw();
+    bindRkExport(box, soa);
   }
   function scRegRows(ids) {
     return scData.scenarios.filter((s) => ids.has(s.id));
   }
   const scDescription = (s) => `${scBrief(s)} ${scData.lists.actors[s.actor]["label_" + S.lang]}, ${fmt(t("rkAfter"), scList("gains", s.gain).toLowerCase())}. ${t("rkSeenAgainst")} ${s["seen_" + S.lang]}. ${s.sources.map((x) => `${x.ref.split(" (")[0]}${x.ref.split(" (")[0].includes(scYear(x)) ? "" : `, ${scYear(x)}`}: ${x.url}`).join("; ")}`;
-  function bindScRegister() {
-    const count = () => {
-      const n = fmt(t("levelPicked"), SC.reg.ids.length, scData.scenarios.length);
-      ["#rk-count", "#rk-bar-count"].forEach((q) => { const x = app.querySelector(q); if (x) x.textContent = n; });
-      const none = !SC.reg.ids.length;
-      app.querySelector("#rk-xlsx").disabled = none;
-      app.querySelector("#rk-ca").disabled = none;
-    };
-    app.querySelectorAll("input[data-reg]").forEach((c) => { c.onchange = () => {
-      const ids = new Set(SC.reg.ids);
-      if (c.checked) ids.add(c.dataset.reg); else ids.delete(c.dataset.reg);
-      SC.reg.ids = scData.scenarios.map((s) => s.id).filter((id) => ids.has(id));
-      saveSC();
-      c.closest("tr").classList.toggle("rk-off", !c.checked);
-      count();
-    }; });
-    const bulk = (on) => { SC.reg.ids = on ? scData.scenarios.map((s) => s.id) : []; saveSC(); renderScenarios(); };
-    app.querySelector("#rk-all").onclick = () => bulk(true);
-    app.querySelector("#rk-none").onclick = () => bulk(false);
+  function bindRkExport(box, soa) {
     const date = new Date().toISOString().slice(0, 10);
-    const xl = app.querySelector("#rk-xlsx"), ca = app.querySelector("#rk-ca");
-    xl.onclick = async () => {
+    const xl = box.querySelector("#rk-xlsx"), csv = box.querySelector("#rk-csv"), ca = box.querySelector("#rk-ca");
+    // the register as a table: the column «not in your SoA» only when the SoA is in ISO/IEC 27001, as the scenarios are
+    const table = () => {
+      const keys = ["rxId", "rxName", "rxDesc", "rxThreat", "rxGain", "rxSeen", "rxSource", "rxLink", "rxControls", ...(soa ? ["rxNotInSoa"] : []), "rxAssets", "rxExisting", "rxProb", "rxSev", "rxLevel", "rxAppetite", "rxTreat", "rxOwner"];
       const rows = scRegRows(new Set(SC.reg.ids)).map((s) => [`R-${s.id}`, s["title_" + S.lang], scBrief(s), scData.lists.actors[s.actor]["label_" + S.lang],
         scList("gains", s.gain), s["seen_" + S.lang], s.sources.map((x) => x.ref.split(" (")[0]).join("; "), s.sources[0].url,
-        s.objectives.map((o) => `${o.iso.join(", ")} ${o[S.lang]}`).join("\n"), "", "", "", "", "", "", "", ""]);
-      const header = ["rxId", "rxName", "rxDesc", "rxThreat", "rxGain", "rxSeen", "rxSource", "rxLink", "rxControls", "rxAssets", "rxExisting", "rxProb", "rxSev", "rxLevel", "rxAppetite", "rxTreat", "rxOwner"].map((k) => t(k));
+        s.objectives.map((o) => `${o.iso.join(", ")} ${o[S.lang]}`).join("\n"), ...(soa ? [rkIso(s).filter((c) => !soa.has(c)).join(", ")] : []), "", "", "", "", "", "", "", ""]);
+      return { header: keys.map((k) => t(k)), rows };
+    };
+    xl.onclick = async () => {
+      const { header, rows } = table();
       xl.disabled = true;
-      try { await downloadWorkbook(`cyber-risk-register_${date}.xlsx`, [{ name: "cyber_risks", header, rows, links: [7], widths: [8, 36, 50, 26, 12, 24, 24, 30, 60, 24, 24, 12, 12, 12, 14, 14, 16], freeze: [2, 1] }]); }
+      try { await downloadWorkbook(`cyber-risk-register_${date}.xlsx`, [{ name: "cyber_risks", header, rows, links: [7], widths: [8, 36, 50, 26, 12, 24, 24, 30, 60, ...(soa ? [18] : []), 24, 24, 12, 12, 12, 14, 14, 16], freeze: [2, 1] }]); }
       finally { xl.disabled = false; }
     };
+    csv.onclick = () => { const { header, rows } = table(); downloadCsv(`cyber-risk-register_${date}.csv`, header, rows); };
     // a zip CISO Assistant takes in two steps: the library (load it first: the import links threats, it does not create
     // them), then the risk assessment of the selected scenarios, each row linked to its threat by ref_id
     ca.onclick = async () => {
@@ -3448,7 +3605,6 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       } catch (e) { alertBox(fmt(t("rkZipErr"), e.message)); }
       finally { ca.disabled = false; }
     };
-    count();
   }
   function alertBox(msg) {
     const bar = app.querySelector(".soa-bar");

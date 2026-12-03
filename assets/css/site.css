@@ -1238,7 +1238,7 @@ a.stage-hint { color: var(--accent); }
 .lock { vertical-align: -2px; color: var(--accent); }
 /* each control: the selector on the left (a lock when it cannot be unticked), then the row that opens */
 .soa-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
-.soa-sel { display: grid; place-items: center; align-self: stretch; border-right: 1px solid var(--rule); background: var(--surface-2); }
+.soa-sel { display: grid; place-items: start center; padding-top: 15px; align-self: stretch; border-right: 1px solid var(--rule); background: var(--surface-2); }
 .soa-sel input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .soa-sel .lock { width: 16px; height: 16px; }
 .soa-row .ctl-head { grid-template-columns: 72px minmax(0, 1.15fr) minmax(0, 1fr) auto 18px; list-style: none; }
@@ -1780,7 +1780,6 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 .rk-profile { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 12px; font-size: var(--fs-ui); }
 .rk-chip { padding: 3px 10px; background: var(--accent-tint, #dde8f2); color: var(--accent-strong); font-weight: 600; }
 .rk-chip-plain { background: transparent; border: 1px solid var(--rule); color: var(--muted); font-weight: 400; }
-.rk-head { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 8px; }
 .rk-country { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-ui); font-weight: 600; }
 .rk-country select { font: inherit; font-weight: 400; padding: 6px 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
 .rk-aims { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 8px; }
@@ -1796,40 +1795,16 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 .rk-group-sc li { margin-bottom: 6px; }
 .rk-group-src { font-size: var(--fs-ui); color: var(--muted); }
 .rk-other > summary { cursor: pointer; font-weight: 600; margin: 12px 0; }
-.rk-next { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: var(--accent-tint, #dde8f2); padding: 14px 18px; margin: 20px 0 10px; }
-.rk-next > span { flex: 1 1 360px; }
-.rk-intro p { max-width: 62rem; }
-.rk-steps { list-style: none; margin: 16px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: none; }
-.rk-step { position: relative; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--accent); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-ui); }
-.rk-step-tool { border-top-color: var(--teal); }
-.rk-step-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 var(--fs-body) var(--display); }
-.rk-step-tool .rk-step-n { background: var(--teal); }
-.rk-step-where { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.rk-step b { font-size: var(--fs-body); }
-.rk-step > span:last-of-type, .rk-step > span:not([class]) { color: var(--muted); line-height: 1.45; }
-.rk-step:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 18px; color: var(--muted); font-weight: 600; background: var(--paper); line-height: 1; }
-.rk-weigh { margin-top: 4px; font-size: var(--fs-sm); }
-.rk-weigh summary { cursor: pointer; color: var(--accent); }
-.rk-weigh p { margin: 8px 0 2px; }
-.rk-weigh ul { margin: 0; padding-left: 18px; }
-.rk-reg-head { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: flex-end; margin-bottom: 10px; }
-.rk-reg-head .level-title { margin: 0 auto 0 0; }
-.rk-table { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); }
-.rk-table thead th { text-align: left; padding: 8px 10px; background: var(--surface-2); border-bottom: 2px solid var(--rule); font-size: var(--fs-sm); vertical-align: bottom; }
-.rk-table thead th:nth-child(2) { white-space: nowrap; width: 64px; }
-.rk-table thead code { display: block; font-size: var(--fs-xs); font-weight: 400; color: var(--muted); background: none; padding: 0; }
-.rk-table td, .rk-table tbody th { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; }
-.rk-table tbody th a { font: 600 var(--fs-body) var(--display); white-space: nowrap; }
-.rk-sel { width: 44px; text-align: center; background: var(--surface-2); border-right: 1px solid var(--rule); }
-.rk-sel input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
-.rk-grp th { text-align: left; padding: 8px 14px; background: var(--surface-2); font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .1em; font-weight: 500; border-bottom: 1px solid var(--rule); }
-.rk-sc { display: flex; flex-direction: column; gap: 3px; min-width: 280px; }
-.rk-sc .rk-threat { font-size: var(--fs-ui); }
-.rk-ctl { margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); line-height: 1.4; min-width: 260px; }
-.rk-ctl li { margin-bottom: 4px; }
-.rk-ctl-id { font: 600 var(--fs-sm) var(--display); color: var(--accent); margin-right: 4px; }
-.rk-off .rk-sc, .rk-off .rk-ctl, .rk-off th a { color: var(--muted); }
-.rk-off .rk-ctl-id { color: var(--muted); }
+.rk-ctl { margin: 0 0 8px; padding: 0; list-style: none; font-size: var(--fs-ui); line-height: 1.45; }
+.rk-ctl li { margin-bottom: 6px; }
+.rk-ctl .ctl-id, .soa-legend .ctl-id { display: inline; font-size: var(--fs-sm); margin-right: 2px; padding: 1px 5px; }
+/* a control the scenario names: in the reader's SoA (filled), or a gap (outlined in the warning colour) */
+.ctl-id.rk-in { background: var(--accent-tint, #dde8f2); color: var(--accent-strong); }
+.ctl-id.rk-out { border: 1px solid var(--warn); color: var(--warn); }
+.badge.rk-gap { border-color: var(--warn); color: var(--warn); }
+.badge.rk-risk { border-color: var(--violet); color: var(--violet); }
+.rk-body > p:first-child { margin-top: 0; }
+.rk-body .craft-answer-label { margin: 10px 0 6px; }
 .ctl-scen { border-left: 3px solid var(--violet); }
 .ctl-scen-head { margin: 0 0 6px; }
 .ctl-scen ul { margin: 0; padding-left: 18px; }
@@ -1851,8 +1826,6 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 .sub-all-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 24px; }
 .sub-all-cols ul { columns: 2 200px; padding-left: 18px; font-size: var(--fs-ui); }
 @media (max-width: 900px) {
-  .rk-steps { grid-template-columns: 1fr 1fr; }
-  .rk-step::after { display: none; }
   .rk-group { grid-template-columns: 1fr; }
   .sub-recent li { grid-template-columns: 1fr; gap: 2px; }
 }
@@ -2017,3 +1990,8 @@ legend { font-size: var(--fs-ui); font-weight: 600; letter-spacing: 0; }
 b, strong { font-weight: 600; }
 .lead { font-size: var(--fs-lead); }
 .jump a { font-family: var(--sans); font-stretch: 100%; font-size: var(--fs-sm); font-weight: 500; }
+
+/* the risks wizard reuses the SoA's frame; its own bits */
+.craft-answer .rk-country { max-width: 22rem; margin: 12px 0 4px; }
+.data-status .link-btn { font-size: inherit; }
+.scenarios > .data-status { margin: -4px 0 16px; }

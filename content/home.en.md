@@ -7,7 +7,7 @@
 <p class="hf-lead">One ISMS for all your acts, with no duplicated requirements. Answer four questions and get an Excel file: which ISO 27001 or NIST CSF controls you need and which provision of which act says so.</p>
 
 <p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Start: 4 questions</a><a class="btn btn-lg" href="#/craft?step=6&s=banks,personal-data">Example for a bank</a></p>
-<p class="home-alt">Only need the risk scenarios? <a href="#/risks?tab=register">Cyber risks for your industry →</a></p>
+<p class="home-alt">Only need the risk scenarios? <a href="#/risks">Cyber risks for your industry →</a></p>
 
 <p class="hf-note">The site fills in the other steps for you; you only need to look them over. It takes about a minute, and your answers are not sent anywhere. <span id="home-count"></span></p>
 
