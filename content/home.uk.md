@@ -4,12 +4,12 @@
 
 # Побудуйте СУІБ з урахуванням вимог закону. Потім автоматизуйте її за допомогою GRC-інженерії.
 
-<p class="hf-lead">Одна СУІБ для всіх ваших актів, без дублювання вимог. Дайте відповідь на чотири запитання — і отримаєте Excel: які заходи ISO 27001 чи NIST CSF вам потрібні і в якому пункті акта це записано.</p>
+<p class="hf-lead">Одна СУІБ для всіх ваших актів, без дублювання вимог. Пройдіть чотири кроки від «Хто ви» до «З чого почати» — і отримаєте Excel: які заходи ISO 27001 чи NIST CSF вам потрібні і в якому пункті акта це записано.</p>
 
-<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Почати: 4 запитання</a><a class="btn btn-lg" href="#/craft?step=6&s=banks,personal-data">Приклад для банку</a></p>
+<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Почати</a><a class="btn btn-lg" href="#/craft?step=6&s=banks,personal-data">Приклад для банку</a></p>
 <p class="home-alt">Потрібні лише ризик-сценарії? <a href="#/risks">Кіберризики для вашої галузі →</a></p>
 
-<p class="hf-note">Решту кроків сайт заповнить за вас: їх досить переглянути. Це займає близько хвилини, відповіді нікуди не надсилаються. <span id="home-count"></span></p>
+<p class="hf-note">Ви відповідаєте лише на кілька запитань на першому кроці, решту сайт заповнить за вас: її досить переглянути. Це займає близько хвилини, відповіді нікуди не надсилаються. <span id="home-count"></span></p>
 
 </section>
 
@@ -64,7 +64,7 @@
 
 <p class="hf-loop"><b>↻ Акти змінилися —</b> виходить <a href="#home-updates">новий випуск</a>. Оновіть бібліотеку в CISO Assistant — відповіді на незмінені вимоги лишаться; в Excel зміни поки переносите вручну.</p>
 
-<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Почати: 4 запитання</a></p>
+<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Почати</a></p>
 
 </section>
 

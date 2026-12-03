@@ -515,7 +515,7 @@
       <nav class="nav" id="site-nav" aria-label="${esc(t("siteName"))}">${nav}</nav>
       <div class="header-tools"><div class="theme-switch" id="theme" role="group" aria-label="${esc(t("themeGroup"))}"><button type="button" data-set="light" aria-label="${esc(t("themeLight"))}" title="${esc(t("themeLight"))}">${ICON_SUN}</button><button type="button" data-set="dark" aria-label="${esc(t("themeDark"))}" title="${esc(t("themeDark"))}">${ICON_MOON}</button></div><button class="lang" type="button" id="lang" aria-label="${esc(t("langSwitchLabel"))}">${esc(t("langSwitch"))}</button></div>`;
     const proc = document.getElementById("process");
-    if (proc) { proc.innerHTML = processHtml(); proc.setAttribute("aria-label", t("psLabel")); }
+    if (proc) { proc.innerHTML = processHtml(); proc.setAttribute("aria-label", t("psLabel")); proc.classList.toggle("process-compact", S.view !== "craft"); }
     document.getElementById("lang").onclick = () => { S.lang = S.lang === "uk" ? "en" : "uk"; store.set("grc-lang", S.lang); render(); };
     // narrow screens: the menu folds behind one button; it closes again on every page change (the shell is redrawn)
     const hdr = document.getElementById("header"), tog = document.getElementById("nav-toggle");
@@ -542,7 +542,7 @@
   // parts of the reference and a few example queries; typing lists matches by group; Enter opens the highlighted one,
   // and the last line searches every provision of every act (the acts page with q). Everything is in the browser already.
   let searchIx = null, searchLang = "";
-  const reqActsCount = () => (D.sources || []).filter((x) => x.scope === "core" && IN_EFFECT(x.status) && x.role === "requirements").length;
+  const reqActsCount = () => (D.sources || []).filter((x) => x.scope === "core" && IN_EFFECT(x.status) && x.role === "requirements" && x.text_access !== "restricted").length;
   const normQ = (x) => String(x || "").toLowerCase().replace(/[’'ʼ`]/g, "'").replace(/\s+/g, " ").trim();
   function searchIndex() {
     if (searchIx && searchLang === S.lang && (searchIx.sc || !scData)) return searchIx;
@@ -1755,7 +1755,7 @@
     Object.assign(S, { scope, repealed: false, pending: false, context: false, records: false });
     try { const exp = expandedSectors(); return D.sources.filter((s) => sourceVisible(s, exp, true)); } finally { Object.assign(S, saved); }
   }
-  function drawApplicable(box) {
+  function drawApplicable(box, compact) {
     const acts = withS(MANDATORY, () => listedActs("core"));
     const set = new Set(acts.map((x) => x.id));
     const rank = (id) => { const x = D.sourceById[id]; return [D.typeOrder.indexOf(x.type), x.adopted || "9999"]; };
@@ -1800,6 +1800,17 @@
       return `<li>${node(id)}${ch.length && depth < 8 ? `<ul>${ch.map((k) => walk(k, depth + 1, seen)).join("")}</ul>` : ""}</li>`;
     };
     const chainsHtml = chained.map((id) => `<ul class="tree aa-chain">${walk(id, 0, new Set([id]))}</ul>`).join("");
+    // on the wizard's step the acts come first as one flat list; how they hang together folds away
+    const flat = [...keep].sort(byRank);
+    if (compact) {
+      box.innerHTML = `<section class="aa" id="aa">
+        <p class="aa-summary">${esc(fmt(t("aaSummaryFlat2"), flat.length) + (amenders ? " " + fmt(t("aaAmenders"), amenders) : ""))}</p>
+        <ul class="aa-list aa-compact">${flat.map((id) => `<li>${node(id)}</li>`).join("")}</ul>
+        ${chained.length ? `<details class="aa-more"><summary>${esc(fmt(t("aaChainsFold"), chained.length))}</summary><p class="hint">${esc(t("aaChainsHint"))}</p><div class="chains aa-chains">${chainsHtml}</div></details>` : ""}
+        ${others.length ? `<details class="aa-more"><summary>${esc(fmt(t("aaOther"), others.length))}</summary><p class="hint">${esc(t("aaOtherHint"))}</p><ul class="aa-list">${others.map((id) => `<li>${node(id)}</li>`).join("")}</ul></details>` : ""}
+        <p class="aa-links"><a href="#/sources?scope=core&s=${sParam()}">${esc(t("aaOpenActs"))}</a></p></section>`;
+      return;
+    }
     box.innerHTML = `<section class="aa" id="aa">
       <div class="aa-head"><p class="aa-summary">${esc((chained.length ? fmt(t("aaSummary"), acts.length, inChains, alone.length) : fmt(t("aaSummaryFlat"), acts.length, alone.length)) + (amenders ? " " + fmt(t("aaAmenders"), amenders) : ""))}</p>
         <button type="button" class="btn btn-line" id="aa-full" aria-pressed="${String(actsFull)}">${esc(t(actsFull ? "chainsHide" : "chainsShow"))}</button></div>
@@ -3771,6 +3782,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   }
   function renderSubscribeNow() {
     const feeds = subFeeds(), recent = subRecent();
+    const recentHtml = `<h2>${esc(t("subRecentH"))}</h2>${recent.length ? `<ol class="sub-recent">${recent.map((r) => `<li class="sub-${r.cls}"><span class="muted">${esc(r.date)}</span><span class="sub-kind">${esc(r.kind)}</span><span>${r.html}</span></li>`).join("")}</ol>` : `<p class="hint">${esc(t("subRecentNone"))}</p>`}`;
     const pick = (key, stream, extra) => `<label class="sub-pick${SUB[key] ? " on" : ""}"><input type="checkbox" data-sub="${key}"${SUB[key] ? " checked" : ""}>
       <span><b>${esc(t("subStream_" + stream))}</b>${extra}<span>${esc(t("subWhat_" + stream))}</span><span class="muted">${esc(t("subEvents_" + stream))}</span></span></label>`;
     const others = (stream) => `<li><a href="${esc(siteBase())}feeds/${stream}/${S.lang}/all.xml">${esc(t("subAllOrgs"))}</a></li>` + D.sectors.filter((x) => x.id !== "general").map((x) =>
@@ -3778,15 +3790,16 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
     app.innerHTML = `<article class="page subscribe"><h1>${esc(t("subTitle"))}</h1>
       <p class="lead">${esc(t("subLead"))}</p>
-      ${scProfileChips()}
+      ${S.sectors.length ? `<p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref("profile")}">${esc(t("craftAdjust"))}</a></p>` : scProfileChips()}
+      ${recentHtml}
+      <h2>${esc(t("subSubH"))}</h2>
       <fieldset class="sub-picks"><legend>${esc(t("subPickLegend"))}</legend>
-        ${pick("laws", "laws", "")}${pick("scen", "scenarios", ` <span class="badge sc-wip-badge">${esc(t("scWip"))}</span>`)}</fieldset>
+        ${pick("laws", "laws", "")}${pick("scen", "scenarios", "")}</fieldset>
       ${feeds.length ? `<section class="craft-card sub-feeds"><h2>${esc(fmt(t("subYourFeeds"), feeds.length))}</h2>
         <ul>${feeds.map((f) => `<li><span class="sub-feed-label">${esc(f.label)}</span><code class="sc-url">${esc(f.url)}</code>
           <button type="button" class="link-btn" data-copy="${esc(f.url)}">${esc(t("scCopy"))}</button></li>`).join("")}</ul>
         <p><button type="button" class="btn btn-primary" id="sub-opml">${esc(fmt(t("subOpml"), feeds.length))}</button> <span class="hint">${esc(t("subOpmlHint"))}</span></p>
         <p class="hint">${esc(t("scSubReaders"))}</p></section>` : `<p class="notice">${esc(t("subPickOne"))}</p>`}
-      ${feeds.length ? `<h2>${esc(t("subRecentH"))}</h2>${recent.length ? `<ol class="sub-recent">${recent.map((r) => `<li class="sub-${r.cls}"><span class="muted">${esc(r.date)}</span><span class="sub-kind">${esc(r.kind)}</span><span>${r.html}</span></li>`).join("")}</ol>` : `<p class="hint">${esc(t("subRecentNone"))}</p>`}` : ""}
       <section class="sub-ca"><h2>${esc(t("subCaH"))}</h2><p>${esc(t("subCaText"))}</p>
         <p>${repo ? `<a class="btn" href="${esc(`${repo}/blob/${CFG.branch || "main"}/docs/${S.lang === "uk" ? "CISO_ASSISTANT_SYNC.uk.md" : "CISO_ASSISTANT_SYNC.md"}`)}" target="_blank" rel="noopener">${esc(t("subCaGuide"))}</a> ` : ""}<a class="btn" href="data/ciso-assistant/ciso_assistant_sync.py" download>${esc(t("subCaScript"))}</a></p></section>
       <h2>${esc(t("subOtherH"))}</h2>
