@@ -2,6 +2,9 @@
 
 ## Site (unreleased)
 
+- **Data status** (About → «Стан даних», linked from the start page's status card; `scripts/quality.py`): how complete, checked and current the data is, computed from the repository with no visitor data. Acts mapped to controls (73 of 159), acts with their text in the project, mapped acts that went through an AI hostile review (`data/ai_reviews.csv`: all 77), mappings checked by a person (none yet), rows resting on an interpretation, acts mapped against the current edition, owner questions settled, and complete risk scenarios. `data/quality_history.csv` keeps one row per release (`quality.py --record` when cutting one); the site shows the previous release beside each figure.
+- **Risk scenarios: what a scenario is and when it is complete** (`scenarios/README.md`): events from threat intelligence, deduplicated and stripped of organisation details, from which the ISO/IEC 27001 and SP 800-53 requirements follow; complete when the actor (or the lack of attribution), the victimology, the attack vector, the goal and the derived controls are known. Every source counts; CERT-UA's reports of 2026 are the baseline. All 13 scenarios meet the rule; 4 come from 2026 reports.
+
 ## Release data-2026.12.03 (2026-12-03)
 
 - 73 acts are mapped to controls, the count the start page shows (5 more have provisions with no matching control yet, 78 in all; 50 in data-2026.11.19): 1,691 provisions, 5,101 mappings, 318 register entries. The new acts are the owner's batches 1–10 and NBU Resolutions No. 72 and 73; the mappings of 2026-12-02 went through ten rounds of hostile review by AI reviewers, an owner-approved pass over the frozen fixes and a control round (`docs/review-2026-12`); no person has checked them yet.

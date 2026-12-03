@@ -25,6 +25,12 @@ The site collects no data about you or your organisation: there is no sign-up, n
 
 The whole project — data, texts and code — is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may use, change and share it, including commercially, as long as you credit the source. How to credit it and the status of third-party material (including ISO texts, which are not reproduced) are in the [README](https://github.com/Ivan-Gokin/grc-foundation-ua#licence).
 
+## Data status
+
+How complete, checked and current the data of this release is; computed from the repository (`scripts/quality.py`), with no visitor data.
+
+<div id="about-quality"></div>
+
 ## Mapping roadmap
 
 <div id="about-roadmap"></div>

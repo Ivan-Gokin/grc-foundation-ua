@@ -88,7 +88,7 @@
 <div class="hf-card">
 <div id="home-review"></div>
 <p class="hf-small">Зіставлення спираються лише на офіційні тексти. Спірні тлумачення записано в <a href="#/method#як-оновлюються-і-перевіряються-дані">реєстрі рішень</a>.</p>
-<p class="hf-links"><a href="#/method">Методика</a><a href="#/contribute">Допомогти з перевіркою</a></p>
+<p class="hf-links"><a href="#/about#стан-даних">Усі показники якості</a><a href="#/method">Методика</a><a href="#/contribute">Допомогти з перевіркою</a></p>
 </div>
 <div class="hf-card"><h3 class="hf-kicker">За галузями</h3><div id="home-areas"></div></div>
 </div>

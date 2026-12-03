@@ -4215,10 +4215,39 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     if (!(await mdInto(el, "about"))) return;
     const road = el.querySelector("#about-roadmap");
     if (road) road.outerHTML = roadmapHtml();
+    const ql = el.querySelector("#about-quality");
+    if (ql) {
+      ql.innerHTML = `<p class="hint">${esc(t("loading"))}</p>`;
+      fetch("data/quality.json", { cache: "no-cache" }).then((r) => r.json()).then((q) => { ql.outerHTML = qualityHtml(q); })
+        .catch(() => { ql.innerHTML = `<p class="hint">${esc(t("qlNone"))}</p>`; });
+    }
     const plans = el.querySelector("#about-plans");
     if (plans) plans.outerHTML = `<p>${esc(t("plansIntro"))}</p><ul class="plans">${(t("plans") || []).map(([h, d]) => `<li><b>${esc(h)}</b> ${esc(d)}</li>`).join("")}</ul>`;
     buildToc(document.getElementById("toc"), el, false);
     scrollToAnchor();
+  }
+  // «Стан даних»: scripts/quality.py's figures for this release, with the previous release beside them
+  function qualityHtml(q) {
+    const c = q.coverage, r = q.review, sc = q.scenarios;
+    const prev = (q.history || []).filter((h) => h.version !== q.version).slice(-1)[0];
+    const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : "—");
+    const interp = Object.entries(q.grounds).filter(([k]) => k !== "text").reduce((n, [, v]) => n + v, 0);
+    const row = (label, value, of, hint, prevVal) => `<tr><th scope="row">${esc(label)}${hint ? `<span class="hint">${esc(hint)}</span>` : ""}</th>
+      <td class="ql-v"><span class="ql-bar" aria-hidden="true"><i style="width:${of ? Math.round((100 * value) / of) : 0}%"></i></span><b>${esc(value)}</b> / ${esc(of)} <span class="muted">${of ? pct(value, of) : ""}</span></td>
+      ${prev ? `<td class="ql-prev" data-label="${esc(prev.version)}">${prevVal !== undefined && prevVal !== "" ? esc(prevVal) : "—"}</td>` : ""}</tr>`;
+    const gapsList = sc.items.filter((i) => i.gaps.length).map((i) => `${i.id}: ${i.gaps.map((g) => t("qlGap_" + g)).join(", ")}`);
+    return `<div class="table-wrap"><table class="ql-table"><thead><tr><th scope="col">${esc(t("qlMetric"))}</th><th scope="col">${esc(fmt(t("qlNow"), q.version))}</th>${prev ? `<th scope="col">${esc(fmt(t("qlPrev"), prev.version))}</th>` : ""}</tr></thead><tbody>
+      ${row(t("qlMapped"), c.acts_mapped, c.acts_in_scope, fmt(t("qlMappedHint"), c.acts_provisions_only, c.acts_restricted), prev && prev.acts_mapped)}
+      ${row(t("qlText"), c.acts_with_text, c.acts_in_scope, "", prev && prev.acts_with_text)}
+      ${row(t("qlAiReview"), r.acts_ai_reviewed, r.acts_ai_reviewable, fmt(t("qlAiReviewHint"), r.ai_reviews.join(", ")), prev && prev.acts_ai_reviewed)}
+      ${row(t("qlHuman"), r.mappings_human, c.mappings, "", prev && prev.mappings_human)}
+      ${row(t("qlInterp"), interp, c.mappings, t("qlInterpHint"), prev && prev.rows_interpretation)}
+      ${row(t("qlFresh"), q.freshness.same, c.acts_mapped, fmt(t("qlFreshHint"), q.freshness.differs, q.freshness.unknown), prev && prev.acts_edition_current)}
+      ${row(t("qlOwner"), q.owner.decided + q.owner.dropped, q.owner.open + q.owner.decided + q.owner.dropped, t("qlOwnerHint"), prev && prev.owner_open)}
+      ${row(t("qlScen"), sc.complete, sc.total, fmt(t("qlScenHint"), sc.cert_ua, sc.y2026, sc.human_reviewed), prev && prev.scenarios_complete)}
+      </tbody></table></div>
+      ${gapsList.length ? `<p class="hint">${esc(t("qlScenGaps"))} ${esc(gapsList.join("; "))}</p>` : ""}
+      <p class="hint">${esc(fmt(t("qlComputed"), q.computed))}</p>`;
   }
   // Mapping roadmap: laws first, then regulations sector by sector. Each act in force that sets requirements goes to
   // the first milestone it belongs to; progress is counted from the data (acts with mapped provisions, reviewed mappings).

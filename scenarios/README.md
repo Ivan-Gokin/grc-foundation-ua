@@ -14,6 +14,30 @@ objectives** would have prevented or detected it:
 
 The scenario leaves to the reader: the evidence that it applies to them, likelihood, impact and priority.
 
+## What a scenario is, and when it is complete
+
+A scenario is a set of events from threat intelligence, **deduplicated and stripped of organisation-specific
+details**, so that it tells which ISMS (ISO/IEC 27001) and NIST SP 800-53 requirements an organisation needs to
+implement to be secure against it. Two reports of the same events are one scenario with two sources; a report
+that adds nothing new to the controls adds a source, not a scenario.
+
+A scenario is **complete** when we know:
+
+| What | Fields | Checked by `scripts/quality.py` as |
+|---|---|---|
+| the actor, or that it is not attributed | `actor`; a named group with its attribution in `profiles` | `actor`, `actor_profile` (an attributed category must be in a profile; `unattributed` needs none) |
+| the victimology | `seen_against`, `seen_*` | `victimology` |
+| the attack vector, in enough detail to derive controls | `threat_action`, `exploits_*`, `in_*`, `vulnerabilities`, `event_*` | `vector` |
+| the goal | `gain`, `affects` | `goal` |
+| the controls derived from them | `objectives`, each with ISO/IEC 27001 and NIST SP 800-53 | `controls` |
+| where it comes from | `sources` with a reference and a link | `source` |
+
+**Sources.** Every source counts (national CERTs and agencies, vendors' reports, court and regulator
+documents). The baseline for the library is **CERT-UA's reports of 2026**: the target is that each of them is
+either turned into scenarios or recorded as adding nothing new. `python3 scripts/quality.py` reports how many
+scenarios are complete, how many come from CERT-UA and how many from 2026; the site shows the same under
+About → Data status.
+
 ## Where things are
 
 | What | Where |
