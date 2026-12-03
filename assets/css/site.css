@@ -1978,3 +1978,16 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 .area-link:hover { background: var(--paper); }
 .area-link .dmeter { flex: 1; }
 .area-go { color: var(--accent); font-weight: 600; }
+
+/* ============================================================ calmer pages (2026-12-03) */
+/* one quiet status line instead of coloured warnings */
+.data-status { color: var(--muted); font-size: .85rem; margin: 4px 0 0; }
+.data-status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* sentence case in the menu, buttons and field groups; small kickers and table heads keep their capitals */
+.nav a, .nav-menu > summary, .btn, legend, .nav-toggle { text-transform: none; letter-spacing: .01em; }
+.nav a, .nav-menu > summary { font-size: .98rem; }
+.btn { font-size: .95rem; }
+/* step 6: the profile and the status of the data in one strip */
+.craft-strip { padding-top: 12px; padding-bottom: 12px; }
+.craft-strip .craft-profile-line .hint { margin: 0; }
+.craft-strip .craft-links { margin-top: 6px; }
