@@ -2,6 +2,14 @@
 
 ## Site (unreleased)
 
+- **One path in four questions.**
+  - The SoA and the cyber risks are now one path in four parts, shown as arrows under the header on every page: **Who you are** (profile) › **What the law requires** (acts and standard) › **Who is attacking you** (risk scenarios) › **Where to start** (Statement of Applicability). The header keeps Explore, Subscribe, Guides and Contribute; the logo leads home.
+  - The steps of a part are tabs above the step. The left rail is gone.
+  - Steps are named in the address (`#/craft?step=soa`). Numbered addresses (`step=6`) and every `#/risks` address redirect.
+- **Risks are opt-in while the library is small.**
+  - No scenario is selected by default. "Select the recommended (N)" picks those seen against your industry or against any organisation.
+  - On "Where to start", the controls against the selected scenarios are marked "risks". "Add the controls against your risks (N)" ticks those not yet selected; nothing is added unasked.
+  - One download: the SoA workbook gains a "Cyber risks" sheet. The CISO Assistant zip holds the mapping libraries, the scenario library and the risk assessment.
 - **Header menu in the heading font, in capitals.** The top menu items now use the heading font (Tektur) in capitals, like the headings. The dropdown items, buttons and body text stay in IBM Plex Sans. The header still fits on one row from 1181 px.
 - **Cyber risks is a wizard like the SoA.**
   - Three steps in the same frame as the SoA: your profile (shared with the SoA), who attacks organisations like yours, your cyber risk register. The same rail, profile strip, data status line, «Why this» fold, filters, folding groups and download bar (Excel · CSV · CISO Assistant).
