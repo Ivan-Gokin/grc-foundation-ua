@@ -856,6 +856,7 @@
     if (!n && m) return [other, "fwWhyCoverage", [fwLabel(fwRow(other)), m, fwLabel(fwRow(rule[0]))], ""];
     return [rule[0], rule[1], [], !n && !m ? "fwNoneMapped" : ""];
   }
+  const subHref = () => `#/subscribe${S.sectors.length ? `?s=${sParam()}` : ""}`;
   const sParam = () => encodeURIComponent(S.sectors.join(",")).replace(/%2C/g, ",");
   const craftHref = (k) => `#/craft?step=${typeof k === "number" ? CRAFT_STEPS[k - 1] : k}${S.sectors.length ? `&s=${sParam()}` : ""}`;
   // Runs fn with some filters set (e.g. rec=false: only the mandatory acts), then puts the reader's filters back
@@ -878,6 +879,7 @@
     const pager = (where) => `<nav class="pager craft-pager craft-pager-${where}" aria-label="${esc(t("navCraft"))}${where === "top" ? "" : " " + t("craftPagerEnd")}">
           ${n > 1 ? `<a class="pager-prev" href="${craftHref(n - 1)}"><span>${esc(t("chPrev"))}</span>${esc(t("cs_" + CRAFT_STEPS[n - 2]))}</a>` : "<span></span>"}
           ${n < CRAFT_STEPS.length && n > 1 ? `<a class="pager-next" href="${craftHref(n + 1)}"><span>${esc(t("chNext"))}</span>${esc(t("cs_" + CRAFT_STEPS[n]))}</a>` : ""}
+          ${n === CRAFT_STEPS.length ? `<a class="pager-next" href="${subHref()}"><span>${esc(t("craftAfter"))}</span>${esc(t("craftSubscribe"))}</a>` : ""}
           </nav>`;
     app.innerHTML = wizardHtml({ n, step, note: step === "about" || step === "soa",
       top: n > 1 && n < CRAFT_STEPS.length ? pager("top") : "", bottom: pager("bottom") });
@@ -1220,6 +1222,7 @@
       ${sys ? `<section class="craft-card level-pane level-sys" id="pane-sys" role="tabpanel" aria-labelledby="tab-sys"${craftTab === "sys" ? "" : " hidden"}>
         <p class="hint">${esc(t("craftSysHint"))}</p><div id="craft-sys"></div></section>` : ""}
       <div class="soa-bar" role="region" aria-label="${esc(t("craftDownload"))}">
+        <div class="soa-after" id="soa-after" role="status" hidden><p>${esc(t("soaAfterText"))}</p><a class="btn btn-primary" href="${subHref()}">${esc(t("navSubscribe"))}</a></div>
         <span class="soa-bar-count"><span class="level-count" id="bar-count">${esc(craftTab === "sys" ? fmt(t("toolSysSum"), sysCount) : fmt(t("levelPicked"), picked, soaRows.length))}</span></span>
         <button type="button" class="btn btn-primary" id="soa-xlsx">${esc(t(rkChosen() ? "craftDownloadBoth" : S.fw === "csf-2.0" ? "craftDownloadCsf" : "craftDownload"))}</button><button type="button" class="btn" id="soa-csv" title="${esc(t("csvPartial"))}">CSV</button>
         ${rkChosen() ? `<button type="button" class="btn" id="soa-ca" title="${esc(t("caHintRisks"))}">${esc(t("caBtnShort"))}</button>` : `<a class="btn" href="data/ciso-assistant-libraries.zip" download title="${esc(t("caHint"))}">${esc(t("caBtnShort"))}</a>`}</div>`;
@@ -1283,6 +1286,11 @@
     box.querySelector("#soa-open").onclick = () => fold(true);
     box.querySelector("#soa-close").onclick = () => fold(false);
     drawList();
+    box.querySelector(".soa-bar").addEventListener("click", (e) => {
+      if (!e.target.closest("#soa-xlsx, #soa-csv, #soa-ca, a[download]")) return;
+      const after = box.querySelector("#soa-after");
+      after.hidden = false;
+    });
     const caRisk = box.querySelector("#soa-ca");
     if (caRisk) caRisk.onclick = () => rkCaZip(caRisk);
     const sw = box.querySelector("#soa-switch");

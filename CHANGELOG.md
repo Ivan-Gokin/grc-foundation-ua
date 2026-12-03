@@ -2,6 +2,8 @@
 
 ## Site (unreleased)
 
+- **Subscribe after the download.** On "Where to start", the pager leads on to "Subscribe to changes", with your profile. After any download (Excel, CSV, CISO Assistant), a line in the download bar suggests subscribing so the file does not go stale unnoticed.
+- **The brand in capitals** (КРЕСЛЕНИК), in the heading font.
 - **One path in four questions.**
   - The SoA and the cyber risks are now one path in four parts, shown as arrows under the header on every page: **Who you are** (profile) › **What the law requires** (acts and standard) › **Who is attacking you** (risk scenarios) › **Where to start** (Statement of Applicability). The header keeps Explore, Subscribe, Guides and Contribute; the logo leads home.
   - The steps of a part are tabs above the step. The left rail is gone.

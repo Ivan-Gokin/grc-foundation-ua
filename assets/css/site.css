@@ -2021,3 +2021,10 @@ b, strong { font-weight: 600; }
   .process ol:not(:has(li.on)) li:first-child .ps-name { display: inline; }
   .craft-part .craft-reset { margin-left: 0; }
 }
+
+/* the brand in capitals, in the heading font */
+.brand-name { text-transform: uppercase; letter-spacing: .06em; }
+/* after a download on the last step: subscribe */
+.soa-after { flex: 1 0 100%; order: -1; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; background: var(--accent-tint); padding: 10px 14px; margin: 0 0 4px; }
+.soa-after[hidden] { display: none; }
+.soa-after p { flex: 1 1 380px; margin: 0; }
