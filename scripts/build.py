@@ -18,11 +18,14 @@ the official language; this project's translations go to rdfs:label only.
 Usage:  python3 scripts/build.py            # then: python3 -m http.server 8000 -d _site
 """
 import csv
-import hashlib
-import io
 import datetime as dt
+import hashlib
+import html
+import io
 import json
+import re
 import shutil
+import urllib.parse
 import zipfile
 from pathlib import Path
 
@@ -395,6 +398,33 @@ def write_ca_index(folder):
     return index
 
 
+def refresh_tool(out, site_url):
+    """data/corpus-refresh.json (the texts in corpus/ that zakon.rada or cip.gov.ua serve, with the edition and sha256
+    on record) and tools/corpus-refresh.html, the page that installs tools/corpus/refresh.js as a bookmarklet."""
+    items = []
+    for r in csv.DictReader(open(corpus.INDEX, encoding="utf-8")):
+        u = r["retrieved_from"]
+        if r["text"] != "published":
+            continue
+        if re.match(r"https://zakon\.rada\.gov\.ua/(laws|rada)/show/", u):
+            u = u if u.rstrip("/").endswith("/print") else u.rstrip("/") + "/print"
+        elif not u.startswith("https://cip.gov.ua/services/cm/api/attachment/download"):
+            continue
+        items.append({"source_id": r["source_id"], "part": r["part"], "url": u, "edition": r["edition"], "sha256": r["sha256"],
+                      "format": r["format"], "retrieved": r["retrieved"]})
+    gen = max((i["retrieved"] for i in items), default="")
+    listing = {"generated": dt.date.today().isoformat(), "corpus_retrieved": gen, "items": items}
+    (out / "data" / "corpus-refresh.json").write_text(json.dumps(listing, ensure_ascii=False, indent=1), encoding="utf-8")
+    code = (ROOT / "tools" / "corpus" / "refresh.js").read_text(encoding="utf-8")
+    code = code.replace("__SITE__", site_url.rstrip("/") + "/").replace("__LIST__", json.dumps(listing, ensure_ascii=False, separators=(",", ":")))
+    code = re.sub(r"(?s)^/\*.*?\*/\s*", "", code)  # the header comment stays in the source only
+    href = "javascript:" + urllib.parse.quote(code, safe="")
+    page = (ROOT / "tools" / "corpus" / "install.html").read_text(encoding="utf-8")
+    page = page.replace("__HREF__", html.escape(href, quote=True)).replace("__N__", str(len(items))).replace("__DATE__", listing["generated"])
+    (out / "tools").mkdir(exist_ok=True)
+    (out / "tools" / "corpus-refresh.html").write_text(page, encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -436,6 +466,15 @@ def main():
     # the source ledger (scripts/corpus.py, corpus/README.md): official link, where the text came from, edition, hash
     ledger_rows = corpus.ledger(OUT / "data" / "sources-ledger.xlsx")
     shutil.copy2(corpus.INDEX, OUT / "data" / "corpus-index.csv")
+    # the texts themselves, for the site's text page and the paragraph shown beside each mapping
+    published = 0
+    for r in csv.DictReader(open(corpus.INDEX, encoding="utf-8")):
+        if r["text"] == "published" and r["file"]:
+            dst = OUT / "corpus" / r["file"]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / "corpus" / r["file"], dst)
+            published += 1
+    refresh_tool(OUT, meta["site_url"])
 
     # CISO Assistant libraries (YAML), one framework and one mapping library per act, plus a zip of all of them
     files = export_ciso_assistant.export(OUT / "data", meta, sources, types, sectors, provisions, mappings,
@@ -457,7 +496,7 @@ def main():
     up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m))
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
         z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
-    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
+    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
 
 
 if __name__ == "__main__":

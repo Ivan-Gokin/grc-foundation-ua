@@ -60,6 +60,9 @@ jobs:
         run: python3 scripts/corpus.py check
       - name: Build the site into _site/ (also writes mappings/*.csv)
         run: python3 scripts/build.py
+      # the site finds the paragraph each provision cites in the act's text (assets/js/locate.js)
+      - name: Test the paragraph locator against corpus/
+        run: node scripts/test_locate.js --min 95
       - name: Test the CISO Assistant sync script against a stand-in instance
         run: python3 scripts/test_ciso_assistant_sync.py
       # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.

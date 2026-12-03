@@ -16,6 +16,7 @@
   // Decorative next to the site name, so it is hidden from screen readers.
   const BRAND_MARK = `<svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="bm-frame" fill-rule="evenodd" d="M67.44 6.36L96.52 43.29L79.07 86.93L32.56 93.64L3.48 56.71L20.93 13.07ZM65.96 10.07L92.56 43.86L76.6 83.79L34.04 89.93L7.44 56.14L23.4 16.21Z"/><path class="bm-arms" d="M35.86 44.63L59.43 36.47L64.14 11.97L40.57 20.13ZM61.72 40.43L57.01 64.93L75.86 81.27L80.58 56.77ZM52.42 64.93L33.56 48.6L9.99 56.77L28.85 73.1Z"/><path class="bm-core" d="M36.84 47.47L58.77 39.87L54.39 62.67Z"/></svg>`;
   // Theme switch icons: a sun and a crescent moon, drawn in the text colour of their button
+  const ICON_MENU = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   const ICON_SUN = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg>`;
   const ICON_FLAG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>`;
   const ICON_LOCK = `<svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1.6 0h3.8V5a1.9 1.9 0 0 0-3.8 0z"/></svg>`;
@@ -38,7 +39,7 @@
     });
   }
   if (DARK && DARK.addEventListener) DARK.addEventListener("change", themeButton);
-  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios"];
+  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text"];
   const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
   const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview"];
   // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
@@ -156,6 +157,11 @@
     try { revs = await loadCsv("reviews.csv"); } catch (e) { revs = []; }
     indexReviews(revs);
     D.rowCounts["reviews.csv"] = revs.length;
+    // where the text of each act in corpus/ came from; optional like the reviews
+    let cix = [];
+    try { cix = await loadCsv("corpus-index.csv"); } catch (e) { cix = []; }
+    D.corpus = {};
+    cix.forEach((r) => (D.corpus[r.source_id] = D.corpus[r.source_id] || []).push(r));
   }
 
   // ------------------------------------------------------------------ state <-> URL
@@ -202,7 +208,11 @@
       S.ract = p.get("act") || ""; // applied once the data is loaded (renderReview)
       if (ORG_FWS.includes(p.get("fw"))) RV.fw = p.get("fw");
     }
+    if (S.view === "inbox") S.ibTab = p.get("tab") === "owner" ? "owner" : "reviews";
+    if (S.view === "text") S.text = { id: p.get("id") || "", part: p.get("part") || "", ref: p.get("ref") || "" };
     if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
+    // a mapping address without its key (a cut link, or typed by hand) opens the list of controls, where every mapping is
+    if (S.view === "mapping" && !S.mid.id) { S.view = "controls"; S.mid = null; history.replaceState(null, "", "#/controls" + (p.has("fw") ? `?fw=${encodeURIComponent(p.get("fw"))}` : "")); }
     if (S.view === "risks") {
       S.sid = p.get("id") || "";
       const tab = p.get("tab");
@@ -237,7 +247,7 @@
     if (S.view === "controls" && S.fw === SYSTEM_FW) { p.set("fw", S.fw); p.set("b", S.baseline); if (S.sprofile !== "none") p.set("gp", S.sprofile); ["sb", "sp", "sl", "drafts"].forEach((k) => p.set(k, S[k] ? "1" : "0")); }
     if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
     if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }
-    if (S.view === "inbox") p.delete("s");
+    if (S.view === "inbox") { p.delete("s"); if (S.ibTab === "owner") p.set("tab", "owner"); }
     if (S.view === "risks") {
       p.delete("s");
       if (S.sid) p.set("id", S.sid);
@@ -247,6 +257,7 @@
         if (S.stab === "library" && S.scGain) p.set("gain", S.scGain);
       }
     }
+    if (S.view === "text" && S.text) { p.delete("s"); p.set("id", S.text.id); if (S.text.part) p.set("part", S.text.part); if (S.text.ref) p.set("ref", S.text.ref); }
     if (S.view === "mapping" && S.mid) { p.delete("s"); p.set("id", S.mid.id); p.set("fw", S.mid.fw); p.set("c", S.mid.c); }
     const next = `#/${S.view}?${p.toString().replace(/%2C/g, ",")}`; // plain commas: s=finance,personal-data
     if (location.hash !== next) history.replaceState(null, "", next);
@@ -462,9 +473,14 @@
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
     document.getElementById("header").innerHTML = `
       <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="#/home" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag-ua" role="img" aria-label="${esc(t("flagUa"))}"></span></a></div></div>
-      <nav class="nav" aria-label="${esc(t("siteName"))}">${nav}</nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">${ICON_MENU}<span>${esc(t("navMenu"))}</span></button>
+      <nav class="nav" id="site-nav" aria-label="${esc(t("siteName"))}">${nav}</nav>
       <div class="header-tools"><div class="theme-switch" id="theme" role="group" aria-label="${esc(t("themeGroup"))}"><button type="button" data-set="light" aria-label="${esc(t("themeLight"))}" title="${esc(t("themeLight"))}">${ICON_SUN}</button><button type="button" data-set="dark" aria-label="${esc(t("themeDark"))}" title="${esc(t("themeDark"))}">${ICON_MOON}</button></div><button class="lang" type="button" id="lang" aria-label="${esc(t("langSwitchLabel"))}">${esc(t("langSwitch"))}</button></div>`;
     document.getElementById("lang").onclick = () => { S.lang = S.lang === "uk" ? "en" : "uk"; store.set("grc-lang", S.lang); render(); };
+    // narrow screens: the menu folds behind one button; it closes again on every page change (the shell is redrawn)
+    const hdr = document.getElementById("header"), tog = document.getElementById("nav-toggle");
+    hdr.classList.remove("nav-open");
+    tog.onclick = () => { const open = hdr.classList.toggle("nav-open"); tog.setAttribute("aria-expanded", open ? "true" : "false"); };
     themeButton();
     const pv = document.getElementById("preview");
     if (pv) { pv.hidden = !CFG.preview; pv.textContent = CFG.preview ? t("previewBanner") : ""; }
@@ -527,7 +543,7 @@
   function render() {
     renderShell();
     writeHash();
-    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, inbox: renderInbox, risks: renderScenarios, subscribe: renderSubscribe })[S.view]();
+    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, inbox: renderInbox, risks: renderScenarios, subscribe: renderSubscribe })[S.view]();
     if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   }
 
@@ -2109,6 +2125,7 @@
       <div class="rv-side rv-ext"><span class="rv-label rv-label-ext">${esc(t("rvExternal"))}</span>
         <p class="rv-act"><a href="${actHref(src)}">${esc(sourceRef(src))}</a>, <b>${esc(L(p, "ref"))}</b>${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}</p>
         ${L(p, "summary") ? `<p class="rv-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
+        ${paraPanel(src, p)}
         ${extra && extra.ext || ""}</div></div>`;
   }
   function reviewCard(k) {
@@ -2379,6 +2396,112 @@
     focusHeading();
   }
 
+  // ------------------------------------------------------------------ texts of the acts (corpus/)
+  // The copy each mapping was checked against: where it came from, its edition, and the paragraph a provision cites.
+  const corpusRows = (id) => (D.corpus && D.corpus[id]) || [];
+  const corpusTexts = (id) => corpusRows(id).filter((r) => r.text === "published" && r.file);
+  const textLang = (r) => (/^(eu|intl)\//.test(r.file || "") ? "en" : "uk");
+  const hostOf = (u) => { try { return new URL(u).host.replace(/^www\./, ""); } catch (e) { return u || ""; } };
+  const textHref = (id, part, ref) => `#/text?lang=${S.lang}&id=${encodeURIComponent(id)}${part ? `&part=${encodeURIComponent(part)}` : ""}${ref ? `&ref=${encodeURIComponent(ref)}` : ""}`;
+  const textCache = {};
+  function fetchText(file) {
+    if (!textCache[file]) textCache[file] = fetch(`corpus/${file}`).then((r) => { if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`); return r.text(); });
+    return textCache[file];
+  }
+  // «ред. 13.11.2026, підстава — 1397-2026-п, взято 2026-12-02 з zakon.rada.gov.ua»
+  function provenance(r) {
+    const ed = r.edition ? `<span lang="uk">${esc(r.edition)}</span>` : esc(t("corpusNoEdition"));
+    const from = r.retrieved_from ? `<a href="${esc(r.retrieved_from)}" target="_blank" rel="noopener">${esc(hostOf(r.retrieved_from))}</a>` : "";
+    return `${ed}, ${fmt(esc(t("corpusTaken")), esc(r.retrieved || "?"), from)}`;
+  }
+  function corpusLine(s) {
+    const rows = corpusRows(s.id);
+    if (!rows.length) return "";
+    const pub = corpusTexts(s.id);
+    return `<p class="muted corpus-line"><b>${esc(t("corpusText"))}:</b> ${provenance(pub[0] || rows[0])}${rows.length > 1 ? ` ${esc(fmt(t("corpusParts"), rows.length))}` : ""}
+      · ${pub.length ? `<a href="${textHref(s.id)}">${esc(t("corpusOpen"))}</a>` : esc(t("corpusNoCopy"))}</p>`;
+  }
+  // the panel beside a mapping: filled from the act's text when it comes into view (see fillParas)
+  function paraPanel(src, p) {
+    if (!corpusTexts(src.id).length) return "";
+    return `<details class="para" open data-src="${esc(src.id)}" data-ref="${esc(p.ref_uk)}"><summary>${esc(t("paraTitle"))}</summary><div class="para-body"><p class="hint">${esc(t("paraLoading"))}</p></div></details>`;
+  }
+  const PARA_MAX = 30;
+  async function fillPara(el) {
+    el.dataset.done = "1";
+    const body = el.querySelector(".para-body");
+    const rows = corpusTexts(el.dataset.src), ref = el.dataset.ref;
+    try {
+      const texts = await Promise.all(rows.map((r) => fetchText(r.file)));
+      const hit = window.KrLocate ? KrLocate.locateIn(texts, ref) : null;
+      if (!hit) {
+        body.innerHTML = `<p class="hint">${esc(t("paraNotFound"))} <a href="${textHref(el.dataset.src)}">${esc(t("corpusOpen"))}</a></p>`;
+        return;
+      }
+      const row = rows[hit.part];
+      const ls = KrLocate.lines(texts[hit.part]).slice(hit.start, hit.end).filter((l) => l.trim());
+      const shown = ls.slice(0, PARA_MAX);
+      body.innerHTML = `<blockquote class="para-text" lang="${textLang(row)}">${shown.map((l) => `<p>${esc(l)}</p>`).join("")}</blockquote>
+        <p class="hint">${ls.length > shown.length ? `${esc(fmt(t("paraMore"), ls.length - shown.length))} ` : ""}${esc(t("paraFound"))} ${esc(t("corpusText"))}: ${provenance(row)}.
+        <a href="${textHref(el.dataset.src, rows.length > 1 ? row.part : "", ref)}">${esc(t("paraOpenAt"))}</a></p>`;
+    } catch (e) {
+      body.innerHTML = `<p class="hint">${esc(t("paraError"))}</p>`;
+    }
+  }
+  // panels are filled when they near the screen, so a review page of 25 links fetches each act's text once and only as needed
+  const paraObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { paraObserver.unobserve(e.target); fillPara(e.target); } }), { rootMargin: "400px" })
+    : null;
+  function fillParas() {
+    app.querySelectorAll("details.para:not([data-done]):not([data-watched])").forEach((el) => {
+      el.dataset.watched = "1";
+      if (paraObserver) paraObserver.observe(el); else fillPara(el);
+    });
+  }
+  new MutationObserver(() => fillParas()).observe(app, { childList: true, subtree: true });
+
+  // #/text?id=…[&part=…][&ref=…]: the whole text, with the cited paragraph highlighted
+  function renderText() {
+    const q = S.text || {};
+    const src = D.sourceById[q.id];
+    const rows = corpusTexts(q.id);
+    setTitle(src ? `${t("textTitle")}: ${sourceRef(src)}` : t("textTitle"));
+    if (!src || !rows.length) {
+      app.innerHTML = `<article class="page"><h1>${esc(t("textTitle"))}</h1><p>${esc(t("textNone"))} <a href="#/sources?lang=${S.lang}">${esc(t("navSources"))}</a></p></article>`;
+      focusHeading();
+      return;
+    }
+    app.innerHTML = `<article class="page text-page">
+      <p class="crumbs"><a href="${actHref(src)}">${esc(sourceRef(src))}</a> › ${esc(t("textTitle"))}</p>
+      <h1>${esc(sourceTitle(src))}</h1>
+      <div id="text-head"></div>
+      <div id="text-body" class="corpus-text"><p class="hint">${esc(t("paraLoading"))}</p></div></article>`;
+    focusHeading();
+    Promise.all(rows.map((r) => fetchText(r.file))).then((texts) => {
+      if (S.view !== "text" || S.text !== q) return; // the reader moved on
+      let k = Math.max(0, rows.findIndex((r) => r.part === q.part));
+      let hit = null;
+      if (q.ref) {
+        hit = q.part ? KrLocate.locate(texts[k], q.ref) : KrLocate.locateIn(texts, q.ref);
+        if (hit && !q.part) k = hit.part;
+      }
+      const row = rows[k];
+      const tabs = rows.length > 1 ? `<p class="text-parts">${esc(t("textParts"))}: ${rows.map((r, i) =>
+        i === k ? `<b>${i + 1}</b>` : `<a href="${textHref(q.id, r.part, q.ref)}">${i + 1}</a>`).join(" · ")}</p>` : "";
+      document.getElementById("text-head").innerHTML = `<p class="callout">${fmt(esc(t("textOfficial")), provenance(row))}
+        ${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}</p>${tabs}
+        ${q.ref ? `<p>${hit ? `<button type="button" class="link-btn" id="text-jump">${esc(fmt(t("textHit"), q.ref))}</button> <span class="hint">${esc(t("paraFound"))}</span>` : esc(fmt(t("textNoHit"), q.ref))}</p>` : ""}`;
+      const ls = KrLocate.lines(texts[k]);
+      const inHit = (i) => hit && i >= hit.start && i < hit.end;
+      const body = document.getElementById("text-body");
+      body.lang = textLang(row);
+      body.innerHTML = ls.map((l, i) => (l.trim() ? `<p id="l${i}"${inHit(i) ? ' class="hl"' : ""}>${esc(l)}</p>` : "")).join("");
+      // in-page anchors would replace the route in the address, so the jump is a button
+      const jump = () => { const el = document.getElementById(`l${hit.start}`); if (el) el.scrollIntoView({ block: "center" }); };
+      if (hit) { jump(); document.getElementById("text-jump").onclick = jump; }
+    }).catch(() => { document.getElementById("text-body").innerHTML = `<p class="hint">${esc(t("paraError"))}</p>`; });
+  }
+
   // ------------------------------------------------------------------ review inbox (the maintainer's)
   // Open verdicts from reviews/, grouped for a ruling, as scripts/reviews.py inbox does. The maintainer records an
   // outcome per verdict; it stays in this browser until downloaded as outcomes.csv for scripts/reviews.py apply.
@@ -2434,7 +2557,11 @@
     return { items, candidates, closed, reviewers: reviewers.size, multi: multi.length, agree };
   }
 
+  // the two queues of the inbox: verdicts from signed reviews, and the questions the AI reviews left to the owner
+  const inboxTabs = () => `<p class="ib-tabs">${[["reviews", "ibTabReviews", ""], ["owner", "ibTabOwner", "&tab=owner"]].map(([k, label, q]) =>
+    S.ibTab === k ? `<b aria-current="page">${esc(t(label))}</b>` : `<a href="#/inbox?lang=${S.lang}${q}">${esc(t(label))}</a>`).join("")}</p>`;
   function renderInbox() {
+    if (S.ibTab === "owner") { renderOwner(); return; }
     setTitle(t("ibTitle"));
     const d = inboxData();
     const count = (st) => d.items.filter((it) => it.state === st).length;
@@ -2453,6 +2580,7 @@
     app.innerHTML = `<article class="page review inbox">
       <p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
       <h1>${esc(t("ibTitle"))} <span class="mp-id">${esc(D.meta ? D.meta.version : "")}</span></h1>
+      ${inboxTabs()}
       <p class="lead">${esc(t("ibLead"))}</p>
       <div class="rv-tiles">${tile(openVerdicts, fmt(t("ibTileOpen"), d.reviewers), "muted")}${tile(d.items.length, fmt(t("ibTileLinks"), D.mappings.length.toLocaleString(S.lang === "uk" ? "uk-UA" : "en-GB")), "muted")}${tile(ruling, t("ibTileRuling"), "bad")}${tile(d.multi ? Math.round((d.agree / d.multi) * 100) + "%" : "—", fmt(t("ibTileAgree"), d.multi), "ok")}</div>
       ${d.closed ? `<p class="hint">${esc(fmt(t("ibClosed"), d.closed))}</p>` : ""}
@@ -2471,6 +2599,92 @@
       <section class="rv-box ib-round" aria-live="polite">${roundHtml(d)}</section>
       </article>`;
     bindInbox(d);
+    focusHeading();
+  }
+  // ------------------------------------------------------------------ owner's decisions (data/owner_questions.csv)
+  // What a review could not settle without the owner: a register code, the scope of the set, a rule for all acts, a
+  // text to add, or a reading of the law. The owner records a decision here; it stays in this browser until the
+  // file is downloaded and committed (tools/review/owner_questions.py keeps recorded decisions when it adds questions).
+  const OQ_KINDS = ["реєстр", "обсяг", "правило", "джерело", "тлумачення"];
+  const OQ = (() => { try { return JSON.parse(store.get("grc-owner") || "{}") || {}; } catch (e) { return {}; } })();
+  OQ.d = OQ.d || {};
+  OQ.kind = OQ_KINDS.includes(OQ.kind) ? OQ.kind : "";
+  OQ.status = ["open", "decided", "dropped", "all"].includes(OQ.status) ? OQ.status : "open";
+  const saveOQ = () => store.set("grc-owner", JSON.stringify(OQ));
+  let oqRows = null;
+  const oqState = (r) => Object.assign({ status: r.status, decision_uk: r.decision_uk, decided: r.decided }, OQ.d[r.id] || {});
+  function renderOwner() {
+    setTitle(t("oqTitle"));
+    if (!oqRows) {
+      app.innerHTML = `<article class="page review inbox"><h1>${esc(t("ibTitle"))}</h1>${inboxTabs()}<p class="hint">${esc(t("paraLoading"))}</p></article>`;
+      loadCsv("owner_questions.csv").then((rows) => { oqRows = rows; }).catch(() => { oqRows = []; })
+        .then(() => { if (S.view === "inbox" && S.ibTab === "owner") renderOwner(); });
+      return;
+    }
+    const rows = oqRows.map((r) => ({ r, st: oqState(r) }));
+    const byStatus = (x) => OQ.status === "all" || x.st.status === OQ.status;
+    const shown = rows.filter((x) => byStatus(x) && (!OQ.kind || x.r.kind === OQ.kind));
+    const kindN = (k) => rows.filter((x) => byStatus(x) && x.r.kind === k).length;
+    const changed = Object.keys(OQ.d).filter((id) => rows.some((x) => x.r.id === id)).length;
+    const actLinks = (ids) => ids.split(/[;,]\s*/).filter(Boolean).map((id) => (D.sourceById[id] ? `<a href="${actHref(D.sourceById[id])}">${esc(sourceRef(D.sourceById[id]))}</a>` : esc(id))).join(", ");
+    const groups = new Map();
+    shown.forEach((x) => { const k = x.r.act || "—"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+    const card = ({ r, st }) => `<article class="rv-card oq-card oq-${esc(st.status)}" id="oq-${esc(r.id)}">
+      <p class="ib-card-head"><code>${esc(r.id)}</code> <span class="badge oq-kind">${esc(t("oqKind_" + r.kind))}</span>${r.review ? ` <span class="hint">${esc(fmt(t("oqReview"), r.review))}</span>` : ""}</p>
+      ${r.provisions ? `<p class="hint">${esc(t("oqWhere"))}: <span lang="uk">${esc(r.provisions)}</span></p>` : ""}
+      <p class="oq-q" lang="uk">${esc(r.question_uk)}</p>
+      <details><summary>${esc(t("oqBasis"))}</summary><p lang="uk">${esc(r.basis_uk)}</p>${r.refs ? `<p class="hint">${esc(t("oqRefs"))}: ${esc(r.refs.split(";").join(", "))}</p>` : ""}</details>
+      <div class="oq-decide">
+        <label>${esc(t("oqStatus"))} <select data-oq="${esc(r.id)}" data-f="status">${["open", "decided", "dropped"].map((v) => `<option value="${v}"${st.status === v ? " selected" : ""}>${esc(t("oqSt_" + v))}</option>`).join("")}</select></label>
+        <label class="oq-dec">${esc(t("oqDecision"))}<textarea rows="2" data-oq="${esc(r.id)}" data-f="decision_uk" lang="uk">${esc(st.decision_uk || "")}</textarea></label>
+        ${st.decided ? `<span class="hint">${esc(st.decided)}</span>` : ""}</div></article>`;
+    app.innerHTML = `<article class="page review inbox owner">
+      <p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
+      <h1>${esc(t("ibTitle"))} <span class="mp-id">${esc(D.meta ? D.meta.version : "")}</span></h1>
+      ${inboxTabs()}
+      <p class="lead">${esc(t("oqLead"))}</p>
+      <div class="rv-tiles">${OQ_KINDS.map((k) => `<div class="rv-tile rv-tile-muted"><b>${kindN(k)}</b><span>${esc(t("oqKind_" + k))}</span></div>`).join("")}</div>
+      <div class="rv-layout ib-layout">
+        <nav class="rv-aside ib-nav" aria-label="${esc(t("ibFilter"))}">
+          <label class="field"><span>${esc(t("oqStatus"))}</span><select id="oq-status">${["open", "decided", "dropped", "all"].map((v) => `<option value="${v}"${OQ.status === v ? " selected" : ""}>${esc(t("oqSt_" + v))} (${v === "all" ? rows.length : rows.filter((x) => x.st.status === v).length})</option>`).join("")}</select></label>
+          <ul class="ib-states"><li><button type="button" class="link-btn${OQ.kind ? "" : " is-on"}" data-kind="">${esc(t("ibAll"))} <span>${OQ_KINDS.reduce((n, k) => n + kindN(k), 0)}</span></button></li>
+          ${OQ_KINDS.map((k) => `<li><button type="button" class="link-btn${OQ.kind === k ? " is-on" : ""}" data-kind="${k}" title="${esc(t("oqKindHint_" + k))}">${esc(t("oqKind_" + k))} <span>${kindN(k)}</span></button></li>`).join("")}</ul>
+          ${OQ.kind ? `<p class="hint">${esc(t("oqKindHint_" + OQ.kind))}</p>` : ""}
+        </nav>
+        <div class="ib-main">${[...groups.entries()].map(([act, xs]) => `<div class="ib-group"><h3>${actLinks(act)} <span class="muted">${xs.length}</span></h3>${xs.map(card).join("")}</div>`).join("") || `<p class="empty">${esc(t("oqEmpty"))}</p>`}</div>
+      </div>
+      <section class="rv-box ib-round"><p>${esc(fmt(t("oqChanged"), changed))}</p>
+        <p><button type="button" class="btn btn-primary" id="oq-dl"${changed ? "" : " disabled"}>${esc(t("oqDownload"))}</button>
+        <button type="button" class="btn btn-quiet" id="oq-clear"${changed ? "" : " hidden"}>${esc(t("oqClear"))}</button></p><p class="hint">${esc(t("oqHow"))}</p></section>
+      </article>`;
+    app.querySelector("#oq-status").onchange = (e) => { OQ.status = e.target.value; saveOQ(); renderOwner(); };
+    app.querySelectorAll("button[data-kind]").forEach((b) => { b.onclick = () => { OQ.kind = b.dataset.kind; saveOQ(); renderOwner(); }; });
+    app.querySelectorAll("[data-oq]").forEach((el) => {
+      el.onchange = () => {
+        const r = oqRows.find((x) => x.id === el.dataset.oq);
+        const cur = Object.assign(oqState(r), { [el.dataset.f]: el.value });
+        if (cur.status !== "open" && !cur.decided) cur.decided = new Date().toISOString().slice(0, 10);
+        if (cur.status === "open") cur.decided = "";
+        const same = cur.status === r.status && cur.decision_uk === r.decision_uk && cur.decided === r.decided;
+        if (same) delete OQ.d[r.id]; else OQ.d[r.id] = cur;
+        saveOQ();
+        // the card stays where it is (a filter on «open» would hide it before the decision is typed); the counts follow
+        const card = el.closest(".oq-card");
+        card.className = `rv-card oq-card oq-${cur.status}`;
+        const n = app.querySelector(".ib-round p"); if (n) n.textContent = fmt(t("oqChanged"), Object.keys(OQ.d).length);
+        app.querySelector("#oq-dl").disabled = !Object.keys(OQ.d).length;
+        app.querySelector("#oq-clear").hidden = !Object.keys(OQ.d).length;
+      };
+    });
+    const dl = app.querySelector("#oq-dl");
+    if (dl) dl.onclick = () => {
+      const fields = Object.keys(oqRows[0] || {}).filter((k) => !k.startsWith("_"));
+      // no BOM: this file goes back into data/, which scripts/validate.py checks
+      const text = Papa.unparse(oqRows.map((r) => { const o = {}; fields.forEach((f) => (o[f] = r[f])); return Object.assign(o, OQ.d[r.id] || {}); }), { columns: fields, newline: "\n" }) + "\n";
+      download("owner_questions.csv", text, "text/csv;charset=utf-8");
+    };
+    const clr = app.querySelector("#oq-clear");
+    if (clr) clr.onclick = () => { OQ.d = {}; saveOQ(); renderOwner(); };
     focusHeading();
   }
   // by act: act, then control; by control: control across acts, then act
@@ -3596,6 +3810,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
         concerns ? `<p><b>${esc(t("concerns"))}</b> ${esc(concerns)}</p>` : "",
         L(s, "act_condition") ? `<p><b>${esc(t("actCondition"))}:</b> ${esc(L(s, "act_condition"))}</p>` : "",
         s.checked_edition ? `<p class="muted">${esc(t("checkedEdition"))}: <span lang="uk">${esc(s.checked_edition)}</span></p>` : "",
+        corpusLine(s),
         comment, s.eli ? `<p>${eliLine(s)}</p>` : "",
       ].join("");
       return `<tr id="src-${esc(s.id)}">

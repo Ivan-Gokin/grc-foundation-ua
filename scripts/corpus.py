@@ -18,6 +18,10 @@ a YAML header with the same fields, then the plain text.
                                         [--part NAME] [--title ...] [--text metadata] [--note ...]
       extract the text of FILE (rada print .html, .docx, .pdf with pdftotext, .doc with LibreOffice, .txt)
       and record it; with --text metadata only the ledger row is written
+  python3 scripts/corpus.py import ZIP [--apply] [--all]
+      read the zip saved by the refresh bookmarklet (tools/corpus/refresh.js, installed from
+      <site>/tools/corpus-refresh.html): report which texts changed edition (zakon.rada) or file (cip.gov.ua) and
+      which provisions rest on them; --apply re-adds the changed texts (with --all, every text in the zip)
   python3 scripts/corpus.py check       ledger, files and register agree; nothing that must stay out is in
   python3 scripts/corpus.py ledger OUT  the source ledger workbook (build.py calls this)
 
@@ -28,6 +32,7 @@ import csv
 import datetime as dt
 import hashlib
 import html
+import json
 import re
 import shutil
 import subprocess
@@ -238,6 +243,69 @@ def add(a):
     print(f"{a.id}{'/' + part if part else ''}: {text_mode}{' -> corpus/' + rel if rel else ''}")
 
 
+def import_zip(a):
+    """The refresh bookmarklet's zip: manifest.json and the fetched files. Report first; change corpus/ only with --apply."""
+    zf = zipfile.ZipFile(a.zip)
+    man = json.loads(zf.read("manifest.json"))
+    if man.get("tool") != "kreslenyk-corpus-refresh":
+        sys.exit(f"{a.zip}: not a corpus refresh zip (manifest.json tool={man.get('tool')!r})")
+    index = {(r["source_id"], r["part"]): r for r in read_index()}
+    reg = register()
+    # how many provisions of the mapping workbooks rest on each act (their readable copies, mappings/*.csv)
+    provs = {}
+    for f in sorted((ROOT / "mappings").glob("*.csv")):
+        with open(f, encoding="utf-8-sig", newline="") as fh:
+            for pid in {r.get("id", "") for r in csv.DictReader(fh)} - {""}:
+                provs[pid.split(":")[0]] = provs.get(pid.split(":")[0], 0) + 1
+    tmp = Path(tempfile.mkdtemp(prefix="corpus-import-"))
+    counts = {"changed": 0, "same": 0, "error": 0}
+    todo = []
+    print(f"{a.zip}: {man['host']}, {man['created'][:10]}, {len(man['items'])} texts checked ({man['mode']} saved)")
+    for it in man["items"]:
+        key = (it["source_id"], it.get("part") or "")
+        row = index.get(key)
+        label = it["source_id"] + (f"/{key[1]}" if key[1] else "")
+        st = it.get("status", "error")
+        if not row:
+            print(f"  ?  {label}: not in corpus/index.csv, skipped")
+            continue
+        if st == "error":
+            counts["error"] += 1
+            print(f"  !  {label}: {it.get('error', 'error')}")
+            continue
+        # re-read the edition here with the same extraction corpus.py uses, rather than trust the browser's
+        path = None
+        if it.get("file"):
+            path = tmp / it["file"]
+            path.write_bytes(zf.read(it["file"]))
+            if path.suffix == ".html":
+                _, ed = from_html(path.read_bytes())
+                it["edition_now"] = ed
+                st = "same" if ed == row["edition"] else "changed"
+        counts[st] += 1
+        if st == "changed":
+            src = reg.get(it["source_id"], {})
+            what = (f"{row['edition'] or '—'} -> {it.get('edition_now') or '—'}" if "edition_now" in it
+                    else f"file changed (sha256 {row['sha256'][:12]} -> {it.get('sha256_now', '')[:12]})")
+            checked = src.get("checked_edition", "")
+            print(f"  *  {label}: {what}; {provs.get(it['source_id'], 0)} provisions rest on it"
+                  + (f"; mappings checked against: {checked}" if checked else ""))
+        if path and (st == "changed" or a.all):
+            todo.append((it, row, path))
+    print(f"changed {counts['changed']}, unchanged {counts['same']}, errors {counts['error']}")
+    if not a.apply:
+        if todo:
+            print(f"run again with --apply to update {len(todo)} texts in corpus/; then re-check the mappings of the changed acts "
+                  "and their checked_edition in data/sources.csv")
+        return 0
+    for it, row, path in todo:
+        add(argparse.Namespace(id=it["source_id"], file=str(path), url=row["url"], from_=row["retrieved_from"],
+                               retrieved=it.get("fetched") or dt.date.today().isoformat(), edition=None, part=row["part"],
+                               title=row["title"], text=None, note=row["note"] or None, ocr="OCR" in (row["note"] or "")))
+    print(f"updated {len(todo)} texts; review the diff (git diff corpus/) and the mappings of the changed acts")
+    return 0
+
+
 def check():
     reg = register()
     rows = read_index()
@@ -382,6 +450,10 @@ def main(argv=None):
     p.add_argument("--text", choices=sorted(TEXT_VALUES))
     p.add_argument("--note")
     p.add_argument("--ocr", action="store_true", help="the PDF is a scan: recognise its text (tesseract, ukr+eng)")
+    p = sub.add_parser("import")
+    p.add_argument("zip")
+    p.add_argument("--apply", action="store_true", help="update corpus/ (default: report only)")
+    p.add_argument("--all", action="store_true", help="with --apply: re-add every text in the zip, not only the changed ones")
     sub.add_parser("check")
     p = sub.add_parser("ledger")
     p.add_argument("out")
@@ -389,6 +461,8 @@ def main(argv=None):
     if a.cmd == "add":
         add(a)
         return 0
+    if a.cmd == "import":
+        return import_zip(a)
     if a.cmd == "check":
         return check()
     print(f"ledger: {ledger(a.out)} rows -> {a.out}")
