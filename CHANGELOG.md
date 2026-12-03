@@ -2,6 +2,7 @@
 
 ## Site (unreleased)
 
+- **Header menu in the heading font, in capitals.** The top menu items now use the heading font (Tektur) in capitals, like the headings. The dropdown items, buttons and body text stay in IBM Plex Sans. The header still fits on one row from 1181 px.
 - **Cyber risks is a wizard like the SoA.**
   - Three steps in the same frame as the SoA: your profile (shared with the SoA), who attacks organisations like yours, your cyber risk register. The same rail, profile strip, data status line, «Why this» fold, filters, folding groups and download bar (Excel · CSV · CISO Assistant).
   - The pink work-in-progress banner and the five how-to cards have become a status line and the step text.
