@@ -2080,3 +2080,23 @@ b, strong { font-weight: 600; }
   .nav > a.nav-cta { margin: 0; box-shadow: none; }
 }
 .hs-row > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ============================================================ polish 2026-12-03: thin strip off the path, phone header and bar, compact acts */
+.process.process-compact { padding-top: 6px; padding-bottom: 6px; }
+.process.process-compact .ps-sub { display: none; }
+.process.process-compact a { padding-top: 6px; padding-bottom: 6px; }
+.process.process-compact .ps-q { font-size: var(--fs-sm); }
+.aa-compact .aa-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 900px) {
+  /* the theme and the language move into the menu: one header row less before the content */
+  .header-tools { display: none; order: 6; flex-basis: 100%; justify-content: flex-end; }
+  .site-header.nav-open .header-tools { display: flex; }
+}
+@media (max-width: 600px) {
+  /* the download bar: the count and the other formats on one line, the main download under it */
+  .soa-bar { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 8px; align-items: center; }
+  .soa-bar > .soa-after { grid-column: 1 / -1; }
+  .soa-bar .soa-bar-count { grid-column: 1; }
+  .soa-bar .btn:not(.btn-primary) { padding: 4px 8px; font-size: var(--fs-sm); min-height: 0; }
+  .soa-bar .btn-primary { grid-column: 1 / -1; grid-row: 3; width: 100%; }
+}

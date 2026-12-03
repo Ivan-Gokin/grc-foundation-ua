@@ -2,6 +2,13 @@
 
 ## Site (unreleased)
 
+- **Polish after the review of the new layout.**
+  - Start page: the button says «Почати», and the text speaks of four steps (from «Хто ви» to «З чого почати») rather than "four questions", which the path strip also uses.
+  - Updates: what is new for your profile comes first, then subscribing; the profile in one line; «сценарії ризиків» as everywhere else; no work-in-progress badge.
+  - One count of acts: the reference menu and the search count the acts with a public text, as the start page does.
+  - The path strip is one thin line off the path (start page, reference, updates).
+  - On a phone the theme and language switches live in the menu, and the download bar keeps the count and the other formats on one line.
+  - «Ваші закони й акти»: the acts that apply come first as one list; how they hang together (the chains) is folded.
 - **Header: search, Updates, Contribute, About.**
   - A search field in the header (key «/»). Empty, it offers the four parts of the reference (acts, controls, risk scenarios, the map) and example queries; typing lists acts, ISO/IEC 27001 and NIST CSF 2.0 controls and risk scenarios by group (↑↓, Enter); the last line searches every provision of every act. Everything runs in the browser.
   - The menu is now Updates (the former Subscribe page: recent changes and feeds), Contribute (an outlined button) and About ▾ with two groups: Reference (acts, controls, scenarios, map) and About (what Kreslenyk is, methodology, GitHub).
