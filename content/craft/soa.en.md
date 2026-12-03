@@ -6,7 +6,7 @@ The column on the left says whether you apply each control:
 
 - **a lock:** required by law (open the row to see which article asks for it) or by ISO/IEC 27001 clauses 4-10, which every management system needs. It cannot be unticked;
 - **ticked:** recommended, because it comes from a recommended act you accepted. Untick it if it does not fit;
-- **unticked:** nothing asks for it. Tick it if your own risks call for it.
+- **unticked:** nothing asks for it. Tick it if your own risks call for it: the "against your risks" filter shows the controls your [cyber risk register](#/risks) names; in the list they are marked "risks".
 
 Measures that the framework does not name go into the download as new rows.
 
