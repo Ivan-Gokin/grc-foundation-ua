@@ -2,6 +2,11 @@
 
 ## Site (unreleased)
 
+- **Header: search, Updates, Contribute, About.**
+  - A search field in the header (key «/»). Empty, it offers the four parts of the reference (acts, controls, risk scenarios, the map) and example queries; typing lists acts, ISO/IEC 27001 and NIST CSF 2.0 controls and risk scenarios by group (↑↓, Enter); the last line searches every provision of every act. Everything runs in the browser.
+  - The menu is now Updates (the former Subscribe page: recent changes and feeds), Contribute (an outlined button) and About ▾ with two groups: Reference (acts, controls, scenarios, map) and About (what Kreslenyk is, methodology, GitHub).
+  - Guides and articles left the header; they are in the footer and linked from the steps.
+  - On a phone the search opens from an icon beside the menu button.
 - **Subscribe after the download.** On "Where to start", the pager leads on to "Subscribe to changes", with your profile. After any download (Excel, CSV, CISO Assistant), a line in the download bar suggests subscribing so the file does not go stale unnoticed.
 - **The brand in capitals** (КРЕСЛЕНИК), in the heading font.
 - **One path in four questions.**

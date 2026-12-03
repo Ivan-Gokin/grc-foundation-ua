@@ -18,6 +18,11 @@
   // Theme switch icons: a sun and a crescent moon, drawn in the text colour of their button
   const ICON_MENU = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   const ICON_SUN = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg>`;
+  const svgIcon = (d) => `<svg class="nav-ic" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ICON_BELL = svgIcon('<path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11z"/><path d="M6.5 14h3"/>');
+  const ICON_HAND = svgIcon('<circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.6"/><path d="M1.5 14c0-2.5 1.8-4 4-4s4 1.5 4 4"/><path d="M10 10.2c2.3-.2 4.3 1.2 4.5 3.8"/>');
+  const ICON_INFO = svgIcon('<circle cx="8" cy="8" r="6.5"/><path d="M8 7v4.5M8 4.8v.1"/>');
+  const ICON_SEARCH = svgIcon('<circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/>');
   const ICON_FLAG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>`;
   const ICON_LOCK = `<svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1.6 0h3.8V5a1.9 1.9 0 0 0-3.8 0z"/></svg>`;
   const ICON_MOON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z"/></svg>`;
@@ -481,15 +486,31 @@
     // Intro, the baseline wizard, the register to explore freely, and the help chapters; Methodology is also in the footer
     // the reader's path: the SoA, then the risks that go with it, then the register to explore freely
     // the path (who you are … where to start) is the strip under the header; the header holds the rest
-    const nav = menu("explore-menu", t("navExplore"), ["sources", "controls"].includes(S.view) || (S.view === "scenarios" && S.stab !== "propose"), `<ul>${[["sources", "navSources"], ["controls", "navControls"]].map(sub).join("")}
-          <li><a href="#/scenarios"${cur(S.view === "scenarios" && S.stab !== "propose")}>${esc(t("navScenarios"))}</a></li>
-          <li><a href="#/sources?mode=map"${cur(S.view === "sources" && S.mode === "map")}>${esc(t("navMap"))}</a></li></ul>`)
-      + link(["subscribe", "navSubscribe"])
-      + menu("help-menu", t("navHelp"), ["guide", "articles", "method", "about"].includes(S.view), guideLinks(false))
-      + `<a href="#/contribute" data-view="contribute"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${esc(t("navContributeShort"))}</a>`;
+    // Updates, Contribute (the call to action) and About; the reference (acts, controls, scenarios, map) is the first
+    // group of About and opens from the search field. Guides and articles live in the footer and in links from the steps.
+    const repoUrl = (CFG.repoUrl || "").replace(/\/$/, "");
+    const rich = (href, on, k, d, ext) => `<li><a href="${href}"${cur(on)}${ext ? ' target="_blank" rel="noopener"' : ""}><b>${esc(t(k))}</b><span>${esc(d)}</span></a></li>`;
+    const dirOn = ["sources", "controls"].includes(S.view) || (S.view === "scenarios" && S.stab !== "propose");
+    const aboutBody = `<p class="menu-group">${esc(t("navDirectory"))}</p><ul class="menu-rich">
+        ${rich("#/sources", S.view === "sources" && S.mode !== "map", "navSources", fmt(t("navSourcesD"), reqActsCount()))}
+        ${rich("#/controls", S.view === "controls", "navControls", t("navControlsD"))}
+        ${rich("#/scenarios", S.view === "scenarios" && S.stab !== "propose", "navScenarios", t("navScenariosD"))}
+        ${rich("#/sources?mode=map", S.view === "sources" && S.mode === "map", "navMap", t("navMapD"))}</ul>
+      <p class="menu-group">${esc(t("navAbout"))}</p><ul class="menu-rich">
+        ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
+        ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
+        ${repoUrl ? rich(repoUrl, false, "navGithub", t("navGithubD"), true) : ""}</ul>`;
+    const nav = `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
+      + `<a href="#/contribute" data-view="contribute" class="nav-cta"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
+      + `<details class="nav-menu" id="about-menu"><summary${cur(dirOn || ["about", "method", "guide", "articles"].includes(S.view))}>${ICON_INFO}<span>${esc(t("navAbout"))}</span></summary><div class="menu menu-wide">${aboutBody}</div></details>`;
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
     document.getElementById("header").innerHTML = `
       <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="#/home" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag-ua" role="img" aria-label="${esc(t("flagUa"))}"></span></a></div></div>
+      <div class="hsearch" id="hsearch" role="search">
+        <label class="hsearch-box">${ICON_SEARCH}<span class="sr-only">${esc(t("searchLabel"))}</span><input id="hs-q" type="search" autocomplete="off" spellcheck="false"
+          placeholder="${esc(t("searchPh"))}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-pop"><kbd aria-hidden="true">/</kbd></label>
+        <div class="hsearch-pop" id="hs-pop" role="listbox" aria-label="${esc(t("searchLabel"))}" hidden></div></div>
+      <button type="button" class="search-toggle" id="search-toggle" aria-expanded="false" aria-controls="hsearch" aria-label="${esc(t("searchOpen"))}">${ICON_SEARCH}</button>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">${ICON_MENU}<span>${esc(t("navMenu"))}</span></button>
       <nav class="nav" id="site-nav" aria-label="${esc(t("siteName"))}">${nav}</nav>
       <div class="header-tools"><div class="theme-switch" id="theme" role="group" aria-label="${esc(t("themeGroup"))}"><button type="button" data-set="light" aria-label="${esc(t("themeLight"))}" title="${esc(t("themeLight"))}">${ICON_SUN}</button><button type="button" data-set="dark" aria-label="${esc(t("themeDark"))}" title="${esc(t("themeDark"))}">${ICON_MOON}</button></div><button class="lang" type="button" id="lang" aria-label="${esc(t("langSwitchLabel"))}">${esc(t("langSwitch"))}</button></div>`;
@@ -500,16 +521,112 @@
     const hdr = document.getElementById("header"), tog = document.getElementById("nav-toggle");
     hdr.classList.remove("nav-open");
     tog.onclick = () => { const open = hdr.classList.toggle("nav-open"); tog.setAttribute("aria-expanded", open ? "true" : "false"); };
+    const stog = document.getElementById("search-toggle");
+    hdr.classList.remove("search-open");
+    stog.onclick = () => { const open = hdr.classList.toggle("search-open"); stog.setAttribute("aria-expanded", open ? "true" : "false"); if (open) document.getElementById("hs-q").focus(); };
+    bindHeaderSearch();
     themeButton();
     const pv = document.getElementById("preview");
     if (pv) { pv.hidden = !CFG.preview; pv.textContent = CFG.preview ? t("previewBannerShort") : ""; }
     const meta = D.meta ? fmt(t("dataVersion"), D.meta.version, D.meta.date) : "";
     const report = repo ? `<a id="report" href="${esc(repo)}/issues/new?template=report.yml" target="_blank" rel="noopener" title="${esc(t("reportHint"))}">${ICON_FLAG} ${esc(t("footerReport"))}</a>` : "";
     document.getElementById("footer").innerHTML = `<p>${esc(t("footer"))} ${esc(meta)}</p>
-      <p class="footer-links"><a href="#/method">${esc(t("navMethod"))}</a>${report}${repo ? `<a href="${esc(repo)}" target="_blank" rel="noopener">GitHub</a>` : ""}</p>`;
+      <p class="footer-links"><a href="#/about">${esc(t("navAbout"))}</a><a href="#/guide">${esc(t("navHelp"))}</a><a href="#/method">${esc(t("navMethod"))}</a>${report}${repo ? `<a href="${esc(repo)}" target="_blank" rel="noopener">GitHub</a>` : ""}</p>`;
     // the issue form gets the address of the page as it is at the moment of the click
     const rep = document.getElementById("report");
     if (rep) rep.addEventListener("click", () => { rep.href = `${repo}/issues/new?template=report.yml&page=${encodeURIComponent(location.href)}`; });
+  }
+
+  // ------------------------------------------------------------------ search in the header
+  // One field for the reference: acts, ISO/IEC 27001 and NIST CSF 2.0 controls, risk scenarios. Empty, it offers the four
+  // parts of the reference and a few example queries; typing lists matches by group; Enter opens the highlighted one,
+  // and the last line searches every provision of every act (the acts page with q). Everything is in the browser already.
+  let searchIx = null, searchLang = "";
+  const reqActsCount = () => (D.sources || []).filter((x) => x.scope === "core" && IN_EFFECT(x.status) && x.role === "requirements").length;
+  const normQ = (x) => String(x || "").toLowerCase().replace(/[’'ʼ`]/g, "'").replace(/\s+/g, " ").trim();
+  function searchIndex() {
+    if (searchIx && searchLang === S.lang && (searchIx.sc || !scData)) return searchIx;
+    searchLang = S.lang;
+    // an act shows what it is about: its title, or the first sentence of its description when the title is only the formal
+    // «Постанова … № 95»; both are searched
+    const about = (x) => { const ti = L(x, "title") || "", de = (L(x, "description") || "").split(/(?<=\.)\s/)[0];
+      return /№|No\./.test(ti) && de ? de.replace(/\.$/, "") : ti; };
+    const acts = D.sources.map((x) => ({ g: "acts", id: shortRef(x), name: about(x), extra: `${L(x, "title")} ${L(x, "description")}`, href: `#/sources?act=${encodeURIComponent(x.id)}` }));
+    const ctl = (fw, g) => (D.controls[fw] || []).filter((c) => ["control", "subcategory", "requirement"].includes(c.level))
+      .map((c) => ({ g, id: c.id, name: controlName(fw, c), href: `#/controls?fw=${fw}&all=1&drafts=1&only=0&q=${encodeURIComponent(c.id)}` }));
+    const sc = scData ? scData.scenarios.map((x) => ({ g: "sc", id: x.id, name: x["title_" + S.lang] || x.title_uk, href: `#/scenarios?id=${encodeURIComponent(x.id)}` })) : [];
+    const all = [...acts, ...ctl("iso27001-2022", "iso"), ...ctl("csf-2.0", "csf"), ...sc];
+    all.forEach((r) => { r.key = normQ(`${r.id} ${r.name} ${r.extra || ""}`); r.idk = normQ(r.id); });
+    searchIx = { all, sc: !!scData };
+    return searchIx;
+  }
+  const SEARCH_GROUPS = ["acts", "iso", "csf", "sc"];
+  function searchFind(q) {
+    const words = normQ(q).split(" ").filter(Boolean);
+    if (!words.length) return [];
+    const hits = searchIndex().all.filter((r) => words.every((w) => r.key.includes(w)));
+    const score = (r) => { const nm = normQ(`${r.id} ${r.name}`);
+      return r.idk === normQ(q) ? 0 : r.idk.startsWith(words[0]) ? 1 : normQ(r.name).startsWith(words[0]) ? 2 : words.every((w) => nm.includes(w)) ? 3 : 4; };
+    return SEARCH_GROUPS.flatMap((g) => hits.filter((r) => r.g === g).sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id, undefined, { numeric: true })).slice(0, 5));
+  }
+  function markHit(text, q) {
+    let out = esc(text);
+    normQ(q).split(" ").filter((w) => w.length > 1).forEach((w) => {
+      const re = new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "giu");
+      out = out.replace(re, "<mark>$1</mark>");
+    });
+    return out;
+  }
+  function bindHeaderSearch() {
+    const box = document.getElementById("hsearch"), q = document.getElementById("hs-q"), pop = document.getElementById("hs-pop");
+    if (!box) return;
+    let active = -1;
+    const options = () => [...pop.querySelectorAll("[role=option]")];
+    const setActive = (i) => {
+      const os = options();
+      active = os.length ? (i + os.length) % os.length : -1;
+      os.forEach((o, j) => o.setAttribute("aria-selected", String(j === active)));
+      q.setAttribute("aria-activedescendant", active >= 0 ? os[active].id : "");
+      if (active >= 0) os[active].scrollIntoView({ block: "nearest" });
+    };
+    const open = (on) => { pop.hidden = !on; q.setAttribute("aria-expanded", String(on)); };
+    const draw = () => {
+      const v = q.value.trim();
+      active = -1;
+      if (!v) {
+        const card = (href, k, d) => `<a class="hs-card" href="${href}"><b>${esc(t(k))}</b><span>${esc(d)}</span></a>`;
+        pop.innerHTML = `<p class="hs-head">${esc(t("searchBrowse"))}</p><div class="hs-cards">
+            ${card("#/sources", "navSources", fmt(t("navSourcesD"), reqActsCount()))}${card("#/controls", "navControls", t("navControlsD"))}
+            ${card("#/scenarios", "navScenarios", t("navScenariosD"))}${card("#/sources?mode=map", "navMap", t("navMapD"))}</div>
+          <p class="hs-head">${esc(t("searchTry"))}</p><p class="hs-try">${t("searchExamples").split("|").map((x) => `<button type="button" class="link-btn" data-try="${esc(x)}">${esc(x)}</button>`).join(" · ")}</p>`;
+        pop.querySelectorAll("[data-try]").forEach((b) => b.addEventListener("mousedown", (e) => { e.preventDefault(); q.value = b.dataset.try; draw(); }));
+        open(true);
+        return;
+      }
+      const hits = searchFind(v);
+      let n = 0;
+      const groups = SEARCH_GROUPS.map((g) => {
+        const rows = hits.filter((r) => r.g === g);
+        if (!rows.length) return "";
+        return `<p class="hs-head">${esc(t("searchGroup_" + g))}</p>${rows.map((r) => `<a class="hs-row" role="option" id="hs-o${n++}" aria-selected="false" href="${r.href}"><span class="hs-id">${markHit(r.id, v)}</span><span>${markHit(r.name, v)}</span></a>`).join("")}`;
+      }).join("");
+      pop.innerHTML = `${hits.length ? `<p class="hs-count">${esc(fmt(t("searchCount"), hits.length, v))}</p>${groups}` : `<p class="hs-count">${esc(fmt(t("searchNone"), v))}</p>`}
+        <a class="hs-all" role="option" id="hs-o${n}" aria-selected="false" href="#/sources?q=${encodeURIComponent(v)}">${esc(fmt(t("searchAll"), v))}</a>`;
+      open(true);
+    };
+    q.addEventListener("focus", draw);
+    q.addEventListener("input", draw);
+    q.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (pop.hidden) draw(); setActive(active + (e.key === "ArrowDown" ? 1 : -1)); }
+      else if (e.key === "Enter") {
+        const os = options(), o = os[active >= 0 ? active : 0];
+        if (o) { e.preventDefault(); location.hash = o.getAttribute("href"); open(false); q.blur(); }
+      } else if (e.key === "Escape") { open(false); q.blur(); }
+    });
+    // a click on a result navigates (mousedown keeps focus long enough for the link to work); leaving the box closes it
+    pop.addEventListener("mousedown", (e) => { if (e.target.closest("a")) e.preventDefault(); });
+    pop.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { location.hash = a.getAttribute("href"); open(false); q.value = ""; } });
+    box.addEventListener("focusout", () => setTimeout(() => { if (!box.contains(document.activeElement)) open(false); }, 0));
   }
 
   // The browser tab names the page; after the reader follows a link, focus moves to the new page's heading
@@ -4542,6 +4659,16 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       if (e.target.closest(".nav-menu .menu a")) menus().forEach((m) => { m.open = false; });
     });
     document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) && !e.target.isContentEditable) {
+        const q = document.getElementById("hs-q");
+        if (q) {
+          e.preventDefault();
+          const hdr = document.getElementById("header");
+          if (getComputedStyle(q).display === "none" || !q.offsetParent) { hdr.classList.add("search-open"); }
+          q.focus();
+        }
+        return;
+      }
       if (e.key !== "Escape") return;
       menus().forEach((m) => { if (m.open) { m.open = false; m.querySelector("summary").focus(); } });
     });
