@@ -5,6 +5,7 @@ open-issues.md (AUTHOR rulings not superseded, follow-ups, [ПЕРЕВІРИТИ
 author-decisions.md, log.md (rounds), contract.md."""
 import sys, os, json, glob, re, csv, subprocess, shutil, collections
 repo, R = sys.argv[1], sys.argv[2]
+PERIOD = os.environ.get("REVIEW_PERIOD", "2026-11")  # shown in the headings
 out = f"{repo}/{sys.argv[3] if len(sys.argv) > 3 else 'docs/review'}"
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(out, exist_ok=True)
@@ -23,6 +24,9 @@ SEGNAME = {"A1": "Закон 80/94", "A2": "ПКМУ 373 + 736", "A": "Зако�
            "A1a": "Закон 80/94 (ст. 1 – ст. 8 ч. 11)", "A1b": "Закон 80/94 (ст. 8 ч. 12 і далі)", "373a": "ПКМУ 373 (p4–p17-2025)",
            "373b": "ПКМУ 373 (p19–p33)", "736": "ПКМУ 736", "Ba": "Наказ 75 (перша половина)", "Bb": "Наказ 75 (друга половина)",
            "Bb2": "Наказ 75 (друга половина, переклади)", "FU": "наскрізні доповнення", "CC": "усі акти", "CC2A": "ПКМУ 373, Наказ 75", "CC2B": "акти НБУ"}
+if os.path.exists(f"{R}/segnames.json"):  # this review's segment names (the defaults are those of 2026-11)
+    SEGNAME = json.load(open(f"{R}/segnames.json", encoding="utf-8"))
+SCOPE = set(json.load(open(f"{R}/scope.json"))) if os.path.exists(f"{R}/scope.json") else None  # acts under review
 STAGE = {"sw": "Суцільна звірка умов", "cc": "Фінальна перевірка змінених рядків", "cc2": "Повторна перевірка після фінальної"}
 def stage_key(d):
     m = re.fullmatch(r"r(\d+)", d)
@@ -46,7 +50,7 @@ for f in sorted(glob.glob(f"{R}/*/ac_*.jsonl"), key=lambda f: (stage_key(os.path
         r["_rnd"], r["_seg"] = rnd, seg
         allr.append(r)
 with open(f"{out}/responses.md", "w", encoding="utf-8") as fh:
-    fh.write("# Відповіді на коментарі рецензентів (hostile review, 2026-11)\n\n"
+    fh.write(f"# Відповіді на коментарі рецензентів (hostile review, {PERIOD})\n\n"
              "Кожен коментар трьох рецензентів (CISO, GRC-аналітик, регулятор) розглянуто головою секції. "
              "Рішення: прийнято / уточнено / знижено / відхилено / вирішено раніше / до рішення автора. "
              "Ідентифікатори (R<раунд>-<секція>-<номер>) - ті самі, що в примітках до рядків.\n\n")
@@ -78,11 +82,15 @@ data = wbio.load(repo)
 markers = []
 for w in data.values():
     for p in w["provisions"]:
+        if SCOPE and p["source_id"] not in SCOPE:
+            continue
         for f in ("notes", "summary_uk"):
             for m in re.finditer(r"\[ПЕРЕВІРИТИ[^\]]*\]", p.get(f) or ""):
                 markers.append((p["id"], "положення", m.group(0)))
     for fw, rr in w["links"].items():
         for r in rr:
+            if SCOPE and r["provision_id"].split(":")[0] not in SCOPE:
+                continue
             for f in ("notes_uk", "parameter_uk"):
                 for m in re.finditer(r"\[ПЕРЕВІРИТИ[^\]]*\]", r.get(f) or ""):
                     markers.append((r["provision_id"], f"{fw} {r['control_id'] or '—'}", m.group(0)))
@@ -99,7 +107,7 @@ for w in data.values():
         for r in rr:
             if r.get("grounds") not in (None, "", "text"): grounds[r["grounds"]] += 1
 with open(f"{out}/open-issues.md", "w", encoding="utf-8") as fh:
-    fh.write("# Відкриті питання після рецензії (2026-11)\n\n")
+    fh.write(f"# Відкриті питання після рецензії ({PERIOD})\n\n")
     fh.write("## 1. Питання до автора, які рецензія не могла вирішити\n\n")
     for r, closed in open_items:
         if closed:
@@ -127,5 +135,5 @@ with open(f"{out}/open-issues.md", "w", encoding="utf-8") as fh:
              "Вибірка з 50 рядків для юриста: `lawyer-sample.xlsx`.\n")
 for name in ("decisions.md", "log.md", "contract.md"):
     shutil.copy(f"{R}/{name}", f"{out}/{name}")
-if AD: shutil.copy(AD, f"{out}/author-decisions.md")
+if AD and not SCOPE: shutil.copy(AD, f"{out}/author-decisions.md")
 print(f"responses {len(allr)}; open AUTHOR {sum(1 for _, c in open_items if not c)}; markers {len(um)}; grounds {dict(grounds)}")
