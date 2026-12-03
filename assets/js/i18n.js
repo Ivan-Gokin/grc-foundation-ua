@@ -745,7 +745,7 @@ window.GRC_I18N = {
     sysBaseNotBinding: "{1} не входить до обов'язкових для вашого профілю актів: для ваших систем його вимоги діють як умова, яку встановлює державний власник інформації, або за вашим рішенням. Профіль стосується лише таких систем: {0}.",
     csvPartial: "CSV містить лише аркуш заходів; обов'язки без відповідника, акти, органи й рішення — у файлі Excel.",
     sidePickSystem: "Скажіть, хто ви і яку інформацію обробляєте, і тут з'являться заходи NIST SP 800-53 для ваших систем.",
-    footer: "Довідковий інструмент, не юридична консультація. Ліцензія CC BY 4.0.",
+    footer: "Довідковий інструмент, не юридична консультація. Дані — CC BY 4.0, код — Apache-2.0.",
     // signed reviews (#/review, #/mapping)
     rvTitle: "Рецензувати зіставлення",
     rvCta: "Перевірити 10 зіставлень",
@@ -1991,7 +1991,7 @@ window.GRC_I18N = {
     sysBaseNotBinding: "{1} is not among the mandatory acts for your profile: its requirements apply to your systems as a condition set by the state owner of the information, or by your choice. The profile covers only these systems: {0}.",
     csvPartial: "The CSV holds only the controls sheet; duties without a counterpart, acts, bodies and decisions are in the Excel file.",
     sidePickSystem: "Tell us who you are and what information you process, and the NIST SP 800-53 controls for your systems will appear here.",
-    footer: "A reference tool, not legal advice. Licence: CC BY 4.0.",
+    footer: "A reference tool, not legal advice. Data: CC BY 4.0, code: Apache-2.0.",
     // signed reviews (#/review, #/mapping)
     rvTitle: "Review mappings",
     rvCta: "Review 10 mappings",

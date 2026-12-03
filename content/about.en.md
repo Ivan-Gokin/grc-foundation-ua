@@ -23,7 +23,7 @@ The site collects no data about you or your organisation: there is no sign-up, n
 
 ## Licence
 
-The whole project — data, texts and code — is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may use, change and share it, including commercially, as long as you credit the source. How to credit it and the status of third-party material (including ISO texts, which are not reproduced) are in the [README](https://github.com/Ivan-Gokin/grc-foundation-ua#licence).
+The data and texts are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the code under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0): you may use, change and share all of it, including commercially; for the data, credit the source. How to credit it and the status of third-party material (including ISO texts, which are not reproduced) are in the [README](https://github.com/Ivan-Gokin/grc-foundation-ua#licence).
 
 ## Data status
 

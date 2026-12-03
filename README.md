@@ -23,7 +23,12 @@
 
 ### Ліцензія
 
-Увесь проєкт — дані, тексти і код — під ліцензією [CC BY 4.0](LICENSE): його можна використовувати, змінювати і поширювати, зокрема комерційно, якщо вказати джерело: «Кресленик відповідності СУІБ, версія даних <версія>, https://ivan-gokin.github.io/grc-foundation-ua/».
+Дві ліцензії, обидві дозволяють використовувати, змінювати і поширювати проєкт, зокрема комерційно:
+
+- **код** — [Apache-2.0](LICENSE): `scripts/`, `tools/`, `assets/js/`, `assets/css/`, `index.html`, `404.html`, `.github/`;
+- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `data/`, `mappings/`, `content/`, `scenarios/`, `docs/`, якщо вказати джерело: «Кресленик відповідності СУІБ, версія даних <версія>, https://ivan-gokin.github.io/grc-foundation-ua/».
+
+Код до 2026-12-03 поширювався під CC BY 4.0; ті версії лишаються доступними на тих умовах.
 
 Сторонні матеріали зберігають власний статус:
 
@@ -59,7 +64,12 @@ This file is for those who maintain the repository.
 
 ### Licence
 
-The whole project — data, texts and code — is under [CC BY 4.0](LICENSE): you may use, change and share it, including commercially, as long as you credit the source: "Compliant ISMS Kreslenyk, data version <version>, https://ivan-gokin.github.io/grc-foundation-ua/".
+Two licences, both of which let you use, change and share the project, including commercially:
+
+- **code**: [Apache-2.0](LICENSE): `scripts/`, `tools/`, `assets/js/`, `assets/css/`, `index.html`, `404.html`, `.github/`;
+- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `data/`, `mappings/`, `content/`, `scenarios/`, `docs/`, as long as you credit the source: "Compliant ISMS Kreslenyk, data version <version>, https://ivan-gokin.github.io/grc-foundation-ua/".
+
+Until 2026-12-03 the code was distributed under CC BY 4.0; those versions remain available on those terms.
 
 Third-party material keeps its own status:
 

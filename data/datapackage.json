@@ -41,6 +41,11 @@
             "description": "European Legislation Identifier. EU acts: the official ELI (http://data.europa.eu/eli/...). Everything else: this project's unofficial ELI-pattern path relative to the site root, eli/<jurisdiction>/<agent>/<type>/<year>/<number>; Ukraine has no official ELI yet. Unique and permanent."
           },
           {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Jurisdiction of the source, see jurisdictions.csv: UA, EU, INT (treaties), NATO. Must match the jurisdiction of its type and the second segment of a project ELI."
+          },
+          {
             "name": "scope",
             "type": "string",
             "description": "core (Ukrainian legislation, international agreements, NATO) | reference (EU acts and proposals; never used in the controls table)."
@@ -54,6 +59,11 @@
             "name": "type",
             "type": "string",
             "description": "Source type, see source_types.csv."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "Shared kind of the source across jurisdictions, see source_kinds.csv: treaty, statute, decree, regulation, court_decision, enforcement_action, contract_clause, standard, guidance, policy. type stays the jurisdiction's own form of the act (e.g. NBU Resolution); a bill or proposal is its kind with status draft."
           },
           {
             "name": "number",
@@ -175,6 +185,16 @@
             "type": "string"
           },
           {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Jurisdiction this form of act belongs to (jurisdictions.csv); empty for forms used in any jurisdiction (guidance, other)."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "Shared kind (source_kinds.csv) of acts of this form; the default for sources.csv kind."
+          },
+          {
             "name": "label_uk",
             "type": "string"
           },
@@ -194,6 +214,108 @@
             "name": "actor",
             "type": "string",
             "description": "Id of the body in actors.csv that issues acts of this type"
+          }
+        ]
+      }
+    },
+    {
+      "name": "source-kinds",
+      "path": "source_kinds.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Kinds of sources of requirements shared by all jurisdictions (docs/spec/pack-v0.md).",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "description_uk",
+            "type": "string"
+          },
+          {
+            "name": "description_en",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "jurisdictions",
+      "path": "jurisdictions.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Jurisdictions the register covers: a state, a union, treaties, an international organisation; parent for nested ones (a US state under US).",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 or ISO 3166-2 code (UA, US, US-NY); EU (exceptionally reserved ISO code); INT for international treaties; NATO."
+          },
+          {
+            "name": "parent",
+            "type": "string",
+            "description": "The enclosing jurisdiction (US for US-NY); empty at the top."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "state | federation | subnational | union | international | international_organisation.",
+            "constraints": {
+              "enum": [
+                "state",
+                "federation",
+                "subnational",
+                "union",
+                "international",
+                "international_organisation"
+              ]
+            }
+          },
+          {
+            "name": "iso_code",
+            "type": "string",
+            "description": "ISO 3166 code where one exists."
+          },
+          {
+            "name": "eli_segment",
+            "type": "string",
+            "description": "Jurisdiction segment of the project's ELI-pattern identifiers (eli/<segment>/...)."
+          },
+          {
+            "name": "languages",
+            "type": "string",
+            "description": "Official languages, ISO 639-1, ';'-separated."
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "note_uk",
+            "type": "string"
+          },
+          {
+            "name": "note_en",
+            "type": "string"
           }
         ]
       }
@@ -294,6 +416,16 @@
             "description": "Optional: sector ids (separated by ;) that must also be in the profile for this row to apply, e.g. finance + cloud-users."
           },
           {
+            "name": "basis",
+            "type": "string",
+            "description": "Why it applies / where the assignment came from."
+          },
+          {
+            "name": "verified",
+            "type": "string",
+            "description": "yes once checked by a maintainer."
+          },
+          {
             "name": "except",
             "type": "string",
             "description": "Optional: sector ids (separated by ;) for which this row does not apply, e.g. banks for SSSCIP Order 75."
@@ -307,16 +439,6 @@
             "name": "decisions",
             "type": "string",
             "description": "Optional: ids from decisions.csv (separated by ;) behind this row, e.g. why an exception applies."
-          },
-          {
-            "name": "basis",
-            "type": "string",
-            "description": "Why it applies / where the assignment came from."
-          },
-          {
-            "name": "verified",
-            "type": "string",
-            "description": "yes once checked by a maintainer."
           }
         ]
       }
@@ -333,6 +455,11 @@
             "name": "id",
             "type": "string",
             "description": "AUTH-… for the author's decisions (the ids of the review record), REV-… for reviewers' proposals, REG-… for regulators' positions."
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Jurisdiction whose law the decision interprets (jurisdictions.csv), or 'method' for a rule of the mapping method that holds in every jurisdiction."
           },
           {
             "name": "kind",
@@ -386,6 +513,11 @@
             "name": "name_uk",
             "type": "string",
             "description": "The project's Ukrainian name."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Link to the CIS template of the document, where the CIS guide links one; empty otherwise."
           }
         ]
       }
@@ -559,6 +691,11 @@
           {
             "name": "id",
             "type": "string"
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Jurisdiction of the body (jurisdictions.csv)."
           },
           {
             "name": "band",

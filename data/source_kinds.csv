@@ -1,0 +1,11 @@
+id,sort,label_uk,label_en,description_uk,description_en
+treaty,1,Міжнародний договір,Treaty,"Договір між державами або міжнародними організаціями","An agreement between states or international organisations"
+statute,2,Закон,Statute,"Акт законодавчого органу: закон, регламент або директива ЄС, ухвалені законодавцем; законопроєкт — той самий вид зі статусом draft","An act of the legislature: a law, an EU regulation or directive adopted by the legislator; a bill is the same kind with status draft"
+decree,3,Указ,Decree,"Акт глави держави","An act of the head of state"
+regulation,4,Підзаконний акт,Regulation,"Акт уряду, міністерства, регулятора чи іншого органу виконавчої влади (постанова, наказ, рішення, делегований чи імплементаційний акт)","An act of the government, a ministry, a regulator or another executive body (resolution, order, decision, delegated or implementing act)"
+court_decision,5,Судове рішення,Court decision,"Рішення суду, що тлумачить вимогу або створює її для сторін","A court ruling that interprets a requirement or creates one for the parties"
+enforcement_action,6,"Наказ або угода регулятора у справі",Enforcement action,"Наказ, мирова угода чи санкція регулятора в конкретній справі; текст закону не змінює","An order, settlement or sanction of a regulator in a specific case; it does not change the text of the law"
+contract_clause,7,Договірна умова,Contract clause,"Вимога, що діє через умову договору (наприклад, пункт державного контракту)","A requirement that applies through a contract clause (e.g. a government contract clause)"
+standard,8,Стандарт,Standard,"Нормативний документ зі стандартизації чи технічного захисту інформації","A standard or technical normative document"
+guidance,9,Настанова,Guidance,"Методичний документ, рекомендації, роз'яснення органу","Guidance, recommendations or clarifications of a body"
+policy,10,Політика міжнародної організації,Policy of an international organisation,"Політика, директива чи настанова міжнародної організації для її членів","A policy, directive or guideline of an international organisation for its members"
