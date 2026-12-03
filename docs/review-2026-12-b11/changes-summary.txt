@@ -1,0 +1,6 @@
+v0  provisions 1880 substantive 1621 mapping rows 5772 with parameter 4866 «—» rows 583
+now provisions 1894 substantive 1629 mapping rows 5940 with parameter 5056 «—» rows 626
+workbook,prov_added,prov_deleted,prov_changed,type_changed,scope_changed,link_added,ctl_added,nocp_added,link_deleted,link_changed,rel_changed,param_set
+isms-baseline.xlsx,3,0,2,0,1,14,10,4,2,42,0,19
+nbu.xlsx,9,0,53,4,0,155,118,37,17,281,1,171
+system-protection.xlsx,2,0,18,0,2,18,13,5,0,74,0,18
