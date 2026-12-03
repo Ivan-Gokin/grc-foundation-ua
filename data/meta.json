@@ -1,7 +1,7 @@
 {
-  "version": "data-2026.11.19",
-  "date": "2026-11-19",
-  "note_uk": "Зіставлено 50 актів замість 12: нові ланцюги актів і пакет постанов НБУ. Дані пройшли кілька раундів перевірки ШІ-рецензентами; людина їх ще не вичитала. Головна сторінка показує шлях від вимог до впровадження, біля документів СУІБ є посилання на шаблони CIS, а кожна бібліотека CISO Assistant має власну версію: під час оновлення відповіді на незмінені вимоги лишаються.",
-  "note_en": "50 acts are mapped instead of 12: new chains of acts and a batch of NBU resolutions. The data went through several rounds of checks by AI reviewers; no person has checked it yet. The start page shows the path from requirements to implementation, ISMS documents link to the CIS templates, and each CISO Assistant library has its own version: an update keeps your answers to unchanged requirements.",
+  "version": "data-2026.12.03",
+  "date": "2026-12-03",
+  "note_uk": "Із заходами зіставлено 73 акти (у 5 інших положення поки без відповідника): критична інфраструктура, хмарні послуги, захист інформації в державних органах, нові постанови НБУ та накази Держспецзв'язку. Нові зіставлення пройшли десять раундів перевірки ШІ-рецензентами; людина їх ще не вичитала. Тексти актів, з якими звірено зіставлення, тепер у проєкті: біля кожного зіставлення видно текст пункту, а в переліку актів — редакцію і звідки взято текст.",
+  "note_en": "73 acts are mapped to controls (5 more have provisions with no matching control yet): critical infrastructure, cloud services, protection of information in state bodies, new NBU resolutions and SSSCIP orders. The new mappings went through ten rounds of checks by AI reviewers; no person has checked them yet. The texts the mappings were checked against are now in the project: each mapping shows the text of its paragraph, and the list of acts shows the edition and where the text came from.",
   "site_url": "https://ivan-gokin.github.io/grc-foundation-ua/"
 }

@@ -65,6 +65,17 @@ python3 scripts/corpus.py check
 
 Сайти zakon.rada.gov.ua, cip.gov.ua і bank.gov.ua не віддають сторінки скриптам, тож файли зберігаються браузером, а потім передаються в `add`.
 
+## Як перевірити, чи не змінилися тексти
+
+Закладка «Кресленик: оновити корпус» (встановлюється зі сторінки `<сайт>/tools/corpus-refresh.html`, код — `tools/corpus/refresh.js`) працює у вашому браузері на zakon.rada.gov.ua або cip.gov.ua: бере перелік текстів (`data/corpus-refresh.json` на сайті, або вбудований у закладку), по одному з паузою 5–9 с завантажує ті, що віддає цей сайт, і порівнює з обліком: сторінки друку zakon.rada — за рядком «Редакція від…», файли cip.gov.ua — за хешем. Змінені (або всі) файли разом із `manifest.json` вона зберігає в zip. На сторінці перевірки чи блокування закладка зупиняється й нічого не обходить.
+
+```bash
+python3 scripts/corpus.py import kreslenyk-refresh-zakon-2026-12-20.zip           # що змінилося і скільки положень на цьому стоїть
+python3 scripts/corpus.py import kreslenyk-refresh-zakon-2026-12-20.zip --apply   # оновити тексти в corpus/
+```
+
+Після `--apply` перегляньте `git diff corpus/`, звірте зіставлення змінених актів з новою редакцією і оновіть їх `checked_edition` у `data/sources.csv`.
+
 ## Інша країна
 
 Проєкт для іншої юрисдикції замінює `data/` (реєстр), `mappings/` і `corpus/`; `scripts/` і сайт працюють як є. Групи тек — у `GROUP` в `scripts/corpus.py` (тип документа з `source_types.csv` → тека), правила «лише облік» і «без тексту» — у `METADATA_ONLY_TYPES` і `NO_TEXT_TYPES`. Перевірте, які документи у вашій країні не охороняються авторським правом, і запишіть це в таблицю вище.
@@ -84,3 +95,5 @@ The texts of the register's documents that the mappings were made from, and a le
 **Adding a text:** `python3 scripts/corpus.py add <source_id> <file> --url <official URL> [--from <where the file came from>] [--part <part>] [--text metadata] [--ocr]` (`--ocr` for a scanned PDF: tesseract with the Ukrainian model; the ledger marks the text as OCR), then `check`. It extracts the text (zakon.rada print page, docx, pdf, doc), reads the edition from the zakon.rada page, hashes the original and replaces that document's row. A new edition is a new commit. The original files are not kept; their sha256 is.
 
 **Another country** replaces `data/`, `mappings/` and `corpus/` and keeps `scripts/` and the site. The folder per document type, and which types are ledger-only or never get text, are set in `GROUP`, `METADATA_ONLY_TYPES` and `NO_TEXT_TYPES` in `scripts/corpus.py`.
+
+**Checking whether texts have changed:** the "Кресленик: оновити корпус" bookmarklet (installed from `<site>/tools/corpus-refresh.html`; code in `tools/corpus/refresh.js`) runs in your own browser on zakon.rada.gov.ua or cip.gov.ua. It fetches the texts that site serves, one at a time with a 5–9 s pause, compares print pages by their «Редакція від…» line and cip.gov.ua files by hash, and saves the changed (or all) files with `manifest.json` in a zip; on a check or block page it stops. `python3 scripts/corpus.py import ZIP` reports what changed and how many provisions rest on it; `--apply` updates `corpus/`. Then check the mappings of the changed acts and their `checked_edition` in `data/sources.csv`.

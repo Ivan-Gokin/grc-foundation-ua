@@ -448,6 +448,26 @@ def main():
                 warnings.append(f"mappings/{path.name} is out of date: run python3 scripts/build.py and commit it "
                                 "(CI does this itself on branches of this repository)")
 
+    # data/owner_questions.csv: what the reviews left to the owner (tools/review/owner_questions.py, inbox tab on the site)
+    if (DATA / "owner_questions.csv").exists():
+        oq = load("owner_questions.csv")
+        seen = set()
+        for r in oq:
+            if not r["id"] or r["id"] in seen:
+                err("owner_questions.csv", r, f"missing or repeated id '{r['id']}'")
+            seen.add(r["id"])
+            if r["kind"] not in {"реєстр", "обсяг", "правило", "тлумачення", "джерело"}:
+                err("owner_questions.csv", r, f"kind='{r['kind']}' not in реєстр, обсяг, правило, тлумачення, джерело")
+            if r["status"] not in {"open", "decided", "dropped"}:
+                err("owner_questions.csv", r, f"status='{r['status']}' not in open, decided, dropped")
+            for a in filter(None, re.split(r"[;,]\s*", r["act"])):
+                if a not in sources:
+                    err("owner_questions.csv", r, f"unknown act '{a}'")
+            if r["status"] != "open" and not (r["decision_uk"].strip() and re.match(r"^\d{4}-\d{2}-\d{2}$", r["decided"])):
+                err("owner_questions.csv", r, "a decided or dropped question needs decision_uk and decided (YYYY-MM-DD)")
+            if not r["question_uk"].strip():
+                err("owner_questions.csv", r, "empty question_uk")
+
     if stats:
         print("Sources by scope:", dict(Counter(r["scope"] for r in src_rows)))
         print("Sources by type:", dict(Counter(r["type"] for r in src_rows)))

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Кресленик: оновлення корпусу текстів</title>
+  <style>
+    body { font: 16px/1.55 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1b1f24; }
+    h1 { font-size: 1.5rem; }
+    .bm { display: inline-block; padding: .5rem 1rem; border: 2px solid #1f5c99; color: #1f5c99; font-weight: 600; text-decoration: none; cursor: grab; }
+    code { background: #f1f3f5; padding: 0 .25em; }
+    li { margin: .3em 0; }
+    .muted { color: #5b6470; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <h1>Оновлення корпусу текстів</h1>
+  <p>Інструмент для супровідника: перевіряє, чи змінилися на офіційних сайтах тексти, з якими звірено зіставлення
+    (<a href="../#/sources">перелік актів</a>), і зберігає змінені файли для <code>scripts/corpus.py import</code>.
+    Працює у вашому браузері, з вашою адресою, як звичайний перегляд сторінок, повільно: пауза 5–9 секунд між запитами.</p>
+  <p><a class="bm" href="__HREF__">Кресленик: оновити корпус</a></p>
+  <ol>
+    <li>Перетягніть кнопку вище на панель закладок (або додайте закладку з цим посиланням).</li>
+    <li>Відкрийте будь-яку сторінку <a href="https://zakon.rada.gov.ua/" rel="noopener">zakon.rada.gov.ua</a> і натисніть закладку.
+      Перевіряються лише тексти, які віддає сайт, на якому ви зараз; для файлів Держспецзв'язку повторіть те саме на
+      <a href="https://cip.gov.ua/" rel="noopener">cip.gov.ua</a>.</li>
+    <li>«Перевірити»: закладка звіряє редакцію (рядок «Редакція від…» у друкованій версії zakon.rada) або хеш файлу (cip.gov.ua)
+      з тими, що записані в <code>corpus/index.csv</code>. Сторінку не закривайте; «Зупинити» можна будь-коли.</li>
+    <li>«Зберегти zip»: змінені файли (або всі, якщо позначено) і <code>manifest.json</code>.</li>
+    <li>У репозиторії: <code>python3 scripts/corpus.py import kreslenyk-refresh-zakon-ДАТА.zip</code> показує, що змінилося і які
+      положення спираються на змінені акти; з <code>--apply</code> оновлює тексти в <code>corpus/</code>.</li>
+  </ol>
+  <p class="muted">Якщо сайт покаже сторінку перевірки або обмежить доступ, закладка зупиниться і нічого не обходитиме: збережіть
+    те, що вже перевірено, і продовжіть пізніше. У закладку вбудовано перелік з __N__ текстів від __DATE__; якщо сторінку сайту
+    Кресленика можна прочитати з zakon.rada, закладка бере свіжіший перелік (<code>data/corpus-refresh.json</code>).</p>
+</body>
+</html>
