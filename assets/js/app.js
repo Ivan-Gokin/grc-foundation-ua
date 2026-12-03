@@ -464,13 +464,14 @@
     const menu = (id, label, on, body) => `<details class="nav-menu" id="${id}"><summary${cur(on)}>${esc(label)}</summary><div class="menu">${body}</div></details>`;
     const sub = ([v, k]) => `<li><a href="#/${v}"${cur(S.view === v)}>${esc(t(k))}</a></li>`;
     // Intro, the baseline wizard, the register to explore freely, and the help chapters; Methodology is also in the footer
-    const nav = link(["home", "navIntro"]) + link(["craft", "navCraft"])
+    // the reader's path: the SoA, then the risks that go with it, then the register to explore freely
+    const nav = link(["home", "navIntro"]) + link(["craft", "navCraftShort"])
+      + `<a href="#/risks" data-view="risks"${cur(S.view === "risks")}>${esc(t("navRisks"))}</a>`
       + menu("explore-menu", t("navExplore"), ["sources", "controls"].includes(S.view), `<ul>${[["sources", "navSources"], ["controls", "navControls"]].map(sub).join("")}
           <li><a href="#/sources?mode=map"${cur(S.view === "sources" && S.mode === "map")}>${esc(t("navMap"))}</a></li></ul>`)
-      + `<a href="#/risks" data-view="risks"${cur(S.view === "risks")}>${esc(t("navRisks"))} <span class="badge sc-wip-badge">${esc(t("scWipShort"))}</span></a>`
       + link(["subscribe", "navSubscribe"])
       + menu("help-menu", t("navHelp"), ["guide", "articles", "method", "about"].includes(S.view), guideLinks(false))
-      + link(["contribute", "navContribute"]);
+      + link(["contribute", "navContributeShort"]);
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
     document.getElementById("header").innerHTML = `
       <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="#/home" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag-ua" role="img" aria-label="${esc(t("flagUa"))}"></span></a></div></div>
@@ -484,7 +485,7 @@
     tog.onclick = () => { const open = hdr.classList.toggle("nav-open"); tog.setAttribute("aria-expanded", open ? "true" : "false"); };
     themeButton();
     const pv = document.getElementById("preview");
-    if (pv) { pv.hidden = !CFG.preview; pv.innerHTML = CFG.preview ? `<span class="pv-long">${esc(t("previewBanner"))}</span><span class="pv-short">${esc(t("previewBannerShort"))}</span>` : ""; }
+    if (pv) { pv.hidden = !CFG.preview; pv.textContent = CFG.preview ? t("previewBannerShort") : ""; }
     const meta = D.meta ? fmt(t("dataVersion"), D.meta.version, D.meta.date) : "";
     const report = repo ? `<a id="report" href="${esc(repo)}/issues/new?template=report.yml" target="_blank" rel="noopener" title="${esc(t("reportHint"))}">${ICON_FLAG} ${esc(t("footerReport"))}</a>` : "";
     document.getElementById("footer").innerHTML = `<p>${esc(t("footer"))} ${esc(meta)}</p>
@@ -859,11 +860,11 @@
     app.innerHTML = `<article class="craft"><div class="craft-body">
       <nav class="craft-steps" aria-label="${esc(t("navCraft"))}"><p class="craft-label">${esc(t("navCraft"))}</p>
         <ol>${CRAFT_STEPS.map((k, i) => `${CRAFT_GROUP[k] ? `<li class="craft-group" role="presentation">${esc(t("cg_" + CRAFT_GROUP[k]))}</li>` : ""}<li${i + 1 === n ? ' class="current"' : ""}><a href="${craftHref(i + 1)}"${i + 1 === n ? ' aria-current="step"' : ""}><span class="craft-num">${i + 1}</span><span>${esc(t("cs_" + k))}</span></a></li>`).join("")}</ol>
-        <p class="craft-note">${esc(t("craftNote"))}</p>
+        ${n === 1 || n === CRAFT_STEPS.length ? `<p class="craft-note">${esc(t("craftNote"))}</p>` : ""}
         <p class="craft-reset"><button type="button" class="link-btn" id="craft-reset">${esc(t("craftReset"))}</button></p></nav>
       <div class="craft-main">
         <p class="kicker">${esc(fmt(t("craftStepOf"), n, CRAFT_STEPS.length))}</p>
-        ${n > 1 ? pager("top") : ""}
+        ${n > 1 && n < CRAFT_STEPS.length ? pager("top") : ""}
         <div class="prose craft-guide" id="craft-guide"><h1>${esc(t("cs_" + step))}</h1></div>
         <details class="craft-why" id="craft-why" hidden${craftWhyOpen ? " open" : ""}><summary>${esc(t("craftWhy"))}</summary><div class="prose" id="craft-why-body"></div></details>
         <section class="craft-answer" id="craft-answer" aria-live="polite"></section>
@@ -885,8 +886,12 @@
     if (S.sectors.length && !["about", "profile"].includes(step)) {
       // steps 3-6: the profile in one line (a side-pick pill or a shared link skips step 2), and the bare-parent notice
       const note = parentNoteHtml();
-      box.insertAdjacentHTML("afterbegin", `<div class="craft-card craft-profile-line"><p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref(2)}">${esc(t("craftAdjust"))}</a>
-        <label class="remember"><input type="checkbox" id="remember"${rememberedProfile() ? " checked" : ""}> ${esc(t("craftRemember"))}</label></p>${note}</div>`);
+      const line = `<p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref(2)}">${esc(t("craftAdjust"))}</a>
+        <label class="remember"><input type="checkbox" id="remember"${rememberedProfile() ? " checked" : ""}> ${esc(t("craftRemember"))}</label></p>${note}`;
+      // step 6 has one strip for the profile and the status of the data; steps 3-5 get the profile as its own card
+      const strip = box.querySelector("#strip-profile");
+      if (strip) { strip.innerHTML = line; strip.classList.add("craft-profile-line"); }
+      else box.insertAdjacentHTML("afterbegin", `<div class="craft-card craft-profile-line">${line}</div>`);
       const rem = box.querySelector("#remember");
       rem.onchange = () => { if (rem.checked) saveProfile(); else store.set(PROFILE_KEY, ""); };
       if (rem.checked) saveProfile(); // the profile changed on an earlier step: keep the remembered one current
@@ -902,7 +907,9 @@
     const lead = h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : null;
     g.innerHTML = "";
     if (h1) g.appendChild(h1);
-    if (lead) g.appendChild(lead);
+    // step 6: the answer comes first; its introduction waits behind «Навіщо це» with the rest
+    if (lead && step !== "soa") g.appendChild(lead);
+    else if (lead) document.getElementById("craft-why-body").appendChild(lead);
     const body = document.getElementById("craft-why-body");
     while (tmp.firstChild) body.appendChild(tmp.firstChild);
     why.hidden = !body.textContent.trim();
@@ -1124,10 +1131,9 @@
     const orgName = fwLabel(fw), orgDoc = t(S.fw === "csf-2.0" ? "levelProfile" : "levelSoa");
     const sysName = "NIST SP 800-53 Rev. 5", sysDoc = base ? L(base, "label") : t("levelSysDoc");
     if (!sys) craftTab = "org";
-    box.innerHTML = `<div class="craft-card">${answerHead("craftYourAnswer")}
-        <p>${esc(t(sys ? "levelLeadBoth" : "levelLeadOrg"))}</p>
-        ${ai ? `<p class="warn-text">${esc(fmt(t("ctlUnreviewed"), ai, rows.flatMap((r) => r.ds).length))}</p>` : ""}
-        ${groundsNote(rows.flatMap((r) => r.ds))}
+    box.innerHTML = `<div class="craft-card craft-strip"><div id="strip-profile"></div>
+        ${sys ? `<p class="hint">${esc(t("levelLeadBoth"))}</p>` : ""}
+        ${ai || rows.some((r) => r.ds.some((m) => groundsOf(m))) ? dataStatus(rows.flatMap((r) => r.ds)) : ""}
         ${noCategory() ? `<p class="craft-notice">${esc(t("craftNoCategory"))}</p>` : ""}
         ${byLaw ? "" : `<p class="craft-notice">${esc(fmt(t("soaNoLaw"), fwLabel(fw)))}${otherN ? ` <button type="button" class="link-btn" id="soa-switch">${esc(fmt(t("soaSwitch"), fwLabel(fwRow(otherFw)), otherN))}</button>` : ""}</p>`}
         <p class="craft-links"><a href="${craftHref(4)}">${esc(t("craftChangeFw"))}</a><a href="#soa-xlsx" class="skip-dl" id="skip-dl">${esc(t("craftSkipDl"))}</a></p></div>
@@ -1252,7 +1258,7 @@
       : `<input type="checkbox" data-pick="${esc(r.c.id)}"${on ? " checked" : ""} aria-label="${esc(fmt(t("soaPickLabel"), r.c.id))}">`;
     const acts = uniq(r.ds.map((m) => D.provById[m.provision_id].source_id));
     const note = r.kind === "standard" ? `<span class="ctl-acts soa-std">${esc(t("soaStandard"))}</span>`
-      : `<span class="ctl-acts">${esc(acts.map((id) => shortRef(D.sourceById[id])).join(" · "))}</span>`;
+      : actsInline(acts);
     const mark = (r.kind === "recommended" ? `<span class="badge">${esc(t("soaRecommended"))}</span>` : "")
       + uniq(r.ds.map(groundsOf).filter(Boolean)).map(groundsBadge).join("");
     const head = `<span class="ctl-id">${esc(r.c.id)}</span><span class="ctl-name">${esc(controlName(S.fw, r.c))}</span>${note}<span class="soa-mark">${mark}</span>`;
@@ -1642,7 +1648,29 @@
     const parts = Object.keys(n).sort().map((g) => `${groundsLabel(g)}: ${n[g]}`);
     return parts.length ? `<p class="hint grounds-note">${esc(fmt(t("groundsCount"), parts.join(", ")))}</p>` : "";
   }
-  const shortRef = (src) => sourceRef(src); // one name for an act everywhere
+  // A list names an act by kind and number («НБУ 95/2017», «Закон 2297-VI»); the full name and date are in the
+  // tooltip and on the act's own card. Kinds without a number (standards, EU acts, agreements) keep their short name.
+  const SHORT_KIND = { law: "kLaw", presidential_decree: "kDecree", cmu_resolution: "kCmu", cmu_order: "kCmu", nbu_resolution: "kNbu",
+    ssscip_order: "kSsscip", sbu_order: "kSbu", moj_order: "kMoj", ombudsman_order: "kOmbudsman", nccc_decision: "kNccc", ua_bill: "kBill" };
+  const YEAR_KINDS = new Set(["cmu_resolution", "cmu_order", "nbu_resolution", "ssscip_order", "sbu_order", "nccc_decision"]);
+  function shortRef(src) {
+    if (!src) return "";
+    const k = SHORT_KIND[src.type];
+    if (k && src.number) {
+      const yr = YEAR_KINDS.has(src.type) && src.adopted && !/\/\d{4}$/.test(src.number) ? `/${src.adopted.slice(0, 4)}` : "";
+      return `${t(k)} ${src.number}${yr}`;
+    }
+    const ref = rawRef(src);
+    const acr = ref.match(/^([A-Z][A-Za-z0-9 .-]{1,24}) \(/); // «DORA (Regulation (EU) 2022/2554)» → «DORA»
+    return acr ? acr[1] : niceRef(ref);
+  }
+  const actsInline = (ids) => `<span class="ctl-acts" title="${esc(ids.map((id) => sourceRef(D.sourceById[id])).join("\n"))}">${esc(ids.map((id) => shortRef(D.sourceById[id])).join(" · "))}</span>`;
+  // One quiet line instead of the warnings: how much a person has checked, how much rests on an interpretation
+  function dataStatus(ms) {
+    const checked = ms.filter((m) => m.review_status === "reviewed").length;
+    const interp = ms.filter((m) => groundsOf(m)).length;
+    return `<p class="data-status">${esc(fmt(t("dsLine"), checked, ms.length))}${interp ? ` · ${esc(fmt(t("dsInterp"), interp))}` : ""} · <a href="#/about#${esc(t("dsAnchor"))}">${esc(t("dsWhat"))}</a></p>`;
+  }
 
   function renderControls() {
     if (S.fw === SYSTEM_FW) return renderSystem();
@@ -1751,7 +1779,7 @@
 
     head.innerHTML = `<div class="ctl-title"><div>
         ${S.view === "guide" ? "" : `<h1>${esc(t("navControls"))}</h1>`}
-        <p class="ctl-summary">${esc(fmt(t(withLaw < withDrivers ? "ctlSummaryRec" : "ctlSummary"), withDrivers, leafCount, provSet.size, srcSet.size, withLaw))}${unreviewed ? ` <span class="warn-text">${esc(fmt(t("ctlUnreviewed"), unreviewed, shown.length))}</span>` : ""}</p>${groundsNote(shown)}</div>
+        <p class="ctl-summary">${esc(fmt(t(withLaw < withDrivers ? "ctlSummaryRec" : "ctlSummary"), withDrivers, leafCount, provSet.size, srcSet.size, withLaw))}</p>${unreviewed || shown.some((m) => groundsOf(m)) ? dataStatus(shown) : ""}</div>
       <p class="ctl-build"><a class="btn btn-primary" href="#/craft?step=${S.sectors.length ? 6 : 1}${S.sectors.length ? `&s=${sParam()}` : ""}&fw=${encodeURIComponent(S.fw)}">${esc(t(S.fw === "csf-2.0" ? "ctlBuildProfile" : "ctlBuildSoa"))} →</a>
         <span class="hint">${esc(t("ctlBuildHint"))}</span></p></div>`;
 
@@ -1884,7 +1912,7 @@
       <button type="button" class="ctl-head" data-row="${esc(key)}" aria-expanded="${String(!!open)}"${ds.length ? "" : " disabled"}>
         <span class="ctl-id">${esc(c.id)}</span>
         <span class="ctl-name">${esc(controlName(S.fw, c))}</span>
-        <span class="ctl-acts">${ds.length ? esc(acts.map((id) => shortRef(D.sourceById[id])).join(" · ")) : esc(t("noDrivers"))}</span>
+        ${ds.length ? actsInline(acts) : `<span class="ctl-acts">${esc(t("noDrivers"))}</span>`}
         <span class="ctl-fit">${fits.map((r) => glyph(r)).join("")}</span>
         <span class="chev" aria-hidden="true"></span></button>
       ${open ? `<div class="ctl-body">${driversBody(c.id, ds)}</div>` : ""}</div>`;
@@ -3676,7 +3704,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     if (!groups.size) return "";
     const link = (r) => {
       const tip = [r.rel.basis_uk, r.rel.confidence === "medium" ? t("confMedium") : ""].filter(Boolean).join(". ");
-      return `<a href="#src-${esc(r.id)}" data-jump="${esc(r.id)}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(sourceRef(D.sourceById[r.id]) || r.id)}</a>${esc(pendingMark(r.id))}${r.rel.confidence === "medium" ? `<sup class="conf" title="${esc(t("confMedium"))}">?</sup>` : ""}`;
+      return `<a href="#src-${esc(r.id)}" data-jump="${esc(r.id)}" title="${esc([sourceRef(D.sourceById[r.id]), tip].filter(Boolean).join(". "))}">${esc(shortRef(D.sourceById[r.id]) || r.id)}</a>${esc(pendingMark(r.id))}${r.rel.confidence === "medium" ? `<sup class="conf" title="${esc(t("confMedium"))}">?</sup>` : ""}`;
     };
     return `<ul class="chain">${[...groups].map(([label, rs]) => `<li><span class="muted" title="${esc(rs[0].rel.relation === "adopts" ? "eli-dl:adopts" : "eli:" + rs[0].rel.relation)}">${esc(label)}:</span> ${rs.map(link).join("; ")}</li>`).join("")}</ul>`;
   }
@@ -3708,7 +3736,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
         ${sourceTabs()}
         ${S.scope === "reference" ? `<p class="notice">${esc(t("refNote"))}</p>` : ""}
         ${S.mode === "map" ? `<p class="lead-sm">${esc(t("mapIntro"))}</p>` : `<p class="summary">${esc(fmt(t("srcSummary"), rows.length, total))}</p>`}
-        ${D.unverifiedAppl && S.mode === "list" ? `<p class="hint">${esc(t("srcUnverified"))}</p>` : ""}
+        ${D.unverifiedAppl && S.mode === "list" ? `<p class="data-status">${esc(t("srcUnverified"))}</p>` : ""}
         ${S.mode === "list" ? `<div class="exports"><button type="button" class="btn btn-primary" id="s-csv">${esc(t("srcDownload"))}</button><button type="button" class="btn" id="s-xlsx">${esc(t("srcDownloadX"))}</button></div>` : S.mode === "chains" ? `<p class="lead-sm">${esc(t("chainsIntro"))} <a href="#/method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>` : ""}
       </div>`;
     if (S.mode === "map") { main.innerHTML = head + mapHtml(); bindMap(main); bindSourceTabs(main); return; }
@@ -3899,7 +3927,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
         comment, s.eli ? `<p>${eliLine(s)}</p>` : "",
       ].join("");
       return `<tr id="src-${esc(s.id)}">
-        <th scope="row" class="src"><span class="src-type">${esc(typeLabel(s.type))}<span class="src-no">${esc(t("regNo"))} ${esc(s.register_no)}</span></span>
+        <th scope="row" class="src"><span class="src-type">${esc(typeLabel(s.type))}</span>
           <span class="src-ref">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(sourceRef(s))}</a>` : esc(sourceRef(s))}</span>
           ${title !== sourceRef(s) ? `<span class="src-title"${isFallback(s, "title") ? ' lang="uk"' : ""}>${esc(title)}</span>` : ""}</th>
         <td data-label="${esc(t("srcColStatus"))}">${sourceBadges(s)}${n ? `<p class="muted small">${esc(fmt(t("provisionsCount"), n))}</p>
