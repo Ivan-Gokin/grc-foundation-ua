@@ -249,15 +249,15 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-263-2022": {
   "data": "data-2026.12.03",
   "date": "2026-12-03",
-  "fingerprint": "db0c52f39180bd73a420374d7d609d6b5162109ced11e9fb14945fb93d519ac3",
+  "fingerprint": "9568d1bd70605bb152a0c49be6f50fdf18d0f3b7b6f8d89947bd18f293f916c0",
   "items": {
    "p1-1-2": "40345659e7 абз. другий п. 1-1",
    "p1-1-3": "335e5ffd5d абз. третій п. 1-1",
-   "p4": "ee6dbf0c13 п. 4"
+   "p4": "573703e9d4 п. 4"
   },
-  "note_en": "Changes in version 2026120303 (data data-2026.12.03), mappings of provisions: 2 changed (абз. третій п. 1-1; п. 4).",
-  "note_uk": "Зміни у версії 2026120303 (дані data-2026.12.03), зіставлення положень: змінено 2 (абз. третій п. 1-1; п. 4).",
-  "version": 2026120303
+  "note_en": "Changes in version 2026120304 (data data-2026.12.03), mappings of provisions: 1 changed (п. 4).",
+  "note_uk": "Зміни у версії 2026120304 (дані data-2026.12.03), зіставлення положень: змінено 1 (п. 4).",
+  "version": 2026120304
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-311-2023": {
   "data": "data-2026.11.19",
@@ -739,18 +739,18 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-2657-xii": {
   "data": "data-2026.12.03",
   "date": "2026-12-03",
-  "fingerprint": "0ea7a796d9c4fd73647785ec6fed4a821061004aa9b1c602b5291deba164ea17",
+  "fingerprint": "a1a8f2c38e81c4f0625fdf8feff48303c2d76074e8ec7239d6878ce7bf02fe39",
   "items": {
-   "a11-p2": "033d6b11f0 ст. 11 ч. 1, ч. 2 абз. перший",
+   "a11-p2": "c6161b3133 ст. 11 ч. 1, ч. 2 абз. перший",
    "a11-p2-2": "ef180b1b36 ст. 11 ч. 2 абз. другий",
-   "a19-1": "d486d4be82 ст. 10; ст. 19-1 ч. 1–3",
+   "a19-1": "0fa5ed417e ст. 10; ст. 19-1 ч. 1–3",
    "a21-p2": "25cab0f592 ст. 21 ч. 2",
    "a21-p4": "b7ef5cb300 ст. 21 ч. 4; ст. 13 ч. 3; ст. 14 ч. 2",
    "a7-p3": "5773d69159 ст. 7 ч. 3"
   },
-  "note_en": "Changes in version 2026120303 (data data-2026.12.03), mappings of provisions: 2 changed (ст. 10; ст. 19-1 ч. 1–3; ст. 21 ч. 2).",
-  "note_uk": "Зміни у версії 2026120303 (дані data-2026.12.03), зіставлення положень: змінено 2 (ст. 10; ст. 19-1 ч. 1–3; ст. 21 ч. 2).",
-  "version": 2026120303
+  "note_en": "Changes in version 2026120304 (data data-2026.12.03), mappings of provisions: 2 changed (ст. 11 ч. 1, ч. 2 абз. перший; ст. 10; ст. 19-1 ч. 1–3).",
+  "note_uk": "Зміни у версії 2026120304 (дані data-2026.12.03), зіставлення положень: змінено 2 (ст. 11 ч. 1, ч. 2 абз. перший; ст. 10; ст. 19-1 ч. 1–3).",
+  "version": 2026120304
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-2939-vi": {
   "data": "data-2026.11.19",
@@ -820,22 +820,22 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-851-iv": {
   "data": "data-2026.12.03",
   "date": "2026-12-03",
-  "fingerprint": "ceae8cdb1f4c26b08c329d0d4c676b4299f3dcff8328781e3ad37f4c84294eda",
+  "fingerprint": "6133e8bcbc5d43b2f667285042c58598908d5b8e2d8ed99c42e8c2bd05388713",
   "items": {
    "a11": "eb1ab4bfd0 ст. 9 ч. 1; ст. 11 ч. 1–3",
    "a12": "88ad2c7f0f ст. 12",
    "a13-p1": "98c2b0d81f ст. 13 ч. 1, 2",
-   "a13-p3": "64bb0ef7c6 ст. 13 ч. 3",
+   "a13-p3": "1d1fe81eb1 ст. 13 ч. 3",
    "a13-p4": "ad61f13c3b ст. 13 ч. 4, 5",
-   "a15-p1": "d7a8e08ace ст. 15 ч. 1",
-   "a15-p2": "d3932ba243 ст. 15 ч. 2",
+   "a15-p1": "3e72a42e6a ст. 15 ч. 1",
+   "a15-p2": "b77b8acf89 ст. 15 ч. 2",
    "a6": "f3b680dbb1 ст. 6 ч. 1–5",
-   "a7": "fe813b46b6 ст. 7",
-   "a9": "62b9ed566d ст. 9"
+   "a7": "47f63a1f04 ст. 7",
+   "a9": "02413c8026 ст. 9"
   },
-  "note_en": "Changes in version 2026120303 (data data-2026.12.03), mappings of provisions: 5 changed (ст. 6 ч. 1–5; ст. 7; ст. 12; ст. 13 ч. 1, 2; ст. 13 ч. 3).",
-  "note_uk": "Зміни у версії 2026120303 (дані data-2026.12.03), зіставлення положень: змінено 5 (ст. 6 ч. 1–5; ст. 7; ст. 12; ст. 13 ч. 1, 2; ст. 13 ч. 3).",
-  "version": 2026120303
+  "note_en": "Changes in version 2026120304 (data data-2026.12.03), mappings of provisions: 5 changed (ст. 7; ст. 9; ст. 13 ч. 3; ст. 15 ч. 1; ст. 15 ч. 2).",
+  "note_uk": "Зміни у версії 2026120304 (дані data-2026.12.03), зіставлення положень: змінено 5 (ст. 7; ст. 9; ст. 13 ч. 3; ст. 15 ч. 1; ст. 15 ч. 2).",
+  "version": 2026120304
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-moj-1000-2015": {
   "data": "data-2026.11.19",
