@@ -41,9 +41,13 @@ import scenarios as sclib  # noqa: E402
 
 DATA = ROOT / "data"
 HISTORY = DATA / "quality_history.csv"
-HISTORY_FIELDS = ["version", "date", "acts_in_scope", "acts_mapped", "acts_with_text", "mappings", "mappings_human",
+HISTORY_FIELDS = ["version", "date", "beta_scope", "beta_done", "acts_in_scope", "acts_mapped", "acts_with_text", "mappings", "mappings_human",
                   "acts_ai_reviewed", "acts_converged", "rows_interpretation", "acts_edition_current", "owner_open", "scenarios",
                   "scenarios_complete", "scenarios_2026"]
+# Owner's decision of 2026-12-03: these kinds of acts are optional for the beta (НД ТЗІ: several transpose NIST
+# documents; NATO policies: nice to have; DSTU: transposed ISO standards). They stay in the register and may be
+# mapped, but the beta target counts the other acts.
+BETA_OPTIONAL_TYPES = {"nd_tzi", "nato_policy", "dstu"}
 DATE_RE = re.compile(r"(\d\d)\.(\d\d)\.(\d{4})")
 
 
@@ -118,6 +122,9 @@ def compute():
         last[r["source_id"]] = r  # the latest review of the act decides whether it converged
     acts_ai = [s for s in mapped + only_prov if s["id"] in ai_rev]
     converged = [s for s in acts_ai if last[s["id"]].get("converged") == "yes"]
+    beta = [s for s in open_acts if s["type"] not in BETA_OPTIONAL_TYPES]
+    beta_ids = {s["id"] for s in beta}
+    beta_done = [s for s in converged if s["id"] in beta_ids]
     pending = sorted(s["id"] for s in acts_ai if last[s["id"]].get("converged") != "yes")
     # a mapping rests on what its own decisions say, else on its provision's (as build.py's grounds_uk)
     prov_grounds = {p["id"]: p.get("grounds") or "" for p in provisions}
@@ -154,6 +161,9 @@ def compute():
         "review": {"mappings_ai": len(mappings) - len(human), "mappings_human": len(human),
                    "acts_ai_reviewed": len(acts_ai), "acts_ai_reviewable": len(mapped) + len(only_prov),
                    "acts_converged": len(converged), "acts_pending_confirmation": pending,
+                   "beta_scope": len(beta), "beta_done": len(beta_done),
+                   "beta_todo": len([s for s in beta if s["id"] not in with_prov]),
+                   "beta_optional": sorted(BETA_OPTIONAL_TYPES),
                    "ai_reviews": sorted({x for v in ai_rev.values() for x in v})},
         "grounds": {"text": len(mappings) - sum(grounds.values()), **grounds},
         "freshness": {k: len(v) for k, v in fresh.items()},
@@ -169,7 +179,7 @@ def compute():
 
 def history_row(q):
     c, r, sc = q["coverage"], q["review"], q["scenarios"]
-    return {"version": q["version"], "date": q["date"], "acts_in_scope": c["acts_in_scope"], "acts_mapped": c["acts_mapped"],
+    return {"version": q["version"], "date": q["date"], "beta_scope": r["beta_scope"], "beta_done": r["beta_done"], "acts_in_scope": c["acts_in_scope"], "acts_mapped": c["acts_mapped"],
             "acts_with_text": c["acts_with_text"], "mappings": c["mappings"], "mappings_human": r["mappings_human"],
             "acts_ai_reviewed": r["acts_ai_reviewed"], "acts_converged": r["acts_converged"], "rows_interpretation": sum(v for k, v in q["grounds"].items() if k != "text"),
             "acts_edition_current": q["freshness"]["same"], "owner_open": q["owner"]["open"], "scenarios": sc["total"],
@@ -198,7 +208,8 @@ def main():
           f"restricted, not mapped publicly: {c['acts_restricted']}")
     print(f"  acts with text in corpus {pct(c['acts_with_text'], c['acts_in_scope'])}")
     print(f"  AI hostile review        {pct(r['acts_ai_reviewed'], r['acts_ai_reviewable'])} of mapped acts ({', '.join(r['ai_reviews'])})")
-    print(f"  beta target: mapped and reviewed by AI to no major comment  {pct(r['acts_converged'], c['acts_in_scope'])}; "
+    print(f"  beta target (НД ТЗІ, NATO, DSTU optional): {pct(r['beta_done'], r['beta_scope'])}; not mapped yet: {r['beta_todo']}")
+    print(f"  all acts: mapped and reviewed by AI to no major comment  {pct(r['acts_converged'], c['acts_in_scope'])}; "
           f"awaiting a confirmation round: {', '.join(r['acts_pending_confirmation']) or 'none'}")
     print(f"  checked by a person      {pct(r['mappings_human'], c['mappings'])} mappings")
     print(f"  on an interpretation     {pct(sum(v for k, v in q['grounds'].items() if k != 'text'), c['mappings'])} rows {q['grounds']}")
