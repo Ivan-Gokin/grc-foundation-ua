@@ -1995,3 +1995,5 @@ b, strong { font-weight: 600; }
 .craft-answer .rk-country { max-width: 22rem; margin: 12px 0 4px; }
 .data-status .link-btn { font-size: inherit; }
 .scenarios > .data-status { margin: -4px 0 16px; }
+/* the menu in the header: the heading font in capitals, like the headings; the dropdown items stay in the text font */
+.nav > a, .nav-menu > summary { font-family: var(--display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .06em; font-size: var(--fs-ui); font-weight: 600; }
