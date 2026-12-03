@@ -8,7 +8,7 @@ Read completely:
 - the edit-operation format: [OPSPEC] (the module docstring at the top)
 - the control catalogue: [CONTROLS]
 
-Step 1. Discard any comment whose "quote" cannot be found verbatim in [SEGFILE] (check with grep; minor whitespace differences are fine). Merge duplicates across reviewers into one item.
+Step 1. Discard any comment whose "quote" cannot be found verbatim in [SEGFILE] (check with grep; minor whitespace differences are fine). A comment about something missing (a duty of the act with no row, a missing link or condition) may quote the act's text instead: check that quote in the library file it names, and discard it if it is not there. Merge duplicates across reviewers into one item.
 
 Step 2. Rule every MAJOR comment (and every MINOR that is trivial and unambiguous to fix):
 - VALID: meets the cited criterion; the quote is real.

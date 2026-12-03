@@ -34,7 +34,7 @@ REVIEWS = ROOT / "reviews"
 FIELDS = ["provision_id", "framework", "control", "verdict", "proposed_control", "comment",
           "reviewer", "credit", "data_version", "outcome", "note"]
 REQUIRED = ["provision_id", "framework", "control", "verdict", "reviewer", "data_version"]
-VERDICTS = {"correct", "wrong", "unsure"}
+VERDICTS = {"correct", "wrong", "unsure", "missing"}  # missing: the provision lacks a control or a condition
 # outcome is set by the maintainer: accepted, rejected or superseded:<decision id>
 OUTCOME = re.compile(r"^(|accepted|rejected|superseded:[A-Z][A-Za-z0-9-]*)$")  # decision ids as in data/decisions.csv
 VERSION = re.compile(r"^data-(\d{4})\.(\d{2})\.(\d{2})$")
@@ -132,6 +132,8 @@ def load_reviews(files, ds, author=None):
                 errors.append(f"{where}: a «wrong» verdict needs a proposed control or a comment")
             if r["verdict"] == "unsure" and not r["comment"]:
                 errors.append(f"{where}: an «unsure» verdict needs a comment")
+            if r["verdict"] == "missing" and not r["comment"]:
+                errors.append(f"{where}: a «missing» verdict needs a comment: what is missing, citing the act's paragraph")
             if r["reviewer"] and not LOGIN.match(r["reviewer"]):
                 errors.append(f"{where}: reviewer «{r['reviewer']}» is not a GitHub login")
             if author and r["reviewer"].lower() != author.lower():
@@ -183,6 +185,8 @@ def read_log(directory=REVIEWS):
 
 def classify(verdicts, link):
     """verdicts: the latest open verdict of each reviewer on one link."""
+    if any(v["verdict"] == "missing" for v in verdicts):
+        return "needs_ruling"  # a proposal to add a control or a condition: the link it names may not exist yet
     if link is None:
         return "orphaned"
     current = [v for v in verdicts if not v["_stale"]]

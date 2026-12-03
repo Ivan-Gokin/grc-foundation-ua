@@ -206,6 +206,7 @@
     if (S.view === "review") {
       S.rstep = ["pick", "run", "sign"].includes(p.get("step")) ? p.get("step") : "pick";
       S.ract = p.get("act") || ""; // applied once the data is loaded (renderReview)
+      S.rarea = p.get("area") || ""; // a link from «Як долучитися»: start in this area, at its least-reviewed act
       if (ORG_FWS.includes(p.get("fw"))) RV.fw = p.get("fw");
     }
     if (S.view === "inbox") S.ibTab = p.get("tab") === "owner" ? "owner" : "reviews";
@@ -2069,6 +2070,7 @@
   if (RV.consent === undefined) RV.consent = true;
   const saveRV = () => store.set("grc-review", JSON.stringify(RV));
   const markedKeys = () => RV.keys.filter((k) => RV.v[k] && RV.v[k].v);
+  const missingKeys = () => RV.keys.filter((k) => RV.v[k] && ((RV.v[k].mc || "").trim() || (RV.v[k].m || "").trim()));
 
   // Acts of each area (the roadmap's milestones) with mappings in a framework, and the batch to review: links no person
   // has reviewed yet, those with the fewest verdicts first, without the ones this reviewer already judged
@@ -2101,6 +2103,8 @@
       saveRV();
     }
     S.ract = "";
+    if (S.rarea && milestoneStats().some((x) => x.id === S.rarea)) { RV.area = S.rarea; RV.act = ""; saveRV(); }
+    S.rarea = "";
     const step = S.rstep || "pick";
     app.innerHTML = `<article class="page review">${step === "run" ? reviewRunHtml() : step === "sign" ? reviewSignHtml() : reviewPickHtml()}</article>`;
     if (step === "run") bindReviewRun(); else if (step === "sign") bindReviewSign(); else bindReviewPick();
@@ -2113,7 +2117,9 @@
     const areas = milestoneStats().filter((x) => x.ms.length);
     if (!areas.some((x) => x.id === RV.area)) RV.area = areas.length ? areas[0].id : "";
     const acts = reviewActs(RV.area, RV.fw);
-    if (!acts.some((x) => x.src.id === RV.act)) RV.act = acts.length ? acts[0].src.id : "";
+    // none chosen yet: the act with the smallest share of reviewed links, so a first review helps most
+    const leastReviewed = () => acts.slice().sort((a, b) => a.checked / a.links.length - b.checked / b.links.length || b.links.length - a.links.length)[0];
+    if (!acts.some((x) => x.src.id === RV.act)) RV.act = acts.length ? leastReviewed().src.id : "";
     const cur = acts.find((x) => x.src.id === RV.act);
     const batch = RV.act ? batchFor(RV.act, RV.fw, RV.n) : [];
     const inProgress = markedKeys().length;
@@ -2192,7 +2198,10 @@
     return `<article class="rv-card${v.v ? " rv-is-" + v.v : ""}" data-card="${esc(k)}">
       ${linkSides(m, { ext: `<p class="hint">${esc(m.provision_id)} · <a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${statusBadge(m)}</p>` })}
       <div class="rv-verdicts" role="group" aria-label="${esc(t("rvVerdicts"))}">${btn("correct")}${btn("wrong")}${btn("unsure")}</div>
-      ${fields}</article>`;
+      ${fields}
+      <details class="rv-missing"${v.mc || v.m ? " open" : ""}><summary>${esc(t("rvMissingQ"))}</summary>
+        <div class="rv-fields"><label>${esc(t("rvMissingCtl"))}<input type="text" list="rv-ctls" data-k="${esc(k)}" data-f="m" value="${esc(v.m || "")}" autocomplete="off"></label>
+        <label>${esc(t("rvMissingWhat"))}<textarea rows="2" data-k="${esc(k)}" data-f="mc">${esc(v.mc || "")}</textarea></label></div></details></article>`;
   }
   function reviewRunHtml() {
     if (!RV.keys.length) return `${reviewCrumbs(t("rvRunCrumb"))}<h1>${esc(t("rvTitle"))}</h1><p class="notice">${esc(t("rvEmpty"))} <a href="${reviewStep("pick")}">${esc(t("rvBack"))}</a></p>`;
@@ -2203,6 +2212,9 @@
     return `${reviewCrumbs(t("rvRunCrumb"))}
       <h1>${esc(fmt(t("rvRunH"), src ? sourceRef(src) : "", fwLabel(fwRow(fw))))}</h1>
       <p class="lead">${esc(t("rvRunHint"))}</p>
+      ${src ? `<section class="rv-box rv-read"><h2>${esc(t("rvReadH"))}</h2><p>${esc(t("rvReadLead"))}</p>
+        <p class="rv-links">${corpusTexts(src.id).length ? `<a href="${textHref(src.id)}" target="_blank" rel="noopener">${esc(t("corpusOpen"))}</a>` : ""}${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}</p>
+        <ul>${(t("rvReadList") || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
       ${src && CFG.discussions ? `<p class="hint">${discussLinks(src)}</p>` : ""}
       <div class="rv-bar" id="rv-bar">${rvProgress()}</div>
       <datalist id="rv-ctls">${ctls.map((c) => `<option value="${esc(c.id)}">${esc(controlName(fw, c))}</option>`).join("")}</datalist>
@@ -2243,7 +2255,9 @@
     const out = [];
     if (!LOGIN_RE.test((RV.login || "").trim())) out.push(t("rvNeedLogin"));
     const ms = markedKeys();
-    if (!ms.length) out.push(t("rvNeedVerdict"));
+    if (!ms.length && !missingKeys().length) out.push(t("rvNeedVerdict"));
+    const noWhy = missingKeys().filter((k) => !(RV.v[k].mc || "").trim()).length;
+    if (noWhy) out.push(fmt(t("rvNeedMissingWhy"), noWhy));
     const bad = ms.filter((k) => { const v = RV.v[k]; return (v.v === "wrong" && !(v.p || "").trim() && !(v.c || "").trim()) || (v.v === "unsure" && !(v.c || "").trim()); });
     if (bad.length) out.push(fmt(t("rvNeedWhy"), bad.length));
     return out;
@@ -2254,6 +2268,14 @@
     const rows = markedKeys().map((k) => {
       const [pid, fw, ctl] = k.split("|"), v = RV.v[k];
       return [pid, fw, ctl, v.v, v.v === "wrong" ? (v.p || "").trim() : "", (v.c || "").replace(/\s+/g, " ").trim(), (RV.login || "").trim(), credit, ver, "", ""];
+    });
+    // what a reviewer found missing: one row per provision and proposed control («—» when it is a condition, not a control)
+    const seenMissing = new Set();
+    missingKeys().forEach((k) => {
+      const [pid, fw] = k.split("|"), v = RV.v[k], ctl = (v.m || "").trim() || "—";
+      if (seenMissing.has(`${pid}|${fw}|${ctl}`)) return;
+      seenMissing.add(`${pid}|${fw}|${ctl}`);
+      rows.push([pid, fw, ctl, "missing", ctl === "—" ? "" : ctl, (v.mc || "").replace(/\s+/g, " ").trim(), (RV.login || "").trim(), credit, ver, "", ""]);
     });
     return [REVIEW_HEAD, ...rows].map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
   }
@@ -2290,7 +2312,7 @@
       <h1>${esc(t("rvSignH"))}</h1>
       <label class="rv-drop" id="rv-drop"><input type="file" id="rv-file" accept=".xlsx,.csv"><b>${esc(t("rvDrop"))}</b><span class="hint">${esc(t("rvDropNote"))}</span></label>
       <p class="hint" id="rv-file-msg" role="status">${RV.fileMsg ? esc(RV.fileMsg) : ""}</p>
-      ${RV.keys.length ? `<div class="rv-tiles">${tile(count("correct"), t("rvSumCorrect"), "ok")}${tile(count("wrong"), t("rvSumWrong"), "bad")}${tile(count("unsure"), t("rvSumUnsure"), "warn")}${tile(changed.length, t("rvSumChanged"), "violet")}${missing ? tile(missing, t("rvSumMissing"), "muted") : ""}</div>` : ""}
+      ${RV.keys.length ? `<div class="rv-tiles">${tile(count("correct"), t("rvSumCorrect"), "ok")}${tile(count("wrong"), t("rvSumWrong"), "bad")}${tile(count("unsure"), t("rvSumUnsure"), "warn")}${tile(changed.length, t("rvSumChanged"), "violet")}${missingKeys().length ? tile(missingKeys().length, t("rvSumLacking"), "bad") : ""}${missing ? tile(missing, t("rvSumMissing"), "muted") : ""}</div>` : ""}
       ${RV.unknown && RV.unknown.length ? `<p class="notice">${esc(fmt(t("rvSumUnknown"), RV.unknown.length))} <code>${esc(RV.unknown.slice(0, 5).join(", "))}</code></p>` : ""}
       ${attention.length ? `<h2>${esc(t("rvAttention"))}</h2><div class="table-wrap"><table class="rv-table"><tbody>${attention.map(row).join("")}</tbody></table></div>` : ""}
       ${RV.keys.length ? `<p><a href="${reviewStep("run")}">${esc(t("rvEdit"))}</a></p>` : ""}
@@ -2566,6 +2588,7 @@
   const saveIB = () => store.set("grc-inbox", JSON.stringify(IB));
   const verdictId = (r) => [r.file, r.provision_id, r.framework, r.control, (r.reviewer || "").toLowerCase()].join("|");
   function inboxState(vs, m) {
+    if (vs.some((v) => v.verdict === "missing")) return "needs_ruling"; // a proposal to add: its link may not exist yet
     if (!m) return "orphaned";
     const cur = vs.filter((v) => !v.stale);
     if (!cur.length) return "stale";
@@ -3533,7 +3556,9 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     const field = (id, label, input, hint) => `<div class="rv-field"><label for="scp-${id}">${esc(label)}</label>${input}${hint ? `<span class="hint">${esc(hint)}</span>` : ""}</div>`;
     const text = (id, ph) => `<input id="scp-${id}" data-p="${id}" type="text" value="${esc(p[id] || "")}" placeholder="${esc(ph || "")}">`;
     const area = (id, ph, rows = 3) => `<textarea id="scp-${id}" data-p="${id}" rows="${rows}" placeholder="${esc(ph || "")}">${esc(p[id] || "")}</textarea>`;
+    const repoUrl = (CFG.repoUrl || "").replace(/\/$/, "");
     return `<p class="lead">${esc(t("scPrLead"))}</p>
+      ${repoUrl ? `<p class="notice">${esc(t("scPrQuick"))} <a href="${esc(repoUrl)}/issues/new?template=scenario-source.yml" target="_blank" rel="noopener">${esc(t("scPrQuickLink"))}</a></p>` : ""}
       <div class="sc-preview" aria-live="polite"><span class="muted">${esc(t("scPrPreview"))}</span><p class="sc-sentence">${esc(stmt)}</p></div>
       <div class="rv-layout"><section class="rv-box sc-form">
         <h2>${esc(t("scPrStmtH"))}</h2>
@@ -4279,7 +4304,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   // How to contribute: mappings checked by a person, by area (the roadmap's milestones)
   function reviewByArea() {
     const rows = milestoneStats().map(({ id, ms, rev }) => ms.length
-      ? meterHtml(t("ms_" + id), rev, ms.length, "teal")
+      ? `<a class="area-link" href="#/review?lang=${S.lang}&step=pick&area=${encodeURIComponent(id)}" title="${esc(fmt(t("areaReviewIt"), t("ms_" + id)))}">${meterHtml(t("ms_" + id), rev, ms.length, "teal")}<span class="area-go" aria-hidden="true">→</span></a>`
       : `<div class="dmeter"><span class="dmeter-label">${esc(t("ms_" + id))}</span><span class="dmeter-none">${esc(t("areaNotMapped"))}</span></div>`).join("");
     return `<h3 class="area-title">${esc(t("areaTitle"))}</h3><div class="area-meters">${rows}</div>`;
   }
