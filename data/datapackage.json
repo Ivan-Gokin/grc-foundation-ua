@@ -1090,6 +1090,35 @@
             "type": "string"
           },
           {
+            "name": "kind",
+            "type": "string",
+            "description": "control_catalog | attestation_criteria | maturity_model | baseline: what the framework is (a catalogue of controls or outcomes, criteria an auditor attests against, a maturity model, a baseline selected from a catalogue).",
+            "constraints": {
+              "enum": [
+                "control_catalog",
+                "attestation_criteria",
+                "maturity_model",
+                "baseline"
+              ]
+            }
+          },
+          {
+            "name": "license",
+            "type": "string",
+            "description": "full_text: the framework's text may be published (e.g. US government works); identifiers_only: only control identifiers and the project's own short labels (e.g. ISO, AICPA).",
+            "constraints": {
+              "enum": [
+                "full_text",
+                "identifiers_only"
+              ]
+            }
+          },
+          {
+            "name": "maintained_by",
+            "type": "string",
+            "description": "Who keeps this framework's catalogue and mappings current: project (ISO/IEC 27001 and NIST CSF are the project's own) or the contributor who added the package."
+          },
+          {
             "name": "controls_file",
             "type": "string"
           },

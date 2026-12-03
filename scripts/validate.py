@@ -43,6 +43,8 @@ ENUMS = {
     "yesno": {"yes", "no"},
     "decision_kind": {"assumption", "regulator", "practice"},
     "decision_status": {"", "decided", "proposed"},
+    "framework_kind": {"control_catalog", "attestation_criteria", "maturity_model", "baseline"},
+    "framework_license": {"full_text", "identifiers_only"},
     "jurisdiction_kind": {"state", "federation", "subnational", "union", "international", "international_organisation"},
 }
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*$")
@@ -180,6 +182,10 @@ def main():
     frameworks = unique("frameworks.csv", fw_rows)
     controls = {}
     for fw in fw_rows:
+        check_enum("frameworks.csv", fw, "kind", "framework_kind")
+        check_enum("frameworks.csv", fw, "license", "framework_license")
+        if not fw.get("maintained_by"):
+            err("frameworks.csv", fw, "maintained_by is required (project, or who added the package)")
         if fw["tier"] != "organisation":
             continue
         name = fw["controls_file"]
