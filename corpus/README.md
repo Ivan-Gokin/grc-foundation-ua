@@ -10,6 +10,7 @@
 - `ua/<група>/<id>[.<частина>].md` — тексти українських актів: заголовок YAML з тими самими полями, далі текст.
   Групи: `law` (закони), `president` (укази), `cmu` (постанови й розпорядження КМУ), `nbu` (НБУ), `ssscip` (накази Держспецзв'язку), `ndtzi` (НД ТЗІ), `other` (інші органи), `bills` (законопроєкти).
 - `intl/` — міжнародні договори України в офіційному українському тексті з zakon.rada.gov.ua.
+- `eu/` — акти ЄС і пропозиції Комісії англійською з EUR-Lex: текст, опублікований в Офіційному віснику (`.oj`, або без частини), а для актів зі змінами — ще й поточна зведена редакція (`.consolidated`). Автентичний лише текст Офіційного вісника; зведена редакція — довідкова.
 - Таблиця обліку для людей (`sources-ledger.xlsx`, у формі переліку власника) і `corpus-index.csv` генеруються під час збирання сайту і лежать у `_site/data/`. Редагуються лише `data/sources.csv` і `corpus/index.csv`.
 
 ## Що сюди можна класти
@@ -19,8 +20,9 @@
 | Що | Чи публікуємо текст | Чому |
 |---|---|---|
 | Закони, укази, постанови й розпорядження КМУ, постанови НБУ, накази органів, НД ТЗІ, офіційні переклади міжнародних договорів | так | офіційні документи законодавчого й адміністративного характеру та їх офіційні переклади не є об'єктами авторського права (ст. 434 Цивільного кодексу України). Джерело — zakon.rada.gov.ua (офіційний вебпортал парламенту), cip.gov.ua, bank.gov.ua |
-| Акти ЄС (EUR-Lex) | можна, ще не зібрано | повторне використання документів Комісії дозволено з посиланням на джерело (рішення Комісії 2011/833/EU); автентичний лише текст в Офіційному віснику ЄС |
+| Акти ЄС і пропозиції Комісії (EUR-Lex) | так | повторне використання дозволено з посиланням на джерело (рішення Комісії 2011/833/EU): джерело — `retrieved_from` в обліку; автентичний лише текст в Офіційному віснику ЄС |
 | Документи НАТО (навіть несекретні й опубліковані) | **ні, лише облік** | умов їх повторного поширення не знайдено; копії часто лежать на сайтах національних органів безпеки, а не на nato.int. Облік фіксує, звідки саме взято копію |
+| Законопроєкти | **ні, лише облік** | законопроєкт ще не є актом органу влади, тож виняток зі ст. 434 ЦК на нього не поширюється; облік веде на картку законопроєкту на itd.rada.gov.ua, без копії й хешу |
 | Стандарти: ДСТУ, ISO/IEC, ВСТ | **ні** | тексти стандартів продаються, навіть якщо копію можна знайти в мережі; ВСТ мають обмежений доступ |
 | Документи «ДСК», таємні, з обмеженим доступом (`text_access` ≠ `public`) | **ні** | — |
 
@@ -38,7 +40,7 @@
 | `retrieved_from` | звідки саме отримано файл, з якого витягнуто текст (друкована версія на zakon.rada, вкладення на cip.gov.ua, сайт національного органу для документів НАТО) |
 | `retrieved` | дата отримання, РРРР-ММ-ДД |
 | `edition` | редакція: для zakon.rada — «ред. ДД.ММ.РРРР, підстава — …» зі сторінки |
-| `sha256` | хеш оригінального файлу; оригінали в репозиторії не зберігаються, хеш дає змогу перевірити, що інша копія та сама |
+| `sha256` | хеш оригінального файлу; оригінали в репозиторії не зберігаються, хеш дає змогу перевірити, що інша копія та сама. Порожній лише в рядку «лише облік» без копії (законопроєкти) |
 | `format` | формат оригіналу: html, docx, pdf, doc, txt |
 | `text` | `published` — текст у корпусі; `metadata` — лише облік |
 | `note` | примітка: чому лише облік, розбіжність редакцій тощо |
@@ -59,7 +61,7 @@ python3 scripts/corpus.py add nato-c-m-2002-49-rev1 C-M2002-49.pdf --text metada
 python3 scripts/corpus.py check
 ```
 
-`add` витягує текст (сторінка друку zakon.rada — від назви органу до «Постійна адреса»; docx; pdf через `pdftotext`; doc через LibreOffice), сам знаходить редакцію на сторінці zakon.rada, рахує хеш і перезаписує рядок цього документа (і частини) в обліку. Нова редакція — новий коміт: історія git показує, що змінилося в тексті. Документ має бути в реєстрі до того, як його текст потрапить сюди.
+`add` витягує текст (сторінка друку zakon.rada — від назви органу до «Постійна адреса»; сторінка EUR-Lex; docx; pdf через `pdftotext`, а скан — з `--ocr` через tesseract з українською моделлю, і такий текст позначається в обліку як розпізнаний; doc через LibreOffice), сам знаходить редакцію на сторінці zakon.rada, рахує хеш і перезаписує рядок цього документа (і частини) в обліку. Нова редакція — новий коміт: історія git показує, що змінилося в тексті. Документ має бути в реєстрі до того, як його текст потрапить сюди.
 
 Сайти zakon.rada.gov.ua, cip.gov.ua і bank.gov.ua не віддають сторінки скриптам, тож файли зберігаються браузером, а потім передаються в `add`.
 
@@ -77,8 +79,8 @@ The texts of the register's documents that the mappings were made from, and a le
 - `ua/<group>/<id>[.<part>].md` holds the Ukrainian texts, with a YAML header carrying the ledger fields; `intl/` holds the official Ukrainian texts of international agreements.
 - The build writes a human-readable ledger, `_site/data/sources-ledger.xlsx` (laid out like the owner's list of acts, one sheet per document group), and `_site/data/corpus-index.csv`. Only `data/sources.csv` and `corpus/index.csv` are edited.
 
-**What may go in:** only texts that are public and may lawfully be republished, from official sources. Ukrainian laws, decrees, resolutions, NBU acts, orders, NDTZI and official translations of treaties are official documents and are not subject to copyright (Civil Code of Ukraine, Art. 434). EU acts may be reused with acknowledgement (Commission Decision 2011/833/EU) but are not collected yet. **NATO documents are ledger-only** (`text=metadata`): no reuse terms were found, and copies often come from national security authorities' sites rather than nato.int; the ledger records which. **Standards (DSTU, ISO/IEC, VST) and restricted documents never go in.** `scripts/corpus.py check` enforces this in CI.
+**What may go in:** only texts that are public and may lawfully be republished, from official sources. Ukrainian laws, decrees, resolutions, NBU acts, orders, NDTZI and official translations of treaties are official documents and are not subject to copyright (Civil Code of Ukraine, Art. 434). EU acts and Commission proposals (in English, from EUR-Lex: the Official Journal text and, for amended acts, the current consolidated version) may be reused with acknowledgement (Commission Decision 2011/833/EU); only the Official Journal text is authentic. **NATO documents are ledger-only** (`text=metadata`): no reuse terms were found, and copies often come from national security authorities' sites rather than nato.int; the ledger records which. **Standards (DSTU, ISO/IEC, VST) and restricted documents never go in.** Bills are ledger-only too, pointing to their card on itd.rada.gov.ua without a copy: a bill is not yet an act of a state body. `scripts/corpus.py check` enforces this in CI.
 
-**Adding a text:** `python3 scripts/corpus.py add <source_id> <file> --url <official URL> [--from <where the file came from>] [--part <part>] [--text metadata]`, then `check`. It extracts the text (zakon.rada print page, docx, pdf, doc), reads the edition from the zakon.rada page, hashes the original and replaces that document's row. A new edition is a new commit. The original files are not kept; their sha256 is.
+**Adding a text:** `python3 scripts/corpus.py add <source_id> <file> --url <official URL> [--from <where the file came from>] [--part <part>] [--text metadata] [--ocr]` (`--ocr` for a scanned PDF: tesseract with the Ukrainian model; the ledger marks the text as OCR), then `check`. It extracts the text (zakon.rada print page, docx, pdf, doc), reads the edition from the zakon.rada page, hashes the original and replaces that document's row. A new edition is a new commit. The original files are not kept; their sha256 is.
 
 **Another country** replaces `data/`, `mappings/` and `corpus/` and keeps `scripts/` and the site. The folder per document type, and which types are ledger-only or never get text, are set in `GROUP`, `METADATA_ONLY_TYPES` and `NO_TEXT_TYPES` in `scripts/corpus.py`.
