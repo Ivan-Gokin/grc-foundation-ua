@@ -100,7 +100,12 @@ A translation row has five fields:
 - **Two columns hold text without a language tag:** `provisions.notes` and `applicability.basis` are working notes. They move into translations when they are next edited in bulk.
 - **No court decisions or enforcement actions yet.** Their kinds already exist. The relations they need — `interprets`, `preempts`, `sets_floor_for`, `modelled_on` — and the binding scope of a decision (the parties, a district, a state, persuasive) come in v0.2. See the US stress test in `examples/us/`.
 - **The edition is text** (`checked_edition`). A structured edition (date, the act that changed it, URL, retrieval date, sha256) is already in the source ledger (`corpus/index.csv`) and joins the pack with the corpus adapters.
-- **OSCAL is not exported yet.** OSCAL is the planned additional export: catalog for frameworks, mapping collection (OSCAL 1.2) for `requirement_links`, profile for an SoA. The CISO Assistant libraries (`data/ciso-assistant/`) remain the main export.
+- **OSCAL covers catalogs and mappings, not SoAs yet.** The build writes an OSCAL 1.2.3 export to `_site/oscal/` (`scripts/oscal.py`), validated against the official schemas (`scripts/test_oscal.js`):
+  - the requirements as a catalog, in Ukrainian and English;
+  - each framework as a catalog, with ISO/IEC 27001 as identifiers and the project's own labels only;
+  - `requirement_links` as mapping collections, one mapping per act, using the IR 8477 relationships.
+
+  An SoA as an OSCAL profile comes later. The CISO Assistant libraries (`data/ciso-assistant/`) remain the main export.
 
 ## The 12 entities of the audit, and where they are
 

@@ -67,6 +67,11 @@ jobs:
       # (node scripts/test_soa.js --update): its diff shows what a data or schema change does to readers' SoAs
       - name: Golden SoA (assets/js/engine.js on the control profiles)
         run: node scripts/test_soa.js
+      # the OSCAL export against the official OSCAL JSON schemas (tools/oscal/schemas/)
+      - name: Validate the OSCAL export
+        run: |
+          npm install --no-save --no-package-lock --prefix /tmp/oscal-check ajv@8 ajv-formats@3
+          NODE_PATH=/tmp/oscal-check/node_modules node scripts/test_oscal.js
       - name: Test the CISO Assistant sync script against a stand-in instance
         run: python3 scripts/test_ciso_assistant_sync.py
       # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.

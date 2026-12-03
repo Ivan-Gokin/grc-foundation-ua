@@ -8,6 +8,7 @@ What it adds to the files kept in the repository (nothing generated is stored in
   data/grc-foundation-ua.xlsx              one readable workbook for people: register, chains and
                                            mappings with names and texts joined in
   data/sources-ledger.xlsx, corpus-index.csv  the source ledger: where each text in corpus/ came from
+  oscal/                                   OSCAL 1.2.3 catalogs and mapping collections (scripts/oscal.py) and a zip of them
   packs/                                   the jurisdiction packs (scripts/packs.py, docs/spec/pack-v0.md) and a zip of them
 
 ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:Work). Official ELIs
@@ -37,6 +38,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 import corpus
 import export_ciso_assistant
 import mapdata
+import oscal
 import packs
 import quality
 import reviews
@@ -512,6 +514,12 @@ def main():
         for f in sorted((OUT / "packs").rglob("*")):
             if f.is_file() and f.suffix != ".zip":
                 z.write(f, f.relative_to(OUT / "packs"))
+    # OSCAL 1.2.3: requirements as a catalog, frameworks as catalogs, mappings as mapping collections (scripts/oscal.py);
+    # an additional export, validated by scripts/test_oscal.js
+    oscal_files = oscal.export(OUT / "data", OUT / "oscal", meta.get("version", ""))
+    with zipfile.ZipFile(OUT / "oscal" / "kreslenyk-oscal.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in oscal_files:
+            z.write(OUT / "oscal" / f, f)
     print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
 
 
