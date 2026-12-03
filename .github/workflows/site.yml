@@ -63,6 +63,10 @@ jobs:
       # the site finds the paragraph each provision cites in the act's text (assets/js/locate.js)
       - name: Test the paragraph locator against corpus/
         run: node scripts/test_locate.js --min 95
+      # the SoA of fixed reader profiles must not change unless the pull request updates tests/golden/soa.json on purpose
+      # (node scripts/test_soa.js --update): its diff shows what a data or schema change does to readers' SoAs
+      - name: Golden SoA (assets/js/engine.js on the control profiles)
+        run: node scripts/test_soa.js
       - name: Test the CISO Assistant sync script against a stand-in instance
         run: python3 scripts/test_ciso_assistant_sync.py
       # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.

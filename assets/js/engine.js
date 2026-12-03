@@ -1,0 +1,137 @@
+/* Compliant ISMS Kreslenyk: who an act and its provisions apply to, and which controls they drive.
+ * Pure functions over the loaded data, with no DOM: the site (app.js) and the regression test
+ * (scripts/test_soa.js) run the same code. Browser: window.KrEngine; Node: require("./engine.js"). */
+(function (root) {
+  "use strict";
+
+  const listOf = (s) => (s || "").split(";").filter(Boolean);
+  // Owner's presumption AUTH-41: every public-sector body processes information for official use (restricted information),
+  // so it gets the rows for systems with restricted information without ticking it.
+  const PRESUMED = [["public-sector", "public-restricted"]];
+  const IN_EFFECT = (st) => st === "in_force";
+
+  // The indexes the engine needs, built from the tables as loaded (rows of objects). D is filled in place.
+  function indexCore(D, { sources, sectors, appl, provs, maps }) {
+    const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
+    D.sources = sources;
+    D.sourceById = by(sources);
+    D.sectors = sectors.sort((a, b) => +a.sort - +b.sort);
+    D.sectorById = by(sectors);
+    D.parents = {}; D.children = {};
+    sectors.forEach((x) => {
+      D.parents[x.id] = listOf(x.parent);
+      D.parents[x.id].forEach((pid) => (D.children[pid] = D.children[pid] || []).push(x.id));
+    });
+    D.applBySource = {};
+    D.unverifiedAppl = 0;
+    appl.forEach((r) => {
+      (D.applBySource[r.source_id] = D.applBySource[r.source_id] || []).push(r);
+      if (r.verified !== "yes") D.unverifiedAppl++;
+    });
+    D.provById = by(provs);
+    D.provsBySource = {};
+    provs.forEach((p) => (D.provsBySource[p.source_id] = D.provsBySource[p.source_id] || []).push(p));
+    D.mappings = maps;
+    return D;
+  }
+
+  function create(D) {
+    // the reader's sectors plus everything broader, and the presumed ones; null = no profile (everything)
+    function expandedSectors(sectors) {
+      if (!sectors.length) return null;
+      const out = new Set(["general"]);
+      const up = (id) => { if (out.has(id) || !D.sectorById[id]) return; out.add(id); D.parents[id].forEach(up); };
+      sectors.forEach(up);
+      PRESUMED.forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); });
+      return out;
+    }
+    // selected sectors plus everything narrower (for provisions that apply to a sub-group only)
+    function selectedDown(sectors) {
+      const out = new Set(["general"]);
+      const picked = new Set(sectors);
+      // a reader who ticked a narrower industry code under a ticked parent (a bank under «Фінансовий сектор») is that
+      // sub-group, not every other one: descend only into the ticked children. Status codes keep descending into all
+      // children (a ministry with «Органи влади та ОМС» may also be a main NCS body).
+      const down = (id) => {
+        if (out.has(id)) return;
+        out.add(id);
+        const kids = D.children[id] || [];
+        const chosen = D.sectorById[id] && D.sectorById[id].group === "industry" ? kids.filter((k) => picked.has(k)) : [];
+        (chosen.length ? chosen : kids).forEach(down);
+      };
+      sectors.forEach(down);
+      (expandedSectors(sectors) || []).forEach((id) => out.add(id));
+      return out;
+    }
+    const rowRequires = (a) => listOf(a.requires);
+    // "except" rules: a row does not apply to a reader in an excepted sector (e.g. Order 75 for banks, which the NBU regulates),
+    // unless the reader is also in an "unless" sector (a bank with state secrets). For a provision term, "unless" counts only
+    // when the term names that sector, so a bank sees only the state-secret provisions.
+    function rowApplies(a, exp, termPos) {
+      if (!exp.has(a.sector_id) || !rowRequires(a).every((id) => exp.has(id))) return false;
+      if (!listOf(a.except).some((id) => exp.has(id))) return true;
+      return listOf(a.unless).some((id) => exp.has(id) && (!termPos || termPos.includes(id)));
+    }
+    function sourceApplies(src, exp) {
+      if (!exp) return true;
+      return (D.applBySource[src.id] || []).some((a) => rowApplies(a, exp));
+    }
+    function ancestorsOf(id) {
+      const out = new Set();
+      const up = (x) => { if (out.has(x)) return; out.add(x); (D.parents[x] || []).forEach(up); };
+      up(id);
+      return out;
+    }
+    // st: the reader's switches { sectors, rec, scope, repealed, pending, context, records }.
+    // forSources=false: the controls table (only acts in force with scope "core" drive controls)
+    function sourceVisible(src, exp, forSources, st) {
+      if (!src) return false;
+      if (!forSources) {
+        if (src.scope !== "core" || !IN_EFFECT(src.status)) return false;
+      } else {
+        if (src.scope !== st.scope) return false;
+        if (src.status === "repealed" && !st.repealed) return false;
+        if ((src.status === "draft" || src.status === "not_yet_in_force") && !st.pending) return false;
+        if (!st.context && src.role !== "requirements") return false;
+        if (src.domain === "records" && !st.records) return false;
+      }
+      if (!st.rec && src.binding !== "mandatory") return false;
+      return sourceApplies(src, exp);
+    }
+    function provisionVisible(p, exp, st) {
+      if (!p || !sourceVisible(D.sourceById[p.source_id], exp, false, st)) return false;
+      // a provision the act only recommends (methodological recommendations inside a binding act) goes with the recommended acts
+      if (!st.rec && p.provision_type === "recommendation") return false;
+      if (!exp || !p.applies_to) return true;
+      // ';' = any of the terms; '+' = every part of a term; '!' = the reader must not be in that sector
+      // a term counts only if an applicability row that covers it (its sector or a broader one) applies to the reader
+      const down = selectedDown(st.sectors);
+      const rows = D.applBySource[p.source_id] || [];
+      return p.applies_to.split(";").some((term) => {
+        const parts = term.split("+").filter(Boolean);
+        if (!parts.every((x) => (x.startsWith("!") ? !exp.has(x.slice(1)) : down.has(x)))) return false;
+        const pos = parts.filter((x) => !x.startsWith("!"));
+        const cover = rows.filter((a) => !pos.length || pos.some((x) => ancestorsOf(x).has(a.sector_id)));
+        return !cover.length || cover.some((a) => rowApplies(a, exp, pos));
+      });
+    }
+    const isDraft = (m) => m.review_status === "draft" || m.review_status === "ai_draft";
+    // control id -> the mappings that drive it for this reader
+    function driversFor(fw, exp, includeDrafts, st) {
+      const out = {};
+      D.mappings.forEach((m) => {
+        if (m.framework_id !== fw || m.relationship === "no_relationship") return;
+        if (!m.control_id || (!includeDrafts && isDraft(m))) return;
+        const p = D.provById[m.provision_id];
+        if (!provisionVisible(p, exp, st)) return;
+        (out[m.control_id] = out[m.control_id] || []).push(m);
+      });
+      return out;
+    }
+    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, ancestorsOf, sourceVisible, provisionVisible, driversFor, isDraft };
+  }
+
+  const api = { indexCore, create, listOf, PRESUMED, IN_EFFECT };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.KrEngine = api;
+})(this);
