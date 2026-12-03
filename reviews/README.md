@@ -11,9 +11,9 @@ The site normally writes the file (How to contribute → Review mappings). Name:
 | `provision_id` | Положення акта / Provision of the act: `ua-nbu-95-2017:el-032` |
 | `framework` | `iso27001-2022` або / or `csf-2.0` |
 | `control` | Захід, до якого зіставлено положення; `—` - «немає відповідника» / The mapped control; `—` for «no matching control» |
-| `verdict` | `correct`, `wrong` або / or `unsure` |
+| `verdict` | `correct`, `wrong`, `unsure` або / or `missing` (положенню бракує заходу чи умови; `control` — запропонований захід або «—» / the provision lacks a control or a condition; `control` is the proposed control or «—») |
 | `proposed_control` | Для `wrong`: правильний захід / For `wrong`: the right control |
-| `comment` | Чому, з посиланням на пункт. Обов'язково для `unsure` / Why, citing the paragraph. Required for `unsure` |
+| `comment` | Чому, з посиланням на пункт. Обов'язково для `unsure` і `missing` / Why, citing the paragraph. Required for `unsure` and `missing` |
 | `reviewer` | Ваш логін GitHub. Має збігатися з автором pull request / Your GitHub login. Must match the pull request author |
 | `credit` | Ім'я для подяки на сайті, якщо ви згодні його оприлюднити; порожньо - не згадувати / The name to credit on the site, if you agree to publish it; empty - not listed |
 | `data_version` | Версія даних, з якою ви працювали / The data version you reviewed: `data-2026.11.19` |
