@@ -4237,7 +4237,8 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       ${prev ? `<td class="ql-prev" data-label="${esc(prev.version)}">${prevVal !== undefined && prevVal !== "" ? esc(prevVal) : "—"}</td>` : ""}</tr>`;
     const gapsList = sc.items.filter((i) => i.gaps.length).map((i) => `${i.id}: ${i.gaps.map((g) => t("qlGap_" + g)).join(", ")}`);
     return `<div class="table-wrap"><table class="ql-table"><thead><tr><th scope="col">${esc(t("qlMetric"))}</th><th scope="col">${esc(fmt(t("qlNow"), q.version))}</th>${prev ? `<th scope="col">${esc(fmt(t("qlPrev"), prev.version))}</th>` : ""}</tr></thead><tbody>
-      ${row(t("qlConverged"), r.acts_converged, c.acts_in_scope, fmt(t("qlConvergedHint"), (r.acts_pending_confirmation || []).length), prev && prev.acts_converged)}
+      ${r.beta_scope ? row(t("qlConverged"), r.beta_done, r.beta_scope, fmt(t("qlConvergedHint"), (r.acts_pending_confirmation || []).length, r.beta_todo), prev && prev.beta_done) : ""}
+      ${row(t("qlConvergedAll"), r.acts_converged, c.acts_in_scope, t("qlConvergedAllHint"), prev && prev.acts_converged)}
       ${row(t("qlMapped"), c.acts_mapped, c.acts_in_scope, fmt(t("qlMappedHint"), c.acts_provisions_only, c.acts_restricted), prev && prev.acts_mapped)}
       ${row(t("qlText"), c.acts_with_text, c.acts_in_scope, "", prev && prev.acts_with_text)}
       ${row(t("qlAiReview"), r.acts_ai_reviewed, r.acts_ai_reviewable, fmt(t("qlAiReviewHint"), r.ai_reviews.join(", ")), prev && prev.acts_ai_reviewed)}
