@@ -595,3 +595,13 @@ ua-law-2163-viii,defence,,"Закон № 2163-VIII ст. 8 ч. 6 (військ�
 ua-law-2163-viii,security-services,,"Закон № 2163-VIII ст. 9 ч. 3 пп. 2, 4 (приватні команди реагування)",no,,,
 ua-law-2163-viii,general,,"Закон № 2163-VIII ст. 11 (усі підприємства, установи, організації)",no,,,
 ua-law-2163-viii,cloud,,"Закон № 2163-VIII ст. 4 ч. 4 абз. перший (системи надавача, де обробляються ДІР/СІ/ДТ користувачів); ПКМУ № 154 Вимоги п. 4",no,,,REV-X2-XSC-1
+ua-law-2657-xii,general,,batch 11 (2026-12-03): every holder of information,no,,,
+ua-law-1591-ix,finance,,batch 11 (2026-12-03): payment service providers; no code for them yet (owner question U-A-02),no,,,
+ua-law-1907-ix,public-sector,,batch 11 (2026-12-03): holders and administrators of public registers,no,,,
+ua-law-1907-ix,state-ir,,batch 11 (2026-12-03): public registers are state information resources,no,,,
+ua-law-851-iv,general,,batch 11 (2026-12-03): every user of electronic documents,no,,,
+ua-cmu-263-2022,public-sector,,"batch 11 (2026-12-03): state bodies, holders of systems and registers",no,,,
+ua-cmu-263-2022,state-ir,,batch 11 (2026-12-03): systems and registers with state information resources,no,,,
+ua-nbu-58-2023,finance,,batch 11 (2026-12-03): payment service providers; no code for them yet (owner question U-A-02),no,,,
+ua-nbu-123-2024,finance,,"batch 11 (2026-12-03): financial payment service providers other than banks; as ua-nbu-70-2026 (r72 rows): finance, not banks, non-bank FIs or the ECBD body; no code for them yet (owner question U-A-02)",no,banks;nonbank-fi;nbu-ecbd,,
+ua-nbu-80-2025,finance,,"batch 11 (2026-12-03): account servicing, payment initiation and account information providers",no,,,
