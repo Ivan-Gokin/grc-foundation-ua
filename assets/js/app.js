@@ -483,7 +483,7 @@
     tog.onclick = () => { const open = hdr.classList.toggle("nav-open"); tog.setAttribute("aria-expanded", open ? "true" : "false"); };
     themeButton();
     const pv = document.getElementById("preview");
-    if (pv) { pv.hidden = !CFG.preview; pv.textContent = CFG.preview ? t("previewBanner") : ""; }
+    if (pv) { pv.hidden = !CFG.preview; pv.innerHTML = CFG.preview ? `<span class="pv-long">${esc(t("previewBanner"))}</span><span class="pv-short">${esc(t("previewBannerShort"))}</span>` : ""; }
     const meta = D.meta ? fmt(t("dataVersion"), D.meta.version, D.meta.date) : "";
     const report = repo ? `<a id="report" href="${esc(repo)}/issues/new?template=report.yml" target="_blank" rel="noopener" title="${esc(t("reportHint"))}">${ICON_FLAG} ${esc(t("footerReport"))}</a>` : "";
     document.getElementById("footer").innerHTML = `<p>${esc(t("footer"))} ${esc(meta)}</p>
@@ -794,7 +794,14 @@
   // choices made after the questions; once there are any, leaving the page asks first
   const markDirty = () => { CR.dirty = true; };
   window.addEventListener("beforeunload", (e) => { if (CR.dirty) { e.preventDefault(); e.returnValue = ""; } });
+  // the risk register for the current profile: the next thing after the SoA
+  const riskHref = () => `#/risks?lang=${S.lang}&tab=register${S.sectors.length ? `&s=${S.sectors.join(",")}` : ""}`;
+  // The profile is remembered in this browser only when the reader asks (the box in the profile line); reset forgets it
+  const PROFILE_KEY = "grc-profile";
+  const rememberedProfile = () => { try { const v = JSON.parse(store.get(PROFILE_KEY) || "null"); return v && Array.isArray(v.sectors) ? v : null; } catch (e) { return null; } };
+  const saveProfile = () => store.set(PROFILE_KEY, JSON.stringify({ sectors: S.sectors, fw: CR.fwChosen ? S.fw : "" }));
   function craftReset() {
+    store.set(PROFILE_KEY, "");
     Object.assign(QA, JSON.parse(JSON.stringify(QA_START)));
     ["recActs", "euActs", "picked", "unpicked"].forEach((k) => CR[k].clear());
     Object.assign(CR, { fwChosen: false, dirty: false });
@@ -847,7 +854,7 @@
     const pager = (where) => `<nav class="pager craft-pager craft-pager-${where}" aria-label="${esc(t("navCraft"))}${where === "top" ? "" : " " + t("craftPagerEnd")}">
           ${n > 1 ? `<a class="pager-prev" href="${craftHref(n - 1)}"><span>${esc(t("chPrev"))}</span>${esc(t("cs_" + CRAFT_STEPS[n - 2]))}</a>` : "<span></span>"}
           ${n < CRAFT_STEPS.length && n > 1 ? `<a class="pager-next" href="${craftHref(n + 1)}"><span>${esc(t("chNext"))}</span>${esc(t("cs_" + CRAFT_STEPS[n]))}</a>` : ""}
-          ${n === CRAFT_STEPS.length ? `<a class="pager-next" href="#/guide?c=risk"><span>${esc(t("craftAfter"))}</span>${esc(chapterTitle("risk"))}</a>` : ""}</nav>`;
+          ${n === CRAFT_STEPS.length ? `<a class="pager-next" href="${riskHref()}"><span>${esc(t("craftAfter"))}</span>${esc(t("craftToRisks"))}</a>` : ""}</nav>`;
     app.innerHTML = `<article class="craft"><div class="craft-body">
       <nav class="craft-steps" aria-label="${esc(t("navCraft"))}"><p class="craft-label">${esc(t("navCraft"))}</p>
         <ol>${CRAFT_STEPS.map((k, i) => `${CRAFT_GROUP[k] ? `<li class="craft-group" role="presentation">${esc(t("cg_" + CRAFT_GROUP[k]))}</li>` : ""}<li${i + 1 === n ? ' class="current"' : ""}><a href="${craftHref(i + 1)}"${i + 1 === n ? ' aria-current="step"' : ""}><span class="craft-num">${i + 1}</span><span>${esc(t("cs_" + k))}</span></a></li>`).join("")}</ol>
@@ -877,7 +884,11 @@
     if (S.sectors.length && !["about", "profile"].includes(step)) {
       // steps 3-6: the profile in one line (a side-pick pill or a shared link skips step 2), and the bare-parent notice
       const note = parentNoteHtml();
-      box.insertAdjacentHTML("afterbegin", `<div class="craft-card craft-profile-line"><p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref(2)}">${esc(t("craftAdjust"))}</a></p>${note}</div>`);
+      box.insertAdjacentHTML("afterbegin", `<div class="craft-card craft-profile-line"><p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref(2)}">${esc(t("craftAdjust"))}</a>
+        <label class="remember"><input type="checkbox" id="remember"${rememberedProfile() ? " checked" : ""}> ${esc(t("craftRemember"))}</label></p>${note}</div>`);
+      const rem = box.querySelector("#remember");
+      rem.onchange = () => { if (rem.checked) saveProfile(); else store.set(PROFILE_KEY, ""); };
+      if (rem.checked) saveProfile(); // the profile changed on an earlier step: keep the remembered one current
       if (note) bindSwap(box.querySelector(".craft-profile-line"), () => { QA.touched = false; render(); });
     }
     const md =await loadMd(`content/craft/${step}.${S.lang}.md`);
@@ -922,12 +933,14 @@
       const on = multi ? QA[q].includes(id) : QA[q] === id;
       return `<label class="q-opt"><input type="${multi ? "checkbox" : "radio"}" name="${q}" value="${esc(id)}" ${on ? "checked" : ""}><span>${esc(t(`qo_${q}_${id}`))}</span></label>`;
     };
+    // the explanation of each question folds behind «?»: the options come first, the help is one click away
     const question = (q, i) => `<fieldset class="q" id="q-${i}"><legend><span class="q-num">${i}</span>${esc(t(q))}</legend>
-      ${t(q + "Hint") !== q + "Hint" ? `<p class="hint">${esc(t(q + "Hint"))}</p>` : ""}
+      ${t(q + "Hint") !== q + "Hint" ? `<details class="q-help"><summary><span aria-hidden="true">?</span><span class="sr-only">${esc(t("qHelp"))}</span><span class="q-help-label">${esc(t("qHelp"))}</span></summary><p class="hint">${esc(t(q + "Hint"))}</p></details>` : ""}
       <div class="q-opts${QUIZ[q].opts.length > 6 ? " q-opts-wide" : ""}">${QUIZ[q].opts.map((o) => opt(q, o)).join("")}</div></fieldset>`;
     box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz" onsubmit="return false">${["q1", "q2", "q3", "q4"].map((q, i) => question(q, i + 1)).join("")}
       <div class="q-actions"><button type="submit" class="btn btn-primary btn-lg" id="q-go">${esc(t("craftToProfile"))}</button>
-</div></form>`;
+        <button type="button" class="btn btn-lg" id="q-soa">${esc(t("craftToSoa"))}</button>
+        <span class="hint q-actions-hint">${esc(t("craftToSoaHint"))}</span></div></form>`;
     const form = box.querySelector("#quiz");
     form.addEventListener("change", (e) => {
       const q = e.target.name;
@@ -940,12 +953,15 @@
         QA[q] = [...form.querySelectorAll(`input[name="${q}"]:checked`)].map((x) => x.value);
       } else QA[q] = e.target.value;
     });
-    box.querySelector("#q-go").addEventListener("click", () => {
+    // «show my profile» walks through the review steps; «straight to the SoA» skips them (they stay in the step rail)
+    const go = (step) => {
       S.sectors = quizSectors();
       if (!S.sectors.length) S.sectors = ["general"];
       if (!CR.fwChosen) S.fw = recFw()[0];
-      location.hash = craftHref(2);
-    });
+      location.hash = craftHref(step);
+    };
+    box.querySelector("#q-go").addEventListener("click", () => go(2));
+    box.querySelector("#q-soa").addEventListener("click", () => go(6));
   }
 
   // 2. The profile the answers give, grouped as in the register; adjustable here
@@ -1085,6 +1101,9 @@
   const noCategory = () => { const e = expandedSectors() || new Set(); return e.has("ki") && !CATEGORY_CODES.some((id) => e.has(id)); };
   const SYS_STATE = { drafts: true, sb: true, sp: true, sl: true, sprofile: "none" };
   let craftTab = "org";
+  const SOA_FILTERS = ["all", "required", "recommended", "off"];
+  let soaFilter = "all";
+  const soaOpen = new Set(); // groups the reader opened, kept across redraws of step 6
   function craftSoa(box) {
     const rows = craftRows();
     const fw = fwRow(S.fw);
@@ -1118,6 +1137,9 @@
         ${sys ? "" : `<h3 class="level-title" id="org-title">${level("levelOrg", orgName, orgDoc, fmt(t("levelPicked"), picked, soaRows.length))}</h3>`}
         <div class="soa-legend"><span>${ICON_LOCK} ${esc(t("soaLocked"))}</span><span class="badge">${esc(t("soaRecommended"))}</span>
           <span class="soa-bulk"><button type="button" class="link-btn" id="pick-all">${esc(t("soaPickAll"))}</button><button type="button" class="link-btn" id="pick-none">${esc(t("soaPickNone"))}</button></span></div>
+        <div class="soa-tools"><span class="soa-filter" role="group" aria-label="${esc(t("soaShow"))}"><span class="muted">${esc(t("soaShow"))}:</span>${SOA_FILTERS.map((f) =>
+          `<button type="button" class="rv-pill" data-sf="${f}" aria-pressed="${soaFilter === f}">${esc(t("soaF_" + f))} <span class="soa-fn" data-fn="${f}"></span></button>`).join("")}</span>
+          <span class="soa-fold"><button type="button" class="link-btn" id="soa-open">${esc(t("soaOpenAll"))}</button><button type="button" class="link-btn" id="soa-close">${esc(t("soaCloseAll"))}</button></span></div>
         ${clauses.length ? `<details class="soa-clauses"><summary>${esc(fmt(t("soaClauses"), clauses.length))}</summary><p class="hint">${esc(t("soaClausesHint"))}</p><div class="soa-list ctl-list" id="soa-clauses"></div></details>
         <h3 class="soa-annex">${esc(t("soaAnnex"))}</h3>` : ""}
         <div class="soa-list ctl-list" id="soa-list"></div>
@@ -1129,24 +1151,55 @@
         <button type="button" class="btn btn-primary" id="soa-xlsx">${esc(t(S.fw === "csf-2.0" ? "craftDownloadCsf" : "craftDownload"))}</button><button type="button" class="btn" id="soa-csv" title="${esc(t("csvPartial"))}">CSV</button>
         <a class="btn" href="data/ciso-assistant-libraries.zip" download title="${esc(t("caHint"))}">${esc(t("caBtnShort"))}</a></div>`;
     const list = box.querySelector("#pane-org");
-    const listHtml = (xs) => {
-      let body = "", last = null;
-      xs.forEach((r) => {
+    // the controls fold into their groups (A.5…A.8, or the CSF functions) with what is picked in each; a filter shows
+    // only what the law requires, what is recommended, or what the reader left out, with those groups open
+    const inFilter = (r) => soaFilter === "all" || (soaFilter === "required" ? r.kind === "required"
+      : soaFilter === "recommended" ? r.kind === "recommended" : soaFilter === "off" ? !isPicked(r) : true);
+    const groupSum = (xs) => fmt(t("soaGroupSum"), xs.filter(isPicked).length, xs.length, xs.filter((r) => r.kind === "required").length);
+    const listHtml = (xs, fold) => {
+      const groups = [];
+      xs.filter(inFilter).forEach((r) => {
         const g = topGroup(r.c);
-        if (g && g !== last) { last = g; body += `<h4 class="ctl-group">${esc(g.id)} ${esc(L(g, "name"))}</h4>`; }
-        body += soaRow(r);
+        const key = g ? g.id : "";
+        if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key, g, rows: [] });
+        groups[groups.length - 1].rows.push(r);
       });
-      return body;
+      if (!fold) return groups.map(({ g, rows: rs }) => (g ? `<h4 class="ctl-group">${esc(g.id)} ${esc(L(g, "name"))}</h4>` : "") + rs.map(soaRow).join("")).join("");
+      if (!groups.length) return `<p class="empty">${esc(t("soaFilterNone"))}</p>`;
+      return groups.map(({ key, g, rows: rs }) => {
+        const all = xs.filter((r) => (topGroup(r.c) || {}).id === key || (!key && !topGroup(r.c)));
+        const open = soaFilter !== "all" || soaOpen.has(key);
+        return `<details class="soa-group" data-g="${esc(key)}"${open ? " open" : ""}><summary class="ctl-group"><span>${g ? `${esc(g.id)} ${esc(L(g, "name"))}` : ""}</span>
+          <span class="soa-group-sum" data-gs="${esc(key)}">${esc(groupSum(all))}</span></summary>${rs.map(soaRow).join("")}</details>`;
+      }).join("");
     };
+    const filterCounts = () => SOA_FILTERS.forEach((f) => {
+      const n = f === "all" ? soaRows.length : soaRows.filter((r) => (f === "required" ? r.kind === "required" : f === "recommended" ? r.kind === "recommended" : !isPicked(r))).length;
+      const el = box.querySelector(`[data-fn="${f}"]`);
+      if (el) el.textContent = n;
+    });
     const drawList = () => {
-      box.querySelector("#soa-list").innerHTML = listHtml(soaRows);
+      box.querySelector("#soa-list").innerHTML = listHtml(soaRows, true);
       const cl = box.querySelector("#soa-clauses");
-      if (cl) cl.innerHTML = listHtml(clauses);
+      if (cl) cl.innerHTML = listHtml(clauses, false);
+      box.querySelectorAll("[data-sf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sf === soaFilter)));
+      filterCounts();
     };
+    box.querySelector("#soa-list").addEventListener("toggle", (e) => {
+      const d = e.target;
+      if (!d.matches || !d.matches("details.soa-group") || soaFilter !== "all") return;
+      if (d.open) soaOpen.add(d.dataset.g); else soaOpen.delete(d.dataset.g);
+    }, true);
+    box.querySelectorAll("[data-sf]").forEach((b) => { b.onclick = () => { soaFilter = b.dataset.sf; drawList(); }; });
+    const fold = (on) => { box.querySelectorAll("details.soa-group").forEach((d) => { d.open = on; }); if (soaFilter === "all") soaRows.forEach((r) => { const g = topGroup(r.c); if (on) soaOpen.add(g ? g.id : ""); else soaOpen.delete(g ? g.id : ""); }); };
+    box.querySelector("#soa-open").onclick = () => fold(true);
+    box.querySelector("#soa-close").onclick = () => fold(false);
     drawList();
     const sw = box.querySelector("#soa-switch");
     if (sw) sw.onclick = () => { S.fw = otherFw; CR.fwChosen = true; markDirty(); render(); };
     const sumOrg = () => {
+      box.querySelectorAll("[data-gs]").forEach((el) => { el.textContent = groupSum(soaRows.filter((r) => ((topGroup(r.c) || {}).id || "") === el.dataset.gs)); });
+      filterCounts();
       const n = fmt(t("levelPicked"), soaRows.filter(isPicked).length, soaRows.length);
       box.querySelectorAll(".level-org .level-count").forEach((x) => { x.textContent = n; });
       if (craftTab === "org") box.querySelector("#bar-count").textContent = n;
@@ -2966,7 +3019,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     const s = S.sid && scData.byId[S.sid];
     const body = s ? scenarioHtml(s) : S.sid ? `<p class="notice">${esc(fmt(t("scUnknown"), S.sid))}</p>`
       : { landscape: scLandscapeHtml, register: scRegisterHtml, library: scLibraryHtml, propose: scProposeHtml }[S.stab]();
-    app.innerHTML = `<article class="page review scenarios">${s ? "" : `<h1>${esc(t("rkTitle"))} <span class="badge sc-wip-badge">${esc(t("scWip"))}</span></h1>`}
+    app.innerHTML = `<article class="page review scenarios">${s ? "" : `<h1>${esc(t("rkTitle"))}</h1>`}
       ${scWip()}${scTabs()}${body}</article>`;
     if (s) { setTitle(`${s.id} ${s["title_" + S.lang]}`); bindScenarioReview(s); }
     else {
@@ -3160,7 +3213,14 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   }
   const SC_WHERE = ["sector", "any", "other"];
   function scProfileChips() {
-    if (!S.sectors.length) return `<p class="notice">${esc(t("rkNoProfile"))} <a href="${craftHref(2)}">${esc(t("rkAnswer"))}</a></p>`;
+    // no profile yet: pick an industry right here (one click), or answer the four questions
+    if (!S.sectors.length) {
+      const items = D.sectors.filter((x) => x.selectable === "yes" && x.group === "industry");
+      const tab = S.stab && S.stab !== "landscape" ? `&tab=${S.stab}` : "";
+      return `<div class="notice rk-pick"><p>${esc(t("rkNoProfile"))} ${esc(t("rkPickHere"))}</p>
+        <div class="pills">${items.map((x) => `<a class="pill" href="#/risks?lang=${S.lang}${tab}&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div>
+        <p class="hint"><a href="#/craft?step=1">${esc(t("rkAnswer"))}</a></p></div>`;
+    }
     return `<p class="rk-profile"><span class="muted">${esc(t("rkFromAnswers"))}</span> ${S.sectors.map((id) => `<span class="rk-chip">${esc(secLabel(id))}</span>`).join("")}
       <span class="rk-chip rk-chip-plain">${esc(t("rkUkraine"))}</span> <a href="${craftHref(2)}">${esc(t("rkChange"))}</a></p>`;
   }
@@ -4240,6 +4300,13 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       return;
     }
     loadScenarios().catch(() => {}); // control details list the scenarios that point to them
+    // a remembered profile (the reader ticked «remember») fills in when the address carries none
+    const rp = rememberedProfile();
+    if (rp && !S.sectors.length && !/[?&]s=/.test(location.hash)) {
+      S.sectors = rp.sectors.filter((id) => D.sectorById[id]);
+      W.sectors = S.sectors.slice();
+      if (rp.fw && ORG_FWS.includes(rp.fw)) { W.fw = rp.fw; CR.fwChosen = true; }
+    }
     window.addEventListener("hashchange", () => { if (readHash()) { focusNext = true; render(); window.scrollTo(0, 0); } });
     // the header menus close on a click outside them or on Escape; opening one closes the other
     const menus = () => [...document.querySelectorAll(".nav-menu")];

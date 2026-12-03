@@ -1908,3 +1908,41 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 .oq-decided, .oq-dropped { opacity: .85; }
 .btn[hidden] { display: none; }
 .btn:disabled, .btn:disabled:hover { opacity: .45; cursor: not-allowed; }
+
+/* ============================================================ shorter paths (UX pass 2026-12-03) */
+/* step 1: each question's explanation behind «?» */
+.q-help { margin: -2px 0 8px; }
+.q-help > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font: 500 .85rem var(--sans); color: var(--accent); }
+.q-help > summary::-webkit-details-marker { display: none; }
+.q-help > summary > span[aria-hidden] { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .78rem; font-weight: 700; }
+.q-help[open] > summary { margin-bottom: 4px; }
+.q-actions-hint { flex-basis: 100%; margin: 0; }
+.home-alt { margin: 10px 0 0; font-size: .95rem; }
+.remember { display: inline-flex; gap: 6px; align-items: center; margin-left: 10px; white-space: nowrap; cursor: pointer; }
+.remember input { accent-color: var(--accent); }
+/* step 6: groups that fold, the filter */
+.soa-tools { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; margin: 0 0 10px; font-size: .88rem; }
+.soa-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.soa-fn { opacity: .7; font-variant-numeric: tabular-nums; }
+.soa-fold { display: flex; gap: 14px; }
+.soa-group > summary { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; cursor: pointer; list-style: none; }
+.soa-group > summary::-webkit-details-marker { display: none; }
+.soa-group > summary > span:first-child::before { content: "▸ "; color: var(--accent); }
+.soa-group[open] > summary > span:first-child::before { content: "▾ "; }
+.soa-group-sum { text-transform: none; letter-spacing: 0; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+/* the risks page without a profile: industries to pick from */
+.rk-pick .pills { margin: 8px 0; }
+/* the preview banner: one short line on narrow screens */
+.pv-short { display: none; }
+@media (max-width: 700px) {
+  .pv-long { display: none; }
+  .pv-short { display: inline; }
+  /* steps 2-5: the way on stays at the bottom of the screen; step 1: its buttons do */
+  .craft-pager-bottom { position: sticky; bottom: 0; z-index: 4; background: var(--surface); margin: 16px -16px 0; padding: 8px 16px; border-top: 2px solid var(--accent); box-shadow: 0 -6px 16px -8px rgba(0, 0, 0, .25); }
+  .craft-pager-bottom a { min-width: 0; flex: 1 1 0; padding: 8px 10px; }
+  .q-actions { position: sticky; bottom: 0; z-index: 4; background: var(--surface); margin: 12px -16px 0; padding: 10px 16px; border-top: 2px solid var(--accent); box-shadow: 0 -6px 16px -8px rgba(0, 0, 0, .25); gap: 8px; }
+  .q-actions .btn-lg { flex: 1 1 0; justify-content: center; padding-left: 8px; padding-right: 8px; }
+  .q-actions-hint { display: none; }
+  .soa-group-sum { white-space: normal; text-align: right; }
+  .remember { margin-left: 0; white-space: normal; }
+}
