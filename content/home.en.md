@@ -88,7 +88,7 @@
 <div class="hf-card">
 <div id="home-review"></div>
 <p class="hf-small">Mappings rest only on official texts. Disputed interpretations are recorded in the <a href="#/method#how-the-data-is-updated-and-checked">decision register</a>.</p>
-<p class="hf-links"><a href="#/method">Methodology</a><a href="#/contribute">Help check the mappings</a></p>
+<p class="hf-links"><a href="#/about#data-status">All quality figures</a><a href="#/method">Methodology</a><a href="#/contribute">Help check the mappings</a></p>
 </div>
 <div class="hf-card"><h3 class="hf-kicker">By sector</h3><div id="home-areas"></div></div>
 </div>

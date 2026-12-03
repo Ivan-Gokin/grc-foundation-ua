@@ -36,6 +36,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 import corpus
 import export_ciso_assistant
 import mapdata
+import quality
 import reviews
 import scenarios
 import updates
@@ -484,6 +485,10 @@ def main():
         for f in files:
             z.write(OUT / "data" / "ciso-assistant" / f, f)
     # risk scenarios (work in progress): site JSON, Atom feeds, a static MISP feed and a CISO Assistant library
+    # data quality figures for the site's «Стан даних» (scripts/quality.py), with one row per release
+    q = quality.compute()
+    q["history"] = quality.history()
+    (OUT / "data" / "quality.json").write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
     sc = scenarios.load()
     sc_err, _ = scenarios.check(sc)
     if sc_err:
