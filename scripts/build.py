@@ -8,6 +8,7 @@ What it adds to the files kept in the repository (nothing generated is stored in
   data/grc-foundation-ua.xlsx              one readable workbook for people: register, chains and
                                            mappings with names and texts joined in
   data/sources-ledger.xlsx, corpus-index.csv  the source ledger: where each text in corpus/ came from
+  packs/                                   the jurisdiction packs (scripts/packs.py, docs/spec/pack-v0.md) and a zip of them
 
 ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:Work). Official ELIs
 (EU acts) are absolute; the project's ELI-pattern identifiers are written relative to the file
@@ -36,6 +37,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 import corpus
 import export_ciso_assistant
 import mapdata
+import packs
 import quality
 import reviews
 import scenarios
@@ -501,6 +503,15 @@ def main():
     up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m))
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
         z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
+    # jurisdiction packs in the exchange format (docs/spec/pack-v0.md), checked to rebuild the working tables exactly
+    pk = packs.emit(OUT / "data", OUT / "packs", meta.get("version", ""), meta["site_url"])
+    pk_err = packs.check(OUT / "data", OUT / "packs")
+    if pk_err:
+        raise SystemExit("the packs do not rebuild the working tables (scripts/packs.py):\n" + "\n".join(pk_err))
+    with zipfile.ZipFile(OUT / "packs" / "kreslenyk-packs.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted((OUT / "packs").rglob("*")):
+            if f.is_file() and f.suffix != ".zip":
+                z.write(f, f.relative_to(OUT / "packs"))
     print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
 
 

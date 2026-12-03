@@ -253,7 +253,11 @@ def main():
         if r.get("url") and r["origin"] != "cis-2024":
             err("policies.csv", r, "url is for the CIS templates only (origin=cis-2024)")
     csf_ids = {r["id"] for r in load("controls_csf-2.0.csv")}
+    seen_cp = set()
     for r in load("csf_policies.csv"):
+        if (r["csf_id"], r["policy_id"]) in seen_cp:
+            err("csf_policies.csv", r, f"duplicate row {r['csf_id']},{r['policy_id']}")
+        seen_cp.add((r["csf_id"], r["policy_id"]))
         if r["csf_id"] not in csf_ids or r["policy_id"] not in POLICIES:
             err("csf_policies.csv", r, f"unknown CSF subcategory or document: {r['csf_id']} / {r['policy_id']}")
     for r in load("decisions.csv"):
