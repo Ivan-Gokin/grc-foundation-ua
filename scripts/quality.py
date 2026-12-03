@@ -14,7 +14,10 @@ What is counted:
              have at least one provision mapped to a control, how many only provisions without a matching
              control, how many have their text in corpus/; restricted acts (ДСК, ВСТ) are counted apart
   review     mappings drafted by AI and those a person has checked (signed reviews or a maintainer's check);
-             acts that went through an AI hostile review (data/ai_reviews.csv)
+             acts that went through an AI hostile review (data/ai_reviews.csv), and acts whose last review
+             round found no valid major comment: the beta target «mapped by AI, then reviewed and refined by AI
+             until the AI reviewer has no major comments». Questions only the owner can settle are counted
+             apart (owner) and do not hold an act back
   grounds    mapping rows that rest on an interpretation rather than the act's text: their own decisions, else
              their provision's (as the downloads label them). Only interpretations recorded as decisions
              (data/decisions.csv) count; one written only into a caveat is not seen here
@@ -39,7 +42,7 @@ import scenarios as sclib  # noqa: E402
 DATA = ROOT / "data"
 HISTORY = DATA / "quality_history.csv"
 HISTORY_FIELDS = ["version", "date", "acts_in_scope", "acts_mapped", "acts_with_text", "mappings", "mappings_human",
-                  "acts_ai_reviewed", "rows_interpretation", "acts_edition_current", "owner_open", "scenarios",
+                  "acts_ai_reviewed", "acts_converged", "rows_interpretation", "acts_edition_current", "owner_open", "scenarios",
                   "scenarios_complete", "scenarios_2026"]
 DATE_RE = re.compile(r"(\d\d)\.(\d\d)\.(\d{4})")
 
@@ -109,10 +112,13 @@ def compute():
 
     # review
     human = [m for m in mappings if m.get("review_status") not in ("ai_draft", "imported", "")]
-    ai_rev = {}
-    for r in _csv(DATA / "ai_reviews.csv"):
+    ai_rev, last = {}, {}
+    for r in sorted(_csv(DATA / "ai_reviews.csv"), key=lambda r: r["review"]):
         ai_rev.setdefault(r["source_id"], []).append(r["review"])
+        last[r["source_id"]] = r  # the latest review of the act decides whether it converged
     acts_ai = [s for s in mapped + only_prov if s["id"] in ai_rev]
+    converged = [s for s in acts_ai if last[s["id"]].get("converged") == "yes"]
+    pending = sorted(s["id"] for s in acts_ai if last[s["id"]].get("converged") != "yes")
     # a mapping rests on what its own decisions say, else on its provision's (as build.py's grounds_uk)
     prov_grounds = {p["id"]: p.get("grounds") or "" for p in provisions}
     grounds = {}
@@ -147,6 +153,7 @@ def compute():
                      "provisions": len(provisions), "mappings": len(mappings)},
         "review": {"mappings_ai": len(mappings) - len(human), "mappings_human": len(human),
                    "acts_ai_reviewed": len(acts_ai), "acts_ai_reviewable": len(mapped) + len(only_prov),
+                   "acts_converged": len(converged), "acts_pending_confirmation": pending,
                    "ai_reviews": sorted({x for v in ai_rev.values() for x in v})},
         "grounds": {"text": len(mappings) - sum(grounds.values()), **grounds},
         "freshness": {k: len(v) for k, v in fresh.items()},
@@ -164,7 +171,7 @@ def history_row(q):
     c, r, sc = q["coverage"], q["review"], q["scenarios"]
     return {"version": q["version"], "date": q["date"], "acts_in_scope": c["acts_in_scope"], "acts_mapped": c["acts_mapped"],
             "acts_with_text": c["acts_with_text"], "mappings": c["mappings"], "mappings_human": r["mappings_human"],
-            "acts_ai_reviewed": r["acts_ai_reviewed"], "rows_interpretation": sum(v for k, v in q["grounds"].items() if k != "text"),
+            "acts_ai_reviewed": r["acts_ai_reviewed"], "acts_converged": r["acts_converged"], "rows_interpretation": sum(v for k, v in q["grounds"].items() if k != "text"),
             "acts_edition_current": q["freshness"]["same"], "owner_open": q["owner"]["open"], "scenarios": sc["total"],
             "scenarios_complete": sc["complete"], "scenarios_2026": sc["y2026"]}
 
@@ -191,6 +198,8 @@ def main():
           f"restricted, not mapped publicly: {c['acts_restricted']}")
     print(f"  acts with text in corpus {pct(c['acts_with_text'], c['acts_in_scope'])}")
     print(f"  AI hostile review        {pct(r['acts_ai_reviewed'], r['acts_ai_reviewable'])} of mapped acts ({', '.join(r['ai_reviews'])})")
+    print(f"  beta target: mapped and reviewed by AI to no major comment  {pct(r['acts_converged'], c['acts_in_scope'])}; "
+          f"awaiting a confirmation round: {', '.join(r['acts_pending_confirmation']) or 'none'}")
     print(f"  checked by a person      {pct(r['mappings_human'], c['mappings'])} mappings")
     print(f"  on an interpretation     {pct(sum(v for k, v in q['grounds'].items() if k != 'text'), c['mappings'])} rows {q['grounds']}")
     print(f"  edition current          {pct(q['freshness']['same'], c['acts_mapped'])}; differs {q['freshness']['differs']}, unknown {q['freshness']['unknown']}")
