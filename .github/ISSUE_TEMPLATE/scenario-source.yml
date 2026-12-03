@@ -1,0 +1,29 @@
+name: Звіт для сценарію ризику / A report for a risk scenario
+description: "Свіжий звіт про атаку на організації в Україні, з якого варто скласти сценарій / A recent report of an attack on organisations in Ukraine that a scenario should be built from"
+labels: [scenarios]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Достатньо посилання й одного речення. Сценарій за правилами бібліотеки (scenarios/README.md) складе супровідник, а виконавця, жертв, вектор атаки й мету звірить із джерелом.
+        A link and one sentence are enough. The maintainer builds the scenario under the library's rules (scenarios/README.md) and checks the actor, the victims, the attack vector and the goal against the source.
+  - type: input
+    id: url
+    attributes:
+      label: "Посилання на звіт / Link to the report"
+      description: "CERT-UA, Держспецзв'язку, CERT інших країн, вендори, суди, регулятори / CERT-UA, SSSCIP, other CERTs, vendors, courts, regulators"
+      placeholder: "https://cert.gov.ua/article/..."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "Чому це варто додати / Why it should be added"
+      description: "Що нового для захисту: інша слабкість, інша галузь, інша мета / What is new for defence: another weakness, sector or goal"
+    validations:
+      required: true
+  - type: input
+    id: sector
+    attributes:
+      label: "Проти кого (якщо відомо) / Against whom (if known)"
+      placeholder: "органи місцевого самоврядування, енергетика, бухгалтери будь-якої галузі…"

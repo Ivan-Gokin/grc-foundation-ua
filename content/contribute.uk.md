@@ -13,20 +13,9 @@
 ## Як допомогти
 
 <ul class="help-list" id="ways">
-<li><a href="#/controls"><b>Знайшли хибне зіставлення?</b><span>Натисніть «Повідомити про помилку» поруч із ним у Заходах: форма відкриється із заповненими положенням і заходом</span></a></li>
+<li><a href="#/review?step=pick"><b>Добре знаєте акти?</b><span>Перевірте 10 зіставлень у своїй галузі: у браузері або в Excel. Спершу прочитайте акт, потім позначте, що правильно, що ні і чого бракує. Рецензію ви підписуєте обліковим записом GitHub, а ваше ім'я з'явиться в подяках</span></a></li>
+<li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=mapping-error.yml" target="_blank" rel="noopener"><b>Знайшли хибне зіставлення?</b><span>Кнопка «Повідомити про помилку» є біля кожного зіставлення й унизу кожної сторінки: форма відкриється із заповненими положенням і заходом. Або заповніть форму одразу</span></a></li>
 <li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=new-or-changed-act.yml" target="_blank" rel="noopener"><b>Бракує акта або його змінено?</b><span>Повідомте через коротку форму на GitHub</span></a></li>
-<li><a href="#/review?step=pick"><b>Добре знаєте акти?</b><span>Перевірте 10 зіставлень у своїй галузі: у браузері або в Excel. Рецензію ви підписуєте обліковим записом GitHub, а ваше ім'я з'явиться в подяках</span></a></li>
-<li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=report.yml" target="_blank" rel="noopener"><b>Чогось бракує для вашої роботи?</b><span>Запропонуйте</span></a></li>
+<li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=scenario-source.yml" target="_blank" rel="noopener"><b>Знаєте свіжий звіт про атаку в Україні?</b><span>Надішліть посилання й одне речення, чому він важливий: з нього складуть сценарій ризику. Сценарії можна й рецензувати на їхніх сторінках; повний сценарій можна запропонувати у «Кіберризики» → «Запропонувати сценарій»</span></a></li>
+<li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=idea.yml" target="_blank" rel="noopener"><b>Чогось бракує для вашої роботи?</b><span>Опишіть завдання й те, що заважає, у короткій формі</span></a></li>
 </ul>
-
-Зміни до даних, текстів чи коду можна запропонувати через pull request на [GitHub](https://github.com/Ivan-Gokin/grc-foundation-ua).
-
-## Подяки
-
-Люди, які зробили Кресленик кращим.
-
-<div id="contrib-thanks"></div>
-
-## Співпраця
-
-З питань співпраці, використання в організації чи навчанні пишіть автору: [LinkedIn](https://www.linkedin.com/in/ivan-gokin-2ba0a4136/), [GitHub](https://github.com/Ivan-Gokin).

@@ -1,0 +1,27 @@
+name: Ідея чи побажання / Idea or request
+description: "Чого бракує для вашої роботи з Кресленим / What is missing for your work with Kreslenyk"
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: "Що ви хочете зробити / What do you want to do"
+      description: "Завдання з вашої роботи, а не рішення / The task from your work, not the solution"
+      placeholder: "Підготувати положення про застосовність для небанківської фінансової установи і показати аудитору, звідки кожна вимога"
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: "Що заважає зараз / What gets in the way now"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Як це могло б працювати (необов'язково) / How it could work (optional)"
+  - type: input
+    id: who
+    attributes:
+      label: "Ваша роль (необов'язково) / Your role (optional)"
+      placeholder: "CISO банку, GRC-аналітик, аудитор…"

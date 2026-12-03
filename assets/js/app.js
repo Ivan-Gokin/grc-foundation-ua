@@ -206,6 +206,7 @@
     if (S.view === "review") {
       S.rstep = ["pick", "run", "sign"].includes(p.get("step")) ? p.get("step") : "pick";
       S.ract = p.get("act") || ""; // applied once the data is loaded (renderReview)
+      S.rarea = p.get("area") || ""; // a link from «Як долучитися»: start in this area, at its least-reviewed act
       if (ORG_FWS.includes(p.get("fw"))) RV.fw = p.get("fw");
     }
     if (S.view === "inbox") S.ibTab = p.get("tab") === "owner" ? "owner" : "reviews";
@@ -2102,6 +2103,8 @@
       saveRV();
     }
     S.ract = "";
+    if (S.rarea && milestoneStats().some((x) => x.id === S.rarea)) { RV.area = S.rarea; RV.act = ""; saveRV(); }
+    S.rarea = "";
     const step = S.rstep || "pick";
     app.innerHTML = `<article class="page review">${step === "run" ? reviewRunHtml() : step === "sign" ? reviewSignHtml() : reviewPickHtml()}</article>`;
     if (step === "run") bindReviewRun(); else if (step === "sign") bindReviewSign(); else bindReviewPick();
@@ -2114,7 +2117,9 @@
     const areas = milestoneStats().filter((x) => x.ms.length);
     if (!areas.some((x) => x.id === RV.area)) RV.area = areas.length ? areas[0].id : "";
     const acts = reviewActs(RV.area, RV.fw);
-    if (!acts.some((x) => x.src.id === RV.act)) RV.act = acts.length ? acts[0].src.id : "";
+    // none chosen yet: the act with the smallest share of reviewed links, so a first review helps most
+    const leastReviewed = () => acts.slice().sort((a, b) => a.checked / a.links.length - b.checked / b.links.length || b.links.length - a.links.length)[0];
+    if (!acts.some((x) => x.src.id === RV.act)) RV.act = acts.length ? leastReviewed().src.id : "";
     const cur = acts.find((x) => x.src.id === RV.act);
     const batch = RV.act ? batchFor(RV.act, RV.fw, RV.n) : [];
     const inProgress = markedKeys().length;
@@ -3551,7 +3556,9 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     const field = (id, label, input, hint) => `<div class="rv-field"><label for="scp-${id}">${esc(label)}</label>${input}${hint ? `<span class="hint">${esc(hint)}</span>` : ""}</div>`;
     const text = (id, ph) => `<input id="scp-${id}" data-p="${id}" type="text" value="${esc(p[id] || "")}" placeholder="${esc(ph || "")}">`;
     const area = (id, ph, rows = 3) => `<textarea id="scp-${id}" data-p="${id}" rows="${rows}" placeholder="${esc(ph || "")}">${esc(p[id] || "")}</textarea>`;
+    const repoUrl = (CFG.repoUrl || "").replace(/\/$/, "");
     return `<p class="lead">${esc(t("scPrLead"))}</p>
+      ${repoUrl ? `<p class="notice">${esc(t("scPrQuick"))} <a href="${esc(repoUrl)}/issues/new?template=scenario-source.yml" target="_blank" rel="noopener">${esc(t("scPrQuickLink"))}</a></p>` : ""}
       <div class="sc-preview" aria-live="polite"><span class="muted">${esc(t("scPrPreview"))}</span><p class="sc-sentence">${esc(stmt)}</p></div>
       <div class="rv-layout"><section class="rv-box sc-form">
         <h2>${esc(t("scPrStmtH"))}</h2>
@@ -4297,7 +4304,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   // How to contribute: mappings checked by a person, by area (the roadmap's milestones)
   function reviewByArea() {
     const rows = milestoneStats().map(({ id, ms, rev }) => ms.length
-      ? meterHtml(t("ms_" + id), rev, ms.length, "teal")
+      ? `<a class="area-link" href="#/review?lang=${S.lang}&step=pick&area=${encodeURIComponent(id)}" title="${esc(fmt(t("areaReviewIt"), t("ms_" + id)))}">${meterHtml(t("ms_" + id), rev, ms.length, "teal")}<span class="area-go" aria-hidden="true">→</span></a>`
       : `<div class="dmeter"><span class="dmeter-label">${esc(t("ms_" + id))}</span><span class="dmeter-none">${esc(t("areaNotMapped"))}</span></div>`).join("");
     return `<h3 class="area-title">${esc(t("areaTitle"))}</h3><div class="area-meters">${rows}</div>`;
   }
