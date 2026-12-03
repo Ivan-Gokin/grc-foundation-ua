@@ -1,4 +1,4 @@
-# Who is attacking organisations like yours
+# Who attacks organisations like yours
 
 Who has been attacking organisations like yours, and what they were after. Built from public CERT-UA advisories; the groups are named only here, not in the register.
 

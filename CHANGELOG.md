@@ -2,6 +2,28 @@
 
 ## Site (unreleased)
 
+- **Polish after the review of the new layout.**
+  - Start page: the button says «Почати», and the text speaks of four steps (from «Хто ви» to «З чого почати») rather than "four questions", which the path strip also uses.
+  - Updates: what is new for your profile comes first, then subscribing; the profile in one line; «сценарії ризиків» as everywhere else; no work-in-progress badge.
+  - One count of acts: the reference menu and the search count the acts with a public text, as the start page does.
+  - The path strip is one thin line off the path (start page, reference, updates).
+  - On a phone the theme and language switches live in the menu, and the download bar keeps the count and the other formats on one line.
+  - «Ваші закони й акти»: the acts that apply come first as one list; how they hang together (the chains) is folded.
+- **Header: search, Updates, Contribute, About.**
+  - A search field in the header (key «/»). Empty, it offers the four parts of the reference (acts, controls, risk scenarios, the map) and example queries; typing lists acts, ISO/IEC 27001 and NIST CSF 2.0 controls and risk scenarios by group (↑↓, Enter); the last line searches every provision of every act. Everything runs in the browser.
+  - The menu is now Updates (the former Subscribe page: recent changes and feeds), Contribute (an outlined button) and About ▾ with two groups: Reference (acts, controls, scenarios, map) and About (what Kreslenyk is, methodology, GitHub).
+  - Guides and articles left the header; they are in the footer and linked from the steps.
+  - On a phone the search opens from an icon beside the menu button.
+- **Subscribe after the download.** On "Where to start", the pager leads on to "Subscribe to changes", with your profile. After any download (Excel, CSV, CISO Assistant), a line in the download bar suggests subscribing so the file does not go stale unnoticed.
+- **The brand in capitals** (КРЕСЛЕНИК), in the heading font.
+- **One path in four questions.**
+  - The SoA and the cyber risks are now one path in four parts, shown as arrows under the header on every page: **Who you are** (profile) › **What the law requires** (acts and standard) › **Who is attacking you** (risk scenarios) › **Where to start** (Statement of Applicability). The header keeps Explore, Subscribe, Guides and Contribute; the logo leads home.
+  - The steps of a part are tabs above the step. The left rail is gone.
+  - Steps are named in the address (`#/craft?step=soa`). Numbered addresses (`step=6`) and every `#/risks` address redirect.
+- **Risks are opt-in while the library is small.**
+  - No scenario is selected by default. "Select the recommended (N)" picks those seen against your industry or against any organisation.
+  - On "Where to start", the controls against the selected scenarios are marked "risks". "Add the controls against your risks (N)" ticks those not yet selected; nothing is added unasked.
+  - One download: the SoA workbook gains a "Cyber risks" sheet. The CISO Assistant zip holds the mapping libraries, the scenario library and the risk assessment.
 - **Header menu in the heading font, in capitals.** The top menu items now use the heading font (Tektur) in capitals, like the headings. The dropdown items, buttons and body text stay in IBM Plex Sans. The header still fits on one row from 1181 px.
 - **Cyber risks is a wizard like the SoA.**
   - Three steps in the same frame as the SoA: your profile (shared with the SoA), who attacks organisations like yours, your cyber risk register. The same rail, profile strip, data status line, «Why this» fold, filters, folding groups and download bar (Excel · CSV · CISO Assistant).
