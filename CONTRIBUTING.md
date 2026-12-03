@@ -27,7 +27,11 @@ Full procedure: [docs/BLUEPRINT.md](docs/BLUEPRINT.md), section 4.
 pip install openpyxl pyyaml
 python3 scripts/validate.py --stats
 python3 scripts/build.py && python3 -m http.server 8000 -d _site   # http://localhost:8000
+node scripts/test_soa.js
 ```
+
+`test_soa.js` порівнює положення про застосовність шести контрольних профілів з еталоном `tests/golden/soa.json`. Якщо ваша зміна даних має змінити SoA (нове зіставлення, нова застосовність), запустіть `node scripts/test_soa.js --update` і закомітьте еталон: його diff у pull request показує, що зміна дає читачам. Зміна схеми чи коду еталона не змінює.
+`test_soa.js` compares the SoA of six control profiles with `tests/golden/soa.json`. If your data change is meant to change the SoA (a new mapping, new applicability), run `node scripts/test_soa.js --update` and commit the file: its diff in the pull request shows what the change does for readers. A change of schema or code leaves it unchanged.
 
 Є шаблони issue для нового чи зміненого акта та для помилки в зіставленні.
 There are issue templates for a new or changed act and for a wrong mapping.

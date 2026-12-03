@@ -1,0 +1,2 @@
+id,sort,tier,name,version,kind,license,maintained_by,controls_file,default
+soc2-tsc-2017,10,organisation,AICPA Trust Services Criteria (SOC 2),2017 (points of focus 2022),attestation_criteria,identifiers_only,contributor,controls_soc2-tsc-2017.csv,no

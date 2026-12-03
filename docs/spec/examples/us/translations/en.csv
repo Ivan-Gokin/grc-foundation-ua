@@ -1,0 +1,27 @@
+table,key,field,text,origin
+sources,us-usc-15-6801,title,"Gramm-Leach-Bliley Act, Title V, Subtitle A: Disclosure of Nonpublic Personal Information",official
+sources,us-usc-15-45,title,"Federal Trade Commission Act, Section 5: Unfair methods of competition; unfair or deceptive acts or practices",official
+sources,us-cfr-16-314,title,Standards for Safeguarding Customer Information,official
+sources,us-ftc-2023151,title,"In the Matter of Chegg, Inc.: Decision and Order",official
+sources,us-ny-nycrr-23-500,title,Cybersecurity Requirements for Financial Services Companies,official
+provisions,us-cfr-16-314:p4-a,ref,§ 314.4(a),official
+provisions,us-cfr-16-314:p4-a,summary,Designate a qualified individual responsible for overseeing and implementing the information security program.,project
+provisions,us-cfr-16-314:p4-c-5,ref,§ 314.4(c)(5),official
+provisions,us-cfr-16-314:p4-c-5,summary,Implement multi-factor authentication for any individual accessing any information system.,project
+provisions,us-cfr-16-314:p4-i,ref,§ 314.4(i),official
+provisions,us-cfr-16-314:p4-i,summary,"The qualified individual reports in writing, at least annually, to the board of directors or equivalent governing body. Does not apply to financial institutions that maintain customer information concerning fewer than five thousand consumers (§ 314.6).",project
+provisions,us-cfr-16-314:p4-j,ref,§ 314.4(j),official
+provisions,us-cfr-16-314:p4-j,summary,"Notify the FTC of a notification event (unauthorized acquisition of unencrypted customer information) involving at least 500 consumers, as soon as possible and no later than 30 days after discovery.",project
+provisions,us-ny-nycrr-23-500:p17-a,ref,§ 500.17(a),official
+provisions,us-ny-nycrr-23-500:p17-a,summary,"Notify the superintendent electronically no later than 72 hours after determining that a cybersecurity incident has occurred at the covered entity, its affiliates or a third-party service provider.",project
+provisions,us-ny-nycrr-23-500:p12,ref,§ 500.12,official
+provisions,us-ny-nycrr-23-500:p12,summary,Multi-factor authentication. The limited exemption of § 500.19(a) applies to a covered entity under any one of its thresholds.,project
+provisions,us-ftc-2023151:part3,ref,Part III,official
+provisions,us-ftc-2023151:part3,summary,Provide multi-factor authentication methods as an option for users of the respondent's services.,project
+requirement_links,us-cfr-16-314:p4-j|csf-2.0|RS.CO-02,parameter,"At least 500 consumers; no later than 30 days after discovery; to the FTC",project
+requirement_links,us-ny-nycrr-23-500:p17-a|csf-2.0|RS.CO-02,parameter,No later than 72 hours after determining that a cybersecurity incident has occurred; to the superintendent,project
+legal_categories,glba-fi-ftc,label,Financial institution under the FTC's GLBA jurisdiction (non-bank),project
+legal_categories,fi-under-5000-consumers,label,Maintains customer information concerning fewer than 5000 consumers,project
+legal_categories,nydfs-covered-entity,label,Covered entity of the New York Department of Financial Services,project
+legal_categories,nydfs-limited-exemption,label,"Qualifies for the limited exemption of 23 NYCRR 500.19(a): fewer than 20 employees and independent contractors with affiliates; or less than $7.5M gross annual revenue in each of the last 3 fiscal years; or less than $15M year-end total assets with affiliates",project
+legal_categories,chegg-inc,label,"Chegg, Inc. (the respondent)",project

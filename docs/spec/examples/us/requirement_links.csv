@@ -1,0 +1,8 @@
+id,provision_id,framework_id,control_id,relationship,rationale,coverage,policies,mapped_by,reviewed_by,review_status,date,decisions,grounds
+us-cfr-16-314:p4-a|csf-2.0|GV.RR-02,us-cfr-16-314:p4-a,csf-2.0,GV.RR-02,intersects_with,semantic,partial,,example,,ai_draft,2026-12-03,,text
+us-cfr-16-314:p4-c-5|csf-2.0|PR.AA-03,us-cfr-16-314:p4-c-5,csf-2.0,PR.AA-03,subset_of,semantic,full,,example,,ai_draft,2026-12-03,,text
+us-cfr-16-314:p4-i|csf-2.0|GV.RR-02,us-cfr-16-314:p4-i,csf-2.0,GV.RR-02,intersects_with,semantic,partial,,example,,ai_draft,2026-12-03,,text
+us-cfr-16-314:p4-j|csf-2.0|RS.CO-02,us-cfr-16-314:p4-j,csf-2.0,RS.CO-02,subset_of,semantic,full,,example,,ai_draft,2026-12-03,,text
+us-ny-nycrr-23-500:p17-a|csf-2.0|RS.CO-02,us-ny-nycrr-23-500:p17-a,csf-2.0,RS.CO-02,subset_of,semantic,full,,example,,ai_draft,2026-12-03,,text
+us-ny-nycrr-23-500:p12|csf-2.0|PR.AA-03,us-ny-nycrr-23-500:p12,csf-2.0,PR.AA-03,subset_of,semantic,full,,example,,ai_draft,2026-12-03,,text
+us-ftc-2023151:part3|csf-2.0|PR.AA-03,us-ftc-2023151:part3,csf-2.0,PR.AA-03,subset_of,semantic,full,,example,,ai_draft,2026-12-03,,text

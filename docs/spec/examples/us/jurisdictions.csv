@@ -1,0 +1,3 @@
+id,parent,kind,iso_code,eli_segment,languages
+US,,federation,US,us,en
+US-NY,US,subnational,US-NY,us-ny,en

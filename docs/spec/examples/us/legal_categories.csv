@@ -1,0 +1,6 @@
+id,parent,group,sort,selectable
+glba-fi-ftc,,status,1,yes
+fi-under-5000-consumers,glba-fi-ftc,size,2,yes
+nydfs-covered-entity,,status,3,yes
+nydfs-limited-exemption,nydfs-covered-entity,size,4,yes
+chegg-inc,,party,5,no

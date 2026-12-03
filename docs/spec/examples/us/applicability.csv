@@ -1,0 +1,5 @@
+source_id,sector_id,requires,basis,verified,except,unless,decisions
+us-usc-15-6801,glba-fi-ftc,,example,no,,,
+us-cfr-16-314,glba-fi-ftc,,example,no,,,
+us-ny-nycrr-23-500,nydfs-covered-entity,,example,no,,,
+us-ftc-2023151,chegg-inc,,example,no,,,

@@ -1,0 +1,8 @@
+id,source_id,provision_type,applies_to,notes,decisions,grounds,checked_edition
+us-cfr-16-314:p4-a,us-cfr-16-314,substantive,,,,text,
+us-cfr-16-314:p4-c-5,us-cfr-16-314,substantive,,,,text,
+us-cfr-16-314:p4-i,us-cfr-16-314,substantive,!fi-under-5000-consumers,,,text,
+us-cfr-16-314:p4-j,us-cfr-16-314,substantive,,,,text,
+us-ny-nycrr-23-500:p17-a,us-ny-nycrr-23-500,substantive,,,,text,
+us-ny-nycrr-23-500:p12,us-ny-nycrr-23-500,substantive,!nydfs-limited-exemption,,,text,
+us-ftc-2023151:part3,us-ftc-2023151,substantive,,,,text,
