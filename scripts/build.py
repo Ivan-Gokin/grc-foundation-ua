@@ -25,6 +25,7 @@ import hashlib
 import html
 import io
 import json
+import os
 import re
 import shutil
 import urllib.parse
@@ -37,6 +38,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 
 import corpus
 import export_ciso_assistant
+import digest
 import mapdata
 import oscal
 import packs
@@ -497,12 +499,16 @@ def main():
     sc_err, _ = scenarios.check(sc)
     if sc_err:
         raise SystemExit("data/risk-scenarios.yaml has errors, run scripts/validate.py:\n" + "\n".join(sc_err[:20]))
-    sc_files = scenarios.export(OUT, sc, meta["site_url"])
+    # publication dates of every update, carried from the live site: the feeds and the «Оновлення» page group by them
+    pub = digest.Published(meta["site_url"], warn=lambda m: print("warning:", m), fetch=os.environ.get("GRC_FETCH_PUBLISHED", "1") != "0")
+    sc_files = scenarios.export(OUT, sc, meta["site_url"], pub)
     # the manifest the CISO Assistant sync script reads (scripts/ciso_assistant_sync.py, docs/CISO_ASSISTANT_SYNC.md)
     ca_index = write_ca_index(OUT / "data" / "ciso-assistant")
     shutil.copy2(ROOT / "scripts" / "ciso_assistant_sync.py", OUT / "data" / "ciso-assistant" / "ciso_assistant_sync.py")
     # what changed in the register and the mappings: data/updates.json and the laws feeds (git history: fetch-depth 0)
-    up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m))
+    up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m), pub=pub,
+                                         extra_events=scenarios.scenario_events(sc, pub))
+    up_files.append(pub.save(OUT))
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
         z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
     # jurisdiction packs in the exchange format (docs/spec/pack-v0.md), checked to rebuild the working tables exactly

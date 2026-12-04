@@ -2100,3 +2100,39 @@ b, strong { font-weight: 600; }
   .soa-bar .btn:not(.btn-primary) { padding: 4px 8px; font-size: var(--fs-sm); min-height: 0; }
   .soa-bar .btn-primary { grid-column: 1 / -1; grid-row: 3; width: 100%; }
 }
+
+/* ============================================================ header 2026-12-04: the brand on the left; search, sections, theme and language on the right */
+@media (min-width: 901px) {
+  .hsearch { margin-left: auto; flex: 0 1 340px; min-width: 200px; }
+  .header-tools { margin-left: 0; }
+}
+@media (min-width: 1181px) {
+  .nav { margin-right: 0; flex: none; }
+}
+@media (min-width: 1181px) and (max-width: 1320px) { .hsearch { max-width: 340px; } }
+@media (max-width: 1180px) and (min-width: 901px) {
+  /* the search, theme and language on the first row; the sections drop to a second row, still on the right */
+  .hsearch { order: 1; }
+  .header-tools { order: 2; }
+  .nav { order: 3; flex-basis: auto; margin-left: auto; }
+}
+
+/* «Як допомогти»: an icon beside each way to help */
+.help-list a[data-ic] { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 12px 0; }
+.help-list .hl-ic {
+  grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; margin-top: 2px;
+  background: var(--accent-tint); color: var(--accent);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.help-list .hl-ic svg.nav-ic { width: 22px; height: 22px; margin: 0; }
+.help-list a[data-ic]:hover .hl-ic { background: var(--accent); color: var(--on-accent); }
+
+/* «Що нового»: one block per day of publication */
+.sub-days { display: grid; gap: 14px; }
+.sub-day h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 2px; font-size: var(--fs-h3); }
+.sub-day-sum { margin: 0 0 8px; color: var(--muted); font-size: var(--fs-ui); }
+.sub-day .sub-recent li { grid-template-columns: 170px minmax(0, 1fr); }
+.sub-more { margin-top: 6px; }
+.sub-more summary { cursor: pointer; font-size: var(--fs-sm); color: var(--accent); }
+.sub-more .sub-recent { margin-top: 6px; }
+@media (max-width: 900px) { .sub-day .sub-recent li { grid-template-columns: 1fr; } }

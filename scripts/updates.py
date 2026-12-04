@@ -11,10 +11,14 @@ The git events need the full history (CI checks out with fetch-depth: 0). In a s
 warning and the feeds carry only mapped and reviewed events. The first commit that adds more than BASELINE acts at once
 is the initial import, not news: its acts get no "added" event.
 
+Every event also gets the date it was first published (scripts/digest.py): the site and the feeds group updates by
+that day, one digest per day.
+
 Outputs (under <out>, normally _site/):
-  data/updates.json                    every event, newest first, for the site's Subscribe page
-  feeds/laws/<lang>/all.xml            Atom: every event
-  feeds/laws/<lang>/<sector>.xml       Atom: events of acts that apply to that sector (data/applicability.csv; a
+  data/updates.json                    every event (and the scenario events of scripts/scenarios.py), newest first,
+                                       with its publication date, for the site's «Оновлення» page
+  feeds/laws/<lang>/all.xml            Atom: one entry per completed day with every event of that day
+  feeds/laws/<lang>/<sector>.xml       the same for the acts that apply to that sector (data/applicability.csv; a
                                        sector also gets the acts of its broader and narrower sectors and of "general")
 
 usage: python3 scripts/updates.py [outdir=_site]
@@ -32,12 +36,20 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import digest  # noqa: E402
 import reviews  # noqa: E402
 
 BASELINE = 30  # a commit adding more acts than this is an import, not news
-MAX_ENTRIES = 100  # per feed
 PACKAGER = "grc-foundation-ua"
 LANGS = ("uk", "en")
+# how a day's digest counts each kind (its title); the counted thing is the act
+COUNT = {
+    "added": ("new acts", "нові акти"),
+    "edition": ("new wordings", "нові редакції"),
+    "repealed": ("repealed", "втратили чинність"),
+    "mapped": ("acts mapped", "зіставлено актів"),
+    "reviewed": ("acts reviewed", "перевірено актів"),
+}
 KIND = {
     "added": ("New act in the register", "Новий акт у реєстрі"),
     "edition": ("New wording checked", "Звірено нову редакцію"),
@@ -171,43 +183,53 @@ def events_all(warn=print):
     return events, ds
 
 
-def title(e, src, lang):
-    ref = src.get(f"short_ref_{lang}") or src.get("short_ref_uk") or e["source_id"]
-    k = KIND[e["kind"]][0 if lang == "en" else 1]
-    if e["kind"] == "mapped":
-        return f"{k}: {ref}" + (f", {e['count']} provisions" if lang == "en" else f", положень: {e['count']}")
-    if e["kind"] == "reviewed":
-        return f"{k}: {ref}" + (f" ({e['reviewer']})" if e.get("reviewer") else "")
-    return f"{k}: {ref}"
+def event_key(e):
+    """What identifies an event across builds (scripts/digest.py keeps its publication date under this key)."""
+    return "|".join(["laws", e["kind"], e["source_id"], e["date"], str(e.get("count", "")), e.get("note", "")])
 
 
-def atom(site, lang, feed_title, path, items, sources):
+def day_title(day, items, lang):
+    per = defaultdict(set)
+    for e in items:
+        per[e["kind"]].add(e["source_id"])
+    parts = [f"{COUNT[k][0 if lang == 'en' else 1]}: {len(per[k])}" for k in COUNT if per.get(k)]
+    head = "Laws and regulations" if lang == "en" else "Закони й нормативні акти"
+    text = ", ".join(parts)
+    return f"{head}, {digest.day_label(day, lang)}. {text[:1].upper()}{text[1:]}"
+
+
+def day_html(day, items, lang, site, sources):
     base = site.rstrip("/")
-    updated = f"{items[0]['date']}T00:00:00Z" if items else "2026-12-01T00:00:00Z"
-    x = ['<?xml version="1.0" encoding="utf-8"?>', f'<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">',
-         f"<title>{escape(feed_title)}</title>", f'<link rel="self" href="{escape(base + "/" + path)}"/>',
-         f'<link rel="alternate" href="{escape(base + "/#/subscribe")}"/>', f"<id>urn:{PACKAGER}:feed:{path}</id>",
-         f"<updated>{updated}</updated>",
-         f"<author><name>{'ISMS Compliance Kreslenyk' if lang == 'en' else 'Кресленик відповідності СУІБ'}</name></author>"]
-    for e in items[:MAX_ENTRIES]:
-        src = sources[e["source_id"]]
-        body = src.get(f"title_{lang}") or src.get("title_uk") or ""
-        if e.get("note"):
-            body += f" ({e['note']})"
-        x += ["<entry>", f"<title>{escape(title(e, src, lang))}</title>",
-              f'<link rel="alternate" href="{escape(base + "/#/sources?act=" + e["source_id"])}"/>',
-              f"<id>urn:{PACKAGER}:update:{e['kind']}:{e['source_id']}:{e['date']}</id>",
-              f"<updated>{e['date']}T00:00:00Z</updated>", f"<summary>{escape(body)}</summary>",
-              f'<category term="{e["kind"]}"/>', "</entry>"]
-    x.append("</feed>")
-    return "\n".join(x) + "\n"
+    rows = []
+    for k in COUNT:
+        es = [e for e in items if e["kind"] == k]
+        if not es:
+            continue
+        rows.append(f"<p><strong>{escape(KIND[k][0 if lang == 'en' else 1])}</strong></p><ul>")
+        for e in es:
+            src = sources[e["source_id"]]
+            ref = src.get(f"short_ref_{lang}") or src.get("short_ref_uk") or e["source_id"]
+            full = src.get(f"title_{lang}") or src.get("title_uk") or ""
+            extra = (f", {e['count']} provisions" if lang == "en" else f", положень: {e['count']}") if k == "mapped" else (
+                f" ({e['note']})" if e.get("note") else f" ({e['reviewer']})" if k == "reviewed" and e.get("reviewer") else "")
+            rows.append(f'<li><a href="{escape(base + "/#/sources?act=" + e["source_id"])}">{escape(ref)}</a>{escape(extra)}'
+                        + (f". {escape(full)}" if full and full != ref else "") + "</li>")
+        rows.append("</ul>")
+    return "".join(rows)
 
 
-def export(out, site, warn=print):
+def export(out, site, warn=print, pub=None, extra_events=()):
+    """Write updates.json and the laws feeds. pub: digest.Published (publication dates); extra_events: the scenario
+    events of scripts/scenarios.py, already stamped, to list on the site beside these."""
     out = Path(out)
     events, ds = events_all(warn)
+    pub = pub or digest.Published(site, warn, fetch=False)
+    for e in events:
+        e["published"] = pub.stamp(event_key(e), e["date"])
+    events.sort(key=lambda e: (e["published"], e["date"], e["kind"], e["source_id"]), reverse=True)
+    listed = sorted([*events, *extra_events], key=lambda e: (e["published"], e["date"]), reverse=True)
     (out / "data").mkdir(parents=True, exist_ok=True)
-    (out / "data" / "updates.json").write_text(json.dumps(events, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    (out / "data" / "updates.json").write_text(json.dumps(listed, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     tree, sector_rows = sector_tree()
     acts = applies(ds["sources"])
     files = ["data/updates.json"]
@@ -222,7 +244,11 @@ def export(out, site, warn=print):
             feeds.append((r["id"], f"{head}: {label}", [e for e in events if acts.get(e["source_id"], set()) & want]))
         for name, feed_title, items in feeds:
             path = (base / f"{name}.xml").as_posix()
-            (out / path).write_text(atom(site, lang, feed_title, path, items, ds["sources"]), encoding="utf-8")
+            xml = digest.atom(site=site, lang=lang, title=feed_title, feed_path=path, alternate=site.rstrip("/") + "/#/subscribe",
+                              packager=PACKAGER, stream="laws", days=digest.completed_days(items, pub.today),
+                              entry_title=lambda d, its, lang=lang: day_title(d, its, lang),
+                              entry_html=lambda d, its, lang=lang: day_html(d, its, lang, site, ds["sources"]))
+            (out / path).write_text(xml, encoding="utf-8")
             files.append(path)
     return files, events
 

@@ -7,6 +7,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # every night after midnight in Kyiv (22:15 UTC is 00:15 in winter, 01:15 in summer): the feeds get the digest of the
+  # day just ended even when nothing was pushed (scripts/digest.py)
+  schedule:
+    - cron: "15 22 * * *"
 
 permissions:
   contents: write  # to commit the readable copies of the workbooks (mappings/*.csv)
