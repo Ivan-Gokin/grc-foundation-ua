@@ -41,6 +41,36 @@
 - **Data status** (About → «Стан даних», linked from the start page's status card; `scripts/quality.py`): how complete, checked and current the data is, computed from the repository with no visitor data. The beta target: acts mapped by AI and reviewed by AI until the last round finds no major comment for the AI to fix; НД ТЗІ, NATO policies and DSTU are optional for the beta (owner, 2026-12-03), so the target counts 64 of 100 acts (all acts: 67 of 159; 10 more await a confirmation round; `data/ai_reviews.csv` records each act's last round). Acts mapped to controls (73 of 159), acts with their text in the project, mapped acts that went through an AI hostile review (`data/ai_reviews.csv`: all 77), mappings checked by a person (none yet), rows resting on an interpretation, acts mapped against the current edition, owner questions settled, and complete risk scenarios. `data/quality_history.csv` keeps one row per release (`quality.py --record` when cutting one); the site shows the previous release beside each figure.
 - **Risk scenarios: what a scenario is and when it is complete** (`scenarios/README.md`): events from threat intelligence, deduplicated and stripped of organisation details, from which the ISO/IEC 27001 and SP 800-53 requirements follow; complete when the actor (or the lack of attribution), the victimology, the attack vector, the goal and the derived controls are known. Every source counts; CERT-UA's reports of 2026 are the baseline. All 13 scenarios meet the rule; 4 come from 2026 reports.
 
+## Model and formats (unreleased)
+
+The first steps of the multi-jurisdiction plan (audit «КРЕСЛЕНИК для багатьох юрисдикцій», 2026-12-03): the ones that only add and do not change what readers get. Every SoA of the six control profiles stays exactly as it was (`node scripts/test_soa.js`).
+
+- **Golden SoA.** `assets/js/engine.js` holds who an act and a provision apply to and which controls they drive. The site and Node now run the same code; it was checked against the original functions on every profile. `scripts/test_soa.js` compares step 6 of the SoA and the visible acts for six profiles with `tests/golden/soa.json`. CI runs it.
+- **Jurisdiction in the data.**
+  - New `data/jurisdictions.csv` (UA, EU, INT for treaties, NATO) and `data/source_kinds.csv`. The kinds are shared by every jurisdiction: treaty, statute, decree, regulation, court decision, enforcement action, contract clause, standard, guidance, policy.
+  - Sources get `jurisdiction` and `kind`. Forms of acts get their jurisdiction and default kind. Bodies and decisions get `jurisdiction`; a decision may also have `method`, for a rule of the method.
+  - `validate.py` checks all of these. It also checks that every CSV's columns match its schema in `datapackage.json`, which fixed two outdated schemas.
+- **Frameworks** get `kind` (control catalogue, attestation criteria, maturity model, baseline), `license` (full_text or identifiers_only) and `maintained_by`. The project maintains ISO/IEC 27001 and NIST CSF; any other framework package is maintained by whoever adds it.
+- **Licences.** The code is under Apache-2.0 (`LICENSE`); the data and texts stay under CC BY 4.0 (`LICENSE-DATA`).
+- **Interface strings, one file per language** (`assets/js/i18n/uk.js`, `en.js`). The strings themselves did not change.
+- **Jurisdiction packs** (`docs/spec/pack-v0.md`, `scripts/packs.py`). The build writes `_site/packs/`: a shared pack plus one pack per jurisdiction (ua, eu, int, nato), each a Frictionless Tabular Data Package.
+  - Every text sits in `translations/<lang>.csv`, so no column name holds a language.
+  - Every source has an absolute URI.
+  - The build rebuilds every working table from the packs and stops on any difference. All packs pass the Frictionless validator.
+  - The working CSV and Excel files are unchanged.
+- **OSCAL 1.2.3 export** (`scripts/oscal.py`, `_site/oscal/`):
+  - the requirements as a catalog, in Ukrainian and English;
+  - NIST CSF 2.0 and ISO/IEC 27001 as catalogs (ISO with identifiers and the project's own labels only);
+  - the mappings as mapping collections, with IR 8477 relationships.
+
+  `scripts/test_oscal.js` validates the export against the official schemas (`tools/oscal/schemas/`, NIST, public domain). CI runs it. The CISO Assistant libraries stay the main export.
+- **Stress test of the schema on US law** (`docs/spec/examples/us/`, `scripts/check_pack_example.py`). Written by hand from four sources, not processed as data: the GLBA, the FTC Safeguards Rule, 23 NYCRR 500 and an FTC order, plus SOC 2. 88 of 94 checks fit v0.1. The gaps are the ones the audit predicted:
+  - the relations `interprets`, `sets_floor_for` and `modelled_on`;
+  - size thresholds as organisation features;
+  - how far a decision binds;
+  - periods of validity.
+- Four duplicate rows were removed from `data/csf_policies.csv`.
+
 ## Data (unreleased)
 
 - **Batch 11: payments and information law.** Eight acts mapped to controls, 203 provisions and 839 mappings: NBU Resolutions No. 123/2024 (information security of payment services providers), 58/2023 and 80/2025, the Laws on Payment Services (1591-IX), on Information (2657-XII), on Electronic Documents (851-IV) and on Public Electronic Registers (1907-IX), and CMU Resolution No. 263/2022. They went through five rounds of hostile review by AI reviewers (`docs/review-2026-12-b11`); valid major comments per round fell 46 → 40 → 34 → 28 → 15. The review stopped at its round cap without converging, so `data/ai_reviews.csv` records the acts as not converged. No person has checked the mappings yet.

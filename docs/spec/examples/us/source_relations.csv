@@ -1,0 +1,5 @@
+source_id,relation,related_id,source_url,confidence,verified
+us-cfr-16-314,based_on,us-usc-15-6801,https://www.law.cornell.edu/cfr/text/16/314.6,high,no
+us-cfr-16-314,modelled_on,us-ny-nycrr-23-500,https://www.federalregister.gov/documents/2023/11/13/2023-24412/standards-for-safeguarding-customer-information,high,no
+us-usc-15-6801,sets_floor_for,us-ny-nycrr-23-500,https://www.law.cornell.edu/uscode/text/15/6807,medium,no
+us-ftc-2023151,interprets,us-usc-15-45,https://www.ftc.gov/system/files/ftc_gov/pdf/2023151-Chegg-Decision-and-Order.pdf,high,no

@@ -1,0 +1,5 @@
+id,parent,kind,iso_code,eli_segment,languages,label_uk,label_en,note_uk,note_en
+UA,,state,UA,ua,uk,Україна,Ukraine,,
+EU,,union,,eu,bg;cs;da;de;el;en;es;et;fi;fr;ga;hr;hu;it;lt;lv;mt;nl;pl;pt;ro;sk;sl;sv,Європейський Союз,European Union,"Код EU — виняткова резервація ISO 3166-1; акти ЄС тут довідкові (scope reference)","EU is an exceptionally reserved ISO 3166-1 code; EU acts are reference material here (scope reference)"
+INT,,international,,int,,Міжнародні договори,International treaties,"Міжнародні договори; де вони діють для України, видно з регуляторних ланцюгів (ratifies, ensures_implementation_of)","International treaties; where they apply to Ukraine is shown by the regulatory chains"
+NATO,,international_organisation,,nato,en;fr,НАТО,NATO,"Політики й директиви НАТО; для України діють через національні акти (регуляторні ланцюги)","NATO policies and directives; they apply in Ukraine through national acts (regulatory chains)"

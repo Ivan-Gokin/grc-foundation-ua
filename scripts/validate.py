@@ -43,6 +43,9 @@ ENUMS = {
     "yesno": {"yes", "no"},
     "decision_kind": {"assumption", "regulator", "practice"},
     "decision_status": {"", "decided", "proposed"},
+    "framework_kind": {"control_catalog", "attestation_criteria", "maturity_model", "baseline"},
+    "framework_license": {"full_text", "identifiers_only"},
+    "jurisdiction_kind": {"state", "federation", "subnational", "union", "international", "international_organisation"},
 }
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*$")
 PROV_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*:[A-Za-z0-9.:\-]+$")
@@ -135,7 +138,35 @@ def unique(name, rows, key="id", pattern=ID_RE):
 def main():
     stats = "--stats" in sys.argv
 
-    types = unique("source_types.csv", load("source_types.csv"), pattern=re.compile(r"^[a-z_]+$"))
+    # every CSV in data/ described in datapackage.json has exactly the columns its schema lists, in that order
+    import json
+    pkg = json.loads((DATA / "datapackage.json").read_text(encoding="utf-8"))
+    for res in pkg["resources"]:
+        path = DATA / res["path"]
+        if res.get("format") != "csv" or "schema" not in res or not path.exists():
+            continue
+        with open(path, encoding="utf-8", newline="") as fh:
+            header = next(csv.reader(fh), [])
+        names = [f["name"] for f in res["schema"]["fields"]]
+        if header != names:
+            errors.append(f"datapackage.json [{res['name']}]: columns of {res['path']} {header} differ from the schema {names}")
+    # jurisdictions and the shared kinds of sources (docs/spec/pack-v0.md)
+    jur_rows = load("jurisdictions.csv")
+    jurisdictions = unique("jurisdictions.csv", jur_rows, pattern=re.compile(r"^[A-Z]{2,4}(-[A-Z0-9]{1,3})?$"))
+    jur_eli = {r["id"]: r["eli_segment"] for r in jur_rows}
+    for r in jur_rows:
+        check_enum("jurisdictions.csv", r, "kind", "jurisdiction_kind")
+        if r["parent"] and r["parent"] not in jurisdictions:
+            err("jurisdictions.csv", r, f"unknown parent '{r['parent']}'")
+    kinds = unique("source_kinds.csv", load("source_kinds.csv"), pattern=re.compile(r"^[a-z_]+$"))
+    type_rows = load("source_types.csv")
+    types = unique("source_types.csv", type_rows, pattern=re.compile(r"^[a-z_]+$"))
+    type_jur = {r["id"]: r.get("jurisdiction", "") for r in type_rows}
+    for r in type_rows:
+        if r.get("jurisdiction") and r["jurisdiction"] not in jurisdictions:
+            err("source_types.csv", r, f"unknown jurisdiction '{r['jurisdiction']}'")
+        if r.get("kind") and r["kind"] not in kinds:
+            err("source_types.csv", r, f"unknown kind '{r['kind']}' (see source_kinds.csv)")
     groups = unique("sector_groups.csv", load("sector_groups.csv"))
     sector_rows = load("sectors.csv")
     sectors = unique("sectors.csv", sector_rows)
@@ -151,6 +182,10 @@ def main():
     frameworks = unique("frameworks.csv", fw_rows)
     controls = {}
     for fw in fw_rows:
+        check_enum("frameworks.csv", fw, "kind", "framework_kind")
+        check_enum("frameworks.csv", fw, "license", "framework_license")
+        if not fw.get("maintained_by"):
+            err("frameworks.csv", fw, "maintained_by is required (project, or who added the package)")
         if fw["tier"] != "organisation":
             continue
         name = fw["controls_file"]
@@ -175,6 +210,14 @@ def main():
         elis.add(e)
         if r["type"] not in types:
             err("sources.csv", r, f"unknown type '{r['type']}'")
+        if r.get("jurisdiction") not in jurisdictions:
+            err("sources.csv", r, f"unknown jurisdiction '{r.get('jurisdiction')}' (see jurisdictions.csv)")
+        elif type_jur.get(r["type"]) and type_jur[r["type"]] != r["jurisdiction"]:
+            err("sources.csv", r, f"jurisdiction {r['jurisdiction']} differs from that of its type {r['type']} ({type_jur[r['type']]})")
+        elif not e.startswith("http") and e.split("/")[1:2] != [jur_eli[r["jurisdiction"]]]:
+            err("sources.csv", r, f"eli '{e}' must start with eli/{jur_eli[r['jurisdiction']]}/ for jurisdiction {r['jurisdiction']}")
+        if r.get("kind") not in kinds:
+            err("sources.csv", r, f"unknown kind '{r.get('kind')}' (see source_kinds.csv)")
         for f in ("status", "binding", "role", "text_access", "scope", "domain"):
             check_enum("sources.csv", r, f)
         n = r["register_no"]
@@ -210,13 +253,19 @@ def main():
         if r.get("url") and r["origin"] != "cis-2024":
             err("policies.csv", r, "url is for the CIS templates only (origin=cis-2024)")
     csf_ids = {r["id"] for r in load("controls_csf-2.0.csv")}
+    seen_cp = set()
     for r in load("csf_policies.csv"):
+        if (r["csf_id"], r["policy_id"]) in seen_cp:
+            err("csf_policies.csv", r, f"duplicate row {r['csf_id']},{r['policy_id']}")
+        seen_cp.add((r["csf_id"], r["policy_id"]))
         if r["csf_id"] not in csf_ids or r["policy_id"] not in POLICIES:
             err("csf_policies.csv", r, f"unknown CSF subcategory or document: {r['csf_id']} / {r['policy_id']}")
     for r in load("decisions.csv"):
         if r["id"] in DECISIONS or not re.match(r"^[A-Z][A-Za-z0-9\-]*$", r["id"]):
             err("decisions.csv", r, f"id '{r['id']}' is a duplicate or not like AUTH-30")
         DECISIONS[r["id"]] = r
+        if r.get("jurisdiction") not in jurisdictions | {"method"}:
+            err("decisions.csv", r, f"jurisdiction '{r.get('jurisdiction')}' must be one of jurisdictions.csv or 'method' (a rule of the method)")
         check_enum("decisions.csv", r, "kind", "decision_kind")
         check_enum("decisions.csv", r, "status", "decision_status")
         if not DATE_RE.match(r["date"]):
@@ -291,6 +340,8 @@ def main():
     actors = unique("actors.csv", actor_rows)
     for r in actor_rows:
         check_enum("actors.csv", r, "band")
+        if r.get("jurisdiction") not in jurisdictions:
+            err("actors.csv", r, f"unknown jurisdiction '{r.get('jurisdiction')}'")
         check_enum("actors.csv", r, "verified", "yesno")
         if r["parent"] and r["parent"] not in actors:
             err("actors.csv", r, f"unknown parent '{r['parent']}'")

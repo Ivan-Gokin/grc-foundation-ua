@@ -347,7 +347,6 @@ RC.RP-06,threat-response
 RC.RP-06,incident-response-standard
 RC.RP-06,incident-response
 RC.RP-06,contingency-planning
-RC.RP-06,incident-response
 RS.AN-03,threat-response
 RS.AN-03,incident-response-standard
 RS.AN-03,incident-response
@@ -372,9 +371,6 @@ RS.CO-03,threat-response
 RS.CO-03,incident-response-standard
 RS.CO-03,incident-response
 RS.CO-03,contingency-planning
-RS.CO-03,threat-response
-RS.CO-03,incident-response-standard
-RS.CO-03,incident-response
 RS.MA-01,threat-response
 RS.MA-01,incident-response-standard
 RS.MA-01,incident-response

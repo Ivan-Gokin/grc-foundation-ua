@@ -61,7 +61,7 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
 
 | Part | Technology |
 |---|---|
-| Site | one `index.html`, vanilla JS (`assets/js/app.js`, about 2,200 lines; UI strings in `assets/js/i18n.js`), CSS; vendored PapaParse (CSV), marked (Markdown), SheetJS (Excel, loaded on demand) |
+| Site | one `index.html`, vanilla JS (`assets/js/app.js`, about 2,200 lines; UI strings in `assets/js/i18n/<lang>.js`), CSS; vendored PapaParse (CSV), marked (Markdown), SheetJS (Excel, loaded on demand) |
 | Page texts | Markdown in `content/` (home, method, about, guide chapters, articles, the "Craft your baseline" steps), one file per language |
 | Data tooling | Python 3.12, `openpyxl` 3.1.5 only (`scripts/mapdata.py`, `validate.py`, `build.py`) |
 | CI/CD | GitHub Actions (`.github/workflows/site.yml`): validate and build on every pull request; publish to Pages on `main`; the built site is kept as a run artifact |
@@ -135,7 +135,7 @@ Each of these rules came from a review defect that kept recurring. Keep them.
 | Text corpus and source ledger | `corpus/` (`index.csv`, texts per document type); `GROUP`, `METADATA_ONLY_TYPES`, `NO_TEXT_TYPES` in `scripts/corpus.py` | Empty it and add your acts' texts with `scripts/corpus.py add`. Check first which documents are free of copyright in your country, and keep standards and restricted documents out. |
 | Mapping workbooks | `mappings/*.xlsx` | Start one workbook per group of acts. Copy an existing workbook, clear its rows, and keep the sheets and headers. |
 | Workbook headers and labels | `scripts/mapdata.py` (`PROV_SHEET`, `PROV_COLS`, `LINK_COLS`, value labels) | They are in Ukrainian. Translate the header texts and help notes; keep the field names. |
-| Languages | `*_uk` / `*_en` columns; `assets/js/i18n.js` (`uk`, `en` blocks); `content/*.uk.md`, `*.en.md`; `config.js` `defaultLang` | The code assumes two languages: a primary one in the `_uk` columns and English in the `_en` columns. **Easiest path:** keep the column names and treat `_uk` as "primary language". **Clean path:** rename the suffix in `mapdata.py`, `build.py`, `validate.py`, `app.js` and `datapackage.json` (about 60 places) and rename the i18n block and content files. |
+| Languages | `*_uk` / `*_en` columns; `assets/js/i18n/<lang>.js` (one file per language); `content/*.uk.md`, `*.en.md`; `config.js` `defaultLang` | The code assumes two languages: a primary one in the `_uk` columns and English in the `_en` columns. **Easiest path:** keep the column names and treat `_uk` as "primary language". **Clean path:** rename the suffix in `mapdata.py`, `build.py`, `validate.py`, `app.js` and `datapackage.json` (about 60 places) and rename the i18n block and content files. |
 | National framework translation | `controls_csf-2.0.csv` (`text_uk`), `frameworks.csv` notes | Use an official translation if your regulator published one, and credit it. |
 | System-level baselines | `data/sp800-53/profiles.csv`, `baselines_ua.csv` | Add your national baseline profiles if any exist. Otherwise keep only the CSF expansion. |
 | Page texts | `content/` | Rewrite the home, method, about and guide pages for your audience. The methodology chapter is mostly reusable. |

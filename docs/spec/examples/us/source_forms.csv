@@ -1,0 +1,5 @@
+id,sort,jurisdiction,kind,actor
+us_code,1,US,statute,us-congress
+cfr_rule,2,US,regulation,us-ftc
+ftc_order,3,US,enforcement_action,us-ftc
+nycrr_regulation,4,US-NY,regulation,us-ny-dfs
