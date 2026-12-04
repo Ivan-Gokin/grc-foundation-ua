@@ -8,7 +8,7 @@
   const GLYPH = { equal: "=", subset_of: "⊂", superset_of: "⊃", intersects_with: "∩", no_relationship: "∅" };
   const FILES = [
     "sources.csv", "source_types.csv", "sectors.csv", "sector_groups.csv", "applicability.csv", "source_relations.csv",
-    "provisions.csv", "mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
+    "site/provisions.csv", "site/mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
     "sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/profiles.csv",
     "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "decisions.csv", "policies.csv", "csf_policies.csv",
   ];
@@ -94,8 +94,14 @@
   }
 
   // ------------------------------------------------------------------ data
+  // Everything the pages need, fetched at once. provisions and mappings come from the site's lighter copies (data/site/,
+  // scripts/build.py); the mappings' texts (parameter set by law, notes) load separately, see ensureTexts().
+  const optional = (p, empty) => p.catch(() => empty);
   async function loadAll() {
-    const tables = await Promise.all(FILES.map(loadCsv));
+    const json = (f) => fetch(`data/${f}`).then((r) => r.json());
+    const [tables, revs, cix, meta, pkg] = await Promise.all([Promise.all(FILES.map(loadCsv)),
+      optional(loadCsv("reviews.csv"), []), optional(loadCsv("corpus-index.csv"), []),
+      optional(json("meta.json"), null), optional(json("datapackage.json"), null)]);
     const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
     const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols] = tables;
     // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (assets/js/engine.js)
@@ -142,22 +148,11 @@
     D.profileSources = new Set(profiles.filter((x) => x.kind === "baseline" || x.kind === "sector").map((x) => x.source_id));
     D.csfTo53 = {};
     m53.forEach((r) => (D.csfTo53[r.csf_id] = D.csfTo53[r.csf_id] || []).push(r.sp800_53_id));
-    try {
-      const [meta, pkg] = await Promise.all([
-        fetch("data/meta.json").then((r) => r.json()),
-        fetch("data/datapackage.json").then((r) => r.json()),
-      ]);
-      D.meta = meta; D.pkg = pkg;
-    } catch (e) { D.meta = null; D.pkg = null; }
-    D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f, tables[i].length]));
-    // signed reviews: optional, so a site built before they existed still opens
-    let revs = [];
-    try { revs = await loadCsv("reviews.csv"); } catch (e) { revs = []; }
+    D.meta = meta; D.pkg = pkg;
+    D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f.replace(/^site\//, ""), tables[i].length]));
+    // signed reviews and the source ledger are optional, so a site built before they existed still opens
     indexReviews(revs);
     D.rowCounts["reviews.csv"] = revs.length;
-    // where the text of each act in corpus/ came from; optional like the reviews
-    let cix = [];
-    try { cix = await loadCsv("corpus-index.csv"); } catch (e) { cix = []; }
     D.corpus = {};
     cix.forEach((r) => (D.corpus[r.source_id] = D.corpus[r.source_id] || []).push(r));
   }
@@ -592,9 +587,32 @@
   }
   const abbrObserver = new MutationObserver(() => { if (!abbrQueued) { abbrQueued = true; requestAnimationFrame(markAbbr); } });
   abbrObserver.observe(app, { childList: true, subtree: true });
+  // The mappings' texts (parameter set by law, notes) and the provisions' caveats: pages that show or export them wait
+  // for them; the rest do not. fetchTexts() starts the download (at boot, for a page that needs them), ensureTexts()
+  // puts them into the loaded data.
+  let textsFetch = null, textsLoading = null;
+  const fetchTexts = () => (textsFetch = textsFetch || Promise.all([loadCsv("site/mapping_texts.csv"), loadCsv("site/provision_notes.csv")])
+    .catch((e) => { textsFetch = null; throw e; }));
+  function ensureTexts() {
+    if (!textsLoading) textsLoading = fetchTexts().then(([maps, notes]) => {
+      maps.forEach((r) => { const m = D.mapByKey[mKey(r)]; if (m) { m.parameter_uk = r.parameter_uk; m.notes_uk = r.notes_uk; } });
+      notes.forEach((r) => { const pr = D.provById[r.id]; if (pr) pr.notes = r.notes; });
+      D.texts = true;
+    }).catch((e) => { textsLoading = null; throw e; });
+    return textsLoading;
+  }
+  const needsTexts = () => ["controls", "sources", "review", "mapping", "inbox", "text", "guide"].includes(S.view)
+    || (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "soa");
   function render() {
     renderShell();
     writeHash();
+    if (needsTexts() && !D.texts) {
+      app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
+      const view = S.view;
+      ensureTexts().then(() => { if (S.view === view) render(); })
+        .catch((e) => { app.innerHTML = `<p class="notice">${esc(fmt(t("loadError"), e.message))}</p>`; });
+      return;
+    }
     ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, inbox: renderInbox, scenarios: renderScenarios, subscribe: renderSubscribe })[S.view]();
     if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   }
@@ -4593,6 +4611,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     if (!S.lang) S.lang = store.get("grc-lang") || ((navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : CFG.defaultLang || "uk");
     if (!I18N[S.lang]) S.lang = "uk";
     app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
+    if (needsTexts()) fetchTexts().catch(() => {}); // the page will need them: download alongside the rest
     try {
       await loadAll();
     } catch (e) {
@@ -4600,6 +4619,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       return;
     }
     loadScenarios().catch(() => {}); // control details list the scenarios that point to them
+    ensureTexts().catch(() => {}); // in the background: most pages do not need them, the rest wait in render()
     // a remembered profile (the reader ticked «remember») fills in when the address carries none
     const rp = rememberedProfile();
     if (rp && !S.sectors.length && !/[?&]s=/.test(location.hash)) {
