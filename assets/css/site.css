@@ -1060,7 +1060,6 @@ a.card:hover { --ne: var(--accent); }
 .craft-sub { font-size: var(--fs-ui); }
 .craft-figure { font-size: var(--fs-lead); font-weight: 600; margin: 0 0 8px; }
 .craft-pager { margin-top: 32px; gap: 12px; }
-.craft-pager-top { margin: 4px 0 20px; padding-top: 0; border-top: 0; }
 .craft-pager a { flex: 0 1 auto; min-width: 180px; padding: 10px 16px; border: 1.5px solid var(--seal); border-radius: 0;
   background: var(--surface); color: var(--accent-strong); font-size: var(--fs-body); font-weight: 600; line-height: 1.3; }
 .craft-pager a span { color: var(--accent); font-size: var(--fs-sm); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
@@ -1068,7 +1067,6 @@ a.card:hover { --ne: var(--accent); }
 .craft-pager .pager-next { background: var(--seal); border-color: var(--seal); color: var(--on-seal); clip-path: var(--notch-all); }
 .craft-pager .pager-next span { color: var(--on-seal); }
 .craft-pager .pager-next:hover, .craft-pager .pager-next:focus-visible { background: var(--accent-strong); }
-.craft-pager-top a { padding: 7px 14px; font-size: var(--fs-ui); min-width: 0; }
 @media (max-width: 640px) { .craft-pager a { min-width: 0; max-width: 50%; } }
 .craft-adjust { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 10px; }
 .craft-adjust > summary { cursor: pointer; color: var(--accent); font-weight: 500; }
@@ -1838,34 +1836,25 @@ b, strong { font-weight: 600; }
 /* the menu in the header: the heading font in capitals, like the headings; the dropdown items stay in the text font */
 .nav > a, .nav-menu > summary { font-family: var(--display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .06em; font-size: var(--fs-ui); font-weight: 600; }
 
-/* ============================================================ the path: four questions as arrows under the header */
-.process { background: var(--surface-2); border-bottom: 1px solid var(--rule); padding: 10px 24px; }
-.process ol { list-style: none; margin: 0 auto; padding: 0; display: flex; max-width: 1280px; }
-.process li { flex: 1 1 0; min-width: 0; }
-.process li + li { margin-left: -10px; }
-.process a {
-  display: flex; flex-direction: column; gap: 1px; height: 100%; box-sizing: border-box; padding: 8px 28px 8px 30px;
-  background: var(--surface); color: var(--muted); text-decoration: none;
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%);
-}
-.process li:first-child a { padding-left: 16px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
-.process li:last-child a { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 16px 50%); }
-.process a:hover { background: var(--accent-tint); color: var(--accent-strong); }
-.process .ps-q { font-family: var(--display); font-stretch: 85%; font-weight: 600; font-size: var(--fs-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
-.process .ps-sub { font-size: var(--fs-sm); }
-.process li.done a { background: var(--accent-tint); }
-.process li.done .ps-q::after { content: " ✓"; color: var(--accent); }
-.process li.on a { background: var(--accent); color: var(--on-accent); }
-.process li.on .ps-q { color: var(--on-accent); }
-/* the steps of a part, as tabs above the step */
+/* the wizard's own header, in the content column: «Step 2 of 4 · part», a bar of the four parts, the part's steps as tabs */
 .craft-main { max-width: 1120px; margin: 0 auto; }
-.craft-part { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
-.craft-part .kicker { margin: 0; color: var(--accent); }
+.craft-steps { border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+.cs-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.cs-of { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
+@media (min-width: 901px) { .cs-name { display: none; } }
+.cs-head .craft-reset { margin-left: auto; font-size: var(--fs-sm); padding: 4px 0; }
+.cs-bar { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.cs-bar a { display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: var(--muted); font-size: var(--fs-sm); padding-bottom: 4px; }
+.cs-seg { height: 5px; background: var(--rule); }
+.cs-bar li.done .cs-seg, .cs-bar li.on .cs-seg { background: var(--accent); }
+.cs-bar li.on a { color: var(--ink); font-weight: 600; }
+.cs-bar a:hover { color: var(--accent); }
+.cs-bar a:hover .cs-seg { background: var(--accent-strong, var(--accent)); }
+.cs-n { font-family: var(--display); font-stretch: 85%; font-weight: 600; margin-right: 2px; }
 .craft-tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .craft-tabs a { padding: 8px 0 7px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; font-size: var(--fs-ui); }
 .craft-tabs a:hover { color: var(--accent); }
 .craft-tabs a[aria-current="step"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
-.craft-part .craft-reset { margin-left: auto; font-size: var(--fs-sm); padding: 8px 0; }
 .craft-note { max-width: 46rem; border-top: 0; padding-top: 0; margin-top: 20px; }
 /* risks: select the recommended scenarios; on the last step, add the controls against them */
 .rk-rec:not(:empty) { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; background: var(--accent-tint); padding: 12px 16px; margin: 0 0 14px; }
@@ -1874,16 +1863,9 @@ b, strong { font-weight: 600; }
 .soa-risk p { flex: 1 1 380px; margin: 0; }
 .soa-risk .btn { border-color: var(--violet); color: var(--violet); }
 @media (max-width: 900px) {
-  .process { padding: 8px 12px; }
-  .process .ps-sub { display: none; }
-  .process a { padding: 8px 18px 8px 22px; }
-  .process li:first-child a { padding-left: 10px; }
-  /* only the current part keeps its name (or the first, off the path); the others show their number */
-  .process li { flex: 0 0 auto; }
-  .process li.on, .process ol:not(:has(li.on)) li:first-child { flex: 1 1 auto; }
-  .process li:not(.on) .ps-name { display: none; }
-  .process ol:not(:has(li.on)) li:first-child .ps-name { display: inline; }
-  .craft-part .craft-reset { margin-left: 0; }
+  /* phones: the bar keeps its four segments without names; the current part's name goes beside «Крок 2 з 4» */
+  .cs-bar .cs-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cs-head .craft-reset { margin-left: 0; }
 }
 
 /* the brand in capitals, in the heading font */
@@ -1946,10 +1928,6 @@ b, strong { font-weight: 600; }
 .hs-row > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ============================================================ polish 2026-12-03: thin strip off the path, phone header and bar, compact acts */
-.process.process-compact { padding-top: 6px; padding-bottom: 6px; }
-.process.process-compact .ps-sub { display: none; }
-.process.process-compact a { padding-top: 6px; padding-bottom: 6px; }
-.process.process-compact .ps-q { font-size: var(--fs-sm); }
 .aa-compact .aa-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 900px) {
   /* the theme and the language move into the menu: one header row less before the content */
@@ -2000,3 +1978,15 @@ b, strong { font-weight: 600; }
 .sub-more summary { cursor: pointer; font-size: var(--fs-sm); color: var(--accent); }
 .sub-more .sub-recent { margin-top: 6px; }
 @media (max-width: 900px) { .sub-day .sub-recent li { grid-template-columns: 1fr; } }
+
+/* the header's way into the wizard («Почати», or «Продовжити · 2/4» once there is a profile) is its call to action (.nav-cta) */
+
+/* home: the four steps under the first screen */
+.hf-how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hf-how a { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.hf-how a:hover { border-color: var(--accent); }
+.hf-how .hf-how-n { font: 600 var(--fs-h3) var(--display); font-stretch: 85%; color: var(--accent); }
+.hf-how b { font-weight: 600; }
+.hf-how span:last-child { font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 900px) { .hf-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .hf-how { grid-template-columns: minmax(0, 1fr); } }

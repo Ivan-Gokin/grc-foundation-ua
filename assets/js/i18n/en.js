@@ -980,6 +980,10 @@ window.GRC_I18N.en = {
   scPrNote: "A GitHub page opens with the file ready in scenarios/proposals/. Without write access GitHub offers a fork and a pull request. The proposal is translated, checked and added to the library.",
   // explore your cyber risks, subscribe
   psLabel: "Your path",
+  navStart: "Start",
+  navContinue: "Continue · {0}/{1}",
+  navStepShort: "Step {0}/{1}",
+  navStepOf: "Step {0} of {1}",
   aaSummaryFlat2: "{0} acts with requirements apply to you.",
   aaChainsFold: "How the acts hang together: chains ({0})",
   navUpdates: "Updates", navDirectory: "Reference", navGithub: "GitHub", navAboutWhat: "What Kreslenyk is",
@@ -993,7 +997,6 @@ window.GRC_I18N.en = {
   craftSubscribe: "Subscribe to changes",
   soaAfterText: "Downloaded. Acts change and scenarios are added: subscribe so you do not miss changes for your profile.",
   ps_who: "Who you are", ps_law: "What the law requires", ps_threats: "Who is attacking you", ps_start: "Where to start",
-  psSub_who: "profile", psSub_law: "acts and standard", psSub_threats: "risk scenarios", psSub_start: "Statement of Applicability",
   cs_landscape: "Who attacks", cs_scenarios: "Your scenarios",
   rkRecText: "Scenarios recommended for your industry: {0}. The library is still small, so nothing is selected by default.",
   rkRecBtn: "Select the recommended ({0})",

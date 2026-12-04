@@ -22,6 +22,7 @@
   const ICON_BELL = svgIcon('<path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11z"/><path d="M6.5 14h3"/>');
   const ICON_HAND = svgIcon('<circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.6"/><path d="M1.5 14c0-2.5 1.8-4 4-4s4 1.5 4 4"/><path d="M10 10.2c2.3-.2 4.3 1.2 4.5 3.8"/>');
   const ICON_INFO = svgIcon('<circle cx="8" cy="8" r="6.5"/><path d="M8 7v4.5M8 4.8v.1"/>');
+  const ICON_STEPS = svgIcon('<path d="M1.5 13.5h3.5v-3.5h3.5v-3.5h3.5v-3.5h2.5"/>');
   const ICON_SEARCH = svgIcon('<circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/>');
   // «Як допомогти» on the contribute page: one icon per way to help (data-ic on the link in content/contribute.*.md)
   const HELP_IC = {
@@ -411,8 +412,14 @@
         ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
         ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
         ${repoUrl ? rich(repoUrl, false, "navGithub", t("navGithubD"), true) : ""}</ul>`;
-    const nav = `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
-      + `<a href="#/contribute" data-view="contribute" class="nav-cta"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
+    // the way into the wizard: «Почати»; once there is a profile, «Продовжити · крок N з 4» to the step last seen
+    const onCraft = S.view === "craft", last = store.get(LAST_STEP_KEY);
+    const goStep = onCraft ? CRAFT_STEPS[S.step - 1] : S.sectors.length && CRAFT_STEPS.includes(last) ? last : "";
+    const goPart = goStep ? PARTS.indexOf(partOf(goStep)) + 1 : 0;
+    const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=about"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goStep
+      ? fmt(t(onCraft ? "navStepShort" : "navContinue"), goPart, PARTS.length) : t("navStart"))}</span></a>`;
+    const nav = go + `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
+      + `<a href="#/contribute" data-view="contribute"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
       + `<details class="nav-menu" id="about-menu"><summary${cur(dirOn || ["about", "method", "guide", "articles"].includes(S.view))}>${ICON_INFO}<span>${esc(t("navAbout"))}</span></summary><div class="menu menu-wide">${aboutBody}</div></details>`;
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
     document.getElementById("header").innerHTML = `
@@ -425,8 +432,6 @@
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">${ICON_MENU}<span>${esc(t("navMenu"))}</span></button>
       <nav class="nav" id="site-nav" aria-label="${esc(t("siteName"))}">${nav}</nav>
       <div class="header-tools"><div class="theme-switch" id="theme" role="group" aria-label="${esc(t("themeGroup"))}"><button type="button" data-set="light" aria-label="${esc(t("themeLight"))}" title="${esc(t("themeLight"))}">${ICON_SUN}</button><button type="button" data-set="dark" aria-label="${esc(t("themeDark"))}" title="${esc(t("themeDark"))}">${ICON_MOON}</button></div><button class="lang" type="button" id="lang" aria-label="${esc(t("langSwitchLabel"))}">${esc(t("langSwitch"))}</button></div>`;
-    const proc = document.getElementById("process");
-    if (proc) { proc.innerHTML = processHtml(); proc.setAttribute("aria-label", t("psLabel")); proc.classList.toggle("process-compact", S.view !== "craft"); }
     document.getElementById("lang").onclick = () => { S.lang = S.lang === "uk" ? "en" : "uk"; store.set("grc-lang", S.lang); render(); };
     // narrow screens: the menu folds behind one button; it closes again on every page change (the shell is redrawn)
     const hdr = document.getElementById("header"), tog = document.getElementById("nav-toggle");
@@ -872,6 +877,7 @@
   window.addEventListener("beforeunload", (e) => { if (CR.dirty) { e.preventDefault(); e.returnValue = ""; } });
   // The profile is remembered in this browser only when the reader asks (the box in the profile line); reset forgets it
   const PROFILE_KEY = "grc-profile";
+  const LAST_STEP_KEY = "grc-last-step"; // only the name of the step last seen, for «Продовжити» in the header
   const rememberedProfile = () => { try { const v = JSON.parse(store.get(PROFILE_KEY) || "null"); return v && Array.isArray(v.sectors) ? v : null; } catch (e) { return null; } };
   const saveProfile = () => store.set(PROFILE_KEY, JSON.stringify({ sectors: S.sectors, fw: CR.fwChosen ? S.fw : "" }));
   function craftReset(to) {
@@ -926,14 +932,14 @@
     if (ORG_FWS.includes(S.fw)) W.fw = S.fw;
     const n = S.step;
     const step = CRAFT_STEPS[n - 1];
-    // back and forward, above the step and again below it, styled as buttons: they move the reader on
-    const pager = (where) => `<nav class="pager craft-pager craft-pager-${where}" aria-label="${esc(t("navCraft"))}${where === "top" ? "" : " " + t("craftPagerEnd")}">
+    // back and forward below the step, styled as buttons: they move the reader on (the bar above moves between parts)
+    const pager = (where) => `<nav class="pager craft-pager craft-pager-${where}" aria-label="${esc(t("navCraft"))} ${esc(t("craftPagerEnd"))}">
           ${n > 1 ? `<a class="pager-prev" href="${craftHref(n - 1)}"><span>${esc(t("chPrev"))}</span>${esc(t("cs_" + CRAFT_STEPS[n - 2]))}</a>` : "<span></span>"}
           ${n < CRAFT_STEPS.length && n > 1 ? `<a class="pager-next" href="${craftHref(n + 1)}"><span>${esc(t("chNext"))}</span>${esc(t("cs_" + CRAFT_STEPS[n]))}</a>` : ""}
           ${n === CRAFT_STEPS.length ? `<a class="pager-next" href="${subHref()}"><span>${esc(t("craftAfter"))}</span>${esc(t("craftSubscribe"))}</a>` : ""}
           </nav>`;
-    app.innerHTML = wizardHtml({ n, step, note: step === "about" || step === "soa",
-      top: n > 1 && n < CRAFT_STEPS.length ? pager("top") : "", bottom: pager("bottom") });
+    store.set(LAST_STEP_KEY, step);
+    app.innerHTML = wizardHtml({ n, step, note: step === "about" || step === "soa", bottom: pager("bottom") });
     setTitle(`${t("cs_" + step)} · ${t("ps_" + partOf(step).id)}`);
     bindWizard("#/craft?step=about");
     const box = document.getElementById("craft-answer");
@@ -953,30 +959,27 @@
     scrollToAnchor();
   }
   let craftWhyOpen = false;
-  // The frame both wizards share: the rail of steps in three groups (you answer, you review, you take away), the step
-  // heading with its first paragraph, «Why this, and what to do» folded, the step's own content, and the pager
+  // The wizard's frame: «Step N of 4» with a bar of the four parts and the part's steps as tabs, the step heading with
+  // its first paragraph, «Why this, and what to do» folded, the step's own content, and back and forward below it
   function wizardHtml(w) {
     const part = partOf(w.step), pi = PARTS.indexOf(part);
     const tabs = part.steps.length > 1 ? `<span class="craft-tabs">${part.steps.map((k) => `<a href="${craftHref(k)}"${k === w.step ? ' aria-current="step"' : ""}>${esc(t("cs_" + k))}</a>`).join("")}</span>` : "";
+    const bar = `<ol class="cs-bar">${PARTS.map((x, i) => {
+      const first = x.id === "who" && S.sectors.length ? "profile" : x.steps[0];
+      return `<li class="${i === pi ? "on" : i < pi ? "done" : ""}"><a href="${craftHref(first)}"${i === pi ? ' aria-current="step"' : ""}><span class="cs-seg" aria-hidden="true"></span>
+        <span class="cs-lab"><span class="cs-n">${i + 1}</span> ${esc(t("ps_" + x.id))}</span></a></li>`;
+    }).join("")}</ol>`;
     return `<article class="craft"><div class="craft-main">
-        <nav class="craft-part" aria-label="${esc(t("ps_" + part.id))}"><span class="kicker">${pi + 1}. ${esc(t("ps_" + part.id))}</span>${tabs}
-          <button type="button" class="link-btn craft-reset" id="craft-reset">${esc(t("craftReset"))}</button></nav>
-        ${w.top || ""}
+        <nav class="craft-steps" aria-label="${esc(t("psLabel"))}">
+          <div class="cs-head"><span class="cs-of">${esc(fmt(t("navStepOf"), pi + 1, PARTS.length))}<span class="cs-name"> · ${esc(t("ps_" + part.id))}</span></span>
+            <button type="button" class="link-btn craft-reset" id="craft-reset">${esc(t("craftReset"))}</button></div>
+          ${bar}${tabs}</nav>
         <div class="prose craft-guide" id="craft-guide"><h1>${esc(t("cs_" + w.step))}</h1></div>
         <details class="craft-why" id="craft-why" hidden${craftWhyOpen ? " open" : ""}><summary>${esc(t("craftWhy"))}</summary><div class="prose" id="craft-why-body"></div></details>
         <section class="craft-answer" id="craft-answer" aria-live="polite"></section>
         ${w.bottom || ""}
         ${w.note ? `<p class="craft-note">${esc(t("craftNote"))}</p>` : ""}
       </div></article>`;
-  }
-  // The four parts as arrows under the header, on every page: where the reader is on the path, and a way onto it
-  function processHtml() {
-    const cur = S.view === "craft" ? PARTS.indexOf(partOf(CRAFT_STEPS[S.step - 1])) : -1;
-    return `<ol>${PARTS.map((x, i) => {
-      const first = x.id === "who" && S.sectors.length ? "profile" : x.steps[0];
-      return `<li class="${i === cur ? "on" : i < cur ? "done" : ""}"><a href="${craftHref(first)}"${i === cur ? ' aria-current="step"' : ""}>
-        <span class="ps-q"><span class="ps-n">${i + 1}</span> <span class="ps-name">${esc(t("ps_" + x.id))}</span></span><span class="ps-sub">${esc(t("psSub_" + x.id))}</span></a></li>`;
-    }).join("")}</ol>`;
   }
   // «Start again» asks once more before it forgets the answers; «Why this» remembers whether the reader keeps it open
   function bindWizard(resetTo) {

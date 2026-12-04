@@ -988,6 +988,10 @@ window.GRC_I18N.uk = {
   scPrNote: "Відкриється сторінка GitHub із готовим файлом у scenarios/proposals/. Без права запису GitHub запропонує fork і pull request. Пропозицію перекладуть, перевірять і додадуть до бібліотеки.",
   // explore your cyber risks, subscribe
   psLabel: "Ваш шлях",
+  navStart: "Почати",
+  navContinue: "Продовжити · {0}/{1}",
+  navStepShort: "Крок {0}/{1}",
+  navStepOf: "Крок {0} з {1}",
   aaSummaryFlat2: "Актів із вимогами, що вас стосуються: {0}.",
   aaChainsFold: "Як акти пов'язані: ланцюги ({0})",
   navUpdates: "Оновлення", navDirectory: "Довідник", navGithub: "GitHub", navAboutWhat: "Що таке Кресленик",
@@ -1001,7 +1005,6 @@ window.GRC_I18N.uk = {
   craftSubscribe: "Підпишіться на зміни",
   soaAfterText: "Файл завантажено. Акти змінюються, сценарії додаються: підпишіться, щоб не пропустити змін для вашого профілю.",
   ps_who: "Хто ви", ps_law: "Що вимагає закон", ps_threats: "Хто вас атакує", ps_start: "З чого почати",
-  psSub_who: "профіль", psSub_law: "акти й стандарт", psSub_threats: "сценарії ризиків", psSub_start: "положення про застосовність",
   cs_landscape: "Хто атакує", cs_scenarios: "Ваші сценарії",
   rkRecText: "Рекомендованих для вашої галузі сценаріїв: {0}. Бібліотека поки базова, тому за замовчуванням нічого не обрано.",
   rkRecBtn: "Обрати рекомендовані ({0})",
