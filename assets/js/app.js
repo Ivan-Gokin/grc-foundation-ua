@@ -8,7 +8,7 @@
   const GLYPH = { equal: "=", subset_of: "⊂", superset_of: "⊃", intersects_with: "∩", no_relationship: "∅" };
   const FILES = [
     "sources.csv", "source_types.csv", "sectors.csv", "sector_groups.csv", "applicability.csv", "source_relations.csv",
-    "provisions.csv", "mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
+    "site/provisions.csv", "site/mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
     "sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/profiles.csv",
     "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "decisions.csv", "policies.csv", "csf_policies.csv",
   ];
@@ -22,7 +22,17 @@
   const ICON_BELL = svgIcon('<path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11z"/><path d="M6.5 14h3"/>');
   const ICON_HAND = svgIcon('<circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.6"/><path d="M1.5 14c0-2.5 1.8-4 4-4s4 1.5 4 4"/><path d="M10 10.2c2.3-.2 4.3 1.2 4.5 3.8"/>');
   const ICON_INFO = svgIcon('<circle cx="8" cy="8" r="6.5"/><path d="M8 7v4.5M8 4.8v.1"/>');
+  const ICON_STEPS = svgIcon('<path d="M1.5 13.5h3.5v-3.5h3.5v-3.5h3.5v-3.5h2.5"/>');
   const ICON_SEARCH = svgIcon('<circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/>');
+  // «Як допомогти» on the contribute page: one icon per way to help (data-ic on the link in content/contribute.*.md)
+  const HELP_IC = {
+    review: '<path d="M2.5 4.5l1.5 1.5 2.5-3"/><path d="M8.5 4.5h5"/><path d="M2.5 10.5l1.5 1.5 2.5-3"/><path d="M8.5 10.5h5"/>',
+    error: '<path d="M8 1.8l6.5 11.7h-13z"/><path d="M8 6.3v3.4M8 11.6v.1"/>',
+    act: '<path d="M9.5 1.5h-6v13h9v-10z"/><path d="M9.5 1.5v3h3"/><path d="M8 7.5v4M6 9.5h4"/>',
+    report: '<path d="M6.5 9.5l3-3"/><path d="M7 4.5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L10.5 8"/><path d="M9 11.5l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L5.5 8"/>',
+    scenario: '<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><path d="M8 8h.01"/>',
+    idea: '<path d="M5.8 11.5h4.4"/><path d="M6.5 14h3"/><path d="M5.8 11.5c0-1.7-2.3-2.7-2.3-5.2a4.5 4.5 0 0 1 9 0c0 2.5-2.3 3.5-2.3 5.2"/>',
+  };
   const ICON_FLAG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>`;
   const ICON_LOCK = `<svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1.6 0h3.8V5a1.9 1.9 0 0 0-3.8 0z"/></svg>`;
   const ICON_MOON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z"/></svg>`;
@@ -85,8 +95,14 @@
   }
 
   // ------------------------------------------------------------------ data
+  // Everything the pages need, fetched at once. provisions and mappings come from the site's lighter copies (data/site/,
+  // scripts/build.py); the mappings' texts (parameter set by law, notes) load separately, see ensureTexts().
+  const optional = (p, empty) => p.catch(() => empty);
   async function loadAll() {
-    const tables = await Promise.all(FILES.map(loadCsv));
+    const json = (f) => fetch(`data/${f}`).then((r) => r.json());
+    const [tables, revs, cix, meta, pkg] = await Promise.all([Promise.all(FILES.map(loadCsv)),
+      optional(loadCsv("reviews.csv"), []), optional(loadCsv("corpus-index.csv"), []),
+      optional(json("meta.json"), null), optional(json("datapackage.json"), null)]);
     const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
     const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols] = tables;
     // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (assets/js/engine.js)
@@ -133,22 +149,11 @@
     D.profileSources = new Set(profiles.filter((x) => x.kind === "baseline" || x.kind === "sector").map((x) => x.source_id));
     D.csfTo53 = {};
     m53.forEach((r) => (D.csfTo53[r.csf_id] = D.csfTo53[r.csf_id] || []).push(r.sp800_53_id));
-    try {
-      const [meta, pkg] = await Promise.all([
-        fetch("data/meta.json").then((r) => r.json()),
-        fetch("data/datapackage.json").then((r) => r.json()),
-      ]);
-      D.meta = meta; D.pkg = pkg;
-    } catch (e) { D.meta = null; D.pkg = null; }
-    D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f, tables[i].length]));
-    // signed reviews: optional, so a site built before they existed still opens
-    let revs = [];
-    try { revs = await loadCsv("reviews.csv"); } catch (e) { revs = []; }
+    D.meta = meta; D.pkg = pkg;
+    D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f.replace(/^site\//, ""), tables[i].length]));
+    // signed reviews and the source ledger are optional, so a site built before they existed still opens
     indexReviews(revs);
     D.rowCounts["reviews.csv"] = revs.length;
-    // where the text of each act in corpus/ came from; optional like the reviews
-    let cix = [];
-    try { cix = await loadCsv("corpus-index.csv"); } catch (e) { cix = []; }
     D.corpus = {};
     cix.forEach((r) => (D.corpus[r.source_id] = D.corpus[r.source_id] || []).push(r));
   }
@@ -407,8 +412,14 @@
         ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
         ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
         ${repoUrl ? rich(repoUrl, false, "navGithub", t("navGithubD"), true) : ""}</ul>`;
-    const nav = `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
-      + `<a href="#/contribute" data-view="contribute" class="nav-cta"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
+    // the way into the wizard: «Почати»; once there is a profile, «Продовжити · крок N з 4» to the step last seen
+    const onCraft = S.view === "craft", last = store.get(LAST_STEP_KEY);
+    const goStep = onCraft ? CRAFT_STEPS[S.step - 1] : S.sectors.length && CRAFT_STEPS.includes(last) ? last : "";
+    const goPart = goStep ? PARTS.indexOf(partOf(goStep)) + 1 : 0;
+    const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=about"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goStep
+      ? fmt(t(onCraft ? "navStepShort" : "navContinue"), goPart, PARTS.length) : t("navStart"))}</span></a>`;
+    const nav = go + `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
+      + `<a href="#/contribute" data-view="contribute"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
       + `<details class="nav-menu" id="about-menu"><summary${cur(dirOn || ["about", "method", "guide", "articles"].includes(S.view))}>${ICON_INFO}<span>${esc(t("navAbout"))}</span></summary><div class="menu menu-wide">${aboutBody}</div></details>`;
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
     document.getElementById("header").innerHTML = `
@@ -421,8 +432,6 @@
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">${ICON_MENU}<span>${esc(t("navMenu"))}</span></button>
       <nav class="nav" id="site-nav" aria-label="${esc(t("siteName"))}">${nav}</nav>
       <div class="header-tools"><div class="theme-switch" id="theme" role="group" aria-label="${esc(t("themeGroup"))}"><button type="button" data-set="light" aria-label="${esc(t("themeLight"))}" title="${esc(t("themeLight"))}">${ICON_SUN}</button><button type="button" data-set="dark" aria-label="${esc(t("themeDark"))}" title="${esc(t("themeDark"))}">${ICON_MOON}</button></div><button class="lang" type="button" id="lang" aria-label="${esc(t("langSwitchLabel"))}">${esc(t("langSwitch"))}</button></div>`;
-    const proc = document.getElementById("process");
-    if (proc) { proc.innerHTML = processHtml(); proc.setAttribute("aria-label", t("psLabel")); proc.classList.toggle("process-compact", S.view !== "craft"); }
     document.getElementById("lang").onclick = () => { S.lang = S.lang === "uk" ? "en" : "uk"; store.set("grc-lang", S.lang); render(); };
     // narrow screens: the menu folds behind one button; it closes again on every page change (the shell is redrawn)
     const hdr = document.getElementById("header"), tog = document.getElementById("nav-toggle");
@@ -583,9 +592,32 @@
   }
   const abbrObserver = new MutationObserver(() => { if (!abbrQueued) { abbrQueued = true; requestAnimationFrame(markAbbr); } });
   abbrObserver.observe(app, { childList: true, subtree: true });
+  // The mappings' texts (parameter set by law, notes) and the provisions' caveats: pages that show or export them wait
+  // for them; the rest do not. fetchTexts() starts the download (at boot, for a page that needs them), ensureTexts()
+  // puts them into the loaded data.
+  let textsFetch = null, textsLoading = null;
+  const fetchTexts = () => (textsFetch = textsFetch || Promise.all([loadCsv("site/mapping_texts.csv"), loadCsv("site/provision_notes.csv")])
+    .catch((e) => { textsFetch = null; throw e; }));
+  function ensureTexts() {
+    if (!textsLoading) textsLoading = fetchTexts().then(([maps, notes]) => {
+      maps.forEach((r) => { const m = D.mapByKey[mKey(r)]; if (m) { m.parameter_uk = r.parameter_uk; m.notes_uk = r.notes_uk; } });
+      notes.forEach((r) => { const pr = D.provById[r.id]; if (pr) pr.notes = r.notes; });
+      D.texts = true;
+    }).catch((e) => { textsLoading = null; throw e; });
+    return textsLoading;
+  }
+  const needsTexts = () => ["controls", "sources", "review", "mapping", "inbox", "text", "guide"].includes(S.view)
+    || (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "soa");
   function render() {
     renderShell();
     writeHash();
+    if (needsTexts() && !D.texts) {
+      app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
+      const view = S.view;
+      ensureTexts().then(() => { if (S.view === view) render(); })
+        .catch((e) => { app.innerHTML = `<p class="notice">${esc(fmt(t("loadError"), e.message))}</p>`; });
+      return;
+    }
     ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, inbox: renderInbox, scenarios: renderScenarios, subscribe: renderSubscribe })[S.view]();
     if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   }
@@ -845,6 +877,7 @@
   window.addEventListener("beforeunload", (e) => { if (CR.dirty) { e.preventDefault(); e.returnValue = ""; } });
   // The profile is remembered in this browser only when the reader asks (the box in the profile line); reset forgets it
   const PROFILE_KEY = "grc-profile";
+  const LAST_STEP_KEY = "grc-last-step"; // only the name of the step last seen, for «Продовжити» in the header
   const rememberedProfile = () => { try { const v = JSON.parse(store.get(PROFILE_KEY) || "null"); return v && Array.isArray(v.sectors) ? v : null; } catch (e) { return null; } };
   const saveProfile = () => store.set(PROFILE_KEY, JSON.stringify({ sectors: S.sectors, fw: CR.fwChosen ? S.fw : "" }));
   function craftReset(to) {
@@ -899,14 +932,14 @@
     if (ORG_FWS.includes(S.fw)) W.fw = S.fw;
     const n = S.step;
     const step = CRAFT_STEPS[n - 1];
-    // back and forward, above the step and again below it, styled as buttons: they move the reader on
-    const pager = (where) => `<nav class="pager craft-pager craft-pager-${where}" aria-label="${esc(t("navCraft"))}${where === "top" ? "" : " " + t("craftPagerEnd")}">
+    // back and forward below the step, styled as buttons: they move the reader on (the bar above moves between parts)
+    const pager = (where) => `<nav class="pager craft-pager craft-pager-${where}" aria-label="${esc(t("navCraft"))} ${esc(t("craftPagerEnd"))}">
           ${n > 1 ? `<a class="pager-prev" href="${craftHref(n - 1)}"><span>${esc(t("chPrev"))}</span>${esc(t("cs_" + CRAFT_STEPS[n - 2]))}</a>` : "<span></span>"}
           ${n < CRAFT_STEPS.length && n > 1 ? `<a class="pager-next" href="${craftHref(n + 1)}"><span>${esc(t("chNext"))}</span>${esc(t("cs_" + CRAFT_STEPS[n]))}</a>` : ""}
           ${n === CRAFT_STEPS.length ? `<a class="pager-next" href="${subHref()}"><span>${esc(t("craftAfter"))}</span>${esc(t("craftSubscribe"))}</a>` : ""}
           </nav>`;
-    app.innerHTML = wizardHtml({ n, step, note: step === "about" || step === "soa",
-      top: n > 1 && n < CRAFT_STEPS.length ? pager("top") : "", bottom: pager("bottom") });
+    store.set(LAST_STEP_KEY, step);
+    app.innerHTML = wizardHtml({ n, step, note: step === "about" || step === "soa", bottom: pager("bottom") });
     setTitle(`${t("cs_" + step)} · ${t("ps_" + partOf(step).id)}`);
     bindWizard("#/craft?step=about");
     const box = document.getElementById("craft-answer");
@@ -926,30 +959,27 @@
     scrollToAnchor();
   }
   let craftWhyOpen = false;
-  // The frame both wizards share: the rail of steps in three groups (you answer, you review, you take away), the step
-  // heading with its first paragraph, «Why this, and what to do» folded, the step's own content, and the pager
+  // The wizard's frame: «Step N of 4» with a bar of the four parts and the part's steps as tabs, the step heading with
+  // its first paragraph, «Why this, and what to do» folded, the step's own content, and back and forward below it
   function wizardHtml(w) {
     const part = partOf(w.step), pi = PARTS.indexOf(part);
     const tabs = part.steps.length > 1 ? `<span class="craft-tabs">${part.steps.map((k) => `<a href="${craftHref(k)}"${k === w.step ? ' aria-current="step"' : ""}>${esc(t("cs_" + k))}</a>`).join("")}</span>` : "";
+    const bar = `<ol class="cs-bar">${PARTS.map((x, i) => {
+      const first = x.id === "who" && S.sectors.length ? "profile" : x.steps[0];
+      return `<li class="${i === pi ? "on" : i < pi ? "done" : ""}"><a href="${craftHref(first)}"${i === pi ? ' aria-current="step"' : ""}><span class="cs-seg" aria-hidden="true"></span>
+        <span class="cs-lab"><span class="cs-n">${i + 1}</span> ${esc(t("ps_" + x.id))}</span></a></li>`;
+    }).join("")}</ol>`;
     return `<article class="craft"><div class="craft-main">
-        <nav class="craft-part" aria-label="${esc(t("ps_" + part.id))}"><span class="kicker">${pi + 1}. ${esc(t("ps_" + part.id))}</span>${tabs}
-          <button type="button" class="link-btn craft-reset" id="craft-reset">${esc(t("craftReset"))}</button></nav>
-        ${w.top || ""}
+        <nav class="craft-steps" aria-label="${esc(t("psLabel"))}">
+          <div class="cs-head"><span class="cs-of">${esc(fmt(t("navStepOf"), pi + 1, PARTS.length))}<span class="cs-name"> · ${esc(t("ps_" + part.id))}</span></span>
+            <button type="button" class="link-btn craft-reset" id="craft-reset">${esc(t("craftReset"))}</button></div>
+          ${bar}${tabs}</nav>
         <div class="prose craft-guide" id="craft-guide"><h1>${esc(t("cs_" + w.step))}</h1></div>
         <details class="craft-why" id="craft-why" hidden${craftWhyOpen ? " open" : ""}><summary>${esc(t("craftWhy"))}</summary><div class="prose" id="craft-why-body"></div></details>
         <section class="craft-answer" id="craft-answer" aria-live="polite"></section>
         ${w.bottom || ""}
         ${w.note ? `<p class="craft-note">${esc(t("craftNote"))}</p>` : ""}
       </div></article>`;
-  }
-  // The four parts as arrows under the header, on every page: where the reader is on the path, and a way onto it
-  function processHtml() {
-    const cur = S.view === "craft" ? PARTS.indexOf(partOf(CRAFT_STEPS[S.step - 1])) : -1;
-    return `<ol>${PARTS.map((x, i) => {
-      const first = x.id === "who" && S.sectors.length ? "profile" : x.steps[0];
-      return `<li class="${i === cur ? "on" : i < cur ? "done" : ""}"><a href="${craftHref(first)}"${i === cur ? ' aria-current="step"' : ""}>
-        <span class="ps-q"><span class="ps-n">${i + 1}</span> <span class="ps-name">${esc(t("ps_" + x.id))}</span></span><span class="ps-sub">${esc(t("psSub_" + x.id))}</span></a></li>`;
-    }).join("")}</ol>`;
   }
   // «Start again» asks once more before it forgets the answers; «Why this» remembers whether the reader keeps it open
   function bindWizard(resetTo) {
@@ -1771,13 +1801,6 @@
     const neg = x.startsWith("!"), id = neg ? x.slice(1) : x;
     return (neg ? t("notWord") + " " : "") + (L(D.sectorById[id], "label") || id);
   }).join(" " + t("andWord") + " ")).join("; ");
-  // "N of these mappings rest on an interpretation" with the kinds, or nothing
-  function groundsNote(ms) {
-    const n = {};
-    ms.forEach((m) => { const g = groundsOf(m); if (g) n[g] = (n[g] || 0) + 1; });
-    const parts = Object.keys(n).sort().map((g) => `${groundsLabel(g)}: ${n[g]}`);
-    return parts.length ? `<p class="hint grounds-note">${esc(fmt(t("groundsCount"), parts.join(", ")))}</p>` : "";
-  }
   // A list names an act by kind and number («НБУ 95/2017», «Закон 2297-VI»); the full name and date are in the
   // tooltip and on the act's own card. Kinds without a number (standards, EU acts, agreements) keep their short name.
   const SHORT_KIND = { law: "kLaw", presidential_decree: "kDecree", cmu_resolution: "kCmu", cmu_order: "kCmu", nbu_resolution: "kNbu",
@@ -3662,21 +3685,48 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     });
     return out;
   }
+  // «Що нового»: the updates of the reader's profile by the day they were published (scripts/digest.py), the latest days first
+  const SUB_DAYS = 5, SUB_DAY_ITEMS = 6;
+  const kyivToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const dayLabel = (day) => new Intl.DateTimeFormat(S.lang === "uk" ? "uk-UA" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    .format(new Date(`${day}T00:00:00Z`)).replace(/\s*р\.$/, "");
   function subRecent() {
     const exp = expandedSectors(), prof = scProfileSet();
+    const scById = scData ? Object.fromEntries(scData.scenarios.map((s) => [s.id, s])) : {};
     const items = [];
-    if (SUB.laws && updData) updData.forEach((e) => {
+    (updData || []).forEach((e) => {
+      const day = e.published || e.date;
+      if (e.kind === "scenario" || e.kind === "scenario_v") {
+        const s = scById[e.scenario_id];
+        if (!SUB.scen || !s || (prof && scWhere(s, prof) === "other")) return;
+        items.push({ day, k: e.kind, key: s.id, kind: t(e.kind === "scenario" ? "upd_scenario" : "upd_scenario_v"), cls: "scen",
+          html: `<a href="${scHref({ id: s.id })}">${esc(s.id)} ${esc(s["title_" + S.lang])}</a>${e.kind === "scenario_v" ? ` <span class="muted">v${esc(e.version)}</span>` : ""}` });
+        return;
+      }
       const src = D.sourceById[e.source_id];
-      if (!src || (exp && !sourceApplies(src, exp))) return;
+      if (!SUB.laws || !src || (exp && !sourceApplies(src, exp))) return;
       const extra = e.kind === "mapped" ? fmt(t("subMappedN"), e.count) : e.kind === "edition" ? e.note || "" : e.kind === "reviewed" ? e.reviewer || "" : "";
-      items.push({ date: e.date, kind: t("upd_" + e.kind), cls: "laws", html: `<a href="#/sources?act=${esc(src.id)}">${esc(shortRef(src))}</a>${extra ? ` <span class="muted">${esc(extra)}</span>` : ""}` });
+      items.push({ day, k: e.kind, key: src.id, kind: t("upd_" + e.kind), cls: "laws", html: `<a href="#/sources?act=${esc(src.id)}">${esc(shortRef(src))}</a>${extra ? ` <span class="muted">${esc(extra)}</span>` : ""}` });
     });
-    if (SUB.scen && scData) scData.scenarios.forEach((s) => {
-      if (prof && scWhere(s, prof) === "other") return;
-      items.push({ date: s.version > 1 ? s.changed : s.added, kind: t(s.version > 1 ? "upd_scenario_v" : "upd_scenario"), cls: "scen",
-        html: `<a href="${scHref({ id: s.id })}">${esc(s.id)} ${esc(s["title_" + S.lang])}</a>` });
+    const days = {};
+    items.forEach((it) => (days[it.day] = days[it.day] || []).push(it));
+    return Object.keys(days).sort().reverse().slice(0, SUB_DAYS).map((day) => {
+      const order = ["added", "edition", "repealed", "mapped", "reviewed", "scenario", "scenario_v"];
+      const its = days[day].sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k)), per = {};
+      its.forEach((it) => (per[it.k] = per[it.k] || new Set()).add(it.key));
+      const sum = order.filter((k) => per[k]).map((k) => `${t("updCount_" + k)}: ${per[k].size}`).join(", ");
+      return { day, items: its, sum: sum.charAt(0).toUpperCase() + sum.slice(1) };
     });
-    return items.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
+  }
+  function subRecentHtml() {
+    const days = subRecent(), today = kyivToday();
+    const li = (r) => `<li class="sub-${r.cls}"><span class="sub-kind">${esc(r.kind)}</span><span>${r.html}</span></li>`;
+    return `<h2>${esc(t("subRecentH"))}</h2><p class="hint">${esc(t("subDigestHint"))}</p>${days.length ? `<div class="sub-days">${days.map((d) => `
+      <section class="sub-day"><h3><time datetime="${esc(d.day)}">${esc(dayLabel(d.day))}</time>${d.day === today ? ` <span class="badge">${esc(t("subToday"))}</span>` : ""}</h3>
+        <p class="sub-day-sum">${esc(d.sum)}</p>
+        <ol class="sub-recent">${d.items.slice(0, SUB_DAY_ITEMS).map(li).join("")}</ol>
+        ${d.items.length > SUB_DAY_ITEMS ? `<details class="sub-more"><summary>${esc(fmt(t("subMoreN"), d.items.length - SUB_DAY_ITEMS))}</summary><ol class="sub-recent">${d.items.slice(SUB_DAY_ITEMS).map(li).join("")}</ol></details>` : ""}
+      </section>`).join("")}</div>` : `<p class="hint">${esc(t("subRecentNone"))}</p>`}`;
   }
   function renderSubscribe() {
     setTitle(t("subTitle"));
@@ -3688,8 +3738,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     renderSubscribeNow();
   }
   function renderSubscribeNow() {
-    const feeds = subFeeds(), recent = subRecent();
-    const recentHtml = `<h2>${esc(t("subRecentH"))}</h2>${recent.length ? `<ol class="sub-recent">${recent.map((r) => `<li class="sub-${r.cls}"><span class="muted">${esc(r.date)}</span><span class="sub-kind">${esc(r.kind)}</span><span>${r.html}</span></li>`).join("")}</ol>` : `<p class="hint">${esc(t("subRecentNone"))}</p>`}`;
+    const feeds = subFeeds(), recentHtml = subRecentHtml();
     const pick = (key, stream, extra) => `<label class="sub-pick${SUB[key] ? " on" : ""}"><input type="checkbox" data-sub="${key}"${SUB[key] ? " checked" : ""}>
       <span><b>${esc(t("subStream_" + stream))}</b>${extra}<span>${esc(t("subWhat_" + stream))}</span><span class="muted">${esc(t("subEvents_" + stream))}</span></span></label>`;
     const others = (stream) => `<li><a href="${esc(siteBase())}feeds/${stream}/${S.lang}/all.xml">${esc(t("subAllOrgs"))}</a></li>` + D.sectors.filter((x) => x.id !== "general").map((x) =>
@@ -4439,6 +4488,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     if (box) box.outerHTML = homeReview() + reviewByArea();
     const thanks = el.querySelector("#contrib-thanks");
     if (thanks) thanks.outerHTML = await thanksHtml();
+    el.querySelectorAll(".help-list a[data-ic]").forEach((a) => { if (HELP_IC[a.dataset.ic]) a.insertAdjacentHTML("afterbegin", `<i class="hl-ic">${svgIcon(HELP_IC[a.dataset.ic])}</i>`); });
     el.querySelectorAll('a[href="#ways"]').forEach((x) => x.addEventListener("click", (e) => { e.preventDefault(); const w = el.querySelector("#ways"); if (w) w.scrollIntoView({ behavior: "smooth", block: "start" }); }));
     buildToc(document.getElementById("toc"), el, false);
     scrollToAnchor();
@@ -4557,6 +4607,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     if (!S.lang) S.lang = store.get("grc-lang") || ((navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : CFG.defaultLang || "uk");
     if (!I18N[S.lang]) S.lang = "uk";
     app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
+    if (needsTexts()) fetchTexts().catch(() => {}); // the page will need them: download alongside the rest
     try {
       await loadAll();
     } catch (e) {
@@ -4564,6 +4615,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       return;
     }
     loadScenarios().catch(() => {}); // control details list the scenarios that point to them
+    ensureTexts().catch(() => {}); // in the background: most pages do not need them, the rest wait in render()
     // a remembered profile (the reader ticked «remember») fills in when the address carries none
     const rp = rememberedProfile();
     if (rp && !S.sectors.length && !/[?&]s=/.test(location.hash)) {
