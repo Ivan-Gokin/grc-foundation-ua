@@ -23,6 +23,15 @@
   const ICON_HAND = svgIcon('<circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.6"/><path d="M1.5 14c0-2.5 1.8-4 4-4s4 1.5 4 4"/><path d="M10 10.2c2.3-.2 4.3 1.2 4.5 3.8"/>');
   const ICON_INFO = svgIcon('<circle cx="8" cy="8" r="6.5"/><path d="M8 7v4.5M8 4.8v.1"/>');
   const ICON_SEARCH = svgIcon('<circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/>');
+  // «Як допомогти» on the contribute page: one icon per way to help (data-ic on the link in content/contribute.*.md)
+  const HELP_IC = {
+    review: '<path d="M2.5 4.5l1.5 1.5 2.5-3"/><path d="M8.5 4.5h5"/><path d="M2.5 10.5l1.5 1.5 2.5-3"/><path d="M8.5 10.5h5"/>',
+    error: '<path d="M8 1.8l6.5 11.7h-13z"/><path d="M8 6.3v3.4M8 11.6v.1"/>',
+    act: '<path d="M9.5 1.5h-6v13h9v-10z"/><path d="M9.5 1.5v3h3"/><path d="M8 7.5v4M6 9.5h4"/>',
+    report: '<path d="M6.5 9.5l3-3"/><path d="M7 4.5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L10.5 8"/><path d="M9 11.5l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L5.5 8"/>',
+    scenario: '<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><path d="M8 8h.01"/>',
+    idea: '<path d="M5.8 11.5h4.4"/><path d="M6.5 14h3"/><path d="M5.8 11.5c0-1.7-2.3-2.7-2.3-5.2a4.5 4.5 0 0 1 9 0c0 2.5-2.3 3.5-2.3 5.2"/>',
+  };
   const ICON_FLAG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>`;
   const ICON_LOCK = `<svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1.6 0h3.8V5a1.9 1.9 0 0 0-3.8 0z"/></svg>`;
   const ICON_MOON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z"/></svg>`;
@@ -3662,21 +3671,48 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     });
     return out;
   }
+  // «Що нового»: the updates of the reader's profile by the day they were published (scripts/digest.py), the latest days first
+  const SUB_DAYS = 5, SUB_DAY_ITEMS = 6;
+  const kyivToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const dayLabel = (day) => new Intl.DateTimeFormat(S.lang === "uk" ? "uk-UA" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    .format(new Date(`${day}T00:00:00Z`)).replace(/\s*р\.$/, "");
   function subRecent() {
     const exp = expandedSectors(), prof = scProfileSet();
+    const scById = scData ? Object.fromEntries(scData.scenarios.map((s) => [s.id, s])) : {};
     const items = [];
-    if (SUB.laws && updData) updData.forEach((e) => {
+    (updData || []).forEach((e) => {
+      const day = e.published || e.date;
+      if (e.kind === "scenario" || e.kind === "scenario_v") {
+        const s = scById[e.scenario_id];
+        if (!SUB.scen || !s || (prof && scWhere(s, prof) === "other")) return;
+        items.push({ day, k: e.kind, key: s.id, kind: t(e.kind === "scenario" ? "upd_scenario" : "upd_scenario_v"), cls: "scen",
+          html: `<a href="${scHref({ id: s.id })}">${esc(s.id)} ${esc(s["title_" + S.lang])}</a>${e.kind === "scenario_v" ? ` <span class="muted">v${esc(e.version)}</span>` : ""}` });
+        return;
+      }
       const src = D.sourceById[e.source_id];
-      if (!src || (exp && !sourceApplies(src, exp))) return;
+      if (!SUB.laws || !src || (exp && !sourceApplies(src, exp))) return;
       const extra = e.kind === "mapped" ? fmt(t("subMappedN"), e.count) : e.kind === "edition" ? e.note || "" : e.kind === "reviewed" ? e.reviewer || "" : "";
-      items.push({ date: e.date, kind: t("upd_" + e.kind), cls: "laws", html: `<a href="#/sources?act=${esc(src.id)}">${esc(shortRef(src))}</a>${extra ? ` <span class="muted">${esc(extra)}</span>` : ""}` });
+      items.push({ day, k: e.kind, key: src.id, kind: t("upd_" + e.kind), cls: "laws", html: `<a href="#/sources?act=${esc(src.id)}">${esc(shortRef(src))}</a>${extra ? ` <span class="muted">${esc(extra)}</span>` : ""}` });
     });
-    if (SUB.scen && scData) scData.scenarios.forEach((s) => {
-      if (prof && scWhere(s, prof) === "other") return;
-      items.push({ date: s.version > 1 ? s.changed : s.added, kind: t(s.version > 1 ? "upd_scenario_v" : "upd_scenario"), cls: "scen",
-        html: `<a href="${scHref({ id: s.id })}">${esc(s.id)} ${esc(s["title_" + S.lang])}</a>` });
+    const days = {};
+    items.forEach((it) => (days[it.day] = days[it.day] || []).push(it));
+    return Object.keys(days).sort().reverse().slice(0, SUB_DAYS).map((day) => {
+      const order = ["added", "edition", "repealed", "mapped", "reviewed", "scenario", "scenario_v"];
+      const its = days[day].sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k)), per = {};
+      its.forEach((it) => (per[it.k] = per[it.k] || new Set()).add(it.key));
+      const sum = order.filter((k) => per[k]).map((k) => `${t("updCount_" + k)}: ${per[k].size}`).join(", ");
+      return { day, items: its, sum: sum.charAt(0).toUpperCase() + sum.slice(1) };
     });
-    return items.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
+  }
+  function subRecentHtml() {
+    const days = subRecent(), today = kyivToday();
+    const li = (r) => `<li class="sub-${r.cls}"><span class="sub-kind">${esc(r.kind)}</span><span>${r.html}</span></li>`;
+    return `<h2>${esc(t("subRecentH"))}</h2><p class="hint">${esc(t("subDigestHint"))}</p>${days.length ? `<div class="sub-days">${days.map((d) => `
+      <section class="sub-day"><h3><time datetime="${esc(d.day)}">${esc(dayLabel(d.day))}</time>${d.day === today ? ` <span class="badge">${esc(t("subToday"))}</span>` : ""}</h3>
+        <p class="sub-day-sum">${esc(d.sum)}</p>
+        <ol class="sub-recent">${d.items.slice(0, SUB_DAY_ITEMS).map(li).join("")}</ol>
+        ${d.items.length > SUB_DAY_ITEMS ? `<details class="sub-more"><summary>${esc(fmt(t("subMoreN"), d.items.length - SUB_DAY_ITEMS))}</summary><ol class="sub-recent">${d.items.slice(SUB_DAY_ITEMS).map(li).join("")}</ol></details>` : ""}
+      </section>`).join("")}</div>` : `<p class="hint">${esc(t("subRecentNone"))}</p>`}`;
   }
   function renderSubscribe() {
     setTitle(t("subTitle"));
@@ -3688,8 +3724,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     renderSubscribeNow();
   }
   function renderSubscribeNow() {
-    const feeds = subFeeds(), recent = subRecent();
-    const recentHtml = `<h2>${esc(t("subRecentH"))}</h2>${recent.length ? `<ol class="sub-recent">${recent.map((r) => `<li class="sub-${r.cls}"><span class="muted">${esc(r.date)}</span><span class="sub-kind">${esc(r.kind)}</span><span>${r.html}</span></li>`).join("")}</ol>` : `<p class="hint">${esc(t("subRecentNone"))}</p>`}`;
+    const feeds = subFeeds(), recentHtml = subRecentHtml();
     const pick = (key, stream, extra) => `<label class="sub-pick${SUB[key] ? " on" : ""}"><input type="checkbox" data-sub="${key}"${SUB[key] ? " checked" : ""}>
       <span><b>${esc(t("subStream_" + stream))}</b>${extra}<span>${esc(t("subWhat_" + stream))}</span><span class="muted">${esc(t("subEvents_" + stream))}</span></span></label>`;
     const others = (stream) => `<li><a href="${esc(siteBase())}feeds/${stream}/${S.lang}/all.xml">${esc(t("subAllOrgs"))}</a></li>` + D.sectors.filter((x) => x.id !== "general").map((x) =>
@@ -4439,6 +4474,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     if (box) box.outerHTML = homeReview() + reviewByArea();
     const thanks = el.querySelector("#contrib-thanks");
     if (thanks) thanks.outerHTML = await thanksHtml();
+    el.querySelectorAll(".help-list a[data-ic]").forEach((a) => { if (HELP_IC[a.dataset.ic]) a.insertAdjacentHTML("afterbegin", `<i class="hl-ic">${svgIcon(HELP_IC[a.dataset.ic])}</i>`); });
     el.querySelectorAll('a[href="#ways"]').forEach((x) => x.addEventListener("click", (e) => { e.preventDefault(); const w = el.querySelector("#ways"); if (w) w.scrollIntoView({ behavior: "smooth", block: "start" }); }));
     buildToc(document.getElementById("toc"), el, false);
     scrollToAnchor();

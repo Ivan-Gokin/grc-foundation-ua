@@ -30,6 +30,9 @@ from xml.sax.saxutils import escape
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import digest  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "risk-scenarios.yaml"
 PROPOSALS = ROOT / "scenarios" / "proposals"
@@ -248,33 +251,37 @@ def entry_html(s, lists, lang):
     return "".join(rows)
 
 
-def atom(site, lang, title, feed_path, scenarios, lists):
-    stamp = lambda s: f"{iso_date(s['changed'])}T00:00:00Z"
-    items = sorted(scenarios, key=lambda s: (iso_date(s["changed"]), int(s["id"][1:])), reverse=True)
-    updated = stamp(items[0]) if items else "2026-12-01T00:00:00Z"
-    feed_url = site.rstrip("/") + "/" + feed_path
-    x = ['<?xml version="1.0" encoding="utf-8"?>',
-         f'<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">',
-         f"<title>{escape(title)}</title>",
-         f'<link rel="self" href="{escape(feed_url)}"/>',
-         f'<link rel="alternate" href="{escape(page_url(site))}"/>',
-         f"<id>urn:{PACKAGER}:feed:{feed_path}</id>",
-         f"<updated>{updated}</updated>",
-         f"<author><name>{'ISMS Compliance Blueprint' if lang == 'en' else 'Кресленик відповідності СУІБ'}</name></author>",
-         f"<subtitle>{escape(WIP[lang])}</subtitle>"]
-    for s in items:
-        x += ["<entry>",
-              f"<title>[{escape(WIP[lang])}] {s['id']} v{s['version']}: {escape(s['title_' + lang])}</title>",
-              f'<link rel="alternate" href="{escape(page_url(site, s["id"]))}"/>',
-              f"<id>urn:{PACKAGER}:scenario:{s['id']}</id>",
-              f"<published>{iso_date(s['added'])}T00:00:00Z</published>",
-              f"<updated>{stamp(s)}</updated>",
-              f"<summary>{escape(statement(s, lists, lang))}</summary>",
-              f'<content type="html">{escape(entry_html(s, lists, lang))}</content>']
-        x += [f'<category term="{c}" label="{escape(lists["system_classes"][c][lang])}"/>' for c in s["system_classes"]]
-        x.append("</entry>")
-    x.append("</feed>")
-    return "\n".join(x) + "\n"
+def scenario_events(d, pub):
+    """A dated event per version in each scenario's history (version 1: a new scenario), with its publication date
+    (scripts/digest.py). The site lists them beside the laws events; the feeds gather them into daily digests."""
+    events = []
+    for s in d["scenarios"]:
+        for h in s.get("history") or [{"version": 1, "date": s["added"]}]:
+            v = int(h["version"])
+            date = iso_date(h.get("date") or (s["added"] if v == 1 else s["changed"]))
+            events.append({"kind": "scenario" if v == 1 else "scenario_v", "scenario_id": s["id"], "version": v, "date": date,
+                           "published": pub.stamp(f"scenario|{s['id']}|v{v}", date)})
+    return events
+
+
+def day_title(day, items, lang):
+    new = sum(1 for e in items if e["kind"] == "scenario")
+    ver = len(items) - new
+    L = (lambda en, uk: en) if lang == "en" else (lambda en, uk: uk)
+    parts = ([f"{L('new', 'нові')}: {new}"] if new else []) + ([f"{L('new versions', 'нові версії')}: {ver}"] if ver else [])
+    text = ", ".join(parts)
+    return f"[{WIP[lang]}] {L('Risk scenarios', 'Сценарії ризиків')}, {digest.day_label(day, lang)}. {text[:1].upper()}{text[1:]}"
+
+
+def day_html(day, items, lang, site, by_id, lists):
+    L = (lambda en, uk: en) if lang == "en" else (lambda en, uk: uk)
+    rows = []
+    for e in items:
+        s = by_id[e["scenario_id"]]
+        what = L("New scenario", "Новий сценарій") if e["kind"] == "scenario" else L(f"Version {e['version']}", f"Версія {e['version']}")
+        rows.append(f'<h3>{escape(what)}: <a href="{escape(page_url(site, s["id"]))}">{escape(s["id"])} {escape(s["title_" + lang])}</a></h3>'
+                    + entry_html(s, lists, lang))
+    return "<hr/>".join(rows)
 
 
 def relevant(s, want):
@@ -283,21 +290,28 @@ def relevant(s, want):
     return "any" in seen or bool(seen & want)
 
 
-def write_feeds(out, d, site):
+def write_feeds(out, d, site, pub):
     import updates  # the same sector tree as the laws feeds
     lists, files = d["lists"], []
     tree, sector_rows = updates.sector_tree()
+    by_id = {s["id"]: s for s in d["scenarios"]}
+    events = scenario_events(d, pub)
     for lang in LANGS:
         base = Path("feeds") / "scenarios" / lang
         (out / base).mkdir(parents=True, exist_ok=True)
         head = "Risk scenarios" if lang == "en" else "Сценарії ризиків"
-        feeds = [("all", f"{head} ({WIP[lang].lower()})", d["scenarios"])]
+        feeds = [("all", f"{head} ({WIP[lang].lower()})", events)]
         for r in sector_rows:
             label = r.get(f"label_{lang}") or r["label_uk"]
-            feeds.append((r["id"], f"{head}: {label} ({WIP[lang].lower()})", [s for s in d["scenarios"] if relevant(s, tree[r["id"]])]))
+            feeds.append((r["id"], f"{head}: {label} ({WIP[lang].lower()})",
+                          [e for e in events if relevant(by_id[e["scenario_id"]], tree[r["id"]])]))
         for name, title, items in feeds:
             path = (base / f"{name}.xml").as_posix()
-            (out / path).write_text(atom(site, lang, title, path, items, lists), encoding="utf-8")
+            xml = digest.atom(site=site, lang=lang, title=title, feed_path=path, alternate=page_url(site), packager=PACKAGER,
+                              stream="scenarios", days=digest.completed_days(items, pub.today), subtitle=WIP[lang],
+                              entry_title=lambda dd, its, lang=lang: day_title(dd, its, lang),
+                              entry_html=lambda dd, its, lang=lang: day_html(dd, its, lang, site, by_id, lists))
+            (out / path).write_text(xml, encoding="utf-8")
             files.append(path)
     return files
 
@@ -354,13 +368,15 @@ def ca_library(d, site):
     }
 
 
-def export(out, d, site):
-    """Write every output under out (normally _site); return the written paths relative to out."""
+def export(out, d, site, pub=None):
+    """Write every output under out (normally _site); return the written paths relative to out.
+    pub: digest.Published, the publication dates the feeds group by (none: the dates in the data)."""
+    pub = pub or digest.Published(site, fetch=False)
     out = Path(out)
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "data" / "risk-scenarios.json").write_text(json.dumps(site_data(d), ensure_ascii=False, indent=1) + "\n",
                                                       encoding="utf-8")
-    files = ["data/risk-scenarios.json"] + write_feeds(out, d, site)
+    files = ["data/risk-scenarios.json"] + write_feeds(out, d, site, pub)
     (out / "data" / "ciso-assistant").mkdir(parents=True, exist_ok=True)
     (out / "data" / "ciso-assistant" / "risk-scenarios.yaml").write_text(
         yaml.safe_dump(ca_library(d, site), allow_unicode=True, sort_keys=False, width=110), encoding="utf-8")
