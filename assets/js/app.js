@@ -1798,13 +1798,6 @@
     const neg = x.startsWith("!"), id = neg ? x.slice(1) : x;
     return (neg ? t("notWord") + " " : "") + (L(D.sectorById[id], "label") || id);
   }).join(" " + t("andWord") + " ")).join("; ");
-  // "N of these mappings rest on an interpretation" with the kinds, or nothing
-  function groundsNote(ms) {
-    const n = {};
-    ms.forEach((m) => { const g = groundsOf(m); if (g) n[g] = (n[g] || 0) + 1; });
-    const parts = Object.keys(n).sort().map((g) => `${groundsLabel(g)}: ${n[g]}`);
-    return parts.length ? `<p class="hint grounds-note">${esc(fmt(t("groundsCount"), parts.join(", ")))}</p>` : "";
-  }
   // A list names an act by kind and number («НБУ 95/2017», «Закон 2297-VI»); the full name and date are in the
   // tooltip and on the act's own card. Kinds without a number (standards, EU acts, agreements) keep their short name.
   const SHORT_KIND = { law: "kLaw", presidential_decree: "kDecree", cmu_resolution: "kCmu", cmu_order: "kCmu", nbu_resolution: "kNbu",
