@@ -2,6 +2,12 @@
 
 ## Site (unreleased)
 
+- **Start page speaks of risk scenarios too.**
+  - The lead says what the Excel file holds now: which controls you need, which provision says so, and which attacks on your sector they protect against.
+  - The example row is A.8.19 for a bank: NBU Resolution No. 95, the act's requirement, and the scenario it protects against (S7). The link for those who need only the scenarios goes to the step «Хто атакує».
+  - «У Кресленику» lists the risk scenarios, and the CISO Assistant libraries include the scenario library.
+  - A new limitation: there are few scenarios so far.
+
 - **Faster first load.** Every page used to download all the data (2.5 MB compressed) before it showed anything. On a mid phone on 4G that took 3.9 s.
   - The site now reads lighter copies of provisions and mappings (`data/site/`). The parameters set by law, the notes and the provisions' caveats load separately: in the background, or first on the pages that show or export them.
   - All files are fetched at once.
