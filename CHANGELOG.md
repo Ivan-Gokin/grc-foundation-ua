@@ -2,6 +2,28 @@
 
 ## Site (unreleased)
 
+- **Faster first load.** Every page used to download all the data (2.5 MB compressed) before it showed anything. On a mid phone on 4G that took 3.9 s.
+  - The site now reads lighter copies of provisions and mappings (`data/site/`). The parameters set by law, the notes and the provisions' caveats load separately: in the background, or first on the pages that show or export them.
+  - All files are fetched at once.
+  - Start page and Contribute: 3.9 s → 2.2 s. SoA step and controls: 3.8 s → 3.2 s.
+  - The public data files are unchanged.
+- **Steps only where they belong.**
+  - The strip of four steps under the header is gone from every page.
+  - The header's call to action is now the way into the path: «Почати», or «Продовжити · 2/4» back to the step last seen once you have a profile. Only the step's name is kept in this browser, nothing else.
+  - Inside the path, one block in the content column: «Крок 2 з 4», a bar of the four parts and the part's steps as tabs. Back and forward are below the step.
+  - The start page shows the four steps as cards under the first screen.
+- **Less dead weight.** Removed:
+  - 134 interface strings no page used;
+  - 166 CSS rules for classes nothing renders and 85 declarations that a later rule always overrides;
+  - one unused function.
+
+  62 page screenshots (desktop and phone, light and dark) were pixel-identical before and after.
+- **Header on the right.** Search, the sections, theme and language sit on the right; the brand on the left.
+- **Icons for the ways to help** on «Як долучитися».
+- **Updates by day.** The «Оновлення» page groups updates by the day they were published, today included.
+  - The laws and scenario feeds send one entry per day, with everything published that day; CI builds every night after midnight in Kyiv.
+  - An update's day is when it was first published (`scripts/digest.py`), so a day's digest never changes afterwards.
+
 - **Polish after the review of the new layout.**
   - Start page: the button says «Почати», and the text speaks of four steps (from «Хто ви» to «З чого почати») rather than "four questions", which the path strip also uses.
   - Updates: what is new for your profile comes first, then subscribing; the profile in one line; «сценарії ризиків» as everywhere else; no work-in-progress badge.

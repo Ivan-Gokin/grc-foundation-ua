@@ -13,6 +13,14 @@
 
 </section>
 
+<ol class="hf-how" aria-label="Чотири кроки">
+<li><a href="#/craft?step=about"><span class="hf-how-n">1</span><b>Хто ви</b><span>Чотири запитання: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру, хмари й ШІ.</span></a></li>
+<li><a href="#/craft?step=actors"><span class="hf-how-n">2</span><b>Що вимагає закон</b><span>Ваші регулятори, стандарт (ISO 27001 чи NIST CSF) і акти, що на вас поширюються.</span></a></li>
+<li><a href="#/craft?step=landscape"><span class="hf-how-n">3</span><b>Хто вас атакує</b><span>Сценарії атак на організації вашої галузі в Україні.</span></a></li>
+<li><a href="#/craft?step=soa"><span class="hf-how-n">4</span><b>З чого почати</b><span>Положення про застосовність в Excel: заходи й пункти актів, з яких вони випливають.</span></a></li>
+</ol>
+
+
 <div class="hf-pair">
 <section class="hf-card hf-problem" aria-labelledby="hf-problem-t">
 <h2 class="hf-kicker" id="hf-problem-t">Проблема</h2>
