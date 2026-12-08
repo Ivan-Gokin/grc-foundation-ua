@@ -138,6 +138,7 @@ Provision IDs are `<source_id>:<local reference>`, for example `ua-cmu-373-2006:
   - `procedural`: rules for the regulator's own procedures.
   - `amending`: only amends other acts. Map the amended act's consolidated text, not this one.
 - **`text_access`**: `public` or `restricted` (marked "ДСК" or NATO INV). Restricted documents are listed so readers know they exist, but they cannot be mapped publicly.
+- **Approximation** (`approximation.csv`, EU acts only, one row per act): how far Ukraine has implemented the act, as a study or official review assessed it: `status` is `implemented`, `partial`, `not_implemented`, `in_progress` or `not_subject` (the act is not for Ukraine to implement, e.g. it binds only EU institutions). An act without a row has no such assessment. `assessment_uk` / `assessment_en` name the assessment and its date, and may add later steps from this register; a delegated or implementing act not assessed on its own keeps `status` blank and points to its parent act there. The current source is Annex 1 of the IEP/IER study (Oleksiuk, 2025), legislation as of November 2024. The acts it lists, apart from `not_subject`, are Ukraine's EU-integration agenda in the digital field.
 
 ### 3.3 Entity types and applicability
 

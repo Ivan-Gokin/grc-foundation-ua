@@ -64,6 +64,7 @@ The project maintains ISO/IEC 27001 and NIST CSF itself (`maintained_by = projec
 | `bodies`, `body_relations`, `body_acts` | `id`; composite | Regulators and other bodies, how they relate, and which acts establish them or are addressed to them |
 | `decisions` | `id` | Interpretations rows rest on. `kind`: assumption, regulator, practice. `status`: decided, proposed. `jurisdiction`, or `method` for a rule of the mapping method |
 | `chains`, `chain_steps` | `id`; `chain_id, step` | Regulatory chains: how a requirement travels from a treaty or a law to the act that spells it out |
+| `approximation` | `source_id` | Optional. How far the jurisdiction has implemented another jurisdiction's act (an EU act for a candidate country): `status` (implemented, partial, not_implemented, in_progress, not_subject) and the `assessment` behind it, with its date |
 | `retired_provisions` | `id` | Provision codes that left the register, with what replaced them |
 | `translations/<lang>` | `table, key, field` | Every text of the pack in one language |
 
