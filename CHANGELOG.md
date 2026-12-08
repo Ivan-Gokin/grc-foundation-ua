@@ -2,6 +2,9 @@
 
 ## Data (unreleased)
 
+- **Six chains from EU acts to Ukrainian law**: NIS2 → Law 4336-IX → Law 2163-VIII → bill 12207; DORA → NBU 178/2022, 4/2021, 24/2025, 143/2025; PSD2 → Law 1591-IX → NBU 58/2023, 64/2025; EECC → Law 1089-IX → Law 4670-IX; eIDAS → Law 2155-VIII → eIDAS 2.0; GDPR → Convention 108 → Law 2297-VI → bill 8153.
+  - New or checked relations: the four NBU resolutions name DORA in their preambles (`applies`), NBU 64/2025 names PSD2, the President's Office says Law 1591-IX aligns with PSD2, SSSCIP says Law 4336-IX is based on NIS2. NBU 58/2023 and Law 2155-VIII rest on the IEP/IER study by L. Oleksiuk (2025) and are marked medium.
+
 - **Technical ND TZI: three regulatory chains, role context** (owner decision B-ND-TECH, AUTH-55).
   - New chains: «Засоби захисту від НСД» (Decree 1229/99 → state expertise 93/2007 → criteria 2.5-004-99 and 2.5-005-99 → 3.6-001-2000 → expertise procedure 2.6-001-2011 and methods 2.7-009/010-2009), «Об'єкти інформаційної діяльності» (1229/99 → DSTU 3396.1 → site categorisation 1.6-005-2013 → emanation recommendations of 1995 → copier classifier and use → method for detecting covert devices 2.7-011-2012), «Засоби пошуку і протидії» (1229/99 → 93/2007 → classifier 1.5-002-2012 → radio detectors, non-linear junction detectors, telephone-line equipment).
   - The 14 technical documents become context acts: each one's «Обсяг зіставлення» says whom the text binds and which chain shows its place. They leave the coverage count: 107 of 153 acts are mapped (70%).
