@@ -2,6 +2,12 @@
 
 ## Data (unreleased)
 
+- **ND TZI, batch 2: the security-system documents of 2024 and the 1999 criteria mapped** (`mappings/system-protection.xlsx`, 14 provisions, AI-extracted and not yet proofread).
+  - 3.6-006-24 (selection of measures): programme and profile choice, base / sector / target profiles, compensating measures. The catalogue itself is not mapped row by row; act-level «Обсяг зіставлення» explains why and points to the SP 800-53 layer.
+  - 2.3-025-24, Volume 1 (assessment method: plan, per-measure assessment with examine / interview / test, report and follow-up); Volumes 2 and 3 as one row each.
+  - 2.5-004-99 (service groups and assurance levels) and 2.5-005-99 (classes 1–3 of automated systems and standard profiles).
+  - 1.1-003-99 (terminology) is now a context act: it sets no requirements.
+
 - **ND TZI, batch 1: nine SSSCIP normative documents mapped** (`mappings/system-protection.xlsx`, 25 provisions, about 110 links, AI-extracted and not yet proofread).
   - 1.4-001-2000 (information protection service), 3.7-003-2023 (building the comprehensive protection system), 3.6-005-21 (security categorisation), 2.6-004-21 (security authorisation package), 2.5-010-2003 (web pages of state bodies), 2.5-008-2002 (confidential information in class 2 systems), 1.1-002-99 (general provisions), 3.7-001-99 (technical specification), 3.6-001-2000 (technical protection tools; act split into users and vendors).
   - Steps that only a state body can take (state expertise, authorisation decision, SSSCIP agreement of specifications) get «—» rows under AUTH-06.
