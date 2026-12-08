@@ -610,3 +610,6 @@ ua-cmu-263-2022,state-ir,,batch 11 (2026-12-03): systems and registers with stat
 ua-nbu-58-2023,finance,,"batch 11 (2026-12-03): payment service providers; no exception for nonbank-fi: a financial institution entitled to provide payment services is a payment service provider (Law 1591-IX Art. 10 part 1 item 5, part 6), B11-R4-C-001",no,,,
 ua-nbu-123-2024,payment-providers,,"п. 2 постанови; пп. 17 п. 2 глави 1 розділу I Положення: надавачі фінансових платіжних послуг, крім малих платіжних установ (B11-R2-A-014, U-A-02)",yes,,,
 ua-nbu-80-2025,finance,,"batch 11 (2026-12-03): account servicing, payment initiation and account information providers; no exception for nonbank-fi: a financial institution entitled to provide payment services is a payment service provider (Law 1591-IX Art. 10 part 1 item 5, part 6), B11-R4-C-001",no,,,
+ua-law-1953-ix,finance,,"ст. 1, 13: надавачі фінансових послуг",yes,,,
+ua-nbu-82-2025,finance,,"п. 3 Положення: надавачі платіжних послуг з обслуговування рахунку, ініціювання, надання відомостей з рахунків",yes,,,
+ua-nbu-82-2025,trust,,п. 3 Положення: кваліфіковані надавачі електронних довірчих послуг,yes,,,
