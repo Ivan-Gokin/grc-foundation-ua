@@ -373,6 +373,21 @@
           {
             "name": "description_en",
             "type": "string"
+          },
+          {
+            "name": "implies",
+            "type": "string",
+            "description": "Sectors presumed for whoever is in this sector, ';'-separated (a public-sector body is presumed to hold official information)."
+          },
+          {
+            "name": "only_under",
+            "type": "string",
+            "description": "For a refinement: the sectors under which it holds, ';'-separated. A reader outside them gets «otherwise» instead."
+          },
+          {
+            "name": "otherwise",
+            "type": "string",
+            "description": "The sector a refinement turns into for a reader outside «only_under»."
           }
         ]
       }
@@ -400,6 +415,63 @@
           {
             "name": "label_en",
             "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "questionnaire",
+      "path": "questionnaire.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The four questions of step 1: each answer and the sectors it gives. The site builds the questionnaire from this file.",
+      "schema": {
+        "fields": [
+          {
+            "name": "question",
+            "type": "string",
+            "description": "q1 activity, q2 information, q3 critical infrastructure, q4 technologies."
+          },
+          {
+            "name": "multi",
+            "type": "string",
+            "description": "yes: several answers; no: one."
+          },
+          {
+            "name": "sort",
+            "type": "integer",
+            "description": "Order of the answers."
+          },
+          {
+            "name": "option",
+            "type": "string",
+            "description": "Answer id, permanent (links keep it)."
+          },
+          {
+            "name": "sectors",
+            "type": "string",
+            "description": "Sectors the answer gives, ';'-separated; empty = none."
+          },
+          {
+            "name": "exclusive",
+            "type": "string",
+            "description": "yes: ticking it clears the other answers of the question."
+          },
+          {
+            "name": "default",
+            "type": "string",
+            "description": "yes: ticked before the reader answers."
+          },
+          {
+            "name": "label_uk",
+            "type": "string",
+            "description": "The answer as the reader sees it."
+          },
+          {
+            "name": "label_en",
+            "type": "string",
+            "description": "Same in English."
           }
         ]
       }

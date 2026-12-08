@@ -70,7 +70,8 @@ sectors ──< applicability >── sources ──< provisions ──< mapping
 |---|---|---|
 | `sources.csv` | a legal act or normative document | `id`, `register_no`, `eli`, `scope`, `domain`, `type`, `status`, `binding`, `role`, `description_*`, `concerns_*`, `url`, `last_verified` |
 | `source_types.csv` | a type of source (law, CMU resolution, ND TZI, EU act...) | `id`, labels, issuer |
-| `sectors.csv` | an entity type the reader can pick ("who it concerns") | `id`, `parent`, `group`, `selectable` |
+| `sectors.csv` | an entity type the reader can pick ("who it concerns") | `id`, `parent`, `group`, `selectable`, `implies`, `only_under`, `otherwise` |
+| `questionnaire.csv` | the answers of the four step-1 questions and the types each gives | `question`, `multi`, `option`, `sectors`, `exclusive`, `default`, `label_uk`, `label_en` |
 | `sector_groups.csv` | a group of entity types in the filter | `id`, labels |
 | `applicability.csv` | "source X concerns entity type Y" (optionally "and also Z") | `source_id`, `sector_id`, `requires`, `except`, `unless`, `decisions`, `basis`, `verified` |
 | `decisions.csv` | one interpretation a row rests on, written once: the author's assumption, a regulator's position or established practice | `id` (AUTH-30, REG-01), `kind`, `status` (`decided` / `proposed`), `date`, `statement_uk`, `statement_en` |
@@ -142,7 +143,8 @@ Provision IDs are `<source_id>:<local reference>`, for example `ua-cmu-373-2006:
 
 Each act is tagged with the entity types it concerns (`applicability.csv`). The types in `sectors.csv` are grouped for the filter (`sector_groups.csv`):
 
-- **legal status:** critical infrastructure operators, CII owners, public sector, national cybersecurity system bodies, Defence Forces;
+- **legal status:** public sector, national cybersecurity system bodies, public authorities and local government, Defence Forces;
+- **critical infrastructure:** critical infrastructure operators, CII owners, criticality categories I–II and III–IV;
 - **information processed:** state information resources and restricted information, state secrets, NATO information, personal data;
 - **sector or service:** finance, electronic communications, trust services, digital platforms, healthcare, industrial control systems, defence industry;
 - **suppliers:** software and hardware manufacturers, ICT suppliers, cybersecurity service providers;
@@ -150,13 +152,19 @@ Each act is tagged with the entity types it concerns (`applicability.csv`). The 
 
 `general` ("all organisations") is not selectable: it is always included. Acts that only set state policy or a regulator's own procedures carry no entity tag and have `role=context`.
 
-A type can have several parents (`parent` separated by `;`). The criticality categories `cii-1-2` and `cii-3-4` sit under both `ki` and `kii`, and `public-sir` / `public-restricted` under both `state-ir` and `public-sector`. They exist because the SSSCIP baseline measures apply per category.
+The groups are the dimensions of a profile: who you are, critical infrastructure, what information you process, what you do (sector, supply, technologies). Each code belongs to one dimension; a combination of dimensions is written in `applies_to` (`public-sector+state-secrets`), not as a new code.
+
+A type can have several parents (`parent` separated by `;`). The criticality categories `cii-1-2` and `cii-3-4` sit under both `ki` and `kii`, because the SSSCIP baseline measures apply by category. `public-sir` / `public-restricted` are refinements (`only_under`): they hold only for the public sector and the Defence Forces, and a reader outside them gets `otherwise` (`state-ir`) instead. Presumptions are in `implies`: the public sector is presumed to hold official information (`public-sector` → `public-restricted`). The step-1 questionnaire is built from `questionnaire.csv`; a new answer needs no change to the site's code.
+
+New codes: a code is added only when at least two acts name it separately and no combination of existing codes expresses it (insurers: yes, NBU Regulations No. 194, 199, 74; notaries: no). `validate.py` warns about codes fewer than two acts use.
 
 "And" rules: `requires` lists further types (separated by `;`) that must also be in the profile for the row to count. NBU Resolution No. 99 has `finance` with `requires=cloud-users`, so it shows for a bank that uses cloud services, not for every bank; the Law on Cloud Services has `public-sector` with `requires=cloud-users` next to a plain `cloud` row for providers.
 
 Exceptions: `except` lists types (separated by `;`) for which the row does not count, and `unless` lists types that restore it. SSSCIP Order No. 75 has `ki` with `except=finance`, because the NBU sets the rules for the financial sector, and `public-sector` with `except=banks` and `unless=state-secrets`. A bank sees the order only if it also holds state secrets, and then only the provisions whose `applies_to` names `state-secrets`. Write an exception here once, not as `!banks` on every provision of the act. `!` in `applies_to` stays for the rare provision that excludes a type the rest of the act covers (for example in Law No. 80/94).
 
-Provision scope (`applies_to`) is an expression over sector codes: `;` separates alternatives (OR), `+` joins conditions (AND), and `!` negates a code (NOT). For example, `public-sector;public-sector+state-secrets` means "public sector; or public sector with state secrets", and a term like `ki+!finance` excludes a type for that provision only. Every term needs at least one code without `!`. Who the whole act binds or excludes goes in `act_condition_uk` / `act_condition_en` in `sources.csv`; the site shows it on every row of the act.
+Provision scope (`applies_to`) is an expression over sector codes (one spelling: codes in alphabetical order, `!` parts last; `validate.py` rejects others): `;` separates alternatives (OR), `+` joins conditions (AND), and `!` negates a code (NOT). For example, `public-sector;public-sector+state-secrets` means "public sector; or public sector with state secrets", and a term like `ki+!finance` excludes a type for that provision only. Every term needs at least one code without `!`. Who the whole act binds or excludes goes in `act_condition_uk` / `act_condition_en` in `sources.csv`; the site shows it on every row of the act.
+
+When every provision of an act has the same `applies_to`, it is written once in `applicability.csv` (`validate.py` warns). An applicability row and a provision term follow the same logic: a row `sector_id` with `requires`, `except`, `unless` means `sector_id+requires+!except` or `sector_id+requires+unless`. Next to each act and provision the site shows which profile feature matched («Why this is on your list»).
 
 Selection logic: choosing a type includes its parents and `general` when matching acts (choosing `cii-3-4` shows acts tagged `ki`, `kii`, `cii-3-4` or `general`). For provisions with `applies_to`, choosing a broad type also includes the narrower ones (choosing `ki` shows the baseline measures for both criticality groups).
 

@@ -7,6 +7,7 @@
   const listOf = (s) => (s || "").split(";").filter(Boolean);
   // Owner's presumption AUTH-41: every public-sector body processes information for official use (restricted information),
   // so it gets the rows for systems with restricted information without ticking it.
+  // Presumptions now come from data/sectors.csv (column «implies»); this default is kept for callers that index no sectors
   const PRESUMED = [["public-sector", "public-restricted"]];
   const IN_EFFECT = (st) => st === "in_force";
 
@@ -18,6 +19,8 @@
     D.sectors = sectors.sort((a, b) => +a.sort - +b.sort);
     D.sectorById = by(sectors);
     D.parents = {}; D.children = {};
+    // whoever is in a sector is presumed to be in the sectors its «implies» names (a public body holds official information)
+    D.presumed = sectors.flatMap((x) => listOf(x.implies).map((to) => [x.id, to]));
     sectors.forEach((x) => {
       D.parents[x.id] = listOf(x.parent);
       D.parents[x.id].forEach((pid) => (D.children[pid] = D.children[pid] || []).push(x.id));
@@ -42,7 +45,7 @@
       const out = new Set(["general"]);
       const up = (id) => { if (out.has(id) || !D.sectorById[id]) return; out.add(id); D.parents[id].forEach(up); };
       sectors.forEach(up);
-      PRESUMED.forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); });
+      (D.presumed || PRESUMED).forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); });
       return out;
     }
     // selected sectors plus everything narrower (for provisions that apply to a sub-group only)

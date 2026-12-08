@@ -177,6 +177,33 @@ def main():
         if r["group"] and r["group"] not in groups:
             err("sectors.csv", r, f"unknown group '{r['group']}'")
         check_enum("sectors.csv", r, "selectable", "yesno")
+        for col in ("implies", "only_under", "otherwise"):
+            for x in filter(None, r.get(col, "").split(";")):
+                if x not in sectors:
+                    err("sectors.csv", r, f"unknown sector '{x}' in {col}")
+        if bool(r.get("only_under")) != bool(r.get("otherwise")):
+            err("sectors.csv", r, "a refinement needs both only_under and otherwise")
+    # the step-1 questionnaire (data/questionnaire.csv): every answer gives known sectors
+    quiz_rows = load("questionnaire.csv")
+    seen_opt, quiz_multi, quiz_default = set(), {}, {}
+    for r in quiz_rows:
+        key = (r["question"], r["option"])
+        if key in seen_opt:
+            err("questionnaire.csv", r, f"answer '{r['option']}' repeats in {r['question']}")
+        seen_opt.add(key)
+        check_enum("questionnaire.csv", r, "multi", "yesno")
+        if quiz_multi.setdefault(r["question"], r["multi"]) != r["multi"]:
+            err("questionnaire.csv", r, f"{r['question']}: every answer must say the same «multi»")
+        for x in filter(None, r["sectors"].split(";")):
+            if x not in sectors:
+                err("questionnaire.csv", r, f"unknown sector '{x}'")
+        if not r["label_uk"]:
+            err("questionnaire.csv", r, "label_uk is required")
+        if r["default"] == "yes":
+            quiz_default[r["question"]] = quiz_default.get(r["question"], 0) + 1
+    for q, m in quiz_multi.items():
+        if m == "no" and quiz_default.get(q, 0) != 1:
+            errors.append(f"questionnaire.csv: single-answer question {q} needs exactly one default answer")
 
     fw_rows = load("frameworks.csv")
     frameworks = unique("frameworks.csv", fw_rows)
@@ -402,6 +429,32 @@ def main():
                     err("provisions.csv", r, f"unknown sector '{s}' in applies_to")
             if all(x.startswith("!") for x in parts):
                 err("provisions.csv", r, f"applies_to term '{term}' needs at least one sector without '!'")
+            # one spelling per condition: sectors in alphabetical order, the '!' parts last (kii+public-sector+!banks)
+            canon = "+".join(sorted(x for x in parts if not x.startswith("!")) + sorted(x for x in parts if x.startswith("!")))
+            if term != canon:
+                err("provisions.csv", r, f"applies_to term '{term}' should be written '{canon}' (sectors in alphabetical order, '!' parts last)")
+        terms = [t for t in r["applies_to"].split(";") if t]
+        if len(terms) != len(set(terms)):
+            err("provisions.csv", r, "applies_to repeats a term")
+    # a sector code earns its place when at least two acts use it (CONTRIBUTING.md, «Нові коди»)
+    used_by = {}
+    for a in load("applicability.csv"):
+        for x in [a["sector_id"]] + [y for col in ("requires", "except", "unless") for y in (a.get(col) or "").split(";") if y]:
+            used_by.setdefault(x, set()).add(a["source_id"])
+    for r in prov_rows:
+        for term in filter(None, r["applies_to"].split(";")):
+            for x in term.split("+"):
+                used_by.setdefault(x.lstrip("!"), set()).add(r["source_id"])
+    thin = sorted(x for x in sectors if x != "general" and len(used_by.get(x, ())) < 2)
+    if thin:
+        warnings.append(f"sectors.csv: used by fewer than two acts: {', '.join(thin)} (keep only if the code will gain acts)")
+    # a condition every provision of an act shares belongs to the act (data/applicability.csv), not to each row
+    by_act = {}
+    for r in prov_rows:
+        by_act.setdefault(r["source_id"], []).append(r["applies_to"])
+    for sid, tags in sorted(by_act.items()):
+        if len(tags) >= 2 and tags[0] and all(t == tags[0] for t in tags):
+            warnings.append(f"provisions.csv: every provision of '{sid}' has applies_to '{tags[0]}'; say it once in applicability.csv")
 
     seen, mapped = set(), set()
     for r in map_rows:
