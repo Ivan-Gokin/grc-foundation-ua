@@ -9,6 +9,9 @@
   - Mapping rules on the method page, with decisions AUTH-42 to AUTH-54.
   - New provisions, among them archive safekeeping (MoJ Rules 1000/5), paper records (CMU 55/2018), regulator's orders (Laws 1089-IX, 1907-IX), Table 5.1 of ND TZI 3.6-004-21.
   - Acts the owner decided to add whose texts still have to be saved by hand: `docs/library-queue.md`.
+- **Eleven SSSCIP orders that had no mapping are settled.**
+  - Mapped: OT/ICS cyber protection recommendations (463/2023, by CSF 1.1 category, with the standard target profiles), cloud service recommendations (505/2024, one row per catalogue domain, for cloud providers), the CI protection plan against the design threat «cyberattack/cyber incident» (627/772), the model public offer for vulnerability search (141/2026), AI cyber protection recommendations (154/2026).
+  - Not mapped, with the reason said once at act level: forms and procedures for sectoral authorities (44/2026, 23/2021); recommendations whose basis was repealed (702/2024 on the independent audit under CMU 257/2023); documents of the experimental declaration procedure of CMU 627/2024, repealed from 01.01.2026 (base profile 317/2024, assessment recommendations 354/2024, target profile guidance ER-09/2025).
 - **Library: nine more acts from the queue** (texts saved from zakon.rada by the owner, 2026-12-08).
   - New in the register and the corpus: Laws No. 1953-IX and No. 2463-IX, Law No. 4466-IX «Про факторинг», CMU Resolutions No. 1500/2022, No. 1298/2023 and No. 798/2023, NBU Resolutions No. 82/2025, No. 172/2023 and No. 64/2025, and Arts. 257, 258 of the Civil Code.
   - New provisions: CMU 798/2023 (qualified signatures, seals and time stamps in state institutions), CMU 1298/2023 (signer duties; protection of systems that run signature software), NBU 172/2023 (access to e-document systems, integrity of e-documents, digital handwritten signature, certificate revocation), NBU 82/2025 (open banking certificates).
