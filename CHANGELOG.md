@@ -2,6 +2,12 @@
 
 ## Data (unreleased)
 
+- **ND TZI, batch 2: the security-system documents of 2024 and the 1999 criteria mapped** (`mappings/system-protection.xlsx`, 14 provisions, AI-extracted and not yet proofread).
+  - 3.6-006-24 (selection of measures): programme and profile choice, base / sector / target profiles, compensating measures. The catalogue itself is not mapped row by row; act-level «Обсяг зіставлення» explains why and points to the SP 800-53 layer.
+  - 2.3-025-24, Volume 1 (assessment method: plan, per-measure assessment with examine / interview / test, report and follow-up); Volumes 2 and 3 as one row each.
+  - 2.5-004-99 (service groups and assurance levels) and 2.5-005-99 (classes 1–3 of automated systems and standard profiles).
+  - 1.1-003-99 (terminology) is now a context act: it sets no requirements.
+
 - **The owner closed all 99 open questions of the 2026-12 reviews** (`data/owner_questions.csv`, decided 2026-12-08).
   - New sector codes: insurers and non-bank financial payment service providers (`payment-providers`).
   - New act: SSSCIP Order No. 509 of 19.08.2021, which names the NATO documents and military standards for building and accrediting systems with NATO restricted information, and a new key chain «Інформація НАТО». The Law on State Secrets (Arts. 20, 21, 22–28) now also shows for NATO information.
