@@ -31,6 +31,12 @@
     // «постанова, п. 5»: the act's own points; «додаток, п. 23»: the points of the document it approves
     if ((m = first.match(/^(постанова|наказ|рішення),\s*(?=пп?\.)/))) { q.own = true; first = first.slice(m[0].length); }
     if ((m = first.match(/^додаток,\s*(?=пп?\.)/))) { q.appended = true; first = first.slice(m[0].length); }
+    // EU acts (English text): «дод., п. 1.1» (the only annex), «дод. I ч. I п. 2 a)» (annex I, part I, point 2, letter a)
+    if ((m = first.match(new RegExp(`^дод\\.(?:\\s+(${ROMAN}))?(?:\\s+ч\\.\\s*(${ROMAN}))?,?\\s*(?=п\\.)`)))) {
+      q.euAnnex = m[1] || ""; q.euPart = m[2] || ""; first = first.slice(m[0].length);
+      if ((m = first.match(/^п\.\s*(\d+(?:\.\d+)*)(?:\s+([a-z])\))?/))) { q.point = m[1]; if (m[2]) q.letter = m[2]; }
+      return q;
+    }
     // «розд. II п. 6 ...», «розд. II гл. 8 п. 11»: the section first, then the point
     if ((m = first.match(new RegExp(`^розд\\.\\s*(${ROMAN})\\s+(?:гл\\.\\s*\\d+\\s+)?(?=пп?\\.)`)))) { q.section = m[1]; first = first.slice(m[0].length); }
     // «додаток 2 до Методичних рекомендацій ...»: an annex
@@ -42,6 +48,7 @@
     if ((m = first.match(/\b([A-Z]{2}\.[A-Z]{2}-\d{2})\b/))) q.code = m[1];
     if ((m = first.match(/(?:^|\s)ст\.\s*(\d+(?:-\d+)?)/))) q.art = m[1];
     if ((m = first.match(/(?:^|\s)ч\.\s*(\d+)/))) q.part = m[1];
+    if (q.art && (m = first.match(/п\.\s*([a-z])\)/))) q.letter = m[1]; // an EU article's point: «ст. 21 ч. 2 п. a)»
     if (!q.art && (m = first.match(/^(?:пп?\.|пункт[иі]?)\s*(\d+(?:[-.]\d+)*)(?:\s*\(\S+?\))?(?:\s*(?:[–—]|-(?=\s))\s*(\d+(?:[-.]\d+)*))?/))) {
       q.point = m[1];
       if (m[2]) q.to = m[2];
@@ -116,11 +123,41 @@
     return fallback;
   }
 
+  // a lettered point «(a)» inside a block, for EU texts
+  function letterIn(L, a, b, letter) {
+    const re = new RegExp(`^\\(${letter}\\)\\s`);
+    for (let i = a; i < b; i++) if (re.test(L[i].trim())) return [i, blockFrom(L, i, b, (l) => /^\([a-z]{1,2}\)\s/.test(l))[1]];
+    return null;
+  }
+  // EU annex: «ANNEX» or «ANNEX I», then «Part I …», then the point «(2)» or «1.1.», then the letter
+  function locateEuAnnex(L, q) {
+    const end = L.length;
+    const a = L.findIndex((l) => (q.euAnnex ? new RegExp(`^ANNEX\\s+${q.euAnnex}$`) : /^ANNEX$/).test(l.trim()));
+    if (a < 0) return null;
+    let from = a, to = L.findIndex((l, i) => i > a && /^ANNEX(\s|$)/.test(l.trim()));
+    if (to < 0) to = end;
+    if (q.euPart) {
+      const p = L.findIndex((l, i) => i > a && i < to && new RegExp(`^Part\\s+${q.euPart}(\\s|$)`, "i").test(l.trim()));
+      if (p >= 0) { from = p; const z = L.findIndex((l, i) => i > p && i < to && /^Part\s+[IVX]+(\s|$)/i.test(l.trim())); if (z >= 0) to = z; }
+    }
+    if (!q.point) return { start: from, end: Math.min(to, from + 60), how: "annex", matched: true };
+    const re = new RegExp(`^(?:\\(${q.point.replace(/\./g, "\\.")}\\)|${q.point.replace(/\./g, "\\.")}\\.?)\\s+\\S`);
+    const stop = (l) => /^\(\d+\)\s/.test(l) || /^\d+\.(?:\d+\.)?\s+\S/.test(l) && !l.startsWith(q.point + ".");
+    for (let i = from; i < to; i++) {
+      if (!re.test(L[i].trim())) continue;
+      const b = blockFrom(L, i, to, (l) => stop(l) && !l.startsWith(q.point + "."))[1];
+      if (q.letter) { const h = letterIn(L, i, b, q.letter); if (h) return { start: h[0], end: h[1], how: "point", matched: true }; }
+      return { start: i, end: b, how: "point", matched: true };
+    }
+    return null;
+  }
+
   function locate(md, ref) {
     const L = lines(md);
     const q = parse(ref);
     const end = L.length;
     const stopPoint = (l) => ANYPOINT.test(l) || SECTION.test(roman(l)) || /^ЗАТВЕРДЖЕН/.test(l) || /^Додат(?:ок|ки)\s+\d/.test(l);
+    if (q.euAnnex !== undefined) return locateEuAnnex(L, q);
     if (q.annex) {
       const re = new RegExp(`^Додат(?:ок|ки)\\s+${q.annex}\\b`);
       const stems = q.doc ? docStems(q.doc) : [];
@@ -137,13 +174,17 @@
       if (i >= 0) return { start: i, end: blockFrom(L, i, end, (l) => /\b[A-Z]{2}\.[A-Z]{2}-\d{2}\b/.test(l))[1], how: "code", matched: true };
     }
     if (q.art) {
-      const re = new RegExp(`^Стаття\\s+${q.art}\\.?(?:\\s|$)`);
+      const re = new RegExp(`^(?:Стаття|Article)\\s+${q.art}\\.?(?:\\s|$)`);
       const a = L.findIndex((l) => re.test(l.trim()));
       if (a < 0) return null;
-      const [, b] = blockFrom(L, a, end, (l) => /^Стаття\s+\d/.test(l) || /^(Розділ|РОЗДІЛ)\s/.test(l));
+      const [, b] = blockFrom(L, a, end, (l) => /^(?:Стаття|Article)\s+\d/.test(l) || /^(Розділ|РОЗДІЛ|CHAPTER)\s/.test(l));
       if (q.part) {
         const p = findPoint(L, a + 1, b, q.part);
-        if (p >= 0) return { start: p, end: blockFrom(L, p, b, (l) => ANYPOINT.test(l))[1], how: "part", matched: true };
+        if (p >= 0) {
+          const pb = blockFrom(L, p, b, (l) => ANYPOINT.test(l))[1];
+          if (q.letter) { const h = letterIn(L, p, pb, q.letter); if (h) return { start: h[0], end: h[1], how: "part", matched: true }; }
+          return { start: p, end: pb, how: "part", matched: true };
+        }
       }
       return { start: a, end: b, how: "article", matched: true };
     }
