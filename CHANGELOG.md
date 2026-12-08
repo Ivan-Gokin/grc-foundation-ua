@@ -6,6 +6,7 @@
   - NIS2 Implementing Regulation 2024/2690: all 49 points of the Annex, with the links to ISO/IEC 27001:2022 and NIST CSF 2.0 taken unchanged from ENISA's mapping table v1.2 (REG-EU-01). Obvious slips in the table are corrected and listed in the decision.
   - NIS2: Art. 20, Art. 21(2)(a)–(j) as the union of ENISA's links for the Annex points behind each letter (AUTH-56, proposed), Art. 23 with the report to the authority as «—» (AUTH-06).
   - CRA: the essential requirements of Annex I (Part I(1), (2)(a)–(m), Part II(1)–(8)), controls chosen by AI with the JRC–ENISA standards mapping (2024, CC BY 4.0) in view (REG-EU-02); each note says whether that report names ISO/IEC 27001/27002 for the requirement.
+  - The paragraph locator (`assets/js/locate.js`) now reads EU texts: «Article N», lettered points «(a)», «ANNEX» / «ANNEX I», «Part I» and points «(2)» or «1.1.», so EU provisions open at their paragraph.
   - With these, a profile with a link to the EU market gets controls from EU law: the `saas-eu` regression profile goes from 50 to 99 ISO/IEC 27001 controls.
 
 - **New dimension «Зв'язок з ринком ЄС»: EU acts that bind a Ukrainian organisation directly become mandatory for it.**
