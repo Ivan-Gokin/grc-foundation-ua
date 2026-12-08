@@ -21,6 +21,8 @@ const PROFILES = {
   "payment-institution": ["payment-providers", "personal-data"],
   // a Ukrainian SaaS company with customers in the EU: the GDPR and NIS2 (Art. 26) bind it directly
   "saas-eu": ["cloud", "personal-data", "eu-customers", "eu-digital"],
+  // a Ukrainian ICT provider to EU banks: only the DORA contract terms (Art. 30) reach it
+  "ict-to-eu-finance": ["ict-suppliers", "eu-fin-ict"],
 };
 const FRAMEWORKS = ["iso27001-2022", "csf-2.0"];
 

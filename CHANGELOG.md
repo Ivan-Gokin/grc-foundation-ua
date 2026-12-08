@@ -2,6 +2,10 @@
 
 ## Data (unreleased)
 
+- **DORA mapped** (`mappings/eu-law.xlsx`, 37 provisions): Chapter II (Arts. 5–14), III (Arts. 17–19), IV (Arts. 24–27), V (Arts. 28–30) and Art. 45, to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
+  - Our own mapping, cross-checked against the OpenKRITIS DORA mapping (Paul Weissmann). Where we took a control from it or kept a different reading, the provision's note says so; OpenKRITIS is credited on the Contribute page.
+  - Provisions for financial entities apply to a reader with an EU establishment; the contract terms of Art. 30 also reach ICT providers to EU financial entities. A new SoA regression profile `ict-to-eu-finance` checks that only those reach such a provider.
+
 - **EU acts mapped from ENISA and JRC material** (new workbook `mappings/eu-law.xlsx`, 83 provisions, about 400 links).
   - NIS2 Implementing Regulation 2024/2690: all 49 points of the Annex, with the links to ISO/IEC 27001:2022 and NIST CSF 2.0 taken unchanged from ENISA's mapping table v1.2 (REG-EU-01). Obvious slips in the table are corrected and listed in the decision.
   - NIS2: Art. 20, Art. 21(2)(a)–(j) as the union of ENISA's links for the Annex points behind each letter (AUTH-56, proposed), Art. 23 with the report to the authority as «—» (AUTH-06).
