@@ -2,6 +2,10 @@
 
 ## Data (unreleased)
 
+- **ND TZI, batch 3: site categorisation and copiers mapped; technical documents explained** (`mappings/system-protection.xlsx`, 3 provisions, AI-extracted and not yet proofread).
+  - 1.6-005-2013 (categorisation of sites where restricted information circulates: category IV or III, list of sites, commission, review every five years) and 2.7-002-99 (copiers for restricted information).
+  - 14 technical documents (equipment requirements and test methods, classifiers, state expertise of tools, method for detecting covert devices) get an act-level «Обсяг зіставлення»: there is nothing in ISO/IEC 27001 or NIST CSF to map them to. How to count them is owner question B-ND-TECH.
+
 - **The owner closed all 99 open questions of the 2026-12 reviews** (`data/owner_questions.csv`, decided 2026-12-08).
   - New sector codes: insurers and non-bank financial payment service providers (`payment-providers`).
   - New act: SSSCIP Order No. 509 of 19.08.2021, which names the NATO documents and military standards for building and accrediting systems with NATO restricted information, and a new key chain «Інформація НАТО». The Law on State Secrets (Arts. 20, 21, 22–28) now also shows for NATO information.
