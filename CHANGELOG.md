@@ -2,6 +2,11 @@
 
 ## Data (unreleased)
 
+- **ND TZI, batch 1: nine SSSCIP normative documents mapped** (`mappings/system-protection.xlsx`, 25 provisions, about 110 links, AI-extracted and not yet proofread).
+  - 1.4-001-2000 (information protection service), 3.7-003-2023 (building the comprehensive protection system), 3.6-005-21 (security categorisation), 2.6-004-21 (security authorisation package), 2.5-010-2003 (web pages of state bodies), 2.5-008-2002 (confidential information in class 2 systems), 1.1-002-99 (general provisions), 3.7-001-99 (technical specification), 3.6-001-2000 (technical protection tools; act split into users and vendors).
+  - Steps that only a state body can take (state expertise, authorisation decision, SSSCIP agreement of specifications) get «—» rows under AUTH-06.
+  - Coverage: 91 of 170 acts mapped to controls (54%).
+
 - **The owner closed all 99 open questions of the 2026-12 reviews** (`data/owner_questions.csv`, decided 2026-12-08).
   - New sector codes: insurers and non-bank financial payment service providers (`payment-providers`).
   - New act: SSSCIP Order No. 509 of 19.08.2021, which names the NATO documents and military standards for building and accrediting systems with NATO restricted information, and a new key chain «Інформація НАТО». The Law on State Secrets (Arts. 20, 21, 22–28) now also shows for NATO information.
