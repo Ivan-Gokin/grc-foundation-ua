@@ -2,6 +2,11 @@
 
 ## Data (unreleased)
 
+- **ND TZI, batch 1: nine SSSCIP normative documents mapped** (`mappings/system-protection.xlsx`, 25 provisions, about 110 links, AI-extracted and not yet proofread).
+  - 1.4-001-2000 (information protection service), 3.7-003-2023 (building the comprehensive protection system), 3.6-005-21 (security categorisation), 2.6-004-21 (security authorisation package), 2.5-010-2003 (web pages of state bodies), 2.5-008-2002 (confidential information in class 2 systems), 1.1-002-99 (general provisions), 3.7-001-99 (technical specification), 3.6-001-2000 (technical protection tools; act split into users and vendors).
+  - Steps that only a state body can take (state expertise, authorisation decision, SSSCIP agreement of specifications) get «—» rows under AUTH-06.
+  - Coverage: 91 of 170 acts mapped to controls (54%).
+
 - **Two new key chains.**
   - «Оцінювання стану кіберзахисту»: from the repealed independent audit (CMU 257/2023) to self-assessment and external assessment under CMU 1799/2025, Orders 534/2026 and 285/2026, and where the results go.
   - «Критична інфраструктура»: from designating an object (Law 1882-IX, CMU 1109) through CII identification (CMU 943) and the security passport (CMU 818) to the protection plan (Order 627/772), the general requirements (CMU 518) and Order 75; OT/ICS (Order 463) is the last, non-binding step.
