@@ -177,6 +177,33 @@ def main():
         if r["group"] and r["group"] not in groups:
             err("sectors.csv", r, f"unknown group '{r['group']}'")
         check_enum("sectors.csv", r, "selectable", "yesno")
+        for col in ("implies", "only_under", "otherwise"):
+            for x in filter(None, r.get(col, "").split(";")):
+                if x not in sectors:
+                    err("sectors.csv", r, f"unknown sector '{x}' in {col}")
+        if bool(r.get("only_under")) != bool(r.get("otherwise")):
+            err("sectors.csv", r, "a refinement needs both only_under and otherwise")
+    # the step-1 questionnaire (data/questionnaire.csv): every answer gives known sectors
+    quiz_rows = load("questionnaire.csv")
+    seen_opt, quiz_multi, quiz_default = set(), {}, {}
+    for r in quiz_rows:
+        key = (r["question"], r["option"])
+        if key in seen_opt:
+            err("questionnaire.csv", r, f"answer '{r['option']}' repeats in {r['question']}")
+        seen_opt.add(key)
+        check_enum("questionnaire.csv", r, "multi", "yesno")
+        if quiz_multi.setdefault(r["question"], r["multi"]) != r["multi"]:
+            err("questionnaire.csv", r, f"{r['question']}: every answer must say the same «multi»")
+        for x in filter(None, r["sectors"].split(";")):
+            if x not in sectors:
+                err("questionnaire.csv", r, f"unknown sector '{x}'")
+        if not r["label_uk"]:
+            err("questionnaire.csv", r, "label_uk is required")
+        if r["default"] == "yes":
+            quiz_default[r["question"]] = quiz_default.get(r["question"], 0) + 1
+    for q, m in quiz_multi.items():
+        if m == "no" and quiz_default.get(q, 0) != 1:
+            errors.append(f"questionnaire.csv: single-answer question {q} needs exactly one default answer")
 
     fw_rows = load("frameworks.csv")
     frameworks = unique("frameworks.csv", fw_rows)

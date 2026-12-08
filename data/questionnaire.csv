@@ -1,0 +1,31 @@
+question,multi,sort,option,sectors,exclusive,default,label_uk,label_en
+q1,yes,0,public,public-sector;state-bodies,,,"Орган державної влади, інший державний орган, орган місцевого самоврядування","Public authority, other state body, local self-government body"
+q1,yes,1,publicEnt,public-sector,,,"Державне чи комунальне підприємство, установа, організація","State-owned or municipal enterprise, institution or organisation"
+q1,yes,2,defence,defence,,,Сили оборони,Defence Forces
+q1,yes,3,defind,defence-industry,,,Оборонна промисловість,Defence industry
+q1,yes,4,bank,banks,,,Банк,Bank
+q1,yes,5,payment,payment-providers,,,"Платіжна установа, установа електронних грошей або оператор поштового зв'язку з правом на платіжні послуги","Payment institution, e-money institution or postal operator entitled to provide payment services"
+q1,yes,6,insurer,insurers,,,Страховик,Insurer
+q1,yes,7,nonbank,nonbank-fi,,,"Кредитна спілка, фінансова компанія або ломбард","Credit union, finance company or pawnshop"
+q1,yes,8,finance,finance,,,"Оператор платіжної системи, технологічний оператор чи інший учасник фінансового ринку","Payment system operator, technology operator or other financial-market participant"
+q1,yes,9,telecom,telecom,,,"Електронні комунікації: зв'язок, інтернет","Electronic communications: telecom, internet"
+q1,yes,10,infra,ics,,,"Енергетика, транспорт, водопостачання, промисловість","Energy, transport, water supply, industry"
+q1,yes,11,health,health,,,Охорона здоров'я,Healthcare
+q1,yes,12,platforms,platforms,,,Цифрові платформи,Digital platforms
+q1,yes,13,trust,trust,,,"Довірчі послуги, електронна ідентифікація","Trust services, electronic identification"
+q1,yes,14,vendors,vendors,,,Розробка програмного забезпечення чи обладнання,Software or hardware development
+q1,yes,15,suppliers,ict-suppliers;security-services,,,ІТ-послуги або послуги кібербезпеки для інших організацій,IT or cybersecurity services for other organisations
+q1,yes,16,other,,yes,,"Інше: торгівля, послуги, освіта тощо","Other: retail, services, education and so on"
+q2,yes,17,pd,personal-data,,yes,Персональні дані клієнтів або працівників,Personal data of customers or employees
+q2,yes,18,sir,public-sir,,,Державні інформаційні ресурси,State information resources
+q2,yes,19,restricted,public-restricted,,,"Службова інформація (гриф «Для службового користування», ДСК)","Official information (marked “For official use”, DSK)"
+q2,yes,20,secrets,state-secrets,,,Державна таємниця,State secrets
+q2,yes,21,nato,nato-info,,,Інформація НАТО,NATO information
+q3,no,22,no,,,yes,Ні або не знаю,"No, or I don't know"
+q3,no,23,c12,cii-1-2,,,"Так, I або II категорії критичності","Yes, criticality category I or II"
+q3,no,24,c34,cii-3-4,,,"Так, III або IV категорії критичності","Yes, criticality category III or IV"
+q3,no,25,unknown,ki,,,"Так, але категорію не знаю","Yes, but I don't know the category"
+q4,yes,26,cloudProvide,cloud,,,Надаємо хмарні послуги або послуги ЦОД,We provide cloud or data centre services
+q4,yes,27,cloudUse,cloud-users,,,Користуємося хмарними послугами або ЦОД стороннього надавача,We use cloud services or a third-party data centre
+q4,yes,28,aiProvide,ai,,,Розробляємо системи ШІ або постачаємо їх іншим,We develop AI systems or supply them to others
+q4,yes,29,aiUse,ai-users,,,Застосовуємо системи ШІ у своїй роботі,We use AI systems in our work

@@ -11,6 +11,7 @@
     "site/provisions.csv", "site/mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
     "sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/profiles.csv",
     "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "decisions.csv", "policies.csv", "csf_policies.csv",
+    "questionnaire.csv",
   ];
   // The emblem: three 60-degree rhombuses (governance, risk, compliance) turning around a triangle, inside a hexagon.
   // Decorative next to the site name, so it is hidden from screen readers.
@@ -104,10 +105,11 @@
       optional(loadCsv("reviews.csv"), []), optional(loadCsv("corpus-index.csv"), []),
       optional(json("meta.json"), null), optional(json("datapackage.json"), null)]);
     const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
-    const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols] = tables;
+    const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz] = tables;
     // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (assets/js/engine.js)
     KrEngine.indexCore(D, { sources, sectors, appl, provs, maps });
     E = KrEngine.create(D);
+    initQuiz(quiz);
     D.sourceByEli = by(sources, "eli");
     D.types = by(types);
     D.typeOrder = types.map((r) => r.id);
@@ -277,7 +279,7 @@
   // Who an act and a provision apply to, and which controls they drive: assets/js/engine.js (shared with the golden SoA
   // test, scripts/test_soa.js). These wrappers pass it the reader's profile and switches.
   let E = null; // KrEngine.create(D), once the data is loaded
-  const PRESUMED = KrEngine.PRESUMED;
+  const presumed = () => D.presumed || KrEngine.PRESUMED; // from data/sectors.csv, column «implies»
   const listOf = KrEngine.listOf;
   const engineState = () => ({ sectors: S.sectors, rec: S.rec, scope: S.scope, repealed: S.repealed, pending: S.pending, context: S.context, records: S.records });
   const expandedSectors = () => E.expandedSectors(S.sectors);
@@ -817,33 +819,40 @@
   // 1 the questionnaire, 2 the profile it gives, 3 who sets the rules, 4 the framework, 5 the acts, 6 the SoA.
   // Mandatory acts and the controls they require cannot be removed; recommended ones can be accepted and the reader
   // can add their own. Choices live only for this visit (nothing is stored) and end up in the download.
-  const QUIZ = {
-    // a public authority or local council is also «Органи влади та ОМС» (acts addressed to them only, e.g. ПКМУ № 1516);
-    // a bank and a non-bank financial institution get their own codes (НБУ № 95, 178, 4 and НБУ № 143 name them only)
-    q1: { multi: true, opts: [["public", ["public-sector", "state-bodies"]], ["publicEnt", ["public-sector"]], ["defence", ["defence"]], ["defind", ["defence-industry"]],
-      ["bank", ["banks"]], ["payment", ["payment-providers"]], ["insurer", ["insurers"]], ["nonbank", ["nonbank-fi"]], ["finance", ["finance"]], ["telecom", ["telecom"]], ["infra", ["ics"]], ["health", ["health"]], ["platforms", ["platforms"]], ["trust", ["trust"]],
-      ["vendors", ["vendors"]], ["suppliers", ["ict-suppliers", "security-services"]], ["other", []]] },
-    q2: { multi: true, opts: [["pd", ["personal-data"]], ["sir", ["public-sir"]], ["restricted", ["public-restricted"]], ["secrets", ["state-secrets"]],
-      ["nato", ["nato-info"]]] },
-    q3: { multi: false, opts: [["no", []], ["c12", ["cii-1-2"]], ["c34", ["cii-3-4"]], ["unknown", ["ki"]]] },
-    // nothing ticked means none, as in question 2
-    q4: { multi: true, opts: [["cloudProvide", ["cloud"]], ["cloudUse", ["cloud-users"]], ["aiProvide", ["ai"]], ["aiUse", ["ai-users"]]] },
-  };
-  const QUIZ_EXCLUSIVE = { q1: "other" }; // question 2 has no "none": nothing ticked means none
-  const QA = { q1: [], q2: ["pd"], q3: "no", q4: [], touched: false };
+  // The four questions of step 1 come from data/questionnaire.csv: each answer, the sectors it gives, whether it is
+  // ticked before the reader answers and whether it clears the others. Only the questions' own wording is in the i18n files.
+  let QUIZ = {};
+  let QUIZ_EXCLUSIVE = {};
+  const QA = { touched: false };
+  let QA_START = { touched: false };
+  function initQuiz(rows) {
+    QUIZ = {}; QUIZ_EXCLUSIVE = {};
+    rows.slice().sort((a, b) => +a.sort - +b.sort).forEach((r) => {
+      const q = (QUIZ[r.question] = QUIZ[r.question] || { multi: r.multi === "yes", opts: [], labels: {}, defaults: [] });
+      q.opts.push([r.option, listOf(r.sectors)]);
+      q.labels[r.option] = r;
+      if (r.exclusive === "yes") QUIZ_EXCLUSIVE[r.question] = r.option;
+      if (r.default === "yes") q.defaults.push(r.option);
+    });
+    QA_START = { touched: false };
+    Object.entries(QUIZ).forEach(([q, x]) => { QA_START[q] = x.multi ? x.defaults.slice() : x.defaults[0] || ""; });
+    Object.keys(QA).forEach((k) => delete QA[k]);
+    Object.assign(QA, JSON.parse(JSON.stringify(QA_START)));
+  }
+  const quizLabel = (q, id) => { const r = QUIZ[q].labels[id]; return (r && (r[`label_${S.lang}`] || r.label_uk)) || id; };
   const quizSectors = () => {
     const ids = new Set(["q1", "q2", "q3", "q4"].flatMap((q) => {
       const sel = [].concat(QA[q]);
       return QUIZ[q].opts.filter(([id]) => sel.includes(id)).flatMap(([, ids]) => ids);
     }));
-    const REFINED = ["public-sir", "public-restricted"];
+    // refinements (data/sectors.csv, «only_under» and «otherwise»): the SSSCIP refinements of ДІР / ДСК hold for public-sector
+    // bodies and the Defence Forces; any other holder is «state-ir», whatever the form of ownership (REV-C1)
+    const REFINED = D.sectors.filter((x) => x.only_under).map((x) => x.id);
     const under = (anc) => [...ids].some((id) => !REFINED.includes(id) && ancestorsOf(id).has(anc));
-    // ДІР / ДСК: the SSSCIP refinements (public-sir, public-restricted) are for public-sector bodies (and the Defence
-    // Forces, which are state bodies); any other holder is «state-ir», which holds whatever the form of ownership (REV-C1)
-    if (!under("public-sector") && !ids.has("defence")) {
-      ["public-sir", "public-restricted"].forEach((id) => { if (ids.delete(id)) ids.add("state-ir"); });
-    }
-    PRESUMED.forEach(([ifId, thenId]) => { if (under(ifId)) ids.add(thenId); });
+    D.sectors.filter((x) => x.only_under && ids.has(x.id)).forEach((x) => {
+      if (!listOf(x.only_under).some(under)) { ids.delete(x.id); listOf(x.otherwise).forEach((o) => ids.add(o)); }
+    });
+    presumed().forEach(([ifId, thenId]) => { if (under(ifId)) ids.add(thenId); });
     return [...ids].filter((id) => D.sectorById[id]);
   };
   // The questionnaire's answers read back from a profile (a link or the home page's one-click types)
@@ -871,7 +880,6 @@
   const CR = { recActs: new Set(), euActs: new Set(), picked: new Set(), unpicked: new Set(), fwChosen: false, dirty: false };
   const W = { sectors: null, fw: null }; // the wizard's own profile and framework (Explore keeps its filters in S)
   const ORG_FWS = ["iso27001-2022", "csf-2.0"];
-  const QA_START = { q1: [], q2: ["pd"], q3: "no", q4: [], touched: false };
   // choices made after the questions; once there are any, leaving the page asks first
   const markDirty = () => { CR.dirty = true; };
   window.addEventListener("beforeunload", (e) => { if (CR.dirty) { e.preventDefault(); e.returnValue = ""; } });
@@ -1044,7 +1052,7 @@
     const opt = (q, [id]) => {
       const multi = QUIZ[q].multi;
       const on = multi ? QA[q].includes(id) : QA[q] === id;
-      return `<label class="q-opt"><input type="${multi ? "checkbox" : "radio"}" name="${q}" value="${esc(id)}" ${on ? "checked" : ""}><span>${esc(t(`qo_${q}_${id}`))}</span></label>`;
+      return `<label class="q-opt"><input type="${multi ? "checkbox" : "radio"}" name="${q}" value="${esc(id)}" ${on ? "checked" : ""}><span>${esc(quizLabel(q, id))}</span></label>`;
     };
     // the explanation of each question folds behind «?»: the options come first, the help is one click away
     const question = (q, i) => `<fieldset class="q" id="q-${i}"><legend><span class="q-num">${i}</span>${esc(t(q))}</legend>
