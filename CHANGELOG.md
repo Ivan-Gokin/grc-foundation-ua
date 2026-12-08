@@ -2,6 +2,10 @@
 
 ## Data (unreleased)
 
+- **DORA RTS on the ICT risk management framework (Delegated Regulation 2024/1774) mapped** (`mappings/eu-law.xlsx`, 25 provisions): Title II, Arts. 2–27, to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
+  - These detail DORA Chapter II for financial entities, so like DORA's own provisions they apply to a reader with an EU establishment (`eu-established`); an ICT provider to EU financial entities does not get them.
+  - Art. 27 (the framework review report): the internal review maps to 9.3 / GV.OV-03, the submission to the competent authority is «—» (AUTH-06). Art. 1 (proportionality) and Title III (the simplified framework for DORA Art. 16 entities) are not mapped; the act's mapping scope says why.
+
 - **DORA mapped** (`mappings/eu-law.xlsx`, 37 provisions): Chapter II (Arts. 5–14), III (Arts. 17–19), IV (Arts. 24–27), V (Arts. 28–30) and Art. 45, to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
   - Our own mapping, cross-checked against the OpenKRITIS DORA mapping (Paul Weissmann). Where we took a control from it or kept a different reading, the provision's note says so; OpenKRITIS is credited on the Contribute page.
   - Provisions for financial entities apply to a reader with an EU establishment; the contract terms of Art. 30 also reach ICT providers to EU financial entities. A new SoA regression profile `ict-to-eu-finance` checks that only those reach such a provider.
