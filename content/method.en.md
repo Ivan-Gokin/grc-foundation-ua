@@ -58,6 +58,19 @@ Each mapping also carries:
 - **where it belongs:** the internal document the requirement should live in;
 - **review status** (see "Data quality" below).
 
+### Mapping rules
+
+A few rules so that the same duty in different acts is mapped the same way. The interpretations rows rest on are recorded in `data/decisions.csv` (AUTH-…).
+
+- **Reporting to regulators, CERTs and law enforcement** is part of incident management: A.5.24, A.5.26; CSF RS.CO-02. The contact with the authority (A.5.5) is an auxiliary row (AUTH-06, AUTH-43).
+- **Auxiliary rows next to «—».** Where a duty has no counterpart (a report to or approval by a regulator), an auxiliary A.5.5 / GV.OC-03 row is added only when the act names a contact or channel with the authority, and A.5.31 only when the act requires a list of requirements.
+- **A regulator's order.** Removing violations within the order's deadline is corrective action (ISO 10.2; CSF ID.IM-01) with the deadline as the parameter; reporting the removal and providing documents is «—» (AUTH-44).
+- **Independent evaluation** next to A.5.35 maps to CSF ID.IM-01 (improvement from assessments). GV.OV-03 is added only when leadership reviews the results.
+- **Rules with no CSF subcategory.** Where CSF 2.0 has no subcategory for an operational rule (purpose limitation, data transfers, informing people about processing of personal data), GV.OC-03 carries the condition in its parameter.
+- **The parameter on a CSF row.** A CSF row has its own «Legal parameter» when the paired ISO row has a value, deadline, frequency or condition; «see parameter …» is used only when there are no specific values.
+- **«In compliance with a standard».** A duty to act by a list of standards from which the organisation chooses (for example DSTU ETSI for qualified trust service providers) maps to ISO A.5.36 (and 4.4 where the management system is meant) and CSF GV.OC-03, with the standards in the parameter; narrow controls are locked only where the act names them (AUTH-45).
+- **What the mapping of an act covers** — what is mapped and what is deliberately left out — is written once at act level («What the mapping covers»); rows keep only what concerns the row itself.
+
 ## Kinds of requirements
 
 | Kind | Examples | Binding force and nuances |

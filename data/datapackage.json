@@ -164,6 +164,16 @@
             "name": "act_condition_en",
             "type": "string",
             "description": "Same in English."
+          },
+          {
+            "name": "mapping_scope_uk",
+            "type": "string",
+            "description": "What the mapping of this act covers and what it deliberately leaves out, said once for the whole act instead of on every provision."
+          },
+          {
+            "name": "mapping_scope_en",
+            "type": "string",
+            "description": "Same in English."
           }
         ]
       }

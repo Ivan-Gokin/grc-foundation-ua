@@ -1,5 +1,15 @@
 # Changelog
 
+## Data (unreleased)
+
+- **The owner closed all 99 open questions of the 2026-12 reviews** (`data/owner_questions.csv`, decided 2026-12-08).
+  - New sector codes: insurers and non-bank financial payment service providers (`payment-providers`).
+  - New act: SSSCIP Order No. 509 of 19.08.2021, which names the NATO documents and military standards for building and accrediting systems with NATO restricted information, and a new key chain «Інформація НАТО». The Law on State Secrets (Arts. 20, 21, 22–28) now also shows for NATO information.
+  - Act-level conditions for eight acts, and a new act-level field «Обсяг зіставлення» (`mapping_scope_uk/en`): what the mapping covers and leaves out, said once instead of on every row (Laws 1907-IX and 1591-IX so far).
+  - Mapping rules on the method page, with decisions AUTH-42 to AUTH-54.
+  - New provisions, among them archive safekeeping (MoJ Rules 1000/5), paper records (CMU 55/2018), regulator's orders (Laws 1089-IX, 1907-IX), Table 5.1 of ND TZI 3.6-004-21.
+  - Acts the owner decided to add whose texts still have to be saved by hand: `docs/library-queue.md`.
+
 ## Site (unreleased)
 
 - **Start page speaks of risk scenarios too.**

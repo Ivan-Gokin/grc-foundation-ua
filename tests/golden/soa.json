@@ -6,6 +6,7 @@
    "intl-eu-ua-association-agreement",
    "ua-law-1591-ix",
    "ua-law-2121-iii",
+   "ua-law-2155-viii",
    "ua-law-2163-viii",
    "ua-law-2297-vi",
    "ua-law-2657-xii",
@@ -24,6 +25,7 @@
    "ua-nbu-80-2025",
    "ua-nbu-88-2019",
    "ua-nbu-95-2017",
+   "ua-ndtzi-3.6-004-21",
    "ua-ombudsman-1-02-14-2014"
   ],
   "frameworks": {
@@ -84,7 +86,8 @@
       "ua-nbu-64-2018:el-033",
       "ua-nbu-88-2019:el-044",
       "ua-nbu-88-2019:el-045",
-      "ua-nbu-95-2017:el-006"
+      "ua-nbu-95-2017:el-006",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "6.2": [
       "ua-nbu-88-2019:el-036",
@@ -178,7 +181,8 @@
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
       "ua-nbu-88-2019:el-012",
-      "ua-nbu-95-2017:el-024"
+      "ua-nbu-95-2017:el-024",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "A.5.13": [
       "ua-nbu-178-2022:el-006"
@@ -199,6 +203,7 @@
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-nbu-178-2022:el-006",
       "ua-nbu-178-2022:el-007",
       "ua-nbu-178-2022:el-020",
@@ -229,6 +234,7 @@
       "ua-law-1591-ix:a53-2",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-008",
       "ua-nbu-43-2021:el-011",
       "ua-nbu-64-2018:el-043",
@@ -254,6 +260,8 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-nbu-43-2021:el-012",
       "ua-nbu-43-2021:el-013",
       "ua-nbu-58-2023:p17",
@@ -358,6 +366,8 @@
       "ua-law-1591-ix:a66-1-3",
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
       "ua-nbu-178-2022:el-003",
       "ua-nbu-178-2022:el-012",
@@ -388,7 +398,11 @@
       "ua-law-1591-ix:a66-1-3",
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-003",
       "ua-nbu-178-2022:el-014",
       "ua-nbu-178-2022:el-015",
@@ -464,10 +478,14 @@
      "A.5.33": [
       "ua-law-1591-ix:a27",
       "ua-law-1591-ix:a38-19",
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
       "ua-nbu-64-2018:el-043",
       "ua-nbu-64-2018:el-048",
       "ua-nbu-80-2025:p64",
@@ -678,6 +696,7 @@
      ],
      "A.7.2": [
       "ua-law-1591-ix:a83",
+      "ua-moj-1000-2015:r8",
       "ua-nbu-43-2021:el-030",
       "ua-nbu-64-2018:el-032",
       "ua-nbu-88-2019:el-029",
@@ -693,6 +712,7 @@
       "ua-nbu-88-2019:el-030"
      ],
      "A.7.5": [
+      "ua-moj-1000-2015:r8",
       "ua-nbu-64-2018:el-032"
      ],
      "A.7.7": [
@@ -812,9 +832,13 @@
       "ua-nbu-95-2017:el-093"
      ],
      "A.8.24": [
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
       "ua-nbu-43-2021:el-021",
       "ua-nbu-43-2021:el-022",
       "ua-nbu-43-2021:el-055",
@@ -906,8 +930,7 @@
       "ua-nbu-95-2017:el-063"
      ],
      "A.8.34": [
-      "ua-nbu-178-2022:el-028",
-      "ua-nbu-4-2021:el-021"
+      "ua-nbu-178-2022:el-028"
      ],
      "A.8.5": [
       "ua-law-1591-ix:a53-2",
@@ -1027,7 +1050,8 @@
       "ua-nbu-64-2018:el-033",
       "ua-nbu-88-2019:el-044",
       "ua-nbu-88-2019:el-045",
-      "ua-nbu-95-2017:el-006"
+      "ua-nbu-95-2017:el-006",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "6.2": [
       "ua-nbu-88-2019:el-036",
@@ -1121,7 +1145,8 @@
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
       "ua-nbu-88-2019:el-012",
-      "ua-nbu-95-2017:el-024"
+      "ua-nbu-95-2017:el-024",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "A.5.13": [
       "ua-nbu-178-2022:el-006"
@@ -1142,6 +1167,7 @@
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-nbu-178-2022:el-006",
       "ua-nbu-178-2022:el-007",
       "ua-nbu-178-2022:el-020",
@@ -1172,6 +1198,7 @@
       "ua-law-1591-ix:a53-2",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-008",
       "ua-nbu-43-2021:el-011",
       "ua-nbu-64-2018:el-043",
@@ -1197,6 +1224,8 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-nbu-43-2021:el-012",
       "ua-nbu-43-2021:el-013",
       "ua-nbu-58-2023:p17",
@@ -1301,6 +1330,8 @@
       "ua-law-1591-ix:a66-1-3",
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
       "ua-nbu-178-2022:el-003",
       "ua-nbu-178-2022:el-012",
@@ -1331,7 +1362,11 @@
       "ua-law-1591-ix:a66-1-3",
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-003",
       "ua-nbu-178-2022:el-014",
       "ua-nbu-178-2022:el-015",
@@ -1407,10 +1442,14 @@
      "A.5.33": [
       "ua-law-1591-ix:a27",
       "ua-law-1591-ix:a38-19",
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
       "ua-nbu-64-2018:el-043",
       "ua-nbu-64-2018:el-048",
       "ua-nbu-80-2025:p64",
@@ -1621,6 +1660,7 @@
      ],
      "A.7.2": [
       "ua-law-1591-ix:a83",
+      "ua-moj-1000-2015:r8",
       "ua-nbu-43-2021:el-030",
       "ua-nbu-64-2018:el-032",
       "ua-nbu-88-2019:el-029",
@@ -1636,6 +1676,7 @@
       "ua-nbu-88-2019:el-030"
      ],
      "A.7.5": [
+      "ua-moj-1000-2015:r8",
       "ua-nbu-64-2018:el-032"
      ],
      "A.7.7": [
@@ -1755,9 +1796,13 @@
       "ua-nbu-95-2017:el-093"
      ],
      "A.8.24": [
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
       "ua-nbu-43-2021:el-021",
       "ua-nbu-43-2021:el-022",
       "ua-nbu-43-2021:el-055",
@@ -1849,8 +1894,7 @@
       "ua-nbu-95-2017:el-063"
      ],
      "A.8.34": [
-      "ua-nbu-178-2022:el-028",
-      "ua-nbu-4-2021:el-021"
+      "ua-nbu-178-2022:el-028"
      ],
      "A.8.5": [
       "ua-law-1591-ix:a53-2",
@@ -1944,6 +1988,7 @@
       "ua-nbu-95-2017:el-075"
      ],
      "DE.CM-02": [
+      "ua-moj-1000-2015:r8",
       "ua-nbu-43-2021:el-032",
       "ua-nbu-43-2021:el-035"
      ],
@@ -2028,6 +2073,7 @@
       "ua-nbu-88-2019:el-021",
       "ua-nbu-88-2019:el-023",
       "ua-nbu-95-2017:el-006",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -2267,7 +2313,8 @@
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
       "ua-nbu-88-2019:el-012",
-      "ua-nbu-95-2017:el-024"
+      "ua-nbu-95-2017:el-024",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "ID.AM-07": [
       "ua-ombudsman-1-02-14-2014:tp-2-1"
@@ -2388,6 +2435,9 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
       "ua-nbu-178-2022:el-008",
       "ua-nbu-43-2021:el-012",
       "ua-nbu-43-2021:el-013",
@@ -2462,6 +2512,7 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-008",
       "ua-nbu-4-2021:el-021",
       "ua-nbu-43-2021:el-011",
@@ -2499,6 +2550,7 @@
      ],
      "PR.AA-06": [
       "ua-law-1591-ix:a83",
+      "ua-moj-1000-2015:r8",
       "ua-nbu-43-2021:el-029",
       "ua-nbu-43-2021:el-030",
       "ua-nbu-43-2021:el-031",
@@ -2531,6 +2583,9 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a67-1",
       "ua-law-1591-ix:a69",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a13-p1",
@@ -2539,6 +2594,8 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-020",
       "ua-nbu-43-2021:el-034",
       "ua-nbu-43-2021:el-035",
@@ -2576,6 +2633,7 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-nbu-178-2022:el-006",
       "ua-nbu-178-2022:el-007",
       "ua-nbu-178-2022:el-020",
@@ -2613,6 +2671,7 @@
      ],
      "PR.DS-10": [
       "ua-law-1591-ix:a67-1",
+      "ua-moj-1000-2015:r3-p2",
       "ua-nbu-43-2021:el-057",
       "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p22",
@@ -2658,6 +2717,7 @@
       "ua-nbu-95-2017:r3-p24"
      ],
      "PR.IR-02": [
+      "ua-moj-1000-2015:r8",
       "ua-nbu-64-2018:el-032"
      ],
      "PR.IR-03": [
@@ -2759,6 +2819,8 @@
       "ua-nbu-95-2017:el-037"
      ],
      "RS.AN-03": [
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-015",
       "ua-nbu-43-2021:el-019",
       "ua-nbu-64-2018:el-013",
@@ -2776,7 +2838,10 @@
      "RS.CO-02": [
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
       "ua-nbu-178-2022:el-003",
       "ua-nbu-178-2022:el-014",
       "ua-nbu-178-2022:el-015",
@@ -2848,6 +2913,7 @@
       "ua-nbu-95-2017:el-075"
      ],
      "DE.CM-02": [
+      "ua-moj-1000-2015:r8",
       "ua-nbu-43-2021:el-032",
       "ua-nbu-43-2021:el-035"
      ],
@@ -2932,6 +2998,7 @@
       "ua-nbu-88-2019:el-021",
       "ua-nbu-88-2019:el-023",
       "ua-nbu-95-2017:el-006",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -3171,7 +3238,8 @@
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
       "ua-nbu-88-2019:el-012",
-      "ua-nbu-95-2017:el-024"
+      "ua-nbu-95-2017:el-024",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "ID.AM-07": [
       "ua-ombudsman-1-02-14-2014:tp-2-1"
@@ -3292,6 +3360,9 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
       "ua-nbu-178-2022:el-008",
       "ua-nbu-43-2021:el-012",
       "ua-nbu-43-2021:el-013",
@@ -3366,6 +3437,7 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-008",
       "ua-nbu-4-2021:el-021",
       "ua-nbu-43-2021:el-011",
@@ -3403,6 +3475,7 @@
      ],
      "PR.AA-06": [
       "ua-law-1591-ix:a83",
+      "ua-moj-1000-2015:r8",
       "ua-nbu-43-2021:el-029",
       "ua-nbu-43-2021:el-030",
       "ua-nbu-43-2021:el-031",
@@ -3435,6 +3508,9 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a67-1",
       "ua-law-1591-ix:a69",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a13-p1",
@@ -3443,6 +3519,8 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-020",
       "ua-nbu-43-2021:el-034",
       "ua-nbu-43-2021:el-035",
@@ -3480,6 +3558,7 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-nbu-178-2022:el-006",
       "ua-nbu-178-2022:el-007",
       "ua-nbu-178-2022:el-020",
@@ -3517,6 +3596,7 @@
      ],
      "PR.DS-10": [
       "ua-law-1591-ix:a67-1",
+      "ua-moj-1000-2015:r3-p2",
       "ua-nbu-43-2021:el-057",
       "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p22",
@@ -3562,6 +3642,7 @@
       "ua-nbu-95-2017:r3-p24"
      ],
      "PR.IR-02": [
+      "ua-moj-1000-2015:r8",
       "ua-nbu-64-2018:el-032"
      ],
      "PR.IR-03": [
@@ -3663,6 +3744,8 @@
       "ua-nbu-95-2017:el-037"
      ],
      "RS.AN-03": [
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-nbu-178-2022:el-015",
       "ua-nbu-43-2021:el-019",
       "ua-nbu-64-2018:el-013",
@@ -3680,7 +3763,10 @@
      "RS.CO-02": [
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
       "ua-nbu-178-2022:el-003",
       "ua-nbu-178-2022:el-014",
       "ua-nbu-178-2022:el-015",
@@ -3747,12 +3833,14 @@
    "ua-cmu-943-2020",
    "ua-law-1089-ix",
    "ua-law-1882-ix",
+   "ua-law-2155-viii",
    "ua-law-2163-viii",
    "ua-law-2297-vi",
    "ua-law-2657-xii",
    "ua-law-4670-ix",
    "ua-law-80-94-vr",
    "ua-law-851-iv",
+   "ua-ndtzi-3.6-004-21",
    "ua-ombudsman-1-02-14-2014",
    "ua-ssscip-141-2026",
    "ua-ssscip-143-2026",
@@ -3780,6 +3868,7 @@
      "10.2": [
       "ua-cmu-1668-2025:p21",
       "ua-cmu-818-2023:p12",
+      "ua-law-1089-ix:a14",
       "ua-law-1882-ix:a19-p1-9",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
@@ -3788,9 +3877,11 @@
      "4.1": [
       "ua-cmu-1109-2020:m3",
       "ua-law-1882-ix:a10-p4",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.OC-01"
      ],
      "4.2": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.OC-02"
      ],
      "4.4": [
@@ -3798,10 +3889,12 @@
      ],
      "5.1": [
       "ua-law-80-94-vr:a9-p1",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RM-03",
       "ua-ssscip-75-2026:base:GV.RR-01"
      ],
      "5.2": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.PO-01"
      ],
      "5.3": [
@@ -3810,6 +3903,7 @@
       "ua-law-1882-ix:a21-p1-4",
       "ua-law-2163-viii:a5-1-p1-2",
       "ua-law-2163-viii:a5-1-p2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RR-01",
       "ua-ssscip-75-2026:base:GV.RR-02"
      ],
@@ -3818,6 +3912,7 @@
       "ua-cmu-818-2023:p5",
       "ua-law-1882-ix:a12-p3",
       "ua-law-1882-ix:a21-p1-2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:i-1-2",
@@ -3843,6 +3938,8 @@
       "ua-cmu-818-2023:p3",
       "ua-cmu-818-2023:p5",
       "ua-law-1882-ix:a21-p1-2",
+      "ua-ndtzi-3.6-004-21:r5",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:iv-3",
       "ua-ssscip-402-2026:v-1-2",
@@ -3856,6 +3953,7 @@
      "7.1": [
       "ua-cmu-518-2019:p10",
       "ua-law-2163-viii:a8-p3-26",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:GV.RR-03"
@@ -3872,12 +3970,16 @@
      "7.4": [
       "ua-cmu-518-2019:p6",
       "ua-law-80-94-vr:a5-p2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:RC.CO-03",
       "ua-ssscip-75-2026:base:RC.CO-04",
       "ua-ssscip-75-2026:base:RS.CO-03"
      ],
      "7.5": [
-      "ua-law-1882-ix:a12-p6"
+      "ua-law-1882-ix:a12-p6",
+      "ua-ndtzi-3.6-004-21:r6-2",
+      "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-ndtzi-3.6-004-21:r7"
      ],
      "8.2": [
       "ua-cmu-518-2019:p6",
@@ -3896,6 +3998,7 @@
       "ua-ssscip-75-2026:base:ID.RA-06"
      ],
      "9.1": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-285-2026:form"
      ],
      "9.2": [
@@ -3908,6 +4011,7 @@
      "A.5.1": [
       "ua-law-1882-ix:a21-p2",
       "ua-law-80-94-vr:a8-p1",
+      "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-75-2026:base:GV.PO-01",
@@ -3939,6 +4043,8 @@
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
      ],
@@ -3967,6 +4073,7 @@
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-143-2026:tlp-5-1",
       "ua-ssscip-143-2026:tlp-5-2",
       "ua-ssscip-179-2026:p10",
@@ -3979,6 +4086,7 @@
       "ua-law-1882-ix:a21-p1-14",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-75-2026:base:PR.AA-05"
      ],
@@ -3988,6 +4096,8 @@
       "ua-ssscip-75-2026:base:PR.AA-01"
      ],
      "A.5.17": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p9",
       "ua-ssscip-75-2026:base:PR.AA-01",
@@ -4027,6 +4137,7 @@
       "ua-law-2297-vi:a24-p2",
       "ua-law-2297-vi:a24-p3",
       "ua-law-2297-vi:a24-p4",
+      "ua-ndtzi-3.6-004-21:r6-2",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ombudsman-1-02-14-2014:tp-3-22",
       "ua-ssscip-17-2025:kr-1-4",
@@ -4080,6 +4191,8 @@
       "ua-law-1882-ix:a21-p1-6",
       "ua-law-1882-ix:a21-p1-9",
       "ua-law-1882-ix:a21-p4-2",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-2163-viii:a6-p1-2",
       "ua-law-2163-viii:a9-1-p3-2",
       "ua-law-2163-viii:a9-p3-5-2",
@@ -4120,11 +4233,15 @@
       "ua-law-1882-ix:a21-p1-6",
       "ua-law-1882-ix:a21-p1-9",
       "ua-law-1882-ix:a21-p4-2",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-2163-viii:a6-p1-2",
       "ua-law-2163-viii:a9-1-p3-2",
       "ua-law-2163-viii:a9-p3-4-5",
       "ua-law-2163-viii:a9-p3-5-2",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-75-2026:base:GV.SC-08",
@@ -4194,14 +4311,20 @@
      "A.5.33": [
       "ua-cmu-1799-2025:p7-2",
       "ua-law-1089-ix:a105-p8",
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
      "A.5.34": [
+      "ua-law-1089-ix:a105",
       "ua-law-1089-ix:a117",
       "ua-law-1089-ix:a119",
       "ua-law-1089-ix:a121",
@@ -4236,6 +4359,8 @@
       "ua-law-2297-vi:a8",
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a11-p2-2",
+      "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -4256,6 +4381,7 @@
       "ua-cmu-1799-2025:p7",
       "ua-cmu-518-2019:p5",
       "ua-law-2163-viii:a6-p2",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:md3"
      ],
      "A.5.36": [
@@ -4318,6 +4444,7 @@
       "ua-ssscip-75-2026:base:ID.RA-03"
      ],
      "A.5.8": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:ID.AM-08"
      ],
      "A.5.9": [
@@ -4325,7 +4452,7 @@
       "ua-cmu-818-2023:p5",
       "ua-cmu-943-2020:p16",
       "ua-cmu-943-2020:p20",
-      "ua-cmu-943-2020:p22",
+      "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-402-2026:ii-1-2",
       "ua-ssscip-402-2026:ii-3",
@@ -4380,10 +4507,12 @@
       "ua-ssscip-75-2026:base:ID.AM-08"
      ],
      "A.7.14": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:ID.AM-08"
      ],
      "A.7.2": [
       "ua-cmu-1668-2025:p23-3",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:PR.AA-06"
      ],
@@ -4395,12 +4524,15 @@
       "ua-ssscip-75-2026:base:PR.AA-06"
      ],
      "A.7.5": [
+      "ua-cmu-818-2023:p5",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10"
      ],
      "A.8.10": [
       "ua-law-1089-ix:a117",
       "ua-law-2297-vi:a15",
       "ua-law-2297-vi:a6-p8",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-16",
       "ua-ssscip-75-2026:base:ID.AM-08"
@@ -4453,16 +4585,30 @@
      ],
      "A.8.24": [
       "ua-cmu-818-2023:p1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-80-94-vr:a8-p12",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-410-2026:p7",
       "ua-ssscip-75-2026:base:PR.DS-01",
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "A.8.25": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:ID.AM-08"
+     ],
+     "A.8.26": [
+      "ua-ndtzi-3.6-004-21:r7"
+     ],
+     "A.8.27": [
+      "ua-ndtzi-3.6-004-21:r7"
+     ],
+     "A.8.29": [
+      "ua-ndtzi-3.6-004-21:r7"
      ],
      "A.8.3": [
       "ua-cmu-818-2023:p1",
@@ -4495,6 +4641,7 @@
       "ua-cmu-1533-2025:np-14",
       "ua-cmu-1580-2025:p4",
       "ua-cmu-1580-2025:p5",
+      "ua-cmu-497-2023:p15",
       "ua-cmu-497-2023:p3",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:iii-2",
@@ -4504,6 +4651,7 @@
       "ua-ssscip-75-2026:base:ID.RA-08"
      ],
      "A.8.9": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:PR.PS-01"
      ]
     },
@@ -4515,6 +4663,7 @@
      "10.2": [
       "ua-cmu-1668-2025:p21",
       "ua-cmu-818-2023:p12",
+      "ua-law-1089-ix:a14",
       "ua-law-1882-ix:a19-p1-9",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
@@ -4523,9 +4672,11 @@
      "4.1": [
       "ua-cmu-1109-2020:m3",
       "ua-law-1882-ix:a10-p4",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.OC-01"
      ],
      "4.2": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.OC-02"
      ],
      "4.4": [
@@ -4533,10 +4684,12 @@
      ],
      "5.1": [
       "ua-law-80-94-vr:a9-p1",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RM-03",
       "ua-ssscip-75-2026:base:GV.RR-01"
      ],
      "5.2": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.PO-01"
      ],
      "5.3": [
@@ -4545,6 +4698,7 @@
       "ua-law-1882-ix:a21-p1-4",
       "ua-law-2163-viii:a5-1-p1-2",
       "ua-law-2163-viii:a5-1-p2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RR-01",
       "ua-ssscip-75-2026:base:GV.RR-02",
       "ua-ssscip-798-2025:ii-1",
@@ -4556,6 +4710,7 @@
       "ua-cmu-818-2023:p5",
       "ua-law-1882-ix:a12-p3",
       "ua-law-1882-ix:a21-p1-2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-143-2026:mr-2-4",
       "ua-ssscip-17-2025:kr-1-4",
@@ -4582,6 +4737,8 @@
       "ua-cmu-818-2023:p3",
       "ua-cmu-818-2023:p5",
       "ua-law-1882-ix:a21-p1-2",
+      "ua-ndtzi-3.6-004-21:r5",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-143-2026:mr-2-4",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:iv-3",
@@ -4597,6 +4754,7 @@
      "7.1": [
       "ua-cmu-518-2019:p10",
       "ua-law-2163-viii:a8-p3-26",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:GV.RR-03"
@@ -4615,12 +4773,16 @@
      "7.4": [
       "ua-cmu-518-2019:p6",
       "ua-law-80-94-vr:a5-p2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:RC.CO-03",
       "ua-ssscip-75-2026:base:RC.CO-04",
       "ua-ssscip-75-2026:base:RS.CO-03"
      ],
      "7.5": [
-      "ua-law-1882-ix:a12-p6"
+      "ua-law-1882-ix:a12-p6",
+      "ua-ndtzi-3.6-004-21:r6-2",
+      "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-ndtzi-3.6-004-21:r7"
      ],
      "8.2": [
       "ua-cmu-518-2019:p6",
@@ -4642,6 +4804,7 @@
       "ua-ssscip-798-2025:ii-2-a3"
      ],
      "9.1": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-285-2026:ea-ii-12",
       "ua-ssscip-285-2026:ea-ii-6",
       "ua-ssscip-285-2026:ea-ii-7-8",
@@ -4665,6 +4828,7 @@
      "A.5.1": [
       "ua-law-1882-ix:a21-p2",
       "ua-law-80-94-vr:a8-p1",
+      "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-75-2026:base:GV.PO-01",
@@ -4698,6 +4862,8 @@
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-285-2026:rp-10-12",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
@@ -4727,6 +4893,7 @@
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-143-2026:tlp-5-1",
       "ua-ssscip-143-2026:tlp-5-2",
       "ua-ssscip-179-2026:p10",
@@ -4739,6 +4906,7 @@
       "ua-law-1882-ix:a21-p1-14",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-75-2026:base:PR.AA-05"
      ],
@@ -4748,6 +4916,8 @@
       "ua-ssscip-75-2026:base:PR.AA-01"
      ],
      "A.5.17": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p9",
       "ua-ssscip-75-2026:base:PR.AA-01",
@@ -4787,6 +4957,7 @@
       "ua-law-2297-vi:a24-p2",
       "ua-law-2297-vi:a24-p3",
       "ua-law-2297-vi:a24-p4",
+      "ua-ndtzi-3.6-004-21:r6-2",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ombudsman-1-02-14-2014:tp-3-22",
       "ua-ssscip-143-2026:mr-7-4",
@@ -4845,6 +5016,8 @@
       "ua-law-1882-ix:a21-p1-6",
       "ua-law-1882-ix:a21-p1-9",
       "ua-law-1882-ix:a21-p4-2",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-2163-viii:a6-p1-2",
       "ua-law-2163-viii:a9-1-p3-2",
       "ua-law-2163-viii:a9-p3-5-2",
@@ -4896,11 +5069,15 @@
       "ua-law-1882-ix:a21-p1-6",
       "ua-law-1882-ix:a21-p1-9",
       "ua-law-1882-ix:a21-p4-2",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-2163-viii:a6-p1-2",
       "ua-law-2163-viii:a9-1-p3-2",
       "ua-law-2163-viii:a9-p3-4-5",
       "ua-law-2163-viii:a9-p3-5-2",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-143-2026:mr-3-10-11",
       "ua-ssscip-143-2026:mr-3-6",
@@ -4990,15 +5167,21 @@
      "A.5.33": [
       "ua-cmu-1799-2025:p7-2",
       "ua-law-1089-ix:a105-p8",
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9",
       "ua-ssscip-285-2026:rp-7"
      ],
      "A.5.34": [
+      "ua-law-1089-ix:a105",
       "ua-law-1089-ix:a117",
       "ua-law-1089-ix:a119",
       "ua-law-1089-ix:a121",
@@ -5033,6 +5216,8 @@
       "ua-law-2297-vi:a8",
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a11-p2-2",
+      "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -5053,6 +5238,7 @@
       "ua-cmu-1799-2025:p7",
       "ua-cmu-518-2019:p5",
       "ua-law-2163-viii:a6-p2",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-285-2026:ea-ann2",
       "ua-ssscip-285-2026:ea-i-4",
@@ -5131,6 +5317,7 @@
       "ua-ssscip-75-2026:base:ID.RA-03"
      ],
      "A.5.8": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:ID.AM-08"
      ],
      "A.5.9": [
@@ -5138,7 +5325,7 @@
       "ua-cmu-818-2023:p5",
       "ua-cmu-943-2020:p16",
       "ua-cmu-943-2020:p20",
-      "ua-cmu-943-2020:p22",
+      "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-143-2026:mr-2-5",
       "ua-ssscip-402-2026:ii-1-2",
@@ -5201,10 +5388,12 @@
       "ua-ssscip-75-2026:base:ID.AM-08"
      ],
      "A.7.14": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:ID.AM-08"
      ],
      "A.7.2": [
       "ua-cmu-1668-2025:p23-3",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:PR.AA-06"
      ],
@@ -5216,12 +5405,15 @@
       "ua-ssscip-75-2026:base:PR.AA-06"
      ],
      "A.7.5": [
+      "ua-cmu-818-2023:p5",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10"
      ],
      "A.8.10": [
       "ua-law-1089-ix:a117",
       "ua-law-2297-vi:a15",
       "ua-law-2297-vi:a6-p8",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-16",
       "ua-ssscip-75-2026:base:ID.AM-08"
@@ -5285,16 +5477,30 @@
      ],
      "A.8.24": [
       "ua-cmu-818-2023:p1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-80-94-vr:a8-p12",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-410-2026:p7",
       "ua-ssscip-75-2026:base:PR.DS-01",
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "A.8.25": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:ID.AM-08"
+     ],
+     "A.8.26": [
+      "ua-ndtzi-3.6-004-21:r7"
+     ],
+     "A.8.27": [
+      "ua-ndtzi-3.6-004-21:r7"
+     ],
+     "A.8.29": [
+      "ua-ndtzi-3.6-004-21:r7"
      ],
      "A.8.3": [
       "ua-cmu-818-2023:p1",
@@ -5327,6 +5533,7 @@
       "ua-cmu-1533-2025:np-14",
       "ua-cmu-1580-2025:p4",
       "ua-cmu-1580-2025:p5",
+      "ua-cmu-497-2023:p15",
       "ua-cmu-497-2023:p3",
       "ua-ssscip-143-2026:mr-4-7-12",
       "ua-ssscip-17-2025:md3",
@@ -5337,6 +5544,7 @@
       "ua-ssscip-75-2026:base:ID.RA-08"
      ],
      "A.8.9": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:PR.PS-01"
      ]
     }
@@ -5363,6 +5571,7 @@
       "ua-ssscip-75-2026:base:DE.CM-01"
      ],
      "DE.CM-02": [
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10"
      ],
      "DE.CM-03": [
@@ -5377,10 +5586,12 @@
       "ua-ssscip-75-2026:base:DE.CM-09"
      ],
      "GV.OC-01": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.OC-01"
      ],
      "GV.OC-02": [
       "ua-law-80-94-vr:a5-p2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.OC-02"
      ],
      "GV.OC-03": [
@@ -5390,10 +5601,12 @@
       "ua-cmu-818-2023:p3",
       "ua-cmu-943-2020:p20",
       "ua-cmu-943-2020:p22",
+      "ua-law-1089-ix:a105",
       "ua-law-1089-ix:a117",
       "ua-law-1089-ix:a119",
       "ua-law-1089-ix:a121",
       "ua-law-1089-ix:a31",
+      "ua-law-1089-ix:a33",
       "ua-law-1882-ix:a22-p7",
       "ua-law-2163-viii:a6-p1",
       "ua-law-2163-viii:a9-p3-4-2",
@@ -5435,6 +5648,9 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
+      "ua-ndtzi-3.6-004-21:r5",
+      "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -5471,6 +5687,7 @@
       "ua-cmu-1799-2025:p7",
       "ua-cmu-518-2019:p5",
       "ua-law-2163-viii:a6-p2",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-285-2026:form"
      ],
@@ -5479,6 +5696,8 @@
       "ua-law-1882-ix:a21-p2",
       "ua-law-80-94-vr:a8-p1",
       "ua-law-851-iv:a9",
+      "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
@@ -5488,6 +5707,7 @@
       "ua-ssscip-75-2026:base:ID.IM-04"
      ],
      "GV.RM-01": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RM-01"
      ],
      "GV.RM-02": [
@@ -5495,7 +5715,11 @@
       "ua-ssscip-75-2026:base:GV.RM-02"
      ],
      "GV.RM-03": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RM-03"
+     ],
+     "GV.RM-04": [
+      "ua-ndtzi-3.6-004-21:r6-3"
      ],
      "GV.RM-05": [
       "ua-cmu-518-2019:p6"
@@ -5512,6 +5736,7 @@
      "GV.RR-01": [
       "ua-law-2163-viii:a6-p1",
       "ua-law-80-94-vr:a9-p1",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RR-01"
      ],
      "GV.RR-02": [
@@ -5531,6 +5756,8 @@
       "ua-law-2297-vi:a24-p3",
       "ua-law-2297-vi:a24-p4",
       "ua-law-80-94-vr:a4-p1",
+      "ua-ndtzi-3.6-004-21:r6-2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ombudsman-1-02-14-2014:tp-3-22",
       "ua-ssscip-17-2025:kr-1-4",
@@ -5541,6 +5768,7 @@
      "GV.RR-03": [
       "ua-cmu-518-2019:p10",
       "ua-law-2163-viii:a8-p3-26",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:GV.RR-03"
@@ -5601,7 +5829,6 @@
       "ua-cmu-818-2023:p5",
       "ua-cmu-943-2020:p16",
       "ua-cmu-943-2020:p20",
-      "ua-cmu-943-2020:p22",
       "ua-ssscip-402-2026:ii-1-2",
       "ua-ssscip-75-2026:base:ID.AM-02"
      ],
@@ -5625,10 +5852,13 @@
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
      ],
      "ID.AM-07": [
+      "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-402-2026:ii-1-2"
      ],
@@ -5642,6 +5872,7 @@
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-16",
       "ua-ssscip-75-2026:base:ID.AM-08"
@@ -5654,7 +5885,9 @@
       "ua-cmu-1799-2025:p17",
       "ua-cmu-1799-2025:p18",
       "ua-cmu-818-2023:p12",
+      "ua-law-1089-ix:a14",
       "ua-law-1882-ix:a19-p1-9",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-75-2026:base:ID.IM-01"
@@ -5702,6 +5935,7 @@
       "ua-cmu-1533-2025:np-8",
       "ua-cmu-818-2023:p5",
       "ua-law-1882-ix:a12-p3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:iii-1",
@@ -5714,6 +5948,7 @@
      "ID.RA-05": [
       "ua-cmu-518-2019:p6",
       "ua-law-1882-ix:a21-p1-3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:i-6",
@@ -5729,6 +5964,7 @@
       "ua-cmu-518-2019:p6",
       "ua-cmu-818-2023:p3",
       "ua-cmu-818-2023:p5",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:iv-3",
       "ua-ssscip-402-2026:v-1-2",
@@ -5741,6 +5977,7 @@
      ],
      "ID.RA-08": [
       "ua-cmu-1580-2025:p5",
+      "ua-cmu-497-2023:p15",
       "ua-cmu-497-2023:p3",
       "ua-ssscip-75-2026:base:ID.RA-08"
      ],
@@ -5748,6 +5985,9 @@
       "ua-ssscip-75-2026:base:ID.RA-09"
      ],
      "PR.AA-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
       "ua-ssscip-179-2026:p15",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p11",
@@ -5774,6 +6014,7 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -5785,6 +6026,7 @@
      "PR.AA-06": [
       "ua-cmu-1668-2025:p23-3",
       "ua-law-1882-ix:a21-p1-1",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:PR.AA-06"
      ],
@@ -5811,6 +6053,9 @@
       "ua-law-1089-ix:a33",
       "ua-law-1882-ix:a12-p7",
       "ua-law-1882-ix:a21-p1-14",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2163-viii:a9-p3-4-2",
       "ua-law-2297-vi:a24-p1",
       "ua-law-2657-xii:a19-1",
@@ -5822,6 +6067,8 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-75-2026:base:PR.DS-01"
      ],
@@ -5841,9 +6088,11 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "PR.DS-10": [
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-75-2026:base:PR.DS-10"
      ],
      "PR.DS-11": [
@@ -5858,6 +6107,8 @@
       "ua-ssscip-75-2026:base:PR.IR-01"
      ],
      "PR.IR-02": [
+      "ua-cmu-818-2023:p5",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10"
      ],
      "PR.IR-03": [
@@ -5867,6 +6118,7 @@
       "ua-ssscip-75-2026:base:PR.IR-03"
      ],
      "PR.PS-01": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:PR.PS-01"
      ],
      "PR.PS-02": [
@@ -5885,6 +6137,9 @@
       "ua-law-2163-viii:a4-p4",
       "ua-ssscip-75-2026:base:PR.PS-05"
      ],
+     "PR.PS-06": [
+      "ua-ndtzi-3.6-004-21:r7"
+     ],
      "RC.CO-03": [
       "ua-cmu-75-2025:p59",
       "ua-ssscip-75-2026:base:RC.CO-03"
@@ -5895,11 +6150,11 @@
      ],
      "RC.RP-01": [
       "ua-cmu-1533-2025:np-21",
-      "ua-cmu-75-2025:p6",
       "ua-law-1882-ix:a21-p1-7",
       "ua-ssscip-75-2026:base:RC.RP-01"
      ],
      "RC.RP-02": [
+      "ua-cmu-75-2025:p6",
       "ua-ssscip-75-2026:base:RC.RP-02"
      ],
      "RC.RP-03": [
@@ -5913,6 +6168,8 @@
      ],
      "RS.AN-03": [
       "ua-cmu-1533-2025:np-23",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-ssscip-75-2026:base:RS.AN-03"
      ],
      "RS.AN-06": [
@@ -5934,11 +6191,14 @@
       "ua-cmu-75-2025:p59",
       "ua-law-1882-ix:a21-p1-9",
       "ua-law-1882-ix:a21-p4-2",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-2163-viii:a6-p1-2",
       "ua-law-2163-viii:a9-1-p3-2",
       "ua-law-2163-viii:a9-p3-4-5",
       "ua-law-2163-viii:a9-p3-5-2",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-75-2026:base:RS.CO-02"
      ],
@@ -6026,6 +6286,7 @@
       "ua-ssscip-798-2025:ii-2-a11"
      ],
      "DE.CM-02": [
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10"
      ],
      "DE.CM-03": [
@@ -6041,10 +6302,12 @@
       "ua-ssscip-75-2026:base:DE.CM-09"
      ],
      "GV.OC-01": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.OC-01"
      ],
      "GV.OC-02": [
       "ua-law-80-94-vr:a5-p2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.OC-02"
      ],
      "GV.OC-03": [
@@ -6054,10 +6317,12 @@
       "ua-cmu-818-2023:p3",
       "ua-cmu-943-2020:p20",
       "ua-cmu-943-2020:p22",
+      "ua-law-1089-ix:a105",
       "ua-law-1089-ix:a117",
       "ua-law-1089-ix:a119",
       "ua-law-1089-ix:a121",
       "ua-law-1089-ix:a31",
+      "ua-law-1089-ix:a33",
       "ua-law-1882-ix:a22-p7",
       "ua-law-2163-viii:a6-p1",
       "ua-law-2163-viii:a9-p3-4-2",
@@ -6099,6 +6364,9 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
+      "ua-ndtzi-3.6-004-21:r5",
+      "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -6138,6 +6406,7 @@
       "ua-cmu-1799-2025:p7",
       "ua-cmu-518-2019:p5",
       "ua-law-2163-viii:a6-p2",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-285-2026:ea-ii-12",
       "ua-ssscip-285-2026:ea-ii-6",
@@ -6157,6 +6426,8 @@
       "ua-law-1882-ix:a21-p2",
       "ua-law-80-94-vr:a8-p1",
       "ua-law-851-iv:a9",
+      "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
@@ -6167,6 +6438,7 @@
       "ua-ssscip-75-2026:base:ID.IM-04"
      ],
      "GV.RM-01": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RM-01"
      ],
      "GV.RM-02": [
@@ -6174,7 +6446,11 @@
       "ua-ssscip-75-2026:base:GV.RM-02"
      ],
      "GV.RM-03": [
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RM-03"
+     ],
+     "GV.RM-04": [
+      "ua-ndtzi-3.6-004-21:r6-3"
      ],
      "GV.RM-05": [
       "ua-cmu-518-2019:p6",
@@ -6192,6 +6468,7 @@
      "GV.RR-01": [
       "ua-law-2163-viii:a6-p1",
       "ua-law-80-94-vr:a9-p1",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-75-2026:base:GV.RR-01"
      ],
      "GV.RR-02": [
@@ -6211,6 +6488,8 @@
       "ua-law-2297-vi:a24-p3",
       "ua-law-2297-vi:a24-p4",
       "ua-law-80-94-vr:a4-p1",
+      "ua-ndtzi-3.6-004-21:r6-2",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ombudsman-1-02-14-2014:tp-3-22",
       "ua-ssscip-143-2026:mr-2-6-1",
@@ -6227,6 +6506,7 @@
      "GV.RR-03": [
       "ua-cmu-518-2019:p10",
       "ua-law-2163-viii:a8-p3-26",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:GV.RR-03"
@@ -6290,7 +6570,6 @@
       "ua-cmu-818-2023:p5",
       "ua-cmu-943-2020:p16",
       "ua-cmu-943-2020:p20",
-      "ua-cmu-943-2020:p22",
       "ua-ssscip-143-2026:mr-2-5",
       "ua-ssscip-402-2026:ii-1-2",
       "ua-ssscip-75-2026:base:ID.AM-02"
@@ -6315,10 +6594,13 @@
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
      ],
      "ID.AM-07": [
+      "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-143-2026:mr-2-5",
       "ua-ssscip-402-2026:ii-1-2"
@@ -6333,6 +6615,7 @@
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-16",
       "ua-ssscip-285-2026:rp-7",
@@ -6346,7 +6629,9 @@
       "ua-cmu-1799-2025:p17",
       "ua-cmu-1799-2025:p18",
       "ua-cmu-818-2023:p12",
+      "ua-law-1089-ix:a14",
       "ua-law-1882-ix:a19-p1-9",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-285-2026:ea-ann2",
@@ -6410,6 +6695,7 @@
       "ua-cmu-1533-2025:np-8",
       "ua-cmu-818-2023:p5",
       "ua-law-1882-ix:a12-p3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:iii-1",
@@ -6422,6 +6708,7 @@
      "ID.RA-05": [
       "ua-cmu-518-2019:p6",
       "ua-law-1882-ix:a21-p1-3",
+      "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ssscip-143-2026:mr-2-4",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
@@ -6439,6 +6726,7 @@
       "ua-cmu-518-2019:p6",
       "ua-cmu-818-2023:p3",
       "ua-cmu-818-2023:p5",
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-143-2026:mr-2-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:iv-3",
@@ -6453,6 +6741,7 @@
      ],
      "ID.RA-08": [
       "ua-cmu-1580-2025:p5",
+      "ua-cmu-497-2023:p15",
       "ua-cmu-497-2023:p3",
       "ua-ssscip-75-2026:base:ID.RA-08"
      ],
@@ -6460,6 +6749,9 @@
       "ua-ssscip-75-2026:base:ID.RA-09"
      ],
      "PR.AA-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
       "ua-ssscip-179-2026:p15",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p11",
@@ -6486,6 +6778,7 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -6497,6 +6790,7 @@
      "PR.AA-06": [
       "ua-cmu-1668-2025:p23-3",
       "ua-law-1882-ix:a21-p1-1",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:PR.AA-06"
      ],
@@ -6529,6 +6823,9 @@
       "ua-law-1089-ix:a33",
       "ua-law-1882-ix:a12-p7",
       "ua-law-1882-ix:a21-p1-14",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2163-viii:a9-p3-4-2",
       "ua-law-2297-vi:a24-p1",
       "ua-law-2657-xii:a19-1",
@@ -6540,6 +6837,8 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-285-2026:rp-10-12",
       "ua-ssscip-75-2026:base:PR.DS-01"
@@ -6560,9 +6859,11 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "PR.DS-10": [
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-75-2026:base:PR.DS-10"
      ],
      "PR.DS-11": [
@@ -6581,6 +6882,8 @@
       "ua-ssscip-75-2026:base:PR.IR-01"
      ],
      "PR.IR-02": [
+      "ua-cmu-818-2023:p5",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-17-2025:kr-5-10"
      ],
      "PR.IR-03": [
@@ -6590,6 +6893,7 @@
       "ua-ssscip-75-2026:base:PR.IR-03"
      ],
      "PR.PS-01": [
+      "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-75-2026:base:PR.PS-01"
      ],
      "PR.PS-02": [
@@ -6609,6 +6913,9 @@
       "ua-law-2163-viii:a4-p4",
       "ua-ssscip-75-2026:base:PR.PS-05"
      ],
+     "PR.PS-06": [
+      "ua-ndtzi-3.6-004-21:r7"
+     ],
      "RC.CO-03": [
       "ua-cmu-75-2025:p59",
       "ua-ssscip-75-2026:base:RC.CO-03"
@@ -6619,11 +6926,11 @@
      ],
      "RC.RP-01": [
       "ua-cmu-1533-2025:np-21",
-      "ua-cmu-75-2025:p6",
       "ua-law-1882-ix:a21-p1-7",
       "ua-ssscip-75-2026:base:RC.RP-01"
      ],
      "RC.RP-02": [
+      "ua-cmu-75-2025:p6",
       "ua-ssscip-143-2026:mr-4-13-14",
       "ua-ssscip-75-2026:base:RC.RP-02"
      ],
@@ -6641,6 +6948,8 @@
      ],
      "RS.AN-03": [
       "ua-cmu-1533-2025:np-23",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-ssscip-143-2026:mr-3-10-11",
       "ua-ssscip-75-2026:base:RS.AN-03"
      ],
@@ -6672,11 +6981,14 @@
       "ua-cmu-75-2025:p59",
       "ua-law-1882-ix:a21-p1-9",
       "ua-law-1882-ix:a21-p4-2",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-2163-viii:a6-p1-2",
       "ua-law-2163-viii:a9-1-p3-2",
       "ua-law-2163-viii:a9-p3-4-5",
       "ua-law-2163-viii:a9-p3-5-2",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-143-2026:mr-2-12-2",
       "ua-ssscip-143-2026:mr-3-6",
@@ -6778,6 +7090,7 @@
    "ua-dstu-3396.1-96",
    "ua-dstu-3396.2-97",
    "ua-law-1907-ix",
+   "ua-law-2155-viii",
    "ua-law-2163-viii",
    "ua-law-2297-vi",
    "ua-law-2657-xii",
@@ -6850,6 +7163,7 @@
       "ua-cmu-1062-2018:p4",
       "ua-cmu-1668-2025:p21",
       "ua-cmu-712-2025:pa-11-8",
+      "ua-law-1907-ix:a46-p2",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ssscip-409-2025:bp-66",
@@ -6894,6 +7208,7 @@
       "ua-cmu-205-2025:p17-1",
       "ua-cmu-373-2006:p28",
       "ua-cmu-712-2025:pp-5",
+      "ua-law-2155-viii:a14",
       "ua-law-80-94-vr:a10-p4",
       "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ndtzi-3.6-007-21:r5-2-1",
@@ -6923,6 +7238,7 @@
       "ua-cmu-712-2025:pp-5-4",
       "ua-cmu-712-2025:pp-5-5",
       "ua-law-80-94-vr:a10-p4",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ndtzi-3.6-007-21:r5-2-1",
       "ua-ndtzi-3.6-008-21:r5-2-2",
@@ -7042,6 +7358,7 @@
       "ua-law-2939-vi:a6",
       "ua-law-2939-vi:a9",
       "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
@@ -7108,12 +7425,14 @@
       "ua-cmu-373-2006:p7",
       "ua-cmu-55-2018:p11",
       "ua-cmu-55-2018:p214",
+      "ua-cmu-55-2018:pp222",
       "ua-cmu-736-2016:p5-6",
       "ua-cmu-736-2016:p74-85",
       "ua-law-1907-ix:a37-p2-7",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a4-p2",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-pres-505-1998:p7",
       "ua-ssscip-409-2025:bp-5",
@@ -7134,6 +7453,8 @@
       "ua-ssscip-75-2026:base:PR.AA-01"
      ],
      "A.5.17": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-ssscip-409-2025:bp-38",
       "ua-ssscip-409-2025:bp-40",
       "ua-ssscip-410-2026:p9",
@@ -7269,6 +7590,9 @@
       "ua-cmu-373-2006:p29",
       "ua-cmu-736-2016:p110-114",
       "ua-law-1907-ix:a45-p1",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a14",
       "ua-law-2163-viii:a9-1-p3-1",
       "ua-law-2163-viii:a9-1-p3-3",
       "ua-law-2163-viii:a9-p3-5-2",
@@ -7317,12 +7641,17 @@
       "ua-cmu-497-2023:p13",
       "ua-cmu-736-2016:p110-114",
       "ua-law-1907-ix:a45-p1",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a14",
       "ua-law-2163-viii:a9-1-p3-1",
       "ua-law-2163-viii:a9-p3-2-8",
       "ua-law-2163-viii:a9-p3-4-5",
       "ua-law-2163-viii:a9-p3-5-2",
       "ua-law-80-94-vr:a7-p2",
       "ua-law-80-94-vr:a9-p3",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-409-2025:bp-41",
       "ua-ssscip-409-2025:bp-42",
@@ -7364,7 +7693,6 @@
      ],
      "A.5.31": [
       "ua-cmu-1062-2018:p4",
-      "ua-cmu-119-2024:p9",
       "ua-cmu-373-2006:p16",
       "ua-cmu-373-2006:p22",
       "ua-cmu-55-2018:p11",
@@ -7374,6 +7702,7 @@
       "ua-law-1907-ix:a26-p6",
       "ua-law-1907-ix:a39-kii",
       "ua-law-1907-ix:a39-p1",
+      "ua-law-2155-viii:a14",
       "ua-law-2163-viii:a9-p3-4-2",
       "ua-law-2939-vi:a6",
       "ua-law-2939-vi:a9",
@@ -7399,12 +7728,14 @@
       "ua-cmu-205-2025:p11"
      ],
      "A.5.33": [
+      "ua-cmu-1062-2018:p4",
       "ua-cmu-1281-2025:p10",
       "ua-cmu-1799-2025:p7-2",
       "ua-cmu-55-2018:p11",
       "ua-cmu-55-2018:p206",
       "ua-cmu-55-2018:p214",
       "ua-cmu-55-2018:p60",
+      "ua-cmu-55-2018:pp222",
       "ua-cmu-712-2025:pa-4-5",
       "ua-cmu-736-2016:p100",
       "ua-cmu-736-2016:p93-94",
@@ -7412,12 +7743,15 @@
       "ua-law-1907-ix:a27-p2",
       "ua-law-1907-ix:a31-p5",
       "ua-law-1907-ix:a35-p4",
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-2939-vi:a18",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
       "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9",
@@ -7473,7 +7807,6 @@
       "ua-ssscip-75-2026:base:GV.OC-03"
      ],
      "A.5.35": [
-      "ua-cmu-1062-2018:p4",
       "ua-cmu-1799-2025:p10",
       "ua-cmu-1799-2025:p17",
       "ua-cmu-1799-2025:p18",
@@ -7563,6 +7896,7 @@
       "ua-cmu-1772-2002:p3-list",
       "ua-cmu-736-2016:p108-109",
       "ua-cmu-736-2016:p18-31",
+      "ua-law-2939-vi:a14-p2",
       "ua-law-2939-vi:a18",
       "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
@@ -7688,6 +8022,7 @@
      "A.7.2": [
       "ua-cmu-1668-2025:p23-3",
       "ua-cmu-736-2016:p118-131",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-409-2025:bp-58",
       "ua-ssscip-409-2025:bp-61",
       "ua-ssscip-419-2025:bp-62",
@@ -7705,6 +8040,9 @@
       "ua-ssscip-409-2025:bp-59",
       "ua-ssscip-419-2025:bp-63",
       "ua-ssscip-75-2026:base:PR.AA-06"
+     ],
+     "A.7.5": [
+      "ua-moj-1000-2015:r8"
      ],
      "A.7.7": [
       "ua-ssscip-409-2025:bp-10",
@@ -7879,6 +8217,10 @@
       "ua-law-1907-ix:a39-p1",
       "ua-law-1907-ix:a39-p2",
       "ua-law-1907-ix:a43-p2",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a17",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-80-94-vr:a8-p12",
       "ua-law-80-94-vr:a8-p7",
       "ua-law-851-iv:a12",
@@ -7964,6 +8306,8 @@
       "ua-cmu-373-2006:p5",
       "ua-cmu-373-2006:p7",
       "ua-law-1907-ix:a37-p2-7",
+      "ua-law-2155-viii:a14",
+      "ua-law-2155-viii:a15-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-409-2025:bp-1",
       "ua-ssscip-409-2025:bp-11",
@@ -8004,6 +8348,7 @@
       "ua-cmu-1580-2025:p4",
       "ua-cmu-1580-2025:p5",
       "ua-cmu-497-2023:p13",
+      "ua-cmu-497-2023:p15",
       "ua-cmu-497-2023:p3",
       "ua-ndtzi-3.6-008-21:r5-2-1",
       "ua-ssscip-20-2016:r2-p5",
@@ -8041,6 +8386,7 @@
       "ua-cmu-1062-2018:p4",
       "ua-cmu-1668-2025:p21",
       "ua-cmu-712-2025:pa-11-8",
+      "ua-law-1907-ix:a46-p2",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ssscip-409-2025:bp-66",
@@ -8088,6 +8434,7 @@
       "ua-cmu-205-2025:p17-1",
       "ua-cmu-373-2006:p28",
       "ua-cmu-712-2025:pp-5",
+      "ua-law-2155-viii:a14",
       "ua-law-80-94-vr:a10-p4",
       "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ndtzi-3.6-007-21:r5-2-1",
@@ -8119,6 +8466,7 @@
       "ua-cmu-712-2025:pp-5-4",
       "ua-cmu-712-2025:pp-5-5",
       "ua-law-80-94-vr:a10-p4",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ndtzi-3.6-007-21:r5-2-1",
       "ua-ndtzi-3.6-008-21:r5-2-2",
@@ -8272,6 +8620,7 @@
       "ua-law-2939-vi:a6",
       "ua-law-2939-vi:a9",
       "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-285-2026:rp-10-12",
       "ua-ssscip-402-2026:ii-4",
@@ -8339,12 +8688,14 @@
       "ua-cmu-373-2006:p7",
       "ua-cmu-55-2018:p11",
       "ua-cmu-55-2018:p214",
+      "ua-cmu-55-2018:pp222",
       "ua-cmu-736-2016:p5-6",
       "ua-cmu-736-2016:p74-85",
       "ua-law-1907-ix:a37-p2-7",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a4-p2",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-pres-505-1998:p7",
       "ua-ssscip-409-2025:bp-5",
@@ -8365,6 +8716,8 @@
       "ua-ssscip-75-2026:base:PR.AA-01"
      ],
      "A.5.17": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-ssscip-409-2025:bp-38",
       "ua-ssscip-409-2025:bp-40",
       "ua-ssscip-410-2026:p9",
@@ -8507,6 +8860,9 @@
       "ua-cmu-373-2006:p29",
       "ua-cmu-736-2016:p110-114",
       "ua-law-1907-ix:a45-p1",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a14",
       "ua-law-2163-viii:a9-1-p3-1",
       "ua-law-2163-viii:a9-1-p3-3",
       "ua-law-2163-viii:a9-p3-5-2",
@@ -8566,12 +8922,17 @@
       "ua-cmu-497-2023:p13",
       "ua-cmu-736-2016:p110-114",
       "ua-law-1907-ix:a45-p1",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a14",
       "ua-law-2163-viii:a9-1-p3-1",
       "ua-law-2163-viii:a9-p3-2-8",
       "ua-law-2163-viii:a9-p3-4-5",
       "ua-law-2163-viii:a9-p3-5-2",
       "ua-law-80-94-vr:a7-p2",
       "ua-law-80-94-vr:a9-p3",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-143-2026:mr-3-10-11",
       "ua-ssscip-143-2026:mr-3-6",
@@ -8634,7 +8995,6 @@
      ],
      "A.5.31": [
       "ua-cmu-1062-2018:p4",
-      "ua-cmu-119-2024:p9",
       "ua-cmu-373-2006:p16",
       "ua-cmu-373-2006:p22",
       "ua-cmu-55-2018:p11",
@@ -8644,6 +9004,7 @@
       "ua-law-1907-ix:a26-p6",
       "ua-law-1907-ix:a39-kii",
       "ua-law-1907-ix:a39-p1",
+      "ua-law-2155-viii:a14",
       "ua-law-2163-viii:a9-p3-4-2",
       "ua-law-2939-vi:a6",
       "ua-law-2939-vi:a9",
@@ -8673,12 +9034,14 @@
       "ua-cmu-205-2025:p11"
      ],
      "A.5.33": [
+      "ua-cmu-1062-2018:p4",
       "ua-cmu-1281-2025:p10",
       "ua-cmu-1799-2025:p7-2",
       "ua-cmu-55-2018:p11",
       "ua-cmu-55-2018:p206",
       "ua-cmu-55-2018:p214",
       "ua-cmu-55-2018:p60",
+      "ua-cmu-55-2018:pp222",
       "ua-cmu-712-2025:pa-4-5",
       "ua-cmu-736-2016:p100",
       "ua-cmu-736-2016:p93-94",
@@ -8686,12 +9049,15 @@
       "ua-law-1907-ix:a27-p2",
       "ua-law-1907-ix:a31-p5",
       "ua-law-1907-ix:a35-p4",
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-2939-vi:a18",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
       "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9",
@@ -8749,7 +9115,6 @@
       "ua-ssscip-75-2026:base:GV.OC-03"
      ],
      "A.5.35": [
-      "ua-cmu-1062-2018:p4",
       "ua-cmu-1799-2025:p10",
       "ua-cmu-1799-2025:p17",
       "ua-cmu-1799-2025:p18",
@@ -8862,6 +9227,7 @@
       "ua-cmu-1772-2002:p3-list",
       "ua-cmu-736-2016:p108-109",
       "ua-cmu-736-2016:p18-31",
+      "ua-law-2939-vi:a14-p2",
       "ua-law-2939-vi:a18",
       "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
@@ -9008,6 +9374,7 @@
      "A.7.2": [
       "ua-cmu-1668-2025:p23-3",
       "ua-cmu-736-2016:p118-131",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-409-2025:bp-58",
       "ua-ssscip-409-2025:bp-61",
       "ua-ssscip-419-2025:bp-62",
@@ -9025,6 +9392,9 @@
       "ua-ssscip-409-2025:bp-59",
       "ua-ssscip-419-2025:bp-63",
       "ua-ssscip-75-2026:base:PR.AA-06"
+     ],
+     "A.7.5": [
+      "ua-moj-1000-2015:r8"
      ],
      "A.7.7": [
       "ua-ssscip-409-2025:bp-10",
@@ -9210,6 +9580,10 @@
       "ua-law-1907-ix:a39-p1",
       "ua-law-1907-ix:a39-p2",
       "ua-law-1907-ix:a43-p2",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a17",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-80-94-vr:a8-p12",
       "ua-law-80-94-vr:a8-p7",
       "ua-law-851-iv:a12",
@@ -9295,6 +9669,8 @@
       "ua-cmu-373-2006:p5",
       "ua-cmu-373-2006:p7",
       "ua-law-1907-ix:a37-p2-7",
+      "ua-law-2155-viii:a14",
+      "ua-law-2155-viii:a15-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-409-2025:bp-1",
       "ua-ssscip-409-2025:bp-11",
@@ -9335,6 +9711,7 @@
       "ua-cmu-1580-2025:p4",
       "ua-cmu-1580-2025:p5",
       "ua-cmu-497-2023:p13",
+      "ua-cmu-497-2023:p15",
       "ua-cmu-497-2023:p3",
       "ua-ndtzi-3.6-008-21:r5-2-1",
       "ua-ssscip-143-2026:mr-4-7-12",
@@ -9397,6 +9774,7 @@
       "ua-ssscip-75-2026:base:DE.CM-01"
      ],
      "DE.CM-02": [
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-409-2025:bp-59",
       "ua-ssscip-419-2025:bp-63"
      ],
@@ -9429,7 +9807,6 @@
      ],
      "GV.OC-03": [
       "ua-cmu-1062-2018:p4",
-      "ua-cmu-119-2024:p9",
       "ua-cmu-373-2006:p16",
       "ua-cmu-373-2006:p22",
       "ua-cmu-55-2018:p11",
@@ -9440,6 +9817,8 @@
       "ua-law-1907-ix:a28-p2",
       "ua-law-1907-ix:a39-kii",
       "ua-law-1907-ix:a39-p1",
+      "ua-law-2155-viii:a14",
+      "ua-law-2155-viii:a17",
       "ua-law-2163-viii:a9-1-p7-3",
       "ua-law-2163-viii:a9-p3-4-2",
       "ua-law-2297-vi:a10-p2",
@@ -9487,6 +9866,7 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
@@ -9745,6 +10125,7 @@
       "ua-law-2939-vi:a6",
       "ua-law-2939-vi:a9",
       "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
@@ -9755,6 +10136,7 @@
       "ua-cmu-736-2016:p18-31",
       "ua-cmu-736-2016:p86",
       "ua-cmu-736-2016:p93-94",
+      "ua-law-2939-vi:a14-p2",
       "ua-law-2939-vi:a18",
       "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
@@ -9803,6 +10185,11 @@
       "ua-cmu-1799-2025:p18",
       "ua-cmu-1799-2025:p22",
       "ua-cmu-712-2025:pa-11-8",
+      "ua-cmu-712-2025:pa-4",
+      "ua-cmu-712-2025:pa-7",
+      "ua-cmu-712-2025:pa-7-5",
+      "ua-cmu-712-2025:pa-8",
+      "ua-law-1907-ix:a46-p2",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ndtzi-3.6-008-21:r5-1",
       "ua-ndtzi-3.6-008-21:r5-2-2",
@@ -9880,6 +10267,7 @@
       "ua-cmu-373-2006:p28",
       "ua-cmu-712-2025:pp-5",
       "ua-cmu-712-2025:pp-5-4",
+      "ua-law-2155-viii:a14",
       "ua-law-80-94-vr:a10-p4",
       "ua-law-80-94-vr:a8-p3",
       "ua-ndtzi-3.6-004-21:r8-1",
@@ -9935,6 +10323,7 @@
      "ID.RA-08": [
       "ua-cmu-1580-2025:p5",
       "ua-cmu-497-2023:p13",
+      "ua-cmu-497-2023:p15",
       "ua-cmu-497-2023:p3",
       "ua-ssscip-20-2016:r2-p5"
      ],
@@ -9948,6 +10337,9 @@
      "PR.AA-01": [
       "ua-cmu-373-2006:p7",
       "ua-law-1907-ix:a13-p10",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
       "ua-ssscip-409-2025:bp-1",
       "ua-ssscip-409-2025:bp-33",
       "ua-ssscip-409-2025:bp-34",
@@ -9973,6 +10365,8 @@
       "ua-cmu-373-2006:p5",
       "ua-cmu-373-2006:p7",
       "ua-law-1907-ix:a37-p2-7",
+      "ua-law-2155-viii:a14",
+      "ua-law-2155-viii:a15-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-409-2025:bp-1",
       "ua-ssscip-409-2025:bp-10",
@@ -10011,6 +10405,7 @@
       "ua-cmu-373-2006:p7",
       "ua-cmu-55-2018:p11",
       "ua-cmu-55-2018:p214",
+      "ua-cmu-55-2018:pp222",
       "ua-cmu-736-2016:p118-131",
       "ua-cmu-736-2016:p5-6",
       "ua-cmu-736-2016:p74-85",
@@ -10028,6 +10423,7 @@
       "ua-law-80-94-vr:a4-p2",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -10067,6 +10463,7 @@
       "ua-cmu-736-2016:p100",
       "ua-cmu-736-2016:p118-131",
       "ua-cmu-736-2016:p74-85",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-409-2025:bp-58",
       "ua-ssscip-409-2025:bp-61",
       "ua-ssscip-409-2025:bp-62",
@@ -10112,6 +10509,7 @@
       "ua-cmu-55-2018:p206",
       "ua-cmu-55-2018:p214",
       "ua-cmu-55-2018:p60",
+      "ua-cmu-55-2018:pp222",
       "ua-cmu-736-2016:p34-41",
       "ua-cmu-736-2016:p42-53",
       "ua-cmu-736-2016:p63-73",
@@ -10120,6 +10518,9 @@
       "ua-law-1907-ix:a31-p5",
       "ua-law-1907-ix:a35-p4",
       "ua-law-1907-ix:a39-p1",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2163-viii:a9-1-p7-3",
       "ua-law-2163-viii:a9-p3-4-2",
       "ua-law-2297-vi:a24-p1",
@@ -10133,6 +10534,7 @@
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
       "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-pres-505-1998:p7",
       "ua-ssscip-409-2025:bp-14",
@@ -10239,7 +10641,8 @@
       "ua-ssscip-75-2026:base:PR.IR-01"
      ],
      "PR.IR-02": [
-      "ua-cmu-205-2025:p33"
+      "ua-cmu-205-2025:p33",
+      "ua-moj-1000-2015:r8"
      ],
      "PR.IR-03": [
       "ua-cmu-205-2025:p26-3",
@@ -10346,6 +10749,8 @@
       "ua-cmu-1533-2025:np-23",
       "ua-cmu-1772-2002:p6",
       "ua-cmu-736-2016:p110-114",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-ssscip-409-2025:bp-24",
       "ua-ssscip-419-2025:bp-24"
      ],
@@ -10366,12 +10771,16 @@
       "ua-cmu-373-2006:p29",
       "ua-cmu-736-2016:p110-114",
       "ua-law-1907-ix:a45-p1",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a14",
       "ua-law-2163-viii:a9-1-p3-1",
       "ua-law-2163-viii:a9-1-p3-3",
       "ua-law-2163-viii:a9-p3-4-5",
       "ua-law-2163-viii:a9-p3-5-2",
       "ua-law-80-94-vr:a7-p2",
       "ua-law-80-94-vr:a9-p3",
+      "ua-moj-1000-2015:r16",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-409-2025:bp-42",
       "ua-ssscip-419-2025:bp-46",
@@ -10481,6 +10890,7 @@
       "ua-ssscip-798-2025:ii-2-a11"
      ],
      "DE.CM-02": [
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-409-2025:bp-59",
       "ua-ssscip-419-2025:bp-63"
      ],
@@ -10514,7 +10924,6 @@
      ],
      "GV.OC-03": [
       "ua-cmu-1062-2018:p4",
-      "ua-cmu-119-2024:p9",
       "ua-cmu-373-2006:p16",
       "ua-cmu-373-2006:p22",
       "ua-cmu-55-2018:p11",
@@ -10525,6 +10934,8 @@
       "ua-law-1907-ix:a28-p2",
       "ua-law-1907-ix:a39-kii",
       "ua-law-1907-ix:a39-p1",
+      "ua-law-2155-viii:a14",
+      "ua-law-2155-viii:a17",
       "ua-law-2163-viii:a9-1-p7-3",
       "ua-law-2163-viii:a9-p3-4-2",
       "ua-law-2297-vi:a10-p2",
@@ -10572,6 +10983,7 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ndtzi-3.6-004-21:r8-1",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
@@ -10869,6 +11281,7 @@
       "ua-law-2939-vi:a6",
       "ua-law-2939-vi:a9",
       "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
@@ -10879,6 +11292,7 @@
       "ua-cmu-736-2016:p18-31",
       "ua-cmu-736-2016:p86",
       "ua-cmu-736-2016:p93-94",
+      "ua-law-2939-vi:a14-p2",
       "ua-law-2939-vi:a18",
       "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
@@ -10929,6 +11343,11 @@
       "ua-cmu-1799-2025:p18",
       "ua-cmu-1799-2025:p22",
       "ua-cmu-712-2025:pa-11-8",
+      "ua-cmu-712-2025:pa-4",
+      "ua-cmu-712-2025:pa-7",
+      "ua-cmu-712-2025:pa-7-5",
+      "ua-cmu-712-2025:pa-8",
+      "ua-law-1907-ix:a46-p2",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-ndtzi-3.6-008-21:r5-1",
       "ua-ndtzi-3.6-008-21:r5-2-2",
@@ -11023,6 +11442,7 @@
       "ua-cmu-373-2006:p28",
       "ua-cmu-712-2025:pp-5",
       "ua-cmu-712-2025:pp-5-4",
+      "ua-law-2155-viii:a14",
       "ua-law-80-94-vr:a10-p4",
       "ua-law-80-94-vr:a8-p3",
       "ua-ndtzi-3.6-004-21:r8-1",
@@ -11094,6 +11514,7 @@
      "ID.RA-08": [
       "ua-cmu-1580-2025:p5",
       "ua-cmu-497-2023:p13",
+      "ua-cmu-497-2023:p15",
       "ua-cmu-497-2023:p3",
       "ua-ssscip-20-2016:r2-p5"
      ],
@@ -11107,6 +11528,9 @@
      "PR.AA-01": [
       "ua-cmu-373-2006:p7",
       "ua-law-1907-ix:a13-p10",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
       "ua-ssscip-409-2025:bp-1",
       "ua-ssscip-409-2025:bp-33",
       "ua-ssscip-409-2025:bp-34",
@@ -11132,6 +11556,8 @@
       "ua-cmu-373-2006:p5",
       "ua-cmu-373-2006:p7",
       "ua-law-1907-ix:a37-p2-7",
+      "ua-law-2155-viii:a14",
+      "ua-law-2155-viii:a15-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-409-2025:bp-1",
       "ua-ssscip-409-2025:bp-10",
@@ -11170,6 +11596,7 @@
       "ua-cmu-373-2006:p7",
       "ua-cmu-55-2018:p11",
       "ua-cmu-55-2018:p214",
+      "ua-cmu-55-2018:pp222",
       "ua-cmu-736-2016:p118-131",
       "ua-cmu-736-2016:p5-6",
       "ua-cmu-736-2016:p74-85",
@@ -11187,6 +11614,7 @@
       "ua-law-80-94-vr:a4-p2",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -11226,6 +11654,7 @@
       "ua-cmu-736-2016:p100",
       "ua-cmu-736-2016:p118-131",
       "ua-cmu-736-2016:p74-85",
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-409-2025:bp-58",
       "ua-ssscip-409-2025:bp-61",
       "ua-ssscip-409-2025:bp-62",
@@ -11290,6 +11719,7 @@
       "ua-cmu-55-2018:p206",
       "ua-cmu-55-2018:p214",
       "ua-cmu-55-2018:p60",
+      "ua-cmu-55-2018:pp222",
       "ua-cmu-736-2016:p34-41",
       "ua-cmu-736-2016:p42-53",
       "ua-cmu-736-2016:p63-73",
@@ -11298,6 +11728,9 @@
       "ua-law-1907-ix:a31-p5",
       "ua-law-1907-ix:a35-p4",
       "ua-law-1907-ix:a39-p1",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2163-viii:a9-1-p7-3",
       "ua-law-2163-viii:a9-p3-4-2",
       "ua-law-2297-vi:a24-p1",
@@ -11311,6 +11744,7 @@
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
       "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-pres-505-1998:p7",
       "ua-ssscip-285-2026:rp-10-12",
@@ -11422,7 +11856,8 @@
       "ua-ssscip-75-2026:base:PR.IR-01"
      ],
      "PR.IR-02": [
-      "ua-cmu-205-2025:p33"
+      "ua-cmu-205-2025:p33",
+      "ua-moj-1000-2015:r8"
      ],
      "PR.IR-03": [
       "ua-cmu-205-2025:p26-3",
@@ -11538,6 +11973,8 @@
       "ua-cmu-1533-2025:np-23",
       "ua-cmu-1772-2002:p6",
       "ua-cmu-736-2016:p110-114",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
       "ua-ssscip-143-2026:mr-3-10-11",
       "ua-ssscip-409-2025:bp-24",
       "ua-ssscip-419-2025:bp-24"
@@ -11570,12 +12007,16 @@
       "ua-cmu-373-2006:p29",
       "ua-cmu-736-2016:p110-114",
       "ua-law-1907-ix:a45-p1",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a14",
       "ua-law-2163-viii:a9-1-p3-1",
       "ua-law-2163-viii:a9-1-p3-3",
       "ua-law-2163-viii:a9-p3-4-5",
       "ua-law-2163-viii:a9-p3-5-2",
       "ua-law-80-94-vr:a7-p2",
       "ua-law-80-94-vr:a9-p3",
+      "ua-moj-1000-2015:r16",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-143-2026:mr-2-12-2",
       "ua-ssscip-143-2026:mr-3-6",
@@ -11667,13 +12108,16 @@
    "intl-eu-ua-association-agreement",
    "ua-cmu-1335-2025",
    "ua-cmu-154-2025",
+   "ua-cmu-205-2025",
    "ua-law-2075-ix",
+   "ua-law-2155-viii",
    "ua-law-2163-viii",
    "ua-law-2297-vi",
    "ua-law-2657-xii",
    "ua-law-80-94-vr",
    "ua-law-851-iv",
    "ua-nbu-70-2026",
+   "ua-ndtzi-3.6-004-21",
    "ua-ombudsman-1-02-14-2014",
    "ua-ssscip-505-2024",
    "ua-ssscip-836-2025"
@@ -11701,6 +12145,7 @@
       "ua-cmu-154-2025:vn-5",
       "ua-cmu-154-2025:vn-6",
       "ua-law-2075-ix:a8-p1-2",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ssscip-836-2025:vm-5"
      ],
      "7.4": [
@@ -11722,9 +12167,11 @@
      ],
      "A.5.12": [
       "ua-law-2657-xii:a11-p2",
+      "ua-law-2657-xii:a19-1",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "A.5.14": [
       "ua-cmu-154-2025:pn-7-1",
@@ -11733,20 +12180,27 @@
       "ua-law-2297-vi:a16-p1",
       "ua-law-2297-vi:a24-p1",
       "ua-law-2297-vi:a29",
+      "ua-law-2657-xii:a19-1",
       "ua-law-2657-xii:a21-p2",
       "ua-law-80-94-vr:a7-p1",
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
-      "ua-law-851-iv:a9"
+      "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2"
      ],
      "A.5.15": [
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-836-2025:vm-4-2-3"
      ],
      "A.5.16": [
       "ua-ssscip-836-2025:vm-4-6-7"
+     ],
+     "A.5.17": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12"
      ],
      "A.5.18": [
       "ua-law-80-94-vr:a4-p1",
@@ -11777,6 +12231,8 @@
      ],
      "A.5.24": [
       "ua-law-2075-ix:a8-p1-9",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
@@ -11784,7 +12240,11 @@
      "A.5.26": [
       "ua-law-2075-ix:a8-p1-2",
       "ua-law-2075-ix:a8-p1-9",
-      "ua-law-80-94-vr:a7-p2"
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3"
      ],
      "A.5.30": [
       "ua-law-2075-ix:a8-p1-2",
@@ -11794,6 +12254,7 @@
       "ua-cmu-154-2025:vn-5",
       "ua-law-2075-ix:a10-p3-prov",
       "ua-law-2075-ix:a14-p1",
+      "ua-law-2657-xii:a19-1",
       "ua-law-80-94-vr:a5-p1",
       "ua-law-80-94-vr:a7-p1",
       "ua-law-80-94-vr:a8-p1",
@@ -11805,10 +12266,14 @@
       "ua-ssscip-836-2025:vm-5"
      ],
      "A.5.33": [
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
@@ -11886,11 +12351,18 @@
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-836-2025:vm-4-8"
      ],
+     "A.7.11": [
+      "ua-cmu-205-2025:p33"
+     ],
      "A.7.14": [
       "ua-ssscip-836-2025:vm-4-8"
      ],
      "A.7.2": [
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-836-2025:vm-4-9-12"
+     ],
+     "A.7.5": [
+      "ua-moj-1000-2015:r8"
      ],
      "A.8.10": [
       "ua-law-2297-vi:a15",
@@ -11905,6 +12377,9 @@
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3"
      ],
+     "A.8.14": [
+      "ua-cmu-205-2025:p33"
+     ],
      "A.8.15": [
       "ua-ombudsman-1-02-14-2014:tp-3-11"
      ],
@@ -11916,21 +12391,31 @@
       "ua-law-2163-viii:a4-p4"
      ],
      "A.8.20": [
+      "ua-cmu-205-2025:p33",
       "ua-ssscip-836-2025:vm-4-4-13-14"
      ],
+     "A.8.21": [
+      "ua-cmu-205-2025:p33"
+     ],
      "A.8.22": [
+      "ua-cmu-205-2025:p33",
       "ua-ssscip-836-2025:vm-4-4-13-14"
      ],
      "A.8.24": [
       "ua-cmu-154-2025:pn-7-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
-      "ua-law-851-iv:a7"
+      "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2"
      ],
      "A.8.3": [
       "ua-law-2297-vi:a10-p3",
       "ua-law-2297-vi:a10-p5",
       "ua-law-2297-vi:a24-p1",
+      "ua-law-2657-xii:a19-1",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-836-2025:vm-4-2-3"
@@ -11967,6 +12452,7 @@
       "ua-cmu-154-2025:vn-5",
       "ua-cmu-154-2025:vn-6",
       "ua-law-2075-ix:a8-p1-2",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ssscip-836-2025:vm-5"
      ],
      "7.4": [
@@ -11990,9 +12476,11 @@
      ],
      "A.5.12": [
       "ua-law-2657-xii:a11-p2",
+      "ua-law-2657-xii:a19-1",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "A.5.14": [
       "ua-cmu-154-2025:pn-7-1",
@@ -12003,15 +12491,18 @@
       "ua-law-2297-vi:a16-p1",
       "ua-law-2297-vi:a24-p1",
       "ua-law-2297-vi:a29",
+      "ua-law-2657-xii:a19-1",
       "ua-law-2657-xii:a21-p2",
       "ua-law-80-94-vr:a7-p1",
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
-      "ua-law-851-iv:a9"
+      "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2"
      ],
      "A.5.15": [
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-836-2025:vm-4-2-3"
      ],
@@ -12019,7 +12510,9 @@
       "ua-ssscip-836-2025:vm-4-6-7"
      ],
      "A.5.17": [
-      "ua-cmu-154-2025:td-4"
+      "ua-cmu-154-2025:td-4",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12"
      ],
      "A.5.18": [
       "ua-cmu-154-2025:td-4",
@@ -12057,6 +12550,8 @@
      "A.5.24": [
       "ua-cmu-154-2025:td-26-5",
       "ua-law-2075-ix:a8-p1-9",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
@@ -12066,7 +12561,11 @@
       "ua-cmu-154-2025:td-26-5",
       "ua-law-2075-ix:a8-p1-2",
       "ua-law-2075-ix:a8-p1-9",
-      "ua-law-80-94-vr:a7-p2"
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3"
      ],
      "A.5.30": [
       "ua-cmu-154-2025:td-a2-4",
@@ -12078,6 +12577,7 @@
       "ua-cmu-154-2025:vn-5",
       "ua-law-2075-ix:a10-p3-prov",
       "ua-law-2075-ix:a14-p1",
+      "ua-law-2657-xii:a19-1",
       "ua-law-80-94-vr:a5-p1",
       "ua-law-80-94-vr:a7-p1",
       "ua-law-80-94-vr:a8-p1",
@@ -12089,10 +12589,14 @@
       "ua-ssscip-836-2025:vm-5"
      ],
      "A.5.33": [
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
@@ -12172,11 +12676,18 @@
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-836-2025:vm-4-8"
      ],
+     "A.7.11": [
+      "ua-cmu-205-2025:p33"
+     ],
      "A.7.14": [
       "ua-ssscip-836-2025:vm-4-8"
      ],
      "A.7.2": [
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-836-2025:vm-4-9-12"
+     ],
+     "A.7.5": [
+      "ua-moj-1000-2015:r8"
      ],
      "A.8.10": [
       "ua-cmu-154-2025:td-26-4",
@@ -12194,6 +12705,9 @@
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3"
      ],
+     "A.8.14": [
+      "ua-cmu-205-2025:p33"
+     ],
      "A.8.15": [
       "ua-ombudsman-1-02-14-2014:tp-3-11"
      ],
@@ -12205,22 +12719,32 @@
       "ua-law-2163-viii:a4-p4"
      ],
      "A.8.20": [
+      "ua-cmu-205-2025:p33",
       "ua-ssscip-836-2025:vm-4-4-13-14"
      ],
+     "A.8.21": [
+      "ua-cmu-205-2025:p33"
+     ],
      "A.8.22": [
+      "ua-cmu-205-2025:p33",
       "ua-ssscip-836-2025:vm-4-4-13-14"
      ],
      "A.8.24": [
       "ua-cmu-154-2025:pn-7-1",
       "ua-cmu-154-2025:td-8",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
-      "ua-law-851-iv:a7"
+      "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2"
      ],
      "A.8.3": [
       "ua-law-2297-vi:a10-p3",
       "ua-law-2297-vi:a10-p5",
       "ua-law-2297-vi:a24-p1",
+      "ua-law-2657-xii:a19-1",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-836-2025:vm-4-2-3"
@@ -12242,6 +12766,9 @@
      "DE.CM-01": [
       "ua-law-2075-ix:a8-p1-2",
       "ua-ssscip-836-2025:vm-4-4-13-14"
+     ],
+     "DE.CM-02": [
+      "ua-moj-1000-2015:r8"
      ],
      "DE.CM-09": [
       "ua-ssscip-836-2025:vm-4-16-18"
@@ -12284,6 +12811,7 @@
       "ua-law-2297-vi:a8",
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a11-p2-2",
+      "ua-law-2657-xii:a19-1",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
       "ua-law-80-94-vr:a5-p1",
@@ -12292,6 +12820,7 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -12351,9 +12880,11 @@
      ],
      "ID.AM-05": [
       "ua-law-2657-xii:a11-p2",
+      "ua-law-2657-xii:a19-1",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "ID.AM-07": [
       "ua-ombudsman-1-02-14-2014:tp-2-1"
@@ -12394,6 +12925,9 @@
       "ua-ssscip-836-2025:vm-5"
      ],
      "PR.AA-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
       "ua-ssscip-836-2025:vm-4-6-7"
      ],
      "PR.AA-03": [
@@ -12406,6 +12940,7 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -12413,6 +12948,7 @@
       "ua-ssscip-836-2025:vm-4-2-3"
      ],
      "PR.AA-06": [
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-836-2025:vm-4-9-12"
      ],
      "PR.AT-01": [
@@ -12420,7 +12956,11 @@
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
      ],
      "PR.DS-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2297-vi:a24-p1",
+      "ua-law-2657-xii:a19-1",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p3",
@@ -12428,6 +12968,8 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-836-2025:vm-4-5"
      ],
@@ -12436,18 +12978,31 @@
       "ua-cmu-154-2025:pn-8-3",
       "ua-law-2297-vi:a14-p3",
       "ua-law-2297-vi:a24-p1",
+      "ua-law-2657-xii:a19-1",
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-836-2025:vm-4-4-13-14"
+     ],
+     "PR.DS-10": [
+      "ua-moj-1000-2015:r3-p2"
      ],
      "PR.DS-11": [
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3"
      ],
      "PR.IR-01": [
+      "ua-cmu-205-2025:p33",
       "ua-ssscip-836-2025:vm-4-4-13-14"
+     ],
+     "PR.IR-02": [
+      "ua-cmu-205-2025:p33",
+      "ua-moj-1000-2015:r8"
+     ],
+     "PR.IR-03": [
+      "ua-cmu-205-2025:p33"
      ],
      "PR.PS-02": [
       "ua-law-2163-viii:a4-p4",
@@ -12463,12 +13018,19 @@
      "PR.PS-05": [
       "ua-law-2163-viii:a4-p4"
      ],
+     "RS.AN-03": [
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3"
+     ],
      "RS.AN-06": [
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
      "RS.CO-02": [
       "ua-law-2075-ix:a8-p1-9",
-      "ua-law-80-94-vr:a7-p2"
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16"
      ],
      "RS.CO-03": [
       "ua-law-2163-viii:a11"
@@ -12481,6 +13043,9 @@
      "DE.CM-01": [
       "ua-law-2075-ix:a8-p1-2",
       "ua-ssscip-836-2025:vm-4-4-13-14"
+     ],
+     "DE.CM-02": [
+      "ua-moj-1000-2015:r8"
      ],
      "DE.CM-09": [
       "ua-ssscip-836-2025:vm-4-16-18"
@@ -12526,6 +13091,7 @@
       "ua-law-2297-vi:a8",
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a11-p2-2",
+      "ua-law-2657-xii:a19-1",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
       "ua-law-80-94-vr:a5-p1",
@@ -12534,6 +13100,7 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -12599,9 +13166,11 @@
      ],
      "ID.AM-05": [
       "ua-law-2657-xii:a11-p2",
+      "ua-law-2657-xii:a19-1",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "ID.AM-07": [
       "ua-ombudsman-1-02-14-2014:tp-2-1"
@@ -12645,6 +13214,9 @@
      ],
      "PR.AA-01": [
       "ua-cmu-154-2025:td-4",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
       "ua-ssscip-836-2025:vm-4-6-7"
      ],
      "PR.AA-03": [
@@ -12658,6 +13230,7 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -12665,6 +13238,7 @@
       "ua-ssscip-836-2025:vm-4-2-3"
      ],
      "PR.AA-06": [
+      "ua-moj-1000-2015:r8",
       "ua-ssscip-836-2025:vm-4-9-12"
      ],
      "PR.AT-01": [
@@ -12672,7 +13246,11 @@
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
      ],
      "PR.DS-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2297-vi:a24-p1",
+      "ua-law-2657-xii:a19-1",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p3",
@@ -12680,6 +13258,8 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-836-2025:vm-4-5"
      ],
@@ -12689,11 +13269,16 @@
       "ua-cmu-154-2025:td-8",
       "ua-law-2297-vi:a14-p3",
       "ua-law-2297-vi:a24-p1",
+      "ua-law-2657-xii:a19-1",
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-836-2025:vm-4-4-13-14"
+     ],
+     "PR.DS-10": [
+      "ua-moj-1000-2015:r3-p2"
      ],
      "PR.DS-11": [
       "ua-cmu-154-2025:td-a2-2",
@@ -12701,10 +13286,16 @@
       "ua-law-851-iv:a13-p3"
      ],
      "PR.IR-01": [
+      "ua-cmu-205-2025:p33",
       "ua-ssscip-836-2025:vm-4-4-13-14"
      ],
+     "PR.IR-02": [
+      "ua-cmu-205-2025:p33",
+      "ua-moj-1000-2015:r8"
+     ],
      "PR.IR-03": [
-      "ua-cmu-154-2025:td-a2-4"
+      "ua-cmu-154-2025:td-a2-4",
+      "ua-cmu-205-2025:p33"
      ],
      "PR.PS-02": [
       "ua-law-2163-viii:a4-p4",
@@ -12726,13 +13317,20 @@
      "RC.RP-02": [
       "ua-cmu-154-2025:td-16"
      ],
+     "RS.AN-03": [
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3"
+     ],
      "RS.AN-06": [
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
      "RS.CO-02": [
       "ua-cmu-154-2025:td-26-5",
       "ua-law-2075-ix:a8-p1-9",
-      "ua-law-80-94-vr:a7-p2"
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16"
      ],
      "RS.CO-03": [
       "ua-cmu-154-2025:td-26-5",
@@ -12750,11 +13348,13 @@
   "acts": [
    "intl-coe-ets-108",
    "intl-eu-ua-association-agreement",
+   "ua-law-2155-viii",
    "ua-law-2163-viii",
    "ua-law-2297-vi",
    "ua-law-2657-xii",
    "ua-law-80-94-vr",
    "ua-law-851-iv",
+   "ua-ndtzi-3.6-004-21",
    "ua-ombudsman-1-02-14-2014"
   ],
   "frameworks": {
@@ -12770,6 +13370,9 @@
      "6.1.2": [
       "ua-ombudsman-1-02-14-2014:tp-3-18"
      ],
+     "6.1.3": [
+      "ua-ndtzi-3.6-004-21:r5"
+     ],
      "7.4": [
       "ua-law-80-94-vr:a5-p2"
      ],
@@ -12786,7 +13389,8 @@
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "A.5.14": [
       "ua-law-2297-vi:a14-p3",
@@ -12797,12 +13401,18 @@
       "ua-law-80-94-vr:a7-p1",
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
-      "ua-law-851-iv:a9"
+      "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2"
      ],
      "A.5.15": [
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-5"
+     ],
+     "A.5.17": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12"
      ],
      "A.5.18": [
       "ua-law-80-94-vr:a4-p1",
@@ -12824,12 +13434,18 @@
       "ua-law-80-94-vr:a7-p1"
      ],
      "A.5.24": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
      "A.5.26": [
-      "ua-law-80-94-vr:a7-p2"
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3"
      ],
      "A.5.30": [
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
@@ -12843,10 +13459,14 @@
       "ua-law-851-iv:a6"
      ],
      "A.5.33": [
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
@@ -12918,6 +13538,12 @@
       "ua-ombudsman-1-02-14-2014:tp-2-16",
       "ua-ombudsman-1-02-14-2014:tp-3-13"
      ],
+     "A.7.2": [
+      "ua-moj-1000-2015:r8"
+     ],
+     "A.7.5": [
+      "ua-moj-1000-2015:r8"
+     ],
      "A.8.10": [
       "ua-law-2297-vi:a15",
       "ua-law-2297-vi:a6-p8",
@@ -12932,9 +13558,13 @@
       "ua-ombudsman-1-02-14-2014:tp-3-11"
      ],
      "A.8.24": [
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
-      "ua-law-851-iv:a7"
+      "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2"
      ],
      "A.8.3": [
       "ua-law-2297-vi:a10-p3",
@@ -12958,6 +13588,9 @@
      "6.1.2": [
       "ua-ombudsman-1-02-14-2014:tp-3-18"
      ],
+     "6.1.3": [
+      "ua-ndtzi-3.6-004-21:r5"
+     ],
      "7.4": [
       "ua-law-80-94-vr:a5-p2"
      ],
@@ -12974,7 +13607,8 @@
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "A.5.14": [
       "ua-law-2297-vi:a14-p3",
@@ -12985,12 +13619,18 @@
       "ua-law-80-94-vr:a7-p1",
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
-      "ua-law-851-iv:a9"
+      "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2"
      ],
      "A.5.15": [
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-5"
+     ],
+     "A.5.17": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12"
      ],
      "A.5.18": [
       "ua-law-80-94-vr:a4-p1",
@@ -13012,12 +13652,18 @@
       "ua-law-80-94-vr:a7-p1"
      ],
      "A.5.24": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
      "A.5.26": [
-      "ua-law-80-94-vr:a7-p2"
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3"
      ],
      "A.5.30": [
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
@@ -13031,10 +13677,14 @@
       "ua-law-851-iv:a6"
      ],
      "A.5.33": [
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
@@ -13106,6 +13756,12 @@
       "ua-ombudsman-1-02-14-2014:tp-2-16",
       "ua-ombudsman-1-02-14-2014:tp-3-13"
      ],
+     "A.7.2": [
+      "ua-moj-1000-2015:r8"
+     ],
+     "A.7.5": [
+      "ua-moj-1000-2015:r8"
+     ],
      "A.8.10": [
       "ua-law-2297-vi:a15",
       "ua-law-2297-vi:a6-p8",
@@ -13120,9 +13776,13 @@
       "ua-ombudsman-1-02-14-2014:tp-3-11"
      ],
      "A.8.24": [
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
-      "ua-law-851-iv:a7"
+      "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2"
      ],
      "A.8.3": [
       "ua-law-2297-vi:a10-p3",
@@ -13138,6 +13798,9 @@
    },
    "csf-2.0": {
     "required": {
+     "DE.CM-02": [
+      "ua-moj-1000-2015:r8"
+     ],
      "GV.OC-02": [
       "ua-law-80-94-vr:a5-p2"
      ],
@@ -13179,6 +13842,7 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -13226,7 +13890,8 @@
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "ID.AM-07": [
       "ua-ombudsman-1-02-14-2014:tp-2-1"
@@ -13249,6 +13914,11 @@
      "ID.RA-03": [
       "ua-ombudsman-1-02-14-2014:tp-3-18"
      ],
+     "PR.AA-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19"
+     ],
      "PR.AA-03": [
       "ua-ombudsman-1-02-14-2014:tp-3-14"
      ],
@@ -13258,16 +13928,23 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
       "ua-ombudsman-1-02-14-2014:tp-3-9"
+     ],
+     "PR.AA-06": [
+      "ua-moj-1000-2015:r8"
      ],
      "PR.AT-01": [
       "ua-law-80-94-vr:a6",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
      ],
      "PR.DS-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a13-p1",
@@ -13276,6 +13953,8 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-13"
      ],
      "PR.DS-02": [
@@ -13284,26 +13963,43 @@
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
-      "ua-law-851-iv:a9"
+      "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2"
+     ],
+     "PR.DS-10": [
+      "ua-moj-1000-2015:r3-p2"
      ],
      "PR.DS-11": [
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3"
      ],
+     "PR.IR-02": [
+      "ua-moj-1000-2015:r8"
+     ],
      "PR.PS-04": [
       "ua-ombudsman-1-02-14-2014:tp-3-11"
+     ],
+     "RS.AN-03": [
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3"
      ],
      "RS.AN-06": [
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
      "RS.CO-02": [
-      "ua-law-80-94-vr:a7-p2"
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16"
      ],
      "RS.CO-03": [
       "ua-law-2163-viii:a11"
      ]
     },
     "with_recommended": {
+     "DE.CM-02": [
+      "ua-moj-1000-2015:r8"
+     ],
      "GV.OC-02": [
       "ua-law-80-94-vr:a5-p2"
      ],
@@ -13345,6 +14041,7 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -13392,7 +14089,8 @@
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "ID.AM-07": [
       "ua-ombudsman-1-02-14-2014:tp-2-1"
@@ -13415,6 +14113,11 @@
      "ID.RA-03": [
       "ua-ombudsman-1-02-14-2014:tp-3-18"
      ],
+     "PR.AA-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19"
+     ],
      "PR.AA-03": [
       "ua-ombudsman-1-02-14-2014:tp-3-14"
      ],
@@ -13424,16 +14127,23 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
       "ua-ombudsman-1-02-14-2014:tp-3-9"
+     ],
+     "PR.AA-06": [
+      "ua-moj-1000-2015:r8"
      ],
      "PR.AT-01": [
       "ua-law-80-94-vr:a6",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
      ],
      "PR.DS-01": [
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a13-p1",
@@ -13442,6 +14152,8 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
       "ua-ombudsman-1-02-14-2014:tp-3-13"
      ],
      "PR.DS-02": [
@@ -13450,20 +14162,34 @@
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
-      "ua-law-851-iv:a9"
+      "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2"
+     ],
+     "PR.DS-10": [
+      "ua-moj-1000-2015:r3-p2"
      ],
      "PR.DS-11": [
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3"
      ],
+     "PR.IR-02": [
+      "ua-moj-1000-2015:r8"
+     ],
      "PR.PS-04": [
       "ua-ombudsman-1-02-14-2014:tp-3-11"
+     ],
+     "RS.AN-03": [
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3"
      ],
      "RS.AN-06": [
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
      "RS.CO-02": [
-      "ua-law-80-94-vr:a7-p2"
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16"
      ],
      "RS.CO-03": [
       "ua-law-2163-viii:a11"
@@ -13473,92 +14199,137 @@
   }
  },
  "payment-institution": {
-  "sectors": "nonbank-fi,personal-data",
+  "sectors": "payment-providers,personal-data",
   "acts": [
    "intl-coe-ets-108",
    "intl-eu-ua-association-agreement",
    "ua-law-1591-ix",
    "ua-law-2121-iii",
+   "ua-law-2155-viii",
    "ua-law-2163-viii",
    "ua-law-2297-vi",
    "ua-law-2657-xii",
    "ua-law-679-xiv",
    "ua-law-80-94-vr",
    "ua-law-851-iv",
-   "ua-nbu-143-2025",
+   "ua-nbu-123-2024",
+   "ua-nbu-43-2021",
    "ua-nbu-58-2023",
    "ua-nbu-67-2024",
    "ua-nbu-69-2025",
    "ua-nbu-70-2026",
    "ua-nbu-80-2025",
+   "ua-ndtzi-3.6-004-21",
    "ua-ombudsman-1-02-14-2014"
   ],
   "frameworks": {
    "iso27001-2022": {
     "required": {
      "10.2": [
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-123-2024:p76",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
-     "4.3": [
-      "ua-nbu-143-2025:p5"
-     ],
      "5.1": [
       "ua-law-80-94-vr:a9-p1",
-      "ua-nbu-143-2025:p11-1"
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p24"
+     ],
+     "5.2": [
+      "ua-nbu-43-2021:el-001"
      ],
      "5.3": [
-      "ua-nbu-143-2025:p11-2"
+      "ua-nbu-123-2024:p152",
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-005"
      ],
      "6.1.1": [
       "ua-law-1591-ix:a15",
-      "ua-law-1591-ix:a82"
+      "ua-law-1591-ix:a82",
+      "ua-nbu-123-2024:p190"
      ],
      "6.1.2": [
-      "ua-nbu-143-2025:p6-2",
+      "ua-nbu-123-2024:p132",
+      "ua-nbu-123-2024:p139",
+      "ua-nbu-123-2024:p182",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p213",
+      "ua-nbu-43-2021:el-002",
       "ua-ombudsman-1-02-14-2014:tp-3-18"
      ],
      "6.1.3": [
       "ua-law-1591-ix:a66-1",
-      "ua-nbu-143-2025:p11-4",
-      "ua-nbu-143-2025:p35",
-      "ua-nbu-143-2025:p6-2",
-      "ua-nbu-143-2025:p8"
+      "ua-nbu-123-2024:p132",
+      "ua-nbu-43-2021:el-002",
+      "ua-ndtzi-3.6-004-21:r5"
+     ],
+     "6.2": [
+      "ua-nbu-123-2024:p194"
+     ],
+     "7.1": [
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-123-2024:p8"
      ],
      "7.2": [
-      "ua-nbu-143-2025:p11-5"
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-43-2021:el-003"
+     ],
+     "7.3": [
+      "ua-nbu-123-2024:p150",
+      "ua-nbu-123-2024:p58"
      ],
      "7.4": [
       "ua-law-80-94-vr:a5-p2",
-      "ua-nbu-143-2025:p14"
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-70-2026:r72-p172-1"
      ],
      "7.5": [
+      "ua-nbu-123-2024:p139",
       "ua-nbu-58-2023:p10"
      ],
      "8.1": [
-      "ua-nbu-143-2025:p6-1"
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-43-2021:el-056"
      ],
      "8.2": [
-      "ua-nbu-143-2025:p34"
+      "ua-nbu-123-2024:p197"
      ],
      "9.1": [
-      "ua-nbu-143-2025:p13-5",
-      "ua-nbu-58-2023:p49"
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p76",
+      "ua-nbu-58-2023:p49",
+      "ua-nbu-70-2026:r72-p172-1"
      ],
      "9.2": [
-      "ua-law-1591-ix:a19"
+      "ua-law-1591-ix:a19",
+      "ua-nbu-123-2024:p114"
+     ],
+     "9.3": [
+      "ua-nbu-123-2024:p16"
      ],
      "A.5.1": [
       "ua-law-1591-ix:a66-1",
       "ua-law-1591-ix:a71",
       "ua-law-80-94-vr:a8-p1",
-      "ua-nbu-143-2025:p11-3",
-      "ua-nbu-143-2025:p14",
-      "ua-nbu-143-2025:p15",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p58",
+      "ua-nbu-43-2021:el-004",
+      "ua-nbu-70-2026:r72-p144",
       "ua-nbu-80-2025:p80"
      ],
      "A.5.10": [
-      "ua-law-80-94-vr:a6"
+      "ua-law-80-94-vr:a6",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-43-2021:el-008"
      ],
      "A.5.11": [
       "ua-ombudsman-1-02-14-2014:tp-3-9"
@@ -13567,7 +14338,10 @@
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p79",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "A.5.14": [
       "ua-law-1591-ix:a40-3",
@@ -13585,6 +14359,12 @@
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-123-2024:p199-4",
+      "ua-nbu-43-2021:el-010",
+      "ua-nbu-43-2021:el-058",
+      "ua-nbu-43-2021:el-065",
       "ua-nbu-58-2023:p17-3",
       "ua-nbu-58-2023:p22",
       "ua-nbu-58-2023:p58",
@@ -13602,16 +14382,19 @@
       "ua-law-1591-ix:a53-2",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
-      "ua-nbu-143-2025:p16",
-      "ua-nbu-143-2025:p17-2",
-      "ua-nbu-143-2025:p18",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p129",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p199-1",
+      "ua-nbu-123-2024:p74-2",
+      "ua-nbu-123-2024:p79",
+      "ua-nbu-43-2021:el-011",
       "ua-nbu-80-2025:p16",
       "ua-nbu-80-2025:p47",
       "ua-ombudsman-1-02-14-2014:tp-3-5"
      ],
      "A.5.16": [
-      "ua-nbu-143-2025:p19",
-      "ua-nbu-143-2025:p21",
+      "ua-nbu-43-2021:el-012",
       "ua-nbu-58-2023:p64"
      ],
      "A.5.17": [
@@ -13620,9 +14403,11 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
-      "ua-nbu-143-2025:p22-1",
-      "ua-nbu-143-2025:p23",
-      "ua-nbu-143-2025:p24",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-nbu-123-2024:p199-8",
+      "ua-nbu-43-2021:el-012",
+      "ua-nbu-43-2021:el-013",
       "ua-nbu-58-2023:p17",
       "ua-nbu-58-2023:p25",
       "ua-nbu-58-2023:p58",
@@ -13637,8 +14422,9 @@
       "ua-law-1591-ix:a83",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
-      "ua-nbu-143-2025:p17-1",
-      "ua-nbu-143-2025:p21",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p74-2",
+      "ua-nbu-43-2021:el-014",
       "ua-nbu-80-2025:p16",
       "ua-nbu-80-2025:p29-18",
       "ua-nbu-80-2025:p47",
@@ -13651,22 +14437,26 @@
       "ua-law-1591-ix:a24",
       "ua-law-1591-ix:a25",
       "ua-law-1591-ix:a26",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-143-2025:p9-2",
-      "ua-nbu-70-2026:r73-p235",
-      "ua-nbu-70-2026:r73-p235-2",
-      "ua-nbu-70-2026:r73-p274",
-      "ua-nbu-70-2026:r73-p7",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-70-2026:r72-p114-1",
+      "ua-nbu-70-2026:r72-p185",
+      "ua-nbu-70-2026:r72-p189-1",
+      "ua-nbu-70-2026:r72-p189-14",
+      "ua-nbu-70-2026:r72-p189-16",
+      "ua-nbu-70-2026:r72-p189-5",
+      "ua-nbu-70-2026:r72-p189-6",
+      "ua-nbu-70-2026:r72-p45",
       "ua-nbu-80-2025:p8"
      ],
      "A.5.2": [
       "ua-law-2297-vi:a24-p2",
       "ua-law-2297-vi:a24-p3",
       "ua-law-2297-vi:a24-p4",
-      "ua-nbu-143-2025:p11-2",
-      "ua-nbu-143-2025:p13-1",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-43-2021:el-005",
       "ua-nbu-67-2024:el-001",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-70-2026:r72-p45",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ombudsman-1-02-14-2014:tp-3-22"
      ],
@@ -13677,37 +14467,57 @@
       "ua-law-2297-vi:a4-p4",
       "ua-law-80-94-vr:a5-p1",
       "ua-law-80-94-vr:a7-p1",
-      "ua-nbu-143-2025:p43-1",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-70-2026:r73-p235-2",
-      "ua-nbu-70-2026:r73-p275-1"
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-43-2021:el-015",
+      "ua-nbu-70-2026:r72-p189-1",
+      "ua-nbu-70-2026:r72-p189-6"
+     ],
+     "A.5.21": [
+      "ua-nbu-43-2021:el-016",
+      "ua-nbu-70-2026:r72-p185"
      ],
      "A.5.22": [
       "ua-law-1591-ix:a24",
       "ua-law-1591-ix:a25",
       "ua-law-1591-ix:a26",
-      "ua-nbu-143-2025:p43-2",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-70-2026:r72-p189-16",
+      "ua-nbu-70-2026:r72-p212",
       "ua-nbu-80-2025:p8"
+     ],
+     "A.5.23": [
+      "ua-nbu-123-2024:p199-8",
+      "ua-nbu-70-2026:r72-p185"
      ],
      "A.5.24": [
       "ua-law-1591-ix:a30",
       "ua-law-1591-ix:a66-1-3",
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
-      "ua-nbu-143-2025:p13-4",
-      "ua-nbu-143-2025:p39",
-      "ua-nbu-143-2025:p40",
-      "ua-nbu-143-2025:p41",
-      "ua-nbu-143-2025:p42",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p200",
+      "ua-nbu-123-2024:p203",
+      "ua-nbu-123-2024:p225",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-006",
+      "ua-nbu-43-2021:el-017",
+      "ua-nbu-43-2021:el-028",
       "ua-nbu-58-2023:p95",
       "ua-nbu-80-2025:p71",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
      "A.5.25": [
-      "ua-nbu-143-2025:p39"
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p200",
+      "ua-nbu-43-2021:el-018"
      ],
      "A.5.26": [
       "ua-law-1591-ix:a38-19",
@@ -13715,27 +14525,49 @@
       "ua-law-1591-ix:a66-1-3",
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
-      "ua-nbu-143-2025:p39",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p203",
+      "ua-nbu-123-2024:p225",
+      "ua-nbu-43-2021:el-006",
+      "ua-nbu-43-2021:el-019",
       "ua-nbu-58-2023:p95",
       "ua-nbu-80-2025:p29-16",
       "ua-nbu-80-2025:p71"
      ],
      "A.5.27": [
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p41"
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p225"
      ],
      "A.5.29": [
-      "ua-nbu-143-2025:p13-5",
-      "ua-nbu-143-2025:p40",
+      "ua-nbu-43-2021:el-005",
       "ua-nbu-67-2024:el-002",
       "ua-nbu-67-2024:el-003",
       "ua-nbu-67-2024:el-009"
      ],
+     "A.5.3": [
+      "ua-nbu-123-2024:p129",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-123-2024:p8"
+     ],
      "A.5.30": [
       "ua-law-1591-ix:a53-1",
+      "ua-nbu-123-2024:p198-1",
+      "ua-nbu-123-2024:p211",
+      "ua-nbu-123-2024:p213",
+      "ua-nbu-123-2024:p73",
+      "ua-nbu-43-2021:el-021",
       "ua-nbu-58-2023:p84",
-      "ua-nbu-70-2026:r73-p7",
+      "ua-nbu-70-2026:r72-p212",
       "ua-nbu-80-2025:p29-1",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
@@ -13751,17 +14583,29 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
-      "ua-nbu-143-2025:p10",
-      "ua-nbu-70-2026:r73-p235-2",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-002",
+      "ua-nbu-43-2021:el-010",
+      "ua-nbu-43-2021:el-022",
       "ua-nbu-80-2025:p32"
+     ],
+     "A.5.32": [
+      "ua-nbu-43-2021:el-008"
      ],
      "A.5.33": [
       "ua-law-1591-ix:a27",
       "ua-law-1591-ix:a38-19",
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-123-2024:p79",
       "ua-nbu-80-2025:p64",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
@@ -13800,7 +14644,8 @@
       "ua-law-2297-vi:a8",
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a11-p2-2",
-      "ua-nbu-70-2026:r73-p235-2",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p99",
       "ua-nbu-80-2025:p32",
       "ua-nbu-80-2025:p34-5",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
@@ -13814,15 +14659,21 @@
       "ua-ombudsman-1-02-14-2014:tp-3-1"
      ],
      "A.5.35": [
+      "ua-nbu-123-2024:p114",
       "ua-nbu-58-2023:p10",
       "ua-nbu-58-2023:p11"
      ],
      "A.5.36": [
       "ua-law-1591-ix:a71",
+      "ua-nbu-123-2024:p199-2",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-023",
       "ua-nbu-58-2023:p10"
      ],
      "A.5.37": [
       "ua-law-851-iv:a9",
+      "ua-nbu-43-2021:el-004",
       "ua-nbu-67-2024:el-006",
       "ua-nbu-80-2025:p80"
      ],
@@ -13831,21 +14682,30 @@
       "ua-law-1591-ix:a67-3",
       "ua-law-2163-viii:a11",
       "ua-law-2297-vi:a24-p3",
-      "ua-nbu-143-2025:p46",
+      "ua-nbu-123-2024:p211",
+      "ua-nbu-43-2021:el-006",
       "ua-nbu-67-2024:el-002"
      ],
      "A.5.7": [
+      "ua-nbu-123-2024:p193",
       "ua-nbu-58-2023:p8"
      ],
      "A.5.9": [
-      "ua-nbu-143-2025:p13-3",
+      "ua-nbu-43-2021:el-007",
       "ua-ombudsman-1-02-14-2014:tp-2-1"
      ],
      "A.6.2": [
       "ua-law-1591-ix:a67-4"
      ],
      "A.6.3": [
+      "ua-nbu-123-2024:p150",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-003",
+      "ua-nbu-43-2021:el-008",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
+     ],
+     "A.6.4": [
+      "ua-nbu-123-2024:p193"
      ],
      "A.6.5": [
       "ua-law-2297-vi:a10-p3"
@@ -13854,36 +14714,65 @@
       "ua-law-1591-ix:a67-4",
       "ua-law-2297-vi:a10-p3",
       "ua-law-2297-vi:a10-p5",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-70-2026:r73-p235-2",
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p79",
       "ua-ombudsman-1-02-14-2014:tp-3-7"
      ],
      "A.6.7": [
-      "ua-nbu-143-2025:p20"
+      "ua-nbu-43-2021:el-027"
+     ],
+     "A.6.8": [
+      "ua-nbu-123-2024:p83",
+      "ua-nbu-43-2021:el-028"
+     ],
+     "A.7.1": [
+      "ua-nbu-123-2024:p190",
+      "ua-nbu-43-2021:el-029"
      ],
      "A.7.10": [
       "ua-law-851-iv:a13-p3",
-      "ua-nbu-143-2025:p37",
+      "ua-nbu-123-2024:p199-4",
+      "ua-nbu-43-2021:el-035",
       "ua-ombudsman-1-02-14-2014:tp-2-16",
       "ua-ombudsman-1-02-14-2014:tp-3-13"
      ],
+     "A.7.11": [
+      "ua-nbu-43-2021:el-033"
+     ],
+     "A.7.13": [
+      "ua-nbu-43-2021:el-037"
+     ],
      "A.7.14": [
+      "ua-nbu-123-2024:p199-5",
       "ua-nbu-58-2023:p69"
      ],
      "A.7.2": [
-      "ua-law-1591-ix:a83"
+      "ua-law-1591-ix:a83",
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p190",
+      "ua-nbu-43-2021:el-030"
      ],
-     "A.7.7": [
-      "ua-nbu-143-2025:p25-3"
+     "A.7.3": [
+      "ua-nbu-43-2021:el-031"
+     ],
+     "A.7.4": [
+      "ua-nbu-43-2021:el-032"
+     ],
+     "A.7.5": [
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p190"
+     ],
+     "A.7.8": [
+      "ua-nbu-43-2021:el-034"
      ],
      "A.8.1": [
-      "ua-nbu-143-2025:p25-3",
-      "ua-nbu-143-2025:p25-4"
+      "ua-nbu-43-2021:el-039"
      ],
      "A.8.10": [
       "ua-law-1591-ix:a54",
       "ua-law-2297-vi:a15",
       "ua-law-2297-vi:a6-p8",
+      "ua-nbu-123-2024:p199-5",
       "ua-nbu-58-2023:p69",
       "ua-nbu-80-2025:p34-5",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -13892,18 +14781,20 @@
      "A.8.11": [
       "ua-nbu-58-2023:p58"
      ],
+     "A.8.12": [
+      "ua-nbu-123-2024:p199-7"
+     ],
      "A.8.13": [
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3",
-      "ua-nbu-143-2025:p34"
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-021",
+      "ua-nbu-43-2021:el-047"
      ],
      "A.8.15": [
       "ua-law-1591-ix:a40-6",
       "ua-law-1591-ix:a67-1",
-      "ua-nbu-143-2025:p26",
-      "ua-nbu-143-2025:p28-1",
-      "ua-nbu-143-2025:p28-2",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-43-2021:el-048",
       "ua-nbu-58-2023:p32",
       "ua-nbu-58-2023:p61",
       "ua-nbu-58-2023:p64",
@@ -13915,7 +14806,9 @@
      "A.8.16": [
       "ua-law-1591-ix:a51",
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p13-4",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-43-2021:el-019",
+      "ua-nbu-43-2021:el-049",
       "ua-nbu-58-2023:p46",
       "ua-nbu-58-2023:p8",
       "ua-nbu-80-2025:p29-16"
@@ -13923,28 +14816,41 @@
      "A.8.17": [
       "ua-nbu-58-2023:p73"
      ],
+     "A.8.18": [
+      "ua-nbu-43-2021:el-050"
+     ],
      "A.8.19": [
-      "ua-nbu-143-2025:p13-6",
-      "ua-nbu-143-2025:p33-1"
+      "ua-nbu-43-2021:el-049",
+      "ua-nbu-43-2021:el-051"
      ],
      "A.8.2": [
-      "ua-nbu-143-2025:p17-2",
-      "ua-nbu-143-2025:p22-2",
-      "ua-nbu-143-2025:p25-2"
+      "ua-nbu-43-2021:el-040"
      ],
      "A.8.20": [
-      "ua-nbu-143-2025:p25-4",
-      "ua-nbu-143-2025:p28-3",
-      "ua-nbu-143-2025:p29"
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-43-2021:el-011",
+      "ua-nbu-43-2021:el-036",
+      "ua-nbu-43-2021:el-052"
+     ],
+     "A.8.21": [
+      "ua-nbu-43-2021:el-010"
      ],
      "A.8.22": [
-      "ua-nbu-143-2025:p28-4",
-      "ua-nbu-143-2025:p30-1"
+      "ua-nbu-43-2021:el-054"
      ],
      "A.8.24": [
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nbu-43-2021:el-021",
+      "ua-nbu-43-2021:el-022",
+      "ua-nbu-43-2021:el-055",
+      "ua-nbu-43-2021:el-064",
+      "ua-nbu-43-2021:el-065",
       "ua-nbu-58-2023:p14",
       "ua-nbu-58-2023:p58",
       "ua-nbu-58-2023:p60",
@@ -13952,11 +14858,15 @@
       "ua-nbu-80-2025:p34-1"
      ],
      "A.8.25": [
-      "ua-nbu-143-2025:p6-1"
+      "ua-nbu-123-2024:p74-3",
+      "ua-nbu-43-2021:el-056"
      ],
      "A.8.26": [
       "ua-law-1591-ix:a38-11",
       "ua-law-1591-ix:a66-1",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-43-2021:el-057",
+      "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p22",
       "ua-nbu-58-2023:p32",
       "ua-nbu-58-2023:p71",
@@ -13967,7 +14877,15 @@
       "ua-nbu-80-2025:p29-12",
       "ua-nbu-80-2025:p29-8"
      ],
+     "A.8.27": [
+      "ua-nbu-43-2021:el-058"
+     ],
+     "A.8.28": [
+      "ua-nbu-43-2021:el-059"
+     ],
      "A.8.29": [
+      "ua-nbu-43-2021:el-060",
+      "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p72-1"
      ],
      "A.8.3": [
@@ -13975,21 +14893,21 @@
       "ua-law-2297-vi:a10-p3",
       "ua-law-2297-vi:a10-p5",
       "ua-law-2297-vi:a24-p1",
-      "ua-nbu-143-2025:p16",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-123-2024:p199-1",
+      "ua-nbu-43-2021:el-013",
+      "ua-nbu-43-2021:el-041",
       "ua-nbu-58-2023:p8",
       "ua-nbu-58-2023:p98",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14"
      ],
-     "A.8.30": [
-      "ua-nbu-143-2025:p33-2"
-     ],
      "A.8.31": [
       "ua-nbu-80-2025:p42"
      ],
      "A.8.32": [
-      "ua-nbu-143-2025:p13-7",
+      "ua-nbu-123-2024:p198-3",
+      "ua-nbu-123-2024:p74-3",
+      "ua-nbu-43-2021:el-061",
       "ua-nbu-80-2025:p37",
       "ua-nbu-80-2025:p41"
      ],
@@ -14001,12 +14919,8 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
-      "ua-nbu-143-2025:p19",
-      "ua-nbu-143-2025:p20",
-      "ua-nbu-143-2025:p21",
-      "ua-nbu-143-2025:p22-1",
-      "ua-nbu-143-2025:p25-1",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-43-2021:el-027",
+      "ua-nbu-43-2021:el-042",
       "ua-nbu-58-2023:p14",
       "ua-nbu-58-2023:p17",
       "ua-nbu-58-2023:p17-3",
@@ -14033,85 +14947,125 @@
       "ua-nbu-80-2025:p29-1"
      ],
      "A.8.7": [
-      "ua-nbu-143-2025:p30-2",
-      "ua-nbu-143-2025:p37"
+      "ua-nbu-123-2024:p199-3",
+      "ua-nbu-43-2021:el-043"
      ],
      "A.8.8": [
-      "ua-nbu-143-2025:p31",
-      "ua-nbu-143-2025:p33-1",
-      "ua-nbu-143-2025:p33-2",
-      "ua-nbu-143-2025:p34",
-      "ua-nbu-143-2025:p35"
+      "ua-nbu-43-2021:el-044"
      ],
      "A.8.9": [
-      "ua-nbu-143-2025:p13-6",
-      "ua-nbu-143-2025:p25-2"
+      "ua-nbu-123-2024:p199-2",
+      "ua-nbu-43-2021:el-039",
+      "ua-nbu-43-2021:el-045",
+      "ua-nbu-43-2021:el-050"
      ]
     },
     "with_recommended": {
      "10.2": [
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-123-2024:p76",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
-     "4.3": [
-      "ua-nbu-143-2025:p5"
-     ],
      "5.1": [
       "ua-law-80-94-vr:a9-p1",
-      "ua-nbu-143-2025:p11-1"
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p24"
+     ],
+     "5.2": [
+      "ua-nbu-43-2021:el-001"
      ],
      "5.3": [
-      "ua-nbu-143-2025:p11-2"
+      "ua-nbu-123-2024:p152",
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-005"
      ],
      "6.1.1": [
       "ua-law-1591-ix:a15",
-      "ua-law-1591-ix:a82"
+      "ua-law-1591-ix:a82",
+      "ua-nbu-123-2024:p190"
      ],
      "6.1.2": [
-      "ua-nbu-143-2025:p6-2",
+      "ua-nbu-123-2024:p132",
+      "ua-nbu-123-2024:p139",
+      "ua-nbu-123-2024:p182",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p213",
+      "ua-nbu-43-2021:el-002",
       "ua-ombudsman-1-02-14-2014:tp-3-18"
      ],
      "6.1.3": [
       "ua-law-1591-ix:a66-1",
-      "ua-nbu-143-2025:p11-4",
-      "ua-nbu-143-2025:p35",
-      "ua-nbu-143-2025:p6-2",
-      "ua-nbu-143-2025:p8"
+      "ua-nbu-123-2024:p132",
+      "ua-nbu-43-2021:el-002",
+      "ua-ndtzi-3.6-004-21:r5"
+     ],
+     "6.2": [
+      "ua-nbu-123-2024:p194"
+     ],
+     "7.1": [
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-123-2024:p8"
      ],
      "7.2": [
-      "ua-nbu-143-2025:p11-5"
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-43-2021:el-003"
+     ],
+     "7.3": [
+      "ua-nbu-123-2024:p150",
+      "ua-nbu-123-2024:p58"
      ],
      "7.4": [
       "ua-law-80-94-vr:a5-p2",
-      "ua-nbu-143-2025:p14"
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-70-2026:r72-p172-1"
      ],
      "7.5": [
+      "ua-nbu-123-2024:p139",
       "ua-nbu-58-2023:p10"
      ],
      "8.1": [
-      "ua-nbu-143-2025:p6-1"
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-43-2021:el-056"
      ],
      "8.2": [
-      "ua-nbu-143-2025:p34"
+      "ua-nbu-123-2024:p197"
      ],
      "9.1": [
-      "ua-nbu-143-2025:p13-5",
-      "ua-nbu-58-2023:p49"
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p76",
+      "ua-nbu-58-2023:p49",
+      "ua-nbu-70-2026:r72-p172-1"
      ],
      "9.2": [
-      "ua-law-1591-ix:a19"
+      "ua-law-1591-ix:a19",
+      "ua-nbu-123-2024:p114"
+     ],
+     "9.3": [
+      "ua-nbu-123-2024:p16"
      ],
      "A.5.1": [
       "ua-law-1591-ix:a66-1",
       "ua-law-1591-ix:a71",
       "ua-law-80-94-vr:a8-p1",
-      "ua-nbu-143-2025:p11-3",
-      "ua-nbu-143-2025:p14",
-      "ua-nbu-143-2025:p15",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p58",
+      "ua-nbu-43-2021:el-004",
+      "ua-nbu-70-2026:r72-p144",
       "ua-nbu-80-2025:p80"
      ],
      "A.5.10": [
-      "ua-law-80-94-vr:a6"
+      "ua-law-80-94-vr:a6",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-43-2021:el-008"
      ],
      "A.5.11": [
       "ua-ombudsman-1-02-14-2014:tp-3-9"
@@ -14120,7 +15074,10 @@
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p79",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "A.5.14": [
       "ua-law-1591-ix:a40-3",
@@ -14138,6 +15095,12 @@
       "ua-law-851-iv:a11",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-123-2024:p199-4",
+      "ua-nbu-43-2021:el-010",
+      "ua-nbu-43-2021:el-058",
+      "ua-nbu-43-2021:el-065",
       "ua-nbu-58-2023:p17-3",
       "ua-nbu-58-2023:p22",
       "ua-nbu-58-2023:p58",
@@ -14155,16 +15118,19 @@
       "ua-law-1591-ix:a53-2",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
-      "ua-nbu-143-2025:p16",
-      "ua-nbu-143-2025:p17-2",
-      "ua-nbu-143-2025:p18",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p129",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p199-1",
+      "ua-nbu-123-2024:p74-2",
+      "ua-nbu-123-2024:p79",
+      "ua-nbu-43-2021:el-011",
       "ua-nbu-80-2025:p16",
       "ua-nbu-80-2025:p47",
       "ua-ombudsman-1-02-14-2014:tp-3-5"
      ],
      "A.5.16": [
-      "ua-nbu-143-2025:p19",
-      "ua-nbu-143-2025:p21",
+      "ua-nbu-43-2021:el-012",
       "ua-nbu-58-2023:p64"
      ],
      "A.5.17": [
@@ -14173,9 +15139,11 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
-      "ua-nbu-143-2025:p22-1",
-      "ua-nbu-143-2025:p23",
-      "ua-nbu-143-2025:p24",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-nbu-123-2024:p199-8",
+      "ua-nbu-43-2021:el-012",
+      "ua-nbu-43-2021:el-013",
       "ua-nbu-58-2023:p17",
       "ua-nbu-58-2023:p25",
       "ua-nbu-58-2023:p58",
@@ -14190,8 +15158,9 @@
       "ua-law-1591-ix:a83",
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
-      "ua-nbu-143-2025:p17-1",
-      "ua-nbu-143-2025:p21",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p74-2",
+      "ua-nbu-43-2021:el-014",
       "ua-nbu-80-2025:p16",
       "ua-nbu-80-2025:p29-18",
       "ua-nbu-80-2025:p47",
@@ -14204,22 +15173,26 @@
       "ua-law-1591-ix:a24",
       "ua-law-1591-ix:a25",
       "ua-law-1591-ix:a26",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-143-2025:p9-2",
-      "ua-nbu-70-2026:r73-p235",
-      "ua-nbu-70-2026:r73-p235-2",
-      "ua-nbu-70-2026:r73-p274",
-      "ua-nbu-70-2026:r73-p7",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-70-2026:r72-p114-1",
+      "ua-nbu-70-2026:r72-p185",
+      "ua-nbu-70-2026:r72-p189-1",
+      "ua-nbu-70-2026:r72-p189-14",
+      "ua-nbu-70-2026:r72-p189-16",
+      "ua-nbu-70-2026:r72-p189-5",
+      "ua-nbu-70-2026:r72-p189-6",
+      "ua-nbu-70-2026:r72-p45",
       "ua-nbu-80-2025:p8"
      ],
      "A.5.2": [
       "ua-law-2297-vi:a24-p2",
       "ua-law-2297-vi:a24-p3",
       "ua-law-2297-vi:a24-p4",
-      "ua-nbu-143-2025:p11-2",
-      "ua-nbu-143-2025:p13-1",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-43-2021:el-005",
       "ua-nbu-67-2024:el-001",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-70-2026:r72-p45",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ombudsman-1-02-14-2014:tp-3-22"
      ],
@@ -14230,37 +15203,57 @@
       "ua-law-2297-vi:a4-p4",
       "ua-law-80-94-vr:a5-p1",
       "ua-law-80-94-vr:a7-p1",
-      "ua-nbu-143-2025:p43-1",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-70-2026:r73-p235-2",
-      "ua-nbu-70-2026:r73-p275-1"
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-43-2021:el-015",
+      "ua-nbu-70-2026:r72-p189-1",
+      "ua-nbu-70-2026:r72-p189-6"
+     ],
+     "A.5.21": [
+      "ua-nbu-43-2021:el-016",
+      "ua-nbu-70-2026:r72-p185"
      ],
      "A.5.22": [
       "ua-law-1591-ix:a24",
       "ua-law-1591-ix:a25",
       "ua-law-1591-ix:a26",
-      "ua-nbu-143-2025:p43-2",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-70-2026:r72-p189-16",
+      "ua-nbu-70-2026:r72-p212",
       "ua-nbu-80-2025:p8"
+     ],
+     "A.5.23": [
+      "ua-nbu-123-2024:p199-8",
+      "ua-nbu-70-2026:r72-p185"
      ],
      "A.5.24": [
       "ua-law-1591-ix:a30",
       "ua-law-1591-ix:a66-1-3",
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
-      "ua-nbu-143-2025:p13-4",
-      "ua-nbu-143-2025:p39",
-      "ua-nbu-143-2025:p40",
-      "ua-nbu-143-2025:p41",
-      "ua-nbu-143-2025:p42",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p200",
+      "ua-nbu-123-2024:p203",
+      "ua-nbu-123-2024:p225",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-006",
+      "ua-nbu-43-2021:el-017",
+      "ua-nbu-43-2021:el-028",
       "ua-nbu-58-2023:p95",
       "ua-nbu-80-2025:p71",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
      "A.5.25": [
-      "ua-nbu-143-2025:p39"
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p200",
+      "ua-nbu-43-2021:el-018"
      ],
      "A.5.26": [
       "ua-law-1591-ix:a38-19",
@@ -14268,27 +15261,49 @@
       "ua-law-1591-ix:a66-1-3",
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
-      "ua-nbu-143-2025:p39",
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p203",
+      "ua-nbu-123-2024:p225",
+      "ua-nbu-43-2021:el-006",
+      "ua-nbu-43-2021:el-019",
       "ua-nbu-58-2023:p95",
       "ua-nbu-80-2025:p29-16",
       "ua-nbu-80-2025:p71"
      ],
      "A.5.27": [
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p41"
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p225"
      ],
      "A.5.29": [
-      "ua-nbu-143-2025:p13-5",
-      "ua-nbu-143-2025:p40",
+      "ua-nbu-43-2021:el-005",
       "ua-nbu-67-2024:el-002",
       "ua-nbu-67-2024:el-003",
       "ua-nbu-67-2024:el-009"
      ],
+     "A.5.3": [
+      "ua-nbu-123-2024:p129",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-123-2024:p8"
+     ],
      "A.5.30": [
       "ua-law-1591-ix:a53-1",
+      "ua-nbu-123-2024:p198-1",
+      "ua-nbu-123-2024:p211",
+      "ua-nbu-123-2024:p213",
+      "ua-nbu-123-2024:p73",
+      "ua-nbu-43-2021:el-021",
       "ua-nbu-58-2023:p84",
-      "ua-nbu-70-2026:r73-p7",
+      "ua-nbu-70-2026:r72-p212",
       "ua-nbu-80-2025:p29-1",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
@@ -14304,17 +15319,29 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
-      "ua-nbu-143-2025:p10",
-      "ua-nbu-70-2026:r73-p235-2",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-002",
+      "ua-nbu-43-2021:el-010",
+      "ua-nbu-43-2021:el-022",
       "ua-nbu-80-2025:p32"
+     ],
+     "A.5.32": [
+      "ua-nbu-43-2021:el-008"
      ],
      "A.5.33": [
       "ua-law-1591-ix:a27",
       "ua-law-1591-ix:a38-19",
+      "ua-law-2155-viii:a26",
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-123-2024:p79",
       "ua-nbu-80-2025:p64",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
@@ -14353,7 +15380,8 @@
       "ua-law-2297-vi:a8",
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a11-p2-2",
-      "ua-nbu-70-2026:r73-p235-2",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p99",
       "ua-nbu-80-2025:p32",
       "ua-nbu-80-2025:p34-5",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
@@ -14367,15 +15395,21 @@
       "ua-ombudsman-1-02-14-2014:tp-3-1"
      ],
      "A.5.35": [
+      "ua-nbu-123-2024:p114",
       "ua-nbu-58-2023:p10",
       "ua-nbu-58-2023:p11"
      ],
      "A.5.36": [
       "ua-law-1591-ix:a71",
+      "ua-nbu-123-2024:p199-2",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-023",
       "ua-nbu-58-2023:p10"
      ],
      "A.5.37": [
       "ua-law-851-iv:a9",
+      "ua-nbu-43-2021:el-004",
       "ua-nbu-67-2024:el-006",
       "ua-nbu-80-2025:p80"
      ],
@@ -14384,21 +15418,30 @@
       "ua-law-1591-ix:a67-3",
       "ua-law-2163-viii:a11",
       "ua-law-2297-vi:a24-p3",
-      "ua-nbu-143-2025:p46",
+      "ua-nbu-123-2024:p211",
+      "ua-nbu-43-2021:el-006",
       "ua-nbu-67-2024:el-002"
      ],
      "A.5.7": [
+      "ua-nbu-123-2024:p193",
       "ua-nbu-58-2023:p8"
      ],
      "A.5.9": [
-      "ua-nbu-143-2025:p13-3",
+      "ua-nbu-43-2021:el-007",
       "ua-ombudsman-1-02-14-2014:tp-2-1"
      ],
      "A.6.2": [
       "ua-law-1591-ix:a67-4"
      ],
      "A.6.3": [
+      "ua-nbu-123-2024:p150",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-003",
+      "ua-nbu-43-2021:el-008",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
+     ],
+     "A.6.4": [
+      "ua-nbu-123-2024:p193"
      ],
      "A.6.5": [
       "ua-law-2297-vi:a10-p3"
@@ -14407,36 +15450,65 @@
       "ua-law-1591-ix:a67-4",
       "ua-law-2297-vi:a10-p3",
       "ua-law-2297-vi:a10-p5",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-70-2026:r73-p235-2",
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p79",
       "ua-ombudsman-1-02-14-2014:tp-3-7"
      ],
      "A.6.7": [
-      "ua-nbu-143-2025:p20"
+      "ua-nbu-43-2021:el-027"
+     ],
+     "A.6.8": [
+      "ua-nbu-123-2024:p83",
+      "ua-nbu-43-2021:el-028"
+     ],
+     "A.7.1": [
+      "ua-nbu-123-2024:p190",
+      "ua-nbu-43-2021:el-029"
      ],
      "A.7.10": [
       "ua-law-851-iv:a13-p3",
-      "ua-nbu-143-2025:p37",
+      "ua-nbu-123-2024:p199-4",
+      "ua-nbu-43-2021:el-035",
       "ua-ombudsman-1-02-14-2014:tp-2-16",
       "ua-ombudsman-1-02-14-2014:tp-3-13"
      ],
+     "A.7.11": [
+      "ua-nbu-43-2021:el-033"
+     ],
+     "A.7.13": [
+      "ua-nbu-43-2021:el-037"
+     ],
      "A.7.14": [
+      "ua-nbu-123-2024:p199-5",
       "ua-nbu-58-2023:p69"
      ],
      "A.7.2": [
-      "ua-law-1591-ix:a83"
+      "ua-law-1591-ix:a83",
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p190",
+      "ua-nbu-43-2021:el-030"
      ],
-     "A.7.7": [
-      "ua-nbu-143-2025:p25-3"
+     "A.7.3": [
+      "ua-nbu-43-2021:el-031"
+     ],
+     "A.7.4": [
+      "ua-nbu-43-2021:el-032"
+     ],
+     "A.7.5": [
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p190"
+     ],
+     "A.7.8": [
+      "ua-nbu-43-2021:el-034"
      ],
      "A.8.1": [
-      "ua-nbu-143-2025:p25-3",
-      "ua-nbu-143-2025:p25-4"
+      "ua-nbu-43-2021:el-039"
      ],
      "A.8.10": [
       "ua-law-1591-ix:a54",
       "ua-law-2297-vi:a15",
       "ua-law-2297-vi:a6-p8",
+      "ua-nbu-123-2024:p199-5",
       "ua-nbu-58-2023:p69",
       "ua-nbu-80-2025:p34-5",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -14445,18 +15517,20 @@
      "A.8.11": [
       "ua-nbu-58-2023:p58"
      ],
+     "A.8.12": [
+      "ua-nbu-123-2024:p199-7"
+     ],
      "A.8.13": [
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3",
-      "ua-nbu-143-2025:p34"
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-021",
+      "ua-nbu-43-2021:el-047"
      ],
      "A.8.15": [
       "ua-law-1591-ix:a40-6",
       "ua-law-1591-ix:a67-1",
-      "ua-nbu-143-2025:p26",
-      "ua-nbu-143-2025:p28-1",
-      "ua-nbu-143-2025:p28-2",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-43-2021:el-048",
       "ua-nbu-58-2023:p32",
       "ua-nbu-58-2023:p61",
       "ua-nbu-58-2023:p64",
@@ -14468,7 +15542,9 @@
      "A.8.16": [
       "ua-law-1591-ix:a51",
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p13-4",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-43-2021:el-019",
+      "ua-nbu-43-2021:el-049",
       "ua-nbu-58-2023:p46",
       "ua-nbu-58-2023:p8",
       "ua-nbu-80-2025:p29-16"
@@ -14476,28 +15552,41 @@
      "A.8.17": [
       "ua-nbu-58-2023:p73"
      ],
+     "A.8.18": [
+      "ua-nbu-43-2021:el-050"
+     ],
      "A.8.19": [
-      "ua-nbu-143-2025:p13-6",
-      "ua-nbu-143-2025:p33-1"
+      "ua-nbu-43-2021:el-049",
+      "ua-nbu-43-2021:el-051"
      ],
      "A.8.2": [
-      "ua-nbu-143-2025:p17-2",
-      "ua-nbu-143-2025:p22-2",
-      "ua-nbu-143-2025:p25-2"
+      "ua-nbu-43-2021:el-040"
      ],
      "A.8.20": [
-      "ua-nbu-143-2025:p25-4",
-      "ua-nbu-143-2025:p28-3",
-      "ua-nbu-143-2025:p29"
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-43-2021:el-011",
+      "ua-nbu-43-2021:el-036",
+      "ua-nbu-43-2021:el-052"
+     ],
+     "A.8.21": [
+      "ua-nbu-43-2021:el-010"
      ],
      "A.8.22": [
-      "ua-nbu-143-2025:p28-4",
-      "ua-nbu-143-2025:p30-1"
+      "ua-nbu-43-2021:el-054"
      ],
      "A.8.24": [
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-law-2155-viii:a26",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nbu-43-2021:el-021",
+      "ua-nbu-43-2021:el-022",
+      "ua-nbu-43-2021:el-055",
+      "ua-nbu-43-2021:el-064",
+      "ua-nbu-43-2021:el-065",
       "ua-nbu-58-2023:p14",
       "ua-nbu-58-2023:p58",
       "ua-nbu-58-2023:p60",
@@ -14505,11 +15594,15 @@
       "ua-nbu-80-2025:p34-1"
      ],
      "A.8.25": [
-      "ua-nbu-143-2025:p6-1"
+      "ua-nbu-123-2024:p74-3",
+      "ua-nbu-43-2021:el-056"
      ],
      "A.8.26": [
       "ua-law-1591-ix:a38-11",
       "ua-law-1591-ix:a66-1",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-43-2021:el-057",
+      "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p22",
       "ua-nbu-58-2023:p32",
       "ua-nbu-58-2023:p71",
@@ -14520,7 +15613,15 @@
       "ua-nbu-80-2025:p29-12",
       "ua-nbu-80-2025:p29-8"
      ],
+     "A.8.27": [
+      "ua-nbu-43-2021:el-058"
+     ],
+     "A.8.28": [
+      "ua-nbu-43-2021:el-059"
+     ],
      "A.8.29": [
+      "ua-nbu-43-2021:el-060",
+      "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p72-1"
      ],
      "A.8.3": [
@@ -14528,21 +15629,21 @@
       "ua-law-2297-vi:a10-p3",
       "ua-law-2297-vi:a10-p5",
       "ua-law-2297-vi:a24-p1",
-      "ua-nbu-143-2025:p16",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-123-2024:p199-1",
+      "ua-nbu-43-2021:el-013",
+      "ua-nbu-43-2021:el-041",
       "ua-nbu-58-2023:p8",
       "ua-nbu-58-2023:p98",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14"
      ],
-     "A.8.30": [
-      "ua-nbu-143-2025:p33-2"
-     ],
      "A.8.31": [
       "ua-nbu-80-2025:p42"
      ],
      "A.8.32": [
-      "ua-nbu-143-2025:p13-7",
+      "ua-nbu-123-2024:p198-3",
+      "ua-nbu-123-2024:p74-3",
+      "ua-nbu-43-2021:el-061",
       "ua-nbu-80-2025:p37",
       "ua-nbu-80-2025:p41"
      ],
@@ -14554,12 +15655,8 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
-      "ua-nbu-143-2025:p19",
-      "ua-nbu-143-2025:p20",
-      "ua-nbu-143-2025:p21",
-      "ua-nbu-143-2025:p22-1",
-      "ua-nbu-143-2025:p25-1",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-43-2021:el-027",
+      "ua-nbu-43-2021:el-042",
       "ua-nbu-58-2023:p14",
       "ua-nbu-58-2023:p17",
       "ua-nbu-58-2023:p17-3",
@@ -14586,19 +15683,17 @@
       "ua-nbu-80-2025:p29-1"
      ],
      "A.8.7": [
-      "ua-nbu-143-2025:p30-2",
-      "ua-nbu-143-2025:p37"
+      "ua-nbu-123-2024:p199-3",
+      "ua-nbu-43-2021:el-043"
      ],
      "A.8.8": [
-      "ua-nbu-143-2025:p31",
-      "ua-nbu-143-2025:p33-1",
-      "ua-nbu-143-2025:p33-2",
-      "ua-nbu-143-2025:p34",
-      "ua-nbu-143-2025:p35"
+      "ua-nbu-43-2021:el-044"
      ],
      "A.8.9": [
-      "ua-nbu-143-2025:p13-6",
-      "ua-nbu-143-2025:p25-2"
+      "ua-nbu-123-2024:p199-2",
+      "ua-nbu-43-2021:el-039",
+      "ua-nbu-43-2021:el-045",
+      "ua-nbu-43-2021:el-050"
      ]
     }
    },
@@ -14607,7 +15702,10 @@
      "DE.AE-02": [
       "ua-law-1591-ix:a51",
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p13-4",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-43-2021:el-018",
+      "ua-nbu-43-2021:el-019",
+      "ua-nbu-43-2021:el-049",
       "ua-nbu-58-2023:p46",
       "ua-nbu-58-2023:p8",
       "ua-nbu-80-2025:p29-16"
@@ -14615,14 +15713,22 @@
      "DE.AE-07": [
       "ua-nbu-58-2023:p8"
      ],
-     "DE.CM-06": [
-      "ua-nbu-143-2025:p43-2"
+     "DE.AE-08": [
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p200",
+      "ua-nbu-43-2021:el-018"
+     ],
+     "DE.CM-02": [
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-43-2021:el-032",
+      "ua-nbu-43-2021:el-035"
      ],
      "DE.CM-09": [
       "ua-law-1591-ix:a51",
-      "ua-nbu-143-2025:p13-6",
-      "ua-nbu-143-2025:p30-2",
-      "ua-nbu-143-2025:p37",
+      "ua-nbu-123-2024:p199-3",
+      "ua-nbu-43-2021:el-043",
+      "ua-nbu-43-2021:el-045",
+      "ua-nbu-43-2021:el-049",
       "ua-nbu-58-2023:p46",
       "ua-nbu-58-2023:p8",
       "ua-nbu-80-2025:p29-16"
@@ -14675,11 +15781,11 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
-      "ua-nbu-143-2025:p10",
-      "ua-nbu-143-2025:p5",
-      "ua-nbu-70-2026:r73-p235-2",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-002",
       "ua-nbu-80-2025:p32",
       "ua-nbu-80-2025:p34-5",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -14690,52 +15796,97 @@
       "ua-ombudsman-1-02-14-2014:tp-3-1"
      ],
      "GV.OC-04": [
-      "ua-nbu-70-2026:r73-p235",
-      "ua-nbu-70-2026:r73-p7"
+      "ua-nbu-123-2024:p213"
      ],
      "GV.OV-03": [
       "ua-law-1591-ix:a19",
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p199-2",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-123-2024:p76",
       "ua-nbu-58-2023:p10",
       "ua-nbu-58-2023:p11",
-      "ua-nbu-58-2023:p49"
+      "ua-nbu-58-2023:p49",
+      "ua-nbu-70-2026:r72-p172-1"
      ],
      "GV.PO-01": [
       "ua-law-1591-ix:a66-1",
       "ua-law-1591-ix:a71",
       "ua-law-80-94-vr:a8-p1",
       "ua-law-851-iv:a9",
-      "ua-nbu-143-2025:p11-3",
-      "ua-nbu-143-2025:p14",
+      "ua-nbu-123-2024:p139",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p58",
+      "ua-nbu-43-2021:el-001",
+      "ua-nbu-43-2021:el-004",
       "ua-nbu-80-2025:p80",
       "ua-ombudsman-1-02-14-2014:tp-1-2"
      ],
      "GV.PO-02": [
-      "ua-nbu-143-2025:p15",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-43-2021:el-004",
+      "ua-nbu-70-2026:r72-p144",
       "ua-nbu-80-2025:p80"
      ],
+     "GV.RM-01": [
+      "ua-nbu-123-2024:p139",
+      "ua-nbu-123-2024:p194"
+     ],
      "GV.RM-02": [
-      "ua-nbu-143-2025:p8"
+      "ua-nbu-123-2024:p139",
+      "ua-nbu-123-2024:p182",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p196"
      ],
      "GV.RM-03": [
       "ua-law-1591-ix:a15",
       "ua-law-1591-ix:a66-1",
-      "ua-law-1591-ix:a82"
+      "ua-law-1591-ix:a82",
+      "ua-nbu-123-2024:p190"
+     ],
+     "GV.RM-05": [
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p83",
+      "ua-nbu-70-2026:r72-p172-1"
+     ],
+     "GV.RM-06": [
+      "ua-nbu-123-2024:p196"
      ],
      "GV.RR-01": [
       "ua-law-80-94-vr:a9-p1",
-      "ua-nbu-143-2025:p11-1"
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-43-2021:el-005"
      ],
      "GV.RR-02": [
       "ua-law-2297-vi:a24-p2",
       "ua-law-2297-vi:a24-p3",
       "ua-law-2297-vi:a24-p4",
       "ua-law-80-94-vr:a4-p1",
-      "ua-nbu-143-2025:p11-2",
-      "ua-nbu-143-2025:p13-1",
+      "ua-nbu-123-2024:p152",
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-123-2024:p8",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-005",
+      "ua-nbu-43-2021:el-023",
       "ua-nbu-67-2024:el-001",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-70-2026:r72-p45",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ombudsman-1-02-14-2014:tp-3-22"
+     ],
+     "GV.RR-03": [
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-123-2024:p8"
      ],
      "GV.RR-04": [
       "ua-law-1591-ix:a67-4",
@@ -14744,17 +15895,22 @@
       "ua-ombudsman-1-02-14-2014:tp-3-7",
       "ua-ombudsman-1-02-14-2014:tp-3-9"
      ],
+     "GV.SC-01": [
+      "ua-nbu-70-2026:r72-p114-1",
+      "ua-nbu-70-2026:r72-p185",
+      "ua-nbu-70-2026:r72-p45"
+     ],
      "GV.SC-02": [
       "ua-law-80-94-vr:a5-p1",
       "ua-law-80-94-vr:a7-p1",
-      "ua-nbu-70-2026:r73-p274"
+      "ua-nbu-70-2026:r72-p45"
      ],
      "GV.SC-03": [
-      "ua-nbu-70-2026:r73-p235"
+      "ua-nbu-70-2026:r72-p185"
      ],
      "GV.SC-04": [
       "ua-law-1591-ix:a26",
-      "ua-nbu-70-2026:r73-p235"
+      "ua-nbu-70-2026:r72-p189-5"
      ],
      "GV.SC-05": [
       "ua-law-1591-ix:a25",
@@ -14763,48 +15919,55 @@
       "ua-law-2297-vi:a4-p4",
       "ua-law-80-94-vr:a5-p1",
       "ua-law-80-94-vr:a7-p1",
-      "ua-nbu-143-2025:p43-1",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-70-2026:r73-p235-2",
-      "ua-nbu-70-2026:r73-p275-1"
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-43-2021:el-015",
+      "ua-nbu-70-2026:r72-p189-1"
      ],
      "GV.SC-06": [
       "ua-law-1591-ix:a24",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-143-2025:p9-2",
-      "ua-nbu-70-2026:r73-p235-2",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-43-2021:el-016",
+      "ua-nbu-70-2026:r72-p189-14",
+      "ua-nbu-70-2026:r72-p189-6",
       "ua-nbu-80-2025:p8"
      ],
      "GV.SC-07": [
       "ua-law-1591-ix:a24",
       "ua-law-1591-ix:a25",
       "ua-law-1591-ix:a26",
-      "ua-nbu-143-2025:p43-2",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-016",
+      "ua-nbu-70-2026:r72-p185",
+      "ua-nbu-70-2026:r72-p189-1",
+      "ua-nbu-70-2026:r72-p189-14",
+      "ua-nbu-70-2026:r72-p189-16",
+      "ua-nbu-70-2026:r72-p189-5",
+      "ua-nbu-70-2026:r72-p212",
       "ua-nbu-80-2025:p8"
      ],
      "GV.SC-08": [
       "ua-law-80-94-vr:a7-p2",
-      "ua-nbu-143-2025:p42"
+      "ua-nbu-70-2026:r72-p212"
      ],
      "GV.SC-10": [
-      "ua-nbu-70-2026:r73-p274",
-      "ua-nbu-70-2026:r73-p7"
+      "ua-nbu-70-2026:r72-p189-16"
      ],
      "ID.AM-01": [
-      "ua-nbu-143-2025:p13-3"
+      "ua-nbu-43-2021:el-007"
      ],
      "ID.AM-02": [
-      "ua-nbu-143-2025:p13-3"
+      "ua-nbu-43-2021:el-007"
      ],
      "ID.AM-05": [
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-nbu-123-2024:p213",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "ID.AM-07": [
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p79",
       "ua-ombudsman-1-02-14-2014:tp-2-1"
      ],
      "ID.AM-08": [
@@ -14815,59 +15978,86 @@
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
-      "ua-nbu-143-2025:p37",
-      "ua-nbu-143-2025:p6-1",
+      "ua-nbu-123-2024:p199-5",
+      "ua-nbu-43-2021:el-023",
+      "ua-nbu-43-2021:el-037",
+      "ua-nbu-43-2021:el-056",
       "ua-nbu-58-2023:p69",
       "ua-nbu-80-2025:p64",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-16"
      ],
      "ID.IM-01": [
-      "ua-nbu-143-2025:p13-5",
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-123-2024:p76",
       "ua-ombudsman-1-02-14-2014:pk-5-13"
      ],
+     "ID.IM-02": [
+      "ua-nbu-70-2026:r72-p212"
+     ],
      "ID.IM-03": [
-      "ua-law-1591-ix:a66-1-3"
+      "ua-law-1591-ix:a66-1-3",
+      "ua-nbu-123-2024:p186-9"
      ],
      "ID.IM-04": [
       "ua-law-1591-ix:a30",
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p39",
-      "ua-nbu-143-2025:p40",
-      "ua-nbu-143-2025:p41",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p200",
+      "ua-nbu-123-2024:p211",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-017",
+      "ua-nbu-43-2021:el-021",
+      "ua-nbu-43-2021:el-028",
       "ua-nbu-58-2023:p84",
       "ua-nbu-67-2024:el-002",
       "ua-nbu-67-2024:el-003",
       "ua-nbu-67-2024:el-006",
       "ua-nbu-67-2024:el-009",
-      "ua-nbu-70-2026:r73-p7",
+      "ua-nbu-70-2026:r72-p212",
       "ua-nbu-80-2025:p71",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
      "ID.RA-01": [
-      "ua-nbu-143-2025:p34"
+      "ua-nbu-43-2021:el-044",
+      "ua-nbu-43-2021:el-055",
+      "ua-nbu-43-2021:el-060",
+      "ua-nbu-43-2021:el-064"
      ],
      "ID.RA-03": [
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-43-2021:el-002",
       "ua-ombudsman-1-02-14-2014:tp-3-18"
      ],
+     "ID.RA-04": [
+      "ua-nbu-123-2024:p213",
+      "ua-nbu-43-2021:el-002"
+     ],
      "ID.RA-05": [
-      "ua-nbu-143-2025:p34",
-      "ua-nbu-143-2025:p6-2"
+      "ua-nbu-123-2024:p132",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p197",
+      "ua-nbu-43-2021:el-002",
+      "ua-nbu-43-2021:el-057"
      ],
      "ID.RA-06": [
       "ua-law-1591-ix:a66-1",
-      "ua-nbu-143-2025:p11-4",
-      "ua-nbu-143-2025:p35",
-      "ua-nbu-143-2025:p6-2",
-      "ua-nbu-143-2025:p8"
+      "ua-nbu-123-2024:p132"
      ],
      "ID.RA-07": [
-      "ua-nbu-143-2025:p13-7",
+      "ua-nbu-123-2024:p198-3",
+      "ua-nbu-123-2024:p74-3",
+      "ua-nbu-43-2021:el-051",
+      "ua-nbu-43-2021:el-061",
       "ua-nbu-80-2025:p37",
       "ua-nbu-80-2025:p41"
      ],
      "ID.RA-10": [
-      "ua-nbu-70-2026:r73-p235-2"
+      "ua-nbu-70-2026:r72-p189-6"
      ],
      "PR.AA-01": [
       "ua-law-1591-ix:a38-16",
@@ -14875,10 +16065,17 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
-      "ua-nbu-143-2025:p19",
-      "ua-nbu-143-2025:p21",
-      "ua-nbu-143-2025:p25-2",
-      "ua-nbu-143-2025:p25-4",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-nbu-123-2024:p199-8",
+      "ua-nbu-43-2021:el-012",
+      "ua-nbu-43-2021:el-013",
+      "ua-nbu-43-2021:el-014",
+      "ua-nbu-43-2021:el-022",
+      "ua-nbu-43-2021:el-040",
+      "ua-nbu-43-2021:el-042",
+      "ua-nbu-43-2021:el-065",
       "ua-nbu-58-2023:p17",
       "ua-nbu-58-2023:p25",
       "ua-nbu-58-2023:p58",
@@ -14898,15 +16095,9 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
-      "ua-nbu-143-2025:p19",
-      "ua-nbu-143-2025:p20",
-      "ua-nbu-143-2025:p21",
-      "ua-nbu-143-2025:p22-1",
-      "ua-nbu-143-2025:p23",
-      "ua-nbu-143-2025:p24",
-      "ua-nbu-143-2025:p25-1",
-      "ua-nbu-143-2025:p25-4",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-43-2021:el-012",
+      "ua-nbu-43-2021:el-027",
+      "ua-nbu-43-2021:el-042",
       "ua-nbu-58-2023:p14",
       "ua-nbu-58-2023:p17",
       "ua-nbu-58-2023:p17-3",
@@ -14941,13 +16132,17 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
-      "ua-nbu-143-2025:p16",
-      "ua-nbu-143-2025:p17-1",
-      "ua-nbu-143-2025:p17-2",
-      "ua-nbu-143-2025:p18",
-      "ua-nbu-143-2025:p22-2",
-      "ua-nbu-143-2025:p28-2",
-      "ua-nbu-143-2025:p31",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p129",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p199-1",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-123-2024:p74-2",
+      "ua-nbu-123-2024:p79",
+      "ua-nbu-43-2021:el-011",
+      "ua-nbu-43-2021:el-040",
+      "ua-nbu-43-2021:el-041",
       "ua-nbu-58-2023:p8",
       "ua-nbu-58-2023:p98",
       "ua-nbu-80-2025:p16",
@@ -14961,20 +16156,33 @@
       "ua-ombudsman-1-02-14-2014:tp-3-9"
      ],
      "PR.AA-06": [
-      "ua-law-1591-ix:a83"
+      "ua-law-1591-ix:a83",
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p190",
+      "ua-nbu-43-2021:el-029",
+      "ua-nbu-43-2021:el-030",
+      "ua-nbu-43-2021:el-031",
+      "ua-nbu-43-2021:el-034"
      ],
      "PR.AT-01": [
       "ua-law-80-94-vr:a6",
+      "ua-nbu-123-2024:p150",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-008",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
      ],
      "PR.AT-02": [
-      "ua-nbu-143-2025:p11-5"
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-43-2021:el-003"
      ],
      "PR.DS-01": [
       "ua-law-1591-ix:a27",
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a67-1",
       "ua-law-1591-ix:a69",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a13-p1",
@@ -14983,7 +16191,23 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
-      "ua-nbu-143-2025:p37",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-123-2024:p199-4",
+      "ua-nbu-123-2024:p199-7",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-123-2024:p73",
+      "ua-nbu-123-2024:p79",
+      "ua-nbu-43-2021:el-034",
+      "ua-nbu-43-2021:el-035",
+      "ua-nbu-43-2021:el-048",
+      "ua-nbu-43-2021:el-055",
+      "ua-nbu-43-2021:el-057",
+      "ua-nbu-43-2021:el-058",
+      "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p58",
       "ua-nbu-58-2023:p60",
       "ua-nbu-58-2023:p73",
@@ -15004,6 +16228,18 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-123-2024:p199-4",
+      "ua-nbu-123-2024:p199-7",
+      "ua-nbu-43-2021:el-010",
+      "ua-nbu-43-2021:el-013",
+      "ua-nbu-43-2021:el-022",
+      "ua-nbu-43-2021:el-055",
+      "ua-nbu-43-2021:el-058",
+      "ua-nbu-43-2021:el-064",
+      "ua-nbu-43-2021:el-065",
       "ua-nbu-58-2023:p17-3",
       "ua-nbu-58-2023:p22",
       "ua-nbu-58-2023:p58",
@@ -15020,6 +16256,10 @@
      ],
      "PR.DS-10": [
       "ua-law-1591-ix:a67-1",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nbu-123-2024:p199-7",
+      "ua-nbu-43-2021:el-057",
+      "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p22",
       "ua-nbu-58-2023:p32",
       "ua-nbu-58-2023:p58",
@@ -15030,18 +16270,32 @@
      "PR.DS-11": [
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3",
-      "ua-nbu-143-2025:p34"
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-021",
+      "ua-nbu-43-2021:el-047",
+      "ua-nbu-43-2021:el-058"
      ],
      "PR.IR-01": [
-      "ua-nbu-143-2025:p25-4",
-      "ua-nbu-143-2025:p28-3",
-      "ua-nbu-143-2025:p28-4",
-      "ua-nbu-143-2025:p29",
-      "ua-nbu-143-2025:p30-1",
+      "ua-nbu-123-2024:p190",
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-43-2021:el-011",
+      "ua-nbu-43-2021:el-027",
+      "ua-nbu-43-2021:el-036",
+      "ua-nbu-43-2021:el-052",
+      "ua-nbu-43-2021:el-054",
+      "ua-nbu-43-2021:el-058",
       "ua-nbu-80-2025:p42"
+     ],
+     "PR.IR-02": [
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p190"
      ],
      "PR.IR-03": [
       "ua-law-1591-ix:a53-1",
+      "ua-nbu-123-2024:p198-1",
+      "ua-nbu-123-2024:p73",
+      "ua-nbu-43-2021:el-005",
+      "ua-nbu-43-2021:el-033",
       "ua-nbu-67-2024:el-003",
       "ua-nbu-80-2025:p29-1"
      ],
@@ -15050,24 +16304,32 @@
       "ua-nbu-80-2025:p29-1"
      ],
      "PR.PS-01": [
-      "ua-nbu-143-2025:p25-2",
-      "ua-nbu-143-2025:p25-3",
-      "ua-nbu-143-2025:p29"
+      "ua-nbu-123-2024:p199-2",
+      "ua-nbu-43-2021:el-039",
+      "ua-nbu-43-2021:el-045",
+      "ua-nbu-43-2021:el-050",
+      "ua-nbu-43-2021:el-052",
+      "ua-nbu-43-2021:el-058",
+      "ua-nbu-43-2021:el-061"
      ],
      "PR.PS-02": [
-      "ua-nbu-143-2025:p31",
-      "ua-nbu-143-2025:p33-1",
-      "ua-nbu-143-2025:p33-2",
-      "ua-nbu-143-2025:p34",
-      "ua-nbu-143-2025:p35"
+      "ua-nbu-43-2021:el-037",
+      "ua-nbu-43-2021:el-043",
+      "ua-nbu-43-2021:el-044",
+      "ua-nbu-43-2021:el-051",
+      "ua-nbu-43-2021:el-052"
+     ],
+     "PR.PS-03": [
+      "ua-nbu-43-2021:el-037"
      ],
      "PR.PS-04": [
       "ua-law-1591-ix:a40-6",
       "ua-law-1591-ix:a67-1",
-      "ua-nbu-143-2025:p26",
-      "ua-nbu-143-2025:p28-1",
-      "ua-nbu-143-2025:p28-2",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-43-2021:el-014",
+      "ua-nbu-43-2021:el-027",
+      "ua-nbu-43-2021:el-040",
+      "ua-nbu-43-2021:el-048",
+      "ua-nbu-43-2021:el-058",
       "ua-nbu-58-2023:p32",
       "ua-nbu-58-2023:p61",
       "ua-nbu-58-2023:p64",
@@ -15077,48 +16339,73 @@
       "ua-ombudsman-1-02-14-2014:tp-3-11"
      ],
      "PR.PS-05": [
-      "ua-nbu-143-2025:p13-6",
-      "ua-nbu-143-2025:p30-2"
+      "ua-nbu-123-2024:p199-3",
+      "ua-nbu-43-2021:el-043",
+      "ua-nbu-43-2021:el-049",
+      "ua-nbu-43-2021:el-051"
      ],
      "PR.PS-06": [
+      "ua-nbu-123-2024:p74-3",
+      "ua-nbu-43-2021:el-056",
+      "ua-nbu-43-2021:el-059",
+      "ua-nbu-43-2021:el-060",
       "ua-nbu-58-2023:p72-1"
      ],
      "RC.CO-03": [
+      "ua-nbu-123-2024:p211",
       "ua-nbu-58-2023:p84"
      ],
-     "RC.RP-05": [
-      "ua-nbu-143-2025:p13-5"
-     ],
      "RS.AN-03": [
-      "ua-nbu-143-2025:p13-4"
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p225",
+      "ua-nbu-43-2021:el-019"
      ],
      "RS.AN-06": [
+      "ua-nbu-123-2024:p57-2",
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
      "RS.CO-02": [
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-nbu-123-2024:p203",
+      "ua-nbu-123-2024:p225",
+      "ua-nbu-43-2021:el-006",
       "ua-nbu-58-2023:p95"
      ],
      "RS.CO-03": [
       "ua-law-1591-ix:a66-3-2",
       "ua-law-2163-viii:a11",
-      "ua-nbu-143-2025:p46",
       "ua-nbu-58-2023:p97",
       "ua-nbu-80-2025:p71"
      ],
      "RS.MA-01": [
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p39",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-43-2021:el-019",
       "ua-nbu-80-2025:p71"
      ],
      "RS.MA-02": [
+      "ua-nbu-123-2024:p198-2",
       "ua-nbu-80-2025:p71"
+     ],
+     "RS.MA-03": [
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p200"
+     ],
+     "RS.MA-04": [
+      "ua-nbu-123-2024:p196-4"
      ],
      "RS.MI-01": [
       "ua-law-1591-ix:a38-19",
       "ua-law-1591-ix:a51",
+      "ua-nbu-123-2024:p186-9",
       "ua-nbu-80-2025:p29-16"
      ]
     },
@@ -15126,7 +16413,10 @@
      "DE.AE-02": [
       "ua-law-1591-ix:a51",
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p13-4",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-43-2021:el-018",
+      "ua-nbu-43-2021:el-019",
+      "ua-nbu-43-2021:el-049",
       "ua-nbu-58-2023:p46",
       "ua-nbu-58-2023:p8",
       "ua-nbu-80-2025:p29-16"
@@ -15134,14 +16424,22 @@
      "DE.AE-07": [
       "ua-nbu-58-2023:p8"
      ],
-     "DE.CM-06": [
-      "ua-nbu-143-2025:p43-2"
+     "DE.AE-08": [
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p200",
+      "ua-nbu-43-2021:el-018"
+     ],
+     "DE.CM-02": [
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-43-2021:el-032",
+      "ua-nbu-43-2021:el-035"
      ],
      "DE.CM-09": [
       "ua-law-1591-ix:a51",
-      "ua-nbu-143-2025:p13-6",
-      "ua-nbu-143-2025:p30-2",
-      "ua-nbu-143-2025:p37",
+      "ua-nbu-123-2024:p199-3",
+      "ua-nbu-43-2021:el-043",
+      "ua-nbu-43-2021:el-045",
+      "ua-nbu-43-2021:el-049",
       "ua-nbu-58-2023:p46",
       "ua-nbu-58-2023:p8",
       "ua-nbu-80-2025:p29-16"
@@ -15194,11 +16492,11 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a6",
-      "ua-nbu-143-2025:p10",
-      "ua-nbu-143-2025:p5",
-      "ua-nbu-70-2026:r73-p235-2",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-002",
       "ua-nbu-80-2025:p32",
       "ua-nbu-80-2025:p34-5",
+      "ua-ndtzi-3.6-004-21:r5",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-11",
@@ -15209,52 +16507,97 @@
       "ua-ombudsman-1-02-14-2014:tp-3-1"
      ],
      "GV.OC-04": [
-      "ua-nbu-70-2026:r73-p235",
-      "ua-nbu-70-2026:r73-p7"
+      "ua-nbu-123-2024:p213"
      ],
      "GV.OV-03": [
       "ua-law-1591-ix:a19",
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p199-2",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-123-2024:p76",
       "ua-nbu-58-2023:p10",
       "ua-nbu-58-2023:p11",
-      "ua-nbu-58-2023:p49"
+      "ua-nbu-58-2023:p49",
+      "ua-nbu-70-2026:r72-p172-1"
      ],
      "GV.PO-01": [
       "ua-law-1591-ix:a66-1",
       "ua-law-1591-ix:a71",
       "ua-law-80-94-vr:a8-p1",
       "ua-law-851-iv:a9",
-      "ua-nbu-143-2025:p11-3",
-      "ua-nbu-143-2025:p14",
+      "ua-nbu-123-2024:p139",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p58",
+      "ua-nbu-43-2021:el-001",
+      "ua-nbu-43-2021:el-004",
       "ua-nbu-80-2025:p80",
       "ua-ombudsman-1-02-14-2014:tp-1-2"
      ],
      "GV.PO-02": [
-      "ua-nbu-143-2025:p15",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-43-2021:el-004",
+      "ua-nbu-70-2026:r72-p144",
       "ua-nbu-80-2025:p80"
      ],
+     "GV.RM-01": [
+      "ua-nbu-123-2024:p139",
+      "ua-nbu-123-2024:p194"
+     ],
      "GV.RM-02": [
-      "ua-nbu-143-2025:p8"
+      "ua-nbu-123-2024:p139",
+      "ua-nbu-123-2024:p182",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p196"
      ],
      "GV.RM-03": [
       "ua-law-1591-ix:a15",
       "ua-law-1591-ix:a66-1",
-      "ua-law-1591-ix:a82"
+      "ua-law-1591-ix:a82",
+      "ua-nbu-123-2024:p190"
+     ],
+     "GV.RM-05": [
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p83",
+      "ua-nbu-70-2026:r72-p172-1"
+     ],
+     "GV.RM-06": [
+      "ua-nbu-123-2024:p196"
      ],
      "GV.RR-01": [
       "ua-law-80-94-vr:a9-p1",
-      "ua-nbu-143-2025:p11-1"
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-43-2021:el-005"
      ],
      "GV.RR-02": [
       "ua-law-2297-vi:a24-p2",
       "ua-law-2297-vi:a24-p3",
       "ua-law-2297-vi:a24-p4",
       "ua-law-80-94-vr:a4-p1",
-      "ua-nbu-143-2025:p11-2",
-      "ua-nbu-143-2025:p13-1",
+      "ua-nbu-123-2024:p152",
+      "ua-nbu-123-2024:p16",
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-123-2024:p41",
+      "ua-nbu-123-2024:p8",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-005",
+      "ua-nbu-43-2021:el-023",
       "ua-nbu-67-2024:el-001",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-70-2026:r72-p45",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ombudsman-1-02-14-2014:tp-3-22"
+     ],
+     "GV.RR-03": [
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-123-2024:p8"
      ],
      "GV.RR-04": [
       "ua-law-1591-ix:a67-4",
@@ -15263,17 +16606,22 @@
       "ua-ombudsman-1-02-14-2014:tp-3-7",
       "ua-ombudsman-1-02-14-2014:tp-3-9"
      ],
+     "GV.SC-01": [
+      "ua-nbu-70-2026:r72-p114-1",
+      "ua-nbu-70-2026:r72-p185",
+      "ua-nbu-70-2026:r72-p45"
+     ],
      "GV.SC-02": [
       "ua-law-80-94-vr:a5-p1",
       "ua-law-80-94-vr:a7-p1",
-      "ua-nbu-70-2026:r73-p274"
+      "ua-nbu-70-2026:r72-p45"
      ],
      "GV.SC-03": [
-      "ua-nbu-70-2026:r73-p235"
+      "ua-nbu-70-2026:r72-p185"
      ],
      "GV.SC-04": [
       "ua-law-1591-ix:a26",
-      "ua-nbu-70-2026:r73-p235"
+      "ua-nbu-70-2026:r72-p189-5"
      ],
      "GV.SC-05": [
       "ua-law-1591-ix:a25",
@@ -15282,48 +16630,55 @@
       "ua-law-2297-vi:a4-p4",
       "ua-law-80-94-vr:a5-p1",
       "ua-law-80-94-vr:a7-p1",
-      "ua-nbu-143-2025:p43-1",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-70-2026:r73-p235-2",
-      "ua-nbu-70-2026:r73-p275-1"
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-43-2021:el-015",
+      "ua-nbu-70-2026:r72-p189-1"
      ],
      "GV.SC-06": [
       "ua-law-1591-ix:a24",
-      "ua-nbu-143-2025:p9-1",
-      "ua-nbu-143-2025:p9-2",
-      "ua-nbu-70-2026:r73-p235-2",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-43-2021:el-016",
+      "ua-nbu-70-2026:r72-p189-14",
+      "ua-nbu-70-2026:r72-p189-6",
       "ua-nbu-80-2025:p8"
      ],
      "GV.SC-07": [
       "ua-law-1591-ix:a24",
       "ua-law-1591-ix:a25",
       "ua-law-1591-ix:a26",
-      "ua-nbu-143-2025:p43-2",
-      "ua-nbu-70-2026:r73-p274",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-016",
+      "ua-nbu-70-2026:r72-p185",
+      "ua-nbu-70-2026:r72-p189-1",
+      "ua-nbu-70-2026:r72-p189-14",
+      "ua-nbu-70-2026:r72-p189-16",
+      "ua-nbu-70-2026:r72-p189-5",
+      "ua-nbu-70-2026:r72-p212",
       "ua-nbu-80-2025:p8"
      ],
      "GV.SC-08": [
       "ua-law-80-94-vr:a7-p2",
-      "ua-nbu-143-2025:p42"
+      "ua-nbu-70-2026:r72-p212"
      ],
      "GV.SC-10": [
-      "ua-nbu-70-2026:r73-p274",
-      "ua-nbu-70-2026:r73-p7"
+      "ua-nbu-70-2026:r72-p189-16"
      ],
      "ID.AM-01": [
-      "ua-nbu-143-2025:p13-3"
+      "ua-nbu-43-2021:el-007"
      ],
      "ID.AM-02": [
-      "ua-nbu-143-2025:p13-3"
+      "ua-nbu-43-2021:el-007"
      ],
      "ID.AM-05": [
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-nbu-123-2024:p213",
+      "ua-ndtzi-3.6-004-21:r5"
      ],
      "ID.AM-07": [
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p79",
       "ua-ombudsman-1-02-14-2014:tp-2-1"
      ],
      "ID.AM-08": [
@@ -15334,59 +16689,86 @@
       "ua-law-2657-xii:a7-p3",
       "ua-law-851-iv:a13-p1",
       "ua-law-851-iv:a13-p4",
-      "ua-nbu-143-2025:p37",
-      "ua-nbu-143-2025:p6-1",
+      "ua-nbu-123-2024:p199-5",
+      "ua-nbu-43-2021:el-023",
+      "ua-nbu-43-2021:el-037",
+      "ua-nbu-43-2021:el-056",
       "ua-nbu-58-2023:p69",
       "ua-nbu-80-2025:p64",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
       "ua-ombudsman-1-02-14-2014:tp-2-16"
      ],
      "ID.IM-01": [
-      "ua-nbu-143-2025:p13-5",
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p24",
+      "ua-nbu-123-2024:p76",
       "ua-ombudsman-1-02-14-2014:pk-5-13"
      ],
+     "ID.IM-02": [
+      "ua-nbu-70-2026:r72-p212"
+     ],
      "ID.IM-03": [
-      "ua-law-1591-ix:a66-1-3"
+      "ua-law-1591-ix:a66-1-3",
+      "ua-nbu-123-2024:p186-9"
      ],
      "ID.IM-04": [
       "ua-law-1591-ix:a30",
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p39",
-      "ua-nbu-143-2025:p40",
-      "ua-nbu-143-2025:p41",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p194",
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p200",
+      "ua-nbu-123-2024:p211",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-017",
+      "ua-nbu-43-2021:el-021",
+      "ua-nbu-43-2021:el-028",
       "ua-nbu-58-2023:p84",
       "ua-nbu-67-2024:el-002",
       "ua-nbu-67-2024:el-003",
       "ua-nbu-67-2024:el-006",
       "ua-nbu-67-2024:el-009",
-      "ua-nbu-70-2026:r73-p7",
+      "ua-nbu-70-2026:r72-p212",
       "ua-nbu-80-2025:p71",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
      "ID.RA-01": [
-      "ua-nbu-143-2025:p34"
+      "ua-nbu-43-2021:el-044",
+      "ua-nbu-43-2021:el-055",
+      "ua-nbu-43-2021:el-060",
+      "ua-nbu-43-2021:el-064"
      ],
      "ID.RA-03": [
+      "ua-nbu-123-2024:p193",
+      "ua-nbu-43-2021:el-002",
       "ua-ombudsman-1-02-14-2014:tp-3-18"
      ],
+     "ID.RA-04": [
+      "ua-nbu-123-2024:p213",
+      "ua-nbu-43-2021:el-002"
+     ],
      "ID.RA-05": [
-      "ua-nbu-143-2025:p34",
-      "ua-nbu-143-2025:p6-2"
+      "ua-nbu-123-2024:p132",
+      "ua-nbu-123-2024:p196",
+      "ua-nbu-123-2024:p197",
+      "ua-nbu-43-2021:el-002",
+      "ua-nbu-43-2021:el-057"
      ],
      "ID.RA-06": [
       "ua-law-1591-ix:a66-1",
-      "ua-nbu-143-2025:p11-4",
-      "ua-nbu-143-2025:p35",
-      "ua-nbu-143-2025:p6-2",
-      "ua-nbu-143-2025:p8"
+      "ua-nbu-123-2024:p132"
      ],
      "ID.RA-07": [
-      "ua-nbu-143-2025:p13-7",
+      "ua-nbu-123-2024:p198-3",
+      "ua-nbu-123-2024:p74-3",
+      "ua-nbu-43-2021:el-051",
+      "ua-nbu-43-2021:el-061",
       "ua-nbu-80-2025:p37",
       "ua-nbu-80-2025:p41"
      ],
      "ID.RA-10": [
-      "ua-nbu-70-2026:r73-p235-2"
+      "ua-nbu-70-2026:r72-p189-6"
      ],
      "PR.AA-01": [
       "ua-law-1591-ix:a38-16",
@@ -15394,10 +16776,17 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
-      "ua-nbu-143-2025:p19",
-      "ua-nbu-143-2025:p21",
-      "ua-nbu-143-2025:p25-2",
-      "ua-nbu-143-2025:p25-4",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a19",
+      "ua-nbu-123-2024:p199-8",
+      "ua-nbu-43-2021:el-012",
+      "ua-nbu-43-2021:el-013",
+      "ua-nbu-43-2021:el-014",
+      "ua-nbu-43-2021:el-022",
+      "ua-nbu-43-2021:el-040",
+      "ua-nbu-43-2021:el-042",
+      "ua-nbu-43-2021:el-065",
       "ua-nbu-58-2023:p17",
       "ua-nbu-58-2023:p25",
       "ua-nbu-58-2023:p58",
@@ -15417,15 +16806,9 @@
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a68-1",
       "ua-law-1591-ix:a68-4",
-      "ua-nbu-143-2025:p19",
-      "ua-nbu-143-2025:p20",
-      "ua-nbu-143-2025:p21",
-      "ua-nbu-143-2025:p22-1",
-      "ua-nbu-143-2025:p23",
-      "ua-nbu-143-2025:p24",
-      "ua-nbu-143-2025:p25-1",
-      "ua-nbu-143-2025:p25-4",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-43-2021:el-012",
+      "ua-nbu-43-2021:el-027",
+      "ua-nbu-43-2021:el-042",
       "ua-nbu-58-2023:p14",
       "ua-nbu-58-2023:p17",
       "ua-nbu-58-2023:p17-3",
@@ -15460,13 +16843,17 @@
       "ua-law-80-94-vr:a4-p1",
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
-      "ua-nbu-143-2025:p16",
-      "ua-nbu-143-2025:p17-1",
-      "ua-nbu-143-2025:p17-2",
-      "ua-nbu-143-2025:p18",
-      "ua-nbu-143-2025:p22-2",
-      "ua-nbu-143-2025:p28-2",
-      "ua-nbu-143-2025:p31",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p129",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p199-1",
+      "ua-nbu-123-2024:p57",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-123-2024:p74-2",
+      "ua-nbu-123-2024:p79",
+      "ua-nbu-43-2021:el-011",
+      "ua-nbu-43-2021:el-040",
+      "ua-nbu-43-2021:el-041",
       "ua-nbu-58-2023:p8",
       "ua-nbu-58-2023:p98",
       "ua-nbu-80-2025:p16",
@@ -15480,20 +16867,33 @@
       "ua-ombudsman-1-02-14-2014:tp-3-9"
      ],
      "PR.AA-06": [
-      "ua-law-1591-ix:a83"
+      "ua-law-1591-ix:a83",
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p190",
+      "ua-nbu-43-2021:el-029",
+      "ua-nbu-43-2021:el-030",
+      "ua-nbu-43-2021:el-031",
+      "ua-nbu-43-2021:el-034"
      ],
      "PR.AT-01": [
       "ua-law-80-94-vr:a6",
+      "ua-nbu-123-2024:p150",
+      "ua-nbu-123-2024:p99",
+      "ua-nbu-43-2021:el-008",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
      ],
      "PR.AT-02": [
-      "ua-nbu-143-2025:p11-5"
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-43-2021:el-003"
      ],
      "PR.DS-01": [
       "ua-law-1591-ix:a27",
       "ua-law-1591-ix:a54",
       "ua-law-1591-ix:a67-1",
       "ua-law-1591-ix:a69",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
+      "ua-law-2155-viii:a26",
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a13-p1",
@@ -15502,7 +16902,23 @@
       "ua-law-851-iv:a15-p1",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
-      "ua-nbu-143-2025:p37",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p114",
+      "ua-nbu-123-2024:p171",
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-123-2024:p199-4",
+      "ua-nbu-123-2024:p199-7",
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-123-2024:p73",
+      "ua-nbu-123-2024:p79",
+      "ua-nbu-43-2021:el-034",
+      "ua-nbu-43-2021:el-035",
+      "ua-nbu-43-2021:el-048",
+      "ua-nbu-43-2021:el-055",
+      "ua-nbu-43-2021:el-057",
+      "ua-nbu-43-2021:el-058",
+      "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p58",
       "ua-nbu-58-2023:p60",
       "ua-nbu-58-2023:p73",
@@ -15523,6 +16939,18 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a15-p2",
       "ua-law-851-iv:a9",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-123-2024:p199-4",
+      "ua-nbu-123-2024:p199-7",
+      "ua-nbu-43-2021:el-010",
+      "ua-nbu-43-2021:el-013",
+      "ua-nbu-43-2021:el-022",
+      "ua-nbu-43-2021:el-055",
+      "ua-nbu-43-2021:el-058",
+      "ua-nbu-43-2021:el-064",
+      "ua-nbu-43-2021:el-065",
       "ua-nbu-58-2023:p17-3",
       "ua-nbu-58-2023:p22",
       "ua-nbu-58-2023:p58",
@@ -15539,6 +16967,10 @@
      ],
      "PR.DS-10": [
       "ua-law-1591-ix:a67-1",
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nbu-123-2024:p199-7",
+      "ua-nbu-43-2021:el-057",
+      "ua-nbu-43-2021:el-064",
       "ua-nbu-58-2023:p22",
       "ua-nbu-58-2023:p32",
       "ua-nbu-58-2023:p58",
@@ -15549,18 +16981,32 @@
      "PR.DS-11": [
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3",
-      "ua-nbu-143-2025:p34"
+      "ua-nbu-123-2024:p57-2",
+      "ua-nbu-43-2021:el-021",
+      "ua-nbu-43-2021:el-047",
+      "ua-nbu-43-2021:el-058"
      ],
      "PR.IR-01": [
-      "ua-nbu-143-2025:p25-4",
-      "ua-nbu-143-2025:p28-3",
-      "ua-nbu-143-2025:p28-4",
-      "ua-nbu-143-2025:p29",
-      "ua-nbu-143-2025:p30-1",
+      "ua-nbu-123-2024:p190",
+      "ua-nbu-123-2024:p195",
+      "ua-nbu-43-2021:el-011",
+      "ua-nbu-43-2021:el-027",
+      "ua-nbu-43-2021:el-036",
+      "ua-nbu-43-2021:el-052",
+      "ua-nbu-43-2021:el-054",
+      "ua-nbu-43-2021:el-058",
       "ua-nbu-80-2025:p42"
+     ],
+     "PR.IR-02": [
+      "ua-moj-1000-2015:r8",
+      "ua-nbu-123-2024:p190"
      ],
      "PR.IR-03": [
       "ua-law-1591-ix:a53-1",
+      "ua-nbu-123-2024:p198-1",
+      "ua-nbu-123-2024:p73",
+      "ua-nbu-43-2021:el-005",
+      "ua-nbu-43-2021:el-033",
       "ua-nbu-67-2024:el-003",
       "ua-nbu-80-2025:p29-1"
      ],
@@ -15569,24 +17015,32 @@
       "ua-nbu-80-2025:p29-1"
      ],
      "PR.PS-01": [
-      "ua-nbu-143-2025:p25-2",
-      "ua-nbu-143-2025:p25-3",
-      "ua-nbu-143-2025:p29"
+      "ua-nbu-123-2024:p199-2",
+      "ua-nbu-43-2021:el-039",
+      "ua-nbu-43-2021:el-045",
+      "ua-nbu-43-2021:el-050",
+      "ua-nbu-43-2021:el-052",
+      "ua-nbu-43-2021:el-058",
+      "ua-nbu-43-2021:el-061"
      ],
      "PR.PS-02": [
-      "ua-nbu-143-2025:p31",
-      "ua-nbu-143-2025:p33-1",
-      "ua-nbu-143-2025:p33-2",
-      "ua-nbu-143-2025:p34",
-      "ua-nbu-143-2025:p35"
+      "ua-nbu-43-2021:el-037",
+      "ua-nbu-43-2021:el-043",
+      "ua-nbu-43-2021:el-044",
+      "ua-nbu-43-2021:el-051",
+      "ua-nbu-43-2021:el-052"
+     ],
+     "PR.PS-03": [
+      "ua-nbu-43-2021:el-037"
      ],
      "PR.PS-04": [
       "ua-law-1591-ix:a40-6",
       "ua-law-1591-ix:a67-1",
-      "ua-nbu-143-2025:p26",
-      "ua-nbu-143-2025:p28-1",
-      "ua-nbu-143-2025:p28-2",
-      "ua-nbu-143-2025:p31",
+      "ua-nbu-43-2021:el-014",
+      "ua-nbu-43-2021:el-027",
+      "ua-nbu-43-2021:el-040",
+      "ua-nbu-43-2021:el-048",
+      "ua-nbu-43-2021:el-058",
       "ua-nbu-58-2023:p32",
       "ua-nbu-58-2023:p61",
       "ua-nbu-58-2023:p64",
@@ -15596,48 +17050,73 @@
       "ua-ombudsman-1-02-14-2014:tp-3-11"
      ],
      "PR.PS-05": [
-      "ua-nbu-143-2025:p13-6",
-      "ua-nbu-143-2025:p30-2"
+      "ua-nbu-123-2024:p199-3",
+      "ua-nbu-43-2021:el-043",
+      "ua-nbu-43-2021:el-049",
+      "ua-nbu-43-2021:el-051"
      ],
      "PR.PS-06": [
+      "ua-nbu-123-2024:p74-3",
+      "ua-nbu-43-2021:el-056",
+      "ua-nbu-43-2021:el-059",
+      "ua-nbu-43-2021:el-060",
       "ua-nbu-58-2023:p72-1"
      ],
      "RC.CO-03": [
+      "ua-nbu-123-2024:p211",
       "ua-nbu-58-2023:p84"
      ],
-     "RC.RP-05": [
-      "ua-nbu-143-2025:p13-5"
-     ],
      "RS.AN-03": [
-      "ua-nbu-143-2025:p13-4"
+      "ua-moj-1000-2015:r16",
+      "ua-moj-1000-2015:r4-3",
+      "ua-nbu-123-2024:p196-4",
+      "ua-nbu-123-2024:p225",
+      "ua-nbu-43-2021:el-019"
      ],
      "RS.AN-06": [
+      "ua-nbu-123-2024:p57-2",
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
      "RS.CO-02": [
       "ua-law-1591-ix:a66-2",
       "ua-law-1591-ix:a67-3",
+      "ua-law-2155-viii:a11-1",
+      "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
+      "ua-moj-1000-2015:r16",
+      "ua-nbu-123-2024:p203",
+      "ua-nbu-123-2024:p225",
+      "ua-nbu-43-2021:el-006",
       "ua-nbu-58-2023:p95"
      ],
      "RS.CO-03": [
       "ua-law-1591-ix:a66-3-2",
       "ua-law-2163-viii:a11",
-      "ua-nbu-143-2025:p46",
       "ua-nbu-58-2023:p97",
       "ua-nbu-80-2025:p71"
      ],
      "RS.MA-01": [
       "ua-law-1591-ix:a66-1-3",
-      "ua-nbu-143-2025:p39",
+      "ua-nbu-123-2024:p186-9",
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-43-2021:el-019",
       "ua-nbu-80-2025:p71"
      ],
      "RS.MA-02": [
+      "ua-nbu-123-2024:p198-2",
       "ua-nbu-80-2025:p71"
+     ],
+     "RS.MA-03": [
+      "ua-nbu-123-2024:p198-2",
+      "ua-nbu-123-2024:p200"
+     ],
+     "RS.MA-04": [
+      "ua-nbu-123-2024:p196-4"
      ],
      "RS.MI-01": [
       "ua-law-1591-ix:a38-19",
       "ua-law-1591-ix:a51",
+      "ua-nbu-123-2024:p186-9",
       "ua-nbu-80-2025:p29-16"
      ]
     }

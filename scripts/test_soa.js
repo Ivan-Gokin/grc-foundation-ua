@@ -18,7 +18,7 @@ const PROFILES = {
   authority: ["state-bodies", "public-sir", "personal-data"],
   "cloud-provider": ["cloud", "ict-suppliers", "personal-data"],
   "private-company": ["personal-data", "cloud-users"],
-  "payment-institution": ["nonbank-fi", "personal-data"],
+  "payment-institution": ["payment-providers", "personal-data"],
 };
 const FRAMEWORKS = ["iso27001-2022", "csf-2.0"];
 

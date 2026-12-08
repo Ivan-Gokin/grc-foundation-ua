@@ -275,12 +275,16 @@ def export(out_dir, meta, sources, types, sectors, provisions, mappings, appl=()
             desc_uk += "\n\nУмова для всього акта: " + s["act_condition_uk"]
         if exc_uk:
             desc_uk += "\n\nВинятки: " + exc_uk
+        if s.get("mapping_scope_uk"):
+            desc_uk += "\n\nОбсяг зіставлення: " + s["mapping_scope_uk"]
         src_uk = f"\n\nДжерело: Кресленик відповідності СУІБ ({meta['site_url']}), дані {{data}}. Офіційний текст: {s.get('url', '')}"
         desc_en = s.get("description_en", "")
         if s.get("act_condition_en"):
             desc_en += "\n\nCondition for the whole act: " + s["act_condition_en"]
         if exc_en:
             desc_en += "\n\nExceptions: " + exc_en
+        if s.get("mapping_scope_en"):
+            desc_en += "\n\nWhat the mapping covers: " + s["mapping_scope_en"]
         src_en = f"\n\nSource: Compliant ISMS Kreslenyk ({meta['site_url']}), data {{data}}. Official text: {s.get('url', '')}"
         # CISO Assistant keeps names to 200 characters; the full title stays in the description
         name_uk = short(f"{s['short_ref_uk']}: {s['title_uk']}", 195)
