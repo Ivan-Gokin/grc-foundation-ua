@@ -3958,7 +3958,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       const tip = [r.rel.basis_uk, r.rel.confidence === "medium" ? t("confMedium") : ""].filter(Boolean).join(". ");
       return `<a href="#src-${esc(r.id)}" data-jump="${esc(r.id)}" title="${esc([sourceRef(D.sourceById[r.id]), tip].filter(Boolean).join(". "))}">${esc(shortRef(D.sourceById[r.id]) || r.id)}</a>${esc(pendingMark(r.id))}${r.rel.confidence === "medium" ? `<sup class="conf" title="${esc(t("confMedium"))}">?</sup>` : ""}`;
     };
-    return `<ul class="chain">${[...groups].map(([label, rs]) => `<li><span class="muted" title="${esc(rs[0].rel.relation === "adopts" ? "eli-dl:adopts" : "eli:" + rs[0].rel.relation)}">${esc(label)}:</span> ${rs.map(link).join("; ")}</li>`).join("")}</ul>`;
+    return `<ul class="chain">${[...groups].map(([label, rs]) => `<li><span class="muted" title="${esc({ adopts: "eli-dl:", replaces: "dct:" }[rs[0].rel.relation] || "eli:")}${esc(rs[0].rel.relation)}">${esc(label)}:</span> ${rs.map(link).join("; ")}</li>`).join("")}</ul>`;
   }
 
   function sourceBadges(s) {

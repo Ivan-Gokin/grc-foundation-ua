@@ -25,9 +25,10 @@ ENUMS = {
     "binding": {"mandatory", "recommended"},
     "role": {"requirements", "context", "procedural", "amending"},
     "text_access": {"public", "restricted"},
-    # ELI ontology 1.5 properties (eli:) plus ELI-DL "adopts" (eli-dl:) for a law adopted from a bill
+    # ELI ontology 1.5 properties (eli:) plus ELI-DL "adopts" (eli-dl:) for a law adopted from a bill, and Dublin Core
+    # "replaces" (dct:) for an act that took over another's role while the older one was never formally repealed
     "relation": {"based_on", "amends", "repeals", "transposes", "applies", "ensures_implementation_of",
-                 "commences", "cites", "related_to", "adopts"},
+                 "commences", "cites", "related_to", "adopts", "replaces"},
     "scope": {"core", "reference"},
     # the map of the national cybersecurity system (actors.csv, actor_relations.csv, actor_acts.csv)
     "band": {"coord", "main", "other"},
@@ -334,6 +335,8 @@ def main():
         check_enum("source_relations.csv", r, "verified", "yesno")
         if r["source_id"] in sources and r["related_id"] in sources:
             a, b = by_src[r["source_id"]], by_src[r["related_id"]]
+            if r["relation"] == "replaces" and b["status"] == "repealed":
+                warnings.append(f"source_relations.csv:{r['_line']}: '{b['id']}' is repealed: use repeals (by the act that repealed it), not replaces")
             if r["relation"] == "adopts" and not (b["status"] == "draft" and a["status"] != "draft"):
                 err("source_relations.csv", r, "adopts links an adopted act (source_id) to the draft it was adopted from (related_id)")
             if r["relation"] == "transposes" and not b["id"].startswith("eu-dir-"):
@@ -378,6 +381,24 @@ def main():
         if s["status"] == "repealed" and not (repealed_by.get(s["id"], set()) & chain_acts[r["chain_id"]]):
             err("chain_steps.csv", r, f"'{s['id']}' is repealed and the act that repealed it is not in chain '{r['chain_id']}': "
                                       "replace the step with the act in force, or add the successor as a later step")
+    # currency: an act replaced in fact (relation replaces) is no longer the path that applies today
+    replaced_by = {}
+    for r in load("source_relations.csv"):
+        if r["relation"] == "replaces" and r["related_id"] in sources:
+            replaced_by.setdefault(r["related_id"], set()).add(r["source_id"])
+    steps_of = {}
+    for r in load("chain_steps.csv"):
+        steps_of.setdefault(r["chain_id"], set()).add(r["source_id"])
+    for r in load("chain_steps.csv"):
+        succ = replaced_by.get(r["source_id"], set())
+        if succ and not succ & steps_of[r["chain_id"]]:
+            err("chain_steps.csv", r, f"'{r['source_id']}' is replaced in fact by {', '.join(sorted(succ))}, which is not in chain "
+                                      f"'{r['chain_id']}': use the successor, or add it as a later step")
+    for sid, succ in sorted(replaced_by.items()):
+        s = by_src[sid]
+        if s["status"] == "in_force" and s["role"] == "requirements":
+            warnings.append(f"sources.csv:{s['_line']}: '{sid}' is replaced in fact by {', '.join(sorted(succ))} but still sets requirements: "
+                            "set role context and say why in mapping_scope")
 
     # the map of the national cybersecurity system
     actor_rows = load("actors.csv")
