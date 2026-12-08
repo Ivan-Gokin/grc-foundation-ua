@@ -436,6 +436,18 @@ def main():
         terms = [t for t in r["applies_to"].split(";") if t]
         if len(terms) != len(set(terms)):
             err("provisions.csv", r, "applies_to repeats a term")
+    # a sector code earns its place when at least two acts use it (CONTRIBUTING.md, «Нові коди»)
+    used_by = {}
+    for a in load("applicability.csv"):
+        for x in [a["sector_id"]] + [y for col in ("requires", "except", "unless") for y in (a.get(col) or "").split(";") if y]:
+            used_by.setdefault(x, set()).add(a["source_id"])
+    for r in prov_rows:
+        for term in filter(None, r["applies_to"].split(";")):
+            for x in term.split("+"):
+                used_by.setdefault(x.lstrip("!"), set()).add(r["source_id"])
+    thin = sorted(x for x in sectors if x != "general" and len(used_by.get(x, ())) < 2)
+    if thin:
+        warnings.append(f"sectors.csv: used by fewer than two acts: {', '.join(thin)} (keep only if the code will gain acts)")
     # a condition every provision of an act shares belongs to the act (data/applicability.csv), not to each row
     by_act = {}
     for r in prov_rows:

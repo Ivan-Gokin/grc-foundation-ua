@@ -670,6 +670,8 @@ a.card:hover { --ne: var(--accent); }
 .ctl-id, tr.group th, a.card h3, .chains-all, .home h2 { color: var(--ink); }
 .kicker, .hero-kicker { color: var(--accent); }
 .tag { background: var(--accent-tint); color: var(--ink); }
+.tag.tag-hit { outline: 1.5px solid var(--accent); font-weight: 600; }
+.why { margin: 0 0 6px; }
 .home h2::before, .home h2::after { background: var(--rule); }
 
 /* every number in IBM Plex Sans */

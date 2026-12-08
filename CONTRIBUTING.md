@@ -35,3 +35,8 @@ node scripts/test_soa.js
 
 Є шаблони issue для нового чи зміненого акта та для помилки в зіставленні.
 There are issue templates for a new or changed act and for a wrong mapping.
+
+## Нові коди типів суб'єктів / New sector codes
+
+Новий код у `data/sectors.csv` додає лише власник і лише тоді, коли його окремо називають щонайменше два акти і поєднанням наявних кодів (`public-sector+state-secrets`) його не виразити. Код належить до одного виміру (група в `sector_groups.csv`). Якщо код має з'явитися в анкеті кроку 1, додайте відповідь у `data/questionnaire.csv`.
+A new code in `data/sectors.csv` is added only by the owner, and only when at least two acts name it separately and no combination of existing codes expresses it. A code belongs to one dimension (its group in `sector_groups.csv`). To offer it in the step-1 questionnaire, add an answer to `data/questionnaire.csv`.

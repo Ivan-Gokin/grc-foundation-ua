@@ -293,6 +293,19 @@
     return s;
   };
   const rowApplies = (a, exp, termPos) => E.rowApplies(a, exp, termPos);
+  // «Why you see this»: the act's applicability rows and the provision's «Стосується лише» terms that match the reader
+  const whyAct = (src) => { const exp = S.sectors.length ? expandedSectors() : null; return exp ? (D.applBySource[src.id] || []).filter((a) => rowApplies(a, exp)) : []; };
+  const whyTerm = (p) => {
+    if (!S.sectors.length || !p.applies_to) return "";
+    const exp = expandedSectors(), down = selectedDown();
+    const hit = p.applies_to.split(";").find((term) => term.split("+").filter(Boolean).every((x) => (x.startsWith("!") ? !exp.has(x.slice(1)) : down.has(x))));
+    return hit ? hit.split("+").map((x) => (x.startsWith("!") ? `${t("applExcept")} ${secLabel(x.slice(1))}` : secLabel(x))).join(" + ") : "";
+  };
+  const whyLine = (src, p) => {
+    const acts = whyAct(src).map(applLabel), term = p ? whyTerm(p) : "";
+    if (!acts.length && !term) return "";
+    return `<p class="why"><b>${esc(t("whyYou"))}:</b> ${esc(acts.join("; "))}${term ? `; ${esc(t("whyProvision"))}: ${esc(term)}` : ""}</p>`;
+  };
   const sourceApplies = (src, exp) => E.sourceApplies(src, exp);
   const ancestorsOf = (id) => E.ancestorsOf(id);
   // forSources=false: the controls table (only Ukrainian acts in force drive controls)
@@ -2152,6 +2165,7 @@
     const more = [
       L(m, "parameter") ? `<p><b>${esc(t("colParam"))}:</b> <span${isFallback(m, "parameter") ? ' lang="uk"' : ""}>${esc(L(m, "parameter"))}</span></p>` : "",
       p.applies_to ? `<p><b>${esc(t("appliesOnly"))}:</b> ${esc(appliesText(p.applies_to))}</p>` : "",
+      whyLine(src, p),
       L(src, "act_condition") ? `<p><b>${esc(t("actCondition"))}:</b> ${esc(L(src, "act_condition"))}</p>` : "",
       L(src, "mapping_scope") ? `<p><b>${esc(t("mappingScope"))}:</b> <span${isFallback(src, "mapping_scope") ? ' lang="uk"' : ""}>${esc(L(src, "mapping_scope"))}</span></p>` : "",
       groundsOf(m) ? `<p><b>${esc(t("colGrounds"))}:</b> ${esc(groundsLabel(groundsOf(m)))}. ${esc(t("groundsHint"))}</p>${decisionsHtml(decisionsOf(m))}` : "",
@@ -4147,8 +4161,10 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     if (!rows.length) return `<p class="empty">${esc(t("srcNone"))}</p>`;
     const body = rows.map((s) => {
       const n = (D.provsBySource[s.id] || []).length;
+      const hits = new Set(whyAct(s));
       const sectors = (D.applBySource[s.id] || []).map((a) => {
         const ds = idsOf(a).filter((id) => D.decById[id]);
+        if (hits.has(a)) return `<span class="tag tag-hit" title="${esc(t("whyHit"))}${ds.length ? esc("\n" + ds.map(decisionText).join("\n")) : ""}">${esc(applLabel(a))}${ds.length ? '<sup class="conf" aria-hidden="true">*</sup>' : ""}</span>`;
         // the decision's id stays in the tooltip: the tag reads as a sector, with a mark that it rests on an interpretation
         return `<span class="tag"${ds.length ? ` title="${esc(ds.map(decisionText).join("\n"))}"` : ""}>${esc(applLabel(a))}${ds.length ? '<sup class="conf" aria-hidden="true">*</sup>' : ""}</span>`;
       }).join("");
