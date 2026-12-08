@@ -2,6 +2,10 @@
 
 ## Data (unreleased)
 
+- **Ukraine's approximation of EU acts** (new table `data/approximation.csv`, 24 EU acts): how far Ukraine has implemented each act, from Annex 1 of the IEP/IER study (Oleksiuk, 2025; legislation as of November 2024). 20 acts have a status (implemented, partly, not implemented, not for Ukraine to implement). For the 4 delegated or implementing acts the study does not assess on their own, the note points to the parent act. Later steps from this register are added in the note, for example Law No. 4336-IX for NIS2 and the NBU's 2025 DORA amendments.
+  - The register shows a badge on the act («в Україні впроваджено частково») and the assessment in the act's details.
+  - `validate.py` checks the table; the pack spec gets it as an optional `approximation` table, carried in the Ukrainian pack.
+
 - **DORA RTS on the ICT risk management framework (Delegated Regulation 2024/1774) mapped** (`mappings/eu-law.xlsx`, 25 provisions): Title II, Arts. 2–27, to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
   - These detail DORA Chapter II for financial entities, so like DORA's own provisions they apply to a reader with an EU establishment (`eu-established`); an ICT provider to EU financial entities does not get them.
   - Art. 27 (the framework review report): the internal review maps to 9.3 / GV.OV-03, the submission to the competent authority is «—» (AUTH-06). Art. 1 (proportionality) and Title III (the simplified framework for DORA Art. 16 entities) are not mapped; the act's mapping scope says why.

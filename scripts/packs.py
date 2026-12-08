@@ -50,6 +50,7 @@ TABLES = {
     "actor_acts": ("actor_acts.csv", ["actor_id", "source_id", "relation"], "ua", "body_acts"),
     "chains": ("chains.csv", ["id"], "ua", "chains"),
     "chain_steps": ("chain_steps.csv", ["chain_id", "step"], "ua", "chain_steps"),
+    "approximation": ("approximation.csv", ["source_id"], "ua", "approximation"),
     "jurisdictions": ("jurisdictions.csv", ["id"], "shared", "jurisdictions"),
     "source_kinds": ("source_kinds.csv", ["id"], "shared", "source_kinds"),
     "frameworks": ("frameworks.csv", ["id"], "shared", "frameworks"),

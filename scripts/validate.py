@@ -50,6 +50,8 @@ ENUMS = {
 }
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*$")
 PROV_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*:[A-Za-z0-9.:\-]+$")
+# Ukraine's approximation of an EU act, as a study or official review assessed it (BLUEPRINT 3.1)
+UA_APPROX = {"implemented", "partial", "not_implemented", "in_progress", "not_subject"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ANY_DATE_RE = re.compile(r"\d{4}-\d{2}(-\d{2})?")
 ELI_OFFICIAL_RE = re.compile(r"^http://data\.europa\.eu/eli/[a-z_]+/\d{4}/\d+/oj$")
@@ -347,6 +349,23 @@ def main():
         if k in rel_seen:
             err("source_relations.csv", r, "duplicate relation")
         rel_seen.add(k)
+
+    # approximation: how far Ukraine has implemented an EU act, as a study or official review assessed it (BLUEPRINT 3.1)
+    seen = set()
+    for r in load("approximation.csv"):
+        s = by_src.get(r["source_id"])
+        if not s:
+            err("approximation.csv", r, f"unknown source_id '{r['source_id']}'")
+            continue
+        if s["type"] not in ("eu_act", "eu_proposal"):
+            err("approximation.csv", r, f"'{r['source_id']}' is not an EU act")
+        if r["source_id"] in seen:
+            err("approximation.csv", r, f"'{r['source_id']}' is listed twice")
+        seen.add(r["source_id"])
+        if r["status"] and r["status"] not in UA_APPROX:
+            err("approximation.csv", r, f"unknown status '{r['status']}' (one of {', '.join(sorted(UA_APPROX))})")
+        if not (r["assessment_uk"] and r["assessment_en"]):
+            err("approximation.csv", r, "assessment_uk and assessment_en name the assessment and its date")
 
     # key chains: a narrated path through the register (chains.csv + chain_steps.csv)
     chain_rows = load("chains.csv")

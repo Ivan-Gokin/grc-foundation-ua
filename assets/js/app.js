@@ -11,7 +11,7 @@
     "site/provisions.csv", "site/mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
     "sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/profiles.csv",
     "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "decisions.csv", "policies.csv", "csf_policies.csv",
-    "questionnaire.csv",
+    "questionnaire.csv", "approximation.csv",
   ];
   // The emblem: three 60-degree rhombuses (governance, risk, compliance) turning around a triangle, inside a hexagon.
   // Decorative next to the site name, so it is hidden from screen readers.
@@ -105,7 +105,7 @@
       optional(loadCsv("reviews.csv"), []), optional(loadCsv("corpus-index.csv"), []),
       optional(json("meta.json"), null), optional(json("datapackage.json"), null)]);
     const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
-    const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz] = tables;
+    const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx] = tables;
     // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (assets/js/engine.js)
     KrEngine.indexCore(D, { sources, sectors, appl, provs, maps });
     E = KrEngine.create(D);
@@ -115,6 +115,8 @@
     D.typeOrder = types.map((r) => r.id);
     D.groups = groups.sort((a, b) => +a.sort - +b.sort);
     D.decById = by(decs);
+    // Ukraine's approximation of EU acts (data/approximation.csv), shown on the act's row in the register
+    D.approxById = by(approx, "source_id");
     D.polById = by(pols);
     D.cisBySub = {};
     csfPols.forEach((r) => (D.cisBySub[r.csf_id] = D.cisBySub[r.csf_id] || []).push(r.policy_id));
@@ -3974,6 +3976,13 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     return `<ul class="chain">${[...groups].map(([label, rs]) => `<li><span class="muted" title="${esc({ adopts: "eli-dl:", replaces: "dct:" }[rs[0].rel.relation] || "eli:")}${esc(rs[0].rel.relation)}">${esc(label)}:</span> ${rs.map(link).join("; ")}</li>`).join("")}</ul>`;
   }
 
+  // Ukraine's approximation of an EU act: the status, then the assessment behind it and its date
+  function approxLine(a) {
+    if (!a) return "";
+    const st = a.status ? `${esc(t("uaApproxBadge")[a.status] || a.status)}. ` : "";
+    return `<p><b>${esc(t("uaApprox"))}:</b> ${st}${esc(L(a, "assessment"))}</p>`;
+  }
+
   function sourceBadges(s) {
     return [
       `<span class="badge st-${esc(s.status)}">${esc(statusLabel(s.status))}</span>`,
@@ -3982,6 +3991,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       s.text_access === "restricted" ? `<span class="badge">${esc(t("restricted"))}</span>` : "",
       s.domain === "records" ? `<span class="badge">${esc(t("domainRecords"))}</span>` : "",
       s.scope === "reference" && E.euDirect(s, expandedSectors()) ? `<span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>` : "",
+      (D.approxById[s.id] || {}).status ? `<span class="badge badge-ua-approx">${esc(t("uaApproxBadge")[D.approxById[s.id].status] || D.approxById[s.id].status)}</span>` : "",
     ].join("");
   }
 
@@ -4173,6 +4183,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
         concerns ? `<p><b>${esc(t("concerns"))}</b> ${esc(concerns)}</p>` : "",
         L(s, "act_condition") ? `<p><b>${esc(t("actCondition"))}:</b> ${esc(L(s, "act_condition"))}</p>` : "",
         L(s, "mapping_scope") ? `<p><b>${esc(t("mappingScope"))}:</b> <span${isFallback(s, "mapping_scope") ? ' lang="uk"' : ""}>${esc(L(s, "mapping_scope"))}</span></p>` : "",
+        approxLine(D.approxById[s.id]),
         s.checked_edition ? `<p class="muted">${esc(t("checkedEdition"))}: <span lang="uk">${esc(s.checked_edition)}</span></p>` : "",
         corpusLine(s),
         comment, s.eli ? `<p>${eliLine(s)}</p>` : "",

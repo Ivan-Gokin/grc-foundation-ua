@@ -290,6 +290,8 @@ window.GRC_I18N.en = {
   seeAbove: "derived acts shown above",
   badgeEu: "EU, reference",
   badgeEuDirect: "EU, applies to you",
+  uaApprox: "Ukraine's approximation",
+  uaApproxBadge: { implemented: "implemented in Ukraine", partial: "partly implemented in Ukraine", not_implemented: "not implemented in Ukraine", in_progress: "being implemented in Ukraine", not_subject: "not for Ukraine to implement" },
   confMedium: "medium confidence: link based on secondary sources",
   concerns: "Concerns:",
   comment: "Author's comment (Ukrainian)",

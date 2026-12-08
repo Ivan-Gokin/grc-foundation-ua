@@ -763,6 +763,55 @@
       }
     },
     {
+      "name": "approximation",
+      "path": "approximation.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "How far Ukraine has implemented an EU act, as a study or official review assessed it. The acts listed with a status other than not_subject are Ukraine's EU-integration agenda in the digital field.",
+      "schema": {
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "implemented",
+                "partial",
+                "not_implemented",
+                "in_progress",
+                "not_subject"
+              ]
+            },
+            "description": "Blank when the act is not assessed on its own (a delegated or implementing act); the assessment then names its parent act."
+          },
+          {
+            "name": "assessment_uk",
+            "type": "string",
+            "description": "The assessment, its date and any later steps, in Ukrainian."
+          },
+          {
+            "name": "assessment_en",
+            "type": "string",
+            "description": "The same in English."
+          }
+        ],
+        "primaryKey": "source_id",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "actors",
       "path": "actors.csv",
       "format": "csv",
