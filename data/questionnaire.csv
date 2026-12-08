@@ -29,3 +29,10 @@ q4,yes,26,cloudProvide,cloud,,,Надаємо хмарні послуги або
 q4,yes,27,cloudUse,cloud-users,,,Користуємося хмарними послугами або ЦОД стороннього надавача,We use cloud services or a third-party data centre
 q4,yes,28,aiProvide,ai,,,Розробляємо системи ШІ або постачаємо їх іншим,We develop AI systems or supply them to others
 q4,yes,29,aiUse,ai-users,,,Застосовуємо системи ШІ у своїй роботі,We use AI systems in our work
+q5,yes,30,none,,yes,yes,"Ні, працюємо лише в Україні","No, we work only in Ukraine"
+q5,yes,31,established,eu-established,,,"Маємо філію, дочірню компанію чи представництво в ЄС","We have a branch, subsidiary or office in the EU"
+q5,yes,32,customers,eu-customers,,,Пропонуємо товари чи послуги людям в ЄС або відстежуємо їхню поведінку онлайн,We offer goods or services to people in the EU or monitor their behaviour online
+q5,yes,33,products,eu-products,,,"Наші продукти (обладнання, ПЗ, підключені пристрої) продають в ЄС","Our products (hardware, software, connected devices) are sold in the EU"
+q5,yes,34,digital,eu-digital,,,"Надаємо клієнтам в ЄС хмарні, хостингові, керовані чи платформні послуги","We provide cloud, hosting, managed or platform services to customers in the EU"
+q5,yes,35,ai,eu-ai,,,Результати наших ШІ-систем використовують в ЄС,The output of our AI systems is used in the EU
+q5,yes,36,finict,eu-fin-ict,,,Надаємо ІКТ-послуги фінансовим установам ЄС,We provide ICT services to EU financial entities

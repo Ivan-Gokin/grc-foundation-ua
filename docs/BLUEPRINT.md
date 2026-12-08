@@ -254,6 +254,8 @@ The site exports what the reader sees and adds blank columns for the organisatio
 
 - **Bills** (`type=ua_bill`, `status=draft`) are a watch list. Include a bill only if it would create obligations for organisations and is a government bill, has passed first reading, or is tied to an EU commitment. Keep "станом на <дата>" in `comment_uk`. When it is adopted, add the law as a new row with an `adopts` relation from the law to the bill and set the bill to `repealed`; if it is withdrawn, set it to `repealed` with a comment.
 - **EU acts** (`scope=reference`) follow the same rules as Ukrainian acts. When Ukraine adopts a law that approximates one, link the Ukrainian law to the EU act: `transposes` for a directive, `applies` for a regulation.
+  - An EU act binds a Ukrainian organisation only through a link to the EU market (sector group `eu`: an EU establishment, customers in the EU, products on the EU market, digital services to EU customers, AI output used in the EU, ICT services to EU financial entities). So every `applicability.csv` row of an EU act names a code of that group, as the sector or in `requires`, and the scope article in `basis` (GDPR Art. 3(2), NIS2 Art. 26, AI Act Art. 2, CRA Art. 2). An act that binds only EU organisations gets `eu-established`. Its act-level condition says when it reaches a Ukrainian organisation.
+  - An EU act with a row that holds for the reader stands among the mandatory acts and drives controls once its provisions are mapped. Without an `eu` code in the profile an EU act is orientation only, on the «Reference: EU law» tab.
 
 ### 4.3 When an act changes
 

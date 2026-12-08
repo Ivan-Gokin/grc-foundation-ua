@@ -2,6 +2,12 @@
 
 ## Data (unreleased)
 
+- **New dimension «Зв'язок з ринком ЄС»: EU acts that bind a Ukrainian organisation directly become mandatory for it.**
+  - Six codes in a new sector group `eu` and a fifth question in the questionnaire: an establishment in the EU, customers or users in the EU, products on the EU market, digital services to customers in the EU, AI output used in the EU, ICT services to EU financial entities.
+  - Every applicability row of an EU act now names one of these codes and the scope article: the GDPR (Art. 3), NIS2 (Art. 26), the AI Act (Art. 2), the CRA (Art. 2, 13), the DSA (Art. 2, 13), the Data Act (Art. 1(3)), the DGA (Art. 11(3)), DORA through ICT contracts (Arts. 28–31). Acts that bind only EU organisations (EECC, PSD2, eIDAS, CER, ePrivacy and others) need `eu-established`. Every EU act has an act-level condition saying when it reaches a Ukrainian organisation.
+  - The engine (`assets/js/engine.js`): such acts join the mandatory list and, once their provisions are mapped, the controls table; without an EU code they stay on the EU tab for orientation. Step 5 lists them under «Право ЄС, що діє для вас прямо»; the register marks them «ЄС, діє для вас».
+  - A new SoA regression profile `saas-eu` (cloud, personal data, EU customers, digital services to the EU).
+
 - **Six chains from EU acts to Ukrainian law**: NIS2 → Law 4336-IX → Law 2163-VIII → bill 12207; DORA → NBU 178/2022, 4/2021, 24/2025, 143/2025; PSD2 → Law 1591-IX → NBU 58/2023, 64/2025; EECC → Law 1089-IX → Law 4670-IX; eIDAS → Law 2155-VIII → eIDAS 2.0; GDPR → Convention 108 → Law 2297-VI → bill 8153.
   - New or checked relations: the four NBU resolutions name DORA in their preambles (`applies`), NBU 64/2025 names PSD2, the President's Office says Law 1591-IX aligns with PSD2, SSSCIP says Law 4336-IX is based on NIS2. NBU 58/2023 and Law 2155-VIII rest on the IEP/IER study by L. Oleksiuk (2025) and are marked medium.
 
