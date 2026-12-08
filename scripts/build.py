@@ -55,6 +55,7 @@ COPY = ["index.html", "404.html", "assets", "content", "data"]
 ELI_PROPS = {"based_on", "amends", "repeals", "transposes", "applies", "ensures_implementation_of",
              "commences", "cites", "related_to"}
 DL_PROPS = {"adopts"}
+DCT_PROPS = {"replaces"}  # dct:replaces: took over the role of an act that was never formally repealed
 IN_FORCE = {"in_force": "eli:InForce-inForce", "repealed": "eli:InForce-notInForce",
             "not_yet_in_force": "eli:InForce-notInForce"}
 UKR = "http://publications.europa.eu/resource/authority/country/UKR"
@@ -74,6 +75,7 @@ CONTEXT = {
     **{p: {"@id": f"eli:{p}", "@type": "@id"} for p in sorted(ELI_PROPS | {"in_force", "jurisdiction", "type_document",
                                                                           "passed_by", "language", "is_realized_by"})},
     "adopts": {"@id": "eli-dl:adopts", "@type": "@id"},
+    "replaces": {"@id": "dct:replaces", "@type": "@id"},
     "foresees_change_of": {"@id": "eli-dl:foresees_change_of", "@type": "@id"},
     "id_local": "eli:id_local",
     "number": "eli:number",
@@ -100,7 +102,7 @@ def eli_document(meta, sources, types, relations):
     for r in relations:
         src = by_id[r["source_id"]]
         prop = r["relation"]
-        if src["status"] == "draft" and prop not in DL_PROPS:
+        if src["status"] == "draft" and prop not in DL_PROPS | DCT_PROPS:
             prop = "foresees_change_of"
         links.setdefault(r["source_id"], {}).setdefault(prop, []).append(iri(by_id[r["related_id"]]["eli"]))
 
@@ -160,7 +162,8 @@ REL_UK = {"equal": "= збігається із заходом", "subset_of": "�
           "intersects_with": "∩ перетинається із заходом", "no_relationship": "∅ немає відповідника"}
 LINK_UK = {"based_on": "видано на підставі", "amends": "змінює", "repeals": "скасовує", "transposes": "транспонує",
            "applies": "узгоджено з", "ensures_implementation_of": "забезпечує виконання", "commences": "вводить у дію",
-           "cites": "посилається на", "related_to": "пов'язаний з", "adopts": "ухвалено за проєктом"}
+           "cites": "посилається на", "related_to": "пов'язаний з", "adopts": "ухвалено за проєктом",
+           "replaces": "фактично замінює"}
 STATUS_UK = {"in_force": "чинний", "repealed": "втратив чинність", "not_yet_in_force": "ще не чинний", "draft": "проєкт",
              "unknown": "невідомо"}
 REVIEW_UK = {"ai_draft": "ШІ, не вичитано", "draft": "чернетка", "imported": "імпорт", "reviewed": "перевірено"}
@@ -255,7 +258,7 @@ def readable_workbook(path, meta, sources, types, sectors, appl, relations, prov
            ["Акт", "Зв'язок", "Властивість ELI", "Пов'язаний акт", "Правова підстава", "Де знайдено", "Достовірність", "ELI акта", "ELI пов'язаного"],
            [[ref(src[r["source_id"]]) + (" (проєкт)" if src[r["source_id"]]["status"] == "draft" else ""),
              LINK_UK.get(r["relation"], r["relation"]) + (" (за проєктом)" if src[r["source_id"]]["status"] == "draft" and r["relation"] != "adopts" else ""),
-             ("eli-dl:" if r["relation"] == "adopts" else "eli:") + r["relation"], ref(src[r["related_id"]]), r["basis_uk"], r["source_url"],
+             {"adopts": "eli-dl:", "replaces": "dct:"}.get(r["relation"], "eli:") + r["relation"], ref(src[r["related_id"]]), r["basis_uk"], r["source_url"],
              {"high": "висока", "medium": "середня"}.get(r["confidence"], r["confidence"]), eli(src[r["source_id"]]), eli(src[r["related_id"]])]
             for r in relations],
            [32, 22, 26, 32, 60, 30, 12, 34, 34])
