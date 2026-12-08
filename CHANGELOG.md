@@ -2,6 +2,13 @@
 
 ## Data (unreleased)
 
+- **Two new key chains.**
+  - «Оцінювання стану кіберзахисту»: from the repealed independent audit (CMU 257/2023) to self-assessment and external assessment under CMU 1799/2025, Orders 534/2026 and 285/2026, and where the results go.
+  - «Критична інфраструктура»: from designating an object (Law 1882-IX, CMU 1109) through CII identification (CMU 943) and the security passport (CMU 818) to the protection plan (Order 627/772), the general requirements (CMU 518) and Order 75; OT/ICS (Order 463) is the last, non-binding step.
+- **Currency checks in `scripts/validate.py`.**
+  - A chain step on a repealed act is an error, unless the act that repealed it is also a step of the chain (a chain that tells the history).
+  - An act in force that sets requirements but rests only on repealed acts is a warning (now: Order 702/2024, based on CMU 257/2023 and Order 228/2024).
+  - A row that points to another row («рядок ua-…:p5») that does not exist is an error; one that points to a repealed act is a warning.
 - **The owner closed all 99 open questions of the 2026-12 reviews** (`data/owner_questions.csv`, decided 2026-12-08).
   - New sector codes: insurers and non-bank financial payment service providers (`payment-providers`).
   - New act: SSSCIP Order No. 509 of 19.08.2021, which names the NATO documents and military standards for building and accrediting systems with NATO restricted information, and a new key chain «Інформація НАТО». The Law on State Secrets (Arts. 20, 21, 22–28) now also shows for NATO information.
