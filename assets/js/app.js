@@ -821,7 +821,7 @@
     // a public authority or local council is also «Органи влади та ОМС» (acts addressed to them only, e.g. ПКМУ № 1516);
     // a bank and a non-bank financial institution get their own codes (НБУ № 95, 178, 4 and НБУ № 143 name them only)
     q1: { multi: true, opts: [["public", ["public-sector", "state-bodies"]], ["publicEnt", ["public-sector"]], ["defence", ["defence"]], ["defind", ["defence-industry"]],
-      ["bank", ["banks"]], ["nonbank", ["nonbank-fi"]], ["finance", ["finance"]], ["telecom", ["telecom"]], ["infra", ["ics"]], ["health", ["health"]], ["platforms", ["platforms"]], ["trust", ["trust"]],
+      ["bank", ["banks"]], ["payment", ["payment-providers"]], ["insurer", ["insurers"]], ["nonbank", ["nonbank-fi"]], ["finance", ["finance"]], ["telecom", ["telecom"]], ["infra", ["ics"]], ["health", ["health"]], ["platforms", ["platforms"]], ["trust", ["trust"]],
       ["vendors", ["vendors"]], ["suppliers", ["ict-suppliers", "security-services"]], ["other", []]] },
     q2: { multi: true, opts: [["pd", ["personal-data"]], ["sir", ["public-sir"]], ["restricted", ["public-restricted"]], ["secrets", ["state-secrets"]],
       ["nato", ["nato-info"]]] },
