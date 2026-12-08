@@ -2145,6 +2145,7 @@
       L(m, "parameter") ? `<p><b>${esc(t("colParam"))}:</b> <span${isFallback(m, "parameter") ? ' lang="uk"' : ""}>${esc(L(m, "parameter"))}</span></p>` : "",
       p.applies_to ? `<p><b>${esc(t("appliesOnly"))}:</b> ${esc(appliesText(p.applies_to))}</p>` : "",
       L(src, "act_condition") ? `<p><b>${esc(t("actCondition"))}:</b> ${esc(L(src, "act_condition"))}</p>` : "",
+      L(src, "mapping_scope") ? `<p><b>${esc(t("mappingScope"))}:</b> <span${isFallback(src, "mapping_scope") ? ' lang="uk"' : ""}>${esc(L(src, "mapping_scope"))}</span></p>` : "",
       groundsOf(m) ? `<p><b>${esc(t("colGrounds"))}:</b> ${esc(groundsLabel(groundsOf(m)))}. ${esc(t("groundsHint"))}</p>${decisionsHtml(decisionsOf(m))}` : "",
       policyText(m) ? `<p><b>${esc(t("driverPolicy"))}:</b> ${policyLinks(idsOfList(m.policies))} <span class="muted">(${esc(t("policyBase"))})</span></p>` : "",
       p.notes ? `<p><b>${esc(t("driverCaveat"))}:</b> <span${S.lang === "en" ? ' lang="uk"' : ""}>${esc(p.notes)}</span></p>` : "",
@@ -4151,6 +4152,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       const more = [
         concerns ? `<p><b>${esc(t("concerns"))}</b> ${esc(concerns)}</p>` : "",
         L(s, "act_condition") ? `<p><b>${esc(t("actCondition"))}:</b> ${esc(L(s, "act_condition"))}</p>` : "",
+        L(s, "mapping_scope") ? `<p><b>${esc(t("mappingScope"))}:</b> <span${isFallback(s, "mapping_scope") ? ' lang="uk"' : ""}>${esc(L(s, "mapping_scope"))}</span></p>` : "",
         s.checked_edition ? `<p class="muted">${esc(t("checkedEdition"))}: <span lang="uk">${esc(s.checked_edition)}</span></p>` : "",
         corpusLine(s),
         comment, s.eli ? `<p>${eliLine(s)}</p>` : "",

@@ -428,6 +428,7 @@ window.GRC_I18N.en = {
   colGrounds: "Grounds",
   andWord: "and",
   actCondition: "Condition for the whole act",
+  mappingScope: "What the mapping covers",
   checkedEdition: "Checked against the edition",
   notWord: "not",
   groundsFileNote: "Marks \"author's assumption\", \"regulator's position\", \"established practice\" in the legal drivers column: the row rests on an interpretation, not directly on the act text. The interpretations themselves are on the \"Decisions\" sheet.",
