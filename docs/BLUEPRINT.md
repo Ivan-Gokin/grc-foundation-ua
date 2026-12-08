@@ -176,7 +176,7 @@ Requirements often sit several levels deep: a law delegates to the Cabinet of Mi
 
 1. Record the chain in `source_relations.csv` (`ua-cmu-518-2019 based_on ua-law-2163-viii`), with the legal basis in `basis_uk` (usually the preamble: "Відповідно до ч. 3 ст. 5 Закону..."), where you found it in `source_url`, and `confidence`: `high` if taken from the act itself, `medium` if from secondary sources. The row always reads "source_id *relation* related_id", in the direction of the ELI ontology: the newer or lower act is the `source_id`. The `relation` is a property of the ELI ontology 1.5:
 
-   | `relation` | Use it when the `source_id`... | On the Chains tab |
+   | `relation` | Use it when the `source_id`... | In the act's links |
    |---|---|---|
    | `based_on` | is adopted under an enabling act (a CMU resolution under a law, an order under a resolution, a delegated EU act under its basic act) | nested |
    | `transposes` | approximates or transposes an EU directive | nested, badge |
@@ -198,7 +198,7 @@ Requirements often sit several levels deep: a law delegates to the Cabinet of Mi
 
 **Machine-readable chains.** On publication, `scripts/build.py` turns `sources.csv` and `source_relations.csv` into `data/eli.jsonld`: every act as an `eli:LegalResource` (bills and proposals as `eli:Work`) with its ELI, type, date, force, issuer, official-language title and the chain links as ELI properties (pillar II). The file is not kept in the repository.
 
-**Key chains.** `chains.csv` (a chain's title and short description) and `chain_steps.csv` (the steps in order: act, provision, what it does in the chain) narrate a path through the register; the site shows them above the tree on the "Chains" tab. The links between the acts are still recorded in `source_relations.csv`: a key chain explains them, it does not replace them.
+**Key chains.** `chains.csv` (a chain's title and short description) and `chain_steps.csv` (the steps in order: act, provision, what it does in the chain) narrate a path through the register; the site shows them folded at the top of the Acts page, above the list; with a profile, those that concern the reader come first. The links between the acts are still recorded in `source_relations.csv`: a key chain explains them, it does not replace them.
 
 ### 3.5 Mapping methodology
 

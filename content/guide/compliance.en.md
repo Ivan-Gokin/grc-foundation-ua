@@ -19,6 +19,6 @@ If you are starting work in a public authority or at a critical infrastructure o
 5. **Design incident response** with mandatory reporting to CERT-UA from the start: classification by severity and deadlines.
 6. **Find the overlaps early.** If you are implementing an ISMS, decide which controls the systems inherit from the ISMS level, so you do not run two parallel projects or repeat the same thing system by system.
 
-How the documents behind this map connect is shown by the [key chains](#/sources?scope=core&mode=chains#chain-system-baseline).
+How the documents behind this map connect is shown by the [key chains](#/sources?scope=core#chain-system-baseline).
 
 When the requirements for the organisation and for each system exist as data, they can be checked automatically: [GRC engineering](#/guide?c=grc).

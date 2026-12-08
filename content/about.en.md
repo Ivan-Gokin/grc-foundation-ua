@@ -2,6 +2,10 @@
 
 <p class="chapter-lead">Compliant ISMS Kreslenyk is an open reference of cybersecurity requirements for organisations operating in Ukraine. It answers three questions: which acts apply to me, what exactly they require, and which controls of a standard meet those requirements. It is used by security leads, compliance specialists, auditors and consultants, and by anyone building an information security management system.</p>
 
+## Who is who in the national cybersecurity system
+
+<div id="about-ncs"></div>
+
 ## Disclaimer
 
 This is a reference tool, not legal advice. Applicability and mappings are the authors' opinion. Check conclusions against the official texts.
