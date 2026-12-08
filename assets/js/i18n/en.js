@@ -275,7 +275,7 @@ window.GRC_I18N.en = {
   mapTagIn_member_of: "member of the selected body",
   mapTag_agrees_with: "agrees the selected body's profiles",
   mapTagIn_agrees_with: "the selected body agrees profiles with it",
-  mapSysSecretsNote: "a separate regime; no NIST SP 800-53 baseline profile",
+  mapSysSecretsNote: "a separate regime; a baseline profile exists but is restricted and not published here",
   refNote: "EU acts and proposals for reference: they do not apply directly to organisations operating only in Ukraine, but they show where Ukrainian law is heading. They never feed the controls table.",
   chainsIntro: "How requirements flow from level to level: a law, a Cabinet resolution, a regulator's order. Indentation means \"based on\". Under each act: amendments, repeals and the legal basis of the link. Click an act to open it in the list.",
   chainsNone: "No chains for these filters.",
