@@ -639,7 +639,7 @@
           {
             "name": "relation",
             "type": "string",
-            "description": "ELI property: based_on (empowered by an enabling act) | amends | repeals | transposes (EU directive) | applies (conforms with, e.g. an EU regulation) | ensures_implementation_of (e.g. a treaty, a strategy) | commences | cites | related_to | adopts (ELI-DL: law adopted from a bill). Links from drafts are proposed changes."
+            "description": "ELI property: based_on (empowered by an enabling act) | amends | repeals | transposes (EU directive) | applies (conforms with, e.g. an EU regulation) | ensures_implementation_of (e.g. a treaty, a strategy) | commences | cites | related_to | adopts (ELI-DL: law adopted from a bill) | replaces (dct:replaces: took over the role of an act never formally repealed; the replaced act gets role context). Links from drafts are proposed changes."
           },
           {
             "name": "related_id",

@@ -10,6 +10,10 @@
   - New provisions, among them archive safekeeping (MoJ Rules 1000/5), paper records (CMU 55/2018), regulator's orders (Laws 1089-IX, 1907-IX), Table 5.1 of ND TZI 3.6-004-21.
   - Acts the owner decided to add whose texts still have to be saved by hand: `docs/library-queue.md`.
 
+- **Batch 11: payments and information law.** Eight acts mapped to controls, 203 provisions and 839 mappings: NBU Resolutions No. 123/2024 (information security of payment services providers), 58/2023 and 80/2025, the Laws on Payment Services (1591-IX), on Information (2657-XII), on Electronic Documents (851-IV) and on Public Electronic Registers (1907-IX), and CMU Resolution No. 263/2022. They went through five rounds of hostile review by AI reviewers (`docs/review-2026-12-b11`); valid major comments per round fell 46 → 40 → 34 → 28 → 15. The review stopped at its round cap without converging, so `data/ai_reviews.csv` records the acts as not converged. No person has checked the mappings yet.
+- **19 new owner questions** (`data/owner_questions.csv`, ids `B11-…`): register conditions for NBU 123, NBU 80 and NBU 58 and CMU 263, scope (users of register data, a report on eliminated violations), readings of the law (critical technological information under Law 80/94, Law 1907-IX versus Law 80/94 on cloud providers in wartime), three proposed rules for `data/decisions.csv`, and acts to add to the library.
+- **New relation `replaces` (`dct:replaces`)** for an act that took over the role of one that was never formally repealed: Orders 409 and 419 replace the 2024 base profile 317, Order 810 replaces 354, Order 811 replaces ER-09, Order 285 replaces 702. The validator warns when a replaced act still sets requirements and stops a chain step on a replaced act unless its successor is in the chain.
+
 ## Site (unreleased)
 
 - **Start page speaks of risk scenarios too.**
@@ -108,11 +112,6 @@ The first steps of the multi-jurisdiction plan (audit «КРЕСЛЕНИК дл�
   - how far a decision binds;
   - periods of validity.
 - Four duplicate rows were removed from `data/csf_policies.csv`.
-
-## Data (unreleased)
-
-- **Batch 11: payments and information law.** Eight acts mapped to controls, 203 provisions and 839 mappings: NBU Resolutions No. 123/2024 (information security of payment services providers), 58/2023 and 80/2025, the Laws on Payment Services (1591-IX), on Information (2657-XII), on Electronic Documents (851-IV) and on Public Electronic Registers (1907-IX), and CMU Resolution No. 263/2022. They went through five rounds of hostile review by AI reviewers (`docs/review-2026-12-b11`); valid major comments per round fell 46 → 40 → 34 → 28 → 15. The review stopped at its round cap without converging, so `data/ai_reviews.csv` records the acts as not converged. No person has checked the mappings yet.
-- **19 new owner questions** (`data/owner_questions.csv`, ids `B11-…`): register conditions for NBU 123, NBU 80 and NBU 58 and CMU 263, scope (users of register data, a report on eliminated violations), readings of the law (critical technological information under Law 80/94, Law 1907-IX versus Law 80/94 on cloud providers in wartime), three proposed rules for `data/decisions.csv`, and acts to add to the library.
 
 ## Release data-2026.12.03 (2026-12-03)
 
