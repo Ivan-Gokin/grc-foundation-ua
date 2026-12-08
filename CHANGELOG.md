@@ -52,6 +52,7 @@
 
 ## Site (unreleased)
 
+- **Map: the state-secrets row no longer says there is no baseline profile.** It exists but is restricted, so it is not published here.
 - **Start page speaks of risk scenarios too.**
   - The lead says what the Excel file holds now: which controls you need, which provision says so, and which attacks on your sector they protect against.
   - The example row is A.8.19 for a bank: NBU Resolution No. 95, the act's requirement, and the scenario it protects against (S7). The link for those who need only the scenarios goes to the step «Хто атакує».
