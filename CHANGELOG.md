@@ -2,6 +2,12 @@
 
 ## Data (unreleased)
 
+- **Technical ND TZI: three regulatory chains, role context** (owner decision B-ND-TECH, AUTH-55).
+  - New chains: «Засоби захисту від НСД» (Decree 1229/99 → state expertise 93/2007 → criteria 2.5-004-99 and 2.5-005-99 → 3.6-001-2000 → expertise procedure 2.6-001-2011 and methods 2.7-009/010-2009), «Об'єкти інформаційної діяльності» (1229/99 → DSTU 3396.1 → site categorisation 1.6-005-2013 → emanation recommendations of 1995 → copier classifier and use → method for detecting covert devices 2.7-011-2012), «Засоби пошуку і протидії» (1229/99 → 93/2007 → classifier 1.5-002-2012 → radio detectors, non-linear junction detectors, telephone-line equipment).
+  - The 14 technical documents become context acts: each one's «Обсяг зіставлення» says whom the text binds and which chain shows its place. They leave the coverage count: 107 of 153 acts are mapped (70%).
+  - 34 new `cites` / `based_on` relations from the documents' normative references and scope sections.
+  - Library queue: the certification rules 75/91 of 2007, the permit regulation cited by 2.7-011-2012, and the approval orders of the technical ND TZI.
+
 - **ND TZI, batch 3: site categorisation and copiers mapped; technical documents explained** (`mappings/system-protection.xlsx`, 3 provisions, AI-extracted and not yet proofread).
   - 1.6-005-2013 (categorisation of sites where restricted information circulates: category IV or III, list of sites, commission, review every five years) and 2.7-002-99 (copiers for restricted information).
   - 14 technical documents (equipment requirements and test methods, classifiers, state expertise of tools, method for detecting covert devices) get an act-level «Обсяг зіставлення»: there is nothing in ISO/IEC 27001 or NIST CSF to map them to. How to count them is owner question B-ND-TECH.
