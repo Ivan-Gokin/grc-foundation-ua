@@ -47,7 +47,7 @@ window.GRC_I18N.en = {
   thanksEmpty: "Nobody here yet: be the first!",
   thanksEmptyText: "Check a few mappings, report an error or a missing act, and your name will appear in this table.",
   thanksHow: "Ways to help ↑",
-  thanksName: "Name",
+  thanksName: "Who",
   thanksWhat: "Contribution",
   craftReset: "Start over",
   craftResetConfirm: "Click again to clear all answers",
