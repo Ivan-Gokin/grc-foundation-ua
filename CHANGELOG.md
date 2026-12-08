@@ -6,6 +6,24 @@
   - 1.6-005-2013 (categorisation of sites where restricted information circulates: category IV or III, list of sites, commission, review every five years) and 2.7-002-99 (copiers for restricted information).
   - 14 technical documents (equipment requirements and test methods, classifiers, state expertise of tools, method for detecting covert devices) get an act-level «Обсяг зіставлення»: there is nothing in ISO/IEC 27001 or NIST CSF to map them to. How to count them is owner question B-ND-TECH.
 
+- **ND TZI, batch 2: the security-system documents of 2024 and the 1999 criteria mapped** (`mappings/system-protection.xlsx`, 14 provisions, AI-extracted and not yet proofread).
+  - 3.6-006-24 (selection of measures): programme and profile choice, base / sector / target profiles, compensating measures. The catalogue itself is not mapped row by row; act-level «Обсяг зіставлення» explains why and points to the SP 800-53 layer.
+  - 2.3-025-24, Volume 1 (assessment method: plan, per-measure assessment with examine / interview / test, report and follow-up); Volumes 2 and 3 as one row each.
+  - 2.5-004-99 (service groups and assurance levels) and 2.5-005-99 (classes 1–3 of automated systems and standard profiles).
+  - 1.1-003-99 (terminology) is now a context act: it sets no requirements.
+
+- **ND TZI, batch 1: nine SSSCIP normative documents mapped** (`mappings/system-protection.xlsx`, 25 provisions, about 110 links, AI-extracted and not yet proofread).
+  - 1.4-001-2000 (information protection service), 3.7-003-2023 (building the comprehensive protection system), 3.6-005-21 (security categorisation), 2.6-004-21 (security authorisation package), 2.5-010-2003 (web pages of state bodies), 2.5-008-2002 (confidential information in class 2 systems), 1.1-002-99 (general provisions), 3.7-001-99 (technical specification), 3.6-001-2000 (technical protection tools; act split into users and vendors).
+  - Steps that only a state body can take (state expertise, authorisation decision, SSSCIP agreement of specifications) get «—» rows under AUTH-06.
+  - Coverage: 91 of 170 acts mapped to controls (54%).
+
+- **Two new key chains.**
+  - «Оцінювання стану кіберзахисту»: from the repealed independent audit (CMU 257/2023) to self-assessment and external assessment under CMU 1799/2025, Orders 534/2026 and 285/2026, and where the results go.
+  - «Критична інфраструктура»: from designating an object (Law 1882-IX, CMU 1109) through CII identification (CMU 943) and the security passport (CMU 818) to the protection plan (Order 627/772), the general requirements (CMU 518) and Order 75; OT/ICS (Order 463) is the last, non-binding step.
+- **Currency checks in `scripts/validate.py`.**
+  - A chain step on a repealed act is an error, unless the act that repealed it is also a step of the chain (a chain that tells the history).
+  - An act in force that sets requirements but rests only on repealed acts is a warning (now: Order 702/2024, based on CMU 257/2023 and Order 228/2024).
+  - A row that points to another row («рядок ua-…:p5») that does not exist is an error; one that points to a repealed act is a warning.
 - **The owner closed all 99 open questions of the 2026-12 reviews** (`data/owner_questions.csv`, decided 2026-12-08).
   - New sector codes: insurers and non-bank financial payment service providers (`payment-providers`).
   - New act: SSSCIP Order No. 509 of 19.08.2021, which names the NATO documents and military standards for building and accrediting systems with NATO restricted information, and a new key chain «Інформація НАТО». The Law on State Secrets (Arts. 20, 21, 22–28) now also shows for NATO information.
@@ -13,6 +31,18 @@
   - Mapping rules on the method page, with decisions AUTH-42 to AUTH-54.
   - New provisions, among them archive safekeeping (MoJ Rules 1000/5), paper records (CMU 55/2018), regulator's orders (Laws 1089-IX, 1907-IX), Table 5.1 of ND TZI 3.6-004-21.
   - Acts the owner decided to add whose texts still have to be saved by hand: `docs/library-queue.md`.
+- **Eleven SSSCIP orders that had no mapping are settled.**
+  - Mapped: OT/ICS cyber protection recommendations (463/2023, by CSF 1.1 category, with the standard target profiles), cloud service recommendations (505/2024, one row per catalogue domain, for cloud providers), the CI protection plan against the design threat «cyberattack/cyber incident» (627/772), the model public offer for vulnerability search (141/2026), AI cyber protection recommendations (154/2026).
+  - Not mapped, with the reason said once at act level: forms and procedures for sectoral authorities (44/2026, 23/2021); recommendations whose basis was repealed (702/2024 on the independent audit under CMU 257/2023); documents of the experimental declaration procedure of CMU 627/2024, repealed from 01.01.2026 (base profile 317/2024, assessment recommendations 354/2024, target profile guidance ER-09/2025).
+- **Library: nine more acts from the queue** (texts saved from zakon.rada by the owner, 2026-12-08).
+  - New in the register and the corpus: Laws No. 1953-IX and No. 2463-IX, Law No. 4466-IX «Про факторинг», CMU Resolutions No. 1500/2022, No. 1298/2023 and No. 798/2023, NBU Resolutions No. 82/2025, No. 172/2023 and No. 64/2025, and Arts. 257, 258 of the Civil Code.
+  - New provisions: CMU 798/2023 (qualified signatures, seals and time stamps in state institutions), CMU 1298/2023 (signer duties; protection of systems that run signature software), NBU 172/2023 (access to e-document systems, integrity of e-documents, digital handwritten signature, certificate revocation), NBU 82/2025 (open banking certificates).
+  - Rows that waited on these texts are checked and lose their `[ПЕРЕВІРИТИ]` marks: the start date of open banking and Section V of NBU Regulation No. 58 (01.12.2025, after Law No. 2463-IX), regulatory capital in NBU Regulation No. 123, technical administrators of public registers (Law No. 4466-IX widened them and has no transitional rules), the limitation period (Civil Code), CMU 263 and its link to CMU 1500.
+  - A finding: CMU 764 item 105 refers to CMU 1298 for cryptographic parameters, but the current text of CMU 1298 sets none (the paragraph was deleted in 2024). The row says so.
+
+- **Batch 11: payments and information law.** Eight acts mapped to controls, 203 provisions and 839 mappings: NBU Resolutions No. 123/2024 (information security of payment services providers), 58/2023 and 80/2025, the Laws on Payment Services (1591-IX), on Information (2657-XII), on Electronic Documents (851-IV) and on Public Electronic Registers (1907-IX), and CMU Resolution No. 263/2022. They went through five rounds of hostile review by AI reviewers (`docs/review-2026-12-b11`); valid major comments per round fell 46 → 40 → 34 → 28 → 15. The review stopped at its round cap without converging, so `data/ai_reviews.csv` records the acts as not converged. No person has checked the mappings yet.
+- **19 new owner questions** (`data/owner_questions.csv`, ids `B11-…`): register conditions for NBU 123, NBU 80 and NBU 58 and CMU 263, scope (users of register data, a report on eliminated violations), readings of the law (critical technological information under Law 80/94, Law 1907-IX versus Law 80/94 on cloud providers in wartime), three proposed rules for `data/decisions.csv`, and acts to add to the library.
+- **New relation `replaces` (`dct:replaces`)** for an act that took over the role of one that was never formally repealed: Orders 409 and 419 replace the 2024 base profile 317, Order 810 replaces 354, Order 811 replaces ER-09, Order 285 replaces 702. The validator warns when a replaced act still sets requirements and stops a chain step on a replaced act unless its successor is in the chain.
 
 ## Site (unreleased)
 
@@ -112,11 +142,6 @@ The first steps of the multi-jurisdiction plan (audit «КРЕСЛЕНИК дл�
   - how far a decision binds;
   - periods of validity.
 - Four duplicate rows were removed from `data/csf_policies.csv`.
-
-## Data (unreleased)
-
-- **Batch 11: payments and information law.** Eight acts mapped to controls, 203 provisions and 839 mappings: NBU Resolutions No. 123/2024 (information security of payment services providers), 58/2023 and 80/2025, the Laws on Payment Services (1591-IX), on Information (2657-XII), on Electronic Documents (851-IV) and on Public Electronic Registers (1907-IX), and CMU Resolution No. 263/2022. They went through five rounds of hostile review by AI reviewers (`docs/review-2026-12-b11`); valid major comments per round fell 46 → 40 → 34 → 28 → 15. The review stopped at its round cap without converging, so `data/ai_reviews.csv` records the acts as not converged. No person has checked the mappings yet.
-- **19 new owner questions** (`data/owner_questions.csv`, ids `B11-…`): register conditions for NBU 123, NBU 80 and NBU 58 and CMU 263, scope (users of register data, a report on eliminated violations), readings of the law (critical technological information under Law 80/94, Law 1907-IX versus Law 80/94 on cloud providers in wartime), three proposed rules for `data/decisions.csv`, and acts to add to the library.
 
 ## Release data-2026.12.03 (2026-12-03)
 

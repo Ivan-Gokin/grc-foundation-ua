@@ -25,9 +25,10 @@ ENUMS = {
     "binding": {"mandatory", "recommended"},
     "role": {"requirements", "context", "procedural", "amending"},
     "text_access": {"public", "restricted"},
-    # ELI ontology 1.5 properties (eli:) plus ELI-DL "adopts" (eli-dl:) for a law adopted from a bill
+    # ELI ontology 1.5 properties (eli:) plus ELI-DL "adopts" (eli-dl:) for a law adopted from a bill, and Dublin Core
+    # "replaces" (dct:) for an act that took over another's role while the older one was never formally repealed
     "relation": {"based_on", "amends", "repeals", "transposes", "applies", "ensures_implementation_of",
-                 "commences", "cites", "related_to", "adopts"},
+                 "commences", "cites", "related_to", "adopts", "replaces"},
     "scope": {"core", "reference"},
     # the map of the national cybersecurity system (actors.csv, actor_relations.csv, actor_acts.csv)
     "band": {"coord", "main", "other"},
@@ -334,6 +335,8 @@ def main():
         check_enum("source_relations.csv", r, "verified", "yesno")
         if r["source_id"] in sources and r["related_id"] in sources:
             a, b = by_src[r["source_id"]], by_src[r["related_id"]]
+            if r["relation"] == "replaces" and b["status"] == "repealed":
+                warnings.append(f"source_relations.csv:{r['_line']}: '{b['id']}' is repealed: use repeals (by the act that repealed it), not replaces")
             if r["relation"] == "adopts" and not (b["status"] == "draft" and a["status"] != "draft"):
                 err("source_relations.csv", r, "adopts links an adopted act (source_id) to the draft it was adopted from (related_id)")
             if r["relation"] == "transposes" and not b["id"].startswith("eu-dir-"):
@@ -361,6 +364,41 @@ def main():
         step_seen.add((r["chain_id"], r["step"]))
         if not r["role_uk"].strip():
             err("chain_steps.csv", r, "role_uk is required")
+
+    # currency: a chain shows the path that applies today. A repealed act may stay as a step only to tell the history,
+    # and then the act that repealed it must be a step of the same chain
+    repealed_by = {}
+    for r in load("source_relations.csv"):
+        if r["relation"] == "repeals":
+            repealed_by.setdefault(r["related_id"], set()).add(r["source_id"])
+    chain_acts = {}
+    for r in load("chain_steps.csv"):
+        chain_acts.setdefault(r["chain_id"], set()).add(r["source_id"])
+    for r in load("chain_steps.csv"):
+        s = by_src.get(r["source_id"])
+        if not s:
+            continue
+        if s["status"] == "repealed" and not (repealed_by.get(s["id"], set()) & chain_acts[r["chain_id"]]):
+            err("chain_steps.csv", r, f"'{s['id']}' is repealed and the act that repealed it is not in chain '{r['chain_id']}': "
+                                      "replace the step with the act in force, or add the successor as a later step")
+    # currency: an act replaced in fact (relation replaces) is no longer the path that applies today
+    replaced_by = {}
+    for r in load("source_relations.csv"):
+        if r["relation"] == "replaces" and r["related_id"] in sources:
+            replaced_by.setdefault(r["related_id"], set()).add(r["source_id"])
+    steps_of = {}
+    for r in load("chain_steps.csv"):
+        steps_of.setdefault(r["chain_id"], set()).add(r["source_id"])
+    for r in load("chain_steps.csv"):
+        succ = replaced_by.get(r["source_id"], set())
+        if succ and not succ & steps_of[r["chain_id"]]:
+            err("chain_steps.csv", r, f"'{r['source_id']}' is replaced in fact by {', '.join(sorted(succ))}, which is not in chain "
+                                      f"'{r['chain_id']}': use the successor, or add it as a later step")
+    for sid, succ in sorted(replaced_by.items()):
+        s = by_src[sid]
+        if s["status"] == "in_force" and s["role"] == "requirements":
+            warnings.append(f"sources.csv:{s['_line']}: '{sid}' is replaced in fact by {', '.join(sorted(succ))} but still sets requirements: "
+                            "set role context and say why in mapping_scope")
 
     # the map of the national cybersecurity system
     actor_rows = load("actors.csv")
@@ -400,6 +438,17 @@ def main():
         if r.get("actor") and r["actor"] not in actors:
             err("source_types.csv", r, f"unknown actor '{r['actor']}'")
 
+    # currency: an act in force that sets requirements but rests only on repealed acts may be dead letter
+    basis = {}
+    for r in load("source_relations.csv"):
+        if r["relation"] == "based_on" and r["source_id"] in sources and r["related_id"] in sources:
+            basis.setdefault(r["source_id"], []).append(by_src[r["related_id"]])
+    for sid, bs in sorted(basis.items()):
+        s = by_src[sid]
+        if s["status"] == "in_force" and s["role"] == "requirements" and all(b["status"] == "repealed" for b in bs):
+            warnings.append(f"sources.csv:{s['_line']}: '{sid}' is in force but every act it is based on is repealed "
+                            f"({', '.join(b['id'] for b in bs)}): check whether it still applies; if not, say so in mapping_scope and set role context")
+
     prov_rows, map_rows, wb_errors = mapdata.read_all(set(controls))
     errors.extend(wb_errors)
     provisions = {r["id"] for r in prov_rows}
@@ -410,6 +459,26 @@ def main():
         for x in filter(None, r["replaced_by"].split(";")):
             if x not in provisions:
                 errors.append(f"retired_provisions.csv:{r['_line']}: replaced_by '{x}' is not a provision")
+    # currency: a row that points to another row («рядок ua-…:p5») must point to one that exists, and not to a repealed act
+    ref_re = re.compile(r"\b((?:ua|eu|intl|nato)-[a-z0-9.\-]+?)(?::([A-Za-z0-9.\-]+))?(?=[\s,;.)\]»]|$)")
+    prefixes = {pid.rsplit(":", 1)[0] for pid in provisions if pid.count(":") > 1}
+    def check_refs(owner, text):
+        for m in ref_re.finditer(text or ""):
+            sid, code = m.group(1).rstrip(".-"), m.group(2)
+            if sid not in sources:
+                continue
+            if by_src[sid]["status"] == "repealed":
+                warnings.append(f"{owner}: refers to '{m.group(0)}' of a repealed act: point to the act in force")
+            if code:
+                rid = f"{sid}:{code.rstrip('.')}"
+                if rid not in provisions and rid not in prefixes:
+                    errors.append(f"{owner}: refers to row '{rid}', which does not exist (renamed, merged or retired?)")
+    for r in prov_rows:
+        for f in ("summary_uk", "notes"):
+            check_refs(r["id"], r.get(f))
+    for r in map_rows:
+        for f in ("parameter_uk", "notes_uk"):
+            check_refs(f"{r['provision_id']} [{r.get('framework_id', '')} {r.get('control_id') or '—'}]", r.get(f))
     for r in prov_rows:
         if not PROV_RE.match(r["id"]):
             err("", r, f"code '{r['id'].split(':', 1)[-1]}' has invalid characters (use a-z, 0-9, '.', ':', '-')")
