@@ -68,6 +68,7 @@
 
 ## Site (unreleased)
 
+- **«Подяки» are back on the Contribute page, now with the sources of mappings**: ENISA (NIS2 mapping table), JRC and ENISA (CRA standards mapping), L. Oleksiuk, IEP and IER (the EU Digital Single Market study behind the EU chains), NIST (CSF to SP 800-53). The column «Ім'я» becomes «Хто».
 - **Acts page: one page with the key chains on top and the list below; the Map tab is gone.**
   - The «Перелік / Ланцюги / Мапа» tabs are replaced by one page. The key chains fold to a title and a sentence; with a profile, the chains that concern you come first and the rest wait behind a button. Under them, «Усі акти»: the list with its CSV and Excel downloads, which stay a plain list of acts.
   - The automatic tree of every act (the old «Ланцюги» view) is removed; each act's links stay in its row.

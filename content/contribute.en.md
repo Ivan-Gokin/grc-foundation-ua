@@ -20,3 +20,8 @@ The order in which acts are mapped (laws first, then regulations sector by secto
 <li><a data-ic="scenario" href="#/scenarios?tab=propose"><b>Have a scenario ready?</b><span>Propose it through the form: it composes the scenario statement as you fill in the fields and opens a pull request on GitHub</span></a></li>
 <li><a data-ic="idea" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=idea.yml" target="_blank" rel="noopener"><b>Missing something for your work?</b><span>Describe the task and what gets in the way in a short form</span></a></li>
 </ul>
+## Acknowledgements
+
+The people and organisations whose work Kreslenyk builds on: regulators' mappings, research and reviews.
+
+<div id="contrib-thanks"></div>
