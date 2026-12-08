@@ -79,6 +79,21 @@
       if (!exp) return true;
       return (D.applBySource[src.id] || []).some((a) => rowApplies(a, exp));
     }
+    // The link to the EU market (sector group «eu»): an EU act reaches a Ukrainian reader only through it, so its
+    // applicability rows name an EU-market code (data/sectors.csv) as the sector or in «requires».
+    const isEu = (id) => !!D.sectorById[id] && D.sectorById[id].group === "eu";
+    // an EU act that binds the reader directly: one of its rows holds with the reader's EU-market codes
+    const euDirect = (src, exp) => !!exp && !!src && src.scope === "reference" && sourceApplies(src, exp);
+    // for orientation (the EU tab of a reader who named no link to the EU market): a row holds if its own sector
+    // or requirements, leaving the EU-market codes out, fit the reader; a row that names only EU-market codes does not
+    function sourceAppliesLoose(src, exp) {
+      if (!exp) return true;
+      return (D.applBySource[src.id] || []).some((a) => {
+        const need = [a.sector_id].concat(rowRequires(a)).filter((id) => id && !isEu(id));
+        if (!need.length || !need.every((id) => exp.has(id))) return false;
+        return !listOf(a.except).some((id) => exp.has(id)) || listOf(a.unless).some((id) => exp.has(id));
+      });
+    }
     function ancestorsOf(id) {
       const out = new Set();
       const up = (x) => { if (out.has(x)) return; out.add(x); (D.parents[x] || []).forEach(up); };
@@ -86,19 +101,23 @@
       return out;
     }
     // st: the reader's switches { sectors, rec, scope, repealed, pending, context, records }.
-    // forSources=false: the controls table (only acts in force with scope "core" drive controls)
+    // forSources=false: the controls table (acts in force with scope "core" drive controls, and EU acts that bind the
+    // reader directly through a link to the EU market). In the register's Ukrainian list such EU acts stand with the
+    // Ukrainian ones; the EU tab lists every EU act that fits the reader, directly or for orientation.
     function sourceVisible(src, exp, forSources, st) {
       if (!src) return false;
       if (!forSources) {
-        if (src.scope !== "core" || !IN_EFFECT(src.status)) return false;
+        if (!IN_EFFECT(src.status)) return false;
+        if (src.scope !== "core" && !euDirect(src, exp)) return false;
       } else {
-        if (src.scope !== st.scope) return false;
+        if (src.scope !== st.scope && !(st.scope === "core" && euDirect(src, exp))) return false;
         if (src.status === "repealed" && !st.repealed) return false;
         if ((src.status === "draft" || src.status === "not_yet_in_force") && !st.pending) return false;
         if (!st.context && src.role !== "requirements") return false;
         if (src.domain === "records" && !st.records) return false;
       }
       if (!st.rec && src.binding !== "mandatory") return false;
+      if (forSources && st.scope === "reference") return sourceApplies(src, exp) || sourceAppliesLoose(src, exp);
       return sourceApplies(src, exp);
     }
     function provisionVisible(p, exp, st) {
@@ -131,7 +150,7 @@
       });
       return out;
     }
-    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, ancestorsOf, sourceVisible, provisionVisible, driversFor, isDraft };
+    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, isEu, euDirect, sourceAppliesLoose, ancestorsOf, sourceVisible, provisionVisible, driversFor, isDraft };
   }
 
   const api = { indexCore, create, listOf, PRESUMED, IN_EFFECT };

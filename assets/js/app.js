@@ -852,9 +852,10 @@
     Object.keys(QA).forEach((k) => delete QA[k]);
     Object.assign(QA, JSON.parse(JSON.stringify(QA_START)));
   }
+  const quizQs = () => Object.keys(QUIZ).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   const quizLabel = (q, id) => { const r = QUIZ[q].labels[id]; return (r && (r[`label_${S.lang}`] || r.label_uk)) || id; };
   const quizSectors = () => {
-    const ids = new Set(["q1", "q2", "q3", "q4"].flatMap((q) => {
+    const ids = new Set(quizQs().flatMap((q) => {
       const sel = [].concat(QA[q]);
       return QUIZ[q].opts.filter(([id]) => sel.includes(id)).flatMap(([, ids]) => ids);
     }));
@@ -871,7 +872,11 @@
   // The questionnaire's answers read back from a profile (a link or the home page's one-click types)
   function quizFromSectors() {
     if (QA.touched || !S.sectors.length) return;
-    ["q1", "q2", "q4"].forEach((q) => { QA[q] = QUIZ[q].opts.filter(([, ids]) => ids.length && ids.some((id) => S.sectors.includes(id))).map(([id]) => id); });
+    // multi-answer questions read back from the sectors; one with no match keeps its default answer («no link to the EU»)
+    quizQs().filter((q) => QUIZ[q].multi).forEach((q) => {
+      const hit = QUIZ[q].opts.filter(([, ids]) => ids.length && ids.some((id) => S.sectors.includes(id))).map(([id]) => id);
+      QA[q] = hit.length || q === "q1" || q === "q2" ? hit : QUIZ[q].defaults.slice();
+    });
     // a public authority (state-bodies) reads back as the first answer only; bare public-sector as the enterprise answer
     QA.q1 = QA.q1.filter((x) => x !== (S.sectors.includes("state-bodies") ? "publicEnt" : "public"));
     // a private holder of ДСК or ДІР: state-ir without public-sector (quizSectors)
@@ -1071,7 +1076,7 @@
     const question = (q, i) => `<fieldset class="q" id="q-${i}"><legend><span class="q-num">${i}</span>${esc(t(q))}</legend>
       ${t(q + "Hint") !== q + "Hint" ? `<details class="q-help"><summary><span aria-hidden="true">?</span><span class="sr-only">${esc(t("qHelp"))}</span><span class="q-help-label">${esc(t("qHelp"))}</span></summary><p class="hint">${esc(t(q + "Hint"))}</p></details>` : ""}
       <div class="q-opts${QUIZ[q].opts.length > 6 ? " q-opts-wide" : ""}">${QUIZ[q].opts.map((o) => opt(q, o)).join("")}</div></fieldset>`;
-    box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz" onsubmit="return false">${["q1", "q2", "q3", "q4"].map((q, i) => question(q, i + 1)).join("")}
+    box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz" onsubmit="return false">${quizQs().map((q, i) => question(q, i + 1)).join("")}
       <div class="q-actions"><button type="submit" class="btn btn-primary btn-lg" id="q-go">${esc(t("craftToProfile"))}</button>
         <button type="button" class="btn btn-lg" id="q-soa">${esc(t("craftToSoa"))}</button>
         <span class="hint q-actions-hint">${esc(t("craftToSoaHint"))}</span></div></form>`;
@@ -1191,10 +1196,16 @@
   // The reader's own requirements (contracts, the parent company) are added later in the downloaded file.
   function craftActs(box) {
     const rec = withS(WITH_REC, () => listedActs("core")).filter((x) => x.binding !== "mandatory");
-    const eu = withS(WITH_REC, () => listedActs("reference"));
+    // EU acts that bind the reader directly (a link to the EU market) are among the mandatory ones; the rest are to follow
+    const euDirectIds = new Set(withS(MANDATORY, () => listedActs("core")).filter((x) => x.scope === "reference").map((x) => x.id));
+    const eu = withS(WITH_REC, () => listedActs("reference")).filter((x) => !euDirectIds.has(x.id));
+    const euOwn = [...euDirectIds].map((id) => D.sourceById[id]).filter((x) => !hasReq(x.id));
+    const euItem = (x) => `<li><a href="#/sources?scope=reference&act=${esc(x.id)}">${esc(sourceRef(x))}</a> <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>
+      ${L(x, "act_condition") ? `<span class="aa-desc block">${esc(L(x, "act_condition"))}</span>` : ""}</li>`;
     const check = (set, x) => `<li><label class="craft-check"><input type="checkbox" data-set="${set}" value="${esc(x.id)}"${(set === "rec" ? CR.recActs : CR.euActs).has(x.id) ? " checked" : ""}>
       <span><a href="#/sources?act=${esc(x.id)}">${esc(sourceRef(x))}</a>${L(x, "description") ? `<span class="aa-desc block">${esc(L(x, "description"))}</span>` : ""}</span></label></li>`;
     box.innerHTML = `<h2 class="sr-only">${esc(t("craftYourAnswer"))}</h2><div class="craft-card"><h3 class="craft-sub">${esc(t("craftRequired"))}</h3><div id="craft-mandatory"></div></div>
+      ${euOwn.length ? `<div class="craft-card"><h3 class="craft-sub">${esc(fmt(t("aaEuDirect"), euOwn.length))}</h3><p class="hint">${esc(t("aaEuDirectHint"))}</p><ul class="aa-list">${euOwn.map(euItem).join("")}</ul></div>` : ""}
       ${rec.length ? `<div class="craft-card"><h3 class="craft-sub">${esc(fmt(t("craftRecActs"), rec.length))}</h3><ul class="aa-list">${rec.map((x) => check("rec", x)).join("")}</ul></div>` : ""}
       ${eu.length ? `<div class="craft-card"><h3 class="craft-sub">${esc(fmt(t("aaEu"), eu.length))}</h3><ul class="aa-list">${eu.map((x) => check("eu", x)).join("")}</ul></div>` : ""}`;
     drawApplicable(box.querySelector("#craft-mandatory"), true);
@@ -1518,7 +1529,7 @@
     const mandatory = withS(MANDATORY, () => listedActs("core"));
     const acts = mandatory.map((x) => actRow(x, t("xActRequired")))
       .concat(withS(WITH_REC, () => listedActs("core")).filter((x) => CR.recActs.has(x.id)).map((x) => actRow(x, t("xActAccepted"))))
-      .concat(withS(WITH_REC, () => listedActs("reference")).filter((x) => CR.euActs.has(x.id)).map((x) => actRow(x, t("xActFollowed"))))
+      .concat(withS(WITH_REC, () => listedActs("reference")).filter((x) => CR.euActs.has(x.id) && !mandatory.some((m) => m.id === x.id)).map((x) => actRow(x, t("xActFollowed"))))
       .concat([1, 2, 3].map(() => [t("xActOwn"), "", "", "", "", "", "", "", "", "", ""]));
     sheets.push({ name: t("xSheetActs"), header: [t("xActWhy"), t("srcColRef"), t("xTitle"), t("xType"), t("xDescription"), t("actCondition"), t("xReqCount"), t("xUrl"), t("xOwner"), t("xReviewed"), t("xNotes")],
       rows: acts, widths: [22, 40, 60, 20, 60, 70, 12, 40, 20, 14, 30], freeze: [2, 1] });
@@ -1714,7 +1725,8 @@
     try { const exp = expandedSectors(); return D.sources.filter((s) => sourceVisible(s, exp, true)); } finally { Object.assign(S, saved); }
   }
   function drawApplicable(box, compact) {
-    const acts = withS(MANDATORY, () => listedActs("core"));
+    // EU acts that bind the reader directly join the chains once their provisions are mapped; until then step 5 lists them apart
+    const acts = withS(MANDATORY, () => listedActs("core")).filter((x) => x.scope === "core" || hasReq(x.id));
     const set = new Set(acts.map((x) => x.id));
     const rank = (id) => { const x = D.sourceById[id]; return [D.typeOrder.indexOf(x.type), x.adopted || "9999"]; };
     const byRank = (a, b) => { const ra = rank(a), rb = rank(b); return ra[0] - rb[0] || ra[1].localeCompare(rb[1]); };
@@ -3968,6 +3980,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       s.role !== "requirements" ? `<span class="badge">${esc(roleLabel(s.role))}</span>` : "",
       s.text_access === "restricted" ? `<span class="badge">${esc(t("restricted"))}</span>` : "",
       s.domain === "records" ? `<span class="badge">${esc(t("domainRecords"))}</span>` : "",
+      s.scope === "reference" && E.euDirect(s, expandedSectors()) ? `<span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>` : "",
     ].join("");
   }
 
@@ -4262,7 +4275,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       const side = [...sideBy].map(([k, links]) => `${esc(k.charAt(0).toUpperCase() + k.slice(1))}: ${links.join("; ")}`);
       const cls = (x.status === "repealed" ? " repealed" : "") + (S.sectors.length && !direct.has(id) ? " chain-ctx" : "");
       return `${rel && rel !== "based_on" ? `<span class="badge" title="eli:${esc(rel)}">${esc(t("rel_" + rel))}</span> ` : ""}<a class="chain-node${cls}" href="#src-${esc(id)}" data-jump="${esc(id)}">${esc(sourceRef(x))}</a>`
-        + `${!IN_EFFECT(x.status) ? ` <span class="badge st-${esc(x.status)}">${esc(statusLabel(x.status))}</span>` : ""}${x.scope === "reference" ? ` <span class="badge">${esc(t("badgeEu"))}</span>` : ""}`
+        + `${!IN_EFFECT(x.status) ? ` <span class="badge st-${esc(x.status)}">${esc(statusLabel(x.status))}</span>` : ""}${x.scope === "reference" ? (E.euDirect(x, expandedSectors()) ? ` <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>` : ` <span class="badge">${esc(t("badgeEu"))}</span>`) : ""}`
         + ` <span class="muted small" title="${esc(sourceTitle(x))}">${esc(shortTitle(sourceTitle(x)))}</span>`
         + ` ${chainWeight(x)}`
         + (side.length ? `<span class="chain-side">${side.join(". ")}</span>` : "")

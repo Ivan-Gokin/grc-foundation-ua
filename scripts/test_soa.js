@@ -19,6 +19,8 @@ const PROFILES = {
   "cloud-provider": ["cloud", "ict-suppliers", "personal-data"],
   "private-company": ["personal-data", "cloud-users"],
   "payment-institution": ["payment-providers", "personal-data"],
+  // a Ukrainian SaaS company with customers in the EU: the GDPR and NIS2 (Art. 26) bind it directly
+  "saas-eu": ["cloud", "personal-data", "eu-customers", "eu-digital"],
 };
 const FRAMEWORKS = ["iso27001-2022", "csf-2.0"];
 
