@@ -402,6 +402,20 @@ def main():
                     err("provisions.csv", r, f"unknown sector '{s}' in applies_to")
             if all(x.startswith("!") for x in parts):
                 err("provisions.csv", r, f"applies_to term '{term}' needs at least one sector without '!'")
+            # one spelling per condition: sectors in alphabetical order, the '!' parts last (kii+public-sector+!banks)
+            canon = "+".join(sorted(x for x in parts if not x.startswith("!")) + sorted(x for x in parts if x.startswith("!")))
+            if term != canon:
+                err("provisions.csv", r, f"applies_to term '{term}' should be written '{canon}' (sectors in alphabetical order, '!' parts last)")
+        terms = [t for t in r["applies_to"].split(";") if t]
+        if len(terms) != len(set(terms)):
+            err("provisions.csv", r, "applies_to repeats a term")
+    # a condition every provision of an act shares belongs to the act (data/applicability.csv), not to each row
+    by_act = {}
+    for r in prov_rows:
+        by_act.setdefault(r["source_id"], []).append(r["applies_to"])
+    for sid, tags in sorted(by_act.items()):
+        if len(tags) >= 2 and tags[0] and all(t == tags[0] for t in tags):
+            warnings.append(f"provisions.csv: every provision of '{sid}' has applies_to '{tags[0]}'; say it once in applicability.csv")
 
     seen, mapped = set(), set()
     for r in map_rows:
