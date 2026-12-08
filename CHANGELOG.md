@@ -2,6 +2,11 @@
 
 ## Data (unreleased)
 
+- **GDPR mapped** (`mappings/eu-law.xlsx`, 31 provisions): obligations of controllers and processors to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
+  - Principles, lawful bases, consent and data subject rights (Arts. 5–7, 9, 12–22) are a subset of A.5.34 and GV.OC-03, as in the mapping of the Ukrainian Law No. 2297-VI. Chapter IV (Arts. 24–30, 32–39) and transfers (Arts. 44, 46) map to specific controls; security of processing (Art. 32) is mapped point by point. Breach notification and prior consultation with the supervisory authority are «—» (AUTH-06).
+  - Art. 27 (an EU representative) applies only to an organisation with customers in the EU and no EU establishment (`eu-customers+!eu-established`).
+  - The `saas-eu` regression profile gains A.8.11, A.8.27 and RC.RP-03. Profiles without a link to the EU market are unchanged.
+
 - **Ukraine's approximation of EU acts** (new table `data/approximation.csv`, 24 EU acts): how far Ukraine has implemented each act, from Annex 1 of the IEP/IER study (Oleksiuk, 2025; legislation as of November 2024). 20 acts have a status (implemented, partly, not implemented, not for Ukraine to implement). For the 4 delegated or implementing acts the study does not assess on their own, the note points to the parent act. Later steps from this register are added in the note, for example Law No. 4336-IX for NIS2 and the NBU's 2025 DORA amendments.
   - The register shows a badge on the act («в Україні впроваджено частково») and the assessment in the act's details.
   - `validate.py` checks the table; the pack spec gets it as an optional `approximation` table, carried in the Ukrainian pack.
