@@ -358,6 +358,9 @@ ua-ssscip-811-2025,state-secrets,public-sector,"Рекомендації № 811
 ua-ssscip-811-2025,public-sector,,"Рекомендації № 811 розд. I пп. 4–5; ПКМУ № 712, Порядок профілів п. 5 абз. третій; презумпція AUTH-41",no,banks,state-secrets,AUTH-14;AUTH-37;REV-C1;REV-C2;D811-PD2;AUTH-41
 ua-ssscip-843-2025,nato-info,public-sector,"назва і п. 1 наказу № 843, назва профілю; ПКМУ № 373 пп. 1, 16, 20; ПКМУ № 712, Порядок авторизації п. 1, Порядок розроблення пп. 3, 5; Закон № 80/94-ВР ст. 8 ч. 2–3 (тексти бібліотеки, 2026-11-19)",yes,,,PD-843-1;REV-R5-NA-1
 ua-ssscip-843-2025,defence,nato-info,"назва і п. 1 наказу № 843, назва профілю; ПКМУ № 373 пп. 1, 16, 20; ПКМУ № 712, Порядок авторизації п. 1, Порядок розроблення пп. 3, 5; Закон № 80/94-ВР ст. 8 ч. 2–3 (тексти бібліотеки, 2026-11-19)",yes,,,PD-843-1;REV-R5-NA-1
+ua-ssscip-509-2021,nato-info,,назва і п. 1 наказу № 509 (ред. наказу № 156/2024); ст. 7 Адміністративних домовленостей з НАТО (Закон № 2068-VIII),yes,,,
+ua-ssscip-509-2021,defence,nato-info,назва і п. 1 наказу № 509 (ред. наказу № 156/2024); ст. 7 Адміністративних домовленостей з НАТО (Закон № 2068-VIII),yes,,,
+ua-ssscip-509-2021,defence-industry,nato-info,назва і п. 1 наказу № 509 (ред. наказу № 156/2024); ст. 7 Адміністративних домовленостей з НАТО (Закон № 2068-VIII),yes,,,
 ua-cmu-1580-2025,state-ir,,"entity tags, register 2026-10",no,,,
 ua-cmu-1580-2025,kii,,"entity tags, register 2026-10",no,,,
 ua-cmu-1580-2025,security-services,,"entity tags, register 2026-10",no,,,
@@ -493,6 +496,7 @@ ua-law-4670-ix,telecom,,"entity tags, register 2026-10",no,,,
 ua-law-679-xiv,finance,,"entity tags, register 2026-10",no,,,
 ua-law-2121-iii,finance,,"entity tags, register 2026-10",no,,,
 ua-law-3855-xii,state-secrets,,"entity tags, register 2026-10",no,,,
+ua-law-3855-xii,nato-info,,"ст. 3 ч. 2 Закону; наказ Держспецзв'язку № 509 (ред. 26.04.2024); лише ст. 20, 21, 22–28 (Стосується лише)",yes,,,AUTH-42
 ua-law-74-98-vr,public-sector,,"entity tags, register 2026-10",no,,,
 ua-cmu-447-2025,state-ir,,"entity tags, register 2026-10",no,,,
 ua-cmu-447-2025,kii,,"entity tags, register 2026-10",no,,,
