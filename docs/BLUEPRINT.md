@@ -187,6 +187,7 @@ Requirements often sit several levels deep: a law delegates to the Cabinet of Mi
    | `commences` | sets another act into force | alongside |
    | `cites`, `related_to` | only refers to it, or is related in another way | alongside |
    | `adopts` (ELI-DL) | is the law adopted from a bill (`related_id` is the bill) | alongside |
+   | `replaces` (`dct:replaces`) | took over the role of an act that was never formally repealed (a new procedure made it obsolete); set the older act's role to `context` and say why in its `mapping_scope` | alongside |
 
    A bill or an EU proposal (`status=draft`) uses the same properties for the changes it proposes (`ua-bill-8153 repeals ua-law-2297-vi`); the site marks them "proposed", and the JSON-LD writes them as `eli-dl:foresees_change_of`.
 2. Classify each provision:
