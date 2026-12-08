@@ -180,7 +180,8 @@
     if (p.has("b")) S.baseline = p.get("b");
     if (p.has("gp")) S.sprofile = p.get("gp");
     if (p.has("scope")) S.scope = p.get("scope") === "reference" ? "reference" : "core";
-    if (p.has("mode")) S.mode = ["chains", "map"].includes(p.get("mode")) ? p.get("mode") : "list";
+    // the register was three views (list, chains, map); it is one page now, and the map of bodies lives on About
+    if (S.view === "sources" && p.get("mode") === "map") { S.view = "about"; S.anchor = S.anchor || "about-ncs"; }
     S.actor = p.get("ac") || "";
     S.article = ARTICLES.includes(p.get("a")) ? p.get("a") : "";
     const ch = CHAPTER_MOVED[p.get("c")] || p.get("c");
@@ -248,11 +249,11 @@
     if (S.view === "controls" || S.view === "sources") { p.set("rec", S.rec ? "1" : "0"); }
     if (S.view === "controls" && S.fw !== SYSTEM_FW) p.set("drafts", S.drafts ? "1" : "0");
     if (S.view === "sources") {
-      p.set("scope", S.scope); p.set("mode", S.mode);
+      p.set("scope", S.scope);
       ["repealed", "context", "pending", "records"].forEach((k) => p.set(k, S[k] ? "1" : "0"));
       if (S.type) p.set("type", S.type);
-      if (S.mode === "map" && S.actor) p.set("ac", S.actor);
     }
+    if (S.view === "about" && S.actor) p.set("ac", S.actor);
     if (S.view === "articles" && S.article) p.set("a", S.article);
     if (S.view === "guide") p.set("c", S.chapter);
     if (S.view === "craft") { p.set("step", CRAFT_STEPS[S.step - 1]); if (S.step >= stepNo("framework")) { p.set("fw", S.fw); if (CR.fwChosen) p.set("fwc", "1"); } }
@@ -419,10 +420,10 @@
     const rich = (href, on, k, d, ext) => `<li><a href="${href}"${cur(on)}${ext ? ' target="_blank" rel="noopener"' : ""}><b>${esc(t(k))}</b><span>${esc(d)}</span></a></li>`;
     const dirOn = ["sources", "controls"].includes(S.view) || (S.view === "scenarios" && S.stab !== "propose");
     const aboutBody = `<p class="menu-group">${esc(t("navDirectory"))}</p><ul class="menu-rich">
-        ${rich("#/sources", S.view === "sources" && S.mode !== "map", "navSources", fmt(t("navSourcesD"), reqActsCount()))}
+        ${rich("#/sources", S.view === "sources", "navSources", fmt(t("navSourcesD"), reqActsCount()))}
         ${rich("#/controls", S.view === "controls", "navControls", t("navControlsD"))}
         ${rich("#/scenarios", S.view === "scenarios" && S.stab !== "propose", "navScenarios", t("navScenariosD"))}
-        ${rich("#/sources?mode=map", S.view === "sources" && S.mode === "map", "navMap", t("navMapD"))}</ul>
+        ${rich("#/about#about-ncs", false, "navMap", t("navMapD"))}</ul>
       <p class="menu-group">${esc(t("navAbout"))}</p><ul class="menu-rich">
         ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
         ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
@@ -528,7 +529,7 @@
         const card = (href, k, d) => `<a class="hs-card" href="${href}"><b>${esc(t(k))}</b><span>${esc(d)}</span></a>`;
         pop.innerHTML = `<p class="hs-head">${esc(t("searchBrowse"))}</p><div class="hs-cards">
             ${card("#/sources", "navSources", fmt(t("navSourcesD"), reqActsCount()))}${card("#/controls", "navControls", t("navControlsD"))}
-            ${card("#/scenarios", "navScenarios", t("navScenariosD"))}${card("#/sources?mode=map", "navMap", t("navMapD"))}</div>
+            ${card("#/scenarios", "navScenarios", t("navScenariosD"))}${card("#/about#about-ncs", "navMap", t("navMapD"))}</div>
           <p class="hs-head">${esc(t("searchTry"))}</p><p class="hs-try">${t("searchExamples").split("|").map((x) => `<button type="button" class="link-btn" data-try="${esc(x)}">${esc(x)}</button>`).join(" · ")}</p>`;
         pop.querySelectorAll("[data-try]").forEach((b) => b.addEventListener("mousedown", (e) => { e.preventDefault(); q.value = b.dataset.try; draw(); }));
         open(true);
@@ -3986,27 +3987,30 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
 
   function sourceTabs() {
     const tab = (k, label, n) => `<a href="#" data-scope="${k}" class="tab"${S.scope === k ? ' aria-current="page"' : ""}>${esc(label)} <span class="muted">${n}</span></a>`;
-    const mode = (k, label) => `<a href="#" data-mode="${k}" class="tab"${S.mode === k ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
     const count = (sc) => D.sources.filter((x) => x.scope === sc).length;
-    return `<div class="tabs"><nav class="tabset" aria-label="${esc(t("navSources"))}">${tab("core", t("tabCore"), count("core"))}${tab("reference", t("tabReference"), count("reference"))}</nav>
-      <nav class="tabset" aria-label="${esc(t("modeLabel"))}">${mode("list", t("modeList"))}${mode("chains", t("modeChains"))}${mode("map", t("modeMap"))}</nav></div>`;
+    return `<div class="tabs"><nav class="tabset" aria-label="${esc(t("navSources"))}">${tab("core", t("tabCore"), count("core"))}${tab("reference", t("tabReference"), count("reference"))}</nav></div>`;
   }
 
+  // One page: the key chains first (those that concern the reader, the rest one click away), then every act as a list.
+  // The downloads are the list only: acts with their status, description and tags, without the chains.
   function drawSources(main) {
     const rows = sourceRows();
     const total = D.sources.filter((x) => x.scope === S.scope).length;
+    const chains = S.scope === "core" ? keyChainsHtml() : "";
     const head = `
       <div class="results-head">
         <h1>${esc(t(S.scope === "core" ? "navSources" : "tabReference"))}</h1>
         ${sourceTabs()}
         ${S.scope === "reference" ? `<p class="notice">${esc(t("refNote"))}</p>` : ""}
-        ${S.mode === "map" ? `<p class="lead-sm">${esc(t("mapIntro"))}</p>` : `<p class="summary">${esc(fmt(t("srcSummary"), rows.length, total))}</p>`}
-        ${D.unverifiedAppl && S.mode === "list" ? `<p class="data-status">${esc(t("srcUnverified"))}</p>` : ""}
-        ${S.mode === "list" ? `<div class="exports"><button type="button" class="btn btn-primary" id="s-csv">${esc(t("srcDownload"))}</button><button type="button" class="btn" id="s-xlsx">${esc(t("srcDownloadX"))}</button></div>` : S.mode === "chains" ? `<p class="lead-sm">${esc(t("chainsIntro"))} <a href="#/method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>` : ""}
       </div>`;
-    if (S.mode === "map") { main.innerHTML = head + mapHtml(); bindMap(main); bindSourceTabs(main); return; }
-    main.innerHTML = head + (S.mode === "chains" && S.scope === "core" ? keyChainsHtml() + `<h2 class="chains-all">${esc(t("chainsAll"))}</h2>` : "")
-      + (S.mode === "chains" ? chainsHtml(rows) : sourcesTable(rows));
+    const list = `<section class="acts-list" id="acts-list" aria-labelledby="acts-list-h">
+        ${chains ? `<h2 class="chains-all" id="acts-list-h">${esc(t("actsAll"))}</h2>` : `<h2 class="sr-only" id="acts-list-h">${esc(t("actsAll"))}</h2>`}
+        <p class="summary">${esc(fmt(t("srcSummary"), rows.length, total))}</p>
+        ${D.unverifiedAppl ? `<p class="data-status">${esc(t("srcUnverified"))}</p>` : ""}
+        <div class="exports"><button type="button" class="btn btn-primary" id="s-csv">${esc(t("srcDownload"))}</button><button type="button" class="btn" id="s-xlsx">${esc(t("srcDownloadX"))}</button></div>
+        ${sourcesTable(rows)}</section>`;
+    main.innerHTML = head + chains + list;
+    main.querySelectorAll("[data-chains-all]").forEach((b) => b.addEventListener("click", () => { chainsShowAll = true; drawSources(main); }));
     bindSourceTabs(main);
     const csvBtn = main.querySelector("#s-csv");
     if (csvBtn) {
@@ -4019,18 +4023,17 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       e.preventDefault();
       const id = a.dataset.jump;
       const target = document.getElementById(`src-${id}`);
-      if (target && S.mode === "list") { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.classList.add("flash"); setTimeout(() => target.classList.remove("flash"), 1600); }
+      if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.classList.add("flash"); setTimeout(() => target.classList.remove("flash"), 1600); }
       else {
         const x = D.sourceById[id];
-        Object.assign(S, { mode: "list", scope: x ? x.scope : S.scope, repealed: true, context: true, pending: true, records: true, type: "", q: x ? x.eli : id });
+        Object.assign(S, { scope: x ? x.scope : S.scope, repealed: true, context: true, pending: true, records: true, type: "", q: x ? x.eli : id });
         render();
       }
     }));
   }
 
   function bindSourceTabs(main) {
-    main.querySelectorAll("a[data-scope]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); S.scope = a.dataset.scope; S.type = ""; if (S.mode === "map") S.mode = "list"; render(); }));
-    main.querySelectorAll("a[data-mode]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); S.mode = a.dataset.mode; if (S.mode === "map") S.scope = "core"; writeHash(); drawSources(main); }));
+    main.querySelectorAll("a[data-scope]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); S.scope = a.dataset.scope; S.type = ""; render(); }));
   }
 
   // ------------------------------------------------------------------ map of the national cybersecurity system
@@ -4040,7 +4043,6 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   const MAP_BANDS = ["coord", "main", "other"];
   // acts in force in the core register that put requirements on organisations
   // (the same acts the list shows by default: no drafts, repealed, context or records management)
-  const orgActs = () => D.sources.filter((s) => s.scope === "core" && IN_EFFECT(s.status) && s.role === "requirements" && s.domain !== "records");
   function actsIssuedBy(id) {
     const types = D.typesByActor[id] || [];
     return D.sources.filter((s) => s.scope === "core" && IN_EFFECT(s.status) && types.includes(s.type));
@@ -4083,7 +4085,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     const links = (rel) => (D.actorActs[id] || []).filter((r) => r.relation === rel).map((r) => `<li>${actLink(r.source_id)}${L(r, "ref") ? `, ${esc(L(r, "ref"))}` : ""} <span class="muted">${esc(sourceTitle(D.sourceById[r.source_id]) || "")}</span></li>`);
     const issued = actsIssuedBy(id);
     const types = (D.typesByActor[id] || []).filter((ty) => issued.some((s) => s.type === ty));
-    const issuedLine = types.map((ty) => `<a href="#/sources?scope=core&mode=list&type=${encodeURIComponent(ty)}">${esc(typeLabel(ty))}: ${issued.filter((s) => s.type === ty).length}</a>`).join(" · ");
+    const issuedLine = types.map((ty) => `<a href="#/sources?scope=core&type=${encodeURIComponent(ty)}">${esc(typeLabel(ty))}: ${issued.filter((s) => s.type === ty).length}</a>`).join(" · ");
     const mine = forYou(issued);
     const sec = (title, items) => (items.length ? `<h4>${esc(title)}</h4><ul>${items.join("")}</ul>` : "");
     return `<div class="actor-panel" id="actor-panel" role="region" aria-label="${esc(actorName(a))}">
@@ -4096,21 +4098,6 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       ${sec(t("mapAddressedH"), links("addressed"))}
     </div>`;
   }
-  function orgBand() {
-    const acts = orgActs();
-    const count = (id) => { const e = new Set(["general", id]); const up = (x) => (D.parents[x] || []).forEach((p) => { e.add(p); up(p); }); up(id); return acts.filter((s) => sourceApplies(s, e)).length; };
-    const general = acts.filter((s) => sourceApplies(s, new Set(["general"]))).length;
-    const mine = forYou(acts);
-    const chip = (s) => `<button type="button" class="pill${S.sectors.includes(s.id) ? " is-on" : ""}" data-map-sector="${esc(s.id)}" aria-pressed="${S.sectors.includes(s.id)}" title="${esc(L(s, "description"))}">${esc(L(s, "label"))} <span class="pill-n">${count(s.id)}</span></button>`;
-    const groups = D.groups.map((g) => {
-      const items = D.sectors.filter((s) => s.selectable === "yes" && s.group === g.id && !D.parents[s.id].length);
-      return items.length ? `<div class="who-group"><h4>${esc(L(g, "label"))}</h4><div class="pills">${items.map(chip).join("")}</div></div>` : "";
-    }).join("");
-    const lead = S.sectors.length
-      ? `<p class="org-lead"><b>${esc(fmt(t("mapOrgYou"), mine.length))}</b> <a href="#/sources?scope=core&mode=list&s=${encodeURIComponent(S.sectors.join(","))}">${esc(t("mapOrgList"))} →</a> <a href="#/controls?s=${encodeURIComponent(S.sectors.join(","))}">${esc(t("mapOrgControls"))} →</a></p>`
-      : `<p class="org-lead">${esc(fmt(t("mapOrgAll"), general))} ${esc(t("mapOrgPick"))}</p>`;
-    return `<section class="band band-org" aria-labelledby="band-org"><h3 class="band-title" id="band-org">${esc(t("mapBandOrg"))}</h3>${lead}<div class="who-groups">${groups}</div></section>`;
-  }
   function sysBand() {
     const want = { open: ["state-ir", "public-sir", "public-sector", "state-bodies"], dsk: ["public-restricted", "state-ir"], nato: ["nato-info"] };
     const rows = D.profiles.filter((p) => p.kind === "baseline").sort((a, b) => +a.sort - +b.sort).map((p) => {
@@ -4121,7 +4108,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
         <span class="sys-prof">${src ? `<a href="#/sources?act=${encodeURIComponent(src.id)}">${esc(sourceRef(src))}</a>` : ""}</span><span class="sys-arrow" aria-hidden="true">→</span>
         <a class="sys-ctl" href="#/controls?fw=${SYSTEM_FW}&b=${encodeURIComponent(p.id)}">${esc(fmt(t("mapSysControls"), n))}</a></li>`;
     }).join("");
-    return `<section class="band band-sys" aria-labelledby="band-sys"><h3 class="band-title" id="band-sys">${esc(t("mapBandSys"))}</h3>
+    return `<section class="band band-sys" aria-labelledby="band-sys"><h3 class="kc-sub" id="band-sys">${esc(t("mapBandSys"))}</h3>
       <p class="muted small">${esc(t("mapSysLead"))}</p><ul class="sys-rows">${rows}
       <li class="sys-row sys-none"><span class="sys-info">${esc(t("mapSysSecrets"))}</span><span class="sys-arrow" aria-hidden="true">→</span><span class="sys-prof muted">${esc(t("mapSysSecretsNote"))}</span></li></ul></section>`;
   }
@@ -4135,10 +4122,11 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     };
     const link = (k) => `<p class="band-link"><span aria-hidden="true">↓</span> ${esc(t(k))}</p>`;
     const draft = D.actors.some((a) => a.verified !== "yes") ? `<p class="notice small">${esc(t("mapDraft"))}</p>` : "";
-    return `${draft}<div class="ncs-map" id="ncs-map">
-      ${band("coord")}${link("mapLinkCoord")}${band("main")}${band("other")}${link("mapLinkReg")}${orgBand()}${link("mapLinkOwns")}${sysBand()}</div>`;
+    return `${draft}<p class="hint">${esc(t("mapPick"))}</p><div class="ncs-map" id="ncs-map">
+      ${band("coord")}${link("mapLinkCoord")}${band("main")}${band("other")}${link("mapLinkReg")}
+      <p class="band band-you"><b>${esc(t("mapBandOrg"))}</b> <a href="#/sources?scope=core">${esc(t("mapOrgList"))} →</a></p></div>`;
   }
-  function bindMap(main) {
+  function bindMap(main, redraw) {
     // the selected body's links: related bodies get a tag with the relation, the rest step back
     const tags = {};
     D.actorRels.filter((r) => r.from === S.actor || r.to === S.actor).forEach((r) => {
@@ -4158,16 +4146,11 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
     });
     main.querySelectorAll("[data-actor]").forEach((b) => b.addEventListener("click", () => {
       S.actor = S.actor === b.dataset.actor ? "" : b.dataset.actor;
-      writeHash(); drawSources(main);
+      writeHash(); redraw();
       const p = main.querySelector("#actor-panel");
       if (p) p.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }));
-    main.querySelectorAll("[data-actor-close]").forEach((b) => b.addEventListener("click", () => { S.actor = ""; writeHash(); drawSources(main); }));
-    main.querySelectorAll("[data-map-sector]").forEach((b) => b.addEventListener("click", () => {
-      const id = b.dataset.mapSector;
-      S.sectors = S.sectors.includes(id) ? S.sectors.filter((x) => x !== id) : [...S.sectors, id];
-      render();
-    }));
+    main.querySelectorAll("[data-actor-close]").forEach((b) => b.addEventListener("click", () => { S.actor = ""; writeHash(); redraw(); }));
   }
 
   function sourcesTable(rows) {
@@ -4229,10 +4212,18 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   }
   // A long official title cut at a word boundary, for one-line lists; the full title goes in the tooltip
   const shortTitle = (s, n = 90) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n)).replace(/[,;:\s]+$/, "") + "…");
+  // Key chains on the register page: with a profile, those with a step that concerns the reader come first and the
+  // rest wait behind a button; without a profile, all. Each chain folds to its title and first sentence; a link to
+  // #chain-<id> opens it. The chain «Захист інформаційних систем» carries the baseline profiles by kind of information.
+  let chainsShowAll = false;
   function keyChainsHtml() {
     if (!D.chains.length) return "";
     const exp = expandedSectors();
-    const items = D.chains.map((c) => {
+    const concerns = (c) => !exp || (D.chainSteps[c.id] || []).some((st) => { const x = D.sourceById[st.source_id]; return x && sourceApplies(x, exp); });
+    const mine = D.chains.filter(concerns);
+    const open = (S.anchor || "").replace(/^chain-/, "");
+    const shown = chainsShowAll || !exp || (open && !mine.some((c) => c.id === open)) ? D.chains : mine;
+    const items = shown.map((c) => {
       const steps = (D.chainSteps[c.id] || []).map((st) => {
         const x = D.sourceById[st.source_id];
         if (!x) return "";
@@ -4243,55 +4234,19 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
           <span class="kc-badges">${chainWeight(x)}${!IN_EFFECT(x.status) ? ` <span class="badge st-${esc(x.status)}">${esc(statusLabel(x.status))}</span>` : ""}${yours}</span></li>`;
       }).join("");
       const [lead, rest] = splitLead(L(c, "summary"));
-      return `<section class="key-chain" id="chain-${esc(c.id)}"><h2>${esc(L(c, "title"))}</h2><p>${esc(lead)}</p>${rest ? `<details class="more kc-more"><summary>${esc(t("provMore"))}</summary><p>${esc(rest)}</p></details>` : ""}<ol class="kc-steps">${steps}</ol></section>`;
+      const n = (D.chainSteps[c.id] || []).length;
+      return `<details class="key-chain" id="chain-${esc(c.id)}"${open === c.id ? " open" : ""}><summary><span class="kc-head"><span class="kc-name">${esc(L(c, "title"))}</span>
+          <span class="kc-count">${esc(fmt(t("chainSteps"), n))}</span></span><span class="kc-lead">${esc(lead)}</span></summary>
+        ${rest ? `<p class="kc-rest">${esc(rest)}</p>` : ""}<ol class="kc-steps">${steps}</ol>${c.id === "system-baseline" ? sysBand() : ""}</details>`;
     }).join("");
-    return `<div class="key-chains"><p class="kicker">${esc(t("chainsKey"))}</p>${items}</div>`;
+    const more = shown.length < D.chains.length
+      ? `<button type="button" class="btn btn-quiet" data-chains-all>${esc(fmt(t("chainsMore"), D.chains.length - mine.length))}</button>` : "";
+    const lead = exp ? fmt(t("chainsMine"), mine.length, D.chains.length) : t("chainsLead");
+    return `<section class="key-chains" aria-labelledby="key-chains-h"><h2 class="chains-all" id="key-chains-h">${esc(t("chainsKey"))}</h2>
+      <p class="lead-sm">${esc(lead)} <a href="#/method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>${items}${more}</section>`;
   }
-  function chainsHtml(rows) {
-    const HIER = new Set(["based_on", "transposes", "applies", "ensures_implementation_of"]);
-    const kids = {}, parents = {};
-    Object.values(D.relsOut).flat().forEach((r) => {
-      if (!HIER.has(r.relation)) return;
-      (kids[r.related_id] = kids[r.related_id] || []).push(r);
-      (parents[r.source_id] = parents[r.source_id] || []).push(r.related_id);
-    });
-    const show = new Set();
-    const addUp = (id) => { if (show.has(id)) return; show.add(id); (parents[id] || []).forEach(addUp); };
-    rows.forEach((x) => { if (kids[x.id] || parents[x.id]) addUp(x.id); });
-    if (!show.size) return `<p class="empty">${esc(t("chainsNone"))}</p>`;
-    const rank = (id) => { const x = D.sourceById[id]; return [D.typeOrder.indexOf(x.type), x.adopted || "9999"]; };
-    const cmp = (a, b) => { const ra = rank(a), rb = rank(b); return ra[0] - rb[0] || ra[1].localeCompare(rb[1]); };
-    const roots = [...show].filter((id) => !(parents[id] || []).some((p) => show.has(p)) && kids[id]).sort(cmp);
-    const seen = new Set();
-    const direct = new Set(rows.map((x) => x.id));
-    const label = (id, rel, link) => {
-      const x = D.sourceById[id];
-      const sideBy = new Map();
-      (D.relsIn[id] || []).filter((r) => !HIER.has(r.relation)).forEach((r) => {
-        const k = relIn(r);
-        if (!sideBy.has(k)) sideBy.set(k, []);
-        sideBy.get(k).push(`<a href="#src-${esc(r.source_id)}" data-jump="${esc(r.source_id)}">${esc(sourceRef(D.sourceById[r.source_id]))}</a>${esc(pendingMark(r.source_id))}`);
-      });
-      const side = [...sideBy].map(([k, links]) => `${esc(k.charAt(0).toUpperCase() + k.slice(1))}: ${links.join("; ")}`);
-      const cls = (x.status === "repealed" ? " repealed" : "") + (S.sectors.length && !direct.has(id) ? " chain-ctx" : "");
-      return `${rel && rel !== "based_on" ? `<span class="badge" title="eli:${esc(rel)}">${esc(t("rel_" + rel))}</span> ` : ""}<a class="chain-node${cls}" href="#src-${esc(id)}" data-jump="${esc(id)}">${esc(sourceRef(x))}</a>`
-        + `${!IN_EFFECT(x.status) ? ` <span class="badge st-${esc(x.status)}">${esc(statusLabel(x.status))}</span>` : ""}${x.scope === "reference" ? (E.euDirect(x, expandedSectors()) ? ` <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>` : ` <span class="badge">${esc(t("badgeEu"))}</span>`) : ""}`
-        + ` <span class="muted small" title="${esc(sourceTitle(x))}">${esc(shortTitle(sourceTitle(x)))}</span>`
-        + ` ${chainWeight(x)}`
-        + (side.length ? `<span class="chain-side">${side.join(". ")}</span>` : "")
-        + (link && link.basis_uk ? `<span class="chain-basis">${esc(link.basis_uk)}${link.confidence === "medium" ? ` <span class="badge" title="${esc(t("confMedium"))}">${esc(t("confMediumShort"))}</span>` : ""}</span>` : "");
-    };
-    const walk = (id, link, depth) => {
-      const rel = link ? link.relation : null;
-      const ch = (kids[id] || []).filter((r) => show.has(r.source_id)).sort((a, b) => cmp(a.source_id, b.source_id));
-      if (seen.has(id) && ch.length) return `<li>${label(id, rel, link)} <span class="muted small">${esc(t("seeAbove"))}</span></li>`;
-      seen.add(id);
-      if (!ch.length || depth > 8) return `<li>${label(id, rel, link)}</li>`;
-      return `<li>${label(id, rel, link)}<ul>${ch.map((r) => walk(r.source_id, r, depth + 1)).join("")}</ul></li>`;
-    };
-    const ctxNote = S.sectors.length ? `<p class="hint">${esc(t("chainsCtx"))}</p>` : "";
-    return `${ctxNote}<div class="chains">${roots.map((id) => `<ul class="tree">${walk(id, null, 0)}</ul>`).join("")}</div>`;
-  }
+
+
 
   function exportSources(rows, kind) {
     const header = ["id", "ELI", "No.", t("xType"), t("xNumber"), t("xAdopted"), t("srcColRef"), t("xTitle"), t("xDescription"), t("concerns"), t("xStatusSrc"),
@@ -4322,7 +4277,7 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
   let tocObserver = null;
   function buildToc(box, el, inGuide) {
     if (!box) return;
-    const heads = [...el.querySelectorAll(inGuide ? "h2" : "h2, h3")];
+    const heads = [...el.querySelectorAll(inGuide ? "h2" : "h2, h3")].filter((h) => !h.closest(".ncs-map")); // the who's who keeps its bands out of the contents
     heads.forEach((h) => { if (!h.id) h.id = slugify(h.textContent); });
     const headList = heads.length ? `<ul class="toc-heads">${heads.map((h) => `<li class="l${h.tagName[1]}"><a href="#${esc(h.id)}">${esc(h.textContent)}</a></li>`).join("")}</ul>` : "";
     box.querySelector("nav").innerHTML = inGuide ? guideLinks(true, headList) : headList;
@@ -4543,6 +4498,8 @@ python3 scripts/reviews.py apply outcomes.csv</pre>`;
       fetch("data/quality.json", { cache: "no-cache" }).then((r) => r.json()).then((q) => { ql.outerHTML = qualityHtml(q); })
         .catch(() => { ql.innerHTML = `<p class="hint">${esc(t("qlNone"))}</p>`; });
     }
+    const ncs = el.querySelector("#about-ncs");
+    if (ncs) { const draw = () => { ncs.innerHTML = mapHtml(); bindMap(ncs, draw); }; draw(); }
     const plans = el.querySelector("#about-plans");
     if (plans) plans.outerHTML = `<p>${esc(t("plansIntro"))}</p><ul class="plans">${(t("plans") || []).map(([h, d]) => `<li><b>${esc(h)}</b> ${esc(d)}</li>`).join("")}</ul>`;
     buildToc(document.getElementById("toc"), el, false);

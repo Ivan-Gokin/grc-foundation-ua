@@ -61,6 +61,12 @@
 
 ## Site (unreleased)
 
+- **Acts page: one page with the key chains on top and the list below; the Map tab is gone.**
+  - The «Перелік / Ланцюги / Мапа» tabs are replaced by one page. The key chains fold to a title and a sentence; with a profile, the chains that concern you come first and the rest wait behind a button. Under them, «Усі акти»: the list with its CSV and Excel downloads, which stay a plain list of acts.
+  - The automatic tree of every act (the old «Ланцюги» view) is removed; each act's links stay in its row.
+  - «Хто є хто» (the bodies of the national cybersecurity system) moves to the About page as a diagram with the bands as swimlanes; picking a body still shows its links and acts. The «Ваша організація» band is dropped (the filters do that); the baseline profiles by kind of information now sit inside the chain «Захист інформаційних систем».
+  - Old links keep working: `mode=map` opens About at «Хто є хто», `mode=chains#chain-…` opens that chain.
+
 - **Map: the state-secrets row no longer says there is no baseline profile.** It exists but is restricted, so it is not published here.
 - **Start page speaks of risk scenarios too.**
   - The lead says what the Excel file holds now: which controls you need, which provision says so, and which attacks on your sector they protect against.

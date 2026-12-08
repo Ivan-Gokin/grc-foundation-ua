@@ -1993,3 +1993,37 @@ b, strong { font-weight: 600; }
 @media (max-width: 900px) { .hf-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .hf-how { grid-template-columns: minmax(0, 1fr); } }
 .badge-eu-direct { background: var(--accent-tint); }
+
+/* ------------------------------------------------------------ register page: key chains fold, then the list */
+details.key-chain { padding: 0; }
+details.key-chain > summary { list-style: none; cursor: pointer; padding: 14px 20px 14px 46px; position: relative; display: flex; flex-direction: column; gap: 4px; }
+details.key-chain > summary::-webkit-details-marker { display: none; }
+details.key-chain > summary::before { content: "▸"; position: absolute; left: 20px; top: 14px; color: var(--seal); font-weight: 600; transition: transform .15s; }
+details.key-chain[open] > summary::before { transform: rotate(90deg); }
+details.key-chain > summary:hover .kc-name { color: var(--accent); }
+details.key-chain[open] > summary { border-bottom: 1px solid var(--rule); }
+.kc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.kc-name { font-family: var(--display); font-stretch: 85%; font-weight: 600; font-size: var(--fs-h3); line-height: 1.2; }
+.kc-count { font-size: var(--fs-sm); color: var(--muted); }
+.kc-lead { color: var(--muted); max-width: 90ch; }
+.kc-rest { max-width: 90ch; color: var(--muted); margin: 12px 20px 0 46px; }
+details.key-chain > .kc-steps { margin: 14px 20px 6px; }
+details.key-chain > .band-sys { margin: 0 20px 16px; }
+.kc-sub { font-size: var(--fs-body); margin: 0 0 6px; }
+.key-chains > .btn { margin: 0 0 8px; }
+.acts-list { margin-top: 8px; }
+.acts-list > .summary { margin-top: 0; }
+
+/* who is who (About): bands as swimlanes, the band name on the left, bodies on the right */
+.ncs-map { container-type: inline-size; }
+@container (min-width: 860px) {
+  .ncs-map .band:not(.band-you) { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px 20px; align-items: start; }
+  .ncs-map .band-title { grid-column: 1; margin: 4px 0 0; flex-direction: column; gap: 4px; }
+  .ncs-map .actors { grid-column: 2; }
+  .ncs-map .actor-panel { grid-column: 1 / -1; }
+}
+.ncs-map .actors { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.ncs-map .actor-facts { flex-direction: row; flex-wrap: wrap; gap: 0 8px; }
+.ncs-map .band-link { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.ncs-map .band-link::before, .ncs-map .band-link::after { content: ""; flex: 0 1 80px; height: 1px; background: var(--rule); }
+.band-you { margin: 0; text-align: center; border-style: dashed; }
