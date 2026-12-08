@@ -2,6 +2,10 @@
 
 ## Data (unreleased)
 
+- **ND TZI, batch 3: site categorisation and copiers mapped; technical documents explained** (`mappings/system-protection.xlsx`, 3 provisions, AI-extracted and not yet proofread).
+  - 1.6-005-2013 (categorisation of sites where restricted information circulates: category IV or III, list of sites, commission, review every five years) and 2.7-002-99 (copiers for restricted information).
+  - 14 technical documents (equipment requirements and test methods, classifiers, state expertise of tools, method for detecting covert devices) get an act-level «Обсяг зіставлення»: there is nothing in ISO/IEC 27001 or NIST CSF to map them to. How to count them is owner question B-ND-TECH.
+
 - **ND TZI, batch 2: the security-system documents of 2024 and the 1999 criteria mapped** (`mappings/system-protection.xlsx`, 14 provisions, AI-extracted and not yet proofread).
   - 3.6-006-24 (selection of measures): programme and profile choice, base / sector / target profiles, compensating measures. The catalogue itself is not mapped row by row; act-level «Обсяг зіставлення» explains why and points to the SP 800-53 layer.
   - 2.3-025-24, Volume 1 (assessment method: plan, per-measure assessment with examine / interview / test, report and follow-up); Volumes 2 and 3 as one row each.

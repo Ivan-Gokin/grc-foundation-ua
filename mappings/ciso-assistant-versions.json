@@ -1533,6 +1533,18 @@
   "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
   "version": 2026120300
  },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-ndtzi-1.6-005-2013": {
+  "data": "data-2026.12.03",
+  "date": "2026-12-03",
+  "fingerprint": "eec727330dbfd28d47cf92e10542928bebbd1c1a0b0bc4d81f412ccab1701997",
+  "items": {
+   "c5": "2984be17d7 розд. 5",
+   "c6": "8ab30848aa розд. 6; додаток А"
+  },
+  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
+  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
+  "version": 2026120300
+ },
  "urn:grc-foundation-ua:risk:library:mapping-ua-ndtzi-2.3-025-24": {
   "data": "data-2026.12.03",
   "date": "2026-12-03",
@@ -1626,6 +1638,17 @@
   "fingerprint": "7ea319580d018a65de935a8e768c9ea716ba0398740a064b60485cd3ebb5c933",
   "items": {
    "a5": "ca53393bfb розд. 5"
+  },
+  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
+  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
+  "version": 2026120300
+ },
+ "urn:grc-foundation-ua:risk:library:mapping-ua-ndtzi-2.7-002-99": {
+  "data": "data-2026.12.03",
+  "date": "2026-12-03",
+  "fingerprint": "faca8a52e8069f7e26ee221368412c28a08948b5b750ad8cc1526486e0b9e0da",
+  "items": {
+   "k6": "5c0be3f9d9 розд. 6, 7"
   },
   "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
   "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
@@ -4496,6 +4519,18 @@
   "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
   "version": 2026120300
  },
+ "urn:grc-foundation-ua:risk:library:ua-ndtzi-1.6-005-2013": {
+  "data": "data-2026.12.03",
+  "date": "2026-12-03",
+  "fingerprint": "ad64c6632a6046f693a4872d439be4402b25ba9d45295b50795e64da79495c13",
+  "items": {
+   "c5": "b02e0b6258 розд. 5",
+   "c6": "01890ddafd розд. 6; додаток А"
+  },
+  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
+  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
+  "version": 2026120300
+ },
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-2.3-025-24": {
   "data": "data-2026.12.03",
   "date": "2026-12-03",
@@ -4589,6 +4624,17 @@
   "fingerprint": "7f84f704ce98ed43a5f6ddb786da8398149b0cfa07f50f0d23901799d7fe8e6b",
   "items": {
    "a5": "87bce23471 розд. 5"
+  },
+  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
+  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
+  "version": 2026120300
+ },
+ "urn:grc-foundation-ua:risk:library:ua-ndtzi-2.7-002-99": {
+  "data": "data-2026.12.03",
+  "date": "2026-12-03",
+  "fingerprint": "a27232025b7975d2fe1973885418e6f3bad0afc4f72a24ba7982a75c8080922c",
+  "items": {
+   "k6": "9611d8101f розд. 6, 7"
   },
   "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
   "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
