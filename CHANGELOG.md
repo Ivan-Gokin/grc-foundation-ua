@@ -2,6 +2,11 @@
 
 ## Data (unreleased)
 
+- **Data Act mapped** (`mappings/eu-law.xlsx`, 9 provisions, Official Journal text; the Digital Omnibus amendments are still in negotiation) to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
+  - Connected-product duties (Arts. 3–5, 11, 36) apply to `vendors`; cloud switching and foreign governmental access (Arts. 23, 25, 26, 28, 32) to `cloud`; data for public bodies in exceptional need (Arts. 14, 15) to every reader.
+  - Data access and market duties are «—». Trade secrets (Art. 4(6)–(8)), technical protection measures (Art. 11), switching exit and erasure (Arts. 23, 25), foreign governmental access (Art. 32) and smart contracts (Art. 36) map to specific controls.
+  - New regression profile `iot-vendor-eu`; `saas-eu` gains A.5.23, A.5.31 and others from Arts. 23 and 32.
+
 - **DSA mapped** (`mappings/eu-law.xlsx`, 13 provisions) to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
   - Duties of all intermediaries and hosting apply to every DSA reader. Online-platform duties (Arts. 20–28, not for micro and small enterprises) and very-large-platform duties (Arts. 34, 35, 37, 41) apply to `platforms`. Art. 13 (a legal representative) applies only without an EU establishment.
   - Most DSA duties concern content and users and are «—». Notifying law enforcement of a threat to life (Art. 18) is mapped as incident reporting (AUTH-43). Risk assessment, the yearly audit and the compliance function map to 6.1.2/6.1.3, A.5.35 and 5.3.

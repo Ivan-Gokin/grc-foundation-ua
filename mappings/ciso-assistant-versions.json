@@ -132,6 +132,25 @@
   "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03): вимоги без змін, змінено опис акта або групи впровадження.",
   "version": 2026120301
  },
+ "urn:grc-foundation-ua:risk:library:eu-reg-2023-2854": {
+  "data": "data-2026.12.03",
+  "date": "2026-12-03",
+  "fingerprint": "fb8681de5b380166fd779550cbcaccbc7b48935fdd55ad2a03bfc83bcb37445d",
+  "items": {
+   "a11": "03eb8a4eeb ст. 11 ч. 1",
+   "a14": "de3a972f17 ст. 14, 15",
+   "a23": "8426a9ec19 ст. 23, 25",
+   "a26": "9876f870e6 ст. 26, 28",
+   "a3": "c58086e0e9 ст. 3 ч. 1",
+   "a32": "4203ecfa92 ст. 32",
+   "a36": "0f0fba7a96 ст. 36",
+   "a4": "0d4df64ec7 ст. 4 ч. 1, ст. 5",
+   "a4-6": "490fc48ee2 ст. 4 ч. 6–8"
+  },
+  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
+  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
+  "version": 2026120300
+ },
  "urn:grc-foundation-ua:risk:library:eu-reg-2024-1689": {
   "data": "data-2026.12.03",
   "date": "2026-12-03",
@@ -414,6 +433,22 @@
   "note_en": "Changes in version 2026120301 (data data-2026.12.03), mappings of provisions: 1 changed (ст. 19).",
   "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), зіставлення положень: змінено 1 (ст. 19).",
   "version": 2026120301
+ },
+ "urn:grc-foundation-ua:risk:library:mapping-eu-reg-2023-2854": {
+  "data": "data-2026.12.03",
+  "date": "2026-12-03",
+  "fingerprint": "b35ac94a0fa551fc535f35f9acd63978dcf4222f31d91b6958110479e5cccd8d",
+  "items": {
+   "a11": "e76a2504bd ст. 11 ч. 1",
+   "a23": "ba172e7150 ст. 23, 25",
+   "a3": "4ed3d26b10 ст. 3 ч. 1",
+   "a32": "b9fd8ca16e ст. 32",
+   "a36": "79e874346a ст. 36",
+   "a4-6": "c73bcb0ffe ст. 4 ч. 6–8"
+  },
+  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
+  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
+  "version": 2026120300
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-2024-1689": {
   "data": "data-2026.12.03",
