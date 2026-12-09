@@ -28,7 +28,10 @@ ENUMS = {
     # ELI ontology 1.5 properties (eli:) plus ELI-DL "adopts" (eli-dl:) for a law adopted from a bill, and Dublin Core
     # "replaces" (dct:) for an act that took over another's role while the older one was never formally repealed
     "relation": {"based_on", "amends", "repeals", "transposes", "applies", "ensures_implementation_of",
-                 "commences", "cites", "related_to", "adopts", "replaces"},
+                 "commences", "cites", "related_to", "adopts", "replaces",
+                 # pack spec v0.2: a decision or an order that interprets a provision, a higher law that sets aside
+                 # (preempts) or leaves room above (sets_floor_for) a lower one, and an act drafted after another's model
+                 "interprets", "preempts", "sets_floor_for", "modelled_on"},
     "scope": {"core", "reference"},
     # the map of the national cybersecurity system (actors.csv, actor_relations.csv, actor_acts.csv)
     "band": {"coord", "main", "other"},
@@ -46,6 +49,11 @@ ENUMS = {
     "decision_status": {"", "decided", "proposed"},
     "framework_kind": {"control_catalog", "attestation_criteria", "maturity_model", "baseline"},
     "framework_license": {"full_text", "identifiers_only"},
+    # organisation features (data/features.csv, pack spec v0.2)
+    "feature_group": {"activity", "data", "status", "size", "location"},
+    "feature_type": {"boolean", "number", "enum", "set"},
+    # how far a court decision or an enforcement action binds (sources.binding_scope, pack spec v0.2); empty: as law
+    "binding_scope": {"", "parties", "jurisdiction", "persuasive"},
     "jurisdiction_kind": {"state", "federation", "subnational", "union", "international", "international_organisation"},
 }
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*$")
@@ -53,6 +61,33 @@ PROV_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*:[A-Za-z0-9.:\-]+$")
 # Ukraine's approximation of an EU act, as a study or official review assessed it (BLUEPRINT 3.1)
 UA_APPROX = {"implemented", "partial", "not_implemented", "in_progress", "not_subject"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# an atom of a feature expression: a boolean feature, or a feature compared with a value (pack spec v0.2)
+FEATURE_ATOM_RE = re.compile(r"^(!?)([a-z][a-z0-9_]*)(?:(<=|>=|=|<|>)([A-Za-z0-9.\-]+))?$")
+
+
+def feature_expr_problems(expr, features, jurisdictions):
+    """Problems of an expression over organisation features: terms joined by ';' (or), atoms by '+' (and), '!' negates.
+    A set feature takes '=' and a jurisdiction id; a number takes a comparison and a number; a boolean stands alone."""
+    out = []
+    for term in filter(None, expr.split(";")):
+        for atom in term.split("+"):
+            m = FEATURE_ATOM_RE.match(atom)
+            if not m:
+                out.append(f"'{atom}' is not a feature atom")
+                continue
+            _, fid, op, val = m.groups()
+            f = features.get(fid)
+            if not f:
+                out.append(f"unknown feature '{fid}'")
+            elif f["type"] == "boolean" and op:
+                out.append(f"'{fid}' is boolean: no comparison")
+            elif f["type"] == "number" and not (op and re.match(r"^\d+(\.\d+)?$", val or "")):
+                out.append(f"'{fid}' is a number: compare it with one")
+            elif f["type"] == "set" and not (op == "=" and val in jurisdictions):
+                out.append(f"'{fid}' is a set of jurisdictions: write {fid}=<jurisdiction id>")
+            elif f["type"] == "enum" and not (op == "=" and val in f["values"].split(";")):
+                out.append(f"'{fid}' takes one of {f['values']}")
+    return out
 ANY_DATE_RE = re.compile(r"\d{4}-\d{2}(-\d{2})?")
 ELI_OFFICIAL_RE = re.compile(r"^http://data\.europa\.eu/eli/[a-z_]+/\d{4}/\d+/oj$")
 ELI_LOCAL_RE = re.compile(r"^eli/(ua|int|nato|eu)/[a-z0-9.\-]+(/[a-z0-9.\-]+)+$")
@@ -171,6 +206,15 @@ def main():
         if r.get("kind") and r["kind"] not in kinds:
             err("source_types.csv", r, f"unknown kind '{r['kind']}' (see source_kinds.csv)")
     groups = unique("sector_groups.csv", load("sector_groups.csv"))
+    # organisation features (pack spec v0.2): a shared vocabulary that legal categories are expressed in
+    feature_rows = load("features.csv")
+    features = {r["id"]: r for r in feature_rows}
+    unique("features.csv", feature_rows, pattern=re.compile(r"^[a-z][a-z0-9_]*$"))
+    for r in feature_rows:
+        check_enum("features.csv", r, "group", "feature_group")
+        check_enum("features.csv", r, "type", "feature_type")
+        if r["type"] == "number" and not r["unit"]:
+            err("features.csv", r, "a number feature needs a unit")
     sector_rows = load("sectors.csv")
     sectors = unique("sectors.csv", sector_rows)
     for r in sector_rows:
@@ -186,6 +230,8 @@ def main():
                     err("sectors.csv", r, f"unknown sector '{x}' in {col}")
         if bool(r.get("only_under")) != bool(r.get("otherwise")):
             err("sectors.csv", r, "a refinement needs both only_under and otherwise")
+        for p in feature_expr_problems(r.get("features", ""), features, jurisdictions):
+            err("sectors.csv", r, f"features: {p}")
     # the step-1 questionnaire (data/questionnaire.csv): every answer gives known sectors
     quiz_rows = load("questionnaire.csv")
     seen_opt, quiz_multi, quiz_default = set(), {}, {}

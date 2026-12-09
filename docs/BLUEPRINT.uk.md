@@ -70,7 +70,8 @@ sectors ──< applicability >── sources ──< provisions ──< mapping
 |---|---|---|
 | `sources.csv` | нормативний акт або документ | `id`, `register_no`, `eli`, `scope`, `domain`, `type`, `status`, `binding`, `role`, `description_*`, `concerns_*`, `url`, `last_verified` |
 | `source_types.csv` | тип джерела (закон, постанова КМУ, НД ТЗІ, акт ЄС...) | `id`, назви, видавець |
-| `sectors.csv` | тип суб'єкта, який обирає читач ("кого стосується") | `id`, `parent`, `group`, `selectable`, `implies`, `only_under`, `otherwise` |
+| `sectors.csv` | тип суб'єкта, який обирає читач ("кого стосується") | `id`, `parent`, `group`, `selectable`, `implies`, `only_under`, `otherwise`, `features` (тип як вираз над `features.csv`, специфікація пакета v0.2) |
+| `features.csv` | ознаки організації, спільні для всіх юрисдикцій: що вона є, робить чи має (специфікація пакета v0.2) | `id`, `group`, `type`, `unit`, `values` |
 | `questionnaire.csv` | відповіді чотирьох запитань кроку 1 і типи, які дає кожна | `question`, `multi`, `option`, `sectors`, `exclusive`, `default`, `label_uk`, `label_en` |
 | `sector_groups.csv` | група типів суб'єктів у фільтрі | `id`, назви |
 | `applicability.csv` | "джерело X стосується типу суб'єкта Y" (за потреби "і ще Z") | `source_id`, `sector_id`, `requires`, `except`, `unless`, `decisions`, `basis`, `verified` |

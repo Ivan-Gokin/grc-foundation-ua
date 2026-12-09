@@ -15,13 +15,13 @@ provisions,us-cfr-16-314:p4-j,summary,"Notify the FTC of a notification event (u
 provisions,us-ny-nycrr-23-500:p17-a,ref,§ 500.17(a),official
 provisions,us-ny-nycrr-23-500:p17-a,summary,"Notify the superintendent electronically no later than 72 hours after determining that a cybersecurity incident has occurred at the covered entity, its affiliates or a third-party service provider.",project
 provisions,us-ny-nycrr-23-500:p12,ref,§ 500.12,official
-provisions,us-ny-nycrr-23-500:p12,summary,Multi-factor authentication. The limited exemption of § 500.19(a) applies to a covered entity under any one of its thresholds.,project
+provisions,us-ny-nycrr-23-500:p12,summary,"Multi-factor authentication for any individual accessing any information system of the covered entity, as amended by the Second Amendment: required from 2025-11-01. The limited exemption of § 500.19(a) does not cover this section.",project
 provisions,us-ftc-2023151:part3,ref,Part III,official
 provisions,us-ftc-2023151:part3,summary,Provide multi-factor authentication methods as an option for users of the respondent's services.,project
-requirement_links,us-cfr-16-314:p4-j|csf-2.0|RS.CO-02,parameter,"At least 500 consumers; no later than 30 days after discovery; to the FTC",project
+provisions,us-ny-nycrr-23-500:p16,ref,§ 500.16,official
+provisions,us-ny-nycrr-23-500:p16,summary,Incident response and business continuity management plans. A covered entity that meets any one threshold of the limited exemption of § 500.19(a) (fewer than 20 employees and independent contractors; less than $7.5M gross annual revenue in each of the last 3 fiscal years; less than $15M year-end total assets) is exempt.,project
+requirement_links,us-cfr-16-314:p4-j|csf-2.0|RS.CO-02,parameter,At least 500 consumers; no later than 30 days after discovery; to the FTC,project
 requirement_links,us-ny-nycrr-23-500:p17-a|csf-2.0|RS.CO-02,parameter,No later than 72 hours after determining that a cybersecurity incident has occurred; to the superintendent,project
 legal_categories,glba-fi-ftc,label,Financial institution under the FTC's GLBA jurisdiction (non-bank),project
-legal_categories,fi-under-5000-consumers,label,Maintains customer information concerning fewer than 5000 consumers,project
 legal_categories,nydfs-covered-entity,label,Covered entity of the New York Department of Financial Services,project
-legal_categories,nydfs-limited-exemption,label,"Qualifies for the limited exemption of 23 NYCRR 500.19(a): fewer than 20 employees and independent contractors with affiliates; or less than $7.5M gross annual revenue in each of the last 3 fiscal years; or less than $15M year-end total assets with affiliates",project
-legal_categories,chegg-inc,label,"Chegg, Inc. (the respondent)",project
+legal_categories,ftc-act-covered,label,Subject to Section 5 of the FTC Act (most businesses in or affecting commerce),project

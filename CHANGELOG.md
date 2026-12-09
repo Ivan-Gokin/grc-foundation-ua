@@ -2,6 +2,14 @@
 
 ## Data (unreleased)
 
+- **Pack spec v0.2** (`docs/spec/pack-v0.md`). Additive only: a v0.1 pack reads as v0.2 with the new columns empty.
+  - Organisation features: a shared `features` table (`data/features.csv`: where it is established, where its customers and data subjects are, employees, revenue, total assets, consumers) and one expression grammar for `applies_to`, the new `applicability.condition` and the new `legal_categories.features`. `eu-established` and `eu-customers` are the first categories expressed in features.
+  - Periods: `valid_from` / `valid_to` on provisions and applicability rows. Binding scope for court decisions and enforcement actions: `sources.binding_scope` (parties, jurisdiction, persuasive) and `bound_to`.
+  - Relations `interprets`, `preempts`, `sets_floor_for`, `modelled_on`; the `approximation` table becomes part of the spec.
+  - `provisions.notes` and `applicability.basis` move into the translations, so no pack column holds untagged text.
+  - The US stress test is rewritten in v0.2 form and fits it in full (102 of 102 checks; v0.1: 88 of 94). It also fixes the example: the § 500.19(a) exemption does not cover § 500.12, so it is shown on § 500.16 instead.
+  - The working files of `sources`, `provisions` and `applicability` do not have the new columns yet; the build writes them empty. The app is unchanged.
+
 - **ND TZI 3.6-006-24 baseline profiles** (low, moderate, high) added to the system level: new columns `low`, `moderate`, `high` in `data/sp800-53/baselines_ua.csv` and three `kind=baseline` rows in `profiles.csv`. They come from Table B.1 (one «Х» per profile, the profiles being hierarchical) and are checked against Table A.1: 149 / 287 / 370 controls and enhancements, the same counts as NIST SP 800-53B Rev. 5.
   - RA-5(11) is in all three profiles in Table A.1 but has no row in Table B.1; it is taken from Table A.1.
   - The privacy column of Table A.1 is not carried over. The profiles have no parameter values, so their `*_params_uk` columns are empty.
