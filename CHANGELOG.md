@@ -2,6 +2,11 @@
 
 ## Data (unreleased)
 
+- **ND TZI 3.6-006-24 baseline profiles** (low, moderate, high) added to the system level: new columns `low`, `moderate`, `high` in `data/sp800-53/baselines_ua.csv` and three `kind=baseline` rows in `profiles.csv`. They come from Table B.1 (one «Х» per profile, the profiles being hierarchical) and are checked against Table A.1: 149 / 287 / 370 controls and enhancements, the same counts as NIST SP 800-53B Rev. 5.
+  - RA-5(11) is in all three profiles in Table A.1 but has no row in Table B.1; it is taken from Table A.1.
+  - The privacy column of Table A.1 is not carried over. The profiles have no parameter values, so their `*_params_uk` columns are empty.
+  - The system view lists them after the SSSCIP order profiles, with a note that they are a starting point and become binding through a sector or target profile.
+
 - **EU sector acts mapped** (`mappings/eu-law.xlsx`, 27 provisions) to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
   - **eIDAS** (consolidated, with eIDAS 2.0): requirements for non-qualified (Art. 19a) and qualified trust service providers (Art. 24). eIDAS 2.0 points to it.
   - **ePrivacy Directive**: security of services and breach notification (Art. 4), confidentiality of communications and cookies (Art. 5).

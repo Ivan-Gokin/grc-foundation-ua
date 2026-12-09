@@ -1355,7 +1355,7 @@
       "path": "sp800-53/baselines_ua.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "NIST SP 800-53 Rev. 5 controls with Ukrainian baseline profiles: open = SSSCIP Order 409/2025, dsk = Order 419/2025, nato = Order 843/2025; *_params_uk hold the parameter values.",
+      "description": "NIST SP 800-53 Rev. 5 controls with Ukrainian baseline profiles: open = SSSCIP Order 409/2025, dsk = Order 419/2025, nato = Order 843/2025, low / moderate / high = ND TZI 3.6-006-24 Annex A; *_params_uk hold the parameter values.",
       "schema": {
         "fields": [
           {
@@ -1404,6 +1404,30 @@
           },
           {
             "name": "nato_params_uk",
+            "type": "string"
+          },
+          {
+            "name": "low",
+            "type": "string"
+          },
+          {
+            "name": "low_params_uk",
+            "type": "string"
+          },
+          {
+            "name": "moderate",
+            "type": "string"
+          },
+          {
+            "name": "moderate_params_uk",
+            "type": "string"
+          },
+          {
+            "name": "high",
+            "type": "string"
+          },
+          {
+            "name": "high_params_uk",
             "type": "string"
           }
         ]
