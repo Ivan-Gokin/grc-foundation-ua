@@ -26,10 +26,16 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-SPEC = "0.1"
+SPEC = "0.2"
 LANG_COL = re.compile(r"^(.+)_(uk|en)$")
 # columns that look like a language column but are not one
 NOT_LANG = {"text_uk_source"}
+# working notes without a language tag: in the pack they are texts in Ukrainian, like every other text (spec v0.2)
+UNTAGGED = {"provisions": {"notes": "uk"}, "applicability": {"basis": "uk"}}
+# optional columns of spec v0.2 that the working files do not have yet: the pack writes them empty, so that every
+# pack of this version has the same columns
+OPTIONAL = {"sources": ["binding_scope", "bound_to"], "provisions": ["valid_from", "valid_to"],
+            "applicability": ["condition", "valid_from", "valid_to"]}
 
 # table -> (file in the site's data/, key columns, how to find its jurisdiction, name in the pack)
 # jurisdiction: "source:<col>" (the jurisdiction of the source in that column), "self" (its own column),
@@ -52,6 +58,7 @@ TABLES = {
     "chain_steps": ("chain_steps.csv", ["chain_id", "step"], "ua", "chain_steps"),
     "approximation": ("approximation.csv", ["source_id"], "ua", "approximation"),
     "jurisdictions": ("jurisdictions.csv", ["id"], "shared", "jurisdictions"),
+    "features": ("features.csv", ["id"], "shared", "features"),
     "source_kinds": ("source_kinds.csv", ["id"], "shared", "source_kinds"),
     "frameworks": ("frameworks.csv", ["id"], "shared", "frameworks"),
     "controls_iso27001-2022": ("controls_iso27001-2022.csv", ["id"], "shared", "controls_iso27001-2022"),
@@ -127,8 +134,10 @@ def emit(data_dir, out_dir, data_version="", base_url=""):
     packs = defaultdict(lambda: {"tables": {}, "translations": defaultdict(list)})
     for t, (fname, keys, _, pname) in TABLES.items():
         fields, rows = tables[t]
-        plain = [f for f in fields if not lang_of(f)]
-        texts = [f for f in fields if lang_of(f)]
+        untagged = UNTAGGED.get(t, {})
+        plain = [f for f in fields if not lang_of(f) and f not in untagged]
+        plain += [f for f in OPTIONAL.get(t, []) if f not in plain]
+        texts = [f for f in fields if lang_of(f) or f in untagged]
         if t == "mappings" and "id" not in plain:
             plain = ["id"] + plain
         if t == "sources":  # a permanent absolute URI for every source: the official ELI, or the project's ELI-pattern path
@@ -145,7 +154,7 @@ def emit(data_dir, out_dir, data_version="", base_url=""):
             p["tables"].setdefault(pname, (plain, t, []))[2].append(out)
             for f in texts:
                 if r.get(f):
-                    base, lang = lang_of(f)
+                    base, lang = lang_of(f) or (f, untagged[f])
                     p["translations"][lang].append({"table": pname, "key": key, "field": base, "text": r[f],
                                                     "origin": origin(t, base, lang, r, src_jur.get(r.get("source_id", "")), jur_langs)})
         for p in packs.values():  # a table with no rows in a pack is left out of it
@@ -229,8 +238,10 @@ def check(data_dir, out_dir):
             key = KEY_SEP.join(r[k] for k in keys)
             full = {f: "" for f in fields}
             full.update({k: v for k, v in r.items() if k in full})
-            full.update(trans.get((pname, key), {}))
-            got.append(full)
+            for k, v in trans.get((pname, key), {}).items():
+                base, lang = k.rsplit("_", 1)
+                full[base if UNTAGGED.get(t, {}).get(base) == lang else k] = v
+            got.append({k: v for k, v in full.items() if k in fields})
         a = sorted(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in orig)
         b = sorted(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in got)
         if a != b:

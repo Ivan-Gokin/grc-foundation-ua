@@ -331,6 +331,74 @@
       }
     },
     {
+      "name": "features",
+      "path": "features.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Organisation features (pack spec v0.2): what an organisation is, does or has, in a vocabulary shared by every jurisdiction. Legal categories and applicability rules are written as expressions over them.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "activity",
+                "data",
+                "status",
+                "size",
+                "location"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "boolean",
+                "number",
+                "enum",
+                "set"
+              ]
+            },
+            "description": "boolean stands alone; number is compared (<, <=, =, >=, >); enum and set take '=' and a value (set: a jurisdiction id)"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "For a number: persons, currency (the currency of the act's jurisdiction) or another unit"
+          },
+          {
+            "name": "values",
+            "type": "string",
+            "description": "For an enum: its values joined by ';'; for a set: what it holds"
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "description_uk",
+            "type": "string"
+          },
+          {
+            "name": "description_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
       "name": "sectors",
       "path": "sectors.csv",
       "format": "csv",
@@ -388,6 +456,11 @@
             "name": "otherwise",
             "type": "string",
             "description": "The sector a refinement turns into for a reader outside «only_under»."
+          },
+          {
+            "name": "features",
+            "type": "string",
+            "description": "The category as an expression over organisation features (features.csv; pack spec v0.2): terms joined by ';' (or), atoms by '+' (and), '!' negates, e.g. established_in=EU. Empty: not expressed yet."
           }
         ]
       }

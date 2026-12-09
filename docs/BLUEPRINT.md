@@ -70,7 +70,8 @@ sectors ──< applicability >── sources ──< provisions ──< mapping
 |---|---|---|
 | `sources.csv` | a legal act or normative document | `id`, `register_no`, `eli`, `scope`, `domain`, `type`, `status`, `binding`, `role`, `description_*`, `concerns_*`, `url`, `last_verified` |
 | `source_types.csv` | a type of source (law, CMU resolution, ND TZI, EU act...) | `id`, labels, issuer |
-| `sectors.csv` | an entity type the reader can pick ("who it concerns") | `id`, `parent`, `group`, `selectable`, `implies`, `only_under`, `otherwise` |
+| `sectors.csv` | an entity type the reader can pick ("who it concerns") | `id`, `parent`, `group`, `selectable`, `implies`, `only_under`, `otherwise`, `features` (the type as an expression over `features.csv`, pack spec v0.2) |
+| `features.csv` | organisation features shared by every jurisdiction: what an organisation is, does or has (pack spec v0.2) | `id`, `group`, `type`, `unit`, `values` |
 | `questionnaire.csv` | the answers of the four step-1 questions and the types each gives | `question`, `multi`, `option`, `sectors`, `exclusive`, `default`, `label_uk`, `label_en` |
 | `sector_groups.csv` | a group of entity types in the filter | `id`, labels |
 | `applicability.csv` | "source X concerns entity type Y" (optionally "and also Z") | `source_id`, `sector_id`, `requires`, `except`, `unless`, `decisions`, `basis`, `verified` |

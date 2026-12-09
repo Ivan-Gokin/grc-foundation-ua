@@ -1,5 +1,6 @@
-source_id,sector_id,requires,basis,verified,except,unless,decisions
-us-usc-15-6801,glba-fi-ftc,,example,no,,,
-us-cfr-16-314,glba-fi-ftc,,example,no,,,
-us-ny-nycrr-23-500,nydfs-covered-entity,,example,no,,,
-us-ftc-2023151,chegg-inc,,example,no,,,
+source_id,sector_id,requires,verified,except,unless,decisions,condition,valid_from,valid_to
+us-usc-15-6801,glba-fi-ftc,,no,,,,,,
+us-cfr-16-314,glba-fi-ftc,,no,,,,,,
+us-ny-nycrr-23-500,nydfs-covered-entity,,no,,,,,,
+us-usc-15-45,ftc-act-covered,,no,,,,,,
+us-ftc-2023151,ftc-act-covered,,no,,,,,,
