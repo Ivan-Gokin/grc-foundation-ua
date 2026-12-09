@@ -2,7 +2,7 @@
 
 These scripts and prompt templates ran the 2026-11 AI review of the mappings: 13 rounds, a condition sweep and two final checks. The method and the lessons learned are in [`docs/REUSE.md`](../../docs/REUSE.md), section 8. This file says what each piece does and how to run a round.
 
-The scripts never edit the workbooks on their own initiative. Reviewers and chairs (AI agents) write **JSON Lines**. A person, or the coordinating agent, then applies the chair's **edit operations** with `apply_ops.py`, runs `scripts/validate.py`, and commits.
+The scripts never edit the workbooks on their own initiative. Reviewers and chairs (AI agents) write **JSON Lines**, and so does a human review: `scripts/reviews.py ops` turns the verdicts the maintainer accepted (`reviews/`) into the same ops. A person, or the coordinating agent, then applies the chair's **edit operations** with `apply_ops.py`, runs `scripts/validate.py`, and commits.
 
 ## Files
 

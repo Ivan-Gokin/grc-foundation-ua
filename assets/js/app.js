@@ -3054,7 +3054,9 @@
       <p class="rv-actions"><button type="button" class="btn btn-primary" id="ib-dl"${rows.length ? "" : " disabled"}>${esc(t("ibRoundDl"))}</button>
         <button type="button" class="link-btn" id="ib-clear"${Object.keys(IB.o).length ? "" : " disabled"}>${esc(t("ibRoundClear"))}</button></p>
       <p class="hint">${esc(t("ibRoundHow"))}</p><pre class="rv-pre">python3 scripts/reviews.py apply outcomes.csv --dry-run
-python3 scripts/reviews.py apply outcomes.csv</pre>`;
+python3 scripts/reviews.py apply outcomes.csv
+python3 scripts/reviews.py ops --out ops.jsonl
+REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   }
   function bindInbox() {
     // redraw after the event has finished (a change fires on blur), keeping the scroll position

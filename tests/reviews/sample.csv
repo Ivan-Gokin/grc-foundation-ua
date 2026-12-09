@@ -1,0 +1,5 @@
+provision_id,framework,control,verdict,proposed_control,comment,reviewer,credit,data_version,outcome,note
+ua-law-2075-ix:a8-p1-1,iso27001-2022,A.5.21,correct,,,alice-r,,data-2026.12.03,accepted,
+ua-law-2075-ix:a8-p1-1,iso27001-2022,A.5.21,correct,,,bob-r,,data-2026.12.03,accepted,
+ua-law-2075-ix:a8-p1-2,iso27001-2022,6.1.2,wrong,A.5.37,,alice-r,,data-2026.12.03,accepted,
+ua-law-2075-ix:a8-p1-2,iso27001-2022,6.1.3,missing,,needs condition,alice-r,,data-2026.12.03,accepted,
