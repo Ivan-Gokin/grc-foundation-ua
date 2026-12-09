@@ -124,6 +124,10 @@
 
 ## Site (unreleased)
 
+- **CSS clean-up, no visual change.** 31 rules and one more selector that no page uses any more are removed from `assets/css/site.css` (the old questionnaire result block, the earlier «who it concerns» groups, and a few leftovers), 2,030 → 1,987 lines. Checked with 80 screenshots: every view in both themes at desktop and phone width, identical before and after.
+  - New `tools/visual/`: the screenshot and pixel-diff scripts used for that, for the next CSS changes.
+  - `docs/architecture-notes.md` records what is left: 139 repeated selector blocks, 64 of which cannot be merged without restructuring the file.
+
 - **«Подяки» are back on the Contribute page, now with the sources of mappings**: ENISA (NIS2 mapping table), JRC and ENISA (CRA standards mapping), L. Oleksiuk, IEP and IER (the EU Digital Single Market study behind the EU chains), NIST (CSF to SP 800-53). The column «Ім'я» becomes «Хто».
 - **Acts page: one page with the key chains on top and the list below; the Map tab is gone.**
   - The «Перелік / Ланцюги / Мапа» tabs are replaced by one page. The key chains fold to a title and a sentence; with a profile, the chains that concern you come first and the rest wait behind a button. Under them, «Усі акти»: the list with its CSV and Excel downloads, which stay a plain list of acts.
