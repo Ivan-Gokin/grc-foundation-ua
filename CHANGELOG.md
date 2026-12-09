@@ -2,6 +2,12 @@
 
 ## Data (unreleased)
 
+- **Hostile review 2026-12-09, round 1: the 66 acts no earlier review covered** (SSSCIP orders, ND TZI, Law 1882-IX, CMU and NBU acts, the Ombudsman's Model Procedure, and the EU acts; NIS2 Art. 21 and 2024/2690 links from the ENISA table are out of scope). Same method as the 2026-12 reviews: 20 segments, three reviewers each, a chair per segment, edits through `apply_ops.py`. 513 items accepted (287 major), 2,738 edits, then a fill pass for the legal parameters of DORA, the DORA RTS and the CRA/NIS2 rows (100 links). All changed rows stay «ШІ (не вичитано)».
+  - SSSCIP documents that call themselves voluntary (Orders 463, 505, 154, 810, 811, 661, 798, 141) are typed «рекомендація» (REV-D1). The site already showed them only as recommended.
+  - DORA rows apply to financial entities only (`eu-established+finance`); Art. 16 and microenterprise exemptions are recorded; DORA RTS Title III (simplified framework) is mapped.
+  - New rows for duties the drafts had missed, among them CRA Art. 14 reporting, NBU 172/2023 пп. 20–23, 46, 55, 64, and Order 463 пп. 3.2.8–3.2.12.
+  - One new proposed decision, D1799-PD4 (how CMU 1799 п. 1 defines the systems it covers).
+
 - **Owner decisions of 2026-12-09: all 108 proposed decisions are decided.** The owner confirmed them as proposed in the review list. 101 stand unchanged.
   - **REV-C6 changed:** the cyber protection measures of CMU Resolution 373 items 25–33 now apply under the condition of item 14 para. 5 (Law 2163-VIII extends to the system). That condition leaves out isolated communication systems. Items 14 and 25–33 say so in their notes.
   - **REV-CL-PD-5 changed:** an ISO/IEC 27001 certificate is a sufficient document of conformity for a data-centre provider (item 7 of the Requirements) only from a conformity body in electronic communications. It does not release the provider from items 3–5 or the documents of item 10. The certificate rows of CMU Resolution 154 note this.
