@@ -324,7 +324,7 @@ The organisation level (ISO 27001 or CSF 2.0) says what the organisation commits
 
 | `kind` | Source | How the SP 800-53 controls are obtained |
 |---|---|---|
-| `baseline` | SSSCIP baseline security profiles (Orders No. 409/2025, 419/2025, 843/2025) | directly: column `<id>` and parameters `<id>_params_uk` in `baselines_ua.csv` |
+| `baseline` | SSSCIP baseline security profiles (Orders No. 409/2025, 419/2025, 843/2025) and the three baseline profiles of ND TZI 3.6-006-24 (low, moderate, high; Annex A) | directly: column `<id>` and parameters `<id>_params_uk` in `baselines_ua.csv` |
 | `plan` | baseline cyber protection measures, the mandatory part of the cyber protection plan (Order No. 75/2026) | the CSF subcategories of that act's provisions, filtered by the object's category (`applies_to`), expanded through the NIST CSF 2.0 to SP 800-53 mapping (`map_csf-2.0_sp800-53r5.csv`) |
 | - | CSF and legislation | the CSF subcategories that all other acts require (mappings in `mappings/*.xlsx`), expanded through the same mapping |
 | `sector` | sector security profiles (Art. 10 of Law No. 80/94-VR) | like `baseline`; none approved yet |
