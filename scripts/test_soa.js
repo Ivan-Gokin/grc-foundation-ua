@@ -23,6 +23,10 @@ const PROFILES = {
   "saas-eu": ["cloud", "personal-data", "eu-customers", "eu-digital"],
   // a Ukrainian ICT provider to EU banks: only the DORA contract terms (Art. 30) reach it
   "ict-to-eu-finance": ["ict-suppliers", "eu-fin-ict"],
+  // a Ukrainian AI developer selling on the EU market (no EU establishment): AI Act provider duties, Art. 22 representative
+  "ai-provider-eu": ["ai", "eu-products"],
+  // a Ukrainian company using AI whose output is used in the EU: AI Act deployer duties only
+  "ai-deployer-eu": ["ai-users", "eu-ai"],
 };
 const FRAMEWORKS = ["iso27001-2022", "csf-2.0"];
 
