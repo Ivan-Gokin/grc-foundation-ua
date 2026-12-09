@@ -2,6 +2,13 @@
 
 ## Data (unreleased)
 
+- **Owner decisions of 2026-12-09: all 108 proposed decisions are decided.** The owner confirmed them as proposed in the review list. 101 stand unchanged.
+  - **REV-C6 changed:** the cyber protection measures of CMU Resolution 373 items 25–33 now apply under the condition of item 14 para. 5 (Law 2163-VIII extends to the system). That condition leaves out isolated communication systems. Items 14 and 25–33 say so in their notes.
+  - **REV-CL-PD-5 changed:** an ISO/IEC 27001 certificate is a sufficient document of conformity for a data-centre provider (item 7 of the Requirements) only from a conformity body in electronic communications. It does not release the provider from items 3–5 or the documents of item 10. The certificate rows of CMU Resolution 154 note this.
+  - **D771-PD1 settled against the text of CMU Resolution 1358/2020** (edition 26.06.2025): network users are legal entities and the security and defence forces; special users are the security and defence forces. Order 771 now also applies to `defence`.
+  - **PD-843-1 refined:** it now points to REV-R5-NA-1 for who exactly is bound.
+  - **Still open, outside the data:** REV-C4 and REV-C5 are drafting errors in Orders 409 and 75 to report to SSSCIP, and REV-C7 still carries «[ПЕРЕВІРИТИ]», a check of the SSSCIP order base.
+
 - **Pack spec v0.2** (`docs/spec/pack-v0.md`). Additive only: a v0.1 pack reads as v0.2 with the new columns empty.
   - Organisation features: a shared `features` table (`data/features.csv`: where it is established, where its customers and data subjects are, employees, revenue, total assets, consumers) and one expression grammar for `applies_to`, the new `applicability.condition` and the new `legal_categories.features`. `eu-established` and `eu-customers` are the first categories expressed in features.
   - Periods: `valid_from` / `valid_to` on provisions and applicability rows. Binding scope for court decisions and enforcement actions: `sources.binding_scope` (parties, jurisdiction, persuasive) and `bound_to`.
