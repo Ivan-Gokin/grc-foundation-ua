@@ -124,6 +124,13 @@
 
 ## Site (unreleased)
 
+- **Human review reaches the workbooks by the same path as the AI review.** New `python3 scripts/reviews.py ops`. It turns every verdict the maintainer accepted in `reviews/` into edit ops for `tools/review/apply_ops.py`:
+  - a link with an accepted «correct» becomes `reviewed`, with the reviewers' logins in `reviewed_by`;
+  - an accepted «wrong» with a proposed control replaces the link, keeping its relationship and parameter;
+  - «missing», disagreements and links changed since the verdict are listed for a person.
+
+  It is idempotent over the whole log, so a link already marked is skipped. The inbox's round instructions, `reviews/README.md` and `tools/review/README.md` describe the step.
+
 - **CSS clean-up, no visual change.** 31 rules and one more selector that no page uses any more are removed from `assets/css/site.css` (the old questionnaire result block, the earlier «who it concerns» groups, and a few leftovers), 2,030 → 1,987 lines. Checked with 80 screenshots: every view in both themes at desktop and phone width, identical before and after.
   - New `tools/visual/`: the screenshot and pixel-diff scripts used for that, for the next CSS changes.
   - `docs/architecture-notes.md` records what is left: 139 repeated selector blocks, 64 of which cannot be merged without restructuring the file.

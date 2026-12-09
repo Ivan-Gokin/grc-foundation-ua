@@ -9,6 +9,7 @@ Files are only ever added; the maintainer fills «outcome» when a round is proc
     python3 scripts/reviews.py check --author LOGIN FILE…  # CI: rows must be signed by the PR author
     python3 scripts/reviews.py inbox [--by act|control] [--out inbox.md] [--json inbox.json]
     python3 scripts/reviews.py apply outcomes.csv          # a round: write the maintainer's outcomes into reviews/*.csv
+    python3 scripts/reviews.py ops [--out ops.jsonl]       # turn accepted verdicts into edit ops for tools/review/apply_ops.py
 
 Columns (reviews/README.md explains them):
     provision_id, framework, control, verdict, proposed_control, comment, reviewer, credit, data_version, outcome, note
@@ -371,6 +372,70 @@ def apply_outcomes(path, ds, directory=REVIEWS, dry_run=False):
     return changed, errors, workbook
 
 
+def human_ops(rows, ds):
+    """Edit operations (tools/review/apply_ops.py) for what the maintainer accepted, over the whole log, so that a
+    person's review reaches the workbooks the same way an AI chair's rulings do. Returns (ops, by hand).
+
+    - A link with an accepted «correct» and no accepted «wrong» or «missing»: review_status reviewed, reviewed_by the
+      reviewers' logins. Skipped if it is already so.
+    - An accepted «wrong» with one proposed control: the proposed link is added (the old link's relationship and
+      parameter kept, review_status reviewed, mapped_by the reviewer) and the old one deleted.
+    - Anything else accepted (a «wrong» without a proposal, «missing», two proposals): listed for a person to decide.
+    Only the latest verdict of each reviewer on a link counts, and only if the link has not changed since."""
+    latest = {}
+    for r in sorted(rows, key=lambda r: (version_date(r["data_version"]), r["_file"], r["_line"])):
+        latest[(r["provision_id"], r["framework"], r["control"], r["reviewer"].lower())] = r
+    by_link = defaultdict(list)
+    for (pid, fw, ctl, _), r in latest.items():
+        if r["outcome"] == "accepted" and fw != SCENARIO:
+            by_link[(pid, fw, ctl)].append(r)
+    ops, manual = [], []
+    for (pid, fw, ctl), vs in sorted(by_link.items()):
+        link = ds["links"].get((pid, fw, ctl))
+        where = f"{pid} · {fw}: {ctl}"
+        if link is None:
+            manual.append(f"{where}: the link no longer exists")
+            continue
+        fresh = [v for v in vs if link.get("date", "") <= version_date(v["data_version"])]
+        if len(fresh) < len(vs):
+            manual.append(f"{where}: changed after {len(vs) - len(fresh)} accepted verdict(s); re-check them")
+        if not fresh:
+            continue
+        kinds = Counter(v["verdict"] for v in fresh)
+        files = ", ".join(sorted({v["_file"] for v in fresh}))
+        logins = sorted({v["reviewer"] for v in fresh})
+        if kinds["missing"] or kinds["unsure"]:
+            manual.append(f"{where}: accepted «missing» or «unsure» ({files}); decide what to add")
+            continue
+        if kinds["correct"] and not kinds["wrong"]:
+            by = ";".join(sorted({v["reviewer"] for v in fresh if v["verdict"] == "correct"}))
+            if link.get("review_status") == "reviewed" and link.get("reviewed_by") == by:
+                continue
+            ops.append({"op": "set_link", "id": f"HR-{pid}-{fw}-{ctl}", "why": f"accepted «correct» in {files}",
+                        "pid": pid, "fw": fw, "control": "" if ctl == NONE else ctl,
+                        "set": {"review_status": "reviewed", "reviewed_by": by}})
+            continue
+        fixes = {v["proposed_control"] for v in fresh if v["verdict"] == "wrong" and v["proposed_control"]}
+        if kinds["correct"] or len(fixes) != 1:
+            manual.append(f"{where}: accepted verdicts disagree or propose no single control ({files}); decide by hand")
+            continue
+        new = fixes.pop()
+        if new not in ds["controls"].get(fw, {}) and new != NONE:
+            manual.append(f"{where}: proposed control «{new}» is not in {fw}")
+            continue
+        if (pid, fw, new) not in ds["links"]:
+            row = {"control_id": "" if new == NONE else new, "relationship": "no_relationship" if new == NONE else link.get("relationship", "intersects_with"),
+                   "rationale": link.get("rationale", "semantic"), "parameter_uk": link.get("parameter_uk", ""),
+                   "decisions": link.get("decisions", ""), "review_status": "reviewed",
+                   "mapped_by": ";".join(logins), "reviewed_by": ";".join(logins),
+                   "notes_uk": f"Запропонував рецензент ({files}) замість {ctl}."}
+            ops.append({"op": "add_link", "id": f"HR-{pid}-{fw}-{new}", "why": f"accepted «wrong» → {new} in {files}",
+                        "pid": pid, "fw": fw, "row": row})
+        ops.append({"op": "del_link", "id": f"HR-{pid}-{fw}-{ctl}-del", "why": f"accepted «wrong» → {new} in {files}",
+                    "pid": pid, "fw": fw, "control": "" if ctl == NONE else ctl})
+    return ops, manual
+
+
 def review_files(paths):
     if paths:
         return [Path(p) for p in paths if Path(p).suffix == ".csv"]
@@ -392,6 +457,9 @@ def main():
     ap_.add_argument("outcomes", help="outcomes.csv")
     ap_.add_argument("--dir", help="review files are in this folder instead of reviews/")
     ap_.add_argument("--dry-run", action="store_true", help="report what would change, write nothing")
+    o = sub.add_parser("ops", help="edit ops (tools/review/apply_ops.py) for every accepted verdict not yet in the workbooks")
+    o.add_argument("--out", help="write the ops here as JSON Lines (default: print)")
+    o.add_argument("--dir", help="read review files from this folder instead of reviews/")
     a = ap.parse_args()
 
     ds = load_dataset()
@@ -417,6 +485,17 @@ def main():
 
     files = sorted(Path(a.dir).glob("*.csv")) if a.dir else review_files([])
     rows, errors = load_reviews(files, ds)
+    if a.cmd == "ops":
+        ops, manual = human_ops(rows, ds)
+        text = "".join(json.dumps(op, ensure_ascii=False) + "\n" for op in ops)
+        if a.out:
+            Path(a.out).write_text(text, encoding="utf-8")
+        else:
+            print(text, end="")
+        print(f"{len(ops)} ops from accepted verdicts" + (f"; {len(manual)} to decide by hand:" if manual else ""), file=sys.stderr)
+        for m in manual:
+            print("  " + m, file=sys.stderr)
+        sys.exit(0)
     if errors:
         print("Some review rows have problems (run «reviews.py check»):", *errors[:10], sep="\n  ", file=sys.stderr)
     inbox = build_inbox(rows, ds)

@@ -856,7 +856,7 @@ window.GRC_I18N.en = {
   ibRoundFixes: "Accepted fixes to make in the workbooks:",
   ibRoundDl: "Download outcomes.csv",
   ibRoundClear: "Clear the marks",
-  ibRoundHow: "Put outcomes.csv in the repository root and run the commands below: the script writes the outcomes into reviews/ (or nothing, if any row has a problem). Then make the fixes in the workbooks and open one pull request.",
+  ibRoundHow: "Put outcomes.csv in the repository root and run the commands below: the script writes the outcomes into reviews/ (or nothing, if any row has a problem). Then «ops» turns the accepted verdicts into edits of the workbooks: confirmed links become reviewed, proposed controls replace wrong ones, and the script lists the rest to decide by hand. Apply the edits and open one pull request.",
   ibOpenIn: "Open in the review inbox",
   ibForMaintainer: "For the maintainer: the review inbox",
   discussAct: "Discussion of the act",
