@@ -2,6 +2,15 @@
 
 ## Data (unreleased)
 
+- **EU sector acts mapped** (`mappings/eu-law.xlsx`, 27 provisions) to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
+  - **eIDAS** (consolidated, with eIDAS 2.0): requirements for non-qualified (Art. 19a) and qualified trust service providers (Art. 24). eIDAS 2.0 points to it.
+  - **ePrivacy Directive**: security of services and breach notification (Art. 4), confidentiality of communications and cookies (Art. 5).
+  - **CER Directive**: critical entities' risk assessment, resilience measures, background checks and incident notification (Arts. 12–15).
+  - **RED Delegated Regulation 2022/30**: which radio equipment must meet the network, privacy and anti-fraud essential requirements (Art. 1).
+  - **PSD2**: risk management, incident notification, strong customer authentication and credentials protection (Arts. 95–97), with DORA noted for credit, e-money and payment institutions.
+  - **EECC**: not mapped. Its security Arts. 40–41 were deleted by NIS2 Art. 43 from 18.10.2024; the mapping scope says so.
+  - Breach and incident notifications follow AUTH-06; other submissions to an authority are «—». `iot-vendor-eu` gains the RED requirements.
+
 - **Data Act mapped** (`mappings/eu-law.xlsx`, 9 provisions, Official Journal text; the Digital Omnibus amendments are still in negotiation) to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
   - Connected-product duties (Arts. 3–5, 11, 36) apply to `vendors`; cloud switching and foreign governmental access (Arts. 23, 25, 26, 28, 32) to `cloud`; data for public bodies in exceptional need (Arts. 14, 15) to every reader.
   - Data access and market duties are «—». Trade secrets (Art. 4(6)–(8)), technical protection measures (Art. 11), switching exit and erasure (Arts. 23, 25), foreign governmental access (Art. 32) and smart contracts (Art. 36) map to specific controls.
