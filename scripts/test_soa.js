@@ -27,6 +27,8 @@ const PROFILES = {
   "ai-provider-eu": ["ai", "eu-products"],
   // a Ukrainian company using AI whose output is used in the EU: AI Act deployer duties only
   "ai-deployer-eu": ["ai-users", "eu-ai"],
+  // a Ukrainian online platform with users in the EU (no EU establishment): DSA, Art. 13 representative
+  "platform-eu": ["platforms", "eu-digital"],
 };
 const FRAMEWORKS = ["iso27001-2022", "csf-2.0"];
 

@@ -2,6 +2,11 @@
 
 ## Data (unreleased)
 
+- **DSA mapped** (`mappings/eu-law.xlsx`, 13 provisions) to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
+  - Duties of all intermediaries and hosting apply to every DSA reader. Online-platform duties (Arts. 20–28, not for micro and small enterprises) and very-large-platform duties (Arts. 34, 35, 37, 41) apply to `platforms`. Art. 13 (a legal representative) applies only without an EU establishment.
+  - Most DSA duties concern content and users and are «—». Notifying law enforcement of a threat to life (Art. 18) is mapped as incident reporting (AUTH-43). Risk assessment, the yearly audit and the compliance function map to 6.1.2/6.1.3, A.5.35 and 5.3.
+  - New regression profile `platform-eu`; `saas-eu` (hosting with EU customers) gains the hosting and contact-point duties.
+
 - **EU incident reporting follows AUTH-06**: NIS2 Art. 23, DORA Art. 19, GDPR Art. 33 and AI Act Arts. 55(1)(c) and 73 lost their separate «—» rows for the report to the authority. Their reporting is now mapped to incident management (A.5.24, A.5.26; RS.CO-02), with the recipient and deadline in «Параметр за законом», as AUTH-06 says. Other reports to an authority (DORA RTS Art. 27, GDPR Art. 36, AI Act Art. 20) keep «—». `saas-eu` gains A.5.26 and RS.CO-02 from GDPR Art. 33.
 
 - **AI Act mapped** (`mappings/eu-law.xlsx`, 22 provisions, from the consolidated version of 27.07.2026 with the «digital omnibus» amendments) to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
