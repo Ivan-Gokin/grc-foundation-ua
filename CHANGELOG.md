@@ -2,6 +2,11 @@
 
 ## Data (unreleased)
 
+- **AI Act mapped** (`mappings/eu-law.xlsx`, 22 provisions, from the consolidated version of 27.07.2026 with the «digital omnibus» amendments) to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
+  - Provider duties (risk management, data governance, documentation, logs, robustness and cybersecurity, QMS, corrective actions, general-purpose models, post-market monitoring, serious incidents) apply to the `ai` sector; deployer duties (Art. 26 use, oversight and monitoring, logs for 6 months; Art. 27 fundamental rights impact assessment) to `ai-users`. AI literacy, prohibited practices and transparency apply to both. Art. 22 (an EU representative) applies only without an EU establishment.
+  - Prohibited practices, human oversight and transparency are «—»: ISO/IEC 27001 and CSF have no counterpart. Reports to authorities are «—» (AUTH-06).
+  - New regression profiles `ai-provider-eu` and `ai-deployer-eu` check that providers and deployers get their own duties.
+
 - **GDPR mapped** (`mappings/eu-law.xlsx`, 31 provisions): obligations of controllers and processors to ISO/IEC 27001:2022 and NIST CSF 2.0. AI-extracted, not yet proofread.
   - Principles, lawful bases, consent and data subject rights (Arts. 5–7, 9, 12–22) are a subset of A.5.34 and GV.OC-03, as in the mapping of the Ukrainian Law No. 2297-VI. Chapter IV (Arts. 24–30, 32–39) and transfers (Arts. 44, 46) map to specific controls; security of processing (Art. 32) is mapped point by point. Breach notification and prior consultation with the supervisory authority are «—» (AUTH-06).
   - Art. 27 (an EU representative) applies only to an organisation with customers in the EU and no EU establishment (`eu-customers+!eu-established`).
