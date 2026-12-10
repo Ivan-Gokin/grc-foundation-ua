@@ -3522,6 +3522,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   }
   // Several sheets, each with filters on and its header (and first column) frozen. SheetJS CE does not write frozen
   // panes, so the sheet XML is patched in the finished file. Without opts.noAbout an "about" sheet is added.
+  const XLSX_CELL_MAX = 32767;
   async function downloadWorkbook(name, sheets, opts = {}) {
     const fw = S.fw, sectors = S.sectors.join(", ") || "all"; // read before the await
     await loadXlsx();
@@ -3529,6 +3530,14 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const all = sheets.map((sh) => ({ freeze: [1, 1], ...sh }));
     all.forEach(({ name: sheet, header, rows, widths, noFilter, links }) => {
       if (!rows.length) rows = [header.map(() => "")];
+      // Excel refuses a cell longer than 32,767 characters (SheetJS throws, so the whole download failed for large
+      // profiles): such a cell is cut, with a note that the CSV has the full text
+      rows = rows.map((row) => row.map((v, c) => {
+        if (typeof v !== "string" || v.length <= XLSX_CELL_MAX) return v;
+        console.warn(`xlsx: cut ${sheet} / ${header[c]}: ${v.length} characters`);
+        const note = t("xlsxCellCut");
+        return v.slice(0, XLSX_CELL_MAX - note.length - 2).replace(/\s+\S*$/, "") + "… " + note;
+      }));
       const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
       // columns whose https values become clickable links
       (links || []).forEach((c) => rows.forEach((row, y) => {
