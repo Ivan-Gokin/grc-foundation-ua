@@ -17,6 +17,7 @@ ROUTES = {
  "inbox": "#/inbox?lang=uk", "articles": "#/articles?lang=uk", "mapping": "#/mapping?lang=uk",
  "scenarios": "#/scenarios?lang=uk", "subscribe": "#/subscribe?lang=uk", "text": "#/text?lang=uk&id=ua-law-2163-viii", "risks": "#/risks?lang=uk",
  "translations": "#/translations?lang=uk", "translations-csf": "#/translations?lang=uk&std=csf-2.0&fn=GV",
+ "translations-sp800-53": "#/translations?lang=uk&std=sp800-53&fn=AC",
 }
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

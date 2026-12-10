@@ -427,6 +427,8 @@ def main():
             err("translation_editions.csv", r, "an edition that is not a register act needs its url")
         if not (r["rights_uk"] and r["rights_en"]):
             err("translation_editions.csv", r, "rights_uk and rights_en say whose the text is and on what terms it is shown")
+        if r["framework"] not in frameworks:
+            err("translation_editions.csv", r, f"unknown framework '{r['framework']}' (frameworks.csv)")
     csf_ids = {r["id"] for r in load("controls_csf-2.0.csv")}
     tr_seen = set()
     for r in load("translations_csf-2.0.csv"):
@@ -446,6 +448,41 @@ def main():
             miss = csf_ids - {i for ed, i in tr_seen if ed == e["edition"]}
             if miss:
                 warnings.append(f"translations_csf-2.0.csv: edition '{e['edition']}' lacks {len(miss)} CSF 2.0 ids, e.g. {sorted(miss)[0]}")
+    # SP 800-53: control and enhancement names only. The original edition (nist-sp800-53r5, from the OSCAL catalog) is
+    # the list of ids; every other edition may use only those ids (tools/translations/extract_sp80053.py)
+    name = "translations_sp800-53.csv"
+    s53_rows = load(name)
+    s53_orig = {e["edition"] for e in eds.values() if e["framework"] == "sp800-53r5" and e["kind"] == "original"}
+    if len(s53_orig) != 1:
+        errors.append(f"translation_editions.csv: SP 800-53 needs exactly one original edition, found {len(s53_orig)}")
+    s53_ids = {r["id"] for r in s53_rows if r["edition"] in s53_orig}
+    s53_seen = set()
+    for r in s53_rows:
+        if r["edition"] not in eds:
+            err(name, r, f"unknown edition '{r['edition']}'")
+        elif eds[r["edition"]]["framework"] != "sp800-53r5":
+            err(name, r, f"edition '{r['edition']}' is not an edition of SP 800-53")
+        if not re.fullmatch(r"(AC|AT|AU|CA|CM|CP|IA|IR|MA|MP|PE|PL|PM|PS|PT|RA|SA|SC|SI|SR)-\d+(\(\d+\))?", r["id"]):
+            err(name, r, f"'{r['id']}' is not an SP 800-53 control or enhancement id")
+        elif r["id"] not in s53_ids:
+            err(name, r, f"'{r['id']}' is not in the NIST catalog (edition {'/'.join(sorted(s53_orig))})")
+        if (r["edition"], r["id"]) in s53_seen:
+            err(name, r, "listed twice")
+        s53_seen.add((r["edition"], r["id"]))
+        if not r["name"].strip():
+            err(name, r, "empty name")
+        if r["withdrawn"] not in ("", "yes"):
+            err(name, r, f"withdrawn must be 'yes' or empty, not '{r['withdrawn']}'")
+    b53_ids = {r["id"] for r in load("sp800-53/baselines_ua.csv")}
+    if s53_ids and b53_ids - s53_ids:
+        errors.append(f"{name}: the NIST catalog lacks {len(b53_ids - s53_ids)} ids of sp800-53/baselines_ua.csv, e.g. {sorted(b53_ids - s53_ids)[0]}")
+    for e in eds.values():
+        if e["framework"] == "sp800-53r5" and e["kind"] != "original":
+            miss = s53_ids - {i for ed, i in s53_seen if ed == e["edition"]}
+            # an official edition older than the catalog release lacks the newer ids (НД ТЗІ 3.6-006-24: the seven
+            # of release 5.2.0); the page shows them as «—». The machine translation must cover every id.
+            if miss and e["kind"] == "machine":
+                errors.append(f"{name}: the machine translation lacks {len(miss)} ids, e.g. {sorted(miss)[0]}")
 
     # key chains: a narrated path through the register (chains.csv + chain_steps.csv)
     chain_rows = load("chains.csv")

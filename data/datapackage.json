@@ -1428,7 +1428,7 @@
       "path": "translation_editions.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "Editions of a framework's text compared on the Translations page: the original, official and standard Ukrainian adaptations, and the project's machine translation.",
+      "description": "Editions of a framework's text (NIST CSF 2.0) or control names (NIST SP 800-53) compared on the Translations page: the original, official and standard Ukrainian adaptations, and the project's machine translation.",
       "schema": {
         "fields": [
           {
@@ -1554,6 +1554,56 @@
             "reference": {
               "resource": "controls-csf-2.0",
               "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "translations-sp800-53",
+      "path": "translations_sp800-53.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The name of each NIST SP 800-53 Rev. 5 control and control enhancement in each edition (translation_editions.csv, framework sp800-53r5): the English original from the NIST OSCAL catalog (release 5.2.0), НД ТЗІ 3.6-006-24 and the project's machine translation. Names only, no control text. Written by tools/translations/extract_sp80053.py, except the machine translation.",
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string",
+            "description": "Edition (translation_editions.csv)."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Control or enhancement id as NIST writes it, e.g. AC-2 or AC-2(1). The ids of the original edition are the catalog; the other editions use only those."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "The name as the edition gives it. For an enhancement only its own name, without the base control's name before it."
+          },
+          {
+            "name": "withdrawn",
+            "type": "string",
+            "description": "yes if the edition marks the control as withdrawn; otherwise blank.",
+            "constraints": {
+              "enum": [
+                "",
+                "yes"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "edition",
+          "id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "edition",
+            "reference": {
+              "resource": "translation-editions",
+              "fields": "edition"
             }
           }
         ]

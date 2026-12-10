@@ -2000,6 +2000,10 @@ details.key-chain > .band-sys { margin: 0 20px 16px; }
 .tr-page del { background: rgba(214, 69, 65, .2); text-decoration: line-through; text-decoration-color: rgba(214, 69, 65, .8); }
 .tr-page ins { background: rgba(46, 160, 90, .24); text-decoration: none; }
 .tr-page .tr-eds, .tr-page .tr-controls, .tr-page .lede, .tr-page .tr-sum-wrap { max-width: 900px; }
+.tr-table tr.tr-control td, .tr-table tr.tr-control th { background: var(--paper); font-weight: 600; }
+.tr-table tr.tr-wd td, .tr-table tr.tr-wd th code { color: var(--muted); }
+.tr-wd-tag { font-size: var(--fs-sm); font-weight: 400; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; white-space: nowrap; }
+.tr-fns .seg { flex-wrap: wrap; }
 .tr-sum td { text-align: right; }
 .tr-sum tr.tr-total th, .tr-sum tr.tr-total td { font-weight: 600; }
 /* translations hub */
