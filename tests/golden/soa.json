@@ -868,6 +868,7 @@
       "ua-nbu-172-2023:p23",
       "ua-nbu-172-2023:p25",
       "ua-nbu-172-2023:p34",
+      "ua-nbu-172-2023:p46",
       "ua-nbu-172-2023:p55",
       "ua-nbu-172-2023:p7",
       "ua-nbu-43-2021:el-021",
@@ -1861,6 +1862,7 @@
       "ua-nbu-172-2023:p23",
       "ua-nbu-172-2023:p25",
       "ua-nbu-172-2023:p34",
+      "ua-nbu-172-2023:p46",
       "ua-nbu-172-2023:p55",
       "ua-nbu-172-2023:p7",
       "ua-nbu-43-2021:el-021",
@@ -4033,6 +4035,7 @@
       "ua-ssscip-402-2026:iv-3",
       "ua-ssscip-402-2026:vi-1-2",
       "ua-ssscip-402-2026:vi-3-6",
+      "ua-ssscip-627-2024:r1",
       "ua-ssscip-75-2026:base:GV.RM-02",
       "ua-ssscip-75-2026:base:GV.SC-03",
       "ua-ssscip-75-2026:base:ID.AM-05",
@@ -4098,6 +4101,7 @@
       "ua-cmu-818-2023:p12",
       "ua-law-1882-ix:a12-p6",
       "ua-law-1882-ix:a21-p1-3",
+      "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:i-6",
       "ua-ssscip-402-2026:v-1",
@@ -4123,6 +4127,7 @@
       "ua-ssscip-75-2026:base:ID.IM-01"
      ],
      "A.5.1": [
+      "ua-law-1882-ix:a21-p1-1",
       "ua-law-1882-ix:a21-p2",
       "ua-law-80-94-vr:a8-p1",
       "ua-ndtzi-3.6-004-21:r6-3",
@@ -4402,6 +4407,7 @@
       "ua-law-1882-ix:a21-p1-7",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-17-2025:kr-1-4",
+      "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:PR.IR-03",
       "ua-ssscip-75-2026:base:RC.RP-01",
       "ua-ssscip-75-2026:base:RC.RP-02",
@@ -4848,6 +4854,7 @@
       "ua-ssscip-402-2026:iv-3",
       "ua-ssscip-402-2026:vi-1-2",
       "ua-ssscip-402-2026:vi-3-6",
+      "ua-ssscip-627-2024:r1",
       "ua-ssscip-75-2026:base:GV.RM-02",
       "ua-ssscip-75-2026:base:GV.SC-03",
       "ua-ssscip-75-2026:base:ID.AM-05",
@@ -4918,6 +4925,7 @@
       "ua-cmu-818-2023:p12",
       "ua-law-1882-ix:a12-p6",
       "ua-law-1882-ix:a21-p1-3",
+      "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:i-6",
       "ua-ssscip-402-2026:v-1",
@@ -4957,6 +4965,7 @@
       "ua-ssscip-75-2026:base:ID.IM-01"
      ],
      "A.5.1": [
+      "ua-law-1882-ix:a21-p1-1",
       "ua-law-1882-ix:a21-p2",
       "ua-law-80-94-vr:a8-p1",
       "ua-ndtzi-3.6-004-21:r6-3",
@@ -5276,6 +5285,7 @@
       "ua-law-1882-ix:a21-p1-7",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-17-2025:kr-1-4",
+      "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:PR.IR-03",
       "ua-ssscip-75-2026:base:RC.RP-01",
       "ua-ssscip-75-2026:base:RC.RP-02",
@@ -6093,6 +6103,7 @@
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:iii-1",
+      "ua-ssscip-627-2024:r1",
       "ua-ssscip-75-2026:base:ID.RA-03"
      ],
      "ID.RA-04": [
@@ -6250,6 +6261,7 @@
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "PR.DS-10": [
+      "ua-law-1882-ix:a21-p1-14",
       "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-75-2026:base:PR.DS-10"
      ],
@@ -6309,6 +6321,7 @@
      "RC.RP-01": [
       "ua-cmu-1533-2025:np-21",
       "ua-law-1882-ix:a21-p1-7",
+      "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:RC.RP-01"
      ],
      "RC.RP-02": [
@@ -6866,6 +6879,7 @@
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:iii-1",
+      "ua-ssscip-627-2024:r1",
       "ua-ssscip-75-2026:base:ID.RA-03"
      ],
      "ID.RA-04": [
@@ -7036,6 +7050,7 @@
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "PR.DS-10": [
+      "ua-law-1882-ix:a21-p1-14",
       "ua-moj-1000-2015:r3-p2",
       "ua-ssscip-75-2026:base:PR.DS-10"
      ],
@@ -7100,6 +7115,7 @@
      "RC.RP-01": [
       "ua-cmu-1533-2025:np-21",
       "ua-law-1882-ix:a21-p1-7",
+      "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-75-2026:base:RC.RP-01"
      ],
      "RC.RP-02": [
@@ -7519,6 +7535,7 @@
       "ua-ndtzi-3.6-007-21:r5-2-4",
       "ua-ndtzi-3.6-008-21:r5-2-2",
       "ua-ndtzi-3.7-003-2023:r6-1",
+      "ua-ndtzi-3.7-003-2023:r6-5",
       "ua-pres-1229-1999:p12",
       "ua-ssscip-409-2025:bp-83",
       "ua-ssscip-419-2025:bp-89",
@@ -7743,6 +7760,7 @@
       "ua-ndtzi-2.5-008-2002:c5",
       "ua-ndtzi-2.5-010-2003:w5",
       "ua-ndtzi-3.6-004-21:r6-2",
+      "ua-ndtzi-3.6-005-21:k1",
       "ua-ndtzi-3.6-006-24:v5",
       "ua-ndtzi-3.6-007-21:r5-1",
       "ua-ndtzi-3.6-008-21:r5-1",
@@ -8578,9 +8596,11 @@
       "ua-law-2297-vi:a24-p1",
       "ua-law-2297-vi:a7-p2-6",
       "ua-law-2939-vi:a10",
+      "ua-ndtzi-2.5-008-2002:c5",
       "ua-ndtzi-2.5-008-2002:c6-5",
       "ua-ndtzi-2.5-008-2002:c6-5-3",
       "ua-ndtzi-2.5-010-2003:w7",
+      "ua-ndtzi-3.7-003-2023:r5",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-409-2025:bp-2",
@@ -8935,6 +8955,7 @@
       "ua-ndtzi-3.6-007-21:r5-2-4",
       "ua-ndtzi-3.6-008-21:r5-2-2",
       "ua-ndtzi-3.7-003-2023:r6-1",
+      "ua-ndtzi-3.7-003-2023:r6-5",
       "ua-pres-1229-1999:p12",
       "ua-ssscip-409-2025:bp-83",
       "ua-ssscip-419-2025:bp-89",
@@ -9163,6 +9184,7 @@
       "ua-ndtzi-2.5-008-2002:c5",
       "ua-ndtzi-2.5-010-2003:w5",
       "ua-ndtzi-3.6-004-21:r6-2",
+      "ua-ndtzi-3.6-005-21:k1",
       "ua-ndtzi-3.6-006-24:v5",
       "ua-ndtzi-3.6-007-21:r5-1",
       "ua-ndtzi-3.6-008-21:r5-1",
@@ -10104,9 +10126,11 @@
       "ua-law-2297-vi:a24-p1",
       "ua-law-2297-vi:a7-p2-6",
       "ua-law-2939-vi:a10",
+      "ua-ndtzi-2.5-008-2002:c5",
       "ua-ndtzi-2.5-008-2002:c6-5",
       "ua-ndtzi-2.5-008-2002:c6-5-3",
       "ua-ndtzi-2.5-010-2003:w7",
+      "ua-ndtzi-3.7-003-2023:r5",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-409-2025:bp-2",
@@ -10428,6 +10452,7 @@
       "ua-ndtzi-3.6-006-24:v5",
       "ua-ndtzi-3.6-007-21:r5-2-4",
       "ua-ndtzi-3.7-003-2023:r6-1",
+      "ua-ndtzi-3.7-003-2023:r6-5",
       "ua-pres-1229-1999:p12",
       "ua-ssscip-409-2025:bp-83",
       "ua-ssscip-419-2025:bp-89",
@@ -10508,6 +10533,7 @@
       "ua-ndtzi-2.5-010-2003:w5",
       "ua-ndtzi-3.6-004-21:r6-2",
       "ua-ndtzi-3.6-004-21:r8-1",
+      "ua-ndtzi-3.6-005-21:k1",
       "ua-ndtzi-3.6-006-24:v5",
       "ua-ndtzi-3.6-007-21:r5-1",
       "ua-ndtzi-3.6-008-21:r5-1",
@@ -10993,6 +11019,7 @@
       "ua-ndtzi-2.5-008-2002:c6-5-3",
       "ua-ndtzi-2.5-010-2003:w6",
       "ua-ndtzi-2.5-010-2003:w7",
+      "ua-ndtzi-3.7-003-2023:r5",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -11699,6 +11726,7 @@
       "ua-ndtzi-3.6-006-24:v5",
       "ua-ndtzi-3.6-007-21:r5-2-4",
       "ua-ndtzi-3.7-003-2023:r6-1",
+      "ua-ndtzi-3.7-003-2023:r6-5",
       "ua-pres-1229-1999:p12",
       "ua-ssscip-409-2025:bp-83",
       "ua-ssscip-419-2025:bp-89",
@@ -11781,6 +11809,7 @@
       "ua-ndtzi-2.5-010-2003:w5",
       "ua-ndtzi-3.6-004-21:r6-2",
       "ua-ndtzi-3.6-004-21:r8-1",
+      "ua-ndtzi-3.6-005-21:k1",
       "ua-ndtzi-3.6-006-24:v5",
       "ua-ndtzi-3.6-007-21:r5-1",
       "ua-ndtzi-3.6-008-21:r5-1",
@@ -12318,6 +12347,7 @@
       "ua-ndtzi-2.5-008-2002:c6-5-3",
       "ua-ndtzi-2.5-010-2003:w6",
       "ua-ndtzi-2.5-010-2003:w7",
+      "ua-ndtzi-3.7-003-2023:r5",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -14136,6 +14166,9 @@
      "ID.AM-01": [
       "ua-ssscip-505-2024:am"
      ],
+     "ID.AM-02": [
+      "ua-ssscip-505-2024:am"
+     ],
      "ID.AM-03": [
       "ua-ssscip-505-2024:cs"
      ],
@@ -15934,6 +15967,7 @@
       "ua-nbu-172-2023:p23",
       "ua-nbu-172-2023:p25",
       "ua-nbu-172-2023:p34",
+      "ua-nbu-172-2023:p46",
       "ua-nbu-172-2023:p55",
       "ua-nbu-172-2023:p7",
       "ua-nbu-43-2021:el-021",
@@ -16699,6 +16733,7 @@
       "ua-nbu-172-2023:p23",
       "ua-nbu-172-2023:p25",
       "ua-nbu-172-2023:p34",
+      "ua-nbu-172-2023:p46",
       "ua-nbu-172-2023:p55",
       "ua-nbu-172-2023:p7",
       "ua-nbu-43-2021:el-021",
@@ -19934,6 +19969,7 @@
       "eu-reg-2016-679:a27",
       "eu-reg-2016-679:a30",
       "eu-reg-2016-679:a35",
+      "eu-reg-2016-679:a37",
       "eu-reg-2016-679:a44",
       "eu-reg-2016-679:a5-1",
       "eu-reg-2016-679:a5-2",
@@ -20423,6 +20459,7 @@
      "ID.RA-06": [
       "eu-dir-2022-2555:a21-2a",
       "eu-dir-2022-2555:a21-2e",
+      "eu-reg-2016-679:a32-2",
       "eu-reg-impl-2024-2690:an-2.1",
       "eu-reg-impl-2024-2690:an-6.10",
       "ua-cmu-154-2025:vn-5",
@@ -20801,6 +20838,7 @@
       "eu-reg-2016-679:a27",
       "eu-reg-2016-679:a30",
       "eu-reg-2016-679:a35",
+      "eu-reg-2016-679:a37",
       "eu-reg-2016-679:a44",
       "eu-reg-2016-679:a5-1",
       "eu-reg-2016-679:a5-2",
@@ -21039,7 +21077,8 @@
      ],
      "ID.AM-02": [
       "eu-dir-2022-2555:a21-2i",
-      "eu-reg-impl-2024-2690:an-12.4"
+      "eu-reg-impl-2024-2690:an-12.4",
+      "ua-ssscip-505-2024:am"
      ],
      "ID.AM-03": [
       "eu-dir-2022-2555:a21-2c",
@@ -21333,6 +21372,7 @@
      "ID.RA-06": [
       "eu-dir-2022-2555:a21-2a",
       "eu-dir-2022-2555:a21-2e",
+      "eu-reg-2016-679:a32-2",
       "eu-reg-impl-2024-2690:an-2.1",
       "eu-reg-impl-2024-2690:an-6.10",
       "ua-cmu-154-2025:vn-5",
@@ -27991,6 +28031,7 @@
      ],
      "A.8.26": [
       "eu-reg-2023-2854:a3",
+      "eu-reg-2024-2847:a1-1",
       "eu-reg-del-2022-30:a1-1",
       "eu-reg-del-2022-30:a1-2",
       "eu-reg-del-2022-30:a1-3"
@@ -28358,6 +28399,7 @@
      ],
      "A.8.26": [
       "eu-reg-2023-2854:a3",
+      "eu-reg-2024-2847:a1-1",
       "eu-reg-del-2022-30:a1-1",
       "eu-reg-del-2022-30:a1-2",
       "eu-reg-del-2022-30:a1-3"
