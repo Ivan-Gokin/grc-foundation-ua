@@ -463,8 +463,11 @@
     const onCraft = S.view === "craft", last = store.get(LAST_STEP_KEY);
     const goStep = onCraft ? CRAFT_STEPS[S.step - 1] : S.sectors.length && CRAFT_STEPS.includes(last) ? last : "";
     const goPart = goStep ? PARTS.indexOf(partOf(goStep)) + 1 : 0;
-    const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=about"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goStep
-      ? fmt(t(onCraft ? "navStepShort" : "navContinue"), goPart, PARTS.length) : t("navStart"))}</span></a>`;
+    // on the wizard, a part of several screens says which one: «Крок 2/4 · 3/3»
+    const goScreens = goStep ? partOf(goStep).steps : [];
+    const goLabel = !goStep ? t("navStart") : !onCraft ? fmt(t("navContinue"), goPart, PARTS.length)
+      : goScreens.length > 1 ? fmt(t("navStepSub"), goPart, PARTS.length, goScreens.indexOf(goStep) + 1, goScreens.length) : fmt(t("navStepShort"), goPart, PARTS.length);
+    const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=about"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goLabel)}</span></a>`;
     const dropdown = (id, icon, k, on, body, cls = "") => `<details class="nav-menu" id="${id}"><summary${cur(on)}>${icon}<span>${esc(t(k))}</span></summary><div class="menu menu-wide${cls}">${body}</div></details>`;
     const nav = go + dropdown("dir-menu", ICON_BOOK, "navDirectory", dirOn, dirBody)
       + `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
@@ -668,6 +671,7 @@
   function render() {
     renderShell();
     writeHash();
+    if (S.view !== winView) { winView = S.view; Object.keys(WIN).forEach((k) => delete WIN[k]); } // a page opens at its first batch
     if (needsTexts() && !D.texts) {
       app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
       const view = S.view;
@@ -703,7 +707,7 @@
     return `<fieldset class="chips"><legend>${esc(t("orgType"))}</legend>
       <p class="hint">${esc(t("orgTypeHint"))} <a href="#/craft?step=1">${esc(t("orgTypeQuiz"))}</a></p>
       ${withSearch ? searchBox() : ""}
-      ${!S.sectors.length ? `<p class="none-note">${esc(t("orgTypeNone"))}</p>` : S.sectors.every((id) => id === "general") ? `<p class="none-note">${esc(t("orgTypeGeneral"))}</p>` : ""}
+      ${!S.sectors.length ? (withSearch ? `<p class="none-note">${esc(t("noOrgType"))}</p>` : "") : S.sectors.every((id) => id === "general") ? `<p class="none-note">${esc(t("orgTypeGeneral"))}</p>` : ""}
       ${withSearch ? parentNoteHtml() : ""}
       ${groups}
     </fieldset>`;
@@ -741,6 +745,55 @@
     if (narrow) app.querySelector(".panel").removeAttribute("open");
     return app.querySelector(`#${mainId}`);
   }
+  // ------------------------------------------------------------------ long lists in batches
+  // The register, the controls and the table of legal values show their first batch (20 rows on a phone, 50 on a wide
+  // screen) with «Показати ще» and «Показати всі» under it. The window starts again when the filters change or the
+  // reader comes back from another page; a link to a row past it widens it to that row; downloads always take the whole
+  // list. Find in page sees only the rows shown.
+  const NARROW_MQ = window.matchMedia("(max-width: 900px)");
+  const isNarrow = () => NARROW_MQ.matches;
+  const WIN = {}; // list key -> { sig, n, batch }
+  let winView = "";
+  // how many rows of a list to draw: the window for these filters (sig), widened to row `need` (its index) if asked
+  const winBatch = () => (isNarrow() ? 20 : 50);
+  function winTake(key, sig, total, need = -1) {
+    const batch = winBatch();
+    let w = WIN[key];
+    if (!w || w.sig !== sig) w = WIN[key] = { sig, n: batch, batch };
+    w.batch = batch;
+    if (need >= w.n) w.n = Math.ceil((need + 1) / batch) * batch;
+    return Math.min(total, w.n);
+  }
+  const winSig = (...parts) => JSON.stringify([S.lang, ...parts]);
+  function winReveal(key, idx) { if (WIN[key] && idx >= WIN[key].n) WIN[key].n = Math.ceil((idx + 1) / WIN[key].batch) * WIN[key].batch; }
+  function moreHtml(key, shown, total) {
+    if (shown >= total) return "";
+    const next = Math.min(WIN[key].batch, total - shown);
+    return `<div class="list-more" data-more="${esc(key)}"><p class="hint">${esc(fmt(t("moreShown"), shown, total))}</p>
+      <button type="button" class="btn" data-more-by="next">${esc(fmt(t("moreNext"), next))}</button>
+      <button type="button" class="btn btn-quiet" data-more-by="all">${esc(fmt(t("moreAll"), total))}</button></div>`;
+  }
+  // the buttons of moreHtml(): draw again with more rows, and put the focus on the first new row without moving the page
+  function bindMore(root, key, redraw, rowSel) {
+    const box = root.querySelector(`[data-more="${key}"]`);
+    if (!box) return;
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-more-by]");
+      if (!b) return;
+      const from = WIN[key].n;
+      WIN[key].n = b.dataset.moreBy === "all" ? Infinity : from + WIN[key].batch;
+      redraw();
+      const row = document.querySelectorAll(rowSel)[from];
+      if (row) { row.setAttribute("tabindex", "-1"); row.focus({ preventScroll: true }); }
+    });
+  }
+  // scroll to a row and mark it for a moment
+  function flashTo(el, block = "center") {
+    el.scrollIntoView({ block });
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1600);
+  }
+
   // Search field (a magnifier instead of a label) and the reset button, at the top of the "who it concerns" filter
   const searchBox = () => `<div class="find">
       <label class="search"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -767,6 +820,18 @@
     setTitle(name === "home" || !h1 ? "" : h1.textContent.trim());
     focusHeading(el);
     return true;
+  }
+  // An in-page link (#src-<id>, #ctl-<id>, #grp-…) to a row past the batch a long list shows: draw the list again with it
+  function revealAnchor(raw) {
+    let id = raw;
+    try { id = decodeURIComponent(raw); } catch (e) { /* keep it as it is */ }
+    if (!id || document.getElementById(id)) return;
+    const main = document.getElementById("sources-main");
+    const redraw = S.view === "sources" && main && /^src-/.test(id) ? () => drawSources(main)
+      : S.view === "controls" && /^(ctl|grp)-/.test(id) ? drawControls : null;
+    if (!redraw) return;
+    S.anchor = id;
+    redraw();
   }
   function scrollToAnchor() {
     if (!S.anchor) return;
@@ -1059,7 +1124,8 @@
     scrollToAnchor();
   }
   let craftWhyOpen = false;
-  // The wizard's frame: «Step N of 4» with a bar of the four parts and the part's steps as tabs, the step heading with
+  // The wizard's frame: «Step N of 4» (with «screen 2 of 3» in a part of several steps) with a bar of the four parts and
+  // the part's steps as tabs, the step heading with
   // its first paragraph, «Why this, and what to do» folded, the step's own content, and back and forward below it
   function wizardHtml(w) {
     const part = partOf(w.step), pi = PARTS.indexOf(part);
@@ -1071,7 +1137,7 @@
     }).join("")}</ol>`;
     return `<article class="craft"><div class="craft-main">
         <nav class="craft-steps" aria-label="${esc(t("psLabel"))}">
-          <div class="cs-head"><span class="cs-of">${esc(fmt(t("navStepOf"), pi + 1, PARTS.length))}<span class="cs-name"> · ${esc(t("ps_" + part.id))}</span></span>
+          <div class="cs-head"><span class="cs-of">${esc(fmt(t("navStepOf"), pi + 1, PARTS.length))}${part.steps.length > 1 ? `<span class="cs-screen"> · ${esc(fmt(t("navScreenOf"), part.steps.indexOf(w.step) + 1, part.steps.length))}</span>` : ""}<span class="cs-name"> · ${esc(t("ps_" + part.id))}</span></span>
             <button type="button" class="link-btn craft-reset" id="craft-reset">${esc(t("craftReset"))}</button></div>
           ${bar}${tabs}</nav>
         <div class="prose craft-guide" id="craft-guide"><h1>${esc(t("cs_" + w.step))}</h1></div>
@@ -1961,7 +2027,7 @@
     }).join("");
     const opts = withOptions ? `<fieldset><legend>${esc(t("options"))}</legend>${toggle("only", t("optOnlyMapped"))}${toggle("rec", t("optRecommended"))}${toggle("drafts", t("optDrafts"))}</fieldset>` : "";
     return `<div class="profile-bar"><div class="profile-row">
-        ${chips || `<span class="muted">${esc(t("profileNone"))}</span>`}
+        ${chips || `<span class="muted">${esc(t("noOrgType"))}</span>`}
         <button type="button" class="link-btn" id="p-edit" aria-expanded="false" aria-controls="p-drawer">${esc(t("profileEdit"))}</button>
         <span class="profile-gap"></span>
         <button type="button" class="btn btn-line" id="p-copy">${esc(t("copyLink"))}</button></div>
@@ -2052,21 +2118,34 @@
 
     Object.keys(rowRender).forEach((k) => delete rowRender[k]);
     let body = "", jump = [];
-    if (S.by === "act") body = actRowsHtml(rows);
-    else {
+    // the list in batches (by control or by act); a link to a control or a group past the batch widens it
+    const winKey = "controls-" + S.by;
+    const sig = winSig(S.fw, S.sectors, S.q.trim(), S.only, S.rec, S.drafts, S.all);
+    const grpId = (g) => "grp-" + g.id.replace(/[^A-Za-z0-9]/g, "_");
+    const grpStart = {};
+    if (S.by === "control") rows.forEach(({ c }, i) => { const g = topGroup(c); if (g && !(grpId(g) in grpStart)) grpStart[grpId(g)] = i; });
+    // a group: its first control and a batch after it
+    const anchorIdx = (id) => (/^ctl-/.test(id || "") ? rows.findIndex((r) => `ctl-${r.c.id}` === id) : id in grpStart ? grpStart[id] + winBatch() - 1 : -1);
+    let total = rows.length, shownN = 0;
+    if (S.by === "act") {
+      const acts = actRowsHtml(rows);
+      total = acts.length;
+      shownN = winTake(winKey, sig, total);
+      body = acts.slice(0, shownN).join("");
+    } else {
+      shownN = winTake(winKey, sig, total, S.anchor ? anchorIdx(S.anchor) : -1);
       let lastGroup = null;
-      rows.forEach(({ c, ds }) => {
+      rows.forEach(({ c, ds }, i) => {
         const g = topGroup(c);
+        const key = "c:" + c.id;
+        rowRender[key] = () => controlRow(c, ds); // every row, so «Розгорнути всі» opens the rows past the batch too
         if (g && g !== lastGroup) {
           lastGroup = g;
-          const id = "grp-" + g.id.replace(/[^A-Za-z0-9]/g, "_");
-          jump.push([id, g.id]);
+          jump.push([grpId(g), g.id]);
           const hTag = S.view === "guide" ? "h3" : "h2"; // inside a guide chapter the chapter's own h2s stay the contents
-          body += `<${hTag} class="ctl-group" id="${esc(id)}">${esc(g.id)} ${esc(L(g, "name"))}</${hTag}>`;
+          if (i < shownN) body += `<${hTag} class="ctl-group" id="${esc(grpId(g))}">${esc(g.id)} ${esc(L(g, "name"))}</${hTag}>`;
         }
-        const key = "c:" + c.id;
-        rowRender[key] = () => controlRow(c, ds);
-        body += controlRow(c, ds);
+        if (i < shownN) body += controlRow(c, ds);
       });
     }
     if (gaps.length) jump.push(["gaps", t("gapsJump")]);
@@ -2080,10 +2159,11 @@
           ${S.by === "control" && rows.length ? `<button type="button" class="btn btn-line" id="t-chains" aria-pressed="${String(S.chains)}">${esc(t(S.chains ? "chainsHide" : "chainsShow"))}</button>` : ""}
           ${keys.length ? `<button type="button" class="btn btn-line" id="t-all">${esc(t(anyOpen ? "collapseAll" : "expandAll"))}</button>` : ""}
         </div></div>
-      ${rows.length ? `<div class="ctl-list">${body}</div>` : `<p class="empty">${esc(t("noControls"))}</p>${otherFwHint()}`}
+      ${rows.length ? `<div class="ctl-list">${body}</div>${moreHtml(winKey, shownN, total)}` : `<p class="empty">${esc(t("noControls"))}</p>${otherFwHint()}`}
       ${gapsHtml(gaps, fw)}
       <p class="ctl-legend">${rels.map((r) => `${glyph(r)} ${esc(relWords(r))}`).join(" · ")}${S.chains && S.by === "control" ? ` · <span class="chain-arrow">↳</span> ${esc(t("rel_based_on"))}` : ""} · <a href="#/method#${methodAnchor("mapping")}">${esc(t("legendMore"))}</a><br>${esc(L(fw, "text_note"))}</p>`;
 
+    bindMore(list, winKey, drawControls, ".ctl-list > .ctl-row");
     const sw = list.querySelector("#switch-fw");
     if (sw) sw.onclick = () => { S.fw = sw.dataset.fw; render(); };
     const ch = list.querySelector("#t-chains");
@@ -2118,7 +2198,13 @@
       const j = e.target.closest("[data-jump-to]");
       if (j) {
         e.preventDefault();
-        const target = document.getElementById(j.dataset.jumpTo);
+        let target = document.getElementById(j.dataset.jumpTo);
+        if (!target && j.dataset.jumpTo in grpStart) {
+          // a group past the batch shown: widen the window to its first controls
+          winReveal(winKey, anchorIdx(j.dataset.jumpTo));
+          drawControls();
+          target = document.getElementById(j.dataset.jumpTo);
+        }
         if (target) { if (target.tagName === "DETAILS") target.open = true; target.scrollIntoView({ behavior: "smooth", block: "start" }); }
       }
     };
@@ -2275,7 +2361,7 @@
       <details class="prov-more"><summary>${esc(t("provMore"))}</summary>${more}</details></div>`;
   }
 
-  // "By act": each act with its provisions and the controls they map to
+  // "By act": each act with its provisions and the controls they map to, one HTML string per act (the list is drawn in batches)
   function actRowsHtml(rows) {
     const bySrc = new Map();
     rows.forEach(({ c, ds }) => ds.forEach((m) => {
@@ -2288,8 +2374,7 @@
     const rank = (id) => D.typeOrder.indexOf(D.sourceById[id].type);
     return [...bySrc.keys()]
       .sort((a, b) => rank(a) - rank(b) || (D.sourceById[b].adopted || "").localeCompare(D.sourceById[a].adopted || ""))
-      .map((sid) => { const key = "a:" + sid; rowRender[key] = () => actRow(sid, bySrc.get(sid)); return actRow(sid, bySrc.get(sid)); })
-      .join("");
+      .map((sid) => { const key = "a:" + sid; rowRender[key] = () => actRow(sid, bySrc.get(sid)); return actRow(sid, bySrc.get(sid)); });
   }
   function actRow(sid, provMap) {
     const key = "a:" + sid;
@@ -3737,7 +3822,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     // no profile yet: pick an industry right here (one click), or answer the four questions
     if (!S.sectors.length) {
       const items = D.sectors.filter((x) => x.selectable === "yes" && x.group === "industry");
-      return `<div class="notice rk-pick"><p>${esc(t("rkNoProfile"))} ${esc(t("rkPickHere"))}</p>
+      return `<div class="notice rk-pick"><p>${esc(t("noOrgTypeUpd"))} ${esc(t("rkPickHere"))}</p>
         <div class="pills">${items.map((x) => `<a class="pill" href="#/${S.view}?lang=${S.lang}&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div>
         <p class="hint"><a href="#/craft?step=1">${esc(t("rkAnswer"))}</a></p></div>`;
     }
@@ -4300,6 +4385,9 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const rows = sourceRows();
     const total = D.sources.filter((x) => x.scope === S.scope).length;
     const chains = S.scope === "core" ? keyChainsHtml() : "";
+    // the list in batches; an address with #src-<id> widens it to that act
+    const sig = winSig(S.scope, S.sectors, S.q.trim(), S.type, S.rec, S.repealed, S.context, S.pending, S.records);
+    const n = winTake("sources", sig, rows.length, /^src-/.test(S.anchor || "") ? rows.findIndex((s) => `src-${s.id}` === S.anchor) : -1);
     const head = `
       <div class="results-head">
         <h1>${esc(t(S.scope === "core" ? "navSources" : "tabReference"))}</h1>
@@ -4312,8 +4400,9 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
         <p class="summary">${esc(fmt(t(rows.length < total && !S.q.trim() ? "srcSummaryHidden" : "srcSummary"), rows.length, total))}</p>
         ${D.unverifiedAppl ? `<p class="data-status">${esc(t("srcUnverified"))}</p>` : ""}
         <div class="exports"><button type="button" class="btn btn-primary" id="s-csv">${esc(t("srcDownload"))}</button><button type="button" class="btn" id="s-xlsx">${esc(t("srcDownloadX"))}</button></div>
-        ${sourcesTable(rows)}</section>`;
+        ${sourcesTable(rows.slice(0, n))}${moreHtml("sources", n, rows.length)}</section>`;
     main.innerHTML = head + chains + list;
+    bindMore(main, "sources", () => drawSources(main), "table.sources tbody tr");
     main.querySelectorAll("[data-chains-all]").forEach((b) => b.addEventListener("click", () => { chainsShowAll = true; drawSources(main); }));
     const fold = main.querySelector("#key-chains");
     if (fold) fold.addEventListener("toggle", () => { chainsOpen = fold.open; });
@@ -4324,13 +4413,20 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       main.querySelector("#s-xlsx").onclick = () => exportSources(rows, "xlsx");
     }
     // after the hashchange handler has scrolled to the top
-    if (S.anchor) { const id = S.anchor; S.anchor = ""; setTimeout(() => { const target = document.getElementById(id); if (target) target.scrollIntoView({ block: "start" }); }, 0); }
+    if (S.anchor) { const id = S.anchor; S.anchor = ""; setTimeout(() => { const target = document.getElementById(id); if (target && /^src-/.test(id)) flashTo(target); else if (target) target.scrollIntoView({ block: "start" }); }, 0); }
     main.querySelectorAll("a[data-jump]").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       const id = a.dataset.jump;
       const target = document.getElementById(`src-${id}`);
+      const idx = rows.findIndex((s) => s.id === id);
       if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.classList.add("flash"); setTimeout(() => target.classList.remove("flash"), 1600); }
-      else {
+      else if (idx >= 0) {
+        // in the list, past the batch shown: widen the window to it
+        winReveal("sources", idx);
+        drawSources(main);
+        const row = document.getElementById(`src-${id}`);
+        if (row) flashTo(row);
+      } else {
         const x = D.sourceById[id];
         Object.assign(S, { scope: x ? x.scope : S.scope, repealed: true, context: true, pending: true, records: true, type: "", q: x ? x.eli : id });
         render();
@@ -4815,13 +4911,17 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       if (!rs) return `<span class="muted">${esc(t(x.ctl[col] === "yes" ? "prmOrg" : "prmNotIn"))}</span>`;
       return rs.slice().sort((a, b) => prmSize(a) - prmSize(b)).map((r) => `<b>${esc(prmVal(r))}</b>${rs.length > 1 && r.condition_uk ? ` <span class="muted small">(${esc(r.condition_uk)})</span>` : ""}`).join("<br>");
     };
-    box.innerHTML = `<h2>${esc(t("prmProfilesH"))}</h2><p class="hint">${esc(t("prmProfilesHint"))}</p>
+    // on a phone the side-by-side table starts folded under its heading: the list of every value below is the page's body
+    const open = PS.profOpen === undefined ? !isNarrow() : PS.profOpen;
+    box.innerHTML = `<details class="prm-fold" id="prm-prof-fold"${open ? " open" : ""}><summary><h2>${esc(t("prmProfilesH"))}</h2> <span class="muted">(${list.length})</span></summary><p class="hint">${esc(t("prmProfilesHint"))}</p>
       <p><label class="toggle"><input type="checkbox" id="prm-only"${PS.only ? " checked" : ""}> ${esc(fmt(t("prmOnlyDiff"), all.filter((x) => x.differ).length, all.length))}</label></p>
       <div class="table-wrap"><table class="system prm-prof">
         <thead><tr><th scope="col">${esc(t("prmColMeasure"))}</th>${PRM_PROFILES.map(([, col]) => `<th scope="col">${esc(t("prmCol_" + col))}</th>`).join("")}</tr></thead>
         <tbody>${list.map((x) => `<tr${x.valueDiffer ? ' class="prm-diff"' : ""}><th scope="row"><span class="ctl-id">${esc(x.measure)}</span><span class="ctl-name">${esc(x.subject)}</span><span class="muted small block">${esc(t("prmKind_" + x.kind))}</span></th>
-          ${PRM_PROFILES.map(([, col]) => `<td data-label="${esc(t("prmCol_" + col))}">${cell(x, col)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+          ${PRM_PROFILES.map(([, col]) => `<td data-label="${esc(t("prmCol_" + col))}">${cell(x, col)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
     box.querySelector("#prm-only").onchange = (e) => { PS.only = e.target.checked; drawPrmProfiles(rows); };
+    const fold = box.querySelector("#prm-prof-fold");
+    fold.addEventListener("toggle", () => { PS.profOpen = fold.open; });
   }
   function drawPrmTable(rows) {
     const box = document.getElementById("prm-all");
@@ -4834,6 +4934,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const src = (r) => D.sourceById[prmAct(r)];
     const pref = (r) => { const p = D.provById[r.provision_id]; return p ? L(p, "ref") : r.provision_id; };
     const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;
+    const n = winTake("params", winSig(PS.act, PS.kind, PS.q.trim()), list.length);
     box.innerHTML = `<h2>${esc(t("prmTableH"))}</h2><p class="hint">${esc(t("prmTableHint"))}</p>
       <div class="sc-filters">
         <label class="field"><span>${esc(t("prmColAct"))}</span><select id="prm-act">${opt("incidents", t("prmGroupInc"), PS.act)}${opt("profiles", t("prmGroupProf"), PS.act)}${opt("", t("prmAllActs"), PS.act)}
@@ -4844,10 +4945,11 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       <p class="hint" role="status">${esc(fmt(t("prmShown"), list.length, rows.length))}</p>
       ${list.length ? `<div class="table-wrap"><table class="system prm-table">
         <thead><tr><th scope="col">${esc(t("prmColSubject"))}</th><th scope="col">${esc(t("prmColValue"))}</th><th scope="col">${esc(t("prmColAct"))}</th><th scope="col">${esc(t("prmColCond"))}</th></tr></thead>
-        <tbody>${list.map((r) => `<tr><th scope="row"><span class="ctl-name">${esc(r.subject)}</span><span class="muted small block">${esc(t("prmKind_" + r.kind))}${r.measure ? ` · <code>${esc(r.measure)}</code>` : ""}</span></th>
+        <tbody>${list.slice(0, n).map((r) => `<tr><th scope="row"><span class="ctl-name">${esc(r.subject)}</span><span class="muted small block">${esc(t("prmKind_" + r.kind))}${r.measure ? ` · <code>${esc(r.measure)}</code>` : ""}</span></th>
           <td data-label="${esc(t("prmColValue"))}"><b class="prm-val">${esc(prmVal(r))}</b></td>
           <td data-label="${esc(t("prmColAct"))}"><a href="#/mapping?lang=${S.lang}&id=${encodeURIComponent(r.provision_id)}&fw=${encodeURIComponent(r.framework_id)}&c=${encodeURIComponent(r.control_id)}">${esc(src(r) ? sourceRef(src(r)) : prmAct(r))}, ${esc(pref(r))}</a></td>
-          <td data-label="${esc(t("prmColCond"))}">${esc(r.condition_uk)}<span class="muted small block" title="${esc(t("prmColFrag"))}">«${esc(r.source_fragment_uk)}»</span></td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">${esc(t("prmNone"))}</p>`}`;
+          <td data-label="${esc(t("prmColCond"))}">${esc(r.condition_uk)}<span class="muted small block" title="${esc(t("prmColFrag"))}">«${esc(r.source_fragment_uk)}»</span></td></tr>`).join("")}</tbody></table></div>${moreHtml("params", n, list.length)}` : `<p class="empty">${esc(t("prmNone"))}</p>`}`;
+    bindMore(box, "params", () => drawPrmTable(rows), ".prm-table tbody tr");
     box.querySelector("#prm-act").onchange = (e) => { PS.act = e.target.value; drawPrmTable(rows); };
     box.querySelector("#prm-kind").onchange = (e) => { PS.kind = e.target.value; drawPrmTable(rows); };
     const qi = box.querySelector("#prm-q");
@@ -4859,7 +4961,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   // for it, filtered by the reader's profile with the engine's addressee logic (the same as the SoA), with the legal
   // values of data/parameters.csv. Exports to Excel and Markdown, a keyword check of a draft that runs in this browser
   // only, and a brief for AI with placeholders the reader fills in here (nothing is sent or stored).
-  const CK = { all: false, doc: "", text: "", result: null, source: "", ph: {} };
+  const CK = { all: false, doc: "", text: "", result: null, source: "", ph: {}, open: {} };
   const CK_PH = { common: ["ORG_NAME", "SECTOR", "CISO", "APPROVER", "SYSTEMS"], "ir-plan": ["CSIRT_CONTACT"], "cyber-plan": ["LOCATIONS"], "bc-plan": ["CRITICAL_PROCESSES"] };
   const ckDocs = () => (D.ckDocs || []).slice().sort((a, b) => +a.sort - +b.sort);
   const ckItems = (doc) => (D.ckItems || []).filter((x) => x.doc_id === doc).sort((a, b) => +a.sort - +b.sort);
@@ -4904,20 +5006,24 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     if (CK.doc !== doc.id) { CK.doc = doc.id; CK.result = null; }
     setTitle(`${L(doc, "name")} · ${t("ckTitle")}`);
     const sq = S.sectors.length ? `&s=${sParam()}` : "";
+    // the first screen is short, so the first element shows on a phone too: one line of intro, the AI warning as a badge
+    // that opens, the documents as pills (a list on a phone), and what the document rests on folded
     app.innerHTML = `<article class="page ck-page"><h1>${esc(t("ckTitle"))}</h1>
-      <p class="lead">${esc(t("ckLede"))}</p>
-      <p class="notice">${esc(t("ckAi"))}</p>
+      <p class="lead-sm ck-lede">${esc(t("ckLede"))}</p>
+      <details class="ai-flag"><summary><span class="badge ai-flag-badge">${esc(t("ckAiBadge"))}</span></summary><p class="notice">${esc(t("ckAi"))}</p></details>
       <nav class="ck-docs" aria-label="${esc(t("ckDocsLabel"))}">${docs.map((d) => `<a class="rv-pill" href="#/checklist?doc=${esc(d.id)}${sq}"${d.id === doc.id ? ' aria-current="page" aria-pressed="true"' : ' aria-pressed="false"'}>${esc(L(d, "name"))}</a>`).join("")}</nav>
-      <p class="ck-desc">${esc(L(doc, "description"))}</p>
+      <label class="field ck-doc-pick"><span>${esc(t("ckDocsLabel"))}</span><select id="ck-doc">${docs.map((d) => `<option value="${esc(d.id)}"${d.id === doc.id ? " selected" : ""}>${esc(L(d, "name"))}</option>`).join("")}</select></label>
+      <details class="ck-about"><summary>${esc(t("ckAbout"))}</summary><p class="ck-desc">${esc(L(doc, "description"))}</p></details>
       <div class="craft-card ck-profile" id="ck-profile"></div>
       <div id="ck-list" aria-live="polite"></div>
       <section class="craft-card ck-check" id="ck-check" aria-labelledby="ck-check-h"></section>
       <section class="craft-card ck-brief" id="ck-brief" aria-labelledby="ck-brief-h"></section></article>`;
+    app.querySelector("#ck-doc").onchange = (e) => { location.hash = `#/checklist?doc=${encodeURIComponent(e.target.value)}${sq}`; };
     drawCkList(doc);
     drawCkCheck(doc);
     drawCkBrief(doc);
     focusHeading();
-    scrollToAnchor();
+    setTimeout(scrollToAnchor, 0); // after the hashchange handler has scrolled to the top
   }
   function drawCkList(doc) {
     const { rows, shown } = ckRows(doc);
@@ -4926,7 +5032,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     prof.innerHTML = S.sectors.length
       ? `<p class="hint">${esc(t("cs_profile"))}: ${esc(ckProfileText())} · <a href="${craftHref("profile")}">${esc(t("craftAdjust"))}</a></p>
         ${off ? `<label class="toggle"><input type="checkbox" id="ck-all"${CK.all ? " checked" : ""}><span>${esc(fmt(t("ckAll"), off))}</span></label>` : ""}`
-      : `<p>${esc(t("ckProfileNone"))} <a href="#/craft?step=about">${esc(t("craftStart"))}</a></p>`;
+      : `<p>${esc(t("noOrgType"))} <a href="#/craft?step=about">${esc(t("noOrgTypeLink"))}</a></p>`;
     const all = prof.querySelector("#ck-all");
     if (all) all.onchange = () => { CK.all = all.checked; drawCkList(doc); drawCkCheck(doc); };
     const req = shown.filter((x) => x.s.status === "required").length;
@@ -4936,11 +5042,26 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       if (!sections.length || sections[sections.length - 1].key !== key) sections.push({ key, xs: [] });
       sections[sections.length - 1].xs.push(x);
     });
-    document.getElementById("ck-list").innerHTML = `<p class="craft-figure">${esc(fmt(t("ckCount"), shown.length, req, shown.length - req))}</p>
+    // on a phone the sections fold under their headings, the first one open; a link to an element opens its section,
+    // and the reader's own opening and closing stays while the list is drawn again (after a check)
+    const narrow = isNarrow();
+    const target = /^ck-/.test(S.anchor || "") ? shown.find((x) => `ck-${x.it.id}` === S.anchor) : null;
+    const secKey = (sec) => `${doc.id}|${sec.key}`;
+    const secOpen = (sec, i) => (target && sec.xs.includes(target)) || (CK.open[secKey(sec)] !== undefined ? CK.open[secKey(sec)] : i === 0);
+    const secHtml = (sec, i) => (narrow
+      ? `<details class="ck-fold" data-sec="${esc(secKey(sec))}"${secOpen(sec, i) ? " open" : ""}><summary><h2 class="ck-sec">${esc(sec.key)}</h2> <span class="muted">(${sec.xs.length})</span></summary><ol class="ck-items">${sec.xs.map(ckItemHtml).join("")}</ol></details>`
+      : `<h2 class="ck-sec">${esc(sec.key)}</h2><ol class="ck-items">${sec.xs.map(ckItemHtml).join("")}</ol>`);
+    const allOpen = sections.every(secOpen);
+    const list = document.getElementById("ck-list");
+    list.innerHTML = `<p class="craft-figure">${esc(fmt(t("ckCount"), shown.length, req, shown.length - req))}</p>
       ${S.sectors.length && !shown.length ? `<p class="craft-notice">${esc(t("ckNoneForProfile"))}</p>` : ""}
       <p class="exports"><button type="button" class="btn btn-primary" id="ck-xlsx">${esc(t("ckExcel"))}</button><button type="button" class="btn" id="ck-md">${esc(t("ckMd"))}</button>
         <a class="btn btn-quiet" href="data/doc_checklists.csv" download>CSV</a><span class="hint">${esc(t("ckExportHint"))}</span></p>
-      ${sections.map((sec) => `<h2 class="ck-sec">${esc(sec.key)}</h2><ol class="ck-items">${sec.xs.map(ckItemHtml).join("")}</ol>`).join("")}`;
+      ${narrow && sections.length > 1 ? `<p class="ck-fold-all"><button type="button" class="link-btn" id="ck-fold-all">${esc(t(allOpen ? "collapseAll" : "expandAll"))}</button></p>` : ""}
+      ${sections.map(secHtml).join("")}`;
+    list.querySelectorAll("details.ck-fold").forEach((d) => d.addEventListener("toggle", () => { CK.open[d.dataset.sec] = d.open; }));
+    const foldAll = list.querySelector("#ck-fold-all");
+    if (foldAll) foldAll.onclick = () => { sections.forEach((sec) => { CK.open[secKey(sec)] = !allOpen; }); drawCkList(doc); document.getElementById("ck-fold-all").focus(); };
     document.getElementById("ck-xlsx").onclick = () => ckXlsx(doc);
     document.getElementById("ck-md").onclick = () => download(`${ckFile(doc)}.md`, ckMd(doc), "text/markdown;charset=utf-8");
   }
@@ -5096,7 +5217,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   }
   function aiProfileHtml() {
     const k = aiModeKey();
-    if (!k) return `<div class="craft-card ai-profile"><p>${esc(t("aiProfileNone"))} <a href="#/craft?step=about">${esc(t("craftStart"))}</a></p></div>`;
+    if (!k) return `<div class="craft-card ai-profile"><p>${esc(t("aiProfileNone"))} <a href="#/craft?step=about">${esc(t("noOrgTypeLink"))}</a></p></div>`;
     const rows = [1, 2, 3].map((m) => `<tr><th scope="row">${esc(t("aiMode" + m))}</th><td><span class="badge ai-v ai-v-${esc(t(`aiV_${k}_${m}`))}">${esc(t("aiVerdict_" + t(`aiV_${k}_${m}`)))}</span> ${esc(t(`aiW_${k}_${m}`))}</td></tr>`).join("");
     return `<div class="craft-card ai-profile"><p class="hint">${esc(t("cs_profile"))}: ${esc(ckProfileText())} · <a href="${craftHref("profile")}">${esc(t("craftAdjust"))}</a></p>
       <div class="table-wrap"><table class="system ai-modes"><thead><tr><th scope="col">${esc(t("aiColMode"))}</th><th scope="col">${esc(t("aiColYou"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -5340,7 +5461,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       W.sectors = S.sectors.slice();
       if (rp.fw && ORG_FWS.includes(rp.fw)) { W.fw = rp.fw; CR.fwChosen = true; }
     }
-    window.addEventListener("hashchange", () => { if (readHash()) { focusNext = true; render(); window.scrollTo(0, 0); } });
+    window.addEventListener("hashchange", () => { if (readHash()) { focusNext = true; render(); window.scrollTo(0, 0); } else revealAnchor(location.hash.slice(1)); });
     // the header menus close on a click outside them or on Escape; opening one closes the other
     const menus = () => [...document.querySelectorAll(".nav-menu")];
     document.addEventListener("click", (e) => {

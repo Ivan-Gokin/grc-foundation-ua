@@ -2152,3 +2152,36 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .chains-fold > .key-chain { margin-bottom: 12px; }
 /* the About menu is the last item of the bar: it opens leftwards from its right edge, so it stays inside the window */
 @media (min-width: 901px) { .nav-menu .menu.menu-narrow { left: auto; right: 0; width: 320px; } }
+
+/* long lists in batches: «Показати ще» under the rows shown (the register, the controls, the legal values) */
+.list-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 8px; padding: 12px 0 0; border-top: 1px solid var(--rule); }
+.list-more .hint { flex: 1 0 100%; margin: 0; }
+.ctl-row[tabindex="-1"]:focus, tr[tabindex="-1"]:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* the legal values: the side-by-side table of the profiles folds under its heading (folded on a phone) */
+.prm-fold > summary { cursor: pointer; margin: 28px 0 8px; }
+.prm-fold > summary h2 { display: inline; margin: 0; }
+
+/* the checklist's first screen: one line of intro, the AI warning as a badge that opens, the documents, «Про цей документ» */
+.ck-page .ck-lede { margin: 4px 0 8px; color: var(--muted); }
+.ai-flag { margin: 0 0 6px; }
+.ai-flag > summary { cursor: pointer; font-size: var(--fs-sm); color: var(--warn); }
+.badge.ai-flag-badge { color: var(--warn); background: var(--warn-tint); border: 1px dashed var(--warn); font-size: var(--fs-sm); font-weight: 600; padding: 1px 10px; }
+.ai-flag .notice { margin: 6px 0 0; }
+.ck-doc-pick { display: none; }
+.ck-about { margin: 0 0 8px; }
+.ck-about > summary { cursor: pointer; padding: 4px 0; color: var(--accent); font-size: var(--fs-ui); font-weight: 500; }
+.ck-about .ck-desc { margin: 4px 0 8px; }
+.ck-fold > summary { cursor: pointer; margin-top: 18px; }
+.ck-fold > summary h2.ck-sec { display: inline; margin: 0; }
+.ck-fold > .ck-items { margin-top: 10px; }
+.ck-fold-all { margin: 8px 0 0; text-align: right; }
+@media (max-width: 900px) {
+  /* phones: the documents are a list to pick from, not three buttons stacked */
+  .ck-docs { display: none; }
+  .ck-doc-pick { display: flex; margin: 10px 0 6px; }
+  .ck-doc-pick select { width: 100%; }
+  .ck-profile { margin: 8px 0 4px; }
+  /* the three downloads in one row, so the first element is close to the first screen */
+  .ck-page #ck-list .exports .btn { flex: 1 1 auto; }
+  .ck-fold-all { margin: 0; }
+}
