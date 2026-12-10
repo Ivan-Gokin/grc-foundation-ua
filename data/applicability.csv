@@ -353,7 +353,7 @@ ua-cmu-1668-2025,state-ir,,"entity tags, register 2026-10; виняток — П
 ua-cmu-1668-2025,public-sector,,"entity tags, register 2026-10; виняток — ПКМУ № 1668 п. 1 абз. другий",no,finance,,D1668-PD1
 ua-cmu-1668-2025,defence,,п. 3 (військові формування — суб'єкти державного контролю); виняток — п. 1 абз. другий,yes,finance,,D1668-PD2
 ua-cmu-1471-2025,ncs-bodies,,"entity tags, register 2026-10",no,,,
-ua-cmu-1471-2025,security-services,,"ПКМУ № 1471 пп. 1, 6, 9, 10; Закон № 2163-VIII ст. 9 ч. 3 пп. 2, 4",no,,,D1471-PD1
+ua-cmu-1471-2025,response-subject,,"ПКМУ № 1471 пп. 1, 4, 6, 8–11; Закон № 2163-VIII ст. 9 ч. 3 пп. 2, 4",no,,,D1471-PD1;ROLE-1
 ua-cmu-1516-2025,state-bodies,,ПКМУ № 1516 п. 1 (лише органи державної влади),no,,,AUTH-41;D1516-PD2
 ua-cmu-1533-2025,ncs-bodies,,"entity tags, register 2026-10",no,,,
 ua-cmu-1533-2025,ki,,"entity tags, register 2026-10",no,,,
@@ -361,6 +361,7 @@ ua-cmu-1533-2025,kii,,"entity tags, register 2026-10",no,,,
 ua-cmu-1533-2025,state-bodies,,"entity tags, register 2026-10",no,,,REV-C10
 ua-cmu-1533-2025,state-ir,,"ПКМУ № 1533: п. 17 абз. перший Плану, п. 3 Критеріїв, п. 3 Порядку",no,,,REV-C10
 ua-cmu-1533-2025,state-secrets,,"ПКМУ № 1533: п. 17 абз. перший і п. 18 Плану, п. 3 і п. 6 абз. третій Критеріїв, п. 3 Порядку",no,,,REV-C10
+ua-cmu-1533-2025,response-subject,,"ПКМУ № 1533: п. 3 Плану, п. 3 Критеріїв, п. 3 Порядку публічного інформування",no,,,ROLE-1
 ua-ssscip-434-2025,state-ir,public-sector,"Закон № 80/94-ВР ст. 1 (визначення переліку); наказ № 434, пп. 1–2; ПКМУ № 712, Порядок авторизації п. 1",no,banks,state-secrets,AUTH-14;AUTH-37;REV-C1;REV-C2;REV-C15
 ua-ssscip-434-2025,kii,public-sector,"Закон № 80/94-ВР ст. 1 (визначення переліку); наказ № 434, пп. 1–2; ПКМУ № 712, Порядок авторизації п. 1",no,banks,state-secrets,AUTH-14;AUTH-37;REV-C1;REV-C2;REV-C15
 ua-ssscip-434-2025,state-secrets,public-sector,"Закон № 80/94-ВР ст. 1 (визначення переліку); наказ № 434, пп. 1–2; ПКМУ № 712, Порядок авторизації п. 1",no,,,AUTH-37;REV-C15
@@ -400,14 +401,14 @@ ua-ssscip-285-2026,state-ir,,"entity tags, register 2026-10; виняток — 
 ua-ssscip-285-2026,security-services,,"entity tags, register 2026-10; виняток — успадковано від ПКМУ № 1799 п. 1 абз. третій (наказ виданий відповідно до пп. 7, 8, 13–18 Порядку)",no,finance,,D1668-PD1
 ua-ssscip-179-2026,ncs-bodies,,"entity tags, register 2026-10",no,,,
 ua-ssscip-179-2026,ki,,п. 8 Порядку; Закон № 2163-VIII ст. 9 ч. 3; AUTH-POS-3,no,,,AUTH-POS-3
-ua-ssscip-179-2026,security-services,,п. 8 Порядку; Закон № 2163-VIII ст. 9 ч. 3 п. 4 (приватні команди реагування),no,,,D179-PD1
+ua-ssscip-179-2026,response-subject,,п. 8 Порядку (суб'єкти національної системи реагування); Закон № 2163-VIII ст. 9 ч. 3,no,,,D179-PD1;ROLE-1
 ua-nbu-67-2024,finance,,п. 2 постанови; п. 2(3) розділу I,yes,nbu-oversight;nbu-ecbd,banks;nonbank-fi,REV-NO1-PD-A
 ua-ssscip-402-2026,public-sector,,"entity tags, register 2026-10",no,,,
 ua-ssscip-402-2026,state-ir,public-sector,"entity tags, register 2026-10",no,,,D402-PD2
 ua-ssscip-402-2026,ki,,"entity tags, register 2026-10",no,,,
 ua-ssscip-402-2026,kii,,"entity tags, register 2026-10",no,,,
 ua-ssscip-425-2026,ncs-bodies,,"entity tags, register 2026-10",no,,,
-ua-ssscip-425-2026,security-services,,"entity tags, register 2026-10",no,,,
+ua-ssscip-425-2026,response-subject,,"наказ № 425 розд. I пп. 1, 5–6, розд. III–V; Закон № 2163-VIII ст. 9 ч. 3 пп. 2, 4",no,,,ROLE-1
 ua-ssscip-425-2026,state-bodies,,наказ № 425 розд. IV п. 1; ПКМУ № 1533 п. 7 абз. перший,no,,,
 ua-ssscip-425-2026,ki,,наказ № 425 розд. IV пп. 2–3; AUTH-POS-3,no,,,AUTH-POS-3;PD-425-2
 ua-ssscip-410-2026,ncs-bodies,,"entity tags, register 2026-10",no,,,
@@ -416,6 +417,8 @@ ua-ssscip-410-2026,ki,,"entity tags, register 2026-10",no,,,
 ua-ssscip-410-2026,kii,,"entity tags, register 2026-10",no,,,
 ua-ssscip-410-2026,state-ir,,"Порядок № 410 п. 1; ПКМУ № 1533 пп. 15, 17 абз. перший",no,,,REV-C10;PD-410-3
 ua-ssscip-410-2026,state-secrets,,"Порядок № 410 п. 1; ПКМУ № 1533 пп. 15, 17 абз. перший",no,,,REV-C10;PD-410-3
+ua-ssscip-410-2026,response-subject,,Порядок № 410 п. 1,no,,,ROLE-1
+ua-ssscip-410-2026,platform-users,,"Порядок № 410 пп. 1, 4, 7; Закон № 2163-VIII ст. 9¹ ч. 2 абз. другий, ч. 3 абз. четвертий–п'ятий",no,,,ROLE-3
 ua-cmu-119-2024,public-sector,,"entity tags, register 2026-10",no,,,
 ua-ssscip-534-2026,security-services,,п. 1 Вимог,yes,,,
 intl-eu-ua-association-agreement,telecom,,"entity tags, register 2026-10",no,,,

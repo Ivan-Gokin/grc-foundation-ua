@@ -14,7 +14,7 @@
 </section>
 
 <ol class="hf-how" aria-label="Four steps">
-<li><a href="#/craft?step=about"><span class="hf-how-n">1</span><b>Who you are</b><span>Four questions: what you do, what information you process, whether you run critical infrastructure, cloud and AI.</span></a></li>
+<li><a href="#/craft?step=about"><span class="hf-how-n">1</span><b>Who you are</b><span>Six questions: what you do, what information you process, whether you run critical infrastructure, cloud and AI, the EU market, a role in cyber incident response.</span></a></li>
 <li><a href="#/craft?step=actors"><span class="hf-how-n">2</span><b>What the law requires</b><span>Your regulators, your standard (ISO 27001 or NIST CSF) and the acts that apply to you.</span></a></li>
 <li><a href="#/craft?step=landscape"><span class="hf-how-n">3</span><b>Who is attacking you</b><span>Scenarios of attacks on organisations in your sector in Ukraine.</span></a></li>
 <li><a href="#/craft?step=soa"><span class="hf-how-n">4</span><b>Where to start</b><span>A Statement of Applicability in Excel: the controls, the provisions of the acts they come from, and the scenarios they protect against.</span></a></li>

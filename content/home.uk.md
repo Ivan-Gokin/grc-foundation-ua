@@ -14,7 +14,7 @@
 </section>
 
 <ol class="hf-how" aria-label="Чотири кроки">
-<li><a href="#/craft?step=about"><span class="hf-how-n">1</span><b>Хто ви</b><span>Чотири запитання: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру, хмари й ШІ.</span></a></li>
+<li><a href="#/craft?step=about"><span class="hf-how-n">1</span><b>Хто ви</b><span>Шість запитань: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру, хмари й ШІ, ринок ЄС, роль у реагуванні на кіберінциденти.</span></a></li>
 <li><a href="#/craft?step=actors"><span class="hf-how-n">2</span><b>Що вимагає закон</b><span>Ваші регулятори, стандарт (ISO 27001 чи NIST CSF) і акти, що на вас поширюються.</span></a></li>
 <li><a href="#/craft?step=landscape"><span class="hf-how-n">3</span><b>Хто вас атакує</b><span>Сценарії атак на організації вашої галузі в Україні.</span></a></li>
 <li><a href="#/craft?step=soa"><span class="hf-how-n">4</span><b>З чого почати</b><span>Положення про застосовність в Excel: заходи, пункти актів, з яких вони випливають, і сценарії, від яких вони захищають.</span></a></li>

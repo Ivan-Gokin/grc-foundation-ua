@@ -36,3 +36,7 @@ q5,yes,33,products,eu-products,,,"Наші продукти (обладнанн�
 q5,yes,34,digital,eu-digital,,,"Надаємо клієнтам в ЄС хмарні, хостингові, керовані чи платформні послуги","We provide cloud, hosting, managed or platform services to customers in the EU"
 q5,yes,35,ai,eu-ai,,,Результати наших ШІ-систем використовують в ЄС,The output of our AI systems is used in the EU
 q5,yes,36,finict,eu-fin-ict,,,Надаємо ІКТ-послуги фінансовим установам ЄС,We provide ICT services to EU financial entities
+q6,yes,37,none,,yes,yes,Жодна з цих ролей або не знаю,"None of these, or I don't know"
+q6,yes,38,sectoral,csirt-sectoral-regional,,,Галузева чи регіональна команда реагування (CSIRT): утворили її у своєму складі або виконуємо її завдання,Sectoral or regional response team (CSIRT): we have established one or perform its tasks
+q6,yes,39,private,csirt-private,,,Приватна команда реагування: надаємо іншим послуги з реагування на кіберінциденти,Private response team: we provide cyber incident response services to others
+q6,yes,40,platform,platform-users,,,Користувач платформи обміну інформацією про кіберінциденти (наказ № 410): приєдналися або приєднуємося,User of the cyber incident information sharing platform (Order No. 410): we have joined or are joining
