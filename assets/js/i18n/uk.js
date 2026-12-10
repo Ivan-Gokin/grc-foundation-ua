@@ -506,7 +506,7 @@ window.GRC_I18N.uk = {
   xCoverage: "Покриття",
   xParam: "Параметр за законом",
   xProvision: "Положення",
-  srcSummary: "Актів: {0} з {1}.",
+  srcSummary: "Актів: {0} з {1}.", srcSummaryHidden: "Показано актів: {0} з {1}. Скасовані, проєкти, контекстні й рекомендаційні акти можна ввімкнути у фільтрах.",
   srcType: "Вид акта",
   srcAllTypes: "Усі види",
   srcColRef: "Акт",

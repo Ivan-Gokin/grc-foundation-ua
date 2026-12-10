@@ -498,7 +498,7 @@ window.GRC_I18N.en = {
   xCoverage: "Coverage",
   xParam: "Legal parameter",
   xProvision: "Provision",
-  srcSummary: "Acts: {0} of {1}.",
+  srcSummary: "Acts: {0} of {1}.", srcSummaryHidden: "Showing acts: {0} of {1}. Repealed, draft, context and recommended acts can be switched on in the filters.",
   srcType: "Type of act",
   srcAllTypes: "All types",
   srcColRef: "Act",

@@ -4309,7 +4309,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       </div>`;
     const list = `<section class="acts-list" id="acts-list" aria-labelledby="acts-list-h">
         <h2 class="sr-only" id="acts-list-h">${esc(t("actsAll"))}</h2>
-        <p class="summary">${esc(fmt(t("srcSummary"), rows.length, total))}</p>
+        <p class="summary">${esc(fmt(t(rows.length < total && !S.q.trim() ? "srcSummaryHidden" : "srcSummary"), rows.length, total))}</p>
         ${D.unverifiedAppl ? `<p class="data-status">${esc(t("srcUnverified"))}</p>` : ""}
         <div class="exports"><button type="button" class="btn btn-primary" id="s-csv">${esc(t("srcDownload"))}</button><button type="button" class="btn" id="s-xlsx">${esc(t("srcDownloadX"))}</button></div>
         ${sourcesTable(rows)}</section>`;
