@@ -159,6 +159,31 @@ The technical description for maintainers:
 
 <div id="method-data"></div>
 
+### The format for analysis: provisions.csv + mappings.csv
+
+For analysis, import into a GRC system or your own reports, use the two normalised tables, not the human files `mappings/*.csv` and `.xlsx` (there the requirement text is only on the first row of each provision):
+
+- [provisions.csv](data/provisions.csv), one row per provision: `id` (permanent, `<act>:<code>`), `source_id` (the act in [sources.csv](data/sources.csv)), `ref_uk`/`ref_en` (the paragraph), `summary_uk`/`summary_en` (what it requires, in our words), `provision_type`, `applies_to` (whom it concerns), `act_condition_en`, `checked_edition`;
+- [mappings.csv](data/mappings.csv), one row per mapping: `provision_id`, `framework_id` (`iso27001-2022` or `csf-2.0`), `control_id` (empty: no counterpart), `relationship` (NIST IR 8477), `coverage`, `parameter_uk` (the legal parameter), `review_status` (`ai_draft`: «ШІ (не вичитано)», AI, not reviewed).
+
+Join them on `mappings.provision_id = provisions.id`. Every field is described in [datapackage.json](data/datapackage.json).
+
+```python
+import pandas as pd
+p = pd.read_csv("provisions.csv")
+m = pd.read_csv("mappings.csv")
+rows = m.merge(p, left_on="provision_id", right_on="id")
+```
+
+```sql
+SELECT p.source_id, p.ref_en, p.summary_en, m.control_id, m.relationship, m.parameter_uk, m.review_status
+FROM mappings m JOIN provisions p ON p.id = m.provision_id;
+```
+
+In Excel: Data → Get Data → From Text/CSV for both files, then Power Query → Merge Queries on `provision_id` and `id`.
+
+Every provision has a permanent address on its act's page, which opens without JavaScript: the [list of acts](en/laws/), then `en/laws/<act>/#<code>`. For AI agents, the data is described in [llms.txt](llms.txt).
+
 ### Import into GRC systems
 
 The project's data can be loaded into a GRC system.

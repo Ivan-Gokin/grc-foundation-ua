@@ -10,7 +10,14 @@
 
 **Сайт:** https://ivan-gokin.github.io/grc-foundation-ua/. Що він дає і для кого — на головній сторінці; як побудовано дані — у розділі «Методика»; завантаження даних (Excel, CSV, JSON-LD) і плани — у розділі «Про проєкт».
 
-Цей файл для тих, хто супроводжує репозиторій.
+**Дані для аналізу** (pandas, SQL, Power Query, імпорт у GRC-системи) — дві нормалізовані таблиці, а не людські `mappings/*.csv`/`.xlsx`, де текст вимоги стоїть лише в першому рядку положення:
+
+- [`data/provisions.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/provisions.csv) — одне положення — один рядок (`id`, `source_id`, `ref_uk`, `summary_uk`, `provision_type`, `applies_to`, `act_condition_uk`);
+- [`data/mappings.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/mappings.csv) — одне зіставлення — один рядок (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
+
+З'єднання: `mappings.provision_id = provisions.id`, наприклад `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Опис полів — [`data/datapackage.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/datapackage.json); обидва файли збирає `scripts/build.py`, у git їх немає. Без JavaScript: [сторінки актів](https://ivan-gokin.github.io/grc-foundation-ua/laws/) з постійним посиланням на кожне положення (`laws/<акт>/#<код>`) і [`llms.txt`](https://ivan-gokin.github.io/grc-foundation-ua/llms.txt) для ШІ-агентів.
+
+Цей файл далі — для тих, хто супроводжує репозиторій.
 
 ### Супровід
 
@@ -19,7 +26,7 @@
 - **Як внести зміни** (зіставлення в Excel, решта даних у CSV, перевірка й локальне збирання): [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - **Пакети юрисдикцій** — стандартний формат обміну, який збирає збірка (`_site/packs/`, по пакету на юрисдикцію, переклади окремими таблицями): [`docs/spec/pack-v0.md`](docs/spec/pack-v0.md). **Еталонний SoA** (`node scripts/test_soa.js`) перевіряє, що зміна даних чи схеми не змінює положення про застосовність контрольних профілів, якщо цього не задумано.
 - **Публікація.** Кожна зміна в `main` перевіряється і публікується на GitHub Pages автоматично (`.github/workflows/site.yml`, джерело Pages: GitHub Actions); pull request лише перевіряється. Зібраний сайт зберігається з кожним запуском: Actions → запуск → Artifacts → `site`.
-- **Попередній режим.** Поки дані вичитуються, сайт закрито від пошукових систем (`<meta name="robots" content="noindex">` в `index.html`) і на кожній сторінці є банер. Коли дані буде перевірено, видаліть цей рядок з `index.html` і поставте `preview: false` в `assets/js/config.js`.
+- **Попередній режим і перемикач індексації.** Поки дані вичитуються, сайт закрито від пошукових систем і на кожній сторінці є банер. Усе це вмикає одне поле в `data/meta.json`: `"indexing": "noindex"` (зараз). На запуску поставте `"indexing": "index"`: збірка (`scripts/build.py` → `scripts/static_pages.py`) прибере `<meta name="robots">` з `index.html` і всіх сторінок актів, вимкне банер (`preview: false` в опублікованому `config.js`), а `robots.txt` дозволить індексацію й назве `sitemap.xml`. За `noindex` `robots.txt` забороняє все, а `sitemap.xml` збирається, але ніде не оголошується. Що ще зробити на запуску (Search Console, кореневий `robots.txt` домену) — у [`docs/findability-audit.md`](docs/findability-audit.md).
 - **Історія даних**, зокрема звідки вони походять і які зіставлення згенерував ШІ: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### Ліцензія
@@ -54,7 +61,14 @@ An open reference of cybersecurity requirements for organisations operating in U
 
 **Site:** https://ivan-gokin.github.io/grc-foundation-ua/. What it offers and for whom is on the home page; how the data is built is in "Methodology"; data downloads (Excel, CSV, JSON-LD) and plans are in "About".
 
-This file is for those who maintain the repository.
+**Data for analysis** (pandas, SQL, Power Query, import into GRC systems): two normalised tables, not the human `mappings/*.csv`/`.xlsx`, where the requirement text is only on the first row of each provision:
+
+- [`data/provisions.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/provisions.csv), one row per provision (`id`, `source_id`, `ref_uk`/`ref_en`, `summary_uk`/`summary_en`, `provision_type`, `applies_to`, `act_condition_en`);
+- [`data/mappings.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/mappings.csv), one row per mapping (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
+
+Join: `mappings.provision_id = provisions.id`, e.g. `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Fields: [`data/datapackage.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/datapackage.json); `scripts/build.py` writes both files, they are not in git. Without JavaScript: [the acts' pages](https://ivan-gokin.github.io/grc-foundation-ua/en/laws/) with a permanent link to each provision (`laws/<act>/#<code>`) and [`llms.txt`](https://ivan-gokin.github.io/grc-foundation-ua/llms.txt) for AI agents.
+
+The rest of this file is for those who maintain the repository.
 
 ### Maintenance
 
@@ -63,7 +77,7 @@ This file is for those who maintain the repository.
 - **How to make changes** (mappings in Excel, other data in CSV, checks and a local build): [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - **Jurisdiction packs**, the standard exchange format the build writes (`_site/packs/`, one pack per jurisdiction, translations in their own tables): [`docs/spec/pack-v0.md`](docs/spec/pack-v0.md). The **golden SoA** (`node scripts/test_soa.js`) checks that a change to the data or the schema does not change the SoA of the control profiles unless it is meant to.
 - **Publishing.** Every change to `main` is checked and published to GitHub Pages automatically (`.github/workflows/site.yml`, Pages source: GitHub Actions); pull requests are only checked. The built site is kept with every run: Actions → the run → Artifacts → `site`.
-- **Preview mode.** While the data is being reviewed, the site is closed to search engines (`<meta name="robots" content="noindex">` in `index.html`) and every page shows a banner. When the data is reviewed, delete that line from `index.html` and set `preview: false` in `assets/js/config.js`.
+- **Preview mode and the indexing switch.** While the data is being reviewed, the site is closed to search engines and every page shows a banner. One field in `data/meta.json` controls all of it: `"indexing": "noindex"` (now). At launch set `"indexing": "index"`: the build (`scripts/build.py` → `scripts/static_pages.py`) removes `<meta name="robots">` from `index.html` and every act page, turns the banner off (`preview: false` in the published `config.js`), and writes a `robots.txt` that allows crawling and names `sitemap.xml`. With `noindex`, `robots.txt` disallows everything and `sitemap.xml` is built but not advertised. What else to do at launch (Search Console, the host's root `robots.txt`) is in [`docs/findability-audit.md`](docs/findability-audit.md).
 - **Data history**, including where the data came from and which mappings were generated by AI: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### Licence

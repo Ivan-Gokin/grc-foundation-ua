@@ -75,8 +75,8 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
    - `repoUrl` and `branch`;
    - `defaultLang`;
    - `heroExample`: the provision, framework and control shown on the home page;
-   - `preview`.
-4. **Keep preview mode on while the data is unreviewed.** The `<meta name="robots" content="noindex">` tag in `index.html` stays, and `preview: true` shows a banner on every page. Remove both only after human review.
+   - `preview` (the published copy follows the indexing switch, next item).
+4. **Keep preview mode on while the data is unreviewed.** `"indexing": "noindex"` in `data/meta.json` keeps `<meta name="robots" content="noindex, nofollow">` on every page, the banner on, and a `robots.txt` that disallows crawling. Set `"indexing": "index"` only after human review; the build then opens the site to search engines and names `sitemap.xml` in `robots.txt`. Set `site_url` in the same file: the static pages, the sitemap and `llms.txt` use it for canonical addresses (`docs/findability-audit.md`).
 5. **Run it locally:**
    ```bash
    pip install openpyxl==3.1.5

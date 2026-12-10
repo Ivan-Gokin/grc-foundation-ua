@@ -1,0 +1,33 @@
+/* The pages without JavaScript (laws/, en/laws/, scripts/static_pages.py): on top of site.css, with its tokens. */
+.static-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 24px;
+  background: var(--surface); border-bottom: 1px solid var(--rule); font-family: var(--display); }
+.static-brand { color: var(--ink); font-weight: 600; font-size: 1.15rem; text-decoration: none; }
+.static-header nav { display: flex; gap: 18px; font-size: var(--fs-ui); }
+.static-page { max-width: 960px; }
+.static-page .lede { font-size: 1.05rem; color: var(--muted); }
+.static-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.static-facts { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 6px 18px; margin: 1.2em 0;
+  padding: 12px 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+.static-facts dt { font-weight: 600; color: var(--muted); }
+.static-facts dd { margin: 0; overflow-wrap: anywhere; }
+.static-rels { columns: 2 320px; }
+.sp { padding: 12px 0; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+.sp:target { background: var(--seal-tint); outline: 2px solid var(--seal); outline-offset: 4px; }
+.sp h3 { font-size: 1.05rem; margin: 0 0 .3em; }
+.sp-ref { color: var(--ink); text-decoration: none; }
+.sp-ref:hover, .sp-ref:focus { color: var(--seal); text-decoration: underline; }
+.sp-text { margin: .3em 0; }
+.sp .hint { margin: .2em 0 .4em; overflow-wrap: anywhere; }
+.sp-maps { margin: .2em 0 0; padding-left: 1.2em; font-size: var(--fs-ui); }
+.sp-maps li { margin: .25em 0; }
+.sp-retired li:target { background: var(--seal-tint); }
+table.static-acts th[scope=row] { width: 50%; }
+table.static-acts .src-title { display: block; font-weight: 400; color: var(--muted); font-size: var(--fs-sm); }
+table.static-acts .num { text-align: right; white-space: nowrap; }
+@media (max-width: 640px) {
+  .static-facts { grid-template-columns: 1fr; }
+  .static-facts dd { margin-bottom: 6px; }
+  table.static-acts td:nth-child(2) { display: none; }
+  table.static-acts thead th:nth-child(2) { display: none; }
+}
+.sp-param { margin: .3em 0; font-size: var(--fs-ui); }

@@ -188,6 +188,12 @@ def main():
         names = [f["name"] for f in res["schema"]["fields"]]
         if header != names:
             errors.append(f"datapackage.json [{res['name']}]: columns of {res['path']} {header} differ from the schema {names}")
+    # the indexing switch (scripts/static_pages.py): one of two values, and the site address the static pages build on
+    meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
+    if meta.get("indexing", "noindex") not in ("noindex", "index"):
+        errors.append(f'meta.json: "indexing" must be "noindex" (pre-release) or "index" (launch), not {meta.get("indexing")!r}')
+    if not re.match(r"^https://[^\s]+/$", meta.get("site_url", "")):
+        errors.append('meta.json: "site_url" must be the https address of the site, ending with "/"')
     # jurisdictions and the shared kinds of sources (docs/spec/pack-v0.md)
     jur_rows = load("jurisdictions.csv")
     jurisdictions = unique("jurisdictions.csv", jur_rows, pattern=re.compile(r"^[A-Z]{2,4}(-[A-Z0-9]{1,3})?$"))
