@@ -8,8 +8,9 @@ kept verbatim (source_fragment_uk), so scripts/validate.py can tell when the par
 Scope (overrides.yaml, «scope»), for now:
   - the SSSCIP baseline profiles, Orders 409, 419 and 843: every numeric value of the parameter column of the
     profile (graph 5 of Orders 409/419, graph 3 of Order 843) as the mappings carry it;
-  - incident and notification deadlines: CMU 1533 пп. 17, 18, 20; CMU 1471; SSSCIP Orders 410 and 425; DORA Art. 19;
-    NIS2 Art. 23; CRA Art. 14; the NBU acts' incident-reporting rows.
+  - incident and notification deadlines: CMU 1533 пп. 17, 18, 20; CMU 1471; SSSCIP Orders 410 and 425; DORA Art. 19
+    and its RTS on incident reporting (Delegated Regulation 2025/301, Art. 5); NIS2 Art. 23; CRA Art. 14; the NBU acts'
+    incident-reporting rows.
 
 How it reads (rerunnable; the output is sorted and the ids are stable):
   1. every mapping link in scope (mappings/*.xlsx through scripts/mapdata.py, the rows validate.py reads) has its
@@ -459,8 +460,10 @@ def write(rows, path=OUT):
 
 
 # ---------------------------------------------------------------- corpus check
+# English number words, for the EU texts («within four hours»)
+EN_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "ten": 10, "fourteen": 14, "thirty": 30}
 CORPUS_UNIT = {
-    "hour": [r"{n}\s*(годин|год)", r"{n}\s*hours?", r"протягом години", r"within an hour"],
+    "hour": [r"{n}\s*(годин|год)", r"{n}\s*hours?", r"{e}\s+hours?", r"протягом години", r"within an hour"],
     "minute": [r"{n}\s*(хвилин|хв)", r"{n}\s*minutes?"],
     "day": [r"{n}\s*(днів|дні|день|діб|доби|календарних)", r"{n}\s*days?"],
     "working_day": [r"{n}\s*робоч", r"{w}\s*робоч", r"{n}\s*working days?", r"{n}\s*business days?"],
@@ -492,7 +495,9 @@ def corpus_check(rows):
             continue
         n = r["value"]
         words = [w for w, v in NUM_WORDS.items() if str(v) == n] or ["@@"]
-        tpl = [p.replace("{w}", "(?:" + "|".join(map(re.escape, words)) + ")") for p in CORPUS_UNIT.get(r["unit"], [])]
+        en = [w for w, v in EN_WORDS.items() if str(v) == n] or ["@@"]
+        tpl = [p.replace("{w}", "(?:" + "|".join(map(re.escape, words)) + ")").replace("{e}", r"\b(?:" + "|".join(en) + ")")
+               for p in CORPUS_UNIT.get(r["unit"], [])]
         num = r"(?<!\d)" + re.escape(n)
         pats = [p.replace("{n}", num) for p in tpl]
         apart = [p.replace("{n}\\s*", num + r"[^\d]{0,80}?") for p in tpl if p.startswith("{n}\\s*")]
