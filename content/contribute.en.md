@@ -8,6 +8,8 @@ AI drafted most of the mappings between provisions of acts and controls. Each on
 
 <div id="contrib-review"></div>
 
+<div id="contrib-priority"></div>
+
 The order in which acts are mapped (laws first, then regulations sector by sector) and the progress of each stage are in the [mapping roadmap](#/about#mapping-roadmap).
 
 ## Ways to help

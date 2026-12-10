@@ -20,6 +20,8 @@ Outputs (under <out>, normally _site/):
   feeds/laws/<lang>/all.xml            Atom: one entry per completed day with every event of that day
   feeds/laws/<lang>/<sector>.xml       the same for the acts that apply to that sector (data/applicability.csv; a
                                        sector also gets the acts of its broader and narrower sectors and of "general")
+Entries link each act to its page without JavaScript (laws/<source_id>/). The feed of a single act, with the provisions
+and mappings that changed, is scripts/act_feeds.py.
 
 usage: python3 scripts/updates.py [outdir=_site]
 """
@@ -212,7 +214,9 @@ def day_html(day, items, lang, site, sources):
             full = src.get(f"title_{lang}") or src.get("title_uk") or ""
             extra = (f", {e['count']} provisions" if lang == "en" else f", положень: {e['count']}") if k == "mapped" else (
                 f" ({e['note']})" if e.get("note") else f" ({e['reviewer']})" if k == "reviewed" and e.get("reviewer") else "")
-            rows.append(f'<li><a href="{escape(base + "/#/sources?act=" + e["source_id"])}">{escape(ref)}</a>{escape(extra)}'
+            # the act's page without JavaScript (scripts/static_pages.py): a real address feed readers can open and index
+            page = f'{base}/{"en/" if lang == "en" else ""}laws/{e["source_id"]}/'
+            rows.append(f'<li><a href="{escape(page)}">{escape(ref)}</a>{escape(extra)}'
                         + (f". {escape(full)}" if full and full != ref else "") + "</li>")
         rows.append("</ul>")
     return "".join(rows)

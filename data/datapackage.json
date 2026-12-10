@@ -1378,6 +1378,85 @@
       }
     },
     {
+      "name": "review-priority",
+      "path": "review_priority.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "How much of each act a person has checked, and the order to review the acts in: one row per act with mappings, best first. Reviewed and checked once follow the site's review badge (review_status = reviewed, or signed confirmations in reviews.csv). score = cited_rows + locked_controls + 5 × (cited_decisions + chain_steps + relations_in). Generated at publication by scripts/build.py (scripts/review_priority.py).",
+      "schema": {
+        "fields": [
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Place in the review order (1 = review first)."
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "The act (sources.csv id)."
+          },
+          {
+            "name": "short_ref_uk",
+            "type": "string"
+          },
+          {
+            "name": "short_ref_en",
+            "type": "string"
+          },
+          {
+            "name": "score",
+            "type": "integer",
+            "description": "cited_rows + locked_controls + 5 × (cited_decisions + chain_steps + relations_in)."
+          },
+          {
+            "name": "mappings",
+            "type": "integer",
+            "description": "Mappings of the act's provisions (rows of mappings.csv)."
+          },
+          {
+            "name": "reviewed",
+            "type": "integer",
+            "description": "Mappings checked by a person: review_status = reviewed, or two signed confirmations."
+          },
+          {
+            "name": "checked_once",
+            "type": "integer",
+            "description": "Mappings with one signed confirmation."
+          },
+          {
+            "name": "disputed",
+            "type": "integer",
+            "description": "Mappings with an open «wrong», «unsure» or «missing» verdict."
+          },
+          {
+            "name": "cited_rows",
+            "type": "integer",
+            "description": "Provisions and mappings of other acts whose caveat or note names this act by kind and number."
+          },
+          {
+            "name": "cited_decisions",
+            "type": "integer",
+            "description": "Decisions (decisions.csv) whose statement names this act."
+          },
+          {
+            "name": "chain_steps",
+            "type": "integer",
+            "description": "Steps of the key chains (chain_steps.csv) that are this act."
+          },
+          {
+            "name": "relations_in",
+            "type": "integer",
+            "description": "Acts that rest on this one (source_relations.csv: based_on, ensures_implementation_of, commences, applies, transposes, cites)."
+          },
+          {
+            "name": "locked_controls",
+            "type": "integer",
+            "description": "Distinct controls its provisions lock in an SoA or CSF profile (act in force and mandatory, provision not a recommendation, relationship not no_relationship)."
+          }
+        ]
+      }
+    },
+    {
       "name": "frameworks",
       "path": "frameworks.csv",
       "format": "csv",
