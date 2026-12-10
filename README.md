@@ -36,6 +36,7 @@
 - тексти офіційних документів України не є об'єктами авторського права; їх копії з офіційних джерел — у `corpus/`, звідки взято кожну — в `corpus/index.csv`; тексти стандартів і документів НАТО там не публікуються (`corpus/README.md`);
 - тексти NIST CSF 2.0, SP 800-53 і відповідність CSF 2.0 до SP 800-53 — роботи уряду США;
 - український текст CSF 2.0 взято з наказу Держспецзв'язку № 75 від 30.01.2026;
+- українські назви заходів SP 800-53 у `data/translations_sp800-53.csv` взято з НД ТЗІ 3.6-006-24 (офіційний документ Держспецзв'язку); наведено лише назви, без текстів заходів;
 - текст стандарту СТД-04-002-2026-В у `data/translations_csf-2.0.csv` (редакція `std-04-002-2026-v`) не поширюється під CC BY 4.0: права на нього належать державі в особі ДНДІ ТКЗІ; його наведено лише для порівняння на сторінці перекладів, офіційний текст — на csi.cip.gov.ua;
 - ISO/IEC 27001 не відтворюється: лише ідентифікатори заходів і власні короткі назви;
 - назви політик і стандартів у `data/policies.csv` і їх зіставлення з CSF 2.0 у `data/csf_policies.csv` взято з CIS/MS-ISAC NIST Cybersecurity Framework Policy Template Guide (2024); самі шаблони не відтворюються, і за умовами CIS їх не можна використовувати з метою отримання прибутку;
@@ -79,6 +80,7 @@ Third-party material keeps its own status:
 - texts of Ukrainian official documents are not subject to copyright; copies from official sources are in `corpus/`, and where each came from in `corpus/index.csv`; standards and NATO documents are not published there (`corpus/README.md`);
 - NIST CSF 2.0, SP 800-53 and the CSF 2.0 to SP 800-53 mapping are works of the US government;
 - the Ukrainian CSF 2.0 text comes from SSSCIP Order No. 75 of 30.01.2026;
+- the Ukrainian SP 800-53 control names in `data/translations_sp800-53.csv` come from ND TZI 3.6-006-24 (an official SSSCIP document); only the names are given, not the control texts;
 - the text of standard СТД-04-002-2026-В in `data/translations_csf-2.0.csv` (edition `std-04-002-2026-v`) is not under CC BY 4.0: the rights belong to the state, represented by ДНДІ ТКЗІ; it is shown only for comparison on the translations page, and the official text is on csi.cip.gov.ua;
 - ISO/IEC 27001 is not reproduced: only control identifiers and the project's own short labels;
 - the policy and standard names in `data/policies.csv` and their correlation with CSF 2.0 in `data/csf_policies.csv` come from the CIS/MS-ISAC NIST Cybersecurity Framework Policy Template Guide (2024); the templates themselves are not reproduced, and CIS's terms say they are not to be used for profit;

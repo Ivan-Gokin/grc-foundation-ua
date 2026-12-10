@@ -229,7 +229,8 @@
       // std picks the framework; old links with only fn/a/b/only (before the hub) still open NIST CSF
       const legacy = ["fn", "a", "b", "only"].some((k) => p.has(k));
       const std = TR_STDS.includes(p.get("std")) ? p.get("std") : legacy ? "csf-2.0" : "";
-      S.tr = { std, fn: TR_FNS.includes(p.get("fn")) ? p.get("fn") : "", a: p.get("a") || TR_PAIR[0], b: p.get("b") || TR_PAIR[1], only: p.get("only") === "1" };
+      const c = trCfg(std);
+      S.tr = { std, fn: c.groups.includes(p.get("fn")) ? p.get("fn") : "", a: p.get("a") || c.pair[0], b: p.get("b") || c.pair[1], only: p.get("only") === "1" };
     }
     if (S.view === "text") S.text = { id: p.get("id") || "", part: p.get("part") || "", ref: p.get("ref") || "" };
     if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
@@ -282,7 +283,7 @@
       p.delete("s");
       if (S.tr.std) p.set("std", S.tr.std);
       if (S.tr.std && S.tr.fn) p.set("fn", S.tr.fn);
-      if (S.tr.std && (S.tr.a !== TR_PAIR[0] || S.tr.b !== TR_PAIR[1])) { p.set("a", S.tr.a); p.set("b", S.tr.b); }
+      if (S.tr.std && (S.tr.a !== trCfg(S.tr.std).pair[0] || S.tr.b !== trCfg(S.tr.std).pair[1])) { p.set("a", S.tr.a); p.set("b", S.tr.b); }
       if (S.tr.std && S.tr.only) p.set("only", "1");
     }
     if (S.view === "text" && S.text) { p.delete("s"); p.set("id", S.text.id); if (S.text.part) p.set("part", S.text.part); if (S.text.ref) p.set("ref", S.text.ref); }
@@ -2810,21 +2811,39 @@
     }).catch(() => { document.getElementById("text-body").innerHTML = `<p class="hint">${esc(t("paraError"))}</p>`; });
   }
 
-  // ------------------------------------------------------------------ translations: Ukrainian editions of NIST CSF 2.0
-  // The English original (controls_csf-2.0.csv) beside each Ukrainian edition (translations_csf-2.0.csv, described in
-  // translation_editions.csv), with a word diff between the two editions the reader picks. Loaded on first visit.
+  // ------------------------------------------------------------------ translations: Ukrainian editions of a framework
+  // Each framework in TR_STDS has its editions in translation_editions.csv (one original, then the Ukrainian ones) and
+  // its rows in its own CSV, loaded on first visit. The reader picks two Ukrainian editions; a word diff marks what
+  // differs, and a summary counts identical, nearly identical and changed rows per group.
+  //   csf-2.0   the English text of controls_csf-2.0.csv beside translations_csf-2.0.csv; functions → categories →
+  //             subcategories, compared by the text of each subcategory.
+  //   sp800-53  control and enhancement names only (translations_sp800-53.csv, the original edition included), grouped
+  //             by family and compared by name; withdrawn controls are shown but not counted.
   const TR_FNS = ["GV", "ID", "PR", "DE", "RS", "RC"];
+  const TR_FAMS = ["AC", "AT", "AU", "CA", "CM", "CP", "IA", "IR", "MA", "MP", "PE", "PL", "PM", "PS", "PT", "RA", "SA", "SC", "SI", "SR"];
   // the hub lists every framework; only those in TR_STDS have a comparison so far, the rest are marked «готується»
-  const TR_STDS = ["csf-2.0"];
+  const TR_STDS = ["csf-2.0", "sp800-53"];
   const TR_HUB = ["csf-2.0", "sp800-53", "iso27001", "terms"];
-  const TR_PAIR = ["ua-ssscip-75-2026", "std-04-002-2026-v"];
-  const TR = { p: null, eds: [], byEd: {} };
-  function loadTranslations() {
-    if (!TR.p) TR.p = Promise.all([loadCsv("translation_editions.csv"), loadCsv("translations_csf-2.0.csv")]).then(([eds, rows]) => {
-      TR.eds = eds.filter((e) => e.framework === "csf-2.0").sort((x, y) => +x.sort - +y.sort);
-      rows.forEach((r) => ((TR.byEd[r.edition] = TR.byEd[r.edition] || {})[r.id] = r));
+  const TR_CFG = {
+    "csf-2.0": { fw: "csf-2.0", file: "translations_csf-2.0.csv", groups: TR_FNS, pair: ["ua-ssscip-75-2026", "std-04-002-2026-v"] },
+    "sp800-53": { fw: "sp800-53r5", file: "translations_sp800-53.csv", groups: TR_FAMS, pair: ["ua-ndtzi-3.6-006-24", "ai-mt-sp800-53-2026-12"] },
+  };
+  const TR_PAIR = TR_CFG["csf-2.0"].pair;
+  const trCfg = (std) => TR_CFG[std] || TR_CFG["csf-2.0"];
+  // an i18n key with a per-framework variant: trTitle → trTitle_sp800-53 where one exists
+  const trT = (k) => { const v = `${k}_${S.tr.std}`; return t(v) !== v ? t(v) : t(k); };
+  const TR = {}; // std → { p, eds, byEd, ids }
+  function loadTranslations(std) {
+    const c = trCfg(std), tr = (TR[std] = TR[std] || { p: null, eds: [], byEd: {}, ids: [] });
+    if (!tr.p) tr.p = Promise.all([loadCsv("translation_editions.csv"), loadCsv(c.file)]).then(([eds, rows]) => {
+      tr.eds = eds.filter((e) => e.framework === c.fw).sort((x, y) => +x.sort - +y.sort);
+      const orig = (tr.eds.find((e) => e.kind === "original") || {}).edition;
+      rows.forEach((r) => {
+        (tr.byEd[r.edition] = tr.byEd[r.edition] || {})[r.id] = r;
+        if (r.edition === orig) tr.ids.push(r.id);
+      });
     });
-    return TR.p;
+    return tr.p;
   }
   // words compared without case and punctuation; the spaces and punctuation stay with the word before them
   const trWords = (s) => (String(s || "").match(/\S+\s*/g) || []).map((raw) => ({ raw, key: raw.toLowerCase().replace(/[’ʼ']/g, "'").replace(/[^\p{L}\p{N}'-]/gu, "") }));
@@ -2849,11 +2868,13 @@
   function renderTranslations() {
     S.tr = S.tr || { std: "", fn: "", a: TR_PAIR[0], b: TR_PAIR[1], only: false };
     if (!S.tr.std) return renderTranslationsHub();
-    setTitle(t("trTitle"));
-    app.innerHTML = `<article class="page tr-page"><p class="crumbs"><a href="#/translations?lang=${S.lang}">${esc(t("trHubTitle"))}</a></p><h1>${esc(t("trTitle"))}</h1><p class="lede">${esc(t("trLede"))}</p>
+    const std = S.tr.std;
+    setTitle(trT("trTitle"));
+    app.innerHTML = `<article class="page tr-page"><p class="crumbs"><a href="#/translations?lang=${S.lang}">${esc(t("trHubTitle"))}</a></p><h1>${esc(trT("trTitle"))}</h1><p class="lede">${esc(trT("trLede"))}</p>
       <div id="tr-body"><p class="hint">${esc(t("paraLoading"))}</p></div></article>`;
     focusHeading();
-    loadTranslations().then(drawTranslations).catch(() => { document.getElementById("tr-body").innerHTML = `<p class="hint">${esc(t("trError"))}</p>`; });
+    loadTranslations(std).then(() => { if (S.tr && S.tr.std === std) drawTranslations(); })
+      .catch(() => { const box = document.getElementById("tr-body"); if (box) box.innerHTML = `<p class="hint">${esc(t("trError"))}</p>`; });
   }
   function renderTranslationsHub() {
     setTitle(t("trHubTitle"));
@@ -2866,62 +2887,85 @@
       <div class="cards tr-hub">${TR_HUB.map(card).join("")}</div></article>`;
     focusHeading();
   }
+  // The rows of one framework, in a common shape: id, level (a CSS class), counted (in the summary and the «only
+  // differing» filter), the English original's cell, and what to compare in each edition (name and/or text).
+  function trModel(std, tr, fn) {
+    const text = (ed, id) => (tr.byEd[ed] && tr.byEd[ed][id]) || null;
+    if (std === "sp800-53") {
+      const orig = tr.eds.find((e) => e.kind === "original").edition;
+      return tr.ids.filter((id) => !fn || id.startsWith(fn + "-")).map((id) => {
+        const o = text(orig, id), wd = o.withdrawn === "yes";
+        return { id, level: id.includes("(") ? "enhancement" : "control", wd, counted: !wd, group: id.slice(0, 2), en: esc(o.name), name: true, text: false };
+      });
+    }
+    return (D.controls["csf-2.0"] || []).filter((c) => !fn || c.id === fn || c.id.startsWith(fn + ".")).map((c) => {
+      const sub = c.level === "subcategory";
+      return { id: c.id, level: c.level, counted: sub, group: c.id.slice(0, 2), en: `${sub ? "" : `<b>${esc(c.name_en)}</b>. `}${esc(c.text_en)}`, name: !sub, text: true };
+    });
+  }
   function drawTranslations() {
     const box = document.getElementById("tr-body");
-    if (S.view !== "translations" || !box) return;
-    const q = S.tr, uk = TR.eds.filter((e) => e.kind !== "original");
-    if (!uk.some((e) => e.edition === q.a)) q.a = TR_PAIR[0];
+    if (S.view !== "translations" || !box || !S.tr || !TR[S.tr.std]) return;
+    const q = S.tr, std = q.std, cfg = trCfg(std), tr = TR[std], uk = tr.eds.filter((e) => e.kind !== "original");
+    if (!uk.some((e) => e.edition === q.a)) q.a = cfg.pair[0];
     if (!uk.some((e) => e.edition === q.b) || q.b === q.a) q.b = uk.find((e) => e.edition !== q.a).edition;
     const edTitle = (e) => L(e, "title");
     const edLink = (e) => {
       const src = e.source_id && D.sourceById[e.source_id];
       return src ? `<a href="${actHref(src)}">${esc(t("trInRegister"))}</a>` : e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : "";
     };
-    const csf = D.controls["csf-2.0"] || [];
-    const rows = csf.filter((c) => !q.fn || c.id === q.fn || c.id.startsWith(q.fn + "."));
-    const text = (ed, id) => (TR.byEd[ed] && TR.byEd[ed][id]) || null;
+    const text = (ed, id) => (tr.byEd[ed] && tr.byEd[ed][id]) || null;
+    // the share of common words decides the row's class: the text where there is one, else the name
+    const diffOf = (m) => {
+      const x = text(q.a, m.id), y = text(q.b, m.id);
+      if (!x || !y) return null;
+      const d = { name: m.name ? trDiff(x.name, y.name) : null, text: m.text ? trDiff(x.text, y.text) : null };
+      d.sim = (m.text ? d.text : d.name).sim;
+      return d;
+    };
+    const rows = trModel(std, tr, q.fn);
     const diffs = {};
-    rows.forEach((c) => {
-      const x = text(q.a, c.id), y = text(q.b, c.id);
-      if (x && y) diffs[c.id] = { text: trDiff(x.text, y.text), name: c.level === "subcategory" ? null : trDiff(x.name, y.name) };
-    });
-    // the summary counts subcategories only: functions and categories are headings
-    const tally = TR_FNS.map((f) => {
-      const subs = csf.filter((c) => c.level === "subcategory" && c.id.startsWith(f + "."));
+    rows.forEach((m) => { const d = diffOf(m); if (d) diffs[m.id] = d; });
+    // the summary always covers the whole framework, whatever the filter
+    const all = q.fn ? trModel(std, tr, "") : rows;
+    const tally = cfg.groups.map((g) => {
       const n = { same: 0, minor: 0, changed: 0 };
-      subs.forEach((c) => { const x = text(q.a, c.id), y = text(q.b, c.id); if (x && y) n[trClass(trDiff(x.text, y.text).sim)]++; });
-      return [f, n];
+      all.forEach((m) => { if (m.counted && m.group === g) { const d = diffs[m.id] || diffOf(m); if (d) n[trClass(d.sim)]++; } });
+      return [g, n];
     });
     const tot = tally.reduce((s, [, n]) => ({ same: s.same + n.same, minor: s.minor + n.minor, changed: s.changed + n.changed }), { same: 0, minor: 0, changed: 0 });
     const opt = (sel) => uk.map((e) => `<option value="${esc(e.edition)}"${e.edition === sel ? " selected" : ""}>${esc(edTitle(e))}</option>`).join("");
     const fnBtn = (f) => `<button type="button" data-fn="${f}" aria-pressed="${q.fn === f}">${f ? esc(f) : esc(t("trAll"))}</button>`;
-    const cols = TR.eds;
-    const cell = (e, c, d) => {
-      if (e.kind === "original") return `<td lang="en">${c.level === "subcategory" ? "" : `<b>${esc(c.name_en)}</b>. `}${esc(c.text_en)}</td>`;
-      const r = text(e.edition, c.id);
+    const cols = tr.eds;
+    const wdTag = `<span class="tr-wd-tag">${esc(t("trWithdrawn"))}</span>`;
+    const cell = (e, m, d) => {
+      if (e.kind === "original") return `<td lang="en">${m.en}${m.wd ? ` ${wdTag}` : ""}</td>`;
+      const r = text(e.edition, m.id);
       if (!r) return `<td class="tr-none">—</td>`;
       const side = e.edition === q.a ? "a" : e.edition === q.b ? "b" : "";
-      const name = c.level === "subcategory" ? "" : `<b>${side && d && d.name ? d.name[side] : esc(r.name)}</b>. `;
+      const wd = r.withdrawn === "yes" && e.kind !== "machine" ? ` ${wdTag}` : ""; // the machine translation repeats the original's mark
+      if (!m.text) return `<td lang="uk"${side ? ` class="tr-${side}"` : ""}>${side && d ? d.name[side] : esc(r.name)}${wd}</td>`;
+      const name = m.name ? `<b>${side && d && d.name ? d.name[side] : esc(r.name)}</b>. ` : "";
       return `<td lang="uk"${side ? ` class="tr-${side}"` : ""}>${name}${side && d ? d.text[side] : esc(r.text)}</td>`;
     };
-    const body = rows.map((c) => {
-      const d = diffs[c.id], cls = d ? trClass(d.text.sim) : "";
-      if (q.only && c.level === "subcategory" && cls === "same") return "";
-      const head = c.level !== "subcategory";
-      return `<tr class="tr-${c.level}${cls ? ` tr-${cls}` : ""}"><th scope="row"><code>${esc(c.id)}</code>${d ? `<span class="tr-sim" title="${esc(t("trSimTip"))}">${Math.round(d.text.sim * 100)}%</span>` : ""}</th>${cols.map((e) => cell(e, c, d)).join("")}</tr>`;
+    const body = rows.map((m) => {
+      const d = diffs[m.id], cls = d ? trClass(d.sim) : "";
+      if (q.only && m.counted && cls === "same") return "";
+      if (q.only && std === "sp800-53" && !m.counted) return ""; // withdrawn: not compared
+      return `<tr class="tr-${m.level}${m.wd ? " tr-wd" : ""}${cls ? ` tr-${cls}` : ""}"><th scope="row"><code>${esc(m.id)}</code>${d ? `<span class="tr-sim" title="${esc(t("trSimTip"))}">${Math.round(d.sim * 100)}%</span>` : ""}</th>${cols.map((e) => cell(e, m, d)).join("")}</tr>`;
     }).join("");
     box.innerHTML = `<section class="tr-eds"><h2>${esc(t("trEditions"))}</h2><dl>${cols.map((e) => `<dt>${esc(edTitle(e))}</dt>
         <dd>${esc(L(e, "status"))} <span class="hint">${esc(L(e, "rights"))}</span> ${edLink(e)}</dd>`).join("")}</dl></section>
       <section class="tr-controls" aria-label="${esc(t("trCompare"))}">
         <p><label>${esc(t("trCompare"))} <select id="tr-a">${opt(q.a)}</select></label> <label>${esc(t("trWith"))} <select id="tr-b">${opt(q.b)}</select></label>
           <button type="button" class="link-btn" id="tr-swap">${esc(t("trSwap"))}</button></p>
-        <p class="tr-fns"><span class="seg" role="group" aria-label="${esc(t("trFn"))}">${["", ...TR_FNS].map(fnBtn).join("")}</span></p>
-        <p><label><input type="checkbox" id="tr-only"${q.only ? " checked" : ""}> ${esc(t("trOnly"))}</label></p>
+        <p class="tr-fns"><span class="seg" role="group" aria-label="${esc(trT("trFn"))}">${["", ...cfg.groups].map(fnBtn).join("")}</span></p>
+        <p><label><input type="checkbox" id="tr-only"${q.only ? " checked" : ""}> ${esc(trT("trOnly"))}</label></p>
         <p class="hint">${esc(t("trLegend"))} <del>${esc(t("trLegendDel"))}</del> <ins>${esc(t("trLegendIns"))}</ins></p></section>
-      <section class="tr-sum-wrap"><h2>${esc(t("trSummary"))}</h2><div class="table-wrap"><table class="tr-sum"><thead><tr><th>${esc(t("trFn"))}</th><th>${esc(t("trSame"))}</th><th>${esc(t("trMinor"))}</th><th>${esc(t("trChanged"))}</th></tr></thead>
+      <section class="tr-sum-wrap"><h2>${esc(t("trSummary"))}</h2><div class="table-wrap"><table class="tr-sum"><thead><tr><th>${esc(trT("trFn"))}</th><th>${esc(t("trSame"))}</th><th>${esc(t("trMinor"))}</th><th>${esc(t("trChanged"))}</th></tr></thead>
         <tbody>${tally.map(([f, n]) => `<tr><th scope="row">${f}</th><td>${n.same}</td><td>${n.minor}</td><td>${n.changed}</td></tr>`).join("")}
         <tr class="tr-total"><th scope="row">${esc(t("trTotal"))}</th><td>${tot.same}</td><td>${tot.minor}</td><td>${tot.changed}</td></tr></tbody></table></div>
-        <p class="hint">${esc(t("trSumNote"))}</p></section>
+        <p class="hint">${esc(trT("trSumNote"))}</p></section>
       <div class="table-wrap"><table class="tr-table"><thead><tr><th>ID</th>${cols.map((e) => `<th>${esc(edTitle(e))}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
     const redraw = () => { writeHash(); drawTranslations(); };
     box.querySelectorAll("[data-fn]").forEach((b) => (b.onclick = () => { q.fn = b.dataset.fn; redraw(); }));
