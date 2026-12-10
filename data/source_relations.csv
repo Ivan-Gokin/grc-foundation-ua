@@ -264,3 +264,21 @@ ua-nbu-143-2025,applies,eu-reg-2022-2554,Преамбула: «з урахува
 ua-nbu-64-2025,transposes,eu-dir-2015-2366,"Положення, п. 1: розроблено «з урахуванням положень Директиви (ЄС) № 2015/2366» (PSD2)",https://zakon.rada.gov.ua/laws/show/v0064500-25,high,yes
 ua-law-1591-ix,transposes,eu-dir-2015-2366,"Офіс Президента: закон наближає законодавство до актів ЄС, зокрема Другої платіжної директиви (PSD2) і Директиви про електронні гроші",https://www.president.gov.ua/news/glava-derzhavi-pidpisav-zakon-pro-platizhni-poslugi-69849,high,yes
 ua-nbu-58-2023,transposes,eu-dir-2015-2366,"Дослідження IEP/IER (Олексюк, 2025), дод. 1 п. 37: PSD2 впроваджено, зокрема, Положенням про автентифікацію та застосування посиленої автентифікації на платіжному ринку; сам текст постанови директиву не називає",https://iep-berlin.de/en/projects/enlargement-neighbourhood-and-central-asia/ukraine-perspectives/ukraine-digital-single-market-eu/,medium,no
+ua-std-01-001-2026-v,based_on,ua-cmu-1424-2025,Прийнято наказом органу стандартизації (ДНДІ ТКЗІ) за Порядком ПКМУ № 1424 (п. 20); Порядок названо в бібліографії стандарту,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-01-002-2026-v,based_on,ua-cmu-1424-2025,Прийнято наказом органу стандартизації (ДНДІ ТКЗІ) за Порядком ПКМУ № 1424 (п. 20); Порядок названо в бібліографії стандарту,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-02-002-2026-v,based_on,ua-cmu-1424-2025,Прийнято наказом органу стандартизації (ДНДІ ТКЗІ) за Порядком ПКМУ № 1424 (п. 20); стандарт сам Порядку не цитує,https://csi.cip.gov.ua/uk/pages/standards-catalog,medium,yes
+ua-std-02.03-001-2026-v,based_on,ua-cmu-1424-2025,Прийнято наказом органу стандартизації (ДНДІ ТКЗІ) за Порядком ПКМУ № 1424 (п. 20); стандарт сам Порядку не цитує,https://csi.cip.gov.ua/uk/pages/standards-catalog,medium,yes
+ua-std-03-002-2026-v,based_on,ua-cmu-1424-2025,Прийнято наказом органу стандартизації (ДНДІ ТКЗІ) за Порядком ПКМУ № 1424 (п. 20); стандарт сам Порядку не цитує,https://csi.cip.gov.ua/uk/pages/standards-catalog,medium,yes
+ua-std-04-001-2026-v,based_on,ua-cmu-1424-2025,Прийнято наказом органу стандартизації (ДНДІ ТКЗІ) за Порядком ПКМУ № 1424 (п. 20); Порядок названо в бібліографії стандарту,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-04-002-2026-v,based_on,ua-cmu-1424-2025,Прийнято наказом органу стандартизації (ДНДІ ТКЗІ) за Порядком ПКМУ № 1424 (п. 20); стандарт сам Порядку не цитує,https://csi.cip.gov.ua/uk/pages/standards-catalog,medium,yes
+ua-std-02-002-2026-v,cites,ua-cmu-712-2025,Бібліографія [5]; етапи 7.5–7.6 відтворюють авторизацію з безпеки,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-02-002-2026-v,cites,ua-cmu-373-2006,Бібліографія [1]; п. 7.1.1 (вибір базового чи галузевого профілю),https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-02-002-2026-v,cites,ua-ndtzi-3.6-006-24,Розд. 2 «Нормативні посилання»,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-02-002-2026-v,cites,ua-cmu-205-2025,Бібліографія [4]; розд. 8 і додаток А — матриця дій життєвого циклу засобу інформатизації,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-03-002-2026-v,cites,ua-cmu-373-2006,Бібліографія [5],https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-02.03-001-2026-v,cites,ua-cmu-373-2006,Бібліографія [1],https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-04-001-2026-v,cites,ua-cmu-1533-2025,Розд. 3 (терміни) і бібліографія [5],https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-04-001-2026-v,cites,ua-cmu-1471-2025,Бібліографія [4],https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-04-002-2026-v,cites,ua-cmu-518-2019,П. 1.2 і бібліографія [4]: галузеві вимоги секторальних органів,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-04-002-2026-v,cites,ua-cmu-1426-2021,П. 1.2 і бібліографія [6]: політики кібербезпеки за організаційно-технічною моделлю,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-std-04-002-2026-v,cites,ua-cmu-1533-2025,"Бібліографія [5], [7]",https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
