@@ -5,7 +5,7 @@ Events:
   edition   the edition date in checked_edition («ред. DD.MM.YYYY») moves forward  (git history)
   repealed  an act's status becomes "repealed"               (git history)
   mapped    provisions of an act are mapped on a date        (the date of each mapping row)
-  reviewed  a signed review of an act's mappings is merged   (reviews/*.csv, the date in the file name)
+  reviewed  a review of an act's mappings is merged          (reviews/*.csv, the date in the file name)
 
 The git events need the full history (CI checks out with fetch-depth: 0). In a shallow clone they are skipped with a
 warning and the feeds carry only mapped and reviewed events. The first commit that adds more than BASELINE acts at once
@@ -122,7 +122,7 @@ def git_events(warn):
 
 
 def data_events(ds):
-    """mapped events from the mapping dates, reviewed events from the signed review files."""
+    """mapped events from the mapping dates, reviewed events from the review files."""
     events = []
     by_day = defaultdict(set)
     for (pid, fw, ctl), link in ds["links"].items():

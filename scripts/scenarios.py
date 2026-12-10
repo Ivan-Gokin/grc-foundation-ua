@@ -397,7 +397,7 @@ def check_proposal(path, d, author=None):
     if not LOGIN.match(str(x.get("proposed_by", ""))):
         E(f"{name}: proposed_by must be a GitHub login")
     elif author and x["proposed_by"].lower() != author.lower():
-        E(f"{name}: signed by «{x['proposed_by']}», but the pull request author is «{author}»")
+        E(f"{name}: attributed to «{x['proposed_by']}», but the pull request author is «{author}»")
     for f in ("title", "exploits", "in", "gain_text", "event"):
         if not str(x.get(f, "")).strip():
             E(f"{name}: «{f}» is empty")
@@ -429,7 +429,7 @@ def main():
     e = sub.add_parser("export", help="check data/risk-scenarios.yaml and write the outputs")
     e.add_argument("outdir", nargs="?", default=str(ROOT / "_site"))
     pr = sub.add_parser("proposals", help="check proposal files")
-    pr.add_argument("--author", help="GitHub login of the pull request author: every file must be signed by it")
+    pr.add_argument("--author", help="GitHub login of the pull request author: every file must name it")
     pr.add_argument("files", nargs="*", help="default: every scenarios/proposals/*.json")
     a = ap.parse_args()
     d = load()

@@ -5,8 +5,8 @@ Full procedure: [docs/BLUEPRINT.md](docs/BLUEPRINT.md), section 4.
 
 ## Коротко / In short
 
-0. **Рецензія зіставлень** не потребує Excel чи терміналу: на сайті «Як долучитися → Рецензувати зіставлення» оберіть акт, позначте рядки й підпишіть рецензію через GitHub. Сайт відкриє GitHub із готовим файлом у `reviews/` (формат: [reviews/README.md](reviews/README.md)).
-   **Reviewing mappings** needs no Excel or terminal: on the site, How to contribute → Review mappings, pick an act, mark the rows and sign the review with GitHub. The site opens GitHub with the file for `reviews/` ready (format: [reviews/README.md](reviews/README.md)).
+0. **Рецензія зіставлень** не потребує Excel чи терміналу: на сайті «Як долучитися → Рецензувати зіставлення» оберіть акт, позначте рядки й надішліть рецензію через GitHub (її засвідчує ваш логін як автора PR). Сайт відкриє GitHub із готовим файлом у `reviews/` (формат: [reviews/README.md](reviews/README.md)).
+   **Reviewing mappings** needs no Excel or terminal: on the site, How to contribute → Review mappings, pick an act, mark the rows and send the review through GitHub (it is attributed to you as the pull request author). The site opens GitHub with the file for `reviews/` ready (format: [reviews/README.md](reviews/README.md)).
 
 1. Одна зміна - один pull request: новий акт, зміна статусу, нові положення або зіставлення.
    One change per pull request: a new act, a status change, new provisions or mappings.

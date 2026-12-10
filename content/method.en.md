@@ -128,7 +128,7 @@ The key chains in [Legal sources](#/sources?scope=core#chain-isms-baseline) show
 
 ### Review share and review order
 
-Every act (in the register, on the act's page and in the list of acts) shows how many of its mappings a person has checked: "reviewed 0 of 104". A mapping counts as reviewed when its working file says "reviewed" with the reviewer's name, or when two reviewers have confirmed it in signed reviews. One confirmation is "checked once", an objection is "under discussion". Each mapping on the site carries the same mark.
+Every act (in the register, on the act's page and in the list of acts) shows how many of its mappings a person has checked: "reviewed 0 of 104". A mapping counts as reviewed when its working file says "reviewed" with the reviewer's name, or when two reviewers have confirmed it in reviews attributed to the pull request author (the GitHub login that sent the pull request). One confirmation is "checked once", an objection is "under discussion". Each mapping on the site carries the same mark.
 
 The acts whose errors spread furthest should be reviewed first, so the acts are ranked by a score:
 

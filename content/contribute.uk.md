@@ -15,7 +15,7 @@
 ## Як допомогти
 
 <ul class="help-list" id="ways">
-<li><a data-ic="review" href="#/review?step=pick"><b>Добре знаєте акти?</b><span>Перевірте 10 зіставлень у своїй галузі: у браузері або в Excel. Спершу прочитайте акт, потім позначте, що правильно, що ні і чого бракує. Рецензію ви підписуєте обліковим записом GitHub, а ваше ім'я з'явиться в подяках</span></a></li>
+<li><a data-ic="review" href="#/review?step=pick"><b>Добре знаєте акти?</b><span>Перевірте 10 зіставлень у своїй галузі: у браузері або в Excel. Спершу прочитайте акт, потім позначте, що правильно, що ні і чого бракує. Рецензія надходить як pull request з вашого облікового запису GitHub, а ваше ім'я з'явиться в подяках</span></a></li>
 <li><a data-ic="error" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=mapping-error.yml" target="_blank" rel="noopener"><b>Знайшли хибне зіставлення?</b><span>Кнопка «Повідомити про помилку» є біля кожного зіставлення й унизу кожної сторінки: форма відкриється із заповненими положенням і заходом. Або заповніть форму одразу</span></a></li>
 <li><a data-ic="act" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=new-or-changed-act.yml" target="_blank" rel="noopener"><b>Бракує акта або його змінено?</b><span>Повідомте через коротку форму на GitHub</span></a></li>
 <li><a data-ic="report" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=scenario-source.yml" target="_blank" rel="noopener"><b>Знаєте свіжий звіт про атаку в Україні?</b><span>Надішліть посилання й одне речення, чому він важливий: з нього складуть сценарій ризику. Сценарії можна й рецензувати на їхніх сторінках</span></a></li>

@@ -1,7 +1,7 @@
 # Рецензії зіставлень / Mapping reviews
 
-Кожен файл тут - одна підписана рецензія: один pull request від однієї людини. Файли лише додаються; наявні файли не редагують, крім стовпців `outcome` і `note`, які заповнює супровідник.
-Each file here is one signed review: one pull request from one person. Files are only added; existing files are not edited, except the `outcome` and `note` columns, which the maintainer fills in.
+Кожен файл тут - одна рецензія, засвідчена автором PR: один pull request від однієї людини, і кожен рядок називає його логін GitHub (це не криптографічний підпис, див. SECURITY.md). Файли лише додаються; наявні файли не редагують, крім стовпців `outcome` і `note`, які заповнює супровідник.
+Each file here is one review attributed to the pull request author: one pull request from one person, and every row names their GitHub login (not a cryptographic signature, see SECURITY.md). Files are only added; existing files are not edited, except the `outcome` and `note` columns, which the maintainer fills in.
 
 Зазвичай файл створює сайт (Як долучитися → Рецензувати зіставлення). Назва: `РРРР-ММ-ДД_<акт>_<логін>.csv`, UTF-8 без BOM.
 The site normally writes the file (How to contribute → Review mappings). Name: `YYYY-MM-DD_<act>_<login>.csv`, UTF-8 without BOM.
