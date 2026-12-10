@@ -396,9 +396,9 @@
     if (!r) return esc(id);
     return r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(t("polTemplate"))}">${esc(L(r, "name"))}</a>` : esc(L(r, "name"));
   }).join("; ");
-  const idsOfList = (s) => (s ? s.split(";").filter(Boolean) : []);
+  const idsOfList = (s) => (s ? s.split(";").map((x) => x.trim()).filter(Boolean) : []); // ids may be written "A; B"
   // The decisions (data/decisions.csv) a mapping rests on: its own and its provision's, each written once in the register
-  const idsOf = (r) => (r && r.decisions ? r.decisions.split(";").filter(Boolean) : []);
+  const idsOf = (r) => (r && r.decisions ? idsOfList(r.decisions) : []);
   const decisionsOf = (m) => {
     const p = D.provById[m.provision_id];
     return uniq([...idsOf(m), ...idsOf(p), ...(p ? reachDecs(p.source_id) : [])]).filter((id) => D.decById[id]);
