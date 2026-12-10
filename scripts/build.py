@@ -10,6 +10,8 @@ What it adds to the files kept in the repository (nothing generated is stored in
   data/sources-ledger.xlsx, corpus-index.csv  the source ledger: where each text in corpus/ came from
   oscal/                                   OSCAL 1.2.3 catalogs and mapping collections (scripts/oscal.py) and a zip of them
   packs/                                   the jurisdiction packs (scripts/packs.py, docs/spec/pack-v0.md) and a zip of them
+  laws/, en/laws/, llms.txt, sitemap.xml,  the site without JavaScript and for search engines and AI agents
+  robots.txt                               (scripts/static_pages.py); "indexing" in data/meta.json is the switch
 
 ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:Work). Official ELIs
 (EU acts) are absolute; the project's ELI-pattern identifiers are written relative to the file
@@ -45,6 +47,7 @@ import packs
 import quality
 import reviews
 import scenarios
+import static_pages
 import updates
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -540,6 +543,13 @@ def main():
     with zipfile.ZipFile(OUT / "oscal" / "kreslenyk-oscal.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in oscal_files:
             z.write(OUT / "oscal" / f, f)
+    # the site without JavaScript: a page per act with an anchor per provision, llms.txt, sitemap.xml, robots.txt, and the
+    # indexing switch ("indexing" in data/meta.json) applied to every page (scripts/static_pages.py)
+    n_pages = static_pages.write_all(OUT, meta, provisions, mappings)
+    st_err = static_pages.check(OUT)
+    if st_err:
+        raise SystemExit("the static pages are incomplete (scripts/static_pages.py):\n" + "\n".join(st_err[:20]))
+    print(f"static pages: {n_pages} ({static_pages.switch_of(meta)}), every provision anchored, sitemap complete")
     print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
 
 

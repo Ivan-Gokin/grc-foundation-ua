@@ -2086,7 +2086,7 @@
       const badge = statusBadge(m);
       return `<li><span class="driver-ref">${esc(sourceRef(src))}, ${esc(L(p, "ref"))}</span> ${badge}
         <p${isFallback(p, "summary") ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}</p>${L(m, "parameter") ? `<p><b>${esc(t("colParam"))}:</b> <span${isFallback(m, "parameter") ? ' lang="uk"' : ""}>${esc(L(m, "parameter"))}</span></p>` : ""}${policyText(m) ? `<p class="muted"><b>${esc(t("driverPolicy"))}:</b> ${policyLinks(idsOfList(m.policies))}</p>` : ""}
-        <p class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${reportLink(m, "")}</p></li>`;
+        <p class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(m, "")}</p></li>`;
     }).join("");
     return `<details class="gaps" id="gaps"><summary><h2>${esc(fmt(t("gapsTitle"), fwLabel(fw), gaps.length))}</h2></summary>
       <p class="hint">${esc(t("gapsIntro"))}</p><ul class="gap-list">${items}</ul></details>`;
@@ -2206,7 +2206,7 @@
     return `<div class="prov">
       <div class="prov-line"><span class="prov-fit">${glyph(m.relationship)} ${esc(covLabel(m.coverage))}</span>
         <span class="prov-ref">${esc(L(p, "ref"))}${statusBadge(m)}${p.provision_type === "recommendation" ? ` <span class="badge">${esc(t("bRecommended"))}</span>` : ""}${groundsBadge(groundsOf(m))}</span>
-        <span class="prov-links"><a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${reportLink(m, ctlId)}</span></div>
+        <span class="prov-links"><a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(m, ctlId)}</span></div>
       ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
       ${L(m, "notes") ? `<p class="prov-note"><b>${esc(t("driverNote"))}:</b> <span${isFallback(m, "notes") ? ' lang="uk"' : ""}>${esc(L(m, "notes"))}</span></p>` : ""}
       <details class="prov-more"><summary>${esc(t("provMore"))}</summary>${more}</details></div>`;
@@ -2239,7 +2239,7 @@
       const orig = isFallback(p, "summary");
       return `<div class="prov">
         <div class="prov-line prov-line-act"><span class="prov-ref">${esc(L(p, "ref"))}</span>
-          <span class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${reportLink(list[0][1], "")}</span></div>
+          <span class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(list[0][1], "")}</span></div>
         ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
         <ul class="prov-ctls">${list.map(([c, m]) => `<li>${glyph(m.relationship)} <a href="#ctl-${esc(c.id)}" data-goto="${esc(c.id)}"><b>${esc(c.id)}</b> ${esc(controlName(S.fw, c))}</a></li>`).join("")}</ul></div>`;
     }).join("")}</div>` : "";
@@ -2293,6 +2293,13 @@
   const statusBadge = (m) => { const st = reviewInfo(m).state; return st ? ` <span class="badge rs-${st}">${esc(t("rs_" + st))}</span>` : ""; };
   const mappingHref = (m) => `#/mapping?lang=${S.lang}&id=${encodeURIComponent(m.provision_id)}&fw=${encodeURIComponent(m.framework_id)}&c=${encodeURIComponent(m.control_id || NONE_CTL)}`;
   const actHref = (src) => `#/sources?lang=${S.lang}&act=${encodeURIComponent(src.id)}`;
+  // The permanent address of a provision: its act's page without JavaScript (laws/<act>/, built by scripts/static_pages.py)
+  // with the provision's code (its id after the first ":") as the anchor. It does not change when the mappings change.
+  const provCode = (pid) => (pid.includes(":") ? pid.slice(pid.indexOf(":") + 1) : pid);
+  const staticActUrl = (sid) => `${siteBase()}${S.lang === "en" ? "en/" : ""}laws/${encodeURIComponent(sid)}/`;
+  const provUrl = (p) => `${staticActUrl(p.source_id)}#${provCode(p.id).replace(/[^A-Za-z0-9._:~-]/g, (c) => encodeURIComponent(c))}`;
+  const copyBtn = (p) => `<button type="button" class="link-btn perma-copy" data-perma="${esc(provUrl(p))}" title="${esc(provUrl(p))}">${esc(t("copyLink"))}</button>`;
+  const permaLine = (p) => `<p class="perma-line hint"><b>${esc(t("permaLink"))}:</b> <a href="${esc(provUrl(p))}" title="${esc(t("permaHint"))}">${esc(provUrl(p))}</a> ${copyBtn(p)}</p>`;
   const ghProfile = (login) => `https://github.com/${encodeURIComponent(login)}`;
 
   // The reviewer's work in progress lives in this browser only: the batch, the verdicts and the signing details
@@ -2418,6 +2425,7 @@
       <div class="rv-side rv-ext"><span class="rv-label rv-label-ext">${esc(t("rvExternal"))}</span>
         <p class="rv-act"><a href="${actHref(src)}">${esc(sourceRef(src))}</a>, <b>${esc(L(p, "ref"))}</b>${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}</p>
         ${L(p, "summary") ? `<p class="rv-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
+        ${permaLine(p)}
         ${paraPanel(src, p)}
         ${extra && extra.ext || ""}</div></div>`;
   }
@@ -2783,6 +2791,8 @@
     app.innerHTML = `<article class="page text-page">
       <p class="crumbs"><a href="${actHref(src)}">${esc(sourceRef(src))}</a> › ${esc(t("textTitle"))}</p>
       <h1>${esc(sourceTitle(src))}</h1>
+      ${(() => { const p = q.ref && (D.provsBySource[src.id] || []).find((x) => x.ref_uk === q.ref); return p ? permaLine(p) : ""; })()}
+      <p class="hint"><a href="${esc(staticActUrl(src.id))}">${esc(t("staticAct"))}</a></p>
       <div id="text-head"></div>
       <div id="text-body" class="corpus-text"><p class="hint">${esc(t("paraLoading"))}</p></div></article>`;
     focusHeading();
@@ -4088,6 +4098,15 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     login.onchange = rerender;
     app.querySelector("#scp-reset").onclick = () => { SC.p = {}; rerender(); };
   }
+  // «copy link» beside a provision: its permanent address (provUrl)
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button[data-perma]");
+    if (!b) return;
+    const url = b.dataset.perma;
+    const done = () => { b.textContent = t("copied"); setTimeout(() => { b.textContent = t("copyLink"); }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, () => window.prompt(t("copyLink"), url));
+    else window.prompt(t("copyLink"), url);
+  });
   // copy buttons (subscribe page)
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("button[data-copy]");
@@ -4368,6 +4387,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
         s.checked_edition ? `<p class="muted">${esc(t("checkedEdition"))}: <span lang="uk">${esc(s.checked_edition)}</span></p>` : "",
         corpusLine(s),
         comment, s.eli ? `<p>${eliLine(s)}</p>` : "",
+        `<p><a href="${esc(staticActUrl(s.id))}">${esc(t("staticAct"))}</a></p>`,
       ].join("");
       return `<tr id="src-${esc(s.id)}">
         <th scope="row" class="src"><span class="src-type">${esc(typeLabel(s.type))}</span>

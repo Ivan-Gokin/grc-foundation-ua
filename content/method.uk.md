@@ -159,6 +159,31 @@
 
 <div id="method-data"></div>
 
+### Формат для аналізу: provisions.csv + mappings.csv
+
+Для аналізу, імпорту в GRC-системи чи власних звітів беріть дві нормалізовані таблиці, а не людські файли `mappings/*.csv` і `.xlsx` (там текст вимоги стоїть лише в першому рядку положення):
+
+- [provisions.csv](data/provisions.csv) — одне положення — один рядок: `id` (постійний, `<акт>:<код>`), `source_id` (акт з [sources.csv](data/sources.csv)), `ref_uk` (пункт), `summary_uk` (що вимагає, нашими словами), `provision_type`, `applies_to` (кого стосується), `act_condition_uk`, `checked_edition`;
+- [mappings.csv](data/mappings.csv) — одне зіставлення — один рядок: `provision_id`, `framework_id` (`iso27001-2022` чи `csf-2.0`), `control_id` (порожньо — відповідника немає), `relationship` (NIST IR 8477), `coverage`, `parameter_uk` (параметр за законом), `review_status` (`ai_draft` — «ШІ (не вичитано)»).
+
+Таблиці з'єднуються за `mappings.provision_id = provisions.id`. Опис усіх полів — у [datapackage.json](data/datapackage.json).
+
+```python
+import pandas as pd
+p = pd.read_csv("provisions.csv")
+m = pd.read_csv("mappings.csv")
+rows = m.merge(p, left_on="provision_id", right_on="id")
+```
+
+```sql
+SELECT p.source_id, p.ref_uk, p.summary_uk, m.control_id, m.relationship, m.parameter_uk, m.review_status
+FROM mappings m JOIN provisions p ON p.id = m.provision_id;
+```
+
+В Excel: Дані → Отримати дані → З файлу CSV для обох файлів, потім Power Query → Об'єднати запити за `provision_id` і `id`.
+
+Кожне положення має постійну адресу на сторінці акта, що відкривається без JavaScript: [перелік актів](laws/), далі `laws/<акт>/#<код>`. Для ШІ-агентів дані описано в [llms.txt](llms.txt).
+
 ### Імпорт у GRC-системи
 
 Дані проєкту можна завантажити в GRC-систему.

@@ -2012,3 +2012,11 @@ details.key-chain > .band-sys { margin: 0 20px 16px; }
 .tr-hub .tr-off h3 { color: var(--muted); }
 .tr-soon { font-size: var(--fs-ui); text-transform: uppercase; letter-spacing: .04em; }
 .tr-page .crumbs { color: var(--muted); font-size: var(--fs-ui); margin: 0 0 6px; }
+/* a provision's permanent link (laws/<act>/#<code>) and its copy button */
+.perma-line { margin: .4em 0; overflow-wrap: anywhere; }
+.perma-line .link-btn { padding: 0 2px; font-size: inherit; }
+.prov-links .perma-copy { padding: 0; font-size: inherit; }
+/* the links shown without JavaScript (index.html) */
+.noscript { padding: 24px; }
+/* code blocks in the Markdown pages (the join example in Methodology) scroll inside the page on a narrow screen */
+.page pre, .prose pre { max-width: 100%; overflow-x: auto; padding: 10px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); font-size: var(--fs-sm); }

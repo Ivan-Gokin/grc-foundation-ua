@@ -3,11 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Preview: keep search engines out until the data is reviewed. Remove this line together with preview: true in config.js. -->
+  <!-- Preview: keeps search engines out. scripts/build.py removes this tag when "indexing" is "index" in data/meta.json. -->
   <meta name="robots" content="noindex, nofollow">
   <title>Кресленик відповідності СУІБ: вимоги законодавства України та заходи ISO/IEC 27001 і NIST CSF 2.0</title>
   <meta name="description" content="Нормативні вимоги з кібербезпеки в Україні, зіставлені із заходами ISO/IEC 27001 і NIST CSF 2.0. Ukrainian cybersecurity legal requirements mapped to ISO/IEC 27001 and NIST CSF 2.0 controls.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Кресленик відповідності СУІБ">
+  <meta property="og:title" content="Кресленик відповідності СУІБ: вимоги законодавства України та заходи ISO/IEC 27001 і NIST CSF 2.0">
+  <meta property="og:description" content="Нормативні вимоги з кібербезпеки в Україні, зіставлені із заходами ISO/IEC 27001 і NIST CSF 2.0. Ukrainian cybersecurity legal requirements mapped to ISO/IEC 27001 and NIST CSF 2.0 controls.">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <!-- build:head -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Кресленик: зміни в актах" href="feeds/laws/uk/all.xml" hreflang="uk">
+  <link rel="alternate" type="application/atom+xml" title="Kreslenyk: changes in the acts" href="feeds/laws/en/all.xml" hreflang="en">
+  <link rel="alternate" type="application/atom+xml" title="Кресленик: сценарії ризиків" href="feeds/scenarios/uk/all.xml" hreflang="uk">
+  <link rel="alternate" type="application/atom+xml" title="Kreslenyk: risk scenarios" href="feeds/scenarios/en/all.xml" hreflang="en">
+  <link rel="alternate" type="application/ld+json" title="ELI metadata of the register" href="data/eli.jsonld">
+  <link rel="describedby" type="application/json" title="Data Package (datapackage.json)" href="data/datapackage.json">
   <script>try { var t = localStorage.getItem("grc-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -18,7 +32,23 @@
   <header class="site-header" id="header"></header>
   <main id="app" tabindex="-1"><p class="loading">Завантаження даних... / Loading data...</p></main>
   <footer class="site-footer" id="footer"></footer>
-  <noscript><p class="notice">Для роботи сайту потрібен JavaScript. Дані доступні напряму в теці data/ репозиторію. / The site needs JavaScript. The data is available directly in the data/ folder of the repository.</p></noscript>
+  <noscript><div class="page noscript">
+    <p class="notice">Інтерактивному сайту потрібен JavaScript. Без нього працюють сторінки актів і файли даних нижче. / The interactive site needs JavaScript. The act pages and data files below work without it.</p>
+    <h2>Без JavaScript / Without JavaScript</h2>
+    <ul>
+      <li><a href="laws/">Акти і їхні положення</a> / <a href="en/laws/">Acts and their provisions</a>: кожен акт, його положення і заходи ISO/IEC 27001 та NIST CSF 2.0; постійна адреса положення — laws/&lt;акт&gt;/#&lt;код&gt;.</li>
+      <li><a href="llms.txt">llms.txt</a>: опис даних для ШІ-агентів / the data explained for AI agents.</li>
+    </ul>
+    <h2>Дані для аналізу / Data for analysis</h2>
+    <p><a href="data/provisions.csv">data/provisions.csv</a> (одне положення — один рядок / one row per provision) і <a href="data/mappings.csv">data/mappings.csv</a> (зіставлення / mappings): з'єднуйте за <code>mappings.provision_id = provisions.id</code>. Опис полів / fields: <a href="data/datapackage.json">data/datapackage.json</a>.</p>
+    <ul>
+      <li><a href="data/sources.csv">data/sources.csv</a> (реєстр актів / register), <a href="data/applicability.csv">data/applicability.csv</a>, <a href="data/sectors.csv">data/sectors.csv</a></li>
+      <li><a href="data/grc-foundation-ua.xlsx">data/grc-foundation-ua.xlsx</a> (Excel), <a href="data/eli.jsonld">data/eli.jsonld</a> (ELI, JSON-LD)</li>
+      <li><a href="oscal/kreslenyk-oscal.zip">OSCAL</a>, <a href="packs/index.json">packs</a>, <a href="data/ciso-assistant-libraries.zip">CISO Assistant</a>, Atom: <a href="feeds/laws/uk/all.xml">uk</a>, <a href="feeds/laws/en/all.xml">en</a></li>
+      <li><a href="https://github.com/Ivan-Gokin/grc-foundation-ua">GitHub</a></li>
+    </ul>
+    <p>Дані — CC BY 4.0. Більшість зіставлень згенеровано ШІ і ще не вичитано («ШІ (не вичитано)»). / Data: CC BY 4.0. Most mappings are AI drafts, not yet reviewed.</p>
+  </div></noscript>
   <script src="assets/vendor/papaparse.min.js"></script>
   <script src="assets/vendor/marked.min.js"></script>
   <script src="assets/js/config.js"></script>

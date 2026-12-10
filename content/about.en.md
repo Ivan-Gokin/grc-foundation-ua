@@ -29,6 +29,10 @@ The site collects no data about you or your organisation: there is no sign-up, n
 
 The data and texts are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the code under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0): you may use, change and share all of it, including commercially; for the data, credit the source. How to credit it and the status of third-party material (including ISO texts, which are not reproduced) are in the [README](https://github.com/Ivan-Gokin/grc-foundation-ua#licence).
 
+## Data for analysis
+
+The normalised tables [provisions.csv](data/provisions.csv) and [mappings.csv](data/mappings.csv) join on `provision_id`: the fields and an example are in the [Methodology](#/method#the-format-for-analysis-provisionscsv--mappingscsv). The acts' pages without JavaScript, with a permanent link to each provision, are in the [list of acts](en/laws/); the data is described for AI agents in [llms.txt](llms.txt).
+
 ## Data status
 
 How complete, checked and current the data of this release is; computed from the repository (`scripts/quality.py`), with no visitor data.
