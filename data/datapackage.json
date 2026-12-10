@@ -1424,6 +1424,142 @@
       }
     },
     {
+      "name": "translation-editions",
+      "path": "translation_editions.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Editions of a framework's text compared on the Translations page: the original, official and standard Ukrainian adaptations, and the project's machine translation.",
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string"
+          },
+          {
+            "name": "framework",
+            "type": "string",
+            "description": "Framework id (frameworks.csv)."
+          },
+          {
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "original",
+                "official",
+                "standard",
+                "machine"
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "title_uk",
+            "type": "string"
+          },
+          {
+            "name": "title_en",
+            "type": "string"
+          },
+          {
+            "name": "issued",
+            "type": "string",
+            "description": "Date the edition was issued or made (YYYY-MM-DD)."
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "The act in the register, if the edition is one (sources.csv); blank otherwise."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Where the edition is published, when it is not a register act."
+          },
+          {
+            "name": "retrieved",
+            "type": "string",
+            "description": "Date the text was taken."
+          },
+          {
+            "name": "status_uk",
+            "type": "string"
+          },
+          {
+            "name": "status_en",
+            "type": "string"
+          },
+          {
+            "name": "rights_uk",
+            "type": "string"
+          },
+          {
+            "name": "rights_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "edition"
+      }
+    },
+    {
+      "name": "translations-csf-2.0",
+      "path": "translations_csf-2.0.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The text of each NIST CSF 2.0 function, category and subcategory in each Ukrainian edition (translation_editions.csv). The English original is in controls_csf-2.0.csv. The rows of edition std-04-002-2026-v are not under the project's CC BY 4.0 licence: the rights belong to the state.",
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string",
+            "description": "Edition (translation_editions.csv)."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "description": "CSF 2.0 id (controls_csf-2.0.csv)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of a function or category as the edition gives it; blank for subcategories."
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "description": "The text as the edition gives it."
+          }
+        ],
+        "primaryKey": [
+          "edition",
+          "id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "edition",
+            "reference": {
+              "resource": "translation-editions",
+              "fields": "edition"
+            }
+          },
+          {
+            "fields": "id",
+            "reference": {
+              "resource": "controls-csf-2.0",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "sp800-53-baselines-ua",
       "path": "sp800-53/baselines_ua.csv",
       "format": "csv",
