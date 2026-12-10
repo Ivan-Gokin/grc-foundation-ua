@@ -2002,3 +2002,9 @@ details.key-chain > .band-sys { margin: 0 20px 16px; }
 .tr-page .tr-eds, .tr-page .tr-controls, .tr-page .lede, .tr-page .tr-sum-wrap { max-width: 900px; }
 .tr-sum td { text-align: right; }
 .tr-sum tr.tr-total th, .tr-sum tr.tr-total td { font-weight: 600; }
+/* translations hub */
+.tr-hub { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tr-hub .tr-off { opacity: .62; }
+.tr-hub .tr-off h3 { color: var(--muted); }
+.tr-soon { font-size: var(--fs-ui); text-transform: uppercase; letter-spacing: .04em; }
+.tr-page .crumbs { color: var(--muted); font-size: var(--fs-ui); margin: 0 0 6px; }
