@@ -13,9 +13,29 @@
 - Вимогу, якої немає в новій версії, CISO Assistant видаляє разом з її оцінкою. Тому оновлення, яке вилучає вимогу, загрозу чи еталонний захід, **затримується**: у звіті видно, яка версія що вилучила, а скрипт завершується з кодом 1. Прочитайте примітку і запустіть його знову з `--allow-removals`, щоб застосувати оновлення. Бібліотеки зіставлень не затримуються: вилучене зіставлення не видаляє нічого з вашої роботи.
 - Якщо у фреймворку змінилася шкала оцінювання, CISO Assistant просить людину вибрати, як перерахувати оцінки. Тоді скрипт зупиняється на цій бібліотеці, пише «needs a decision» і завершується з кодом 1: відкрийте каталог бібліотек у CISO Assistant і натисніть там **Update**.
 
+## Що він перевіряє перед завантаженням
+
+`index.json` містить sha256 кожної бібліотеки. Скрипт звіряє з ним кожен завантажений файл і **відкидає файл, що не збігається**: у звіті — `sha256 mismatch`, з цієї бібліотеки нічого не завантажується в CISO Assistant, а скрипт завершується з кодом 1. Пробний запуск (`--dry-run`) завантажує й перевіряє ті самі файли, тож показує, що відкине справжній запуск.
+
+Так виявляється пошкоджений або частково підмінений файл. Але це не доводить, що файли наші: хто зміг змінити сайт, той змінить і індекс. Є дві сильніші перевірки:
+
+- **`--verify-attestation`** — головна. Якщо встановлено [GitHub CLI](https://cli.github.com/) і ви в ньому увійшли (`gh auth login` або `GH_TOKEN` у CI), скрипт перед використанням запускає `gh attestation verify <файл> --repo Ivan-Gokin/grc-foundation-ua` для індексу і кожної бібліотеки. GitHub підтверджує, що файл зібрав робочий процес саме цього репозиторію (походження збірки, підписане через Sigstore), тож файл, підкинутий на сайт чи підмінений дорогою, буде відкинуто. Без `gh` скрипт попереджає і лишає тільки перевірку sha256; щоб він натомість зупинявся, додайте `--strict`.
+- **`--expect-index-sha256 HEX`** (або `CA_INDEX_SHA256`) зупиняє запуск, якщо індекс не той самий, який ви переглянули. Звіт друкує sha256 індексу: перегляньте пробний запуск, а тоді застосуйте саме цей випуск із цим значенням.
+
+`--strict` також відкидає бібліотеку, для якої індекс не дає sha256 (індекс, зібраний до грудня 2026 року); без нього скрипт попереджає і завантажує її. Файли, опубліковані до появи атестацій (грудень 2026 року), атестацій не мають, тож `--verify-attestation` їх відкине.
+
+Так само перевірте і сам скрипт, перш ніж ставити його за розкладом:
+
+```sh
+curl -fsSLO https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py
+gh attestation verify ciso_assistant_sync.py --repo Ivan-Gokin/grc-foundation-ua
+```
+
+Що ці перевірки гарантують, а чого ні: [SECURITY.md](../SECURITY.md).
+
 ## Налаштування
 
-1. **Завантажте скрипт.** [`ciso_assistant_sync.py`](https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py) потребує Python 3.9 або новішого, додаткові пакети не потрібні.
+1. **Завантажте скрипт.** [`ciso_assistant_sync.py`](https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py) потребує Python 3.9 або новішого, додаткові пакети не потрібні. Перевірте його через `gh attestation verify` (див. вище).
 2. **Створіть токен.** У CISO Assistant: **My Profile → Settings → Personal access tokens**, створіть токен. Користувач повинен мати право додавати бібліотеки (типово це адміністратор). Задайте токену строк дії і зберігайте його у сховищі секретів, а не в скрипті.
 3. **Перевірте.**
 
@@ -39,7 +59,8 @@
 
 ```text
 Kreslenyk -> https://ciso.example.org/api: 12 libraries checked, 2 to change, 0 failed
-  update  ua-nbu-95-2017                   2026111800 -> 2026120200   updated
+  index.json sha256 5f0c…e41a, attested
+  update  ua-nbu-95-2017                   2026111800 -> 2026120200   updated (sha256 ok, attested)
           Зміни у версії 2026120200 (дані data-2026.12.02), вимоги: змінено 2 (...)
 ```
 
@@ -51,7 +72,7 @@ Kreslenyk -> https://ciso.example.org/api: 12 libraries checked, 2 to change, 0 
 
 ```cron
 # щопонеділка о 06:17; токен лежить у файлі, доступному лише root
-17 6 * * 1  . /etc/kreslenyk-sync.env && python3 /opt/kreslenyk/ciso_assistant_sync.py --lang uk >> /var/log/kreslenyk-sync.log 2>&1
+17 6 * * 1  . /etc/kreslenyk-sync.env && python3 /opt/kreslenyk/ciso_assistant_sync.py --lang uk --verify-attestation >> /var/log/kreslenyk-sync.log 2>&1
 ```
 
 **GitHub Actions** (або будь-яка CI з раннером, з якого видно екземпляр), де `CA_URL` і `CA_TOKEN` збережено як секрети репозиторію:
@@ -65,12 +86,19 @@ jobs:
   sync:
     runs-on: self-hosted        # раннер у вашій мережі
     steps:
-      - run: curl -fsSLO https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py
-      - run: python3 ciso_assistant_sync.py --lang uk
+      - run: |
+          curl -fsSLO https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py
+          gh attestation verify ciso_assistant_sync.py --repo Ivan-Gokin/grc-foundation-ua
+        env:
+          GH_TOKEN: ${{ github.token }}   # з ним gh читає публічні атестації
+      - run: python3 ciso_assistant_sync.py --lang uk --verify-attestation --strict
         env:
           CA_URL: ${{ secrets.CA_URL }}
           CA_TOKEN: ${{ secrets.CA_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
 ```
+
+На раннері потрібен GitHub CLI (на раннерах GitHub він є; на власному його треба встановити).
 
 Щоб переглядати зміни до того, як вони потраплять у систему, запускайте за розкладом з `--dry-run`, а застосовуйте вручну. `--json` виводить звіт для інших інструментів.
 
@@ -79,11 +107,11 @@ jobs:
 | Код | Значення |
 |---|---|
 | 0 | Готово, або нічого оновлювати |
-| 1 | Принаймні одна бібліотека не оновилася, затримана через вилучення або чекає рішення в CISO Assistant; решту оновлено |
-| 2 | Помилкові аргументи, сайт чи екземпляр недоступні, або токен відхилено |
+| 1 | Принаймні одна бібліотека не оновилася (зокрема через розбіжність sha256 чи відхилену атестацію), затримана через вилучення або чекає рішення в CISO Assistant; решту оновлено |
+| 2 | Помилкові аргументи, сайт чи екземпляр недоступні, токен відхилено, або індекс не збігся із закріпленим sha256 чи не пройшов перевірку атестації |
 
 ## Як це працює
 
-Під час збирання сайт публікує `data/ciso-assistant/index.json`: кожну бібліотеку з файлом, URN, версією, типом, залежностями й приміткою про зміни. Скрипт читає його, отримує перелік завантажених бібліотек через `GET /api/loaded-libraries/`, надсилає кожен новіший файл на `POST /api/stored-libraries/upload/` і застосовує його через `GET /api/loaded-libraries/<urn>/update/`. Спершу йдуть акти, потім сценарії ризиків, потім зіставлення, бо бібліотека зіставлень залежить від свого акта (і від власних бібліотек ISO/IEC 27001 і CSF 2.0, що постачаються з CISO Assistant). У CI `scripts/test_ciso_assistant_sync.py` запускає скрипт на імітації екземпляра.
+Під час збирання сайт публікує `data/ciso-assistant/index.json`: кожну бібліотеку з файлом, URN, версією, типом, залежностями, приміткою про зміни і sha256; робочий процес публікації атестує індекс, бібліотеки і цей скрипт (`.github/workflows/site.yml`). Скрипт читає індекс, отримує перелік завантажених бібліотек через `GET /api/loaded-libraries/`, надсилає кожен новіший файл на `POST /api/stored-libraries/upload/` і застосовує його через `GET /api/loaded-libraries/<urn>/update/`. Спершу йдуть акти, потім сценарії ризиків, потім зіставлення, бо бібліотека зіставлень залежить від свого акта (і від власних бібліотек ISO/IEC 27001 і CSF 2.0, що постачаються з CISO Assistant). У CI `scripts/test_ciso_assistant_sync.py` запускає скрипт на імітації екземпляра.
 
 Скрипт звірено з вихідним кодом CISO Assistant, але ще не з живим екземпляром: якщо якийсь виклик у вас не спрацює, [створіть issue](https://github.com/Ivan-Gokin/grc-foundation-ua/issues) і додайте звіт.

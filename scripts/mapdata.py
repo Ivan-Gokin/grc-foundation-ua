@@ -191,6 +191,30 @@ def split_ids(s):
     return [x.strip() for x in (s or "").split(";") if x.strip()]
 
 
+# OWASP «CSV injection»: a spreadsheet reads a cell that starts with =, +, -, @, a tab or a CR as a formula. A lone sign
+# (the «=» operator, a «-» placeholder) and a plain number are not formulas. The same rule as assets/js/safe.js.
+_FORMULA_START = re.compile(r"^[=+\-@\t\r]")
+_PLAIN_NUMBER = re.compile(r"^[+-]?(\d+([.,]\d*)?|[.,]\d+)$")
+
+
+def spreadsheet_formula(v):
+    """True when a spreadsheet would run the text v as a formula (SECURITY.md)."""
+    v = v or ""
+    return len(v) > 1 and bool(_FORMULA_START.match(v)) and not _PLAIN_NUMBER.match(v)
+
+
+def formula_cells(paths, root):
+    """'<file>, line N: «cell»' for every cell of the CSV files that a spreadsheet would run as a formula. The published
+    CSV files are machine data and are written verbatim (a ' in front would change the value for every program that
+    reads them), so the build refuses such a cell instead: reword it at its source."""
+    out = []
+    for path in paths:
+        with open(path, encoding="utf-8-sig", newline="") as fh:
+            for i, row in enumerate(csv.reader(fh), start=1):
+                out += [f"{Path(path).relative_to(root).as_posix()}, line {i}: «{v[:40]}»" for v in row if spreadsheet_formula(v)]
+    return out
+
+
 def decision_kinds(path):
     """{decision id: kind} from data/decisions.csv; empty if the file is missing."""
     path = Path(path)

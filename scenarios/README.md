@@ -48,7 +48,7 @@ About → Data status.
 | Atom feeds | `feeds/scenarios/<uk\|en>/all.xml` and one per questionnaire sector; the laws feeds are `feeds/laws/<uk\|en>/…` (`scripts/updates.py`) |
 | CISO Assistant library | `data/ciso-assistant/risk-scenarios.yaml`, also in `ciso-assistant-libraries.zip` and in the register's zip |
 | Proposals | `scenarios/proposals/*.json`, one per pull request |
-| Reviews | `reviews/*.csv`, the same signed log as mapping reviews |
+| Reviews | `reviews/*.csv`, the same log as mapping reviews, attributed to the pull request author |
 
 ## A scenario
 
@@ -81,7 +81,7 @@ statements and events name no group or malware, the sources, and the history.
 ## Reviews
 
 The scenario page has a review form: a verdict (correct, wrong, unsure) on the statement and on each objective,
-signed with a GitHub login. It becomes a CSV in `reviews/`:
+attributed to a GitHub login (the pull request author's). It becomes a CSV in `reviews/`:
 
 ```
 provision_id,framework,control,verdict,proposed_control,comment,reviewer,credit,data_version,outcome,note

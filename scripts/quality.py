@@ -14,7 +14,7 @@ What is counted:
              app.js): how many have at least one provision mapped to a control; of those with a public text, how
              many only have provisions without a matching control and how many have their text in corpus/;
              restricted acts (ДСК, ВСТ, NATO) are counted apart
-  review     mappings drafted by AI and those a person has checked (signed reviews or a maintainer's check);
+  review     mappings drafted by AI and those a person has checked (reviews attributed to their pull request author, or a maintainer's check);
              acts that went through an AI hostile review (data/ai_reviews.csv), and acts whose last review
              round found no valid major comment: the beta target «mapped by AI, then reviewed and refined by AI
              until the AI reviewer has no major comments». Questions only the owner can settle are counted

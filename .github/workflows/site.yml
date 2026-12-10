@@ -12,8 +12,10 @@ on:
   schedule:
     - cron: "15 22 * * *"
 
+# Every action is pinned to a full commit SHA (the tag it was taken from in the comment): a moved tag cannot change
+# what runs here. Each job asks for the rights it needs; the default for the workflow is read-only.
 permissions:
-  contents: write  # to commit the readable copies of the workbooks (mappings/*.csv)
+  contents: read
 
 concurrency:
   group: site-${{ github.ref }}
@@ -22,12 +24,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # to commit the readable copies of the workbooks (mappings/*.csv), the step near the end
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0  # the laws feeds date new, changed and repealed acts from the history of data/sources.csv
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
       - run: pip install openpyxl==3.1.5 pyyaml==6.0.2
@@ -39,9 +43,10 @@ jobs:
         run: |
           python3 tools/parameters/extract.py --check
           python3 tools/parameters/compare.py --check
-      # Signed reviews: a new file in reviews/ must be signed by the pull request author in every row,
-      # and only the maintainer edits files already there (to fill in «outcome»).
-      - name: Check signed reviews (reviews/*.csv)
+      # Attributed reviews: every row of a new file in reviews/ must name the pull request author's GitHub login
+      # (attributed to the PR author, not cryptographically signed: SECURITY.md), and only the maintainer edits
+      # files already there (to fill in «outcome»).
+      - name: Check attributed reviews (reviews/*.csv)
         if: github.event_name == 'pull_request'
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
@@ -56,7 +61,7 @@ jobs:
           added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'reviews/*.csv')
           if [ -n "$added" ]; then python3 scripts/reviews.py check --author "$AUTHOR" $added; fi
           python3 scripts/reviews.py check
-      # Proposed risk scenarios: a new file in scenarios/proposals/ must be signed by the pull request author.
+      # Proposed risk scenarios: a new file in scenarios/proposals/ must name the pull request author.
       - name: Check proposed risk scenarios (scenarios/proposals/*.json)
         if: github.event_name == 'pull_request'
         env:
@@ -84,6 +89,13 @@ jobs:
           NODE_PATH=/tmp/oscal-check/node_modules node scripts/test_oscal.js
       - name: Test the CISO Assistant sync script against a stand-in instance
         run: python3 scripts/test_ciso_assistant_sync.py
+      # CSV cells that start like a formula are exported as text; the Markdown pages are cleaned of scripts (SECURITY.md)
+      - name: Test the export and page guards (assets/js/safe.js)
+        run: node scripts/test_safe.js
+      # data/SHA256SUMS covers every data file, and the build wrote it after the last of them
+      - name: Check data/SHA256SUMS
+        working-directory: _site
+        run: sha256sum --check --quiet --strict data/SHA256SUMS
       # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.
       # CI commits them when they changed; a pull request from a fork cannot be updated and must include them.
       - name: Commit the readable copies of the workbooks
@@ -101,21 +113,63 @@ jobs:
           test -z "$(git status --porcelain -- 'mappings/*.csv' mappings/ciso-assistant-versions.json)" || { echo "::error::run python3 scripts/build.py and commit mappings/*.csv and mappings/ciso-assistant-versions.json"; exit 1; }
       # The built site is kept with every run (Actions -> the run -> Artifacts -> site), so it can be
       # downloaded and opened locally even while the repository is private and Pages is off.
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
           path: _site
           retention-days: 30
       - if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
 
-  deploy:
+  # Build provenance for what users download and run: data/SHA256SUMS (which names the sha256 of every data file) and
+  # the CISO Assistant libraries, their index and the sync script. `gh attestation verify FILE --repo OWNER/REPO` then
+  # proves a file came from this workflow in this repository (SECURITY.md). A job of its own, so the right to sign
+  # (id-token) is never held by steps that run the repository's scripts. GitHub attests only for a public repository
+  # (or on GitHub Enterprise Cloud): a private one skips the steps and the site is published unattested.
+  attest:
     if: github.event_name != 'pull_request'
     needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Is the repository public?
+        id: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          private=$(gh api "repos/$REPO" --jq .private)  # fails the job when GitHub does not answer
+          echo "private=$private" >> "$GITHUB_OUTPUT"
+      - if: steps.repo.outputs.private == 'false'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: _site
+      - name: Check data/SHA256SUMS before attesting
+        if: steps.repo.outputs.private == 'false'
+        working-directory: _site
+        run: sha256sum --check --quiet --strict data/SHA256SUMS
+      - if: steps.repo.outputs.private == 'false'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            _site/data/SHA256SUMS
+            _site/data/ciso-assistant/*.yaml
+            _site/data/ciso-assistant/index.json
+            _site/data/ciso-assistant/ciso_assistant_sync.py
+            _site/data/ciso-assistant-libraries.zip
+
+  # publishes only a build whose files were attested (when the repository is public)
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [build, attest]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -125,4 +179,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

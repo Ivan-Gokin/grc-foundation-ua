@@ -12,7 +12,7 @@ Where the changes come from:
                                reviewer), removed
                    parameters  the value the law sets for a control («Параметр за законом») changed on a mapping that stayed
                  The first state in the history is the starting point, not news.
-  the register   the events of scripts/updates.py: the act added to the register, a new wording checked, repealed, a signed
+  the register   the events of scripts/updates.py: the act added to the register, a new wording checked, repealed, a
                  review merged; they keep the publication day scripts/digest.py gave them.
 Without git history (a shallow clone) the feeds fall back to updates.py's «mapped» events and say less.
 

@@ -16,6 +16,10 @@ What it adds to the files kept in the repository (nothing generated is stored in
                                            acts in (scripts/review_priority.py)
   feeds/laws/, feeds/acts/                 Atom feeds of changes: per sector (scripts/updates.py) and per act
                                            (scripts/act_feeds.py)
+  data/SHA256SUMS                          the sha256 of every data file (data/, oscal/, packs/), for sha256sum -c;
+                                           CI attests it (SECURITY.md). Written last.
+Every page gets its Content-Security-Policy (scripts/csp.py), and a published CSV cell that a spreadsheet would run
+as a formula stops the build (mapdata.formula_cells, SECURITY.md).
 
 ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:Work). Official ELIs
 (EU acts) are absolute; the project's ELI-pattern identifiers are written relative to the file
@@ -394,6 +398,24 @@ def write_readable(*args):
             print(f"updated {path.relative_to(ROOT)}")
 
 
+SUMS_DIRS = ("data", "oscal", "packs")  # every file a reader downloads as data
+
+
+def write_sums(out):
+    """data/SHA256SUMS: the sha256 of every file in data/, oscal/ and packs/ (but itself), in sha256sum's format with
+    paths from the site's root, sorted by path: `cd _site && sha256sum -c data/SHA256SUMS` checks them. The release
+    workflow attests this file (.github/workflows/site.yml), so a download can be traced to this repository's build."""
+    target = out / "data" / "SHA256SUMS"
+    files = sorted((f for d in SUMS_DIRS if (out / d).is_dir() for f in (out / d).rglob("*") if f.is_file() and f != target),
+                   key=lambda f: f.relative_to(out).as_posix())
+    bad = [f for f in files if re.search(r"[\\\n\r]", f.relative_to(out).as_posix())]
+    if bad:  # sha256sum escapes such names, which sha256sum -c on another system may not read back
+        raise SystemExit(f"a published file name has a backslash or a line break: {bad[0]}")
+    lines = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n" for f in files)
+    target.write_bytes(lines.encode("utf-8"))
+    return len(files)
+
+
 def write_ca_index(folder):
     """data/ciso-assistant/index.json: every library with its urn, version, kind, dependencies and the note on what
     changed in that version (mappings/ciso-assistant-versions.json), for scripts/ciso_assistant_sync.py."""
@@ -484,7 +506,7 @@ def main():
     write_csv(OUT / "data" / "site" / "mappings.csv", [f for f in mapdata.MAPPING_FIELDS if f not in texts], mappings)
     write_csv(OUT / "data" / "site" / "mapping_texts.csv", ["provision_id", "framework_id", "control_id", *texts],
               [m for m in mappings if any(m.get(f) for f in texts)])
-    # signed reviews (reviews/*.csv), one file for the site: each mapping's status, history and the reviewers it credits
+    # reviews attributed to the pull request author (reviews/*.csv), one file for the site: each mapping's status, history and the reviewers it credits
     review_log = reviews.read_log()
     write_csv(OUT / "data" / "reviews.csv", reviews.FIELDS + ["file"], review_log)
     # how much of each act a person has checked (the site's review badge) and the order to review the acts in
@@ -563,7 +585,14 @@ def main():
     st_err = static_pages.check(OUT)
     if st_err:
         raise SystemExit("the static pages are incomplete (scripts/static_pages.py):\n" + "\n".join(st_err[:20]))
-    print(f"static pages: {n_pages} ({static_pages.switch_of(meta)}), every provision anchored, sitemap complete")
+    print(f"static pages: {n_pages} ({static_pages.switch_of(meta)}), every provision anchored, sitemap complete, every page with its Content-Security-Policy")
+    # a published CSV cell that Excel or LibreOffice would run as a formula (=, +, -, @ first): reword it at its source
+    formulas = mapdata.formula_cells(sorted(OUT.rglob("*.csv")), OUT)
+    if formulas:
+        raise SystemExit("cells a spreadsheet would read as a formula (SECURITY.md; reword them, or start a review "
+                         "comment with '):\n" + "\n".join(formulas[:20]))
+    n_sums = write_sums(OUT)
+    print(f"data/SHA256SUMS: {n_sums} files")
     print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates, {len(act_files)} act feeds ({act_entries} entries)")
 
 

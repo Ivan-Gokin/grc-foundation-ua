@@ -157,7 +157,7 @@
     m53.forEach((r) => (D.csfTo53[r.csf_id] = D.csfTo53[r.csf_id] || []).push(r.sp800_53_id));
     D.meta = meta; D.pkg = pkg;
     D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f.replace(/^site\//, ""), tables[i].length]));
-    // signed reviews and the source ledger are optional, so a site built before they existed still opens
+    // the reviews and the source ledger are optional, so a site built before they existed still opens
     indexReviews(revs);
     D.rowCounts["reviews.csv"] = revs.length;
     // legal parameters read out of the mappings (data/parameters.csv, #/parameters); optional like the reviews
@@ -652,6 +652,13 @@
   }
   const abbrObserver = new MutationObserver(() => { if (!abbrQueued) { abbrQueued = true; requestAnimationFrame(markAbbr); } });
   abbrObserver.observe(app, { childList: true, subtree: true });
+  // A bar's share computed in an HTML string rides in data-grow / data-width and is set here through the CSSOM: the
+  // Content-Security-Policy allows no inline style="" (SECURITY.md)
+  function applySizes(root) {
+    root.querySelectorAll("[data-grow]").forEach((n) => { n.style.flexGrow = n.dataset.grow; n.removeAttribute("data-grow"); });
+    root.querySelectorAll("[data-width]").forEach((n) => { n.style.width = `${n.dataset.width}%`; n.removeAttribute("data-width"); });
+  }
+  new MutationObserver(() => applySizes(app)).observe(app, { childList: true, subtree: true });
   // The mappings' texts (parameter set by law, notes) and the provisions' caveats: pages that show or export them wait
   // for them; the rest do not. fetchTexts() starts the download (at boot, for a page that needs them), ensureTexts()
   // puts them into the loaded data.
@@ -904,7 +911,7 @@
   }
   // a segment under 6% of its row keeps its number in the tooltip only
   function acRow(label, n, cls = "") {
-    const seg = (p) => (n[p] ? `<span class="ac-seg ac-${p}" style="flex-grow:${n[p]}" title="${esc(`${label}. ${t("acPart_" + p)}: ${n[p]}`)}">${n[p] / n.all < 0.06 ? "" : n[p]}</span>` : "");
+    const seg = (p) => (n[p] ? `<span class="ac-seg ac-${p}" data-grow="${n[p]}" title="${esc(`${label}. ${t("acPart_" + p)}: ${n[p]}`)}">${n[p] / n.all < 0.06 ? "" : n[p]}</span>` : "");
     return `<div class="ac-row${cls}"><span class="ac-label">${esc(label)}</span><span class="ac-bar">${AC_PARTS.map(seg).join("")}</span><span class="ac-n">${n.all}</span></div>`;
   }
   function actsChartHtml(compact) {
@@ -1216,11 +1223,12 @@
     const question = (q, i) => `<fieldset class="q" id="q-${i}"><legend><span class="q-num">${i}</span>${esc(t(q))}</legend>
       ${t(q + "Hint") !== q + "Hint" ? `<details class="q-help"><summary><span aria-hidden="true">?</span><span class="sr-only">${esc(t("qHelp"))}</span><span class="q-help-label">${esc(t("qHelp"))}</span></summary><p class="hint">${esc(t(q + "Hint"))}</p></details>` : ""}
       <div class="q-opts${QUIZ[q].opts.length > 6 ? " q-opts-wide" : ""}">${QUIZ[q].opts.map((o) => opt(q, o)).join("")}</div></fieldset>`;
-    box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz" onsubmit="return false">${quizQs().map((q, i) => question(q, i + 1)).join("")}
+    box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz">${quizQs().map((q, i) => question(q, i + 1)).join("")}
       <div class="q-actions"><button type="submit" class="btn btn-primary btn-lg" id="q-go">${esc(t("craftToProfile"))}</button>
         <button type="button" class="btn btn-lg" id="q-soa">${esc(t("craftToSoa"))}</button>
         <span class="hint q-actions-hint">${esc(t("craftToSoaHint"))}</span></div></form>`;
     const form = box.querySelector("#quiz");
+    form.addEventListener("submit", (e) => e.preventDefault()); // the buttons move on; the form itself goes nowhere
     form.addEventListener("change", (e) => {
       const q = e.target.name;
       if (!QUIZ[q]) return;
@@ -2400,9 +2408,9 @@
       ${body}</div>`;
   }
 
-  // ------------------------------------------------------------------ signed reviews
+  // ------------------------------------------------------------------ reviews, attributed to the pull request author
   // reviews/*.csv, built into data/reviews.csv: one reviewer's verdict on one link (provision, framework, control).
-  // A link's status and its history come from them; the reviewer signs with the GitHub account that adds the file.
+  // A link's status and its history come from them; a review is attributed to the GitHub account that adds the file (not a cryptographic signature).
   const NONE_CTL = "—";
   const linkKey = (pid, fw, ctl) => `${pid}|${fw}|${ctl || NONE_CTL}`;
   const mKey = (m) => linkKey(m.provision_id, m.framework_id, m.control_id);
@@ -2410,6 +2418,8 @@
   const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
   const REVIEW_HEAD = ["provision_id", "framework", "control", "verdict", "proposed_control", "comment", "reviewer", "credit", "data_version", "outcome", "note"];
   function indexReviews(rows) {
+    // a review file written by this site keeps a text that starts like a formula behind a ' (csvCell): show the text
+    rows.forEach((r) => ["comment", "credit", "note"].forEach((f) => { if (r[f]) r[f] = KrSafe.csvPlain(r[f]); }));
     D.reviews = rows;
     actReviewIdx = null;
     D.revByLink = {};
@@ -2477,7 +2487,7 @@
   const permaLine = (p) => `<p class="perma-line hint"><b>${esc(t("permaLink"))}:</b> <a href="${esc(provUrl(p))}" title="${esc(t("permaHint"))}">${esc(provUrl(p))}</a> ${copyBtn(p)}</p>`;
   const ghProfile = (login) => `https://github.com/${encodeURIComponent(login)}`;
 
-  // The reviewer's work in progress lives in this browser only: the batch, the verdicts and the signing details
+  // The reviewer's work in progress lives in this browser only: the batch, the verdicts and the reviewer's details
   const RV = (() => { try { return JSON.parse(store.get("grc-review") || "{}") || {}; } catch (e) { return {}; } })();
   RV.fw = ORG_FWS.includes(RV.fw) ? RV.fw : "iso27001-2022";
   RV.n = [10, 25].includes(+RV.n) ? +RV.n : 10;
@@ -2666,7 +2676,7 @@
     app.querySelectorAll(".rv-card").forEach(bindCard);
   }
 
-  // Compare and sign: an uploaded workbook or review file is read in the browser and merged into the batch; the
+  // Compare and send: an uploaded workbook or review file is read in the browser and merged into the batch; the
   // review then becomes a CSV that GitHub's "new file" page receives ready to commit (a fork and a pull request
   // for anyone without write access)
   function reviewProblems() {
@@ -2816,9 +2826,9 @@
       const v = VERDICT_WORDS[String(r.verdict || "").trim().toLowerCase()] || "";
       if (!D.mapByKey[k]) { if (v) unknown.push(k.split("|").slice(0, 3).join(" ")); return; }
       if (!RV.keys.includes(k)) RV.keys.push(k);
-      if (v) { RV.v[k] = { v, p: String(r.proposed_control || "").trim(), c: String(r.comment || "").trim() }; read++; }
+      if (v) { RV.v[k] = { v, p: String(r.proposed_control || "").trim(), c: KrSafe.csvPlain(String(r.comment || "").trim()) }; read++; }
       if (!meta.github_login && r.reviewer) meta.github_login = String(r.reviewer).trim();
-      if (!meta.credit_name && r.credit) meta.credit_name = String(r.credit).trim();
+      if (!meta.credit_name && r.credit) meta.credit_name = KrSafe.csvPlain(String(r.credit).trim());
       if (!meta.data_version && r.data_version) meta.data_version = String(r.data_version).trim();
     });
     if (meta.github_login) RV.login = meta.github_login;
@@ -3217,7 +3227,7 @@
     return { items, candidates, closed, reviewers: reviewers.size, multi: multi.length, agree };
   }
 
-  // the two queues of the inbox: verdicts from signed reviews, and the questions the AI reviews left to the owner
+  // the two queues of the inbox: verdicts from the reviews, and the questions the AI reviews left to the owner
   const inboxTabs = () => `<p class="ib-tabs">${[["reviews", "ibTabReviews", ""], ["owner", "ibTabOwner", "&tab=owner"]].map(([k, label, q]) =>
     S.ibTab === k ? `<b aria-current="page">${esc(t(label))}</b>` : `<a href="#/inbox?lang=${S.lang}${q}">${esc(t(label))}</a>`).join("")}</p>`;
   function renderInbox() {
@@ -3481,10 +3491,8 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   }
 
   // ------------------------------------------------------------------ exports
-  function csvCell(v) {
-    const s = String(v == null ? "" : v);
-    return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  }
+  // a cell that starts like a formula (=, +, -, @) is written as text: assets/js/safe.js, SECURITY.md
+  function csvCell(v) { return KrSafe.csvCell(v); }
   function download(name, content, type) {
     const blob = content instanceof Blob ? content : new Blob([content], { type });
     const a = document.createElement("a");
@@ -3684,7 +3692,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   }
 
   // one scenario: the statement taken apart, how it unfolded, the weaknesses, the objectives with their crosswalks,
-  // where it was seen, sources and history, and a review form signed with a GitHub login
+  // where it was seen, sources and history, and a review form attributed to a GitHub login
   function scenarioHtml(s) {
     const lang = S.lang, iso = D.controlById ? D.controlById["iso27001-2022"] || {} : {};
     const parts = [["scWho", scList("actors", s.actor)], ["scExploits", s["exploits_" + lang]], ["scWhere", s["in_" + lang]],
@@ -3720,7 +3728,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       <p class="sc-prevnext">${nav(i - 1, "scPrev")}${nav(i + 1, "scNext")}</p>`;
   }
 
-  // the review form: a verdict on the statement and on each objective, signed with a GitHub login, sent as a CSV to
+  // the review form: a verdict on the statement and on each objective, attributed to a GitHub login, sent as a CSV to
   // reviews/ through GitHub's "new file" page; the same log as mapping reviews, so the same CI check applies
   const scParts = (s) => [["statement", t("scStatementH")], ...s.objectives.map((o) => [o.id, `${o.id}: ${o[S.lang]}`])];
   const scKey = (s, part) => `${s.id}|${part}`;
@@ -4718,7 +4726,10 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   // only *italic* text under a heading is the "Covers:" line.
   const CALLOUTS = [[/^(Мета|Goal)\.?$/, "goal"], [/^(Результат|Result)\.?$/, "result"], [/^(Типові помилки|Common mistakes)\.?$/, "pitfalls"]];
   function renderMarkdown(el, md) {
-    el.innerHTML = marked.parse(md);
+    // parsed in an inert <template>, cleaned of scripts, on*= handlers and javascript: links (assets/js/safe.js), then shown
+    const tpl = document.createElement("template");
+    tpl.innerHTML = marked.parse(md);
+    el.replaceChildren(KrSafe.sanitizeHtml(tpl.content));
     el.querySelectorAll("p > strong:first-child").forEach((st) => {
       const p = st.parentElement;
       if (p.firstChild !== st) return;
@@ -5354,7 +5365,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : "—");
     const interp = Object.entries(q.grounds).filter(([k]) => k !== "text").reduce((n, [, v]) => n + v, 0);
     const row = (label, value, of, hint, prevVal) => `<tr><th scope="row">${esc(label)}${hint ? `<span class="hint">${esc(hint)}</span>` : ""}</th>
-      <td class="ql-v"><span class="ql-bar" aria-hidden="true"><i style="width:${of ? Math.round((100 * value) / of) : 0}%"></i></span><b>${esc(value)}</b> / ${esc(of)} <span class="muted">${of ? pct(value, of) : ""}</span></td>
+      <td class="ql-v"><span class="ql-bar" aria-hidden="true"><i data-width="${of ? Math.round((100 * value) / of) : 0}"></i></span><b>${esc(value)}</b> / ${esc(of)} <span class="muted">${of ? pct(value, of) : ""}</span></td>
       ${prev ? `<td class="ql-prev" data-label="${esc(prev.version)}">${prevVal !== undefined && prevVal !== "" ? esc(prevVal) : "—"}</td>` : ""}</tr>`;
     const gapsList = sc.items.filter((i) => i.gaps.length).map((i) => `${i.id}: ${i.gaps.map((g) => t("qlGap_" + g)).join(", ")}`);
     return `<div class="table-wrap"><table class="ql-table"><thead><tr><th scope="col">${esc(t("qlMetric"))}</th><th scope="col">${esc(fmt(t("qlNow"), q.version))}</th>${prev ? `<th scope="col">${esc(fmt(t("qlPrev"), prev.version))}</th>` : ""}</tr></thead><tbody>

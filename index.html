@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
+  <!-- scripts/build.py adds the Content-Security-Policy here (scripts/csp.py, SECURITY.md): no inline scripts or styles -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Preview: keeps search engines out. scripts/build.py removes this tag when "indexing" is "index" in data/meta.json. -->
   <meta name="robots" content="noindex, nofollow">
@@ -22,7 +23,7 @@
   <link rel="alternate" type="application/atom+xml" title="Kreslenyk: risk scenarios" href="feeds/scenarios/en/all.xml" hreflang="en">
   <link rel="alternate" type="application/ld+json" title="ELI metadata of the register" href="data/eli.jsonld">
   <link rel="describedby" type="application/json" title="Data Package (datapackage.json)" href="data/datapackage.json">
-  <script>try { var t = localStorage.getItem("grc-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -54,6 +55,7 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/i18n/uk.js"></script>
   <script src="assets/js/i18n/en.js"></script>
+  <script src="assets/js/safe.js"></script>
   <script src="assets/js/locate.js"></script>
   <script src="assets/js/engine.js"></script>
   <script src="assets/js/app.js"></script>

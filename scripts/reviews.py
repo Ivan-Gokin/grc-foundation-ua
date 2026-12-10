@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Signed reviews of mappings: check the review files and build the maintainer's inbox.
+"""Reviews of mappings, attributed to the pull request author: check the review files and build the maintainer's inbox.
 
 Reviews live in reviews/*.csv, one file per review (one pull request). Each row is one
 reviewer's verdict on one link: a provision of an act mapped to a control of a framework.
 Files are only ever added; the maintainer fills «outcome» when a round is processed.
 
     python3 scripts/reviews.py check                       # every file in reviews/
-    python3 scripts/reviews.py check --author LOGIN FILE…  # CI: rows must be signed by the PR author
+    python3 scripts/reviews.py check --author LOGIN FILE…  # CI: rows must name the PR author
     python3 scripts/reviews.py inbox [--by act|control] [--out inbox.md] [--json inbox.json]
     python3 scripts/reviews.py apply outcomes.csv          # a round: write the maintainer's outcomes into reviews/*.csv
     python3 scripts/reviews.py ops [--out ops.jsonl]       # turn accepted verdicts into edit ops for tools/review/apply_ops.py
@@ -129,6 +129,10 @@ def load_reviews(files, ds, author=None):
             r["control"] = r["control"] or NONE
             if r["verdict"] and r["verdict"] not in VERDICTS:
                 errors.append(f"{where}: verdict «{r['verdict']}» is not one of {sorted(VERDICTS)}")
+            for c in FIELDS:  # the file is published as data/reviews.csv, which people open in spreadsheets
+                if mapdata.spreadsheet_formula(r[c]):
+                    errors.append(f"{where}: «{c}» starts with «{r[c][0]}», which a spreadsheet runs as a formula: "
+                                  "start it with ' (as the site's export does) or reword it")
             if r["verdict"] == "wrong" and not (r["proposed_control"] or r["comment"]):
                 errors.append(f"{where}: a «wrong» verdict needs a proposed control or a comment")
             if r["verdict"] == "unsure" and not r["comment"]:
@@ -138,7 +142,7 @@ def load_reviews(files, ds, author=None):
             if r["reviewer"] and not LOGIN.match(r["reviewer"]):
                 errors.append(f"{where}: reviewer «{r['reviewer']}» is not a GitHub login")
             if author and r["reviewer"].lower() != author.lower():
-                errors.append(f"{where}: signed by «{r['reviewer']}», but the pull request author is «{author}»")
+                errors.append(f"{where}: attributed to «{r['reviewer']}», but the pull request author is «{author}»")
             if r["data_version"] and not VERSION.match(r["data_version"]):
                 errors.append(f"{where}: data_version «{r['data_version']}» should look like data-2026.11.19")
             if not OUTCOME.match(r["outcome"]):

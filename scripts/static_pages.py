@@ -11,7 +11,8 @@ scripts/build.py calls write_all() after it has written data/provisions.csv and 
 Each act page shows how many of its mappings a person has checked (the site's review badge, scripts/review_priority.py)
 and links the act's own Atom feed (feeds/acts/<lang>/<source_id>.xml, scripts/act_feeds.py).
   sitemap.xml, robots.txt                   for search engines, following the indexing switch
-and changes index.html and assets/js/config.js in _site/ to follow the switch.
+and changes index.html and assets/js/config.js in _site/ to follow the switch. Last, it puts the Content-Security-Policy
+(scripts/csp.py) into every HTML page in _site/, these and the others the build wrote (index.html, 404.html, tools/).
 
 The switch: "indexing" in data/meta.json. "noindex" (the default, the pre-release state) puts
 <meta name="robots" content="noindex, nofollow"> on every page, keeps the preview banner, and writes a robots.txt that
@@ -37,6 +38,7 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 sys.path.insert(0, str(ROOT / "scripts"))
+import csp  # noqa: E402
 import review_priority  # noqa: E402
 import reviews  # noqa: E402
 SWITCH_VALUES = ("noindex", "index")
@@ -620,7 +622,7 @@ Data version {cx.meta.get('version', '')} ({cx.meta.get('date', '')}): {len(cx.s
 
 **Status / статус.** {cx.n_ai} of the {cx.n_map} mappings were drafted by AI and have not been reviewed by a person: `review_status = ai_draft`, shown on the site as «ШІ (не вичитано)» (AI, not reviewed). Cite them as drafts and check against the act's official text. `imported` and `reviewed` rows come from people.
 
-**Review share and order / частка вичитаного.** [review_priority.csv]({s}data/review_priority.csv): one row per act with mappings: `mappings`, `reviewed` (checked by a person: `review_status = reviewed`, or two signed confirmations in [reviews.csv]({s}data/reviews.csv)), `checked_once`, `disputed`, and the act's place in the review order (`rank`, `score` = rows of other acts that cite it + controls it locks in an SoA + 5 × (decisions that name it + key-chain steps + acts that rest on it)). The same share is on every act page.
+**Review share and order / частка вичитаного.** [review_priority.csv]({s}data/review_priority.csv): one row per act with mappings: `mappings`, `reviewed` (checked by a person: `review_status = reviewed`, or two confirmations, each attributed to its pull request author, in [reviews.csv]({s}data/reviews.csv)), `checked_once`, `disputed`, and the act's place in the review order (`rank`, `score` = rows of other acts that cite it + controls it locks in an SoA + 5 × (decisions that name it + key-chain steps + acts that rest on it)). The same share is on every act page.
 
 ## Дані для аналізу / Data for analysis
 
@@ -744,14 +746,24 @@ def write_all(out, meta, provisions, mappings, share=None):
     (out / "robots.txt").write_text(robots(cx), encoding="utf-8")
     (out / "llms.txt").write_text(llms_txt(cx), encoding="utf-8")
     apply_switch(cx)
+    apply_csp(out)
     return 2 + 2 * len(cx.sources)
+
+
+def apply_csp(out):
+    """The Content-Security-Policy in every page of out (scripts/csp.py): written last, after every page is final."""
+    for page in sorted(out.rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        new = csp.apply(text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- check
 def check(out=OUT):
     """Every provision of data/provisions.csv and every retired code has its anchor on its act's page (both languages);
     sitemap.xml lists every act page; the pages follow the switch; every act has its Atom feed (feeds/acts/), well-formed,
-    and its page links it. Returns a list of errors."""
+    and its page links it; every HTML page carries the Content-Security-Policy. Returns a list of errors."""
     errors = []
     meta = json.loads((out / "data" / "meta.json").read_text(encoding="utf-8"))
     site = meta["site_url"].rstrip("/") + "/"
@@ -801,6 +813,11 @@ def check(out=OUT):
             errors.append(f"{f.relative_to(out)}: robots meta tag {'present' if has else 'missing'} with indexing {'on' if index else 'off'}")
     if not (out / "llms.txt").exists():
         errors.append("llms.txt: missing")
+    # every page carries the current Content-Security-Policy, with the hashes of its own inline blocks (scripts/csp.py)
+    for page in sorted(out.rglob("*.html")):
+        err = csp.check_page(page.read_text(encoding="utf-8"))
+        if err:
+            errors.append(f"{page.relative_to(out)}: {err}")
     # every act has its feed in both languages, well-formed Atom, and its page names it
     import xml.etree.ElementTree as ET
     atom = "{http://www.w3.org/2005/Atom}"
@@ -831,6 +848,6 @@ def check(out=OUT):
 if __name__ == "__main__":
     if "--check" in sys.argv:
         errs = check()
-        print("\n".join(errs) if errs else "static pages: every provision has its anchor, the sitemap lists every act page, every act has its Atom feed")
+        print("\n".join(errs) if errs else "static pages: every provision has its anchor, the sitemap lists every act page, every act has its Atom feed, every page its Content-Security-Policy")
         sys.exit(1 if errs else 0)
     print(__doc__)
