@@ -8,6 +8,8 @@ scripts/build.py calls write_all() after it has written data/provisions.csv and 
                                             laws/<source_id>/#<code> is its permanent address (the part of the provision
                                             id after the first ":"); retired provisions keep an anchor with a note
   llms.txt                                  for AI agents: what the data is, how it is modelled, where the files are
+Each act page shows how many of its mappings a person has checked (the site's review badge, scripts/review_priority.py)
+and links the act's own Atom feed (feeds/acts/<lang>/<source_id>.xml, scripts/act_feeds.py).
   sitemap.xml, robots.txt                   for search engines, following the indexing switch
 and changes index.html and assets/js/config.js in _site/ to follow the switch.
 
@@ -34,6 +36,9 @@ from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
+sys.path.insert(0, str(ROOT / "scripts"))
+import review_priority  # noqa: E402
+import reviews  # noqa: E402
 SWITCH_VALUES = ("noindex", "index")
 NONE_CTL = "—"
 APPROX_DATE_TYPES = {"nd_tzi", "dstu", "vst", "nato_policy"}  # adoption date known only to the year, as in build.py
@@ -75,6 +80,11 @@ T = {
                       "cites": "посилається на", "related_to": "пов'язаний з", "adopts": "ухвалено за проєктом",
                       "replaces": "фактично замінює"},
         "col_act": "Акт", "col_type": "Вид", "col_status": "Статус", "col_prov": "Положень", "col_map": "Зіставлень",
+        "col_rev": "Вичитано", "col_rev_hint": "Зіставлення, які перевірила людина, з усіх зіставлень акта",
+        "reviewed": "Вичитано людиною", "reviewed_val": "{r} з {n} зіставлень", "checked_once": "; ще {c} перевірено один раз",
+        "disputed": "; {d} обговорюється", "review_it": "Рецензувати цей акт",
+        "feed": "Стрічка змін акта (Atom)", "feed_title": "{ref}: зміни",
+        "rs": {"reviewed": "перевірено", "checked": "перевірено один раз", "disputed": "обговорюється"},
         "data": "Дані", "data_line": "Для аналізу: {prov} (одне положення — один рядок) і {maps} (зіставлення), з'єднуються за provision_id. Опис полів — у {pkg}; для ШІ-агентів — {llms}.",
         "licence": "Дані — CC BY 4.0, «Кресленик відповідності СУІБ», версія даних {ver}. Довідковий матеріал, а не юридична консультація.",
         "preview": "Попередня версія: дані ще перевіряються. Не поширюйте посилання.",
@@ -118,6 +128,11 @@ T = {
                       "cites": "cites", "related_to": "related to", "adopts": "adopted from the bill",
                       "replaces": "in effect replaces"},
         "col_act": "Act", "col_type": "Type", "col_status": "Status", "col_prov": "Provisions", "col_map": "Mappings",
+        "col_rev": "Reviewed", "col_rev_hint": "Mappings checked by a person, of all the act's mappings",
+        "reviewed": "Checked by a person", "reviewed_val": "{r} of {n} mappings", "checked_once": "; {c} more checked once",
+        "disputed": "; {d} under discussion", "review_it": "Review this act",
+        "feed": "Feed of this act's changes (Atom)", "feed_title": "{ref}: changes",
+        "rs": {"reviewed": "reviewed", "checked": "checked once", "disputed": "under discussion"},
         "data": "Data", "data_line": "For analysis: {prov} (one row per provision) and {maps} (the mappings), joined on provision_id. Fields are described in {pkg}; for AI agents, {llms}.",
         "licence": "Data: CC BY 4.0, “Compliant ISMS Kreslenyk”, data version {ver}. A reference, not legal advice.",
         "preview": "Preview: the data is still being reviewed. Please do not share the link.",
@@ -159,7 +174,7 @@ def read(path):
 class Ctx:
     """Everything the pages need, loaded once from data/ and the generated provisions and mappings."""
 
-    def __init__(self, out, meta, provisions, mappings):
+    def __init__(self, out, meta, provisions, mappings, share=None):
         d = ROOT / "data"
         self.out, self.meta = out, meta
         self.site = meta["site_url"].rstrip("/") + "/"
@@ -191,6 +206,9 @@ class Ctx:
         self.texts = {r["source_id"] for r in read(ROOT / "corpus" / "index.csv") if r["text"] == "published" and r["file"]}
         self.n_prov, self.n_map = len(provisions), len(mappings)
         self.n_ai = sum(m["review_status"] == "ai_draft" for m in mappings)
+        # the review state of each mapping and the share of each act, as the site's review badge counts them
+        self.states = review_priority.review_states(mappings, reviews.read_log())
+        self.share = share if share is not None else review_priority.act_review(provisions, mappings, self.states)
 
     # ------------------------------------------------------------ words
     def L(self, row, base, lang):
@@ -240,6 +258,9 @@ class Ctx:
     def act_path(self, sid, lang):
         return ("en/" if lang == "en" else "") + f"laws/{sid}/"
 
+    def feed_path(self, sid, lang):
+        return f"feeds/acts/{lang}/{sid}.xml"
+
     def idx_path(self, lang):
         return ("en/" if lang == "en" else "") + "laws/"
 
@@ -259,13 +280,14 @@ def frag_q(v):
 
 
 # ---------------------------------------------------------------- page frame
-def head(cx, lang, title, desc, path, root, alt_paths, ld, og_type="website"):
+def head(cx, lang, title, desc, path, root, alt_paths, ld, og_type="website", feeds=()):
     canon = cx.site + path
     alts = "".join(f'\n<link rel="alternate" hreflang="{l}" href="{esc(cx.site + p)}">' for l, p in alt_paths.items())
     if alt_paths:
         alts += f'\n<link rel="alternate" hreflang="x-default" href="{esc(cx.site + alt_paths["uk"])}">'
     robots = "" if cx.index else '\n<meta name="robots" content="noindex, nofollow">'
     other = "en" if lang == "uk" else "uk"
+    feed_links = "".join(f'<link rel="alternate" type="application/atom+xml" title="{esc(ft)}" href="{esc(h)}">\n' for ft, h in feeds)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -283,7 +305,7 @@ def head(cx, lang, title, desc, path, root, alt_paths, ld, og_type="website"):
 <meta property="og:locale:alternate" content="{T[other]['locale']}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="{esc(T[lang]['site'])}: {'зміни в актах' if lang == 'uk' else 'changes in the acts'}" href="{root}feeds/laws/{lang}/all.xml">
+{feed_links}<link rel="alternate" type="application/atom+xml" title="{esc(T[lang]['site'])}: {'зміни в актах' if lang == 'uk' else 'changes in the acts'}" href="{root}feeds/laws/{lang}/all.xml">
 <link rel="stylesheet" href="{root}assets/css/fonts.css">
 <link rel="stylesheet" href="{root}assets/css/site.css">
 <link rel="stylesheet" href="{root}assets/css/static.css">
@@ -355,6 +377,7 @@ def act_ld(cx, s, lang, path):
 
 
 def mapping_li(cx, m, lang, root):
+    """One link of a provision: the control, the relationship, the grounds and the review badge (as on the site)."""
     t = T[lang]
     fw = FW_LABEL.get(m["framework_id"], m["framework_id"])
     ctl = cx.controls.get(m["framework_id"], {}).get(m["control_id"], {})
@@ -369,8 +392,11 @@ def mapping_li(cx, m, lang, root):
         rel = ""
     g = m.get("grounds", "")
     grounds = f'. {esc(t["grounds"])}: {esc(t["grounds_words"].get(g, g))}' if g and g != "text" else ""
+    rs = cx.states.get((m["provision_id"], m["framework_id"], m["control_id"] or NONE_CTL), "")
     st = m["review_status"]
-    return f'<li>{head_}{rel}{grounds} <span class="badge sp-st-{esc(st)}">{esc(t["review"].get(st, st))}</span></li>'
+    badge = (f'<span class="badge rs-{rs}">{esc(t["rs"][rs])}</span>' if rs else
+             f'<span class="badge sp-st-{esc(st)}">{esc(t["review"].get(st, st))}</span>')
+    return f'<li>{head_}{rel}{grounds} {badge}</li>'
 
 
 def act_page(cx, s, lang):
@@ -403,12 +429,19 @@ def act_page(cx, s, lang):
     eli = s["eli"] if s["eli"].startswith("http") else cx.site + s["eli"]
     fact("eli", f'<a href="{esc(eli)}">{esc(eli)}</a>')
     fact("verified", esc(s.get("last_verified", "")))
+    rv = cx.share.get(sid)
+    if rv:
+        val = t["reviewed_val"].format(r=rv["reviewed"], n=rv["mappings"])
+        val += t["checked_once"].format(c=rv["checked_once"]) if rv["checked_once"] else ""
+        val += t["disputed"].format(d=rv["disputed"]) if rv["disputed"] else ""
+        fact("reviewed", f'{esc(val)} · <a href="{esc(cx.spa(root, "review", lang, step="pick", act=sid))}">{esc(t["review_it"])}</a>')
 
     links = [f'<a class="btn btn-primary" href="{esc(cx.spa(root, "sources", lang, act=sid))}">{esc(t["interactive"])}</a>']
     if s["url"]:
         links.append(f'<a href="{esc(s["url"])}" rel="noopener">{esc(t["official"])} ↗</a>')
     if sid in cx.texts:
         links.append(f'<a href="{esc(cx.spa(root, "text", lang, id=sid))}">{esc(t["text_here"])}</a>')
+    links.append(f'<a class="feed-link" href="{root}{cx.feed_path(sid, lang)}" type="application/atom+xml">{esc(t["feed"])}</a>')
 
     rels = []
     for r in cx.rel_out.get(sid, []):
@@ -479,7 +512,8 @@ def act_page(cx, s, lang):
     crumbs = f'<a href="{root}">{esc(t["site_short"])}</a> › <a href="../">{esc(t["acts"])}</a> › {esc(ref)}'
     other_href = root + cx.act_path(sid, other)
     alt = {"uk": cx.act_path(sid, "uk"), "en": cx.act_path(sid, "en")}
-    page = head(cx, lang, t["title_act"].format(ref=ref), meta_desc, path, root, alt, act_ld(cx, s, lang, path), "article")
+    page = head(cx, lang, t["title_act"].format(ref=ref), meta_desc, path, root, alt, act_ld(cx, s, lang, path), "article",
+                feeds=[(t["feed_title"].format(ref=ref), root + cx.feed_path(sid, lang))])
     return path, page + frame(cx, lang, root, other_href, crumbs, "\n".join(body))
 
 
@@ -497,16 +531,18 @@ def index_page(cx, lang):
         for s in rows:
             provs = cx.provs.get(s["id"], [])
             nm = sum(len(cx.maps.get(p["id"], [])) for p in provs)
+            rv = cx.share.get(s["id"])
+            rev = f'{rv["reviewed"]}/{rv["mappings"]}' if rv else ""
             title, fb = cx.L(s, "title", lang)
             ref = cx.ref(s, lang)
             trs.append(f'<tr><th scope="row"><a href="{esc(s["id"])}/">{esc(ref)}</a>'
                        + (f'<span class="src-title"{UK if fb else ""}>{esc(title)}</span>' if title and title != ref else "")
                        + f'</th><td>{esc(cx.types.get(s["type"], {}).get(f"label_{lang}", s["type"]))}</td>'
-                       + f'<td>{esc(t["status_words"].get(s["status"], s["status"]))}</td><td class="num">{len(provs) or ""}</td><td class="num">{nm or ""}</td></tr>')
+                       + f'<td>{esc(t["status_words"].get(s["status"], s["status"]))}</td><td class="num">{len(provs) or ""}</td><td class="num">{nm or ""}</td><td class="num">{rev}</td></tr>')
         label = cx.juris.get(j, {}).get(f"label_{lang}", j)
         groups.append(f'<h2 id="x-{esc(j.lower())}">{esc(label)} ({len(rows)})</h2><div class="table-wrap"><table class="static-acts"><thead><tr>'
                       f'<th scope="col">{esc(t["col_act"])}</th><th scope="col">{esc(t["col_type"])}</th><th scope="col">{esc(t["col_status"])}</th>'
-                      f'<th scope="col" class="num">{esc(t["col_prov"])}</th><th scope="col" class="num">{esc(t["col_map"])}</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
+                      f'<th scope="col" class="num">{esc(t["col_prov"])}</th><th scope="col" class="num">{esc(t["col_map"])}</th><th scope="col" class="num" title="{esc(t["col_rev_hint"])}">{esc(t["col_rev"])}</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
     body = (f'<h1>{esc(t["acts_title"])}</h1><p class="lede">{esc(t["acts_lede"])}</p>'
             f'<p class="static-actions"><a class="btn btn-primary" href="{esc(cx.spa(root, "sources", lang))}">{esc(t["interactive"])}</a></p>'
             + "".join(groups))
@@ -584,6 +620,8 @@ Data version {cx.meta.get('version', '')} ({cx.meta.get('date', '')}): {len(cx.s
 
 **Status / статус.** {cx.n_ai} of the {cx.n_map} mappings were drafted by AI and have not been reviewed by a person: `review_status = ai_draft`, shown on the site as «ШІ (не вичитано)» (AI, not reviewed). Cite them as drafts and check against the act's official text. `imported` and `reviewed` rows come from people.
 
+**Review share and order / частка вичитаного.** [review_priority.csv]({s}data/review_priority.csv): one row per act with mappings: `mappings`, `reviewed` (checked by a person: `review_status = reviewed`, or two signed confirmations in [reviews.csv]({s}data/reviews.csv)), `checked_once`, `disputed`, and the act's place in the review order (`rank`, `score` = rows of other acts that cite it + controls it locks in an SoA + 5 × (decisions that name it + key-chain steps + acts that rest on it)). The same share is on every act page.
+
 ## Дані для аналізу / Data for analysis
 
 Use the two normalised tables below; do not parse the human workbooks in `mappings/` (there the requirement text is only on the first row of each provision).
@@ -617,7 +655,7 @@ SQL: `SELECT p.source_id, p.ref_uk, p.summary_uk, m.framework_id, m.control_id, 
 
 ## Сторінки без JavaScript / Pages without JavaScript
 
-- [Акти / Acts (uk)]({s}laws/), [Acts (en)]({s}en/laws/): every act, with its provisions and their controls.
+- [Акти / Acts (uk)]({s}laws/), [Acts (en)]({s}en/laws/): every act, with its provisions and their controls, how many of its mappings a person has checked, and its feed of changes.
 - Permanent address of a provision: `{s}laws/<source_id>/#<code>`, where `<code>` is the part of the provision id after the first ":" (e.g. `{s}laws/ua-cmu-1533-2025/#np-15`). English: `{s}en/laws/<source_id>/#<code>`. Retired codes keep an anchor with a pointer ([retired_provisions.csv]({s}data/retired_provisions.csv)).
 - The interactive site ({s}) is a JavaScript application with hash routes (`#/sources?act=<source_id>`, `#/mapping?id=<provision_id>&fw=<framework_id>&c=<control_id>`, `#/text?id=<source_id>`); fetch the files above instead of rendering it.
 
@@ -629,6 +667,7 @@ SQL: `SELECT p.source_id, p.ref_uk, p.summary_uk, m.framework_id, m.control_id, 
 - [Jurisdiction packs]({s}packs/index.json) ([zip]({s}packs/kreslenyk-packs.zip)): the exchange format, spec at https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/docs/spec/pack-v0.md
 - [CISO Assistant libraries]({s}data/ciso-assistant-libraries.zip) (YAML).
 - Atom feeds of changes: [laws, uk]({s}feeds/laws/uk/all.xml), [laws, en]({s}feeds/laws/en/all.xml), one per entity type under `feeds/laws/<lang>/<sector_id>.xml`; risk scenarios under `feeds/scenarios/<lang>/`.
+- One Atom feed per act: `{s}feeds/acts/<lang>/<source_id>.xml` (e.g. [ПКМУ № 1533, uk]({s}feeds/acts/uk/ua-cmu-1533-2025.xml)), one entry per day with what changed in that act: a new wording checked, provisions added, changed (which fields) and retired, mappings added, changed and removed, legal parameters changed (old → new), each linked to the provision's permanent anchor. Each act page names its feed in `<link rel="alternate" type="application/atom+xml">`.
 
 ## Optional
 
@@ -681,9 +720,10 @@ def apply_switch(cx):
     cfg.write_text(c2, encoding="utf-8")
 
 
-def write_all(out, meta, provisions, mappings):
-    """Writes the pages, llms.txt, sitemap.xml and robots.txt into out (_site/); returns the number of pages."""
-    cx = Ctx(out, meta, provisions, mappings)
+def write_all(out, meta, provisions, mappings, share=None):
+    """Writes the pages, llms.txt, sitemap.xml and robots.txt into out (_site/); returns the number of pages.
+    share: scripts/review_priority.act_review() (computed here when not given)."""
+    cx = Ctx(out, meta, provisions, mappings, share)
     pages = []
     for lang in ("uk", "en"):
         path, text = index_page(cx, lang)
@@ -710,7 +750,8 @@ def write_all(out, meta, provisions, mappings):
 # ---------------------------------------------------------------- check
 def check(out=OUT):
     """Every provision of data/provisions.csv and every retired code has its anchor on its act's page (both languages);
-    sitemap.xml lists every act page; the pages follow the switch. Returns a list of errors."""
+    sitemap.xml lists every act page; the pages follow the switch; every act has its Atom feed (feeds/acts/), well-formed,
+    and its page links it. Returns a list of errors."""
     errors = []
     meta = json.loads((out / "data" / "meta.json").read_text(encoding="utf-8"))
     site = meta["site_url"].rstrip("/") + "/"
@@ -760,12 +801,36 @@ def check(out=OUT):
             errors.append(f"{f.relative_to(out)}: robots meta tag {'present' if has else 'missing'} with indexing {'on' if index else 'off'}")
     if not (out / "llms.txt").exists():
         errors.append("llms.txt: missing")
+    # every act has its feed in both languages, well-formed Atom, and its page names it
+    import xml.etree.ElementTree as ET
+    atom = "{http://www.w3.org/2005/Atom}"
+    for s in sources:
+        for lang in ("uk", "en"):
+            rel = f"feeds/acts/{lang}/{s['id']}.xml"
+            f = out / rel
+            if not f.exists():
+                errors.append(f"{rel}: missing")
+                continue
+            try:
+                root = ET.parse(f).getroot()
+            except ET.ParseError as e:
+                errors.append(f"{rel}: not well-formed XML ({e})")
+                continue
+            if root.tag != atom + "feed" or root.find(atom + "id") is None or root.find(atom + "updated") is None or root.find(atom + "title") is None:
+                errors.append(f"{rel}: not an Atom feed (feed with id, title and updated)")
+            for e in root.findall(atom + "entry"):
+                if e.find(atom + "id") is None or e.find(atom + "updated") is None or e.find(atom + "title") is None:
+                    errors.append(f"{rel}: an entry without id, title or updated")
+                    break
+            page = out / ("en/" if lang == "en" else "") / "laws" / s["id"] / "index.html"
+            if page.exists() and f'feeds/acts/{lang}/{s["id"]}.xml"' not in page.read_text(encoding="utf-8"):
+                errors.append(f"{page.relative_to(out)}: does not link its feed {rel}")
     return errors
 
 
 if __name__ == "__main__":
     if "--check" in sys.argv:
         errs = check()
-        print("\n".join(errs) if errs else "static pages: every provision has its anchor, the sitemap lists every act page")
+        print("\n".join(errs) if errs else "static pages: every provision has its anchor, the sitemap lists every act page, every act has its Atom feed")
         sys.exit(1 if errs else 0)
     print(__doc__)

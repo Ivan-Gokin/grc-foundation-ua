@@ -12,6 +12,10 @@ What it adds to the files kept in the repository (nothing generated is stored in
   packs/                                   the jurisdiction packs (scripts/packs.py, docs/spec/pack-v0.md) and a zip of them
   laws/, en/laws/, llms.txt, sitemap.xml,  the site without JavaScript and for search engines and AI agents
   robots.txt                               (scripts/static_pages.py); "indexing" in data/meta.json is the switch
+  data/review_priority.csv                 how much of each act a person has checked and the order to review the
+                                           acts in (scripts/review_priority.py)
+  feeds/laws/, feeds/acts/                 Atom feeds of changes: per sector (scripts/updates.py) and per act
+                                           (scripts/act_feeds.py)
 
 ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:Work). Official ELIs
 (EU acts) are absolute; the project's ELI-pattern identifiers are written relative to the file
@@ -38,6 +42,7 @@ import openpyxl
 import yaml
 from openpyxl.styles import Alignment, Font, PatternFill
 
+import act_feeds
 import corpus
 import export_ciso_assistant
 import digest
@@ -45,6 +50,7 @@ import mapdata
 import oscal
 import packs
 import quality
+import review_priority
 import reviews
 import scenarios
 import static_pages
@@ -479,7 +485,12 @@ def main():
     write_csv(OUT / "data" / "site" / "mapping_texts.csv", ["provision_id", "framework_id", "control_id", *texts],
               [m for m in mappings if any(m.get(f) for f in texts)])
     # signed reviews (reviews/*.csv), one file for the site: each mapping's status, history and the reviewers it credits
-    write_csv(OUT / "data" / "reviews.csv", reviews.FIELDS + ["file"], reviews.read_log())
+    review_log = reviews.read_log()
+    write_csv(OUT / "data" / "reviews.csv", reviews.FIELDS + ["file"], review_log)
+    # how much of each act a person has checked (the site's review badge) and the order to review the acts in
+    share = review_priority.act_review(provisions, mappings, review_priority.review_states(mappings, review_log))
+    priority = review_priority.priority(sources, provisions, mappings, share)
+    write_csv(OUT / "data" / "review_priority.csv", review_priority.FIELDS, priority)
 
     doc = eli_document(meta, sources, types, relations)
     (OUT / "data" / "eli.jsonld").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -526,6 +537,9 @@ def main():
     up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m), pub=pub,
                                          extra_events=scenarios.scenario_events(sc, pub))
     up_files.append(pub.save(OUT))
+    # one feed per act: new wordings, provisions and mappings added, changed and removed, parameters changed
+    act_files, act_entries = act_feeds.export(OUT, meta["site_url"], sources, provisions, frameworks, up_events, pub.today,
+                                              warn=lambda m: print("warning:", m))
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
         z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
     # jurisdiction packs in the exchange format (docs/spec/pack-v0.md), checked to rebuild the working tables exactly
@@ -545,12 +559,12 @@ def main():
             z.write(OUT / "oscal" / f, f)
     # the site without JavaScript: a page per act with an anchor per provision, llms.txt, sitemap.xml, robots.txt, and the
     # indexing switch ("indexing" in data/meta.json) applied to every page (scripts/static_pages.py)
-    n_pages = static_pages.write_all(OUT, meta, provisions, mappings)
+    n_pages = static_pages.write_all(OUT, meta, provisions, mappings, share=share)
     st_err = static_pages.check(OUT)
     if st_err:
         raise SystemExit("the static pages are incomplete (scripts/static_pages.py):\n" + "\n".join(st_err[:20]))
     print(f"static pages: {n_pages} ({static_pages.switch_of(meta)}), every provision anchored, sitemap complete")
-    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates")
+    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates, {len(act_files)} act feeds ({act_entries} entries)")
 
 
 if __name__ == "__main__":

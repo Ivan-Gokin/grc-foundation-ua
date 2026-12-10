@@ -1831,8 +1831,10 @@
   }
   // ids of Methodology headings that other views link to
   const METHOD_ANCHORS = {
-    uk: { chains: "ланцюги-актів-і-дедублікація", mapping: "як-зіставляються-вимоги-із-заходами", grc: "імпорт-у-grc-системи" },
-    en: { chains: "chains-of-acts-and-deduplication", mapping: "how-requirements-are-mapped-to-controls", grc: "import-into-grc-systems" },
+    uk: { chains: "ланцюги-актів-і-дедублікація", mapping: "як-зіставляються-вимоги-із-заходами", grc: "імпорт-у-grc-системи",
+      review: "частка-вичитаного-і-порядок-вичитки" },
+    en: { chains: "chains-of-acts-and-deduplication", mapping: "how-requirements-are-mapped-to-controls", grc: "import-into-grc-systems",
+      review: "review-share-and-review-order" },
   };
   const methodAnchor = (k) => (METHOD_ANCHORS[S.lang] || METHOD_ANCHORS.uk)[k];
   function relLegend() {
@@ -2270,6 +2272,7 @@
   const REVIEW_HEAD = ["provision_id", "framework", "control", "verdict", "proposed_control", "comment", "reviewer", "credit", "data_version", "outcome", "note"];
   function indexReviews(rows) {
     D.reviews = rows;
+    actReviewIdx = null;
     D.revByLink = {};
     D.mapByKey = {};
     D.mappings.forEach((m) => { D.mapByKey[mKey(m)] = m; });
@@ -2299,6 +2302,31 @@
   const isReviewed = (m) => reviewInfo(m).state === "reviewed";
   const isChecked = (m) => ["reviewed", "checked"].includes(reviewInfo(m).state);
   const statusBadge = (m) => { const st = reviewInfo(m).state; return st ? ` <span class="badge rs-${st}">${esc(t("rs_" + st))}</span>` : ""; };
+  // How much of an act a person has checked, by the same rule as the badge (scripts/review_priority.py counts the same
+  // for the pages without JavaScript and data/review_priority.csv): { n: mappings, done: reviewed, once, disputed }
+  let actReviewIdx = null;
+  function actReview(sid) {
+    if (!actReviewIdx) {
+      actReviewIdx = {};
+      D.mappings.forEach((m) => {
+        const p = D.provById[m.provision_id];
+        if (!p) return;
+        const a = (actReviewIdx[p.source_id] = actReviewIdx[p.source_id] || { n: 0, done: 0, once: 0, disputed: 0 });
+        const st = reviewInfo(m).state;
+        a.n++;
+        if (st === "reviewed") a.done++; else if (st === "checked") a.once++; else if (st === "disputed") a.disputed++;
+      });
+    }
+    return actReviewIdx[sid] || { n: 0, done: 0, once: 0, disputed: 0 };
+  }
+  // «вичитано 3 з 84 зіставлень» (and how many more are checked once or disputed)
+  function actReviewLine(sid) {
+    const a = actReview(sid);
+    if (!a.n) return "";
+    return fmt(t("actReviewed"), a.done, a.n) + (a.once ? fmt(t("actCheckedOnce"), a.once) : "") + (a.disputed ? fmt(t("actDisputed"), a.disputed) : "");
+  }
+  // the act's own Atom feed (scripts/act_feeds.py): what changed in its provisions and mappings, one entry a day
+  const actFeedUrl = (sid) => `${siteBase()}feeds/acts/${S.lang === "en" ? "en" : "uk"}/${encodeURIComponent(sid)}.xml`;
   const mappingHref = (m) => `#/mapping?lang=${S.lang}&id=${encodeURIComponent(m.provision_id)}&fw=${encodeURIComponent(m.framework_id)}&c=${encodeURIComponent(m.control_id || NONE_CTL)}`;
   const actHref = (src) => `#/sources?lang=${S.lang}&act=${encodeURIComponent(src.id)}`;
   // The permanent address of a provision: its act's page without JavaScript (laws/<act>/, built by scripts/static_pages.py)
@@ -3999,6 +4027,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       <h2>${esc(t("subOtherH"))}</h2>
       <details class="sub-all"><summary>${esc(t("subAllFeeds"))}</summary><div class="sub-all-cols">
         <div><h3>${esc(t("subStream_laws"))}</h3><ul>${others("laws")}</ul></div><div><h3>${esc(t("subStream_scenarios"))}</h3><ul>${others("scenarios")}</ul></div></div></details>
+      <p class="hint">${esc(t("subActFeeds"))} <a href="#/sources?lang=${S.lang}">${esc(t("navSources"))} →</a></p>
       ${repo ? `<p>${esc(t("scSubGh"))} <a href="${esc(repo)}/pulls" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p>` : ""}</article>`;
     app.querySelectorAll("input[data-sub]").forEach((c) => { c.onchange = () => { SUB[c.dataset.sub] = c.checked; saveSUB(); renderSubscribeNow(); }; });
     const opml = app.querySelector("#sub-opml");
@@ -4397,13 +4426,15 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
         corpusLine(s),
         comment, s.eli ? `<p>${eliLine(s)}</p>` : "",
         `<p><a href="${esc(staticActUrl(s.id))}">${esc(t("staticAct"))}</a></p>`,
+        `<p><a href="${esc(actFeedUrl(s.id))}" type="application/atom+xml">${esc(t("actFeed"))}</a> <span class="muted small">${esc(t("actFeedHint"))}</span></p>`,
       ].join("");
       return `<tr id="src-${esc(s.id)}">
         <th scope="row" class="src"><span class="src-type">${esc(typeLabel(s.type))}</span>
           <span class="src-ref">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(sourceRef(s))}</a>` : esc(sourceRef(s))}</span>
           ${title !== sourceRef(s) ? `<span class="src-title"${isFallback(s, "title") ? ' lang="uk"' : ""}>${esc(title)}</span>` : ""}</th>
         <td data-label="${esc(t("srcColStatus"))}">${sourceBadges(s)}${n ? `<p class="muted small">${esc(fmt(t("provisionsCount"), n))}</p>
-          <p class="small src-review"><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}</p>` : ""}</td>
+          ${actReview(s.id).n ? `<p class="small src-share">${esc(actReviewLine(s.id))}</p>` : ""}
+          <p class="small src-review"><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}<br><a href="${esc(actFeedUrl(s.id))}" type="application/atom+xml">${esc(t("actFeedShort"))}</a></p>` : ""}</td>
         <td data-label="${esc(t("srcColDesc"))}"><p${isFallback(s, "description") ? ' lang="uk"' : ""}>${esc(L(s, "description"))}</p>
           ${sectors ? `<p class="tags">${sectors}</p>` : ""}
           ${more ? `<details class="more"><summary>${esc(t("provMore"))}</summary>${more}</details>` : ""}</td>
@@ -4787,12 +4818,35 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       return `<tr><td>${name}</td><td>${esc(L(r, "contribution"))}</td></tr>`;
     }).join("")}</tbody></table>`;
   }
+  // Where reviewers should start (issue #97): the acts whose errors spread furthest (data/review_priority.csv, built by
+  // scripts/review_priority.py; the formula is on the methodology page), with how much of each a person has checked
+  async function priorityHtml(n = 10) {
+    let rows;
+    try { rows = await loadCsv("review_priority.csv"); } catch (e) { return ""; }
+    const top = rows.filter((r) => D.sourceById[r.source_id] && actReview(r.source_id).done < actReview(r.source_id).n).slice(0, n);
+    if (!top.length) return "";
+    const items = top.map((r) => {
+      const s = D.sourceById[r.source_id], a = actReview(s.id);
+      const why = [["prioRows", r.cited_rows], ["prioDecisions", r.cited_decisions], ["prioChains", r.chain_steps], ["prioActs", r.relations_in],
+        ["prioLocks", r.locked_controls]].filter(([, v]) => +v).map(([k, v]) => fmt(t(k), v)).join(" · ");
+      return `<li class="prio-item"><p class="prio-head"><a href="${esc(actHref(s))}">${esc(sourceRef(s))}</a> <span class="muted small">${esc(shortTitle(sourceTitle(s) || "", 80))}</span></p>
+        ${meterHtml(t("prioShare"), a.done, a.n, "teal")}
+        <p class="small muted">${esc(why)}</p>
+        <p class="small prio-links"><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a> · <a href="${esc(staticActUrl(s.id))}">${esc(t("prioPage"))}</a> · <a href="${esc(actFeedUrl(s.id))}" type="application/atom+xml">${esc(t("actFeedShort"))}</a></p></li>`;
+    }).join("");
+    return `<h3 class="area-title" id="review-order">${esc(t("prioTitle"))}</h3>
+      <p>${esc(t("prioLead"))} <a href="#/method#${methodAnchor("review")}">${esc(t("prioHow"))}</a></p>
+      <ol class="prio-list">${items}</ol>
+      <p class="small"><a href="data/review_priority.csv" download>${esc(t("prioAll"))}</a></p>`;
+  }
   // How to contribute: where help is needed (the review meter), the ways to help, contacts
   async function renderContribute() {
     const el = docLayout(t("tocTitle"));
     if (!(await mdInto(el, "contribute"))) return;
     const box = el.querySelector("#contrib-review");
     if (box) box.outerHTML = homeReview() + reviewByArea();
+    const prio = el.querySelector("#contrib-priority");
+    if (prio) prio.outerHTML = await priorityHtml();
     const thanks = el.querySelector("#contrib-thanks");
     if (thanks) thanks.outerHTML = await thanksHtml();
     el.querySelectorAll(".help-list a[data-ic]").forEach((a) => { if (HELP_IC[a.dataset.ic]) a.insertAdjacentHTML("afterbegin", `<i class="hl-ic">${svgIcon(HELP_IC[a.dataset.ic])}</i>`); });

@@ -1530,7 +1530,7 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 .badge.sc-ai { border: 1px dashed var(--partial); color: var(--partial); background: transparent; }
 .sc-wip { border: 1px dashed var(--warn); background: var(--warn-tint); color: var(--ink); padding: 10px 14px; margin: 0 0 16px; }
 
-.sc-formula { font-family: var(--mono, ui-monospace, monospace); font-size: var(--fs-ui); background: var(--surface); border-left: 3px solid var(--accent); padding: 8px 12px; }
+.sc-formula, .formula { font-family: var(--mono, ui-monospace, monospace); font-size: var(--fs-ui); background: var(--surface); border-left: 3px solid var(--accent); padding: 8px 12px; }
 .sc-filters { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; margin: 16px 0 8px; }
 .sc-filters .field { display: flex; flex-direction: column; gap: 4px; }
 .sc-filters select, .sc-filters input { font: inherit; padding: 6px 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); max-width: 100%; }
@@ -2028,3 +2028,10 @@ details.key-chain > .band-sys { margin: 0 20px 16px; }
 .noscript { padding: 24px; }
 /* code blocks in the Markdown pages (the join example in Methodology) scroll inside the page on a narrow screen */
 .page pre, .prose pre { max-width: 100%; overflow-x: auto; padding: 10px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); font-size: var(--fs-sm); }
+/* «Як долучитися»: where to start reviewing (data/review_priority.csv) */
+.prio-list { margin: 8px 0 12px; padding-left: 1.4em; }
+.prio-item { margin: 0 0 14px; }
+.prio-item p { margin: 2px 0; }
+.prio-head .muted { display: block; }
+.prio-item .dmeter { margin: 4px 0 2px; }
+.src-share { margin: 4px 0 0; }
