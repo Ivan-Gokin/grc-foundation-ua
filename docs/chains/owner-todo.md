@@ -1,6 +1,6 @@
 # What the project needs from the owner / Що потрібно від автора
 
-Kept up to date by the AI coordinator. Last update: 2026-11-18 (review round r4 done; its full owner list is in [owner-questions-r4.md](owner-questions-r4.md)). Tick items off or delete them when done.
+Kept up to date by the AI coordinator. Last update: 2026-12-10 (hostile review 2026-12-09 done; its owner list is in [owner-questions-2026-12-09.md](owner-questions-2026-12-09.md); the review round r4 list is in [owner-questions-r4.md](owner-questions-r4.md)). Tick items off or delete them when done.
 
 ## 1. Texts for the library
 
@@ -85,6 +85,7 @@ Base profile for NATO information (chain 31):
 
 ## 3. Decisions to confirm or reject
 
+- [ ] Hostile review 2026-12-09 (rounds 1–5): 55 items. They cover scope, Law 80/94 and assessors, incident response, NBU and EU acts, missing rows, and three proposed decisions (D1799-PD4, D-836-CH2, D-836-P20). They also list fixes outside the review, stale act-level fields and missing texts. See [owner-questions-2026-12-09.md](owner-questions-2026-12-09.md).
 - [ ] Review round r4 (2026-11-18): about 40 questions on scope, banks, personal data, critical infrastructure and binding status — see [owner-questions-r4.md](owner-questions-r4.md).
 
 `data/decisions.csv`, status `proposed` (the site shows them as proposed until confirmed). Run `python3 scripts/validate.py` for the current list.
