@@ -191,7 +191,8 @@ def render(rows):
     def refs(acts):
         if len(acts) > 1 and set(acts) <= PROFILE_IDS:
             return "Накази Держспецзв’язку № " + ", ".join(a.split("-")[2] for a in sorted(acts)) + " (профілі)"
-        return ", ".join(ref(a) for a in sorted(acts, key=lambda a: [int(x) if x.isdigit() else x for x in a.split("-")]))
+        # natural order of the ids; a number and a word never compare («eu-reg-del-2025-301» against «eu-reg-2024-2847»)
+        return ", ".join(ref(a) for a in sorted(acts, key=lambda a: [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in a.split("-")]))
     notes = (yaml.safe_load(NOTES.read_text(encoding="utf-8")) or {}).get("pairs", []) if NOTES.exists() else []
     prof = profile_rows(rows)
     conf = conflicts(rows)
@@ -285,7 +286,9 @@ def render(rows):
         L += [f"Без пояснення: {open_n} пар (позначені «не розібрано»); їх варто розібрати людині.", ""]
     L += ["## Як оновити", "",
           "```", "python3 tools/parameters/extract.py      # data/parameters.csv із «Параметра за законом»",
-          "python3 tools/parameters/compare.py      # цей файл", "python3 scripts/validate.py              # перевірка", "```", ""]
+          "python3 tools/parameters/compare.py      # цей файл", "python3 scripts/validate.py              # перевірка", "```", "",
+          "CI (`.github/workflows/site.yml`) запускає обидва скрипти з `--check`: якщо `data/parameters.csv` чи цей файл "
+          "застаріли, перевірка не проходить.", ""]
     return "\n".join(L)
 
 

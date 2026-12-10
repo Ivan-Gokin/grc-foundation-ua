@@ -33,6 +33,12 @@ jobs:
       - run: pip install openpyxl==3.1.5 pyyaml==6.0.2
       - name: Check data (CSV and mapping workbooks)
         run: python3 scripts/validate.py --stats
+      # data/parameters.csv is read out of «Параметр за законом» and docs/parameters-conflicts.md is written from it
+      # (issue #101): a mapping or override edit without a rerun of the two scripts leaves them stale
+      - name: Check the legal parameters and their comparison are up to date
+        run: |
+          python3 tools/parameters/extract.py --check
+          python3 tools/parameters/compare.py --check
       # Signed reviews: a new file in reviews/ must be signed by the pull request author in every row,
       # and only the maintainer edits files already there (to fill in «outcome»).
       - name: Check signed reviews (reviews/*.csv)

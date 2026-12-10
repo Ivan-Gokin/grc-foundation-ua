@@ -27,7 +27,8 @@ scope:
     - ua-cmu-1471-2025
     - ua-ssscip-410-2026
     - ua-ssscip-425-2026        # read: no numeric deadline («строку наказ не встановлює»)
-    - eu-reg-2022-2554:a19      # read: the deadlines are in the RTS under Art. 20, not in the corpus
+    - eu-reg-2022-2554:a19      # read: it restates the RTS deadlines below; those readings are dropped (see «drop»)
+    - eu-reg-del-2025-301:a5    # DORA RTS on incident reporting, Art. 5: the time limits of the Art. 19 reports
     - eu-dir-2022-2555:a23
     - eu-dir-2022-2555:a23-2    # read: «без зайвої затримки» only
     - eu-reg-2024-2847:a14
@@ -106,6 +107,8 @@ measures:
 drop:
   # Order 843 PS-4 row restates the 72 hours of AC-2(3) (action 2, bp-2) as a reading (REV-C23); bp-2 carries the value
   - {provision: "ua-ssscip-843-2025:bp-102", fragment: "з урахуванням AC-2(3)"}
+  # DORA Art. 19 restates the time limits of RTS 2025/301 Art. 5 for the reader; the rows come from the RTS (eu-reg-del-2025-301:a5)
+  - {provision: "eu-reg-2022-2554:a19"}
 
 fix:
   # ---- profiles
@@ -241,6 +244,21 @@ fix:
   - provision: "eu-reg-2024-2847:a14"
     fragment: "остаточний звіт — протягом місяця"
     set: {subject: остаточний звіт про інцидент, condition_uk: "серйозний інцидент: після повідомлення про інцидент (ст. 14 ч. 4 c)"}
+
+  # ---- DORA RTS 2025/301 Art. 5 (financial entities under DORA; lex specialis to NIS2 Art. 23 for them: DORA Art. 1(2), NIS2 Art. 4).
+  # The initial notification runs on two clocks at once: 4 hours from classification as major, and at most 24 hours from awareness.
+  - provision: "eu-reg-del-2025-301:a5"
+    value: 4
+    set: {subject: перше повідомлення про інцидент, condition_uk: "первинне повідомлення компетентному органу, від класифікації ІКТ-інциденту як великого, якнайшвидше; так само, якщо класифіковано пізніше 24 год (ст. 5 ч. 1 a), ч. 2); у вихідний чи святковий день — до полудня наступного робочого дня, з винятками (ст. 5 ч. 4–6)"}
+  - provision: "eu-reg-del-2025-301:a5"
+    value: 24
+    set: {subject: перше повідомлення про інцидент, condition_uk: "первинне повідомлення компетентному органу, відколи фінустанові стало відомо про ІКТ-інцидент, якщо його класифіковано як великий у цей строк (ст. 5 ч. 1 a)); у вихідний чи святковий день — до полудня наступного робочого дня, з винятками (ст. 5 ч. 4–6)"}
+  - provision: "eu-reg-del-2025-301:a5"
+    value: 72
+    set: {subject: проміжне повідомлення про інцидент, condition_uk: "проміжний звіт компетентному органу, від подання первинного повідомлення, навіть без змін; оновлений — без невиправданої затримки (ст. 5 ч. 1 b)); у вихідний чи святковий день — до полудня наступного робочого дня, з винятками (ст. 5 ч. 4–6)"}
+  - provision: "eu-reg-del-2025-301:a5"
+    unit: month
+    set: {subject: остаточний звіт про інцидент, condition_uk: "остаточний звіт компетентному органу, після проміжного звіту або останнього оновленого проміжного (ст. 5 ч. 1 c)); у вихідний чи святковий день — до полудня наступного робочого дня (ст. 5 ч. 4)"}
 
   # ---- NBU 178/2022 (banks' cyber protection), п. 19-2 розділу II
   - provision: "ua-nbu-178-2022:el-0*"

@@ -587,6 +587,8 @@ eu-reg-2022-2554,eu-fin-ict,,Art. 28–30: EU financial entities must put DORA's
 eu-reg-del-2024-1774,eu-established,finance,Art. 1: ICT risk management of financial entities established in the EU (review 2026-12-08),no,,,
 eu-reg-del-2024-1774,eu-established,ict-suppliers,Art. 1: ICT risk management of financial entities established in the EU (review 2026-12-08),no,,,
 eu-reg-del-2024-1774,eu-fin-ict,,ICT risk management requirements that EU financial entities pass on to ICT providers through contracts (review 2026-12-08),no,,,
+eu-reg-del-2025-301,eu-established,finance,"DORA Art. 19, 20: incident reporting of financial entities established in the EU; an ICT provider reports for them only under an outsourcing contract (Art. 19(5)), so the act is not listed for eu-fin-ict (review 2026-12-10)",no,,,
+eu-reg-impl-2025-302,eu-established,finance,"DORA Art. 19, 20: incident reporting of financial entities established in the EU; an ICT provider reports for them only under an outsourcing contract (Art. 19(5)), so the act is not listed for eu-fin-ict (review 2026-12-10)",no,,,
 eu-reg-2024-2847,eu-products,vendors,"Art. 2(1), 13: products with digital elements made available on the EU market, whoever the manufacturer is; without an EU establishment the importer takes on duties and the manufacturer may appoint an authorised representative",yes,,,
 eu-reg-del-2022-30,eu-products,vendors,"Radio equipment placed on the EU market under Directive 2014/53/EU, wherever the manufacturer is established (review 2026-12-08)",no,,,
 eu-dir-2024-2853,eu-products,vendors,"Art. 8: liability of manufacturers of products placed on the EU market; if the manufacturer is outside the EU, the importer and authorised representative are liable too (review 2026-12-08)",no,,,
