@@ -7,6 +7,8 @@ What goes in (corpus/README.md has the rules):
   - not standards (DSTU, ISO, ETSI): they are sold, even when a copy is found online;
   - not NATO or other foreign documents until their reuse terms are checked: the ledger records where the
     copy came from (`text=metadata`), the text stays out;
+  - not the SSSCIP standards (СТД, type ssscip_std): free on csi.cip.gov.ua, but the state owns them through
+    ДНДІ ТКЗІ (CMU Resolution No. 1424, Procedure item 4), so they are ledger-only like NATO documents;
   - never restricted documents (ДСК, ВСТ, classified).
 
 corpus/index.csv is the ledger: one row per copy we obtained (a document may have several files: the order
@@ -53,14 +55,15 @@ GROUP = {"law": "ua/law", "presidential_decree": "ua/president", "cmu_resolution
          "nbu_resolution": "ua/nbu", "ssscip_order": "ua/ssscip", "nd_tzi": "ua/ndtzi", "sbu_order": "ua/other",
          "moj_order": "ua/other", "other_order": "ua/other", "ombudsman_order": "ua/other", "nccc_decision": "ua/other",
          "guidance": "ua/other", "ua_bill": "ua/bills", "international_agreement": "intl",
-         "nato_policy": "nato", "eu_act": "eu", "eu_proposal": "eu"}
+         "nato_policy": "nato", "eu_act": "eu", "eu_proposal": "eu", "ssscip_std": "ua/std"}
 NO_TEXT_TYPES = {"dstu": "стандарт: тексти стандартів продаються, не публікуємо", "vst": "відомчий стандарт з обмеженим доступом"}
 METADATA_ONLY_TYPES = {"nato_policy": "умови повторного поширення документів НАТО не перевірено",
+                       "ssscip_std": "стандарт Держспецзв'язку (СТД): права на текст належать державі в особі ДНДІ ТКЗІ — лише облік, текст не публікуємо",
                        "ua_bill": "законопроєкт: ще не акт органу влади, текст не публікуємо; документи — на картці законопроєкту"}
 TEXT_VALUES = {"published", "metadata"}
 SHEET = {"ua/law": "Закони", "ua/president": "Укази Президента", "ua/cmu": "КМУ", "ua/nbu": "НБУ", "ua/ssscip": "Держспецзв'язку",
          "ua/ndtzi": "НД ТЗІ", "ua/other": "Інші органи", "ua/bills": "Законопроєкти", "intl": "Міжнародні договори",
-         "nato": "НАТО", "eu": "ЄС", "other": "Інше"}
+         "nato": "НАТО", "eu": "ЄС", "ua/std": "Стандарти", "other": "Інше"}
 
 
 def read_index():

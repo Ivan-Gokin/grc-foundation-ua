@@ -96,6 +96,7 @@ IDs are permanent. Once published, an ID is never renamed or reused, because peo
 | SSSCIP order | `ua-ssscip-<number>-<year>` | `ua-ssscip-75-2026` |
 | NBU resolution | `ua-nbu-<number>-<year>` | `ua-nbu-95-2017` |
 | ND TZI / DSTU / VST | `ua-ndtzi-<code>`, `ua-dstu-<code>`, `ua-vst-<code>` | `ua-ndtzi-3.7-003-05` |
+| SSSCIP standard (СТД, type `ssscip_std`) | `ua-std-<designation without СТД, lowercase, В → v>` | `ua-std-04-002-2026-v` |
 | NATO document | `nato-<code, lowercase, dashes>` | `nato-ac-35-d-2002-rev5` |
 | Draft law | `ua-bill-<number>` | `ua-bill-8153` |
 | International agreement | `intl-<organisation>-<treaty code>` | `intl-coe-ets-185` |
@@ -118,6 +119,7 @@ Besides the `id`, every source has a `register_no`: the number readers see on th
 | `ua/ssscip/order`, `ua/sbu/order`, `ua/moj/order`, `ua/<agency>/order` | orders |
 | `ua/nccc/decision`, `ua/ssscip/guidance` | NCCC decisions, SSSCIP guidance |
 | `ua/ssscip/nd-tzi`, `ua/dstu/standard`, `ua/mod/vst` | ND TZI, national and military standards |
+| `ua/ssscip/std` | SSSCIP standards (СТД), adopted by ДНДІ ТКЗІ under CMU Resolution No. 1424 |
 | `int/<parties or organisation>/...` | international agreements, e.g. `int/coe/ets/185` |
 | `nato/doc/<code>` | NATO documents |
 | `eu/com/proposal/<year>/<number>` | EU proposals (they have no official ELI) |
@@ -300,7 +302,7 @@ Ukrainian is the primary language of the data. English titles, descriptions and 
 - NIST publications are US government works in the public domain.
 - **ISO text is copyrighted.** Only control identifiers and the project's own short labels are published. Never paste ISO wording into the data.
 - NATO documents: list only what is publicly available. Restricted documents are listed by reference only.
-- The text corpus (`corpus/`) holds only texts that are public and may be republished: Ukrainian official documents yes; NATO documents ledger-only (no reuse terms found); standards (DSTU, ISO, VST) and restricted documents never. `scripts/corpus.py check` enforces it in CI; rules in `corpus/README.md`.
+- The text corpus (`corpus/`) holds only texts that are public and may be republished: Ukrainian official documents yes; NATO documents and SSSCIP standards (СТД: the state owns them through ДНДІ ТКЗІ) ledger-only; standards (DSTU, ISO, VST) and restricted documents never. `scripts/corpus.py check` enforces it in CI; rules in `corpus/README.md`.
 
 ## 5. How the site works
 
