@@ -2,6 +2,16 @@
 
 ## Data (unreleased)
 
+## Site (unreleased)
+
+## Model and formats (unreleased)
+
+## Release data-2026.12.10 (2026-12-10)
+
+- 107 of 208 acts in force with requirements are mapped to controls (73 in data-2026.12.03; the count now includes acts whose text is restricted, such as NATO policies): 2,369 provisions, 8,894 mappings, 348 register entries. All mappings are AI drafts; no person has reviewed them yet. The sections below list what changed since data-2026.12.03.
+
+### Data
+
 - **DORA incident-reporting deadlines as data: RTS 2025/301 and ITS 2025/302 (completes #101).** DORA Art. 19 leaves the time limits to an RTS that was not in the corpus, so `data/parameters.csv` had no DORA rows.
   - **Register:** Commission Delegated Regulation (EU) 2025/301 (RTS on the content and time limits of the initial notification and the intermediate and final reports on major ICT-related incidents, and the content of the voluntary notification of significant cyber threats) and Commission Implementing Regulation (EU) 2025/302 (ITS on the templates and procedures), both `based_on` DORA, with approximation notes that point to DORA. They apply to financial entities established in the EU (`eu-established` + `finance`), said once in `applicability.csv`. An ICT provider reports for such an entity only under an outsourcing contract (DORA Art. 19(5)), so `eu-fin-ict` does not list the two acts and the golden SoA is unchanged.
   - **Corpus:** `corpus/eu/eu-reg-del-2025-301.md` (the whole OJ text) and `corpus/eu/eu-reg-impl-2025-302.md` (the title and Arts. 1–9; no recitals and no Annexes I–IV). EUR-Lex does not serve its pages to the build environment. Both texts were therefore put together from verbatim quotes of the OJ text, read with a web reader: 2025/301 from the OJ PDF hosted by the Bulgarian Financial Supervision Commission, 2025/302 from the EUR-Lex OJ page. The ledger says so, and its sha256 is of the assembled text, not of the original. Compare with EUR-Lex when possible.
@@ -184,7 +194,7 @@
 - **19 new owner questions** (`data/owner_questions.csv`, ids `B11-…`): register conditions for NBU 123, NBU 80 and NBU 58 and CMU 263, scope (users of register data, a report on eliminated violations), readings of the law (critical technological information under Law 80/94, Law 1907-IX versus Law 80/94 on cloud providers in wartime), three proposed rules for `data/decisions.csv`, and acts to add to the library.
 - **New relation `replaces` (`dct:replaces`)** for an act that took over the role of one that was never formally repealed: Orders 409 and 419 replace the 2024 base profile 317, Order 810 replaces 354, Order 811 replaces ER-09, Order 285 replaces 702. The validator warns when a replaced act still sets requirements and stops a chain step on a replaced act unless its successor is in the chain.
 
-## Site (unreleased)
+### Site
 
 - **Launch UX: one act count, a register chart, a lighter start page.**
   - **One count of acts.** An act «with requirements» is in the core register, in force and sets requirements, restricted text included (NATO policies, ДСК and ВСТ standards count as requirements not yet mapped). One helper (`reqActs` in `app.js`) feeds the menu, the start page, the chart and the roadmap; `scripts/quality.py` and «Стан даних» use the same denominator for acts mapped and acts reviewed by AI to no major comment. Today: 107 of 208 acts with requirements mapped; 310 acts in the Ukrainian register, 348 with the 38 EU acts for reference. The labels now say what they count («чинних актів з вимогами», «у реєстрі разом з довідковими»), and the register tabs carry the same in a tooltip.
@@ -301,7 +311,7 @@
 - **Data status** (About → «Стан даних», linked from the start page's status card; `scripts/quality.py`): how complete, checked and current the data is, computed from the repository with no visitor data. The beta target: acts mapped by AI and reviewed by AI until the last round finds no major comment for the AI to fix; НД ТЗІ, NATO policies and DSTU are optional for the beta (owner, 2026-12-03), so the target counts 64 of 100 acts (all acts: 67 of 159; 10 more await a confirmation round; `data/ai_reviews.csv` records each act's last round). Acts mapped to controls (73 of 159), acts with their text in the project, mapped acts that went through an AI hostile review (`data/ai_reviews.csv`: all 77), mappings checked by a person (none yet), rows resting on an interpretation, acts mapped against the current edition, owner questions settled, and complete risk scenarios. `data/quality_history.csv` keeps one row per release (`quality.py --record` when cutting one); the site shows the previous release beside each figure.
 - **Risk scenarios: what a scenario is and when it is complete** (`scenarios/README.md`): events from threat intelligence, deduplicated and stripped of organisation details, from which the ISO/IEC 27001 and SP 800-53 requirements follow; complete when the actor (or the lack of attribution), the victimology, the attack vector, the goal and the derived controls are known. Every source counts; CERT-UA's reports of 2026 are the baseline. All 13 scenarios meet the rule; 4 come from 2026 reports.
 
-## Model and formats (unreleased)
+### Model and formats
 
 The first steps of the multi-jurisdiction plan (audit «КРЕСЛЕНИК для багатьох юрисдикцій», 2026-12-03): the ones that only add and do not change what readers get. Every SoA of the six control profiles stays exactly as it was (`node scripts/test_soa.js`).
 
