@@ -4,6 +4,8 @@
 
 ## Site (unreleased)
 
+- Phone menu: «Довідник» and «Про проєкт» list the names only, without the one-line descriptions, so the whole menu fits on the screen; wide screens keep the descriptions.
+
 ## Model and formats (unreleased)
 
 ## Release data-2026.12.10 (2026-12-10)

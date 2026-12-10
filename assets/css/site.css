@@ -1857,6 +1857,8 @@ b, strong { font-weight: 600; }
 .nav-menu .menu .menu-rich a { display: flex; flex-direction: column; gap: 1px; padding: 7px 14px; text-transform: none; letter-spacing: 0; font-family: var(--sans); white-space: normal; }
 .menu-rich a b { font-weight: 600; font-size: var(--fs-ui); }
 .menu-rich a span { font-size: var(--fs-sm); color: var(--muted); }
+/* in the folded phone menu only the names: the descriptions made «Довідник» fill the screen and pushed the other items off it */
+@media (max-width: 900px) { .menu-rich a span { display: none; } .nav-menu .menu .menu-rich a { padding-top: 9px; padding-bottom: 9px; } }
 .menu-wide .menu-group { margin: 8px 14px 2px; }
 .menu-wide .menu-group + .menu-rich { margin-bottom: 6px; }
 .menu-wide .menu-rich + .menu-group { border-top: 1px solid var(--rule); padding-top: 10px; margin-top: 4px; }
