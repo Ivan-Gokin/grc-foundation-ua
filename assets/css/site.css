@@ -903,7 +903,8 @@ a.card:hover { --ne: var(--accent); }
 .prov-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-ui); white-space: nowrap; }
 .prov-text { margin: 6px 0 4px 134px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--rule); max-width: 90ch; }
 .prov-orig { display: block; margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); }
-.prov-note, .prov-more { margin: 4px 0 0 134px; max-width: 90ch; }
+.prov-note, .prov-more, .prov-addr { margin: 4px 0 0 134px; max-width: 90ch; }
+.prov-addr { font-size: var(--fs-ui); }
 .prov-more > summary { cursor: pointer; color: var(--muted); font-size: var(--fs-sm); width: max-content; }
 .prov-more p { margin: 4px 0 0; font-size: var(--fs-ui); }
 .prov-ctls { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -932,12 +933,12 @@ a.card:hover { --ne: var(--accent); }
   .ctl-body { padding: 2px 12px 14px 16px; }
   .prov-line { grid-template-columns: minmax(0, 1fr); }
   .prov-links { white-space: normal; }
-  .prov-text, .prov-note, .prov-more { margin-left: 0; }
+  .prov-text, .prov-note, .prov-more, .prov-addr { margin-left: 0; }
   
 }
 .profile-drawer[hidden] { display: none; }
 .prov-line-act { grid-template-columns: minmax(0, 1fr) auto; }
-.act-body .prov-text { margin-left: 0; }
+.act-body .prov-text, .act-body .prov-addr { margin-left: 0; }
 
 /* ============================================================ home: who-you-are in the hero, three stages, help and changes */
 .home { max-width: 1200px; }

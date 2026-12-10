@@ -850,7 +850,7 @@
   // 1 the questionnaire, 2 the profile it gives, 3 who sets the rules, 4 the framework, 5 the acts, 6 the SoA.
   // Mandatory acts and the controls they require cannot be removed; recommended ones can be accepted and the reader
   // can add their own. Choices live only for this visit (nothing is stored) and end up in the download.
-  // The four questions of step 1 come from data/questionnaire.csv: each answer, the sectors it gives, whether it is
+  // The questions of step 1 come from data/questionnaire.csv: each answer, the sectors it gives, whether it is
   // ticked before the reader answers and whether it clears the others. Only the questions' own wording is in the i18n files.
   let QUIZ = {};
   let QUIZ_EXCLUSIVE = {};
@@ -1082,7 +1082,7 @@
   }
   const answerHead = (key) => `<h2 class="craft-answer-label">${esc(t(key))}</h2>`;
 
-  // 1. Four questions
+  // 1. The questions
   function craftAbout(box) {
     quizFromSectors();
     const opt = (q, [id]) => {
@@ -1852,6 +1852,9 @@
     const neg = x.startsWith("!"), id = neg ? x.slice(1) : x;
     return (neg ? t("notWord") + " " : "") + (L(D.sectorById[id], "label") || id);
   }).join(" " + t("andWord") + " ")).join("; ");
+  // the addressee under a provision's text: «Стосується лише» in words, when the provision is narrower than its act
+  // (roles in the response system, #100, among them); a provision without it binds every addressee of the act
+  const addrLine = (p, cls = "prov-addr") => (p && p.applies_to ? `<p class="${cls}"><b>${esc(t("appliesOnly"))}:</b> ${esc(appliesText(p.applies_to))}</p>` : "");
   // A list names an act by kind and number («НБУ 95/2017», «Закон 2297-VI»); the full name and date are in the
   // tooltip and on the act's own card. Kinds without a number (standards, EU acts, agreements) keep their short name.
   const SHORT_KIND = { law: "kLaw", presidential_decree: "kDecree", cmu_resolution: "kCmu", cmu_order: "kCmu", nbu_resolution: "kNbu",
@@ -2194,7 +2197,6 @@
     const orig = isFallback(p, "summary");
     const more = [
       L(m, "parameter") ? `<p><b>${esc(t("colParam"))}:</b> <span${isFallback(m, "parameter") ? ' lang="uk"' : ""}>${esc(L(m, "parameter"))}</span></p>` : "",
-      p.applies_to ? `<p><b>${esc(t("appliesOnly"))}:</b> ${esc(appliesText(p.applies_to))}</p>` : "",
       whyLine(src, p),
       L(src, "act_condition") ? `<p><b>${esc(t("actCondition"))}:</b> ${esc(L(src, "act_condition"))}</p>` : "",
       L(src, "mapping_scope") ? `<p><b>${esc(t("mappingScope"))}:</b> <span${isFallback(src, "mapping_scope") ? ' lang="uk"' : ""}>${esc(L(src, "mapping_scope"))}</span></p>` : "",
@@ -2208,6 +2210,7 @@
         <span class="prov-ref">${esc(L(p, "ref"))}${statusBadge(m)}${p.provision_type === "recommendation" ? ` <span class="badge">${esc(t("bRecommended"))}</span>` : ""}${groundsBadge(groundsOf(m))}</span>
         <span class="prov-links"><a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(m, ctlId)}</span></div>
       ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
+      ${addrLine(p)}
       ${L(m, "notes") ? `<p class="prov-note"><b>${esc(t("driverNote"))}:</b> <span${isFallback(m, "notes") ? ' lang="uk"' : ""}>${esc(L(m, "notes"))}</span></p>` : ""}
       <details class="prov-more"><summary>${esc(t("provMore"))}</summary>${more}</details></div>`;
   }
@@ -2241,6 +2244,7 @@
         <div class="prov-line prov-line-act"><span class="prov-ref">${esc(L(p, "ref"))}</span>
           <span class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(list[0][1], "")}</span></div>
         ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
+        ${addrLine(p)}
         <ul class="prov-ctls">${list.map(([c, m]) => `<li>${glyph(m.relationship)} <a href="#ctl-${esc(c.id)}" data-goto="${esc(c.id)}"><b>${esc(c.id)}</b> ${esc(controlName(S.fw, c))}</a></li>`).join("")}</ul></div>`;
     }).join("")}</div>` : "";
     return `<div class="ctl-row act-row${open ? " open" : ""}" id="act-${esc(sid)}">
@@ -2425,6 +2429,7 @@
       <div class="rv-side rv-ext"><span class="rv-label rv-label-ext">${esc(t("rvExternal"))}</span>
         <p class="rv-act"><a href="${actHref(src)}">${esc(sourceRef(src))}</a>, <b>${esc(L(p, "ref"))}</b>${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}</p>
         ${L(p, "summary") ? `<p class="rv-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
+        ${addrLine(p, "hint rv-addr")}
         ${permaLine(p)}
         ${paraPanel(src, p)}
         ${extra && extra.ext || ""}</div></div>`;
