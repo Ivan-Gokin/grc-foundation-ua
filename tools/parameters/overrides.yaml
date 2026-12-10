@@ -1,0 +1,260 @@
+# Hand-curated readings for tools/parameters/extract.py: what the regular expressions cannot know or get wrong.
+# Rerun the extractor after editing:  python3 tools/parameters/extract.py
+#
+# scope     provision ids (or act ids) the extractor reads
+# measures  NIST SP 800-53 measure (as the extractor names it: «AC-2 h», «IR-6 a») -> subject, a short Ukrainian label of
+#           what is measured. «<measure>|<unit>» when one measure carries two values in different units.
+#           «XX-1 c» (review of policy and procedures) takes its label from «policy_families».
+# drop      readings that are not parameters (a value repeated from another row, a cross-reference)
+# fix       field values for the readings that match: provision (exact, or a prefix ending in *), fragment (a substring
+#           of source_fragment_uk), and optionally control, measure, unit, kind, value. «set» holds the new values.
+#           «_corpus» in «set»: the act whose text the value comes from, when the parameter quotes another act (used
+#           only by --corpus; the row still belongs to its own provision)
+# add       rows the expressions miss, written out in full (source_fragment_uk must be verbatim from the parameter)
+#
+# Subjects of incident reporting are coarse on purpose, so that different acts line up for the conflicts check
+# (tools/parameters/compare.py): «перше повідомлення про інцидент» (early warning, preliminary notification),
+# «проміжне повідомлення про інцидент» (incident notification, intermediate or current report), «остаточний звіт про
+# інцидент». Who reports to whom, and which incidents, goes into condition_uk.
+
+scope:
+  profiles: [ua-ssscip-409-2025, ua-ssscip-419-2025, ua-ssscip-843-2025]
+  incidents:
+    - ua-cmu-1533-2025:np-17-1
+    - ua-cmu-1533-2025:np-17-2
+    - ua-cmu-1533-2025:np-18
+    - ua-cmu-1533-2025:np-20
+    - ua-cmu-1471-2025
+    - ua-ssscip-410-2026
+    - ua-ssscip-425-2026        # read: no numeric deadline («строку наказ не встановлює»)
+    - eu-reg-2022-2554:a19      # read: the deadlines are in the RTS under Art. 20, not in the corpus
+    - eu-dir-2022-2555:a23
+    - eu-dir-2022-2555:a23-2    # read: «без зайвої затримки» only
+    - eu-reg-2024-2847:a14
+    - ua-nbu-178-2022:el-003
+    - ua-nbu-178-2022:el-014
+    - ua-nbu-43-2021:el-006     # read: «невідкладно» only
+    - ua-nbu-123-2024:p203
+
+policy_families:
+  AC: управління доступом
+  AT: обізнаності та навчання
+  AU: аудиту та підзвітності
+  CA: оцінювання, авторизації та моніторингу
+  CM: управління конфігурацією
+  IA: ідентифікації та автентифікації
+  IR: реагування на інциденти
+  MA: технічного обслуговування
+  MP: захисту носіїв
+  PE: фізичного захисту
+  PL: планування
+  PS: кадрової безпеки
+  RA: оцінювання ризиків
+  SA: придбання систем і послуг
+  SC: захисту системи та комунікацій
+  SI: цілісності системи та інформації
+  SR: управління ризиками ланцюга постачання
+
+measures:
+  AC-2 h: сповіщення про непотрібний або змінений обліковий запис
+  AC-2 j: перегляд облікових записів
+  AC-2(3): деактивація облікового запису
+  AC-2(3) d: неактивність облікового запису до деактивації
+  AC-2(13): деактивація облікового запису особи зі значним ризиком
+  AC-11 a: бездіяльність до блокування пристрою
+  AC-22 d: перегляд вмісту загальнодоступних систем
+  AT-2 a.1: навчання з обізнаності (повторне)
+  AT-3 a.1: рольове навчання з безпеки (повторне)
+  AU-6 a: перегляд і аналіз записів аудиту
+  AU-11: зберігання записів аудиту
+  CA-2 d: оцінювання заходів безпеки
+  CM-2 b.1: перегляд базової конфігурації
+  CM-3 e: зберігання записів про зміни конфігурації
+  CM-7(1) a: перегляд системи на непотрібні функції, порти, протоколи
+  CM-7(5) c: перегляд переліку дозволеного ПЗ
+  CM-8 b: перегляд інвентаризації компонентів системи
+  CP-9 a: резервне копіювання інформації користувачів
+  CP-9 b: резервне копіювання системної інформації
+  IA-4 d: заборона повторного використання ідентифікатора
+  IA-5 f: строк дії пароля
+  IA-5(1) a: оновлення переліку скомпрометованих паролів
+  IA-5(1) h|character: мінімальна довжина пароля
+  IA-5(1) h|percent: частка змінених символів у новому паролі
+  IR-2 a.1: перше навчання з реагування після набуття ролі
+  IR-2 a.3: повторне навчання з реагування
+  IR-2 b: перегляд змісту навчання з реагування
+  IR-3: перевірка спроможності реагування на інциденти
+  IR-6 a: перше повідомлення про інцидент
+  MA-3 b: перегляд затверджених інструментів обслуговування
+  PE-2 c: перегляд списку осіб з правом фізичного доступу
+  PE-6 b: перегляд журналів фізичного доступу
+  PL-2 c: перегляд плану безпеки системи
+  PL-4 c: перегляд правил поведінки
+  PL-4 d: повторне ознайомлення з правилами поведінки
+  PM-1 b: перегляд плану програми інформаційної безпеки
+  PS-4 a: припинення доступу після звільнення
+  RA-3 d, f: перегляд і оновлення оцінки ризиків
+  RA-3(1) b: оновлення оцінки ризиків ланцюга постачання
+  RA-5 a: сканування на вразливості
+  RA-5(2): оновлення переліку вразливостей перед скануванням
+  SC-10: бездіяльність до завершення мережевого з'єднання
+  SI-2 c: встановлення оновлень безпеки після випуску
+  SI-3 c.1: періодичне сканування на шкідливий код
+  SR-2 b: перегляд плану управління ризиками ланцюга постачання
+  SR-6: оцінювання постачальників
+
+drop:
+  # Order 843 PS-4 row restates the 72 hours of AC-2(3) (action 2, bp-2) as a reading (REV-C23); bp-2 carries the value
+  - {provision: "ua-ssscip-843-2025:bp-102", fragment: "з урахуванням AC-2(3)"}
+
+fix:
+  # ---- profiles
+  - provision: "ua-ssscip-419-2025:bp-1"
+    fragment: "1-ий параметр: не більше 72 годин"
+    set: {measure: "AC-2(3)", subject: деактивація облікового запису}
+  - provision: "ua-ssscip-843-2025:bp-111"
+    fragment: "Перегляд результатів (RA-3 d.)"
+    set: {measure: "RA-3 d, f", subject: перегляд і оновлення оцінки ризиків}
+  - provision: "ua-ssscip-*"
+    measure: "PS-4 a"
+    set: {condition_uk: "добровільне звільнення; у разі примусового — у той самий день"}
+  - provision: "ua-ssscip-843-2025:bp-134"
+    value: 7
+    set: {condition_uk: "критичні для безпеки оновлення, від випуску оновлення"}
+  - provision: "ua-ssscip-843-2025:bp-134"
+    value: 30
+    set: {condition_uk: "некритичні оновлення, від випуску оновлення"}
+  - provision: "ua-ssscip-*"
+    measure: "IR-6 a"
+    set: {condition_uk: "персонал — службі реагування організації, про підозрілий інцидент (IR-6 a)"}
+  - provision: "ua-ssscip-*"
+    measure: "AC-22 d"
+    set: {condition_uk: "а також у міру надходження нової інформації"}
+  - provision: "ua-ssscip-*"
+    measure: "CP-9 a"
+    set: {condition_uk: "або як визначено в плані дій у надзвичайних ситуаціях (за наявності)"}
+  - provision: "ua-ssscip-*"
+    measure: "CP-9 b"
+    set: {condition_uk: "або як визначено в плані дій у надзвичайних ситуаціях (за наявності)"}
+  - provision: "ua-ssscip-*"
+    measure: "RA-5 a"
+    set: {condition_uk: "а також коли виявлено нові вразливості, що можуть впливати на систему"}
+
+  # ---- CMU 1533 (National Response Plan)
+  - provision: "ua-cmu-1533-2025:np-17-1"
+    value: 15
+    set:
+      subject: лист CSIRT суб'єктам про початок функціонування
+      condition_uk: "обов'язок галузевої або регіональної CSIRT, від дня створення (п. 7 абз. п'ятий)"
+      addressee: "ncs-bodies;security-services"
+  - provision: "ua-cmu-1533-2025:np-17-1"
+    fragment: "регіональні центри кіберзахисту"
+    set:
+      subject: перше повідомлення про інцидент
+      condition_uk: "про всі кіберінциденти — галузевій або регіональній CSIRT; лише системи з ДІР, службовою інформацією або ДТ (п. 17 абз. перший)"
+  - provision: "ua-cmu-1533-2025:np-17-1"
+    fragment: "за відсутності галузевої або регіональної CSIRT — CERT-UA"
+    set:
+      subject: перше повідомлення про інцидент
+      condition_uk: "про всі кіберінциденти — CERT-UA, за відсутності галузевої чи регіональної CSIRT; лише системи з ДІР, службовою інформацією або ДТ (пп. 7, 17)"
+  - provision: "ua-cmu-1533-2025:np-17-2"
+    value: 1
+    set:
+      subject: перше повідомлення про інцидент
+      condition_uk: "про всі значні кіберінциденти — галузевій або регіональній CSIRT (п. 17 абз. другий)"
+  - provision: "ua-cmu-1533-2025:np-18"
+    value: 1
+    set:
+      subject: перше повідомлення про інцидент
+      condition_uk: "про всі значні кіберінциденти — CERT-UA і Ситуаційному центру СБУ, за відсутності галузевої чи регіональної CSIRT (п. 18)"
+  - provision: "ua-cmu-1533-2025:np-20"
+    value: 24
+    set: {subject: перше повідомлення про інцидент, condition_uk: "попереднє повідомлення НКЦК про значний кіберінцидент, від виявлення (п. 20)"}
+  - provision: "ua-cmu-1533-2025:np-20"
+    value: 72
+    set: {subject: проміжне повідомлення про інцидент, condition_uk: "поточний звіт НКЦК про значний кіберінцидент (п. 20)"}
+  - provision: "ua-cmu-1533-2025:np-20"
+    unit: month
+    set: {subject: остаточний звіт про інцидент, condition_uk: "остаточний звіт НКЦК, від інциденту (п. 20)"}
+
+  # ---- CMU 1471 (information exchange): the deadlines it quotes are those of CMU 1533
+  - provision: "ua-cmu-1471-2025:p6"
+    value: 24
+    set: {subject: перше повідомлення про інцидент, condition_uk: "CSIRT інформує НКЦК: попереднє повідомлення про значний кіберінцидент (строк — ПКМУ № 1533 п. 20)", _corpus: ua-cmu-1533-2025}
+  - provision: "ua-cmu-1471-2025:p6"
+    value: 72
+    set: {subject: проміжне повідомлення про інцидент, condition_uk: "CSIRT інформує НКЦК: поточний звіт (строк — ПКМУ № 1533 п. 20)", _corpus: ua-cmu-1533-2025}
+  - provision: "ua-cmu-1471-2025:p6"
+    unit: month
+    set: {subject: остаточний звіт про інцидент, condition_uk: "CSIRT інформує НКЦК: остаточний звіт (строк — ПКМУ № 1533 п. 20)", _corpus: ua-cmu-1533-2025}
+  - provision: "ua-cmu-1471-2025:p6"
+    fragment: "ознаки кримінального правопорушення"
+    set: {subject: повідомлення СБУ про ознаки кримінального правопорушення, condition_uk: "виявлені під час технічного дослідження кіберінциденту (строк — ПКМУ № 1533 п. 23 абз. другий)", _corpus: ua-cmu-1533-2025}
+
+  # ---- SSSCIP Order 410 (the information exchange platform)
+  - provision: "ua-ssscip-410-2026:p11"
+    set: {subject: оновлення відомостей про користувача Платформи, condition_uk: "з дати зміни відомостей заявки (п. 11)"}
+  - provision: "ua-ssscip-410-2026:p14"
+    set: {subject: повідомлення адміністратора Платформи про припинення доступу користувача, condition_uk: "звільнення, припинення обов'язків або використання не за призначенням; «невідкладно, але не пізніше» (п. 14)"}
+
+  # ---- NIS2 Art. 23
+  - provision: "eu-dir-2022-2555:a23"
+    fragment: "раннє попередження"
+    set: {subject: перше повідомлення про інцидент, condition_uk: "раннє попередження про значний інцидент — CSIRT або компетентному органу, відколи стало відомо (ст. 23 ч. 4 a)"}
+  - provision: "eu-dir-2022-2555:a23"
+    fragment: "повідомлення про інцидент"
+    set: {subject: проміжне повідомлення про інцидент, condition_uk: "повідомлення про значний інцидент, відколи стало відомо (ст. 23 ч. 4 b)"}
+  - provision: "eu-dir-2022-2555:a23"
+    fragment: "надавач довірчих послуг"
+    set: {subject: проміжне повідомлення про інцидент, condition_uk: "надавач довірчих послуг, щодо інцидентів, що впливають на довірчі послуги, замість 72 год (ст. 23 ч. 4 абз. другий)", addressee: "eu-established+trust"}
+  - provision: "eu-dir-2022-2555:a23"
+    fragment: "остаточний звіт — не пізніше місяця"
+    set: {subject: остаточний звіт про інцидент, condition_uk: "після повідомлення про інцидент (ст. 23 ч. 4 d)"}
+  - provision: "eu-dir-2022-2555:a23"
+    fragment: "для інциденту, що триває"
+    set: {subject: остаточний звіт про інцидент, condition_uk: "інцидент, що триває: звіт про хід, а остаточний звіт — після завершення обробки (ст. 23 ч. 4 e)"}
+
+  # ---- CRA Art. 14: an actively exploited vulnerability and a severe incident run on separate tracks
+  - provision: "eu-reg-2024-2847:a14"
+    fragment: "ст. 3 п. 42): раннє попередження"
+    set: {subject: раннє попередження про активно експлуатовану вразливість, condition_uk: "виробник — CSIRT-координатору й ENISA, відколи стало відомо (ст. 14 ч. 2 a)"}
+  - provision: "eu-reg-2024-2847:a14"
+    control: A.8.8
+    fragment: "раннє попередження"
+    set: {subject: раннє попередження про активно експлуатовану вразливість, condition_uk: "виробник — CSIRT-координатору й ENISA, відколи стало відомо (ст. 14 ч. 2 a)"}
+  - provision: "eu-reg-2024-2847:a14"
+    control: ID.RA-08
+    fragment: "раннє попередження"
+    set: {subject: раннє попередження про активно експлуатовану вразливість, condition_uk: "виробник — CSIRT-координатору й ENISA, відколи стало відомо (ст. 14 ч. 2 a)"}
+  - provision: "eu-reg-2024-2847:a14"
+    fragment: "не пізніше 72 год"
+    set: {subject: повідомлення про активно експлуатовану вразливість, condition_uk: "якщо відомостей ще не надано, відколи стало відомо (ст. 14 ч. 2 b)"}
+  - provision: "eu-reg-2024-2847:a14"
+    fragment: "не пізніше 14 днів"
+    set: {subject: остаточний звіт про активно експлуатовану вразливість, condition_uk: "після появи коригувального чи пом'якшувального заходу (ст. 14 ч. 2 c)"}
+  - provision: "eu-reg-2024-2847:a14"
+    fragment: "ст. 14 ч. 5): раннє попередження"
+    set: {subject: перше повідомлення про інцидент, condition_uk: "серйозний інцидент, що впливає на безпеку продукту: виробник — CSIRT-координатору й ENISA (ст. 14 ч. 4 a)"}
+  - provision: "eu-reg-2024-2847:a14"
+    fragment: "до 72 год"
+    set: {subject: проміжне повідомлення про інцидент, condition_uk: "серйозний інцидент, що впливає на безпеку продукту, якщо відомостей ще не надано (ст. 14 ч. 4 b)"}
+  - provision: "eu-reg-2024-2847:a14"
+    fragment: "остаточний звіт — протягом місяця"
+    set: {subject: остаточний звіт про інцидент, condition_uk: "серйозний інцидент: після повідомлення про інцидент (ст. 14 ч. 4 c)"}
+
+  # ---- NBU 178/2022 (banks' cyber protection), п. 19-2 розділу II
+  - provision: "ua-nbu-178-2022:el-0*"
+    value: 24
+    set: {subject: перше повідомлення про інцидент, condition_uk: "попереднє повідомлення ЦКЗ НБУ про значний кіберінцидент, відколи банку стало відомо (п. 19-2 розд. II)"}
+  - provision: "ua-nbu-178-2022:el-0*"
+    value: 72
+    set: {subject: проміжне повідомлення про інцидент, condition_uk: "проміжне повідомлення ЦКЗ НБУ, відколи банку стало відомо (п. 19-2 розд. II)"}
+  - provision: "ua-nbu-178-2022:el-0*"
+    unit: month
+    set: {subject: остаточний звіт про інцидент, condition_uk: "остаточний звіт ЦКЗ НБУ, після проміжного повідомлення (п. 19-2 розд. II)"}
+
+  # ---- NBU 123/2024 (payment service providers' management system)
+  - provision: "ua-nbu-123-2024:p203"
+    set: {subject: перше повідомлення про інцидент, condition_uk: "операційний інцидент середнього (жовтого) рівня — НБУ, від дня фіксації; високого рівня і вище — негайно (п. 203)"}
+
+add: []

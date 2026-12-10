@@ -159,6 +159,65 @@ def check_profile_text(prof, b53_rows, b53):
         warnings.append(f"{name}: '{cid}' has 'yes' in column '{prof['id']}' but is not in the text of {prof['source_id']}")
 
 
+PARAM_ENUMS = {
+    "kind": {"deadline", "frequency", "retention", "minimum", "maximum"},
+    "operator": {"<=", ">=", "="},
+    "unit": {"minute", "hour", "day", "working_day", "week", "month", "year", "character", "percent", "attempt"},
+}
+MEASURE_RE = re.compile(r"^([A-Z]{2}-\d+(?:\(\d+\))?)(?: [a-z](?:\.\d+)?(?:, [a-z])*)?$")
+
+
+def check_parameters(prov_rows, map_rows, sectors, b53):
+    """data/parameters.csv (tools/parameters/extract.py): each row points to an existing mapping link and keeps the
+    fragment of that link's «Параметр за законом» it was read from. A fragment the text no longer contains is a warning:
+    the parameter was edited after the reading, so the row may be stale (rerun the extractor and check it)."""
+    name = "parameters.csv"
+    if not (DATA / name).exists():
+        return
+    rows = load(name)
+    provs = {r["id"] for r in prov_rows}
+    links = {(m["provision_id"], m["framework_id"], m["control_id"]): m.get("parameter_uk") or "" for m in map_rows}
+    seen, stale = set(), 0
+    for r in rows:
+        if not re.match(r"^prm-[0-9a-f]{10}(-\d+)?$", r["id"]) or r["id"] in seen:
+            err(name, r, f"id '{r['id']}' is a duplicate or not like prm-0123456789")
+        seen.add(r["id"])
+        for f, allowed in PARAM_ENUMS.items():
+            if r[f] not in allowed:
+                err(name, r, f"{f}='{r[f]}' not in {sorted(allowed)}")
+        try:
+            if float(r["value"]) <= 0:
+                err(name, r, f"value '{r['value']}' must be a positive number")
+        except ValueError:
+            err(name, r, f"value '{r['value']}' is not a number")
+        for f in ("subject", "source_fragment_uk", "checked"):
+            if not r[f].strip():
+                err(name, r, f"{f} is required")
+        if r["provision_id"] not in provs:
+            err(name, r, f"unknown provision '{r['provision_id']}'")
+            continue
+        key = (r["provision_id"], r["framework_id"], r["control_id"])
+        if key not in links:
+            err(name, r, f"no mapping link {r['provision_id']} / {r['framework_id']} / {r['control_id'] or '—'} (renamed or deleted?)")
+        elif r["source_fragment_uk"] not in links[key]:
+            stale += 1
+            warnings.append(f"{name}:{r['_line']}: «{r['source_fragment_uk'][:60]}» is no longer in the parameter of "
+                            f"{r['provision_id']} [{r['framework_id']} {r['control_id'] or '—'}]: the text changed, the row may be stale "
+                            "(rerun tools/parameters/extract.py and check it)")
+        if r["measure"]:
+            m = MEASURE_RE.match(r["measure"])
+            if not m:
+                err(name, r, f"measure '{r['measure']}' is not an SP 800-53 id with an item (AC-2 h, IR-6 a, RA-3 d, f)")
+            elif m.group(1) not in b53:
+                err(name, r, f"measure '{r['measure']}': {m.group(1)} is not in sp800-53/baselines_ua.csv")
+        for term in filter(None, r["addressee"].split(";")):
+            for part in term.split("+"):
+                if part.lstrip("!") not in sectors:
+                    err(name, r, f"addressee: unknown sector '{part.lstrip('!')}' (sectors.csv)")
+    if stale:
+        warnings.append(f"{name}: {stale} rows no longer match their parameter text")
+
+
 def unique(name, rows, key="id", pattern=ID_RE):
     seen = set()
     for r in rows:
@@ -721,6 +780,8 @@ def main():
         if sid not in b53 and not re.match(r"^[A-Z]{2}$", sid):  # 2 letters = whole family
             # e.g. IA-13 was added in SP 800-53 Release 5.2 and is not in the baseline file yet
             warnings.append(f"sp800-53/map_csf-2.0_sp800-53r5.csv:{r['_line']}: '{sid}' not in baselines_ua.csv")
+
+    check_parameters(prov_rows, map_rows, sectors, b53)
 
     unverified = sum(1 for r in src_rows if r["status"] != "repealed" and not r["last_verified"])
     if unverified:
