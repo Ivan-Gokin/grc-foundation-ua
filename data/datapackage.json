@@ -1195,6 +1195,118 @@
       "x-source": "mappings"
     },
     {
+      "name": "parameters",
+      "path": "parameters.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "title": "Legal parameters as structured data",
+      "description": "Deadlines, frequencies, retention periods, minimums and maximums read out of «Параметр за законом» (mappings.parameter_uk), one row per distinct value of a provision (issue #101). The free text stays the primary source: each row keeps the fragment it was read from, verbatim, and scripts/validate.py warns when the parameter text no longer contains it. Scope so far: the SSSCIP baseline profiles (Orders 409, 419, 843) and incident and notification deadlines (CMU 1533 пп. 17, 18, 20; CMU 1471; SSSCIP Orders 410, 425; DORA Art. 19; NIS2 Art. 23; CRA Art. 14; NBU incident reporting). Written by tools/parameters/extract.py (regular expressions plus the hand-curated tools/parameters/overrides.yaml); edit the overrides and rerun it, not this file.",
+      "x-source": "tools/parameters/extract.py",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "prm-<10 hex>: a hash of provision, measure, kind, subject and condition, so it survives a corrected value."
+          },
+          {
+            "name": "provision_id",
+            "type": "string",
+            "description": "provisions.id"
+          },
+          {
+            "name": "framework_id",
+            "type": "string",
+            "description": "With control_id: the mapping link (mappings.csv) whose parameter_uk the value was read from. When several links of the provision carry the same value, the first (ISO/IEC 27001 before NIST CSF)."
+          },
+          {
+            "name": "control_id",
+            "type": "string",
+            "description": "Control of the link; empty for a link with no counterpart in the framework (no_relationship)."
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "description": "NIST SP 800-53 control and item the value belongs to (AC-2 h, IR-6 a, AC-1 c), for the baseline profiles and wherever the parameter names one; empty otherwise. The profile comparison lines up on it."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "deadline",
+                "frequency",
+                "retention",
+                "minimum",
+                "maximum"
+              ]
+            },
+            "description": "deadline: time allowed to do something after an event | frequency: the longest interval between two repetitions | retention: how long to keep | minimum: a lower bound (length, share, waiting period) | maximum: an upper bound (lifetime, inactivity period)."
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "description": "Short Ukrainian label of what is measured («перше повідомлення про інцидент», «перегляд облікових записів»). Rows of different acts with the same subject and kind are compared by the conflicts check (docs/parameters-conflicts.md)."
+          },
+          {
+            "name": "operator",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "<=",
+                ">=",
+                "="
+              ]
+            },
+            "description": "<= at most (a deadline, «щонайменше щороку» = an interval of at most a year) | >= at least (a minimum length, a retention period) | = the text gives the value without a bound."
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "description": "A positive number in unit."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "minute",
+                "hour",
+                "day",
+                "working_day",
+                "week",
+                "month",
+                "year",
+                "character",
+                "percent",
+                "attempt"
+              ]
+            }
+          },
+          {
+            "name": "addressee",
+            "type": "string",
+            "description": "Who the value binds, in the applies_to grammar over sectors.csv (';' any of, '+' all of, '!' except): the provision's applies_to, else the act's applicability rows, unless the parameter narrows it."
+          },
+          {
+            "name": "condition_uk",
+            "type": "string",
+            "description": "When the value applies and to whom it is reported (лише ДІР/СІ/ДТ; критичні оновлення; галузевій CSIRT)."
+          },
+          {
+            "name": "source_fragment_uk",
+            "type": "string",
+            "description": "The fragment of the link's parameter_uk the value was read from, verbatim."
+          },
+          {
+            "name": "checked",
+            "type": "string",
+            "description": "Who checked the reading: AI (machine reading, spot-checked, not proofread by a person) or the GitHub login of the person who did."
+          }
+        ]
+      }
+    },
+    {
       "name": "reviews",
       "path": "reviews.csv",
       "format": "csv",

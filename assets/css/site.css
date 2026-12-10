@@ -306,6 +306,13 @@ tr.flash > * { background: var(--seal-tint); transition: background .3s; }
 .legend dt { font-weight: 600; }
 .legend dd { margin: 0; color: var(--muted); }
 
+/* legal parameters (#/parameters): the system table's layout, a wider page, rows where the profiles differ marked */
+.page.prm-page { max-width: 1100px; }
+.prm-page h2 { margin-top: 32px; }
+table.prm-prof tr.prm-diff > th { box-shadow: inset 3px 0 0 var(--seal); }
+table.prm-table .prm-val { white-space: nowrap; }
+table.prm-table th[scope=row] { width: 26%; min-width: 180px; }
+
 /* ------------------------------------------------------------ data page */
 .page { max-width: 900px; margin: 0 auto; }
 .file { padding: 14px 0; border-bottom: 1px solid var(--rule); }
