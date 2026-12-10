@@ -53,6 +53,8 @@
   --bad: var(--danger); --bad-tint: var(--danger-tint); --banner: var(--surface-2);
   /* the frame follows the theme: drafting paper here, midnight indigo in the dark theme */
   --frame-mark: #1f5c8f; --frame-core: #13706a;
+  /* the register chart: mapped, with requirements not yet mapped, without requirements in force */
+  --ac-done: #185fa5; --ac-done-ink: #f8fafb; --ac-todo: #b5d4f4; --ac-todo-ink: #0c3b66; --ac-none: #d3d1c7; --ac-none-ink: #2c2c2a;
   --display: "Tektur", "Agency FB", "Bahnschrift", "Arial Narrow", sans-serif;
   --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --math: "Cambria Math", "STIX Two Math", "Noto Sans Math", "Segoe UI Symbol", serif;
@@ -71,6 +73,7 @@
     --danger-tint: #36203a; --focus: #7cc4f0;
     --frame: #0c0f22; --frame-grid: rgba(150, 165, 225, 0.12); --frame-ink: #e4ecf5; --frame-muted: #a9a4c8;
     --frame-label: #a79fd8; --frame-mark: #7cc4f0; --frame-core: #5fd3c4;
+    --ac-done: #4a9ad6; --ac-done-ink: #07111d; --ac-todo: #28568a; --ac-todo-ink: #e4f1fc; --ac-none: #353a5c; --ac-none-ink: #d4d7e6;
     color-scheme: dark;
   }
 }
@@ -83,6 +86,7 @@
   --danger-tint: #36203a; --focus: #7cc4f0;
   --frame: #0c0f22; --frame-grid: rgba(150, 165, 225, 0.12); --frame-ink: #e4ecf5; --frame-muted: #a9a4c8;
   --frame-label: #a79fd8; --frame-mark: #7cc4f0; --frame-core: #5fd3c4;
+    --ac-done: #4a9ad6; --ac-done-ink: #07111d; --ac-todo: #28568a; --ac-todo-ink: #e4f1fc; --ac-none: #353a5c; --ac-none-ink: #d4d7e6;
   color-scheme: dark;
 }
 
@@ -1324,14 +1328,14 @@ button.pill { font: inherit; font-size: var(--fs-ui); cursor: pointer; text-alig
 /* start page: hero, problem -> answer, two lanes (Kreslenyk, then your tool), limitations, status, updates */
 .home-hero.hf-hero { display: block; padding: 48px 56px 40px; }
 .hf-hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.25rem); font-weight: 600; line-height: 1.1; max-width: 900px; margin: 0 0 .45em; }
-.hf-eyebrow, .home .hf-kicker { margin: 0; font: 600 var(--fs-sm) var(--display); font-stretch: 85%; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.hf-eyebrow, :is(.home, .hf-scheme) .hf-kicker { margin: 0; font: 600 var(--fs-sm) var(--display); font-stretch: 85%; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .home-hero .hf-eyebrow { color: var(--frame-mark); margin-bottom: 14px; }
 .home-hero .hf-lead { font-size: clamp(1.02rem, 2.2vw, 1.18rem); line-height: 1.55; max-width: 62ch; color: var(--frame-ink); margin: 0 0 20px; }
 .hf-hero .home-cta { margin: 0; gap: 10px; }
 .home-hero .hf-note { font-size: var(--fs-ui); margin: 12px 0 0; }
 .hf-card { background: var(--surface); border: 1px solid var(--rule); padding: 20px 22px; box-sizing: border-box;
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
-.home .hf-card h2, .home .hf-card h3 { display: block; margin: 0; }
+.home .hf-card h2, :is(.home, .hf-scheme) .hf-card h3 { display: block; margin: 0; }
 .home .hf-card h2::before, .home .hf-card h2::after { display: none; }
 .hf-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: stretch; margin: 28px 0 8px; }
 .hf-arrow { align-self: center; font: 600 2rem var(--display); color: var(--accent); line-height: 1; }
@@ -1359,9 +1363,9 @@ button.pill { font: inherit; font-size: var(--fs-ui); cursor: pointer; text-alig
 .hf-have { max-width: 72ch; margin: 0 0 18px; padding: 10px 16px; background: var(--surface); border-left: 4px solid var(--accent); }
 .hf-lanes { display: grid; grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr); gap: 12px; align-items: stretch; }
 .hf-lane.here { border-top: 4px solid var(--accent); }
-.home .hf-lane:not(.here) .hf-kicker { color: var(--muted); }
+.hf-scheme .hf-lane:not(.here) .hf-kicker { color: var(--muted); }
 .hf-steps { list-style: none; counter-reset: hf var(--start, 0); margin: 8px 0 0; padding: 0; }
-.hf-steps[start="5"] { counter-reset: hf 4; }
+.hf-steps[start="5"] { counter-reset: hf 4; } .hf-steps[start="6"] { counter-reset: hf 5; }
 .hf-steps li { counter-increment: hf; position: relative; margin: 0; padding: 12px 0 12px 42px; border-top: 1px solid var(--rule); }
 .hf-steps li:first-child { border-top: 0; }
 .hf-steps li::before { content: counter(hf); position: absolute; left: 0; top: 11px; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%;
@@ -1379,7 +1383,7 @@ button.pill { font: inherit; font-size: var(--fs-ui); cursor: pointer; text-alig
 .home .hf-lim h3 { font: 600 var(--fs-lead) var(--display); font-stretch: 85%; margin: 0; color: var(--ink); }
 .home .hf-lim-ai h3 { color: var(--warn); }
 .hf-lim p { margin: 0; }
-.hf-status { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 12px; }
+.hf-status { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 .hf-status .meter-box { margin: 0; }
 .hf-status .dmeter { grid-template-columns: auto minmax(0, 1fr); margin-top: 12px; }
 .hf-status .dmeter:first-child { margin-top: 0; }
@@ -2079,3 +2083,70 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .badge.ai-v-cond { color: var(--warn); background: var(--warn-tint); border-color: transparent; }
 .badge.ai-v-ph { color: var(--accent-strong); background: var(--accent-tint); border-color: transparent; }
 .badge.ai-v-no { color: var(--danger); background: var(--danger-tint); border-color: transparent; }
+
+/* ============================================================ launch UX 2026-12-10: register chart, review invitation, folded chains */
+/* the hero: one headline, the next step under it in a smaller line */
+.home-hero .hf-subline { margin: -.2em 0 18px; max-width: 62ch; font: 500 clamp(1.05rem, 2.2vw, 1.3rem) / 1.35 var(--sans); color: var(--frame-ink); opacity: .88; }
+.hf-more-link { margin: 18px 0 0; font-size: var(--fs-ui); color: var(--muted); }
+
+/* acts in the register by kind of document: one 100% bar per group, three segments with 2px gaps, counts inside */
+.acts-chart { margin: 0; }
+.ac-cap { margin: 0 0 6px; font-size: var(--fs-ui); line-height: 1.4; }
+.ac-cap b { font-weight: 600; color: var(--ink); margin-right: 4px; }
+.ac-cap .muted { font-size: var(--fs-sm); }
+.ac-legend { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-sm); color: var(--muted); }
+.ac-legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.ac-key { display: inline-block; width: 12px; height: 12px; flex: none; }
+.ac-rows { display: flex; flex-direction: column; gap: 6px; }
+.ac-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 3.2ch; gap: 4px 12px; align-items: center; }
+.ac-label { font-size: var(--fs-sm); line-height: 1.25; color: var(--ink); }
+.ac-bar { display: flex; gap: 2px; height: 22px; min-width: 0; }
+.ac-seg { flex: 1 1 0; min-width: 3px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  font: 600 var(--fs-xs) / 1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ac-seg:first-child { border-radius: 2px 0 0 2px; } .ac-seg:last-child { border-radius: 0 2px 2px 0; } .ac-seg:only-child { border-radius: 2px; }
+.ac-done { background: var(--ac-done); color: var(--ac-done-ink); }
+.ac-todo { background: var(--ac-todo); color: var(--ac-todo-ink); }
+.ac-none { background: var(--ac-none); color: var(--ac-none-ink); }
+.ac-n { text-align: right; font: 600 var(--fs-sm) var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); }
+.ac-total { border-top: 1px solid var(--rule); padding-top: 7px; margin-top: 2px; }
+.ac-total .ac-label { font-weight: 600; }
+.ac-eu { margin-top: 6px; }
+.ac-eu .ac-label { color: var(--muted); }
+.ac-compact .ac-rows { gap: 4px; }
+.ac-compact .ac-bar { height: 18px; }
+.ac-compact .ac-total { padding-top: 5px; }
+.results-head .acts-chart { max-width: 920px; margin: 4px 0 16px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--rule); }
+@media (max-width: 600px) {
+  .ac-row { grid-template-columns: minmax(0, 1fr) 3.2ch; gap: 2px 8px; }
+  .ac-label { grid-column: 1 / -1; }
+  .ac-compact .ac-label { font-size: var(--fs-xs); }
+  .results-head .acts-chart { padding: 10px 12px; }
+}
+@media (forced-colors: active) { .ac-seg, .ac-key { border: 1px solid CanvasText; } }
+
+/* the start page's status: the headline, the chart, and the invitation to review beside it */
+.ac-headline { margin: 0 0 14px; font-size: var(--fs-ui); color: var(--ink); }
+.ac-headline b { font: 600 var(--fs-h2) var(--display); font-stretch: 85%; color: var(--accent); margin: 0 2px; }
+.hf-invite { border-top: 4px solid var(--warn); }
+.home .hf-invite .hf-kicker { color: var(--warn); }
+.hf-invite-status { margin: 10px 0 0; font-weight: 600; color: var(--ink); }
+.hf-invite-why { margin: 8px 0 0; font-size: var(--fs-ui); color: var(--muted); }
+.hf-invite-cta { margin: 14px 0 0; }
+
+/* «Що таке Кресленик»: the workflow scheme from the start page, stacked in the text column */
+.hf-scheme { margin: 0 0 1.5em; font-size: var(--fs-ui); line-height: 1.5; }
+.hf-scheme .hf-lanes { grid-template-columns: minmax(0, 1fr); }
+.hf-scheme .hf-hand { flex-direction: row; justify-content: center; }
+.hf-scheme .hf-hand .hf-arrow { transform: rotate(90deg); }
+.hf-scheme .hf-steps { padding-left: 0; }
+.hf-scheme .hf-steps li { margin: 0; }
+.hf-scheme .home-cta { margin-top: 16px; }
+
+/* the register: the key chains fold into one line under the tabs */
+.chains-fold { margin: 0 0 18px; border: 1px solid var(--rule); background: var(--surface); padding: 0 14px; }
+.chains-fold > summary { cursor: pointer; padding: 10px 0; font-size: var(--fs-ui); color: var(--ink); }
+.chains-fold > summary .cf-name { font-weight: 600; color: var(--seal); }
+.chains-fold[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+.chains-fold > .key-chain { margin-bottom: 12px; }
+/* the About menu is the last item of the bar: it opens leftwards from its right edge, so it stays inside the window */
+@media (min-width: 901px) { .nav-menu .menu.menu-narrow { left: auto; right: 0; width: 320px; } }

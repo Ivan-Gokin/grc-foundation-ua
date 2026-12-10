@@ -10,9 +10,10 @@ data/quality_history.csv keeps one row per data release, so the trend shows.
                                           data/quality_history.csv; run it when cutting a release
 
 What is counted:
-  coverage   in-force acts that set requirements and have a public text (the start page's figure): how many
-             have at least one provision mapped to a control, how many only provisions without a matching
-             control, how many have their text in corpus/; restricted acts (ДСК, ВСТ) are counted apart
+  coverage   in-force acts that set requirements, restricted text included (the site's figure, reqActs in
+             app.js): how many have at least one provision mapped to a control; of those with a public text, how
+             many only have provisions without a matching control and how many have their text in corpus/;
+             restricted acts (ДСК, ВСТ, NATO) are counted apart
   review     mappings drafted by AI and those a person has checked (signed reviews or a maintainer's check);
              acts that went through an AI hostile review (data/ai_reviews.csv), and acts whose last review
              round found no valid major comment: the beta target «mapped by AI, then reviewed and refined by AI
@@ -105,7 +106,8 @@ def compute():
     for r in _csv(ROOT / "corpus" / "index.csv"):
         corpus.setdefault(r["source_id"], []).append(r)
 
-    # coverage, as the start page counts it (homeActStats in app.js)
+    # coverage, as the site counts it (reqActs in app.js): acts in force with requirements, restricted text included;
+    # the figures about texts and AI review stay with the acts whose text is public
     acts = [s for s in sources if s["scope"] == "core" and s["status"] == "in_force" and s["role"] == "requirements"]
     open_acts = [s for s in acts if s["text_access"] != "restricted"]
     with_prov = {p["source_id"] for p in provisions}
@@ -204,12 +206,12 @@ def main():
     c, r, sc = q["coverage"], q["review"], q["scenarios"]
     pct = lambda a, b: f"{a}/{b} ({round(100 * a / b) if b else 0}%)"  # noqa: E731
     print(f"{q['version']}:")
-    print(f"  acts mapped to controls  {pct(c['acts_mapped'], c['acts_in_scope'])}; provisions only: {c['acts_provisions_only']}; "
-          f"restricted, not mapped publicly: {c['acts_restricted']}")
+    print(f"  acts mapped to controls  {pct(c['acts_mapped'], c['acts_in_force'])}; provisions only: {c['acts_provisions_only']}; "
+          f"restricted text, not mapped yet: {c['acts_restricted']}")
     print(f"  acts with text in corpus {pct(c['acts_with_text'], c['acts_in_scope'])}")
     print(f"  AI hostile review        {pct(r['acts_ai_reviewed'], r['acts_ai_reviewable'])} of mapped acts ({', '.join(r['ai_reviews'])})")
     print(f"  beta target (НД ТЗІ, NATO, DSTU optional): {pct(r['beta_done'], r['beta_scope'])}; not mapped yet: {r['beta_todo']}")
-    print(f"  all acts: mapped and reviewed by AI to no major comment  {pct(r['acts_converged'], c['acts_in_scope'])}; "
+    print(f"  all acts: mapped and reviewed by AI to no major comment  {pct(r['acts_converged'], c['acts_in_force'])}; "
           f"awaiting a confirmation round: {', '.join(r['acts_pending_confirmation']) or 'none'}")
     print(f"  checked by a person      {pct(r['mappings_human'], c['mappings'])} mappings")
     print(f"  on an interpretation     {pct(sum(v for k, v in q['grounds'].items() if k != 'text'), c['mappings'])} rows {q['grounds']}")

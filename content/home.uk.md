@@ -2,7 +2,9 @@
 
 <p class="hf-eyebrow">Безкоштовна заготовка положення про застосовність</p>
 
-# Побудуйте СУІБ з урахуванням вимог закону. Потім автоматизуйте її за допомогою GRC-інженерії.
+# Побудуйте СУІБ з урахуванням вимог закону.
+
+<p class="hf-subline">Наступний крок — автоматизувати перевірку заходів (GRC-інженерія).</p>
 
 <p class="hf-lead">Одна СУІБ для всіх ваших актів, без дублювання вимог. Пройдіть чотири кроки від «Хто ви» до «З чого почати» — і отримаєте Excel: які заходи ISO 27001 чи NIST CSF вам потрібні, в якому пункті акта це записано і від яких атак на вашу галузь вони захищають.</p>
 
@@ -46,37 +48,7 @@
 </section>
 </div>
 
-<section class="hf-sec" aria-labelledby="hf-promise">
-
-<h2 id="hf-promise">Тут можна взяти заготовку. Що з нею робити — у ваших руках</h2>
-
-<p class="hf-sub">Замість розбору актів з нуля ви звіряєте готові рядки й переносите їх у свій інструмент.</p>
-
-<p class="hf-have"><b>Уже маєте СУІБ?</b> Порівняйте своє положення про застосовність із заготовкою — побачите, яких правових вимог у ньому бракує.</p>
-
-<div class="hf-lanes">
-<section class="hf-card hf-lane here" aria-labelledby="hf-l1"><h3 class="hf-kicker" id="hf-l1">У Кресленику</h3><ol class="hf-steps">
-<li><b><a href="#/craft?step=1">Ваші акти</a></b><span>Які акти вас стосуються і хто ваш регулятор.</span></li>
-<li><b><a href="#/craft?step=landscape">Сценарії ризиків</a></b><span>Атаки на організації вашої галузі в Україні за звітами CERT-UA та дослідників: чим скористався зловмисник і які заходи його зупиняють.</span></li>
-<li><b><a href="#/craft?step=soa">Заготовка положення про застосовність</a></b><span>Для кожного заходу: чи він обов’язковий, за яким актом, що саме вимагає акт і від яких сценаріїв він захищає.</span></li>
-<li><b>Перелік документів</b><span>У які документи внести вимоги; для базових — шаблони CIS.</span></li>
-<li><b><a href="data/ciso-assistant-libraries.zip" download>Бібліотеки для GRC-платформи CISO Assistant</a></b><span>Кожен зіставлений акт — окремий фреймворк, уже пов’язаний зі стандартами; а також бібліотека сценаріїв ризиків.</span></li>
-</ol></section>
-<p class="hf-hand"><span class="hf-arrow" aria-hidden="true">→</span><span>звірте й перенесіть</span></p>
-<section class="hf-card hf-lane" aria-labelledby="hf-l2"><h3 class="hf-kicker" id="hf-l2">У вашому інструменті</h3><ol class="hf-steps" start="6">
-<li><b>Звірка</b><span>Звірте рядки з актами. Разом з оцінкою ризиків (наступний крок) це і є ваше положення про застосовність.</span></li>
-<li><b>Оцінка й обробка ризиків</b><span>Оцініть сценарії Кресленика для себе, додайте власні й заходи понад правовий мінімум. <a href="#/guide?c=risk">Посібник</a></span></li>
-<li><b>Політики</b><span>За шаблонами CIS або власні.</span></li>
-<li><b>Впровадження і GRC-інженерія</b><span>Заходи та автоматична перевірка їх виконання. <a href="#/guide?c=grc">Посібник</a></span></li>
-<li><b>Перевірка і вдосконалення</b><span>Моніторинг, аудит, аналіз керівництвом.</span></li>
-</ol></section>
-</div>
-
-<p class="hf-loop"><b>↻ Акти змінилися —</b> виходить <a href="#home-updates">новий випуск</a>. Оновіть бібліотеку в CISO Assistant — відповіді на незмінені вимоги лишаться; в Excel зміни поки переносите вручну.</p>
-
-<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Почати</a></p>
-
-</section>
+<p class="hf-more-link">Що робити із заготовкою далі і що лишається за вашим інструментом: <a href="#/about#workflow">від заготовки до СУІБ →</a></p>
 
 <section class="hf-sec" aria-labelledby="hf-limits">
 
@@ -96,12 +68,12 @@
 <h2 id="hf-status">Стан проєкту</h2>
 
 <div class="hf-status">
-<div class="hf-card">
-<div id="home-review"></div>
+<div class="hf-card hf-acts-card">
+<div id="home-acts"></div>
 <p class="hf-small">Зіставлення спираються лише на офіційні тексти. Спірні тлумачення записано в <a href="#/method#як-оновлюються-і-перевіряються-дані">реєстрі рішень</a>.</p>
-<p class="hf-links"><a href="#/about#стан-даних">Усі показники якості</a><a href="#/method">Методика</a><a href="#/contribute">Допомогти з перевіркою</a></p>
+<p class="hf-links"><a href="#/sources">Усі акти</a><a href="#/about#стан-даних">Усі показники якості</a><a href="#/method">Методика</a></p>
 </div>
-<div class="hf-card"><h3 class="hf-kicker">За галузями</h3><div id="home-areas"></div></div>
+<div id="home-review"></div>
 </div>
 
 </section>

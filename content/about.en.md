@@ -2,6 +2,38 @@
 
 <p class="chapter-lead">Compliant ISMS Kreslenyk is an open reference of cybersecurity requirements for organisations operating in Ukraine. It answers three questions: which acts apply to me, what exactly they require, and which controls of a standard meet those requirements. It is used by security leads, compliance specialists, auditors and consultants, and by anyone building an information security management system.</p>
 
+<h2 id="workflow">From the draft to an ISMS</h2>
+
+<div class="hf-scheme">
+
+<p class="hf-sub">Take the starting draft here; what you build from it is up to you. Instead of working through the acts from scratch, you check ready-made rows and carry them into your own tool.</p>
+
+<p class="hf-have"><b>Already have an ISMS?</b> Compare your Statement of Applicability with the draft to see which legal requirements it is missing.</p>
+
+<div class="hf-lanes">
+<section class="hf-card hf-lane here" aria-labelledby="hf-l1"><h3 class="hf-kicker" id="hf-l1">In Kreslenyk</h3><ol class="hf-steps">
+<li><b><a href="#/craft?step=1">Your acts</a></b><span>Which acts apply to you and who your regulator is.</span></li>
+<li><b><a href="#/craft?step=landscape">Risk scenarios</a></b><span>Attacks on organisations in your sector in Ukraine, from CERT-UA and researchers' reports: what the attacker exploited and which controls stop them.</span></li>
+<li><b><a href="#/craft?step=soa">A draft Statement of Applicability</a></b><span>For each control: whether it is mandatory, under which act, what exactly the act requires, and which scenarios it protects against.</span></li>
+<li><b>A list of documents</b><span>Which documents the requirements go into; CIS templates for the basic ones.</span></li>
+<li><b><a href="data/ciso-assistant-libraries.zip" download>Libraries for the CISO Assistant GRC platform</a></b><span>Each mapped act as its own framework, already linked to the standards; and the risk scenario library.</span></li>
+</ol></section>
+<p class="hf-hand"><span class="hf-arrow" aria-hidden="true">→</span><span>check and carry over</span></p>
+<section class="hf-card hf-lane" aria-labelledby="hf-l2"><h3 class="hf-kicker" id="hf-l2">In your tool</h3><ol class="hf-steps" start="6">
+<li><b>Check</b><span>Check the rows against the acts. Together with the risk assessment (the next step) this is your Statement of Applicability.</span></li>
+<li><b>Risk assessment and treatment</b><span>Assess Kreslenyk's scenarios for yourself, add your own and controls beyond the legal minimum. <a href="#/guide?c=risk">Guide</a></span></li>
+<li><b>Policies</b><span>From the CIS templates or your own.</span></li>
+<li><b>Implementation and GRC engineering</b><span>Controls and automated checks that they work. <a href="#/guide?c=grc">Guide</a></span></li>
+<li><b>Review and improvement</b><span>Monitoring, audit, management review.</span></li>
+</ol></section>
+</div>
+
+<p class="hf-loop"><b>↻ When the acts change,</b> a <a href="#/subscribe">new release</a> comes out. Update the library in CISO Assistant and your answers to unchanged requirements stay; in Excel you carry the changes over by hand for now.</p>
+
+<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Start</a></p>
+
+</div>
+
 ## Who is who in the national cybersecurity system
 
 <div id="about-ncs"></div>

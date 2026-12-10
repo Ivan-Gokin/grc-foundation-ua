@@ -22,6 +22,7 @@
   const svgIcon = (d) => `<svg class="nav-ic" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const ICON_BELL = svgIcon('<path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11z"/><path d="M6.5 14h3"/>');
   const ICON_HAND = svgIcon('<circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.6"/><path d="M1.5 14c0-2.5 1.8-4 4-4s4 1.5 4 4"/><path d="M10 10.2c2.3-.2 4.3 1.2 4.5 3.8"/>');
+  const ICON_BOOK = svgIcon('<path d="M8 4.2C6.6 3 4.4 2.6 1.5 2.8v10c2.9-.2 5.1.2 6.5 1.4 1.4-1.2 3.6-1.6 6.5-1.4v-10C11.6 2.6 9.4 3 8 4.2z"/><path d="M8 4.2v10"/>');
   const ICON_INFO = svgIcon('<circle cx="8" cy="8" r="6.5"/><path d="M8 7v4.5M8 4.8v.1"/>');
   const ICON_STEPS = svgIcon('<path d="M1.5 13.5h3.5v-3.5h3.5v-3.5h3.5v-3.5h2.5"/>');
   const ICON_SEARCH = svgIcon('<circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/>');
@@ -440,20 +441,21 @@
     // Intro, the baseline wizard, the register to explore freely, and the help chapters; Methodology is also in the footer
     // the reader's path: the SoA, then the risks that go with it, then the register to explore freely
     // the path (who you are … where to start) is the strip under the header; the header holds the rest
-    // Updates, Contribute (the call to action) and About; the reference (acts, controls, scenarios, map) is the first
-    // group of About and opens from the search field. Guides and articles live in the footer and in links from the steps.
+    // the Reference menu (acts, controls, scenarios, map and the tools), Updates, Contribute (the call to action) and
+    // About; the reference also opens from the search field. Guides and articles live in the footer and in links from the steps.
     const repoUrl = (CFG.repoUrl || "").replace(/\/$/, "");
     const rich = (href, on, k, d, ext) => `<li><a href="${href}"${cur(on)}${ext ? ' target="_blank" rel="noopener"' : ""}><b>${esc(t(k))}</b><span>${esc(d)}</span></a></li>`;
+    // two menus: «Довідник» (the reference: acts, controls, scenarios and the tools built on them) and «Про проєкт»
     const dirOn = ["sources", "controls", "translations", "parameters", "checklist"].includes(S.view) || (S.view === "scenarios" && S.stab !== "propose");
-    const aboutBody = `<p class="menu-group">${esc(t("navDirectory"))}</p><ul class="menu-rich">
-        ${rich("#/sources", S.view === "sources", "navSources", fmt(t("navSourcesD"), reqActsCount()))}
+    const dirBody = `<ul class="menu-rich">
+        ${rich("#/sources", S.view === "sources", "navSources", actsMenuLine())}
         ${rich("#/controls", S.view === "controls", "navControls", t("navControlsD"))}
         ${rich("#/scenarios", S.view === "scenarios" && S.stab !== "propose", "navScenarios", t("navScenariosD"))}
         ${rich("#/about#about-ncs", false, "navMap", t("navMapD"))}
         ${rich("#/parameters", S.view === "parameters", "navParams", t("navParamsD"))}
         ${rich(`#/checklist${S.sectors.length ? `?s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}
-        ${rich("#/translations", S.view === "translations", "navTranslations", t("navTranslationsD"))}</ul>
-      <p class="menu-group">${esc(t("navAbout"))}</p><ul class="menu-rich">
+        ${rich("#/translations", S.view === "translations", "navTranslations", t("navTranslationsD"))}</ul>`;
+    const aboutBody = `<ul class="menu-rich">
         ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
         ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
         ${repoUrl ? rich(repoUrl, false, "navGithub", t("navGithubD"), true) : ""}</ul>`;
@@ -463,9 +465,11 @@
     const goPart = goStep ? PARTS.indexOf(partOf(goStep)) + 1 : 0;
     const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=about"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goStep
       ? fmt(t(onCraft ? "navStepShort" : "navContinue"), goPart, PARTS.length) : t("navStart"))}</span></a>`;
-    const nav = go + `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
+    const dropdown = (id, icon, k, on, body, cls = "") => `<details class="nav-menu" id="${id}"><summary${cur(on)}>${icon}<span>${esc(t(k))}</span></summary><div class="menu menu-wide${cls}">${body}</div></details>`;
+    const nav = go + dropdown("dir-menu", ICON_BOOK, "navDirectory", dirOn, dirBody)
+      + `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
       + `<a href="#/contribute" data-view="contribute"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
-      + `<details class="nav-menu" id="about-menu"><summary${cur(dirOn || ["about", "method", "guide", "articles"].includes(S.view))}>${ICON_INFO}<span>${esc(t("navAbout"))}</span></summary><div class="menu menu-wide">${aboutBody}</div></details>`;
+      + dropdown("about-menu", ICON_INFO, "navAbout", ["about", "method", "guide", "articles"].includes(S.view), aboutBody, " menu-narrow");
     const repo = (CFG.repoUrl || "").replace(/\/$/, "");
     document.getElementById("header").innerHTML = `
       <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="#/home" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag-ua" role="img" aria-label="${esc(t("flagUa"))}"></span></a></div></div>
@@ -503,7 +507,15 @@
   // parts of the reference and a few example queries; typing lists matches by group; Enter opens the highlighted one,
   // and the last line searches every provision of every act (the acts page with q). Everything is in the browser already.
   let searchIx = null, searchLang = "";
-  const reqActsCount = () => (D.sources || []).filter((x) => x.scope === "core" && IN_EFFECT(x.status) && x.role === "requirements" && x.text_access !== "restricted").length;
+  // One count of acts for the whole site (the menu, the start page, the register chart, the roadmap): an act «with
+  // requirements» is in the core register, in force and sets requirements, whatever access its text has (restricted
+  // NATO policies and standards count as requirements not yet mapped). An act is «mapped» once at least one of its
+  // provisions is mapped to a control.
+  const hasReqs = (x) => IN_EFFECT(x.status) && x.role === "requirements";
+  const isReqAct = (x) => x.scope === "core" && hasReqs(x);
+  const reqActs = () => (D.sources || []).filter(isReqAct);
+  const isMapped = (x) => !!(D.mappedProvs[x.id] && D.mappedProvs[x.id].size);
+  const actsMenuLine = () => fmt(t("navSourcesD"), reqActs().length, (D.sources || []).length);
   const normQ = (x) => String(x || "").toLowerCase().replace(/[’'ʼ`]/g, "'").replace(/\s+/g, " ").trim();
   function searchIndex() {
     if (searchIx && searchLang === S.lang && (searchIx.sc || !scData)) return searchIx;
@@ -557,7 +569,7 @@
       if (!v) {
         const card = (href, k, d) => `<a class="hs-card" href="${href}"><b>${esc(t(k))}</b><span>${esc(d)}</span></a>`;
         pop.innerHTML = `<p class="hs-head">${esc(t("searchBrowse"))}</p><div class="hs-cards">
-            ${card("#/sources", "navSources", fmt(t("navSourcesD"), reqActsCount()))}${card("#/controls", "navControls", t("navControlsD"))}
+            ${card("#/sources", "navSources", actsMenuLine())}${card("#/controls", "navControls", t("navControlsD"))}
             ${card("#/scenarios", "navScenarios", t("navScenariosD"))}${card("#/about#about-ncs", "navMap", t("navMapD"))}</div>
           <p class="hs-head">${esc(t("searchTry"))}</p><p class="hs-try">${t("searchExamples").split("|").map((x) => `<button type="button" class="link-btn" data-try="${esc(x)}">${esc(x)}</button>`).join(" · ")}</p>`;
         pop.querySelectorAll("[data-try]").forEach((b) => b.addEventListener("mousedown", (e) => { e.preventDefault(); q.value = b.dataset.try; draw(); }));
@@ -777,10 +789,10 @@
     if (!(await mdInto(el, "home"))) return;
     const fill = (id, html) => { const x = el.querySelector(`#${id}`); if (x) x.outerHTML = html; };
     const st = homeActStats();
-    fill("home-count", `<a href="#stan">${esc(fmt(t("homeCount"), st.mapped.length, st.open.length))}</a>`);
-    fill("home-more", `<li class="hf-more">${esc(fmt(t("homeMore"), st.open.length))}</li>`);
-    fill("home-review", homeActs(st));
-    fill("home-areas", homeAreas());
+    fill("home-count", `<a href="#stan">${esc(fmt(t("homeCount"), st.mapped.length, st.acts.length))}</a>`);
+    fill("home-more", `<li class="hf-more">${esc(fmt(t("homeMore"), st.acts.length))}</li>`);
+    fill("home-acts", `<p class="ac-headline"><span>${esc(t("homeActsMapped"))}:</span> <b>${st.mapped.length}</b> <span class="muted">${esc(fmt(t("acOf"), st.acts.length))}</span></p>${actsChartHtml()}`);
+    fill("home-review", homeInvite(st));
     fill("home-changes", `<div>${homeChanges()}</div>`);
     scrollToAnchor();
   }
@@ -796,29 +808,61 @@
       <span class="dmeter-bar" role="img" aria-label="${esc(`${label ? label + ": " : ""}${value} / ${total}`)}">${segs}</span>
       <span class="dmeter-v">${value}<span class="dmeter-of"> / ${total}</span></span></div>`;
   }
-  // The start page counts acts, not mappings: how many in-force acts with requirements (public text) are mapped,
-  // and how many of those a person has checked in full. Restricted acts (ДСК, NATO) are listed but never mapped publicly.
-  const isMapped = (x) => D.mappedProvs[x.id] && D.mappedProvs[x.id].size;
+  // The start page counts acts, not mappings: how many acts with requirements (reqActs) are mapped, and how many of
+  // those a person has checked in full
   function homeActStats() {
-    const acts = D.sources.filter((x) => x.scope === "core" && IN_EFFECT(x.status) && x.role === "requirements");
-    const open = acts.filter((x) => x.text_access !== "restricted");
-    const mapped = open.filter(isMapped);
+    const acts = reqActs();
+    const mapped = acts.filter(isMapped);
     const reviewed = mapped.filter((x) => {
       const ms = D.mappings.filter((m) => m.control_id && D.provById[m.provision_id] && D.provById[m.provision_id].source_id === x.id);
       return ms.length && ms.every(isReviewed);
     });
-    return { acts, open, mapped, reviewed };
+    return { acts, mapped, reviewed };
   }
-  function homeActs(st = homeActStats()) {
-    return `<div class="meter-box">${meterHtml(t("homeActsMapped"), st.mapped.length, st.open.length, "blue")}
-      ${meterHtml(t("homeActsReviewed"), st.reviewed.length, st.mapped.length, "teal")}</div>`;
+  // Acts in the register by kind of document: one bar per group, scaled to 100% of the group's acts and split into
+  // mapped, with requirements but not yet mapped, and without requirements in force (context, repealed, drafts, not
+  // yet in force). The groups are a small table over source_types.csv; every type it does not name falls into «Інше».
+  // Ukrainian law (the core register, NATO and international acts included) first, its total, then EU law apart.
+  const ACT_GROUPS = [
+    ["laws", ["law", "ua_bill"]], ["cmu", ["cmu_resolution", "cmu_order"]], ["ssscip", ["ssscip_order"]], ["nbu", ["nbu_resolution"]],
+    ["std", ["nd_tzi", "ssscip_std", "dstu", "vst"]], ["nato", ["nato_policy"]], ["other", null],
+  ];
+  const AC_PARTS = ["done", "todo", "none"];
+  const actPart = (x) => (!hasReqs(x) ? "none" : isMapped(x) ? "done" : "todo");
+  function actsChartStats() {
+    const count = (xs) => { const n = { done: 0, todo: 0, none: 0, all: xs.length }; xs.forEach((x) => n[actPart(x)]++); return n; };
+    const core = D.sources.filter((x) => x.scope === "core");
+    const named = new Set(ACT_GROUPS.flatMap(([, ts]) => ts || []));
+    const groups = ACT_GROUPS.map(([id, ts]) => ({ id, n: count(core.filter((x) => (ts ? ts.includes(x.type) : !named.has(x.type)))) }))
+      .filter((g) => g.n.all);
+    return { groups, ua: count(core), eu: count(D.sources.filter((x) => x.scope === "reference")) };
   }
-  // The same count by sector (the roadmap's milestones), public acts only
-  function homeAreas() {
-    return `<div class="area-meters hf-areas">${milestoneStats().map(({ id, xs }) => {
-      const open = xs.filter((x) => x.text_access !== "restricted");
-      return open.length ? meterHtml(t("ms_" + id), open.filter(isMapped).length, open.length, "blue") : "";
-    }).join("")}</div>`;
+  // a segment under 6% of its row keeps its number in the tooltip only
+  function acRow(label, n, cls = "") {
+    const seg = (p) => (n[p] ? `<span class="ac-seg ac-${p}" style="flex-grow:${n[p]}" title="${esc(`${label}. ${t("acPart_" + p)}: ${n[p]}`)}">${n[p] / n.all < 0.06 ? "" : n[p]}</span>` : "");
+    return `<div class="ac-row${cls}"><span class="ac-label">${esc(label)}</span><span class="ac-bar">${AC_PARTS.map(seg).join("")}</span><span class="ac-n">${n.all}</span></div>`;
+  }
+  function actsChartHtml(compact) {
+    const { groups, ua, eu } = actsChartStats();
+    const rows = [...groups.map((g) => [t("acGroup_" + g.id), g.n, ""]), [t("acTotalUa"), ua, " ac-total"], [t("acGroup_eu"), eu, " ac-eu"]];
+    const legend = AC_PARTS.map((p) => `<li><i class="ac-key ac-${p}"></i>${esc(t("acPart_" + p))}</li>`).join("");
+    const aria = fmt(t("acAria"), ua.done + ua.todo, ua.done, ua.all, eu.all);
+    const table = `<div class="sr-only"><table><caption>${esc(t("acTitle"))}</caption><thead><tr><th scope="col">${esc(t("acColGroup"))}</th>
+      ${AC_PARTS.map((p) => `<th scope="col">${esc(t("acPart_" + p))}</th>`).join("")}<th scope="col">${esc(t("acColAll"))}</th></tr></thead>
+      <tbody>${rows.map(([label, n]) => `<tr><th scope="row">${esc(label)}</th>${AC_PARTS.map((p) => `<td>${n[p]}</td>`).join("")}<td>${n.all}</td></tr>`).join("")}</tbody></table></div>`;
+    return `<figure class="acts-chart${compact ? " ac-compact" : ""}"><figcaption class="ac-cap"><b>${esc(t("acTitle"))}</b> <span class="muted">${esc(t("acScale"))}</span></figcaption>
+      <ul class="ac-legend" aria-hidden="true">${legend}</ul>
+      <div class="ac-rows" role="img" aria-label="${esc(aria)}">${rows.map(([label, n, cls]) => acRow(label, n, cls)).join("")}</div>${table}</figure>`;
+  }
+  // The invitation to review on the start page: the honest state of the mappings, why a person's check matters, and the
+  // way to the review order on #/contribute. Once a person has checked some, the tile counts them as progress.
+  function homeInvite(st = homeActStats()) {
+    const total = D.mappings.length, done = D.mappings.filter(isReviewed).length, once = D.mappings.filter(isChecked).length;
+    const status = done ? [fmt(t("inviteDone"), done, total), st.reviewed.length ? fmt(t("inviteActs"), st.reviewed.length) : "", once > done ? fmt(t("homeCheckedOnce"), once) : ""].filter(Boolean).join(" ")
+      : once ? fmt(t("inviteOnce"), once, total) : t("inviteNone");
+    return `<section class="hf-card hf-invite" aria-labelledby="hf-invite-t"><h3 class="hf-kicker" id="hf-invite-t">${esc(t("inviteKicker"))}</h3>
+      <p class="hf-invite-status">${esc(status)}</p><p class="hf-invite-why">${esc(t("inviteWhy"))}</p>
+      <p class="hf-invite-cta"><a class="btn btn-primary" href="#/contribute#review-order">${esc(t("inviteCta"))}</a></p></section>`;
   }
   // How many mappings a second person has checked, counted from the data
   function homeReview() {
@@ -4244,13 +4288,14 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   }
 
   function sourceTabs() {
-    const tab = (k, label, n) => `<a href="#" data-scope="${k}" class="tab"${S.scope === k ? ' aria-current="page"' : ""}>${esc(label)} <span class="muted">${n}</span></a>`;
+    // the count beside a tab is every act of the tab in the register; the tooltip says so, with how many set requirements in force
+    const tab = (k, label, n) => `<a href="#" data-scope="${k}" class="tab"${S.scope === k ? ' aria-current="page"' : ""} title="${esc(fmt(t("tabCountHint"), n, D.sources.filter((x) => x.scope === k && hasReqs(x)).length))}">${esc(label)} <span class="muted">${n}</span></a>`;
     const count = (sc) => D.sources.filter((x) => x.scope === sc).length;
     return `<div class="tabs"><nav class="tabset" aria-label="${esc(t("navSources"))}">${tab("core", t("tabCore"), count("core"))}${tab("reference", t("tabReference"), count("reference"))}</nav></div>`;
   }
 
-  // One page: the key chains first (those that concern the reader, the rest one click away), then every act as a list.
-  // The downloads are the list only: acts with their status, description and tags, without the chains.
+  // One page: the register chart, the tabs, the key chains folded into one line (a link to #chain-<id> or #key-chains
+  // opens them), then every act as a list. The downloads are the list only: acts with their status, description and tags.
   function drawSources(main) {
     const rows = sourceRows();
     const total = D.sources.filter((x) => x.scope === S.scope).length;
@@ -4258,17 +4303,20 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const head = `
       <div class="results-head">
         <h1>${esc(t(S.scope === "core" ? "navSources" : "tabReference"))}</h1>
+        ${actsChartHtml(true)}
         ${sourceTabs()}
         ${S.scope === "reference" ? `<p class="notice">${esc(t("refNote"))}</p>` : ""}
       </div>`;
     const list = `<section class="acts-list" id="acts-list" aria-labelledby="acts-list-h">
-        ${chains ? `<h2 class="chains-all" id="acts-list-h">${esc(t("actsAll"))}</h2>` : `<h2 class="sr-only" id="acts-list-h">${esc(t("actsAll"))}</h2>`}
-        <p class="summary">${esc(fmt(t("srcSummary"), rows.length, total))}</p>
+        <h2 class="sr-only" id="acts-list-h">${esc(t("actsAll"))}</h2>
+        <p class="summary">${esc(fmt(t(rows.length < total && !S.q.trim() ? "srcSummaryHidden" : "srcSummary"), rows.length, total))}</p>
         ${D.unverifiedAppl ? `<p class="data-status">${esc(t("srcUnverified"))}</p>` : ""}
         <div class="exports"><button type="button" class="btn btn-primary" id="s-csv">${esc(t("srcDownload"))}</button><button type="button" class="btn" id="s-xlsx">${esc(t("srcDownloadX"))}</button></div>
         ${sourcesTable(rows)}</section>`;
     main.innerHTML = head + chains + list;
     main.querySelectorAll("[data-chains-all]").forEach((b) => b.addEventListener("click", () => { chainsShowAll = true; drawSources(main); }));
+    const fold = main.querySelector("#key-chains");
+    if (fold) fold.addEventListener("toggle", () => { chainsOpen = fold.open; });
     bindSourceTabs(main);
     const csvBtn = main.querySelector("#s-csv");
     if (csvBtn) {
@@ -4477,13 +4525,14 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   // Key chains on the register page: with a profile, those with a step that concerns the reader come first and the
   // rest wait behind a button; without a profile, all. Each chain folds to its title and first sentence; a link to
   // #chain-<id> opens it. The chain «Захист інформаційних систем» carries the baseline profiles by kind of information.
-  let chainsShowAll = false;
+  let chainsShowAll = false, chainsOpen = false;
   function keyChainsHtml() {
     if (!D.chains.length) return "";
     const exp = expandedSectors();
     const concerns = (c) => !exp || (D.chainSteps[c.id] || []).some((st) => { const x = D.sourceById[st.source_id]; return x && sourceApplies(x, exp); });
     const mine = D.chains.filter(concerns);
-    const open = (S.anchor || "").replace(/^chain-/, "");
+    const open = /^chain-/.test(S.anchor || "") ? S.anchor.replace(/^chain-/, "") : "";
+    if (open || S.anchor === "key-chains") chainsOpen = true;
     const shown = chainsShowAll || !exp || (open && !mine.some((c) => c.id === open)) ? D.chains : mine;
     const items = shown.map((c) => {
       const steps = (D.chainSteps[c.id] || []).map((st) => {
@@ -4504,8 +4553,8 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const more = shown.length < D.chains.length
       ? `<button type="button" class="btn btn-quiet" data-chains-all>${esc(fmt(t("chainsMore"), D.chains.length - mine.length))}</button>` : "";
     const lead = exp ? fmt(t("chainsMine"), mine.length, D.chains.length) : t("chainsLead");
-    return `<section class="key-chains" aria-labelledby="key-chains-h"><h2 class="chains-all" id="key-chains-h">${esc(t("chainsKey"))}</h2>
-      <p class="lead-sm">${esc(lead)} <a href="#/method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>${items}${more}</section>`;
+    return `<details class="key-chains chains-fold" id="key-chains"${chainsOpen ? " open" : ""}><summary><span class="cf-name">${esc(t("chainsKey"))}:</span> ${esc(t("chainsFold"))} <span class="muted">(${D.chains.length})</span></summary>
+      <p class="lead-sm">${esc(lead)} <a href="#/method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>${items}${more}</details>`;
   }
 
 
@@ -4539,7 +4588,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   let tocObserver = null;
   function buildToc(box, el, inGuide) {
     if (!box) return;
-    const heads = [...el.querySelectorAll(inGuide ? "h2" : "h2, h3")].filter((h) => !h.closest(".ncs-map")); // the who's who keeps its bands out of the contents
+    const heads = [...el.querySelectorAll(inGuide ? "h2" : "h2, h3")].filter((h) => !h.closest(".ncs-map, .hf-scheme")); // the who's who and the workflow scheme keep their parts out of the contents
     heads.forEach((h) => { if (!h.id) h.id = slugify(h.textContent); });
     const headList = heads.length ? `<ul class="toc-heads">${heads.map((h) => `<li class="l${h.tagName[1]}"><a href="#${esc(h.id)}">${esc(h.textContent)}</a></li>`).join("")}</ul>` : "";
     box.querySelector("nav").innerHTML = inGuide ? guideLinks(true, headList) : headList;
@@ -5189,9 +5238,9 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const gapsList = sc.items.filter((i) => i.gaps.length).map((i) => `${i.id}: ${i.gaps.map((g) => t("qlGap_" + g)).join(", ")}`);
     return `<div class="table-wrap"><table class="ql-table"><thead><tr><th scope="col">${esc(t("qlMetric"))}</th><th scope="col">${esc(fmt(t("qlNow"), q.version))}</th>${prev ? `<th scope="col">${esc(fmt(t("qlPrev"), prev.version))}</th>` : ""}</tr></thead><tbody>
       ${r.beta_scope ? row(t("qlConverged"), r.beta_done, r.beta_scope, fmt(t("qlConvergedHint"), (r.acts_pending_confirmation || []).length, r.beta_todo), prev && prev.beta_done) : ""}
-      ${row(t("qlConvergedAll"), r.acts_converged, c.acts_in_scope, t("qlConvergedAllHint"), prev && prev.acts_converged)}
-      ${row(t("qlMapped"), c.acts_mapped, c.acts_in_scope, fmt(t("qlMappedHint"), c.acts_provisions_only, c.acts_restricted), prev && prev.acts_mapped)}
-      ${row(t("qlText"), c.acts_with_text, c.acts_in_scope, "", prev && prev.acts_with_text)}
+      ${row(t("qlConvergedAll"), r.acts_converged, c.acts_in_force, t("qlConvergedAllHint"), prev && prev.acts_converged)}
+      ${row(t("qlMapped"), c.acts_mapped, c.acts_in_force, fmt(t("qlMappedHint"), c.acts_provisions_only, c.acts_restricted), prev && prev.acts_mapped)}
+      ${row(t("qlText"), c.acts_with_text, c.acts_in_scope, t("qlTextHint"), prev && prev.acts_with_text)}
       ${row(t("qlAiReview"), r.acts_ai_reviewed, r.acts_ai_reviewable, fmt(t("qlAiReviewHint"), r.ai_reviews.join(", ")), prev && prev.acts_ai_reviewed)}
       ${row(t("qlHuman"), r.mappings_human, c.mappings, "", prev && prev.mappings_human)}
       ${row(t("qlInterp"), interp, c.mappings, t("qlInterpHint"), prev && prev.rows_interpretation)}
@@ -5214,7 +5263,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   ];
   // Per milestone: its acts, how many are mapped, its mappings and how many of them a person has reviewed
   function milestoneStats() {
-    const acts = D.sources.filter((x) => x.scope === "core" && IN_EFFECT(x.status) && x.role === "requirements");
+    const acts = reqActs();
     const buckets = MILESTONES.map(() => []);
     acts.forEach((x) => {
       const sec = new Set((D.applBySource[x.id] || []).map((a) => a.sector_id));
@@ -5224,7 +5273,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       const xs = buckets[i];
       const ids = new Set(xs.map((x) => x.id));
       const ms = D.mappings.filter((m) => m.control_id && D.provById[m.provision_id] && ids.has(D.provById[m.provision_id].source_id));
-      return { id, xs, done: xs.filter((x) => D.mappedProvs[x.id] && D.mappedProvs[x.id].size).length, ms, rev: ms.filter(isReviewed).length };
+      return { id, xs, done: xs.filter(isMapped).length, ms, rev: ms.filter(isReviewed).length };
     });
   }
   // How to contribute: mappings checked by a person, by area (the roadmap's milestones)
