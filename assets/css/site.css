@@ -1985,3 +1985,20 @@ details.key-chain > .band-sys { margin: 0 20px 16px; }
 .ncs-map .band-link { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .ncs-map .band-link::before, .ncs-map .band-link::after { content: ""; flex: 0 1 80px; height: 1px; background: var(--rule); }
 .band-you { margin: 0; text-align: center; border-style: dashed; }
+
+/* translations page */
+.tr-eds dt { font-weight: 600; margin-top: 10px; }
+.tr-eds dd { margin: 2px 0 0; }
+.tr-controls select { max-width: 100%; }
+.tr-table th[scope=row] { white-space: nowrap; vertical-align: top; }
+.tr-table td { vertical-align: top; min-width: 220px; }
+.tr-table tr.tr-function td, .tr-table tr.tr-function th { background: var(--accent-tint); }
+.tr-table tr.tr-category td, .tr-table tr.tr-category th { background: var(--paper); }
+.tr-sim { display: block; font-size: var(--fs-sm); color: var(--muted); }
+.tr-table tr.tr-changed .tr-sim { color: var(--seal); font-weight: 600; }
+.page.tr-page { max-width: 1500px; }
+.tr-page del { background: rgba(214, 69, 65, .2); text-decoration: line-through; text-decoration-color: rgba(214, 69, 65, .8); }
+.tr-page ins { background: rgba(46, 160, 90, .24); text-decoration: none; }
+.tr-page .tr-eds, .tr-page .tr-controls, .tr-page .lede, .tr-page .tr-sum-wrap { max-width: 900px; }
+.tr-sum td { text-align: right; }
+.tr-sum tr.tr-total th, .tr-sum tr.tr-total td { font-weight: 600; }

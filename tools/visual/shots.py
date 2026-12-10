@@ -16,6 +16,7 @@ ROUTES = {
  "guide": "#/guide?lang=uk&page=grc", "method": "#/method?lang=uk", "review": "#/review?lang=uk",
  "inbox": "#/inbox?lang=uk", "articles": "#/articles?lang=uk", "mapping": "#/mapping?lang=uk",
  "scenarios": "#/scenarios?lang=uk", "subscribe": "#/subscribe?lang=uk", "text": "#/text?lang=uk&id=ua-law-2163-viii", "risks": "#/risks?lang=uk",
+ "translations": "#/translations?lang=uk&fn=GV",
 }
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

@@ -413,6 +413,40 @@ def main():
         if not (r["assessment_uk"] and r["assessment_en"]):
             err("approximation.csv", r, "assessment_uk and assessment_en name the assessment and its date")
 
+    # translations: Ukrainian editions of a framework's text, compared on the Translations page
+    eds = {}
+    for r in load("translation_editions.csv"):
+        if r["edition"] in eds:
+            err("translation_editions.csv", r, f"'{r['edition']}' is listed twice")
+        eds[r["edition"]] = r
+        if r["kind"] not in ("original", "official", "standard", "machine"):
+            err("translation_editions.csv", r, f"unknown kind '{r['kind']}'")
+        if r["source_id"] and r["source_id"] not in by_src:
+            err("translation_editions.csv", r, f"unknown source_id '{r['source_id']}'")
+        if not (r["source_id"] or r["url"] or r["kind"] == "machine"):
+            err("translation_editions.csv", r, "an edition that is not a register act needs its url")
+        if not (r["rights_uk"] and r["rights_en"]):
+            err("translation_editions.csv", r, "rights_uk and rights_en say whose the text is and on what terms it is shown")
+    csf_ids = {r["id"] for r in load("controls_csf-2.0.csv")}
+    tr_seen = set()
+    for r in load("translations_csf-2.0.csv"):
+        if r["edition"] not in eds:
+            err("translations_csf-2.0.csv", r, f"unknown edition '{r['edition']}'")
+        elif eds[r["edition"]]["framework"] != "csf-2.0" or eds[r["edition"]]["kind"] == "original":
+            err("translations_csf-2.0.csv", r, f"edition '{r['edition']}' is not a Ukrainian edition of CSF 2.0")
+        if r["id"] not in csf_ids:
+            err("translations_csf-2.0.csv", r, f"unknown CSF 2.0 id '{r['id']}'")
+        if (r["edition"], r["id"]) in tr_seen:
+            err("translations_csf-2.0.csv", r, "listed twice")
+        tr_seen.add((r["edition"], r["id"]))
+        if not r["text"].strip():
+            err("translations_csf-2.0.csv", r, "empty text")
+    for e in eds.values():
+        if e["framework"] == "csf-2.0" and e["kind"] != "original":
+            miss = csf_ids - {i for ed, i in tr_seen if ed == e["edition"]}
+            if miss:
+                warnings.append(f"translations_csf-2.0.csv: edition '{e['edition']}' lacks {len(miss)} CSF 2.0 ids, e.g. {sorted(miss)[0]}")
+
     # key chains: a narrated path through the register (chains.csv + chain_steps.csv)
     chain_rows = load("chains.csv")
     chains = unique("chains.csv", chain_rows)
