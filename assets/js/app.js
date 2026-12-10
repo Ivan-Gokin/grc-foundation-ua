@@ -55,7 +55,7 @@
     });
   }
   if (DARK && DARK.addEventListener) DARK.addEventListener("change", themeButton);
-  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text"];
+  const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "translations"];
   const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
   const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview"];
   // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
@@ -225,6 +225,12 @@
       if (ORG_FWS.includes(p.get("fw"))) RV.fw = p.get("fw");
     }
     if (S.view === "inbox") S.ibTab = p.get("tab") === "owner" ? "owner" : "reviews";
+    if (S.view === "translations") {
+      // std picks the framework; old links with only fn/a/b/only (before the hub) still open NIST CSF
+      const legacy = ["fn", "a", "b", "only"].some((k) => p.has(k));
+      const std = TR_STDS.includes(p.get("std")) ? p.get("std") : legacy ? "csf-2.0" : "";
+      S.tr = { std, fn: TR_FNS.includes(p.get("fn")) ? p.get("fn") : "", a: p.get("a") || TR_PAIR[0], b: p.get("b") || TR_PAIR[1], only: p.get("only") === "1" };
+    }
     if (S.view === "text") S.text = { id: p.get("id") || "", part: p.get("part") || "", ref: p.get("ref") || "" };
     if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
     // a mapping address without its key (a cut link, or typed by hand) opens the list of controls, where every mapping is
@@ -271,6 +277,13 @@
         if (S.stab === "library" && S.scClass) p.set("cls", S.scClass);
         if (S.stab === "library" && S.scGain) p.set("gain", S.scGain);
       }
+    }
+    if (S.view === "translations" && S.tr) {
+      p.delete("s");
+      if (S.tr.std) p.set("std", S.tr.std);
+      if (S.tr.std && S.tr.fn) p.set("fn", S.tr.fn);
+      if (S.tr.std && (S.tr.a !== TR_PAIR[0] || S.tr.b !== TR_PAIR[1])) { p.set("a", S.tr.a); p.set("b", S.tr.b); }
+      if (S.tr.std && S.tr.only) p.set("only", "1");
     }
     if (S.view === "text" && S.text) { p.delete("s"); p.set("id", S.text.id); if (S.text.part) p.set("part", S.text.part); if (S.text.ref) p.set("ref", S.text.ref); }
     if (S.view === "mapping" && S.mid) { p.delete("s"); p.set("id", S.mid.id); p.set("fw", S.mid.fw); p.set("c", S.mid.c); }
@@ -420,12 +433,13 @@
     // group of About and opens from the search field. Guides and articles live in the footer and in links from the steps.
     const repoUrl = (CFG.repoUrl || "").replace(/\/$/, "");
     const rich = (href, on, k, d, ext) => `<li><a href="${href}"${cur(on)}${ext ? ' target="_blank" rel="noopener"' : ""}><b>${esc(t(k))}</b><span>${esc(d)}</span></a></li>`;
-    const dirOn = ["sources", "controls"].includes(S.view) || (S.view === "scenarios" && S.stab !== "propose");
+    const dirOn = ["sources", "controls", "translations"].includes(S.view) || (S.view === "scenarios" && S.stab !== "propose");
     const aboutBody = `<p class="menu-group">${esc(t("navDirectory"))}</p><ul class="menu-rich">
         ${rich("#/sources", S.view === "sources", "navSources", fmt(t("navSourcesD"), reqActsCount()))}
         ${rich("#/controls", S.view === "controls", "navControls", t("navControlsD"))}
         ${rich("#/scenarios", S.view === "scenarios" && S.stab !== "propose", "navScenarios", t("navScenariosD"))}
-        ${rich("#/about#about-ncs", false, "navMap", t("navMapD"))}</ul>
+        ${rich("#/about#about-ncs", false, "navMap", t("navMapD"))}
+        ${rich("#/translations", S.view === "translations", "navTranslations", t("navTranslationsD"))}</ul>
       <p class="menu-group">${esc(t("navAbout"))}</p><ul class="menu-rich">
         ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
         ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
@@ -636,7 +650,7 @@
         .catch((e) => { app.innerHTML = `<p class="notice">${esc(fmt(t("loadError"), e.message))}</p>`; });
       return;
     }
-    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, inbox: renderInbox, scenarios: renderScenarios, subscribe: renderSubscribe })[S.view]();
+    ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, translations: renderTranslations, inbox: renderInbox, scenarios: renderScenarios, subscribe: renderSubscribe })[S.view]();
     if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   }
 
@@ -2794,6 +2808,127 @@
       const jump = () => { const el = document.getElementById(`l${hit.start}`); if (el) el.scrollIntoView({ block: "center" }); };
       if (hit) { jump(); document.getElementById("text-jump").onclick = jump; }
     }).catch(() => { document.getElementById("text-body").innerHTML = `<p class="hint">${esc(t("paraError"))}</p>`; });
+  }
+
+  // ------------------------------------------------------------------ translations: Ukrainian editions of NIST CSF 2.0
+  // The English original (controls_csf-2.0.csv) beside each Ukrainian edition (translations_csf-2.0.csv, described in
+  // translation_editions.csv), with a word diff between the two editions the reader picks. Loaded on first visit.
+  const TR_FNS = ["GV", "ID", "PR", "DE", "RS", "RC"];
+  // the hub lists every framework; only those in TR_STDS have a comparison so far, the rest are marked «готується»
+  const TR_STDS = ["csf-2.0"];
+  const TR_HUB = ["csf-2.0", "sp800-53", "iso27001", "terms"];
+  const TR_PAIR = ["ua-ssscip-75-2026", "std-04-002-2026-v"];
+  const TR = { p: null, eds: [], byEd: {} };
+  function loadTranslations() {
+    if (!TR.p) TR.p = Promise.all([loadCsv("translation_editions.csv"), loadCsv("translations_csf-2.0.csv")]).then(([eds, rows]) => {
+      TR.eds = eds.filter((e) => e.framework === "csf-2.0").sort((x, y) => +x.sort - +y.sort);
+      rows.forEach((r) => ((TR.byEd[r.edition] = TR.byEd[r.edition] || {})[r.id] = r));
+    });
+    return TR.p;
+  }
+  // words compared without case and punctuation; the spaces and punctuation stay with the word before them
+  const trWords = (s) => (String(s || "").match(/\S+\s*/g) || []).map((raw) => ({ raw, key: raw.toLowerCase().replace(/[’ʼ']/g, "'").replace(/[^\p{L}\p{N}'-]/gu, "") }));
+  function trDiff(a, b) {
+    const A = trWords(a), B = trWords(b), n = A.length, m = B.length;
+    const T = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+      T[i][j] = A[i].key && A[i].key === B[j].key ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+    const keepA = new Array(n).fill(false), keepB = new Array(m).fill(false);
+    for (let i = 0, j = 0; i < n && j < m;) {
+      if (A[i].key && A[i].key === B[j].key) { keepA[i++] = true; keepB[j++] = true; }
+      else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++;
+    }
+    A.forEach((w, i) => { if (!w.key) keepA[i] = true; }); // a lone dash or bracket is not a change
+    B.forEach((w, j) => { if (!w.key) keepB[j] = true; });
+    const words = A.filter((w) => w.key).length + B.filter((w) => w.key).length;
+    const same = 2 * T[0][0];
+    const mark = (ws, keep, tag) => ws.map((w, i) => (keep[i] ? esc(w.raw) : `<${tag}>${esc(w.raw.trimEnd())}</${tag}>${esc(w.raw.slice(w.raw.trimEnd().length))}`)).join("");
+    return { a: mark(A, keepA, "del"), b: mark(B, keepB, "ins"), sim: words ? same / words : 1 };
+  }
+  const trClass = (sim) => (sim >= 0.999 ? "same" : sim >= 0.9 ? "minor" : "changed");
+  function renderTranslations() {
+    S.tr = S.tr || { std: "", fn: "", a: TR_PAIR[0], b: TR_PAIR[1], only: false };
+    if (!S.tr.std) return renderTranslationsHub();
+    setTitle(t("trTitle"));
+    app.innerHTML = `<article class="page tr-page"><p class="crumbs"><a href="#/translations?lang=${S.lang}">${esc(t("trHubTitle"))}</a></p><h1>${esc(t("trTitle"))}</h1><p class="lede">${esc(t("trLede"))}</p>
+      <div id="tr-body"><p class="hint">${esc(t("paraLoading"))}</p></div></article>`;
+    focusHeading();
+    loadTranslations().then(drawTranslations).catch(() => { document.getElementById("tr-body").innerHTML = `<p class="hint">${esc(t("trError"))}</p>`; });
+  }
+  function renderTranslationsHub() {
+    setTitle(t("trHubTitle"));
+    const card = (k) => {
+      const live = TR_STDS.includes(k);
+      const body = `<h3>${esc(t("trHub_" + k))}</h3><p>${esc(t("trHub_" + k + "D"))}</p>${live ? "" : `<p class="tr-soon">${esc(t("trSoon"))}</p>`}`;
+      return live ? `<a class="card" href="#/translations?lang=${S.lang}&std=${k}">${body}</a>` : `<div class="card tr-off" aria-disabled="true">${body}</div>`;
+    };
+    app.innerHTML = `<article class="page"><h1>${esc(t("trHubTitle"))}</h1><p class="lede">${esc(t("trHubLede"))}</p>
+      <div class="cards tr-hub">${TR_HUB.map(card).join("")}</div></article>`;
+    focusHeading();
+  }
+  function drawTranslations() {
+    const box = document.getElementById("tr-body");
+    if (S.view !== "translations" || !box) return;
+    const q = S.tr, uk = TR.eds.filter((e) => e.kind !== "original");
+    if (!uk.some((e) => e.edition === q.a)) q.a = TR_PAIR[0];
+    if (!uk.some((e) => e.edition === q.b) || q.b === q.a) q.b = uk.find((e) => e.edition !== q.a).edition;
+    const edTitle = (e) => L(e, "title");
+    const edLink = (e) => {
+      const src = e.source_id && D.sourceById[e.source_id];
+      return src ? `<a href="${actHref(src)}">${esc(t("trInRegister"))}</a>` : e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : "";
+    };
+    const csf = D.controls["csf-2.0"] || [];
+    const rows = csf.filter((c) => !q.fn || c.id === q.fn || c.id.startsWith(q.fn + "."));
+    const text = (ed, id) => (TR.byEd[ed] && TR.byEd[ed][id]) || null;
+    const diffs = {};
+    rows.forEach((c) => {
+      const x = text(q.a, c.id), y = text(q.b, c.id);
+      if (x && y) diffs[c.id] = { text: trDiff(x.text, y.text), name: c.level === "subcategory" ? null : trDiff(x.name, y.name) };
+    });
+    // the summary counts subcategories only: functions and categories are headings
+    const tally = TR_FNS.map((f) => {
+      const subs = csf.filter((c) => c.level === "subcategory" && c.id.startsWith(f + "."));
+      const n = { same: 0, minor: 0, changed: 0 };
+      subs.forEach((c) => { const x = text(q.a, c.id), y = text(q.b, c.id); if (x && y) n[trClass(trDiff(x.text, y.text).sim)]++; });
+      return [f, n];
+    });
+    const tot = tally.reduce((s, [, n]) => ({ same: s.same + n.same, minor: s.minor + n.minor, changed: s.changed + n.changed }), { same: 0, minor: 0, changed: 0 });
+    const opt = (sel) => uk.map((e) => `<option value="${esc(e.edition)}"${e.edition === sel ? " selected" : ""}>${esc(edTitle(e))}</option>`).join("");
+    const fnBtn = (f) => `<button type="button" data-fn="${f}" aria-pressed="${q.fn === f}">${f ? esc(f) : esc(t("trAll"))}</button>`;
+    const cols = TR.eds;
+    const cell = (e, c, d) => {
+      if (e.kind === "original") return `<td lang="en">${c.level === "subcategory" ? "" : `<b>${esc(c.name_en)}</b>. `}${esc(c.text_en)}</td>`;
+      const r = text(e.edition, c.id);
+      if (!r) return `<td class="tr-none">—</td>`;
+      const side = e.edition === q.a ? "a" : e.edition === q.b ? "b" : "";
+      const name = c.level === "subcategory" ? "" : `<b>${side && d && d.name ? d.name[side] : esc(r.name)}</b>. `;
+      return `<td lang="uk"${side ? ` class="tr-${side}"` : ""}>${name}${side && d ? d.text[side] : esc(r.text)}</td>`;
+    };
+    const body = rows.map((c) => {
+      const d = diffs[c.id], cls = d ? trClass(d.text.sim) : "";
+      if (q.only && c.level === "subcategory" && cls === "same") return "";
+      const head = c.level !== "subcategory";
+      return `<tr class="tr-${c.level}${cls ? ` tr-${cls}` : ""}"><th scope="row"><code>${esc(c.id)}</code>${d ? `<span class="tr-sim" title="${esc(t("trSimTip"))}">${Math.round(d.text.sim * 100)}%</span>` : ""}</th>${cols.map((e) => cell(e, c, d)).join("")}</tr>`;
+    }).join("");
+    box.innerHTML = `<section class="tr-eds"><h2>${esc(t("trEditions"))}</h2><dl>${cols.map((e) => `<dt>${esc(edTitle(e))}</dt>
+        <dd>${esc(L(e, "status"))} <span class="hint">${esc(L(e, "rights"))}</span> ${edLink(e)}</dd>`).join("")}</dl></section>
+      <section class="tr-controls" aria-label="${esc(t("trCompare"))}">
+        <p><label>${esc(t("trCompare"))} <select id="tr-a">${opt(q.a)}</select></label> <label>${esc(t("trWith"))} <select id="tr-b">${opt(q.b)}</select></label>
+          <button type="button" class="link-btn" id="tr-swap">${esc(t("trSwap"))}</button></p>
+        <p class="tr-fns"><span class="seg" role="group" aria-label="${esc(t("trFn"))}">${["", ...TR_FNS].map(fnBtn).join("")}</span></p>
+        <p><label><input type="checkbox" id="tr-only"${q.only ? " checked" : ""}> ${esc(t("trOnly"))}</label></p>
+        <p class="hint">${esc(t("trLegend"))} <del>${esc(t("trLegendDel"))}</del> <ins>${esc(t("trLegendIns"))}</ins></p></section>
+      <section class="tr-sum-wrap"><h2>${esc(t("trSummary"))}</h2><div class="table-wrap"><table class="tr-sum"><thead><tr><th>${esc(t("trFn"))}</th><th>${esc(t("trSame"))}</th><th>${esc(t("trMinor"))}</th><th>${esc(t("trChanged"))}</th></tr></thead>
+        <tbody>${tally.map(([f, n]) => `<tr><th scope="row">${f}</th><td>${n.same}</td><td>${n.minor}</td><td>${n.changed}</td></tr>`).join("")}
+        <tr class="tr-total"><th scope="row">${esc(t("trTotal"))}</th><td>${tot.same}</td><td>${tot.minor}</td><td>${tot.changed}</td></tr></tbody></table></div>
+        <p class="hint">${esc(t("trSumNote"))}</p></section>
+      <div class="table-wrap"><table class="tr-table"><thead><tr><th>ID</th>${cols.map((e) => `<th>${esc(edTitle(e))}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+    const redraw = () => { writeHash(); drawTranslations(); };
+    box.querySelectorAll("[data-fn]").forEach((b) => (b.onclick = () => { q.fn = b.dataset.fn; redraw(); }));
+    document.getElementById("tr-a").onchange = (e) => { q.a = e.target.value; if (q.a === q.b) q.b = uk.find((x) => x.edition !== q.a).edition; redraw(); };
+    document.getElementById("tr-b").onchange = (e) => { q.b = e.target.value; if (q.a === q.b) q.a = uk.find((x) => x.edition !== q.b).edition; redraw(); };
+    document.getElementById("tr-swap").onclick = () => { [q.a, q.b] = [q.b, q.a]; redraw(); };
+    document.getElementById("tr-only").onchange = (e) => { q.only = e.target.checked; redraw(); };
   }
 
   // ------------------------------------------------------------------ review inbox (the maintainer's)

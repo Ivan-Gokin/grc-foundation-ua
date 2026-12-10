@@ -139,6 +139,9 @@
 
 ## Site (unreleased)
 
+- **Translations: a hub page.** `#/translations` now lists the frameworks (NIST CSF 2.0, NIST SP 800-53, ISO/IEC 27001, terminology); the reader picks one, then the editions to compare. Only NIST CSF 2.0 has a comparison so far (`#/translations?std=csf-2.0`); the others are marked «Готується». Old links with `fn`, `a`, `b` or `only` still open the CSF comparison.
+- **New page: Translations (#/translations).** NIST CSF 2.0 in the English original beside its Ukrainian editions: the catalogue of measures in SSSCIP Order No. 75/2026, the standard СТД-04-002-2026-В (Annex A, in effect from 30.11.2026) and a machine translation of the original made by AI and labelled as such. The reader picks two editions to compare; words only in one are marked, each row shows the share of common words, and a summary counts identical, nearly identical and changed subcategories per function. Data: `data/translation_editions.csv`, `data/translations_csf-2.0.csv` (validated; the СТД text is not under CC BY 4.0, see README). Extractor: `tools/translations/extract_csf.py`.
+
 - **Human review reaches the workbooks by the same path as the AI review.** New `python3 scripts/reviews.py ops`. It turns every verdict the maintainer accepted in `reviews/` into edit ops for `tools/review/apply_ops.py`:
   - a link with an accepted «correct» becomes `reviewed`, with the reviewers' logins in `reviewed_by`;
   - an accepted «wrong» with a proposed control replaces the link, keeping its relationship and parameter;
