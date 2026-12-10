@@ -226,7 +226,10 @@
     }
     if (S.view === "inbox") S.ibTab = p.get("tab") === "owner" ? "owner" : "reviews";
     if (S.view === "translations") {
-      S.tr = { fn: TR_FNS.includes(p.get("fn")) ? p.get("fn") : "", a: p.get("a") || TR_PAIR[0], b: p.get("b") || TR_PAIR[1], only: p.get("only") === "1" };
+      // std picks the framework; old links with only fn/a/b/only (before the hub) still open NIST CSF
+      const legacy = ["fn", "a", "b", "only"].some((k) => p.has(k));
+      const std = TR_STDS.includes(p.get("std")) ? p.get("std") : legacy ? "csf-2.0" : "";
+      S.tr = { std, fn: TR_FNS.includes(p.get("fn")) ? p.get("fn") : "", a: p.get("a") || TR_PAIR[0], b: p.get("b") || TR_PAIR[1], only: p.get("only") === "1" };
     }
     if (S.view === "text") S.text = { id: p.get("id") || "", part: p.get("part") || "", ref: p.get("ref") || "" };
     if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
@@ -277,9 +280,10 @@
     }
     if (S.view === "translations" && S.tr) {
       p.delete("s");
-      if (S.tr.fn) p.set("fn", S.tr.fn);
-      if (S.tr.a !== TR_PAIR[0] || S.tr.b !== TR_PAIR[1]) { p.set("a", S.tr.a); p.set("b", S.tr.b); }
-      if (S.tr.only) p.set("only", "1");
+      if (S.tr.std) p.set("std", S.tr.std);
+      if (S.tr.std && S.tr.fn) p.set("fn", S.tr.fn);
+      if (S.tr.std && (S.tr.a !== TR_PAIR[0] || S.tr.b !== TR_PAIR[1])) { p.set("a", S.tr.a); p.set("b", S.tr.b); }
+      if (S.tr.std && S.tr.only) p.set("only", "1");
     }
     if (S.view === "text" && S.text) { p.delete("s"); p.set("id", S.text.id); if (S.text.part) p.set("part", S.text.part); if (S.text.ref) p.set("ref", S.text.ref); }
     if (S.view === "mapping" && S.mid) { p.delete("s"); p.set("id", S.mid.id); p.set("fw", S.mid.fw); p.set("c", S.mid.c); }
@@ -2810,6 +2814,9 @@
   // The English original (controls_csf-2.0.csv) beside each Ukrainian edition (translations_csf-2.0.csv, described in
   // translation_editions.csv), with a word diff between the two editions the reader picks. Loaded on first visit.
   const TR_FNS = ["GV", "ID", "PR", "DE", "RS", "RC"];
+  // the hub lists every framework; only those in TR_STDS have a comparison so far, the rest are marked «готується»
+  const TR_STDS = ["csf-2.0"];
+  const TR_HUB = ["csf-2.0", "sp800-53", "iso27001", "terms"];
   const TR_PAIR = ["ua-ssscip-75-2026", "std-04-002-2026-v"];
   const TR = { p: null, eds: [], byEd: {} };
   function loadTranslations() {
@@ -2840,12 +2847,24 @@
   }
   const trClass = (sim) => (sim >= 0.999 ? "same" : sim >= 0.9 ? "minor" : "changed");
   function renderTranslations() {
-    S.tr = S.tr || { fn: "", a: TR_PAIR[0], b: TR_PAIR[1], only: false };
+    S.tr = S.tr || { std: "", fn: "", a: TR_PAIR[0], b: TR_PAIR[1], only: false };
+    if (!S.tr.std) return renderTranslationsHub();
     setTitle(t("trTitle"));
-    app.innerHTML = `<article class="page tr-page"><h1>${esc(t("trTitle"))}</h1><p class="lede">${esc(t("trLede"))}</p>
+    app.innerHTML = `<article class="page tr-page"><p class="crumbs"><a href="#/translations?lang=${S.lang}">${esc(t("trHubTitle"))}</a></p><h1>${esc(t("trTitle"))}</h1><p class="lede">${esc(t("trLede"))}</p>
       <div id="tr-body"><p class="hint">${esc(t("paraLoading"))}</p></div></article>`;
     focusHeading();
     loadTranslations().then(drawTranslations).catch(() => { document.getElementById("tr-body").innerHTML = `<p class="hint">${esc(t("trError"))}</p>`; });
+  }
+  function renderTranslationsHub() {
+    setTitle(t("trHubTitle"));
+    const card = (k) => {
+      const live = TR_STDS.includes(k);
+      const body = `<h3>${esc(t("trHub_" + k))}</h3><p>${esc(t("trHub_" + k + "D"))}</p>${live ? "" : `<p class="tr-soon">${esc(t("trSoon"))}</p>`}`;
+      return live ? `<a class="card" href="#/translations?lang=${S.lang}&std=${k}">${body}</a>` : `<div class="card tr-off" aria-disabled="true">${body}</div>`;
+    };
+    app.innerHTML = `<article class="page"><h1>${esc(t("trHubTitle"))}</h1><p class="lede">${esc(t("trHubLede"))}</p>
+      <div class="cards tr-hub">${TR_HUB.map(card).join("")}</div></article>`;
+    focusHeading();
   }
   function drawTranslations() {
     const box = document.getElementById("tr-body");
