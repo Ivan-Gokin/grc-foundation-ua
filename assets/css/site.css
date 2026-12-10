@@ -2035,3 +2035,47 @@ details.key-chain > .band-sys { margin: 0 20px 16px; }
 .prio-head .muted { display: block; }
 .prio-item .dmeter { margin: 4px 0 2px; }
 .src-share { margin: 4px 0 0; }
+/* what a document must contain (#/checklist, #98): the documents as pills, the elements by section, the draft check
+   and the brief for AI */
+.page.ck-page { max-width: 1000px; }
+.ck-docs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.ck-docs .rv-pill { text-decoration: none; }
+.ck-desc { max-width: 80ch; color: var(--ink); }
+.ck-profile { margin: 12px 0 8px; }
+.ck-profile .toggle { margin-top: 6px; }
+.ck-page .exports { margin: 8px 0 4px; }
+h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
+.ck-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ck-item { padding: 12px 16px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: var(--surface); }
+.ck-item.ck-off { border-left-color: var(--rule); opacity: .72; }
+.ck-head { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.ck-head .ctl-id { flex: none; }
+.ck-el { flex: 1 1 320px; font-weight: 600; line-height: 1.4; }
+.ck-addr { margin: 4px 0 0; }
+.ck-src, .ck-prm { margin: 6px 0 0; font-size: var(--fs-ui); }
+.ck-src ul, .ck-prm ul { margin: 2px 0 0; padding-left: 20px; }
+.ck-src li, .ck-prm li { margin: 2px 0; overflow-wrap: anywhere; }
+.ck-other > summary { cursor: pointer; color: var(--accent); font-size: var(--fs-sm); margin-top: 4px; }
+.ck-note { margin: 6px 0 0; font-size: var(--fs-ui); max-width: 90ch; }
+.badge.ck-st-required { color: var(--accent-strong); background: var(--accent-tint); border-color: transparent; }
+.badge.ck-st-recommended { color: var(--muted); border-style: dashed; }
+.badge.ck-res-found { color: var(--ok); background: var(--ok-tint); border-color: transparent; }
+.badge.ck-res-partial { color: var(--warn); background: var(--warn-tint); border-color: transparent; }
+.badge.ck-res-missing { color: var(--danger); background: var(--danger-tint); border-color: transparent; }
+.ck-check, .ck-brief { margin-top: 28px; }
+.ck-check h2, .ck-brief h2 { margin-top: 0; }
+.ck-check-in { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 12px 20px; align-items: start; }
+.ck-check-in textarea, .ck-fields input { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); width: 100%; box-sizing: border-box; }
+.ck-check-in textarea { resize: vertical; min-height: 120px; }
+.ck-check-in input[type="file"] { max-width: 100%; }
+.ck-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 20px; }
+.ck-fields .field span { font-weight: 500; font-size: var(--fs-ui); }
+.ck-fields code { font-size: var(--fs-xs); color: var(--muted); }
+@media (max-width: 640px) { .ck-check-in { grid-template-columns: 1fr; } .ck-item { padding: 10px 12px; } }
+/* working with AI: the modes the acts allow for the reader's profile (content/guide/ai.*.md) */
+.ai-profile { margin: 12px 0 20px; }
+.ai-modes th[scope=row] { width: 36%; }
+.badge.ai-v-yes { color: var(--ok); background: var(--ok-tint); border-color: transparent; }
+.badge.ai-v-cond { color: var(--warn); background: var(--warn-tint); border-color: transparent; }
+.badge.ai-v-ph { color: var(--accent-strong); background: var(--accent-tint); border-color: transparent; }
+.badge.ai-v-no { color: var(--danger); background: var(--danger-tint); border-color: transparent; }

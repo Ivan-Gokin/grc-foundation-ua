@@ -1307,6 +1307,152 @@
       }
     },
     {
+      "name": "documents",
+      "path": "documents.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "title": "Documents with a content checklist",
+      "description": "Key documents an organisation has to write, for which data/doc_checklists.csv lists what the document must contain (issue #98): the incident response plan, the cyber protection plan, the business continuity and recovery plan. The site shows each at #/checklist?doc=<id>.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Document id, used in the address (#/checklist?doc=ir-plan) and in doc_checklists.doc_id."
+          },
+          {
+            "name": "sort",
+            "type": "integer",
+            "description": "Order on the site."
+          },
+          {
+            "name": "policy_id",
+            "type": "string",
+            "description": "policies.id of the matching document in «Куди внести»; empty if none."
+          },
+          {
+            "name": "name_uk",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "description_uk",
+            "type": "string",
+            "description": "What the document is and which acts set its content."
+          },
+          {
+            "name": "description_en",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "doc-checklists",
+      "path": "doc_checklists.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "title": "What a document must contain: checklists traced to provisions",
+      "description": "One row per element a document must (or is recommended to) contain, traced to the provisions that require it (issue #98). Where acts overlap, one element names all of them; where they differ (deadlines, periods), the element stays one and its parameters (data/parameters.csv) show the values. The site filters the elements by the reader's profile with the same addressee logic as the rest of the site, exports them to Excel and Markdown, checks a draft against the keywords in the browser and builds a brief for AI. AI-drafted: every row is checked=AI until a person proofreads it.",
+      "x-source": "hand-written (scripts/validate.py check_checklists)",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Element id: <document prefix>-NN (ir-01, cp-01, bc-01)."
+          },
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "documents.id"
+          },
+          {
+            "name": "sort",
+            "type": "integer",
+            "description": "Order within the document."
+          },
+          {
+            "name": "section_uk",
+            "type": "string",
+            "description": "Section of the document the element belongs to."
+          },
+          {
+            "name": "section_en",
+            "type": "string"
+          },
+          {
+            "name": "element_uk",
+            "type": "string",
+            "description": "What the document must contain, in the project's words (no act text is quoted)."
+          },
+          {
+            "name": "element_en",
+            "type": "string"
+          },
+          {
+            "name": "provision_ids",
+            "type": "string",
+            "description": "provisions.id of every provision the element rests on, separated by ';'. At least one."
+          },
+          {
+            "name": "other_refs_uk",
+            "type": "string",
+            "description": "Optional: the exact place in an act whose paragraph has no provision row yet (the Order 75 form of the cyber protection plan, an annex of the Order 143 recommendations)."
+          },
+          {
+            "name": "applies_to",
+            "type": "string",
+            "description": "Who the element applies to, in the applies_to grammar over sectors.csv (';' any of, '+' all of, '!' except), shown as «Стосується лише»; empty: everyone its provisions apply to."
+          },
+          {
+            "name": "parameter_ids",
+            "type": "string",
+            "description": "parameters.id of the legal values (deadlines, frequencies) for the element, separated by ';'. Each belongs to one of the element's provisions."
+          },
+          {
+            "name": "mandatory",
+            "type": "string",
+            "description": "yes: at least one provision binds; conditional: binds only the addressees in applies_to; recommended: only recommendations (e.g. the Order 143 methodological recommendations). The site works out the status for the reader's profile from the provisions that reach it.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "conditional",
+                "recommended"
+              ]
+            }
+          },
+          {
+            "name": "keywords_uk",
+            "type": "string",
+            "description": "For the local check of a draft: groups separated by ';', all of which should appear; inside a group, alternative word stems separated by '|', matched at the start of a word, case-insensitive."
+          },
+          {
+            "name": "keywords_en",
+            "type": "string",
+            "description": "The same for a document written in English."
+          },
+          {
+            "name": "note_uk",
+            "type": "string",
+            "description": "Where the acts differ or the element needs a comment."
+          },
+          {
+            "name": "note_en",
+            "type": "string"
+          },
+          {
+            "name": "checked",
+            "type": "string",
+            "description": "AI (drafted by AI, not proofread) or the GitHub login of the person who checked the row against the acts."
+          }
+        ]
+      }
+    },
+    {
       "name": "reviews",
       "path": "reviews.csv",
       "format": "csv",

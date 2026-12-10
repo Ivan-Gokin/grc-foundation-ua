@@ -218,6 +218,81 @@ def check_parameters(prov_rows, map_rows, sectors, b53):
         warnings.append(f"{name}: {stale} rows no longer match their parameter text")
 
 
+CHECK_MANDATORY = {"yes", "conditional", "recommended"}
+
+
+def check_checklists(prov_rows, sectors, src_rows):
+    """data/documents.csv and data/doc_checklists.csv (issue #98): what a document must contain, element by element,
+    each traced to provisions. Unknown provisions, parameters, documents or addressee codes and repeated ids are errors.
+    The status must agree with the provisions: «recommended» rests on recommendations only, «yes» and «conditional» on
+    at least one binding provision, and «conditional» (and only it) names its addressees in applies_to."""
+    if not (DATA / "documents.csv").exists() and not (DATA / "doc_checklists.csv").exists():
+        return
+    docs = load("documents.csv")
+    doc_ids = unique("documents.csv", docs)
+    for r in docs:
+        if r["policy_id"] and r["policy_id"] not in POLICIES:
+            err("documents.csv", r, f"unknown policy_id '{r['policy_id']}' (data/policies.csv)")
+        if not r["sort"].isdigit():
+            err("documents.csv", r, "sort must be a whole number")
+        for f in ("name_uk", "name_en"):
+            if not r[f].strip():
+                err("documents.csv", r, f"{f} is required")
+    provs = {r["id"]: r for r in prov_rows}
+    binding = {r["id"]: r["binding"] for r in src_rows}
+    params = {r["id"]: r for r in load("parameters.csv")} if (DATA / "parameters.csv").exists() else {}
+    name = "doc_checklists.csv"
+    rows = load(name)
+    unique(name, rows)
+    used = set()
+    for r in rows:
+        if r["doc_id"] not in doc_ids:
+            err(name, r, f"unknown doc_id '{r['doc_id']}' (documents.csv)")
+        used.add(r["doc_id"])
+        if not r["sort"].isdigit():
+            err(name, r, "sort must be a whole number")
+        for f in ("section_uk", "section_en", "element_uk", "element_en", "keywords_uk", "checked"):
+            if not r[f].strip():
+                err(name, r, f"{f} is required")
+        pids = [x.strip() for x in r["provision_ids"].split(";") if x.strip()]
+        if not pids:
+            err(name, r, "provision_ids: at least one provision is required")
+        if len(pids) != len(set(pids)):
+            err(name, r, "provision_ids repeats a provision")
+        unknown = [p for p in pids if p not in provs]
+        for p in unknown:
+            err(name, r, f"unknown provision '{p}'")
+        known = [provs[p] for p in pids if p in provs]
+        for x in filter(None, (y.strip() for y in r["parameter_ids"].split(";"))):
+            if x not in params:
+                err(name, r, f"unknown parameter '{x}' (parameters.csv)")
+            elif params[x]["provision_id"] not in pids:
+                err(name, r, f"parameter '{x}' belongs to {params[x]['provision_id']}, which is not among the element's provisions")
+        for term in filter(None, r["applies_to"].split(";")):
+            parts = term.split("+")
+            for part in parts:
+                if not part or part.lstrip("!") not in sectors:
+                    err(name, r, f"applies_to: unknown sector '{part.lstrip('!')}' (sectors.csv)")
+            if all(x.startswith("!") for x in parts):
+                err(name, r, f"applies_to term '{term}' needs at least one sector without '!'")
+        m = r["mandatory"]
+        if m not in CHECK_MANDATORY:
+            err(name, r, f"mandatory='{m}' not in {sorted(CHECK_MANDATORY)}")
+        elif known and not unknown:
+            binds = any(p["provision_type"] == "substantive" and binding.get(p["source_id"]) == "mandatory" for p in known)
+            if m == "recommended" and binds:
+                err(name, r, "mandatory=recommended, but a provision binds: use yes or conditional")
+            if m != "recommended" and not binds:
+                err(name, r, f"mandatory={m}, but no provision binds (only recommendations or definitions): use recommended")
+        if (m == "conditional") != bool(r["applies_to"].strip()) and m in ("yes", "conditional"):
+            err(name, r, "conditional elements, and only they, name their addressees in applies_to")
+        for f in ("keywords_uk", "keywords_en"):
+            if r[f] and any(not alt.strip() for grp in r[f].split(";") for alt in grp.split("|")):
+                err(name, r, f"{f}: empty group or alternative (groups ';', alternatives '|')")
+    for d in sorted(doc_ids - used):
+        err("documents.csv", {"_line": "-"}, f"document '{d}' has no elements in {name}")
+
+
 def unique(name, rows, key="id", pattern=ID_RE):
     seen = set()
     for r in rows:
@@ -782,6 +857,7 @@ def main():
             warnings.append(f"sp800-53/map_csf-2.0_sp800-53r5.csv:{r['_line']}: '{sid}' not in baselines_ua.csv")
 
     check_parameters(prov_rows, map_rows, sectors, b53)
+    check_checklists(prov_rows, sectors, src_rows)
 
     unverified = sum(1 for r in src_rows if r["status"] != "repealed" and not r["last_verified"])
     if unverified:
