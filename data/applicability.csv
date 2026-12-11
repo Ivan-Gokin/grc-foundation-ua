@@ -47,7 +47,7 @@ ua-cmu-939-2013,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-cmu-121-1998,public-sector,,"entity tags, register 2026-10",no,,,
 ua-cmu-736-2016,state-bodies,,"п. 1 Типової інструкції: органи державної влади, інші державні органи, ОМС (з рядків, перенесено на рівень акта)",yes,,,
 ua-cmu-1433-2003,public-sector,,"entity tags, register 2026-10",no,,,
-ua-cmu-180-1998,state-secrets,,"entity tags, register 2026-10",no,,,
+ua-cmu-180-1998,state-secrets,,"назва і постановляюча частина: системи, в яких обробляється інформація, що становить державну таємницю",yes,,,
 ua-cmu-688-2005,public-sector,,"entity tags, register 2026-10",no,,,
 ua-cmu-1363-2020,state-ir,,"entity tags, register 2026-10",no,,,
 ua-cmu-1363-2020,security-services,,"entity tags, register 2026-10",no,,,
@@ -435,7 +435,7 @@ intl-ua-nato-security-agreement,defence,,"entity tags, register 2026-10",no,,,
 intl-ua-nato-security-agreement,defence-industry,,"entity tags, register 2026-10",no,,,
 ua-law-4670-ix,telecom,,"entity tags, register 2026-10",no,,,
 ua-law-679-xiv,finance,,"entity tags, register 2026-10",no,,,
-ua-law-2121-iii,finance,,"entity tags, register 2026-10",no,,,
+ua-law-2121-iii,banks,,ст. 3 ч. 2: положення Закону застосовуються до банків і філій іноземних банків,yes,,,
 ua-law-3855-xii,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-law-3855-xii,nato-info,,"ст. 3 ч. 2 Закону; наказ Держспецзв'язку № 509 (ред. 26.04.2024); лише ст. 20, 21, 22–28 (Стосується лише)",yes,,,AUTH-42
 ua-law-74-98-vr,public-sector,,"entity tags, register 2026-10",no,,,
@@ -458,7 +458,7 @@ ua-ssscip-604-2026,state-ir,,"entity tags, register 2026-10; виняток — 
 ua-ssscip-604-2026,ki,,"entity tags, register 2026-10; виняток — ПКМУ № 1668 п. 1 абз. другий (Методику затверджено за п. 2 Порядку)",no,finance,,D1668-PD1;REV-P2-BANK-1
 ua-ssscip-604-2026,kii,,"entity tags, register 2026-10; виняток — ПКМУ № 1668 п. 1 абз. другий (Методику затверджено за п. 2 Порядку)",no,finance,,D1668-PD1;REV-P2-BANK-1
 ua-nbu-24-2025,banks,,"п. 1 постанови: зміни до Положень № 4 і № 178, що поширюються на банки (п. 7 розділу I Положення № 4; п. 6 розділу I Положення № 178)",yes,,,
-ua-nbu-69-2025,finance,,"entity tags, register 2026-10",no,,,
+ua-nbu-69-2025,ki,finance,п. 5 розд. II Положення: оператори критичної інфраструктури фінансового сектору,yes,,,
 ua-nbu-143-2025,nonbank-fi,,"п. 1, 4 розділу I Положення",no,,,REV-NB-PD-1
 ua-nbu-66-2026,ki,finance,п. 9 розділу I Положення про КІІ,no,,,
 ua-nbu-66-2026,kii,finance,п. 9 розділу I Положення про КІІ,no,,,

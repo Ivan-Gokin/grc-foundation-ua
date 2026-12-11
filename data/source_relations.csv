@@ -2,6 +2,7 @@ source_id,relation,related_id,basis_uk,source_url,confidence,verified
 ua-law-1089-ix,ensures_implementation_of,intl-eu-ua-association-agreement,Закон ухвалено з урахуванням Європейського кодексу електронних комунікацій на виконання зобов'язань за Додатком XVII Угоди,https://research.rada.gov.ua/uploads/documents/33300.pdf,medium,no
 ua-law-1089-ix,transposes,eu-dir-2018-1972,"Дослідницька служба ВРУ: закон ""прийнятий з урахуванням положень"" Кодексу, наближення приблизно 70%",https://research.rada.gov.ua/uploads/documents/33300.pdf,medium,no
 ua-law-4670-ix,ensures_implementation_of,intl-eu-ua-association-agreement,Заявлено як наближення до законодавства ЄС у сфері електронних комунікацій,https://news.dtkt.ua/society/community/104874-onovlennia-pravil-u-sferi-e-komunikacii-pidpisano-zakon,medium,no
+ua-law-4670-ix,amends,ua-law-1089-ix,"Розд. I п. 2: зміни до ст. 2, 4, 6, 10, 11, 25, 32–34, 46, 99, 100, 105, 110–112 Закону № 1089-IX",https://zakon.rada.gov.ua/laws/show/4670-20,high,yes
 ua-law-4336-ix,transposes,eu-dir-2022-2555,Держспецзв'язку: закон № 4336-IX базується на директиві NIS2 (підсумки першого року дії закону); Єврокомісія зарахувала його як крок 14.2 Ukraine Facility «узгодження з NIS і NIS2»,https://www.kmu.gov.ua/news/derzhspetszviazku-ukraina-transformuie-systemu-kiberbezpeky-za-ievropeiskymy-standartamy,high,yes
 ua-law-4336-ix,related_to,eu-reg-2024-792,Крок 14.2 Плану України: набрання чинності законами про наближення до NIS/NIS2 (I квартал 2025),https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0365,high,no
 ua-law-2155-viii,applies,eu-reg-2014-910,"Дослідження IEP/IER (Олексюк, 2025), дод. 1 п. 29: eIDAS впроваджено частково; закон визнає кваліфіковані послуги з довірчих списків ЄС до взаємного визнання (розд. VII п. 6-1)",https://zakon.rada.gov.ua/laws/show/2155-19#Text,medium,yes
@@ -149,8 +150,8 @@ ua-nbu-99-2025,based_on,ua-law-2075-ix,"Ст. 4 Закону ""Про хмарн
 ua-nbu-67-2024,based_on,ua-law-679-xiv,"Закон ""Про Національний банк України""",,medium,no
 ua-nbu-24-2025,amends,ua-nbu-4-2021,Зміни до Положення про контроль за дотриманням банками вимог з інформаційної безпеки (п. 1 пп. 1 постанови),https://bank.gov.ua/admin_uploads/law/25022025_24.pdf,high,yes
 ua-nbu-24-2025,amends,ua-nbu-178-2022,Зміни до Положення про організацію кіберзахисту (п. 1 пп. 2 постанови),https://bank.gov.ua/admin_uploads/law/25022025_24.pdf,high,yes
-ua-nbu-69-2025,amends,ua-nbu-178-2022,Змінює постанову № 178,https://lexinform.com.ua/zakonodavstvo/6-misyatsiv-dlya-kategorizatsiyi-ob-yektiv-krytychnoyi-finansovoyi-infrastruktury/,medium,no
-ua-nbu-69-2025,based_on,ua-law-1882-ix,"Положення про КІ фінансового сектору ґрунтується на Законі ""Про критичну інфраструктуру""",,medium,no
+ua-nbu-69-2025,amends,ua-nbu-178-2022,"П. 1(2) постанови: Зміни до Положення № 178 (розд. I, IV, V, додаток); розд. IV згодом виключено постановою № 66/2026",https://zakon.rada.gov.ua/laws/show/v0069500-25,high,yes
+ua-nbu-69-2025,based_on,ua-law-1882-ix,"Преамбула: ст. 8–10, 12, 14, 19 Закону «Про критичну інфраструктуру»",https://zakon.rada.gov.ua/laws/show/v0069500-25,high,yes
 ua-nbu-70-2026,amends,ua-nbu-64-2018,Постанова № 70 змінює Положення про організацію системи управління ризиками,https://interfax.com.ua/news/economic/1181553.html,medium,no
 ua-nbu-143-2025,based_on,ua-law-679-xiv,"Закон ""Про Національний банк України""",,medium,no
 ua-nbu-66-2026,based_on,ua-law-679-xiv,"Закон ""Про Національний банк України""",,medium,no
