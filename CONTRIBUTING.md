@@ -21,7 +21,10 @@ Full procedure: [docs/BLUEPRINT.md](docs/BLUEPRINT.md), section 4.
 5. Не вставляйте текст ISO: лише ідентифікатори та власні формулювання.
    Do not paste ISO text: identifiers and your own wording only.
 
-Перевірка запускається автоматично; локально / The check runs automatically; locally:
+Якщо у вас немає права запису, GitHub зробить вашу копію репозиторію (fork), а зміну оформить як pull request. Читабельні копії `mappings/*.csv` у ньому можуть лишитися старими: перевірка лише попередить про це, а після злиття CI оновить їх сам.
+If you have no write access, GitHub makes your copy of the repository (a fork) and turns the change into a pull request. The readable copies `mappings/*.csv` in it may stay out of date: the check only warns, and CI updates them after the merge.
+
+Перевірка запускається автоматично; локально (Python 3.12+, Node.js 18+) / The check runs automatically; locally (Python 3.12+, Node.js 18+):
 
 ```
 pip install openpyxl pyyaml
@@ -29,6 +32,9 @@ python3 scripts/validate.py --stats
 python3 scripts/build.py && python3 -m http.server 8000 -d _site   # http://localhost:8000
 node scripts/test_soa.js
 ```
+
+Важить рядок `0 errors`. Попередження (зараз їх близько 27) — відомі відкриті питання, зокрема рішення, що чекають на власника; нове попередження після вашої зміни варто прочитати.
+What matters is `0 errors`. The warnings (about 27 now) are known open items, such as decisions awaiting the owner; read any new warning your change adds.
 
 `test_soa.js` порівнює положення про застосовність шести контрольних профілів з еталоном `tests/golden/soa.json`. Якщо ваша зміна даних має змінити SoA (нове зіставлення, нова застосовність), запустіть `node scripts/test_soa.js --update` і закомітьте еталон: його diff у pull request показує, що зміна дає читачам. Зміна схеми чи коду еталона не змінює.
 `test_soa.js` compares the SoA of six control profiles with `tests/golden/soa.json`. If your data change is meant to change the SoA (a new mapping, new applicability), run `node scripts/test_soa.js --update` and commit the file: its diff in the pull request shows what the change does for readers. A change of schema or code leaves it unchanged.

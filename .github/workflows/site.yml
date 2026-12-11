@@ -97,7 +97,9 @@ jobs:
         working-directory: _site
         run: sha256sum --check --quiet --strict data/SHA256SUMS
       # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.
-      # CI commits them when they changed; a pull request from a fork cannot be updated and must include them.
+      # CI commits them when they changed. A pull request from a fork cannot be updated: there a stale copy is only a
+      # warning (a contributor who uploaded a workbook on GitHub has no terminal), and the push to main after the merge
+      # commits the copies.
       - name: Commit the readable copies of the workbooks
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         run: |
@@ -109,8 +111,17 @@ jobs:
             git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
           fi
       - name: Check the readable copies are up to date
+        env:
+          FROM_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
         run: |
-          test -z "$(git status --porcelain -- 'mappings/*.csv' mappings/ciso-assistant-versions.json)" || { echo "::error::run python3 scripts/build.py and commit mappings/*.csv and mappings/ciso-assistant-versions.json"; exit 1; }
+          stale=$(git status --porcelain -- 'mappings/*.csv' mappings/ciso-assistant-versions.json)
+          if [ -z "$stale" ]; then exit 0; fi
+          if [ "$FROM_FORK" = "true" ]; then
+            echo "::warning::the readable copies (mappings/*.csv) are out of date; they are updated after the merge. Changed rows:"
+            git diff --stat -- 'mappings/*.csv'
+            exit 0
+          fi
+          echo "::error::run python3 scripts/build.py and commit mappings/*.csv and mappings/ciso-assistant-versions.json"; exit 1
       # The built site is kept with every run (Actions -> the run -> Artifacts -> site), so it can be
       # downloaded and opened locally even while the repository is private and Pages is off.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

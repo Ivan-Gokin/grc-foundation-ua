@@ -2527,22 +2527,47 @@
   const markedKeys = () => RV.keys.filter((k) => RV.v[k] && RV.v[k].v);
   const missingKeys = () => RV.keys.filter((k) => RV.v[k] && ((RV.v[k].mc || "").trim() || (RV.v[k].m || "").trim()));
 
+  // What this reviewer has already judged, so a new batch skips it and the pages say so: the verdicts published under
+  // their GitHub login (data/reviews.csv, on any device) and the files sent from this browser (RV.sent, kept here only).
+  // A verdict that is published wins over the same one only sent.
+  RV.sent = Array.isArray(RV.sent) ? RV.sent : [];
+  function myVerdicts() {
+    const out = {}, me = (RV.login || "").toLowerCase();
+    if (me) Object.entries(D.revByLink || {}).forEach(([k, by]) => { if (by[me]) out[k] = { v: by[me].verdict, d: verDate(by[me].data_version), pub: true }; });
+    RV.sent.forEach((s) => Object.entries(s.keys || {}).forEach(([k, v]) => { if (!(out[k] && out[k].pub)) out[k] = { v, d: s.d, pub: false }; }));
+    return out;
+  }
+  const isPublishedFile = (f) => (D.reviews || []).some((r) => r.file === f);
+  // called when the reviewer opens the pull request or downloads the file: one entry per file, the latest 50 kept
+  function recordSent() {
+    const ks = markedKeys();
+    if (!ks.length) return;
+    const keys = {};
+    ks.forEach((k) => { keys[k] = RV.v[k].v; });
+    const f = reviewFileName(), first = D.mapByKey[ks[0]];
+    const act = first && D.provById[first.provision_id] ? D.provById[first.provision_id].source_id : "";
+    RV.sent = RV.sent.filter((s) => s.f !== f).concat([{ f, d: new Date().toISOString().slice(0, 10), act, keys }]).slice(-50);
+    saveRV();
+  }
+  let rvMine = {}; // myVerdicts() for the page being drawn (renderReview)
+
   // Acts of each area (the roadmap's milestones) with mappings in a framework, and the batch to review: links no person
   // has reviewed yet, those with the fewest verdicts first, without the ones this reviewer already judged
   function reviewActs(area, fw) {
     const ms = milestoneStats().find((x) => x.id === area);
     if (!ms) return [];
+    const mine = myVerdicts();
     return ms.xs.map((src) => {
       const links = D.mappings.filter((m) => m.framework_id === fw && m.control_id && D.provById[m.provision_id] && D.provById[m.provision_id].source_id === src.id);
-      return { src, links, done: links.filter(isReviewed).length, checked: links.filter(isChecked).length };
+      return { src, links, done: links.filter(isReviewed).length, checked: links.filter(isChecked).length, mine: links.filter((m) => mine[mKey(m)]).length };
     }).filter((x) => x.links.length);
   }
   function batchFor(act, fw, n) {
-    const me = (RV.login || "").toLowerCase();
+    const mine = myVerdicts();
     const seen = (m) => Object.keys((D.revByLink || {})[mKey(m)] || {});
     return D.mappings
       .filter((m) => m.framework_id === fw && m.control_id && D.provById[m.provision_id] && D.provById[m.provision_id].source_id === act && !isReviewed(m))
-      .map((m, i) => ({ m, i, n: seen(m).length, mine: me && seen(m).includes(me) }))
+      .map((m, i) => ({ m, i, n: seen(m).length, mine: !!mine[mKey(m)] }))
       .filter((x) => !x.mine)
       .sort((a, b) => a.n - b.n || a.i - b.i)
       .slice(0, n)
@@ -2560,6 +2585,7 @@
     S.ract = "";
     if (S.rarea && milestoneStats().some((x) => x.id === S.rarea)) { RV.area = S.rarea; RV.act = ""; saveRV(); }
     S.rarea = "";
+    rvMine = myVerdicts();
     const step = S.rstep || "pick";
     app.innerHTML = `<article class="page review">${step === "run" ? reviewRunHtml() : step === "sign" ? reviewSignHtml() : reviewPickHtml()}</article>`;
     if (step === "run") bindReviewRun(); else if (step === "sign") bindReviewSign(); else bindReviewPick();
@@ -2577,7 +2603,8 @@
     if (!acts.some((x) => x.src.id === RV.act)) RV.act = acts.length ? leastReviewed().src.id : "";
     const cur = acts.find((x) => x.src.id === RV.act);
     const batch = RV.act ? batchFor(RV.act, RV.fw, RV.n) : [];
-    const inProgress = markedKeys().length;
+    const sentKeys = new Set(RV.sent.flatMap((s) => Object.keys(s.keys || {})));
+    const inProgress = markedKeys().filter((k) => !sentKeys.has(k)).length; // verdicts not sent yet
     const area = areas.find((x) => x.id === RV.area);
     return `${reviewCrumbs("")}
       <h1>${esc(fmt(t("rvH1"), RV.n))}</h1>
@@ -2588,7 +2615,7 @@
           <fieldset class="rv-field"><legend>${esc(t("rvArea"))}</legend><div class="rv-pills">${areas.map((x) =>
             `<button type="button" class="rv-pill" data-area="${esc(x.id)}" aria-pressed="${x.id === RV.area}">${esc(t("ms_" + x.id))}</button>`).join("")}</div></fieldset>
           <div class="rv-field"><label for="rv-act">${esc(t("rvAct"))}</label>
-            <select id="rv-act">${acts.map((x) => `<option value="${esc(x.src.id)}"${x.src.id === RV.act ? " selected" : ""}>${esc(fmt(t("rvActOpt"), sourceRef(x.src), x.links.length, x.done))}</option>`).join("")}</select></div>
+            <select id="rv-act">${acts.map((x) => `<option value="${esc(x.src.id)}"${x.src.id === RV.act ? " selected" : ""}>${esc(fmt(t("rvActOpt"), sourceRef(x.src), x.links.length, x.done) + (x.mine ? fmt(t("rvActMine"), x.mine) : ""))}</option>`).join("")}</select></div>
           <div class="rv-row">
             <fieldset class="rv-field"><legend>${esc(t("rvFw"))}</legend>${D.orgFrameworks.map((f) =>
               `<label class="rv-radio"><input type="radio" name="rvfw" value="${esc(f.id)}"${f.id === RV.fw ? " checked" : ""}> ${esc(fwLabel(f))}</label>`).join("")}</fieldset>
@@ -2600,6 +2627,8 @@
           <p><a href="${reviewStep("sign")}">${esc(t("rvHaveFile"))}</a></p>
           ${area ? meterHtml(fmt(t("rvAreaMeter"), t("ms_" + area.id)), area.ms.filter(isChecked).length, area.ms.length, "teal") : ""}
           ${cur ? `<p class="hint">${esc(fmt(t("rvActChecked"), cur.checked, cur.links.length))}</p>` : ""}
+          ${cur && cur.mine ? `<p class="hint rv-mine-act">${esc(fmt(t("rvActMineLine"), cur.mine, cur.links.length))}</p>` : ""}
+          ${reviewMineHtml()}
         </section>
         <aside class="rv-aside">
           <h2>${esc(t("rvBefore"))}</h2>
@@ -2611,8 +2640,26 @@
         </aside>
       </div>`;
   }
+  // «Ваші рецензії»: how much this reviewer has checked, the files sent from this browser and whether each is published
+  function reviewMineHtml() {
+    const ks = Object.keys(rvMine);
+    const acts = new Set(ks.map((k) => { const m = D.mapByKey[k], p = m && D.provById[m.provision_id]; return p ? p.source_id : ""; }).filter(Boolean));
+    const files = RV.sent.slice(-5).reverse();
+    return `<div class="rv-mine"><h2>${esc(t("rvMineH"))}</h2>
+      <p>${ks.length ? esc(fmt(t("rvMineSum"), ks.length, acts.size)) : esc(t("rvMineNone"))}</p>
+      ${files.length ? `<ul class="rv-mine-files">${files.map((s) => {
+        const pub = isPublishedFile(s.f), src = D.sourceById[s.act];
+        return `<li><code>${esc(s.f)}</code> · ${esc(s.d)} · ${src ? esc(sourceRef(src)) + " · " : ""}${esc(fmt(t("rvMineFile"), Object.keys(s.keys || {}).length))} <span class="badge ${pub ? "rs-reviewed" : "rs-checked"}">${esc(t(pub ? "rvMinePub" : "rvMineWait"))}</span></li>`;
+      }).join("")}</ul>` : ""}
+      <div class="rv-field"><label for="rv-me">${esc(t("rvLogin"))}</label><input id="rv-me" type="text" autocomplete="username" spellcheck="false" value="${esc(RV.login || "")}" aria-describedby="rv-me-hint"><span class="hint" id="rv-me-hint">${esc(t("rvMeHint"))}</span></div></div>`;
+  }
   function bindReviewPick() {
     const rerender = () => { saveRV(); renderReview(); };
+    const me = app.querySelector("#rv-me");
+    if (me) {
+      me.oninput = () => { const v = me.value.trim(); if (!v || LOGIN_RE.test(v)) { RV.login = v; saveRV(); } };
+      me.onchange = () => { const y = window.scrollY; rerender(); window.scrollTo(0, y); const f = app.querySelector("#rv-me"); if (f) f.focus({ preventScroll: true }); };
+    }
     app.querySelectorAll("[data-area]").forEach((b) => { b.onclick = () => { RV.area = b.dataset.area; RV.act = ""; rerender(); }; });
     const sel = app.querySelector("#rv-act");
     if (sel) sel.onchange = () => { RV.act = sel.value; rerender(); };
@@ -2652,7 +2699,9 @@
     const fields = v.v === "wrong" || v.v === "unsure" ? `<div class="rv-fields">
         ${v.v === "wrong" ? `<label>${esc(t("rvProposed"))}<input type="text" list="rv-ctls" data-k="${esc(k)}" data-f="p" value="${esc(v.p || "")}" autocomplete="off"></label>` : ""}
         <label>${esc(t("rvWhy"))}<textarea rows="2" data-k="${esc(k)}" data-f="c">${esc(v.c || "")}</textarea></label></div>` : "";
+    const prev = rvMine[k];
     return `<article class="rv-card${v.v ? " rv-is-" + v.v : ""}" data-card="${esc(k)}">
+      ${prev ? `<p class="notice rv-prev">${esc(fmt(t(prev.pub ? "rvPrevPub" : "rvPrevSent"), t("rv_" + prev.v), prev.d))}</p>` : ""}
       ${linkSides(m, { ext: `<p class="hint">${esc(m.provision_id)} · <a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${statusBadge(m)}</p>` })}
       <div class="rv-verdicts" role="group" aria-label="${esc(t("rvVerdicts"))}">${btn("correct")}${btn("wrong")}${btn("unsure")}</div>
       ${fields}
@@ -2814,7 +2863,9 @@
     login.onchange = credit.onchange = rerender;
     consent.onchange = () => { RV.consent = consent.checked; rerender(); };
     const csvBtn = app.querySelector("#rv-csv");
-    if (csvBtn) csvBtn.onclick = () => download(reviewFileName(), reviewCsv(), "text/csv;charset=utf-8");
+    if (csvBtn) csvBtn.onclick = () => { download(reviewFileName(), reviewCsv(), "text/csv;charset=utf-8"); recordSent(); };
+    const prBtn = app.querySelector("#rv-pr");
+    if (prBtn) prBtn.addEventListener("click", recordSent); // the link still opens GitHub in a new tab
     app.querySelector("#rv-reset").onclick = () => {
       Object.assign(RV, { keys: [], v: {}, unknown: [], fileMsg: "", ver: "" });
       saveRV();

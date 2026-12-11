@@ -5,12 +5,14 @@
 - [ ] Застосовність / Applicability
 - [ ] Положення / Provisions
 - [ ] Зіставлення / Mappings
+- [ ] Рецензія (`reviews/`) / Review (`reviews/`)
 - [ ] Сайт чи документація / Site or docs
 
 ## Перевірка / Checklist
 
-- [ ] `python3 scripts/validate.py` проходить без помилок / passes without errors
+- [ ] `python3 scripts/validate.py` дає `0 errors` (без терміналу: вкладка Actions) / gives `0 errors` (without a terminal: the Actions tab)
 - [ ] Посилання на офіційний текст додано / Link to the official text included
-- [ ] `last_verified` оновлено для змінених джерел / updated for changed sources
-- [ ] Нові зіставлення мають `review_status=draft` / New mappings are `draft`
+- [ ] Для змінених джерел оновлено дату звірки з текстом (`last_verified` у `data/sources.csv`) / The date checked against the text (`last_verified` in `data/sources.csv`) updated for changed sources
+- [ ] Нові зіставлення мають «Статус» «чернетка» (згенеровані ШІ — «ШІ (не вичитано)») / New mappings have «Статус» «чернетка» (AI-generated: «ШІ (не вичитано)»)
+- [ ] Якщо зміна має змінити SoA, оновлено еталон (`node scripts/test_soa.js --update`) / If the change is meant to change the SoA, the golden file is updated (`node scripts/test_soa.js --update`)
 - [ ] Немає тексту ISO / No ISO text pasted
