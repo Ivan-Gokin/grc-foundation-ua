@@ -48,18 +48,19 @@
  "urn:grc-foundation-ua:risk:library:eu-dir-2016-680": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "6597a09e4893996e69e06652c18d3e86d4c2301211961b0621a22b160dfa2471",
+  "fingerprint": "c8b220fca985fcebb6c97bd70afaf01325db461f931936ba2f626b13efd21f63",
   "items": {
-   "a22": "95c1ca0810 ст. 22 ч. 2–4, ст. 23",
+   "a22": "b1d359de1b ст. 22 ч. 2–4, ст. 23",
    "a24-2": "7e92cda694 ст. 24 ч. 2, 3, ст. 26",
-   "a25": "f68c84bffc ст. 25",
+   "a25": "43fd57e20f ст. 25",
+   "a28-1": "cdf94a9c02 ст. 28 ч. 1",
    "a29-1": "44d0213ea3 ст. 29 ч. 1",
-   "a29-2": "6979b9516f ст. 29 ч. 2 пп. a)–j)",
+   "a29-2": "72424ab93e ст. 29 ч. 2 пп. a)–j)",
    "a30-2": "e4229110be ст. 30 ч. 2"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:eu-dir-2018-1972": {
   "data": "data-2026.12.10",
@@ -182,15 +183,16 @@
  "urn:grc-foundation-ua:risk:library:eu-reg-2019-881": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "b44a4cf410c2d5ed16298979197ed6a5346185e94a604c4c57ad832347035270",
+  "fingerprint": "f3f3ad3fb73f6e8d29aba36107a686ad3f91b4fa4030b7964cb4306eded4e0e8",
   "items": {
-   "a53": "a7d1e1a0e0 ст. 53 ч. 2, 3",
-   "a55": "7d3bf7b2a1 ст. 55",
-   "a56-8": "bbc6f80c2b ст. 56 ч. 7, 8"
+   "a53": "068d14cc71 ст. 53 ч. 2, 3",
+   "a55": "f26149bc2b ст. 55",
+   "a56-8": "5985a0266e ст. 56 ч. 7, 8",
+   "an-9-16": "3cb5d1d002 дод. пп. 9, 16; ст. 60 ч. 1, 4"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 added (дод. пп. 9, 16; ст. 60 ч. 1, 4); 3 changed (ст. 53 ч. 2, 3; ст. 55; ст. 56 ч. 7, 8).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: додано 1 (дод. пп. 9, 16; ст. 60 ч. 1, 4); змінено 3 (ст. 53 ч. 2, 3; ст. 55; ст. 56 ч. 7, 8).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:eu-reg-2022-2065": {
   "data": "data-2026.12.03",
@@ -274,18 +276,19 @@
  "urn:grc-foundation-ua:risk:library:eu-reg-2022-868": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "bd58b67f187bf7c5260c2c345d958a6bcc6e45c8b9f32b467689f245b692c655",
+  "fingerprint": "e51d7de38e7b854cdc3cdd2f272684d9b1fb311bce804ceab3fd93531c10bcb4",
   "items": {
+   "a11": "c634e3b726 ст. 11 ч. 1, 3, 12, 13",
    "a12-g": "ebde6a24ac ст. 12 п. g)",
    "a12-h": "f36d7bade9 ст. 12 п. h)",
-   "a12-j": "bcb39bad75 ст. 12 п. j), ст. 31 ч. 1, 4, 5",
+   "a12-j": "d3655fc16f ст. 12 п. j), ст. 31 ч. 1, 4, 5",
    "a12-k": "c03fbb1518 ст. 12 п. k)",
    "a12-l": "0fc4e7363d ст. 12 п. l)",
    "a12-o": "b6a167728e ст. 12 п. o)"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 added (ст. 11 ч. 1, 3, 12, 13); 1 changed (ст. 12 п. j), ст. 31 ч. 1, 4, 5).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: додано 1 (ст. 11 ч. 1, 3, 12, 13); змінено 1 (ст. 12 п. j), ст. 31 ч. 1, 4, 5).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:eu-reg-2023-2854": {
   "data": "data-2026.12.03",
@@ -393,16 +396,18 @@
  "urn:grc-foundation-ua:risk:library:eu-reg-2025-327": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "c0213734038b77f28afbf4b5cad2c1483eb0653aa007a76ab0200187886aaf42",
+  "fingerprint": "b157a8e7fc585ae186f2f7b723d6ca3f8fa9a923501d061a173652d509001b33",
   "items": {
    "a11-5": "0ce824569c ст. 11 ч. 5",
-   "a30-2": "ba41939a86 ст. 30 ч. 1 пп. i)–k), ч. 2",
-   "a30-an2": "cb71876226 ст. 30 ч. 1 п. a), дод. II п. 3",
+   "a13": "70b84bcfb0 ст. 13 ч. 4 абз. 2",
+   "a30-2": "93268d4496 ст. 30 ч. 1 пп. i)–k), ч. 2",
+   "a30-3": "ded5208eb0 ст. 30 ч. 3, ст. 37 ч. 4, ст. 39 ч. 4",
+   "a30-an2": "4501111f95 ст. 30 ч. 1 пп. a), b), дод. II п. 3",
    "a44-7": "67fdc0c14d ст. 44 ч. 7"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 2 added (ст. 13 ч. 4 абз. 2; ст. 30 ч. 3, ст. 37 ч. 4, ст. 39 ч. 4); 2 changed (ст. 30 ч. 1 пп. a), b), дод. II п. 3; ст. 30 ч. 1 пп. i)–k), ч. 2).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: додано 2 (ст. 13 ч. 4 абз. 2; ст. 30 ч. 3, ст. 37 ч. 4, ст. 39 ч. 4); змінено 2 (ст. 30 ч. 1 пп. a), b), дод. II п. 3; ст. 30 ч. 1 пп. i)–k), ч. 2).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:eu-reg-del-2022-30": {
   "data": "data-2026.12.03",
@@ -466,20 +471,20 @@
   "version": 2026120305
  },
  "urn:grc-foundation-ua:risk:library:eu-reg-del-2025-301": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "09308d45cb55fe4a2d5f17fb2f80e0c1de315eeb542400bd33ba699db50a1b2a",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "0b8eedefbfef3234a90bba76acc7890d79bd4c5c1ad3b089f64ec24512222395",
   "items": {
-   "a1": "73facd87cb ст. 1",
-   "a2": "d72cbb21fe ст. 2",
-   "a3": "c4ccea8d22 ст. 3",
-   "a4": "b76647eefd ст. 4",
-   "a5": "ad605b7d0e ст. 5",
-   "a6": "c061139d41 ст. 6"
+   "a1": "21918edbc4 ст. 1",
+   "a2": "cf0f54530d ст. 2",
+   "a3": "9a1f190dfd ст. 3",
+   "a4": "2eecfd0c6c ст. 4",
+   "a5": "2ea6ef94e8 ст. 5",
+   "a6": "cffea89663 ст. 6"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03), requirements: 6 changed (ст. 1; ст. 2; ст. 3; ст. 4; ст. 5; ст. 6).",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), вимоги: змінено 6 (ст. 1; ст. 2; ст. 3; ст. 4; ст. 5; ст. 6).",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), requirements: 6 changed (ст. 1; ст. 2; ст. 3; ст. 4; ст. 5; ст. 6).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), вимоги: змінено 6 (ст. 1; ст. 2; ст. 3; ст. 4; ст. 5; ст. 6).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:eu-reg-impl-2024-2690": {
   "data": "data-2026.12.03",
@@ -541,17 +546,17 @@
   "version": 2026120301
  },
  "urn:grc-foundation-ua:risk:library:eu-reg-impl-2025-302": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "fce6caebc96f7f7fd7352cd6e55e43528819e99f923885b19aa1bc8a5594e321",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "1ce08493ff831811a1df6dbab1bc0564d1adc30afab04fcbb7dfd296a89d5941",
   "items": {
-   "a1": "fc04dbfecf ст. 1, 3–5",
-   "a6": "0af2dde588 ст. 6, 7",
-   "a8": "455c4bbb05 ст. 8"
+   "a1": "9a005d4b02 ст. 1–5",
+   "a6": "89020d5361 ст. 6, 7",
+   "a8": "ccc17b4f61 ст. 8"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03), requirements: 3 changed (ст. 1, 3–5; ст. 6, 7; ст. 8).",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), вимоги: змінено 3 (ст. 1, 3–5; ст. 6, 7; ст. 8).",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), requirements: 3 changed (ст. 1–5; ст. 6, 7; ст. 8).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), вимоги: змінено 3 (ст. 1–5; ст. 6, 7; ст. 8).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-dir-2002-58": {
   "data": "data-2026.12.03",
@@ -601,29 +606,29 @@
  "urn:grc-foundation-ua:risk:library:mapping-eu-dir-2016-680": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "c1f8e7810ef91cc71e291bb0573998528d357cd3f1091189574261e18bc7846b",
+  "fingerprint": "9ca2e873c5efe3e6310693b6180de663f89cbfe13af1357c3d8932dd16f5d457",
   "items": {
-   "a22": "992da70c63 ст. 22 ч. 2–4, ст. 23",
+   "a22": "0f1a168677 ст. 22 ч. 2–4, ст. 23",
    "a24-2": "a6f6512ad5 ст. 24 ч. 2, 3, ст. 26",
-   "a25": "895d153cbb ст. 25",
+   "a25": "9480e80c1c ст. 25",
    "a29-1": "a180b92dc7 ст. 29 ч. 1",
-   "a29-2": "736c0ad839 ст. 29 ч. 2 пп. a)–j)",
-   "a30-2": "fb11c1ccc5 ст. 30 ч. 2"
+   "a29-2": "7752c15dca ст. 29 ч. 2 пп. a)–j)",
+   "a30-2": "4a701ac3bc ст. 30 ч. 2"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 6 changed (ст. 22 ч. 2–4, ст. 23; ст. 24 ч. 2, 3, ст. 26; ст. 25; ст. 29 ч. 1; ст. 29 ч. 2 пп. a)–j); ст. 30 ч. 2).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 6 (ст. 22 ч. 2–4, ст. 23; ст. 24 ч. 2, 3, ст. 26; ст. 25; ст. 29 ч. 1; ст. 29 ч. 2 пп. a)–j); ст. 30 ч. 2).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), mappings of provisions: 4 changed (ст. 22 ч. 2–4, ст. 23; ст. 25; ст. 29 ч. 2 пп. a)–j); ст. 30 ч. 2).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), зіставлення положень: змінено 4 (ст. 22 ч. 2–4, ст. 23; ст. 25; ст. 29 ч. 2 пп. a)–j); ст. 30 ч. 2).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-dir-2018-1972": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "db985cc8a2f120257dfd72798543fea1c795555bbac5165ad0b883a28271ce62",
+  "fingerprint": "77f126a40b5dc0d78f39cb7fc45d20082e8755b1bb81fd4827f56ec074970e03",
   "items": {
-   "a108": "a99a191d65 ст. 108"
+   "a108": "894fe916bf ст. 108"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (ст. 108).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (ст. 108).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-dir-2022-2555": {
   "data": "data-2026.12.03",
@@ -732,14 +737,16 @@
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-2019-881": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "ca42b28fb18ed1a5455412d9c40edc5648dc5a2a935c8e9149dfc3dc5852d066",
+  "fingerprint": "784dff571a7f5464236ca2053c4c7f8fe96a582d15ac82f7776dda62df26ff63",
   "items": {
-   "a55": "7b9d74b503 ст. 55",
-   "a56-8": "3ca31151f3 ст. 56 ч. 7, 8"
+   "a53": "a2c6c44fd3 ст. 53 ч. 2, 3",
+   "a55": "fb7c431dd0 ст. 55",
+   "a56-8": "e307038ced ст. 56 ч. 7, 8",
+   "an-9-16": "4352a6da95 дод. пп. 9, 16; ст. 60 ч. 1, 4"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 2 added (ст. 53 ч. 2, 3; дод. пп. 9, 16; ст. 60 ч. 1, 4); 2 changed (ст. 55; ст. 56 ч. 7, 8).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: додано 2 (ст. 53 ч. 2, 3; дод. пп. 9, 16; ст. 60 ч. 1, 4); змінено 2 (ст. 55; ст. 56 ч. 7, 8).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-2022-2065": {
   "data": "data-2026.12.03",
@@ -816,18 +823,18 @@
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-2022-868": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "34182f07f744646187afd2845f5f0c86e85b41dba680332cc99ac701eaf231c3",
+  "fingerprint": "c00b0119349dfe4c05f0282b80a0c236bdc18bd32ecdc463ca3b2e3e99478f87",
   "items": {
    "a12-g": "1d40f251b6 ст. 12 п. g)",
-   "a12-h": "86049e3168 ст. 12 п. h)",
-   "a12-j": "a617656f45 ст. 12 п. j), ст. 31 ч. 1, 4, 5",
-   "a12-k": "2783a5566d ст. 12 п. k)",
+   "a12-h": "0db0aceefd ст. 12 п. h)",
+   "a12-j": "9235de0993 ст. 12 п. j), ст. 31 ч. 1, 4, 5",
+   "a12-k": "6a92ea40bf ст. 12 п. k)",
    "a12-l": "5decd9a2be ст. 12 п. l)",
    "a12-o": "ec1b78ed6e ст. 12 п. o)"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 3 changed (ст. 12 п. h); ст. 12 п. j), ст. 31 ч. 1, 4, 5; ст. 12 п. k)).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 3 (ст. 12 п. h); ст. 12 п. j), ст. 31 ч. 1, 4, 5; ст. 12 п. k)).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-2023-2854": {
   "data": "data-2026.12.03",
@@ -926,16 +933,18 @@
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-2025-327": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "4545aad7d63284bf5e79ccd3b4f9324cb2a61338117b89fd99b2daf49a1f3cf1",
+  "fingerprint": "1686ba9630b7c540b771b75ad11e17d2eba2af06a41a04183b64dadce4edfe64",
   "items": {
-   "a11-5": "437d27948e ст. 11 ч. 5",
-   "a30-2": "92f89776ca ст. 30 ч. 1 пп. i)–k), ч. 2",
-   "a30-an2": "3eea8b1aa5 ст. 30 ч. 1 п. a), дод. II п. 3",
-   "a44-7": "747b7a284f ст. 44 ч. 7"
+   "a11-5": "a7cfae9fe2 ст. 11 ч. 5",
+   "a13": "79f0c6a503 ст. 13 ч. 4 абз. 2",
+   "a30-2": "e782111c0e ст. 30 ч. 1 пп. i)–k), ч. 2",
+   "a30-3": "9b6d2c0536 ст. 30 ч. 3, ст. 37 ч. 4, ст. 39 ч. 4",
+   "a30-an2": "6df4b04e6b ст. 30 ч. 1 пп. a), b), дод. II п. 3",
+   "a44-7": "a0b8098216 ст. 44 ч. 7"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 2 added (ст. 13 ч. 4 абз. 2; ст. 30 ч. 3, ст. 37 ч. 4, ст. 39 ч. 4); 4 changed (ст. 30 ч. 1 пп. a), b), дод. II п. 3; ст. 30 ч. 1 пп. i)–k), ч. 2; ст. 44 ч. 7; ст. 11 ч. 5).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: додано 2 (ст. 13 ч. 4 абз. 2; ст. 30 ч. 3, ст. 37 ч. 4, ст. 39 ч. 4); змінено 4 (ст. 30 ч. 1 пп. a), b), дод. II п. 3; ст. 30 ч. 1 пп. i)–k), ч. 2; ст. 44 ч. 7; ст. 11 ч. 5).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-del-2022-30": {
   "data": "data-2026.12.03",
@@ -999,19 +1008,19 @@
   "version": 2026120306
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-del-2025-301": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "54b6398420450501b5583f49c0d8913859f08a05975194e9fb3b055fedb969e4",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "b246d41829ba00b34c7cb4fb120a77c2b29072a3d96f77242a7287be09b345b5",
   "items": {
-   "a1": "74ef376d21 ст. 1",
+   "a1": "106b60d5cf ст. 1",
    "a2": "9a90b37902 ст. 2",
    "a3": "7384e1c700 ст. 3",
    "a4": "b959ecba08 ст. 4",
-   "a5": "bbc557a95c ст. 5"
+   "a5": "4871cb141e ст. 5"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 2 changed (ст. 1; ст. 5).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: змінено 2 (ст. 1; ст. 5).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-impl-2024-2690": {
   "data": "data-2026.12.03",
@@ -1073,15 +1082,15 @@
   "version": 2026120300
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-impl-2025-302": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "999d41721120246d9f6fab39633d090127ad7619dc71a0122c5d5d95112d2f98",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "1973e3b8e2481f409768fcad49bf420f3c9d527d23e052c9e04efdfeb7d4fac9",
   "items": {
-   "a1": "1edfe55af6 ст. 1, 3–5"
+   "a1": "4c052a225b ст. 1–5"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 1 changed (ст. 1–5).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: змінено 1 (ст. 1–5).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-ac-324-d-2014-0010-rev2": {
   "data": "data-2026.12.10",
@@ -1097,160 +1106,162 @@
  "urn:grc-foundation-ua:risk:library:mapping-nato-ac-35-d-2001-rev3": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "460b87f1ab7e59ed0172495924d19dac819b35d28eaa44f6b04a9b786da493c4",
+  "fingerprint": "11d3e1908c4851370ec5901481eea125ec3e1500fb24a59cd57951f63ad6a2af",
   "items": {
-   "ap1": "16db7bdfe7 дод. 1",
-   "p16-32": "effc17a3c5 пп. 16–32",
-   "p2-8": "dca55829cb пп. 2–8",
-   "p33-43": "2a9cc1f51f пп. 33–43",
+   "ap1": "468e8a1f57 дод. 1",
+   "p16-32": "e013d73a92 пп. 16–32",
+   "p2-8": "0d21a406f7 пп. 2–8",
+   "p33-43": "3f734abe0e пп. 33–43",
    "p44-49": "58dae258c1 пп. 44–49",
-   "p50-54": "d7d2efe7d9 пп. 50–54",
+   "p50-54": "bd4e658e0b пп. 50–54",
    "p55-60": "1b63e6cdea пп. 55–60",
-   "p61-64": "e43b7017a2 пп. 61–64",
-   "p9-15": "9ad792f255 пп. 9–15"
+   "p61-64": "fd521bb18a пп. 61–64",
+   "p9-15": "028258d012 пп. 9–15"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (пп. 33–43).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (пп. 33–43).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), mappings of provisions: 7 changed (пп. 2–8; пп. 9–15; пп. 16–32; пп. 33–43; пп. 50–54; пп. 61–64; дод. 1).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), зіставлення положень: змінено 7 (пп. 2–8; пп. 9–15; пп. 16–32; пп. 33–43; пп. 50–54; пп. 61–64; дод. 1).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-ac-35-d-2002-rev5": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "31b823095ad5c2737ebb329ac82ff8c07b51fdc87fe0fa70e2f84b354f93c5d4",
+  "fingerprint": "f537845cad660a890f1730fe2488f7c60b79e88f0ee2bf18c0ae9900a7fad68a",
   "items": {
-   "p19-32": "21e5dec1ea пп. 19–32",
+   "p19-32": "fe0752b523 пп. 19–32",
    "p2-18": "9b8baf189e пп. 2–18",
-   "p33-42": "905f282823 пп. 33–42",
-   "p43-62": "ea75963ecc пп. 43–62, дод. 1–2",
-   "p63-69": "a55f1ccf06 пп. 63–69",
-   "p70-76": "9a779ae160 пп. 70–76",
-   "p77-89": "123765f914 пп. 77–89"
+   "p33-42": "9b2c83d87c пп. 33–42",
+   "p43-62": "1f5dec362a пп. 43–62, дод. 1–2",
+   "p63-69": "cd4a951438 пп. 63–69",
+   "p70-76": "9ed9695494 пп. 70–76",
+   "p77-89": "656f19aba1 пп. 77–89"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 6 changed (пп. 19–32; пп. 33–42; пп. 43–62, дод. 1–2; пп. 63–69; пп. 70–76; пп. 77–89).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 6 (пп. 19–32; пп. 33–42; пп. 43–62, дод. 1–2; пп. 63–69; пп. 70–76; пп. 77–89).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-ac-35-d-2003-rev5": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "5d43f69132de1e94d1880fbf83c305c88eb2edc3bf38c53c46f43ff5ff9a0326",
+  "fingerprint": "61edeaa56234e3a0af9a1db1ce8aacdbe89367a80cbd16015e10eae327e2ba9e",
   "items": {
-   "p104-138": "e16ce2f847 пп. 104–138",
-   "p31-36": "0abf76df71 пп. 31–36",
-   "p37-48": "2bcecd7cd3 пп. 37–48",
-   "p49-75": "743f317b1a пп. 49–75",
-   "p76-90": "99a0dcf0da пп. 76–90",
-   "p8-30": "f3d33f2010 пп. 8–30",
-   "p93-103": "5868307bf8 пп. 93–103"
+   "ap4": "f3ed678e9e дод. 4",
+   "ap5": "79d1948e70 дод. 5, п. 3 j)",
+   "p104-138": "5fabb788fd пп. 104–138",
+   "p31-36": "8c547a949f пп. 31–36",
+   "p37-48": "302c2be679 пп. 37–48",
+   "p49-75": "f6b05d77ca пп. 49–75",
+   "p76-90": "4a8e8aaef4 пп. 76–90",
+   "p8-30": "e602c56d8d пп. 8–30",
+   "p93-103": "b04e1c1f87 пп. 93–103"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 2 added (дод. 4; дод. 5, п. 3 j)); 7 changed (пп. 8–30; пп. 31–36; пп. 37–48; пп. 49–75; пп. 76–90; пп. 93–103; пп. 104–138).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: додано 2 (дод. 4; дод. 5, п. 3 j)); змінено 7 (пп. 8–30; пп. 31–36; пп. 37–48; пп. 49–75; пп. 76–90; пп. 93–103; пп. 104–138).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-ac-35-d-2004-rev3": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "e7ee8a2320633901b5b1d29640ce8ab92939a39eed1f71a0cdbbd395b1ef9f5a",
+  "fingerprint": "7193ae356727d2de00b152fd77e2602f010c96be781d4ca79b456ea40c483846",
   "items": {
-   "ap2-1-4": "0f39d205b1 додаток 2 (Appendix 2), пп. 1–4",
-   "ap2-5-7": "0788cbeedc додаток 2 (Appendix 2), пп. 5–7"
+   "ap2-1-4": "916a6a948d додаток 2 (Appendix 2), пп. 1–4",
+   "ap2-5-7": "60e2ed37a9 додаток 2 (Appendix 2), пп. 5–7"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 2 changed (додаток 2 (Appendix 2), пп. 1–4; додаток 2 (Appendix 2), пп. 5–7).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 2 (додаток 2 (Appendix 2), пп. 1–4; додаток 2 (Appendix 2), пп. 5–7).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-ac-35-d-2004-rev4": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "444d1eafffcb3db2b7de456b425b64693ec2d54a466b3bdaba4aa5acbbfe6000",
+  "fingerprint": "87921face7552cbc679ed12c5ce83352c8c8dc07058fcc6d79dcd2f117fa704d",
   "items": {
-   "r3": "a7817f3c48 розд. 3",
-   "r4-5": "1eff55b8cc розд. 4–5",
-   "r6-1-2": "a47f7cf049 пп. 6.1–6.2",
-   "r6-3": "0013230521 п. 6.3",
-   "r6-4": "82083a116b п. 6.4",
-   "r6-5": "a02c1b4eb5 п. 6.5",
-   "r6-6-7": "dc6cc74c56 пп. 6.6–6.7",
-   "r7-1-4": "275074de25 пп. 7.1–7.4",
-   "r7-5-1-2": "acdbac786d пп. 7.5.1–7.5.2",
-   "r7-5-10-11": "5b8df0d6e6 пп. 7.5.10–7.5.11",
-   "r7-5-3-6": "2d0050248f пп. 7.5.3–7.5.6",
-   "r7-5-7-9": "2fcb79e7dc пп. 7.5.7–7.5.9",
-   "r8-1-3": "f21ba5d29e пп. 8.1–8.3",
-   "r8-4-9": "0bb5cf10c5 пп. 8.4–8.9"
+   "r3": "e42429a52f п. 3.3",
+   "r4-5": "3755302932 розд. 4–5",
+   "r6-1-2": "03eba3f534 пп. 6.1–6.2",
+   "r6-3": "3889758394 п. 6.3",
+   "r6-4": "8e24baa749 п. 6.4",
+   "r6-5": "eff9df2a82 п. 6.5",
+   "r6-6-7": "d3fbb485fb пп. 6.6–6.7",
+   "r7-1-4": "948d833130 пп. 7.1–7.4",
+   "r7-5-1-2": "004db339dc пп. 7.5.1–7.5.2",
+   "r7-5-10-11": "33789f7e5e пп. 7.5.10–7.5.11",
+   "r7-5-3-6": "c9238e40e1 пп. 7.5.3–7.5.6",
+   "r7-5-7-9": "8b5533a83b пп. 7.5.7–7.5.9",
+   "r8-1-3": "e8611045c2 пп. 8.1–8.3",
+   "r8-4-9": "991925e279 пп. 8.4–8.9"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 14 changed (п. 3.3; розд. 4–5; пп. 6.1–6.2; п. 6.3; п. 6.4; п. 6.5; пп. 6.6–6.7; пп. 7.1–7.4; пп. 7.5.1–7.5.2; пп. 7.5.3–7.5.6 and 4 more).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 14 (п. 3.3; розд. 4–5; пп. 6.1–6.2; п. 6.3; п. 6.4; п. 6.5; пп. 6.6–6.7; пп. 7.1–7.4; пп. 7.5.1–7.5.2; пп. 7.5.3–7.5.6 і ще 4).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-ac-35-d-2005-rev3": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "8c92e1a55507039b793b8fc99afc28b208f4e2df8baa05f3a330efeac0b06932",
+  "fingerprint": "30c67c1ae2ed477f24ad80c1ad469d7d796068f5c1cbbcdfaa5972c2dca9971f",
   "items": {
-   "ap1": "249a8f3ebe дод. 1",
-   "r10": "576b23c6d1 розд. 10",
-   "r11": "7b3253271e розд. 11",
-   "r5": "c63cb0d819 розд. 5",
+   "ap1": "3ad77fa510 дод. 1",
+   "r10": "52407f7d9d розд. 10",
+   "r11": "0feb97bc06 розд. 11",
+   "r5": "6d11a60e14 розд. 5",
    "r6": "674a6af748 розд. 6",
-   "r7": "e69cd12a78 розд. 7",
-   "r8": "1f2f331eda розд. 8",
-   "r9": "65b2756d15 розд. 9"
+   "r7": "dcc4addbc7 розд. 7",
+   "r8": "b91d54633f розд. 8",
+   "r9": "b677f1a341 розд. 9"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (розд. 5).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (розд. 5).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), mappings of provisions: 7 changed (розд. 5; розд. 7; розд. 8; розд. 9; розд. 10; розд. 11; дод. 1).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), зіставлення положень: змінено 7 (розд. 5; розд. 7; розд. 8; розд. 9; розд. 10; розд. 11; дод. 1).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-c-m-2002-49-rev1": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "4df53f4537fe49ef80b26239908cbb84a80133d50459dce2ef452e3b8c20a6fd",
+  "fingerprint": "d43c7185889d33b13dd3c7665ed6dde0822c9d94aa3dd5f0a1e81b1f5159ecd9",
   "items": {
    "a1-4-6": "207f46c755 дод. 1, пп. 4–6",
-   "eb-1": "d8e2687605 дод. B, п. 1",
-   "ec-2-14": "ad6316e40c дод. C, пп. 2–8, 14",
-   "ec-9-16": "b6d323deb4 дод. C, пп. 9, 14–16",
-   "ed-1-9": "ebeaf768bc дод. D, пп. 1–9",
-   "ed-10-24": "a7028532cf дод. D, пп. 10–24",
-   "ee-20-31": "561dc0d93d дод. E, пп. 20–31",
-   "ee-3-19": "06d4d78e91 дод. E, пп. 3–19",
-   "ee-32-41": "2b2de2ab7f дод. E, пп. 32–41",
-   "ef-1-9": "3ca2b921b1 дод. F, пп. 1–9",
-   "ef-10-12": "5f8b36ee03 дод. F, пп. 10–12",
-   "eh-17-24": "0c296f996b дод. H, пп. 17–24",
-   "eh-34-35": "8313cc7d96 дод. H, пп. 34–35",
-   "eh-4-9": "d78fb6a755 дод. H, пп. 4–9"
+   "eb-1": "320fa2e6fa дод. B, п. 1",
+   "ec-2-14": "9ccf98e9cd дод. C, пп. 2–8",
+   "ec-9-16": "78c2a2adfd дод. C, пп. 9, 14–16",
+   "ed-1-9": "45530f03d9 дод. D, пп. 1–9",
+   "ed-10-24": "4e867ff443 дод. D, пп. 10–24",
+   "ee-20-31": "35b8cece58 дод. E, пп. 20–31",
+   "ee-3-19": "b3faa9c3dc дод. E, пп. 3–19",
+   "ee-32-41": "51c3382ea0 дод. E, пп. 32–41",
+   "ef-1-9": "26d61ca0d5 дод. F, розд. 1–9",
+   "ef-10-12": "e4da630e7e дод. F, розд. 10–12",
+   "eh-17-24": "53ff7d3fbb дод. H, пп. 17–24",
+   "eh-34-35": "c67c2aa87a дод. H, пп. 34–35",
+   "eh-4-9": "028df774c1 дод. H, пп. 4–9"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 13 changed (дод. B, п. 1; дод. C, пп. 2–8; дод. C, пп. 9, 14–16; дод. D, пп. 1–9; дод. D, пп. 10–24; дод. E, пп. 3–19; дод. E, пп. 20–31; дод. E, пп. 32–41; дод. F, розд. 1–9; дод. F, розд. 10–12 and 3 more).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 13 (дод. B, п. 1; дод. C, пп. 2–8; дод. C, пп. 9, 14–16; дод. D, пп. 1–9; дод. D, пп. 10–24; дод. E, пп. 3–19; дод. E, пп. 20–31; дод. E, пп. 32–41; дод. F, розд. 1–9; дод. F, розд. 10–12 і ще 3).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-c-m-2002-60": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "d6d5d82a8c814ab028caaa049df084eff499a462c272b3c6ca9e4449efb36e25",
+  "fingerprint": "6eb1a10fb865f7e3bcc89de2fe0e0b15bd53ab951ac756dbfe47365bc47fc5c1",
   "items": {
-   "p11-14": "1039c3eb4b пп. 11–14",
-   "p18": "73af47b6ba п. 18",
-   "p19-21": "42b17b6ecd пп. 19–21",
-   "p5-8": "886ebaf0b9 пп. 5–8"
+   "p11-14": "6a41563a21 пп. 11–14",
+   "p18": "781459d355 п. 18",
+   "p19-21": "56001faf50 пп. 19–21",
+   "p5-8": "45710de181 пп. 5–8"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 4 changed (пп. 5–8; пп. 11–14; п. 18; пп. 19–21).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 4 (пп. 5–8; пп. 11–14; п. 18; пп. 19–21).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-c-m-2007-0118": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "37d2c88957d5f755f8c6c2bca55aec0199ad42cf7c06380a8c1cedf61b2d7105",
+  "fingerprint": "3914790f545d4feb5da001090bdcc65e3dfefca4b4cb536fc29c97f997657ed4",
   "items": {
    "p12-a-d": "74ae188ffe п. 12 a)–d)",
    "p5-6": "68d6ff3e69 пп. 5–6",
-   "p8-13": "0d02fb47aa пп. 8, 10, 13"
+   "p8-13": "246f74f90f пп. 8, 10, 13"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (пп. 8, 10, 13).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (пп. 8, 10, 13).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-c-m-2008-0116-rev1": {
   "data": "data-2026.12.10",
@@ -1266,47 +1277,49 @@
  "urn:grc-foundation-ua:risk:library:mapping-nato-c-m-2009-0021": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "41f7d46f5997871877da78f77add2434a1eb11963e0562ac5f94eb434aaad8ce",
+  "fingerprint": "8f62922109a6985f2dce1b0aef77696dc68f5658cc50a5b5fadadc0c87efddbe",
   "items": {
-   "p17b-18": "1996d62f78 п. 17 b), п. 18 b)–c)"
+   "p17b-18": "177f064eb9 п. 17 a)–b), п. 18 b)–c)"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (п. 17 a)–b), п. 18 b)–c)).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (п. 17 a)–b), п. 18 b)–c)).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-c-m-2011-0043": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "b238c513df0f56e224185019aa8f1e3d66d0be1f5c5eca679d1e921b8aedfa3f",
+  "fingerprint": "123df70356b568dad79f7b1e0ef97ea5f08fe454075a8f80bb1a96f44f63ace4",
   "items": {
-   "p19": "76fc894cd7 п. 19"
+   "p13": "07d0b93757 п. 13",
+   "p19": "2c24b9cb66 п. 19"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 added (п. 13); 1 changed (п. 19).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: додано 1 (п. 13); змінено 1 (п. 19).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-c-m-2012-0014": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "942c7d1b9f7e979c17d95cfcbc075b4d8599b8e7694e092585cd0aa3738451e8",
+  "fingerprint": "49f6cfbfb4dc162f0f0e1ca9d6e04cfac84cf39103c6f2bb3a3213a4caab7b53",
   "items": {
    "p10-33": "3df6f4dd2b пп. 10, 11 c), f), 14, 33",
-   "p15-29": "a1f37f26ac пп. 15, 18–22, 29"
+   "p15-29": "096b825cbc пп. 15, 18–22, 29",
+   "p24-25": "26093b9129 пп. 24–25"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 added (пп. 24–25); 1 changed (пп. 15, 18–22, 29).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: додано 1 (пп. 24–25); змінено 1 (пп. 15, 18–22, 29).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-personal-data-protection-framework-policy": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "ab535471595350f3e94d9987099cf9e9d2b5543da14dd71e233d4e31f2e83b6b",
+  "fingerprint": "9b6a4041696d915b0b39f563c98f648979fbdabac25c13719da2dc60ff1d318c",
   "items": {
-   "p12c-36": "00d89256ed п. 12 c), п. 36"
+   "p12c-36": "0e2fca65f7 п. 12 (4-й елемент), п. 36"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (п. 12 (4-й елемент), п. 36).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (п. 12 (4-й елемент), п. 36).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-cmu-1062-2018": {
   "data": "data-2026.12.03",
@@ -1830,19 +1843,19 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-egov-60-2018": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "b4c3bde554ee3798c8ecd41a31683bf3d9afc068ab33b0dc17568f9fdf19015f",
+  "fingerprint": "38b4ed2d2b3a6f553f03c0d0f295c7fc5124c3a31721f1e9ee66622fe2a92e12",
   "items": {
-   "r3": "82d0de2ad5 розд. III Вимог",
-   "r4": "d520002d6a розд. IV Вимог"
+   "r3": "45f6fee935 розд. III Вимог",
+   "r4": "f9c9a12e3f розд. IV Вимог"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 2 changed (розд. III Вимог; розд. IV Вимог).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 2 (розд. III Вимог; розд. IV Вимог).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-1089-ix": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "c233cac90fa9964093432ea660a5959c1cc262241a4a38fc9fbf4c54e07bb14d",
+  "fingerprint": "2d44b142bad8c5495a4d2d2021e3db884c9bb89cc836311616e418b9008c1740",
   "items": {
    "a105": "071dfee315 ст. 105 ч. 1 пп. 10, 12 «б», «в»; ч. 2 п. 4; ч. 3 п. 2; ч.…",
    "a105-p8": "b7ab7ed9f1 ст. 105 ч. 8 пп. 1, 2",
@@ -1855,12 +1868,12 @@
    "a28": "8d50f75536 ст. 28 ч. 7",
    "a31": "45187b20e8 ст. 31",
    "a33": "b4f5eeec51 ст. 33 ч. 6; ст. 34 ч. 7",
-   "a33-2-8": "b149cb151a ст. 33 ч. 2 п. 8",
+   "a33-2-8": "c608fa58cb ст. 33 ч. 2 п. 8",
    "a80": "afc0e7293b ст. 80 ч. 2"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 1 added (ст. 33 ч. 2 п. 8).",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: додано 1 (ст. 33 ч. 2 п. 8).",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (ст. 33 ч. 2 п. 8).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (ст. 33 ч. 2 п. 8).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-1591-ix": {
   "data": "data-2026.12.03",
@@ -1998,19 +2011,21 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-2121-iii": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "01916489e3b8927273cdc80811577f3310476cc72edeb0469e2ceeae1248b9af",
+  "fingerprint": "7f594e565beb239f4a9d7f6e023d2f12e630a7579e188f823f8022e6b7c77d0f",
   "items": {
+   "a43-2": "4cf84bc30b ст. 43 ч. 2 п. 4",
    "a44-1": "1ccec03ab8 ст. 44 ч. 1–4",
-   "a44-6": "388fa6eb18 ст. 44 ч. 6; ст. 39 ч. 7 п. 1",
-   "a45": "17948900f5 ст. 45 ч. 1, 2, 6–8, 18",
-   "a61-1": "9549088644 ст. 61 ч. 1",
-   "a61-2": "bdcd481a1a ст. 61 ч. 2",
-   "a62": "fac0360ec4 ст. 62 ч. 1–3; ст. 61 ч. 3",
-   "a67": "8ad4de6398 ст. 67 ч. 24, 26"
+   "a44-6": "a3bd28278e ст. 44 ч. 6; ст. 39 ч. 7 п. 1",
+   "a45": "40ada7ab9f ст. 45 ч. 1, 2, 4, 6–9, 18",
+   "a61-1": "cea8806559 ст. 61 ч. 1",
+   "a61-2": "fc8b97ce3f ст. 61 ч. 2",
+   "a62": "d6fe096855 ст. 62 ч. 1–8; ст. 61 ч. 3, 6, 7",
+   "a67": "009165c15c ст. 67 ч. 24–26",
+   "a71": "a0151ca9aa ст. 71 ч. 4, 5, 8"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (ст. 62 ч. 1–3; ст. 61 ч. 3).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (ст. 62 ч. 1–3; ст. 61 ч. 3).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), mappings of provisions: 2 added (ст. 71 ч. 4, 5, 8; ст. 43 ч. 2 п. 4); 6 changed (ст. 61 ч. 1; ст. 61 ч. 2; ст. 62 ч. 1–8; ст. 61 ч. 3, 6, 7; ст. 44 ч. 6; ст. 39 ч. 7 п. 1; ст. 45 ч. 1, 2, 4, 6–9, 18; ст. 67 ч. 24–26).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), зіставлення положень: додано 2 (ст. 71 ч. 4, 5, 8; ст. 43 ч. 2 п. 4); змінено 6 (ст. 61 ч. 1; ст. 61 ч. 2; ст. 62 ч. 1–8; ст. 61 ч. 3, 6, 7; ст. 44 ч. 6; ст. 39 ч. 7 п. 1; ст. 45 ч. 1, 2, 4, 6–9, 18; ст. 67 ч. 24–26).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-2155-viii": {
   "data": "data-2026.12.03",
@@ -2646,20 +2661,20 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-nbu-69-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "794f091dae70f543618e55a6a8868805330347d623b0242cf41106dca41e48f0",
+  "fingerprint": "09d1b950016a7a7c8e7cf666e77886eb880571f76294f33c005b871bdf79e792",
   "items": {
-   "p13-31": "2fe39fc188 п. 13, 14 розділу II, п. 31 розділу IV Положення",
+   "p13-31": "7a346229fb п. 13, 14 розділу II, п. 31 розділу IV Положення",
    "p17-40": "34c767c59c п. 17 розділу II, п. 40 розділу IV Положення",
    "p21": "5809de39e4 пп. 20, 21 розділу II Положення",
-   "p23-25": "6051018675 пп. 23, 25 розділу II Положення",
-   "p29-33": "33f1acf427 пп. 29, 30, 32, 33 розділу IV Положення",
+   "p23-25": "4724efab4e пп. 23, 25 розділу II Положення",
+   "p29-33": "6a4fcd2e88 пп. 29, 30, 32, 33 розділу IV Положення",
    "p39": "473d8a5e27 п. 39 розділу IV Положення",
    "p6": "6702144863 п. 6 розділу II Положення",
-   "p7-12": "59f2b619a3 пп. 7–12 розділу II, пп. 26–28 розділу III Положення"
+   "p7-12": "90a159cb23 пп. 7–12 розділу II, пп. 26–28 розділу III Положення"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 4 changed (пп. 7–12 розділу II, пп. 26–28 розділу III Положення; п. 13, 14 розділу II, п. 31 розділу IV Положення; пп. 23, 25 розділу II Положення; пп. 29, 30, 32, 33 розділу IV Положення).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 4 (пп. 7–12 розділу II, пп. 26–28 розділу III Положення; п. 13, 14 розділу II, п. 31 розділу IV Положення; пп. 23, 25 розділу II Положення; пп. 29, 30, 32, 33 розділу IV Положення).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-nbu-70-2026": {
   "data": "data-2026.12.03",
@@ -3195,29 +3210,29 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-src-25-1995": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "f0ecf45f1bdb32939348b77f86bb2e7c03e30425eb86a769e296f50b5cc06dc4",
+  "fingerprint": "f273f2bee269c2346353708247b2254e4e0a6caea23f7daaea64f5740cd2da10",
   "items": {
-   "r4": "59a5adebf7 розд. 4, п. 5.7",
-   "r5-1": "444c3a32da пп. 5.1, 5.2, 5.5, 5.6",
-   "r5-3": "61a8ee301c пп. 5.3, 5.4"
+   "r4": "824dd8203a розд. 4, п. 5.7",
+   "r5-1": "7600da38c0 пп. 5.1, 5.2, 5.5, 5.6",
+   "r5-3": "8b667b7928 пп. 5.3, 5.4"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 3 changed (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6; пп. 5.3, 5.4).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 3 (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6; пп. 5.3, 5.4).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-src-25-1995-2": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "b3d0da19cf99c7423dc3f82dc75019c3cefcb0acf315e38e6021900b1314a04a",
+  "fingerprint": "615f0a17fa64f037ed5d836ef083f11b0ddef76adc36a111afc0ed3bf72fca01",
   "items": {
-   "p4-1": "098b5c2133 п. 4.1",
-   "p4-2": "aa46bc1281 п. 4.2",
-   "p4-3": "fcf8996b19 пп. 4.3.1–4.3.16",
-   "p5": "28fe1dc5f8 розд. 5, дод. 2"
+   "p4-1": "854e1dcc96 п. 4.1",
+   "p4-2": "33d3f20553 п. 4.2",
+   "p4-3": "a3119fa0d0 пп. 4.3.1–4.3.16, дод. 1",
+   "p5": "1cc14f4ab0 розд. 5, дод. 2"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 4 changed (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 4 (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-ssscip-141-2026": {
   "data": "data-2026.12.03",
@@ -4173,288 +4188,294 @@
   "version": 2026111904
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-std-02-002-2026-v": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "e97ebb5903d7105fb92c63283a034e67f1657b8bd8bcd1829d90ad9bb8386b29",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "1bab766ee1e78f6534413a466a8287d117df517d187ed5efb8720471b6d2520f",
   "items": {
-   "r6-1": "e51a29e66a розд. 6.1",
-   "r6-2": "fb0aca19c4 розд. 6.2",
-   "r6-3": "3be39b2851 розд. 6.3, табл. 1",
-   "r6-4": "0ba67e93e0 розд. 6.4",
+   "r5-5": "a2d67e3f53 п. 5.5",
+   "r6-1": "aecb098393 розд. 6.1",
+   "r6-2": "c7d8dda5ce розд. 6.2",
+   "r6-3": "521e502e07 розд. 6.3, табл. 1",
+   "r6-4": "c6f9410ec5 розд. 6.4",
    "r7-1": "98ecdb3072 пп. 5.3, 7.1",
-   "r7-2": "31e18dc51a розд. 7.2",
-   "r7-3": "da9c7282ba розд. 7.3",
-   "r7-4": "943d682130 розд. 7.4",
-   "r7-5": "8455fd985b розд. 7.5",
-   "r7-7": "112a486f60 розд. 7.7"
+   "r7-2": "7622fce6b5 розд. 7.2",
+   "r7-3": "58f49bca11 розд. 7.3",
+   "r7-4": "03574ab59c розд. 7.4",
+   "r7-5": "f2b8609a4a розд. 7.5",
+   "r7-7": "78ec9e8bd8 розд. 7.7",
+   "r8": "52964c2cc6 розд. 8, дод. А"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 2 added (розд. 8, дод. А; п. 5.5); 9 changed (розд. 6.1; розд. 6.2; розд. 6.3, табл. 1; розд. 6.4; розд. 7.2; розд. 7.3; розд. 7.4; розд. 7.5; розд. 7.7).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: додано 2 (розд. 8, дод. А; п. 5.5); змінено 9 (розд. 6.1; розд. 6.2; розд. 6.3, табл. 1; розд. 6.4; розд. 7.2; розд. 7.3; розд. 7.4; розд. 7.5; розд. 7.7).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-std-03-002-2026-v": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "190b5b766051e8cbcb95450fe84acc50dbe9c9f702d9578aef2a722d73abc753",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "a54d300330bbbe5e17a0e214c148dbdec853c8e7f35b64267322374972e0e570",
   "items": {
-   "r5-1": "e730935eb0 пп. 5.1.2–5.1.3"
+   "r5-1": "63a12bb6de пп. 5.1.2–5.1.3"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 1 changed (пп. 5.1.2–5.1.3).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: змінено 1 (пп. 5.1.2–5.1.3).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-std-04-001-2026-v": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "5d7b4dc5402c5295b69d16995b40b404ebe0e1deb3224d844ea11d22820df6f6",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "3443dbabc181c767dcd8f075684b3ac636ad2139337736470a09db77fb197078",
   "items": {
-   "r7-1": "6ca9806302 розд. 6, 7.1 (O-1 – O-11)",
-   "r7-2": "5e481da6ff розд. 7.2 (H-1 – H-7)",
-   "r7-3": "fad754d056 розд. 7.3 (T-1 – T-10)",
-   "r7-4": "5ead5ea71f розд. 7.4 (P-1 – P-17)",
-   "r8": "d5d4e679bf розд. 8, 9"
+   "r7-1": "3737aa1838 розд. 6, 7.1 (O-1 – O-11)",
+   "r7-2": "73db0252ad розд. 7.2 (H-1 – H-7)",
+   "r7-3": "4ff38e6f03 розд. 7.3 (T-1 – T-10)",
+   "r7-4": "6f387140dd розд. 7.4 (P-1 – P-17)",
+   "r8": "a2944881cb розд. 8, 9"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 5 changed (розд. 6, 7.1 (O-1 – O-11); розд. 7.2 (H-1 – H-7); розд. 7.3 (T-1 – T-10); розд. 7.4 (P-1 – P-17); розд. 8, 9).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: змінено 5 (розд. 6, 7.1 (O-1 – O-11); розд. 7.2 (H-1 – H-7); розд. 7.3 (T-1 – T-10); розд. 7.4 (P-1 – P-17); розд. 8, 9).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-std-04-002-2026-v": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "6d8c5eb8319d420cb73eed8c692af32d97265f8bee86255fc7038027b57ff4fc",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "e42781f692020a6a2a06c98a12279b4afa60db4ab2d08c47eaec9536bc707671",
   "items": {
    "r5-1": "8c33646f1d пп. 5.1.2–5.1.3",
    "r5-2": "1e22e9d6c8 розд. 5.2, 7.4",
-   "r7-3": "280be45e71 пп. 6.9, 7.1–7.3; додаток Б"
+   "r7-3": "3f0d288184 пп. 6.9, 7.1–7.3; додаток Б"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): first version with a change log.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): перша версія з журналом змін.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 1 changed (пп. 6.9, 7.1–7.3; додаток Б).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: змінено 1 (пп. 6.9, 7.1–7.3; додаток Б).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:nato-ac-324-d-2014-0010-rev2": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "2abbb77c8a9c4db510ad36de51fe9e91301b89e7cd3d3c3c092e31a60ed99b4e",
+  "fingerprint": "d78f1e2092fbc35ea3a36d7ced6c0ce2e7ce8cb05e8dbca36a58a71495c34cf6",
   "items": {
-   "p7f-a3": "ca2650c3e4 пп. 7 f), 16, 20–21; дод. 3, пп. 2–3"
+   "p7f-a3": "78244a78e0 пп. 7 f), 16, 20–21; дод. 3, пп. 2–3"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (пп. 7 f), 16, 20–21; дод. 3, пп. 2–3).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (пп. 7 f), 16, 20–21; дод. 3, пп. 2–3).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-ac-35-d-2001-rev3": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "49e9f6a2c8254017ab8c061309adf53e4f90600eb88459b7b27c90ca6c6abc8f",
+  "fingerprint": "e98709555bdf5b6832167fcad91851d79fcd398985291d2c281405feed925079",
   "items": {
    "ap1": "1e5cdf9edb дод. 1",
-   "p16-32": "a17e90444e пп. 16–32",
-   "p2-8": "d7e5988bf9 пп. 2–8",
+   "p16-32": "e2b1cd5283 пп. 16–32",
+   "p2-8": "fb7f8263d2 пп. 2–8",
    "p33-43": "4f642f3225 пп. 33–43",
    "p44-49": "645f1b5a67 пп. 44–49",
-   "p50-54": "7a73d2f281 пп. 50–54",
+   "p50-54": "ea2c374f36 пп. 50–54",
    "p55-60": "725416d905 пп. 55–60",
-   "p61-64": "1209672c98 пп. 61–64",
-   "p9-15": "85e91dec79 пп. 9–15"
+   "p61-64": "ca5fd3ba75 пп. 61–64",
+   "p9-15": "40d521c5be пп. 9–15"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 5 changed (пп. 2–8; пп. 9–15; пп. 16–32; пп. 50–54; пп. 61–64).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 5 (пп. 2–8; пп. 9–15; пп. 16–32; пп. 50–54; пп. 61–64).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-ac-35-d-2002-rev5": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "9b867ea10bc8ba32481d89dd3ddbfd8c2dae76346f57fc885811dd4915ce23ab",
+  "fingerprint": "ab819f66bce2f892e48d75e2db13aea6cd4d18c654db951f173d86a9b6fe9626",
   "items": {
-   "p19-32": "ea1e3e79ce пп. 19–32",
-   "p2-18": "dcfad2d462 пп. 2–18",
+   "p19-32": "a06a8056ba пп. 19–32",
+   "p2-18": "0ead122754 пп. 2–18",
    "p33-42": "29d64efe9a пп. 33–42",
-   "p43-62": "f7f5b955aa пп. 43–62, дод. 1–2",
+   "p43-62": "a86b0c71e0 пп. 43–62, дод. 1–2",
    "p63-69": "76d08ad7c6 пп. 63–69",
-   "p70-76": "92e56b08fa пп. 70–76",
+   "p70-76": "b5e3c857f5 пп. 70–76",
    "p77-89": "459ece88fc пп. 77–89"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 4 changed (пп. 2–18; пп. 19–32; пп. 43–62, дод. 1–2; пп. 70–76).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 4 (пп. 2–18; пп. 19–32; пп. 43–62, дод. 1–2; пп. 70–76).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-ac-35-d-2003-rev5": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "c0ed5812ec04c19a056e9c9d9590d01a1eebb3c3667c790d473fc3c09d7138d0",
+  "fingerprint": "52d54c0e8cd0bcab46c71d30251169c34c4f4bb21436d7e072589e857aced06c",
   "items": {
-   "p104-138": "bce93e29da пп. 104–138",
-   "p31-36": "7ef425fdee пп. 31–36",
-   "p37-48": "afb6167a98 пп. 37–48",
-   "p49-75": "29e515e547 пп. 49–75",
-   "p76-90": "db79aa9db2 пп. 76–90",
-   "p8-30": "c4f52c3d10 пп. 8–30",
-   "p93-103": "3a74048967 пп. 93–103"
+   "ap4": "a8e858dade дод. 4",
+   "ap5": "30bf11c459 дод. 5, п. 3 j)",
+   "p104-138": "85d30bf2e9 пп. 104–138",
+   "p31-36": "eaba2e8d89 пп. 31–36",
+   "p37-48": "5fc0c94ed6 пп. 37–48",
+   "p49-75": "a06bf2077e пп. 49–75",
+   "p76-90": "688e750967 пп. 76–90",
+   "p8-30": "e886bd5af9 пп. 8–30",
+   "p93-103": "ec4535766a пп. 93–103"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:nato-ac-35-d-2004-rev3": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "11d6e52911318f7fbaa7b735631f62ed0037dcfce24ae89f4e7a24a64b3ecda1",
+  "fingerprint": "15105b1654a810318f147a2653f7bef74401b6a3174b4eac7a406752654052f7",
   "items": {
-   "ap2-1-4": "622cb3e86c додаток 2 (Appendix 2), пп. 1–4",
-   "ap2-5-7": "938b92ec3a додаток 2 (Appendix 2), пп. 5–7"
+   "ap2-1-4": "d200f7bf25 додаток 2 (Appendix 2), пп. 1–4",
+   "ap2-5-7": "16738d7f5a додаток 2 (Appendix 2), пп. 5–7"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 2 changed (додаток 2 (Appendix 2), пп. 1–4; додаток 2 (Appendix 2), пп. 5–7).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 2 (додаток 2 (Appendix 2), пп. 1–4; додаток 2 (Appendix 2), пп. 5–7).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-ac-35-d-2004-rev4": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "fdc77f7bb84be280fcdcf692eec216ebd9b1e4ac5bdbbb724c7bba2852800bed",
+  "fingerprint": "93697dd25ba9d0d14bc860334ab5e71f66e846c2476330329457b5b44fe8ed21",
   "items": {
-   "r3": "d27233572a розд. 3",
-   "r4-5": "e3434a8c9f розд. 4–5",
-   "r6-1-2": "0d2dc20c9e пп. 6.1–6.2",
-   "r6-3": "b91f1d98e2 п. 6.3",
-   "r6-4": "4ee57b3dc2 п. 6.4",
-   "r6-5": "aec93ba869 п. 6.5",
-   "r6-6-7": "f783ec480a пп. 6.6–6.7",
-   "r7-1-4": "4eb8a958e2 пп. 7.1–7.4",
-   "r7-5-1-2": "8d075a3f19 пп. 7.5.1–7.5.2",
-   "r7-5-10-11": "12ba9bd1c7 пп. 7.5.10–7.5.11",
-   "r7-5-3-6": "f6fc067b75 пп. 7.5.3–7.5.6",
-   "r7-5-7-9": "8f338a97c8 пп. 7.5.7–7.5.9",
-   "r8-1-3": "aaffd3b374 пп. 8.1–8.3",
-   "r8-4-9": "8906eff16e пп. 8.4–8.9"
+   "r3": "c8ca432ee3 п. 3.3",
+   "r4-5": "b69afdd361 розд. 4–5",
+   "r6-1-2": "2905ee740a пп. 6.1–6.2",
+   "r6-3": "726a3f5998 п. 6.3",
+   "r6-4": "e78988d3ed п. 6.4",
+   "r6-5": "e7b939a2e2 п. 6.5",
+   "r6-6-7": "404aac832e пп. 6.6–6.7",
+   "r7-1-4": "19b9af3a56 пп. 7.1–7.4",
+   "r7-5-1-2": "a58e8169a6 пп. 7.5.1–7.5.2",
+   "r7-5-10-11": "b556131507 пп. 7.5.10–7.5.11",
+   "r7-5-3-6": "676939d0eb пп. 7.5.3–7.5.6",
+   "r7-5-7-9": "c78064032b пп. 7.5.7–7.5.9",
+   "r8-1-3": "b1f86bbd68 пп. 8.1–8.3",
+   "r8-4-9": "8653c4dccf пп. 8.4–8.9"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (пп. 8.4–8.9).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (пп. 8.4–8.9).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 14 changed (п. 3.3; розд. 4–5; пп. 6.1–6.2; п. 6.3; п. 6.4; п. 6.5; пп. 6.6–6.7; пп. 7.1–7.4; пп. 7.5.1–7.5.2; пп. 7.5.3–7.5.6 and 4 more).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 14 (п. 3.3; розд. 4–5; пп. 6.1–6.2; п. 6.3; п. 6.4; п. 6.5; пп. 6.6–6.7; пп. 7.1–7.4; пп. 7.5.1–7.5.2; пп. 7.5.3–7.5.6 і ще 4).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:nato-ac-35-d-2005-rev3": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "8b80015327ba8962a4bbde9bdcb6d67641426997a72156fdfaae3fdb039634a3",
+  "fingerprint": "35c647f7897d948ad2b56e571f6c62f9db00067ce8fcf5cb214f3e5e33373b93",
   "items": {
-   "ap1": "7c0b7308c0 дод. 1",
-   "r10": "06f64bb10c розд. 10",
-   "r11": "052d47acd7 розд. 11",
-   "r5": "c923846e92 розд. 5",
+   "ap1": "f4b12b8157 дод. 1",
+   "r10": "b62aadefaf розд. 10",
+   "r11": "63f86779dd розд. 11",
+   "r5": "894f96d32e розд. 5",
    "r6": "5c32250997 розд. 6",
-   "r7": "042167c31a розд. 7",
-   "r8": "57381c2bf6 розд. 8",
-   "r9": "c56790a928 розд. 9"
+   "r7": "9de3d4b4b3 розд. 7",
+   "r8": "651fd5b90a розд. 8",
+   "r9": "05c87c48f1 розд. 9"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 7 changed (розд. 5; розд. 7; розд. 8; розд. 9; розд. 10; розд. 11; дод. 1).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 7 (розд. 5; розд. 7; розд. 8; розд. 9; розд. 10; розд. 11; дод. 1).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-c-m-2002-49-rev1": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "ebf0f5098a9b85300cbff9304b53c12a72c7f50b7268e059eb7d9d0d92347bbe",
+  "fingerprint": "f7fcbc80759f14ffbf007342f24c767995c639d06929a09e8a3c5fe769820553",
   "items": {
    "a1-4-6": "765ffe6996 дод. 1, пп. 4–6",
-   "eb-1": "b480dd4310 дод. B, п. 1",
-   "ec-2-14": "5cb76ef9a0 дод. C, пп. 2–8, 14",
-   "ec-9-16": "a966593d98 дод. C, пп. 9, 14–16",
-   "ed-1-9": "92de4218d2 дод. D, пп. 1–9",
-   "ed-10-24": "b0a79a6cea дод. D, пп. 10–24",
-   "ee-20-31": "bfaf822bca дод. E, пп. 20–31",
+   "eb-1": "6360146ca8 дод. B, п. 1",
+   "ec-2-14": "a9c2885953 дод. C, пп. 2–8",
+   "ec-9-16": "151a781b24 дод. C, пп. 9, 14–16",
+   "ed-1-9": "7b5dc3d6ab дод. D, пп. 1–9",
+   "ed-10-24": "c8cc7746f6 дод. D, пп. 10–24",
+   "ee-20-31": "4b94531d61 дод. E, пп. 20–31",
    "ee-3-19": "dca185bc16 дод. E, пп. 3–19",
-   "ee-32-41": "339c9607b0 дод. E, пп. 32–41",
-   "ef-1-9": "02b37c93fd дод. F, пп. 1–9",
-   "ef-10-12": "8523ff1dbd дод. F, пп. 10–12",
-   "eh-17-24": "784ed453ed дод. H, пп. 17–24",
+   "ee-32-41": "2238643f08 дод. E, пп. 32–41",
+   "ef-1-9": "e9b57e3d76 дод. F, розд. 1–9",
+   "ef-10-12": "d25a35cbb4 дод. F, розд. 10–12",
+   "eh-17-24": "640f4a8319 дод. H, пп. 17–24",
    "eh-34-35": "78ff53251d дод. H, пп. 34–35",
    "eh-4-9": "9c331aad94 дод. H, пп. 4–9"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 10 changed (дод. B, п. 1; дод. C, пп. 2–8; дод. C, пп. 9, 14–16; дод. D, пп. 1–9; дод. D, пп. 10–24; дод. E, пп. 20–31; дод. E, пп. 32–41; дод. F, розд. 1–9; дод. F, розд. 10–12; дод. H, пп. 17–24).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 10 (дод. B, п. 1; дод. C, пп. 2–8; дод. C, пп. 9, 14–16; дод. D, пп. 1–9; дод. D, пп. 10–24; дод. E, пп. 20–31; дод. E, пп. 32–41; дод. F, розд. 1–9; дод. F, розд. 10–12; дод. H, пп. 17–24).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-c-m-2002-60": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "8faa3cb7007932956a77876e4d7e0348b2873797a2764f3a33ed882165457a3e",
+  "fingerprint": "4d54c252da8d9819a93bc22e8ce7d30f20b1cd788b6304f2ef32bf9c1e4c5da4",
   "items": {
-   "p11-14": "ebd75e73f6 пп. 11–14",
-   "p18": "df199f80c8 п. 18",
-   "p19-21": "65521223e4 пп. 19–21",
+   "p11-14": "740eea9039 пп. 11–14",
+   "p18": "f5cb2d0eca п. 18",
+   "p19-21": "e0b4ba9d6e пп. 19–21",
    "p5-8": "c57ee74c11 пп. 5–8"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 3 changed (пп. 11–14; п. 18; пп. 19–21).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 3 (пп. 11–14; п. 18; пп. 19–21).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-c-m-2007-0118": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "cd72daa1b6751fff611dbd07a0a6d01cc09f3d153c91edb3c9563c062d51ad50",
+  "fingerprint": "52e5673bea21d2374302e913b188c58e343d74f6fbac1b1e59db05d182889e92",
   "items": {
    "p12-a-d": "6c25df0534 п. 12 a)–d)",
    "p5-6": "47fde780ce пп. 5–6",
-   "p8-13": "8ac0322449 пп. 8, 10, 13"
+   "p8-13": "d33c56f401 пп. 8, 10, 13"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (пп. 8, 10, 13).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (пп. 8, 10, 13).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-c-m-2008-0116-rev1": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "6173918ec12c242804213c3b45956e58444065bd4c3cb5f7cd22ce42de9a37eb",
+  "fingerprint": "6e3a6acbd0aef0664b09dce6ffa257419b163126790b229254c387d247e49012",
   "items": {
-   "p7-13": "e82280f737 пп. 7–13"
+   "p7-13": "a3969bae1c пп. 7–13"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (пп. 7–13).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (пп. 7–13).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 1 changed (пп. 7–13).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 1 (пп. 7–13).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:nato-c-m-2009-0021": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "59a158a3c40f8f5d125fdf981e974466ac3646898f7e8ec747c085fa4b7212fd",
+  "fingerprint": "7fbc5ec4c842e967f987bf7e1a87b7736bd580d17a8cfc0ff0605d4e8ae5dae1",
   "items": {
-   "p17b-18": "c457a42761 п. 17 b), п. 18 b)–c)"
+   "p17b-18": "1f7f80e725 п. 17 a)–b), п. 18 b)–c)"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (п. 17 a)–b), п. 18 b)–c)).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (п. 17 a)–b), п. 18 b)–c)).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-c-m-2011-0043": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "398a62efd7c3af8fa425f20fa8a35cf249bb629ebcbcca3f379686b8dcd17387",
+  "fingerprint": "1bcf7aaf85eb76be959dfa5fc9328fb6f6b3d30363900dc9e2a8f0730d115f75",
   "items": {
-   "p19": "8be164f598 п. 19"
+   "p13": "decb0c1891 п. 13",
+   "p19": "31dead3d7a п. 19"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:nato-c-m-2012-0014": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "32e39e28774088b3f1c70db11a3dea1c17641d4bb0f2179988271b9c1eba5486",
+  "fingerprint": "aa805d4858876257734253a0c81eb86dd8a6705811738366c5af8e09c660ba8e",
   "items": {
    "p10-33": "41452262a8 пп. 10, 11 c), f), 14, 33",
-   "p15-29": "7b2c69045b пп. 15, 18–22, 29"
+   "p15-29": "7b2c69045b пп. 15, 18–22, 29",
+   "p24-25": "6a91d2a20e пп. 24–25"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 added (пп. 24–25).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: додано 1 (пп. 24–25).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:nato-personal-data-protection-framework-policy": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "e6c4e442adc0c2dfe9a194c7c468c96e14eab9339a060ff2d6d4b507d1dd6b57",
+  "fingerprint": "e9f96fbbde24a9d68b1e03bfdcdc5cb5700c5ddcd55a16a3c798d582ade3cc43",
   "items": {
-   "p12c-36": "0ecb53ba8a п. 12 c), п. 36"
+   "p12c-36": "ea92a3b5ac п. 12 (4-й елемент), п. 36"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1062-2018": {
   "data": "data-2026.11.19",
@@ -5072,15 +5093,15 @@
  "urn:grc-foundation-ua:risk:library:ua-egov-60-2018": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "8f2a9654420316f818fbf2077a789f94ff19366864d81a176bbbc678b3054bd6",
+  "fingerprint": "fecf3042cf421e0aa786c35462ec0e6da78ff652400022b78cadd98439b9161e",
   "items": {
    "r2": "7744143e34 розд. II пп. 1–5 Вимог",
    "r3": "472403e87f розд. III Вимог",
-   "r4": "4fb705cf47 розд. IV Вимог"
+   "r4": "0fc12b3674 розд. IV Вимог"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (розд. IV Вимог).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (розд. IV Вимог).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-law-1089-ix": {
   "data": "data-2026.12.10",
@@ -5278,20 +5299,22 @@
  "urn:grc-foundation-ua:risk:library:ua-law-2121-iii": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "fff0cc42e68ba17d704676122fa890cc9f009173e304cf6e688e2305b78570e8",
+  "fingerprint": "dec601c956843dee85ee87ae11fe47050fc30f2190ffd235dd700b1d190a49a8",
   "items": {
+   "a43-2": "c6d298fde4 ст. 43 ч. 2 п. 4",
    "a44-1": "acd6fcadf7 ст. 44 ч. 1–4",
    "a44-6": "3c3574e100 ст. 44 ч. 6; ст. 39 ч. 7 п. 1",
-   "a45": "2da7cd9890 ст. 45 ч. 1, 2, 6–8, 18",
+   "a45": "a1bb6f08b8 ст. 45 ч. 1, 2, 4, 6–9, 18",
    "a60": "073ab64f61 ст. 60 ч. 1, 2, 5, 7",
    "a61-1": "dcccff4103 ст. 61 ч. 1",
    "a61-2": "24a115675d ст. 61 ч. 2",
-   "a62": "3d0b5d0198 ст. 62 ч. 1–3; ст. 61 ч. 3",
-   "a67": "0553d895cf ст. 67 ч. 24, 26"
+   "a62": "fa797ad40b ст. 62 ч. 1–8; ст. 61 ч. 3, 6, 7",
+   "a67": "55db34192e ст. 67 ч. 24–26",
+   "a71": "c6ea8fa460 ст. 71 ч. 4, 5, 8"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 2 added (ст. 71 ч. 4, 5, 8; ст. 43 ч. 2 п. 4); 3 changed (ст. 62 ч. 1–8; ст. 61 ч. 3, 6, 7; ст. 45 ч. 1, 2, 4, 6–9, 18; ст. 67 ч. 24–26).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: додано 2 (ст. 71 ч. 4, 5, 8; ст. 43 ч. 2 п. 4); змінено 3 (ст. 62 ч. 1–8; ст. 61 ч. 3, 6, 7; ст. 45 ч. 1, 2, 4, 6–9, 18; ст. 67 ч. 24–26).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-law-2155-viii": {
   "data": "data-2026.12.03",
@@ -6027,7 +6050,7 @@
  "urn:grc-foundation-ua:risk:library:ua-nbu-69-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "390e1ae26614dc5764593bb370b81b8be6d06cf167b55d4ae112d5e4ab123777",
+  "fingerprint": "1b05def4573e51d56e731375072ded02c1b1483a3949f77782c454222df22f3f",
   "items": {
    "p13-31": "03f58a8716 п. 13, 14 розділу II, п. 31 розділу IV Положення",
    "p14-16": "f61089b885 пп. 14–16 розділу II Положення",
@@ -6035,17 +6058,17 @@
    "p21": "ddb54305c0 пп. 20, 21 розділу II Положення",
    "p22-24": "fe214190b9 пп. 22, 24 розділу II Положення",
    "p23-25": "5226322e9b пп. 23, 25 розділу II Положення",
-   "p29-33": "59ecebf7ed пп. 29, 30, 32, 33 розділу IV Положення",
+   "p29-33": "2b31d4ab73 пп. 29, 30, 32, 33 розділу IV Положення",
    "p34-37": "bae194594d пп. 34–37 розділу IV Положення",
    "p39": "4c7940639f п. 39 розділу IV Положення",
-   "p5": "daa669c459 п. 5 розділу II Положення",
+   "p5": "c366877246 п. 5 розділу II Положення",
    "p6": "1b7d19c922 п. 6 розділу II Положення",
    "p7-12": "d044c53d18 пп. 7–12 розділу II, пп. 26–28 розділу III Положення",
    "pst-p2": "0c0b926845 постанова, п. 2"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 2 changed (п. 5 розділу II Положення; пп. 29, 30, 32, 33 розділу IV Положення).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 2 (п. 5 розділу II Положення; пп. 29, 30, 32, 33 розділу IV Положення).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-nbu-70-2026": {
   "data": "data-2026.12.03",
@@ -6608,29 +6631,29 @@
  "urn:grc-foundation-ua:risk:library:ua-src-25-1995": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "5b6dd42339ab7da8a645259c00a56df967a7a1b41ee28d63f88b039d5ced5a59",
+  "fingerprint": "c3df7a0926efa356ff59f935b5f92d57d357554c6ddda01f8c77e3c847e5d5fb",
   "items": {
-   "r4": "d1affd3aeb розд. 4, п. 5.7",
+   "r4": "084b40e9bc розд. 4, п. 5.7",
    "r5-1": "9b6a20dba6 пп. 5.1, 5.2, 5.5, 5.6",
-   "r5-3": "1722e7a74f пп. 5.3, 5.4"
+   "r5-3": "b512c1d1e8 пп. 5.3, 5.4"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 2 changed (розд. 4, п. 5.7; пп. 5.3, 5.4).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 2 (розд. 4, п. 5.7; пп. 5.3, 5.4).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-src-25-1995-2": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "1abb2647167bee1eb6d6555e6f21fa753b8b306676a4a183b09660456a143803",
+  "fingerprint": "2d15735e18272ea533937e627e6d6ba8f4ff22caade4542ce97345b584d9c92e",
   "items": {
-   "p4-1": "9b4fddb527 п. 4.1",
-   "p4-2": "adedcaf617 п. 4.2",
-   "p4-3": "e8d3d8962e пп. 4.3.1–4.3.16",
-   "p5": "1322fe97b4 розд. 5, дод. 2"
+   "p4-1": "973d1f60d0 п. 4.1",
+   "p4-2": "bf7bdc5280 п. 4.2",
+   "p4-3": "1091835b4a пп. 4.3.1–4.3.16, дод. 1",
+   "p5": "b200f5d5bc розд. 5, дод. 2"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 4 changed (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 4 (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-141-2026": {
   "data": "data-2026.12.03",
@@ -7705,25 +7728,27 @@
   "version": 2026120301
  },
  "urn:grc-foundation-ua:risk:library:ua-std-02-002-2026-v": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "d53c77deb323dbd9f729e56cf29421170fd979462e2ac08e8db4f68d400f4308",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "22a0a92ddb6dad938be09beec57cb7abb0dda723b07b7989a6c9c923641f2fae",
   "items": {
-   "r6-1": "03453fc8b1 розд. 6.1",
-   "r6-2": "96739d564e розд. 6.2",
-   "r6-3": "450f6e18bf розд. 6.3, табл. 1",
-   "r6-4": "502a0c58a1 розд. 6.4",
-   "r7-1": "ea5114a4a3 пп. 5.3, 7.1",
-   "r7-2": "34c48e0b00 розд. 7.2",
-   "r7-3": "7473777213 розд. 7.3",
-   "r7-4": "738793b10d розд. 7.4",
-   "r7-5": "3cf78d40ae розд. 7.5",
-   "r7-6": "a5a453f8b8 розд. 7.6",
-   "r7-7": "47f2ac0b41 розд. 7.7"
+   "r5-5": "6b4e8202c4 п. 5.5",
+   "r6-1": "4dd8e0e2c7 розд. 6.1",
+   "r6-2": "95ad707fa2 розд. 6.2",
+   "r6-3": "98ac49bb9c розд. 6.3, табл. 1",
+   "r6-4": "6c76ca4c43 розд. 6.4",
+   "r7-1": "904d0b7593 пп. 5.3, 7.1",
+   "r7-2": "272ffd9bad розд. 7.2",
+   "r7-3": "32e20b118d розд. 7.3",
+   "r7-4": "840a2fd0c4 розд. 7.4",
+   "r7-5": "29078c7a25 розд. 7.5",
+   "r7-6": "608dad4191 розд. 7.6",
+   "r7-7": "9454469ef6 розд. 7.7",
+   "r8": "08a59f613d розд. 8, дод. А"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-std-03-002-2026-v": {
   "data": "data-2026.12.03",
@@ -7738,19 +7763,19 @@
   "version": 2026120301
  },
  "urn:grc-foundation-ua:risk:library:ua-std-04-001-2026-v": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "bc7ea2d26f3d16f262075f4392b5e85297e865b82a9adc6a77d169c70effed67",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "a56ad1e5bf3b8f829a7e0d228336631c0a8562dab2d6ad58393e2e513018ac05",
   "items": {
-   "r7-1": "254c8cebbb розд. 6, 7.1 (O-1 – O-11)",
-   "r7-2": "f1f390a421 розд. 7.2 (H-1 – H-7)",
-   "r7-3": "551971f462 розд. 7.3 (T-1 – T-10)",
-   "r7-4": "489fc29e3f розд. 7.4 (P-1 – P-17)",
-   "r8": "4cfef11fb5 розд. 8, 9"
+   "r7-1": "28c8ad42bf розд. 6, 7.1 (O-1 – O-11)",
+   "r7-2": "0e683b9ba5 розд. 7.2 (H-1 – H-7)",
+   "r7-3": "5e7b18c42e розд. 7.3 (T-1 – T-10)",
+   "r7-4": "4bc48c9f39 розд. 7.4 (P-1 – P-17)",
+   "r8": "01d1895fa7 розд. 8, 9"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03), requirements: 1 changed (розд. 8, 9).",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), вимоги: змінено 1 (розд. 8, 9).",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10), requirements: 5 changed (розд. 6, 7.1 (O-1 – O-11); розд. 7.2 (H-1 – H-7); розд. 7.3 (T-1 – T-10); розд. 7.4 (P-1 – P-17); розд. 8, 9).",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), вимоги: змінено 5 (розд. 6, 7.1 (O-1 – O-11); розд. 7.2 (H-1 – H-7); розд. 7.3 (T-1 – T-10); розд. 7.4 (P-1 – P-17); розд. 8, 9).",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-std-04-002-2026-v": {
   "data": "data-2026.12.03",
