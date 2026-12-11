@@ -147,11 +147,18 @@
     Object.values(D.chainSteps).forEach((list) => list.sort((a, b) => +a.step - +b.step));
     // provisions of each act that appear in a mapping: "where the requirements live" in the chains
     D.mappedProvs = {};
+    const linked = new Set(); // provisions with any mapping row, «—» (no counterpart) included
     maps.forEach((m) => {
+      linked.add(m.provision_id);
       if (!m.control_id) return;
       const pr = D.provById[m.provision_id];
       if (pr) (D.mappedProvs[pr.source_id] = D.mappedProvs[pr.source_id] || new Set()).add(pr.id);
     });
+    // acts whose provisions are all accounted for: each one that could be mapped (an obligation or a recommendation) has
+    // a mapping row, and the rest only delegate or define (BLUEPRINT 3.4); with no control link these are «processed
+    // without a counterpart» in the register chart (isProcessed)
+    D.checkedActs = new Set(Object.entries(D.provsBySource).filter(([, ps]) => ps.length
+      && ps.every((p) => !["substantive", "recommendation"].includes(p.provision_type) || linked.has(p.id))).map(([id]) => id));
     D.profileSources = new Set(profiles.filter((x) => x.kind === "baseline" || x.kind === "sector").map((x) => x.source_id));
     D.csfTo53 = {};
     m53.forEach((r) => (D.csfTo53[r.csf_id] = D.csfTo53[r.csf_id] || []).push(r.sp800_53_id));
@@ -511,14 +518,27 @@
   // and the last line searches every provision of every act (the acts page with q). Everything is in the browser already.
   let searchIx = null, searchLang = "";
   // One count of acts for the whole site (the menu, the start page, the register chart, the roadmap): an act «with
-  // requirements» is in the core register, in force and sets requirements, whatever access its text has (restricted
-  // NATO policies and standards count as requirements not yet mapped). An act is «mapped» once at least one of its
-  // provisions is mapped to a control.
+  // requirements» is in the core register, in force and sets requirements, whatever access its text has. An act is
+  // «mapped» once at least one of its provisions is mapped to a control; «processed» (done without a control
+  // counterpart) when its provisions are all accounted for with no control link (D.checkedActs) or its requirements
+  // are mapped in the rows of other acts (sources.csv mapped_via). Done = mapped or processed. Of the rest, an act whose
+  // text is restricted (ДСК, NATO, paid standards) cannot be mapped publicly and is counted apart from the work left.
+  // scripts/quality.py counts the same way.
   const hasReqs = (x) => IN_EFFECT(x.status) && x.role === "requirements";
   const isReqAct = (x) => x.scope === "core" && hasReqs(x);
   const reqActs = () => (D.sources || []).filter(isReqAct);
   const isMapped = (x) => !!(D.mappedProvs[x.id] && D.mappedProvs[x.id].size);
-  const actsMenuLine = () => fmt(t("navSourcesD"), reqActs().length, (D.sources || []).length);
+  const isProcessed = (x) => !isMapped(x) && (!!x.mapped_via || D.checkedActs.has(x.id));
+  const isDone = (x) => isMapped(x) || isProcessed(x);
+  // done, todo (public text, not yet processed), closed (text not available), for acts with requirements
+  const reqPart = (x) => (isDone(x) ? "done" : x.text_access === "restricted" ? "closed" : "todo");
+  function reqStats(acts = reqActs()) {
+    const n = { acts, done: [], mapped: [], processed: [], todo: [], closed: [] };
+    acts.forEach((x) => { const p = reqPart(x); n[p].push(x); if (p === "done") n[isMapped(x) ? "mapped" : "processed"].push(x); });
+    n.open = n.done.length + n.todo.length; // the acts that can be mapped: done plus the work left
+    return n;
+  }
+  const actsMenuLine = () => { const s = reqStats(); return fmt(t("navSourcesD"), s.done.length, s.open, s.closed.length, (D.sources || []).length); };
   const normQ = (x) => String(x || "").toLowerCase().replace(/[’'ʼ`]/g, "'").replace(/\s+/g, " ").trim();
   function searchIndex() {
     if (searchIx && searchLang === S.lang && (searchIx.sc || !scData)) return searchIx;
@@ -861,9 +881,9 @@
     if (!(await mdInto(el, "home"))) return;
     const fill = (id, html) => { const x = el.querySelector(`#${id}`); if (x) x.outerHTML = html; };
     const st = homeActStats();
-    fill("home-count", `<a href="#stan">${esc(fmt(t("homeCount"), st.mapped.length, st.acts.length))}</a>`);
+    fill("home-count", `<a href="#stan">${esc(fmt(t("homeCount"), st.done.length, st.open))}</a>`);
     fill("home-more", `<li class="hf-more">${esc(fmt(t("homeMore"), st.acts.length))}</li>`);
-    fill("home-acts", `<p class="ac-headline"><span>${esc(t("homeActsMapped"))}:</span> <b>${st.mapped.length}</b> <span class="muted">${esc(fmt(t("acOf"), st.acts.length))}</span></p>${actsChartHtml()}`);
+    fill("home-acts", `<p class="ac-headline"><span>${esc(t("homeActsMapped"))}:</span> <b>${st.done.length}</b> <span class="muted">${esc(fmt(t("acOf"), st.open, st.closed.length))}</span></p>${actsChartHtml()}`);
     fill("home-review", homeInvite(st));
     fill("home-changes", `<div>${homeChanges()}</div>`);
     scrollToAnchor();
@@ -880,48 +900,57 @@
       <span class="dmeter-bar" role="img" aria-label="${esc(`${label ? label + ": " : ""}${value} / ${total}`)}">${segs}</span>
       <span class="dmeter-v">${value}<span class="dmeter-of"> / ${total}</span></span></div>`;
   }
-  // The start page counts acts, not mappings: how many acts with requirements (reqActs) are mapped, and how many of
-  // those a person has checked in full
+  // The start page counts acts, not mappings: how many acts with requirements (reqStats) are done, how many of the
+  // rest have a text to map, and how many of the mapped ones a person has checked in full
   function homeActStats() {
-    const acts = reqActs();
-    const mapped = acts.filter(isMapped);
-    const reviewed = mapped.filter((x) => {
+    const st = reqStats();
+    st.reviewed = st.mapped.filter((x) => {
       const ms = D.mappings.filter((m) => m.control_id && D.provById[m.provision_id] && D.provById[m.provision_id].source_id === x.id);
       return ms.length && ms.every(isReviewed);
     });
-    return { acts, mapped, reviewed };
+    return st;
   }
   // Acts in the register by kind of document: one bar per group, scaled to 100% of the group's acts and split into
-  // mapped, with requirements but not yet mapped, and without requirements in force (context, repealed, drafts, not
-  // yet in force). The groups are a small table over source_types.csv; every type it does not name falls into «Інше».
-  // Ukrainian law (the core register, NATO and international acts included) first, its total, then EU law apart.
+  // done (mapped, or processed without a control counterpart), with requirements and a public text but not yet
+  // processed, with requirements but no text available (restricted: ДСК, NATO, paid standards), and without
+  // requirements in force (context, repealed, drafts, not yet in force). The groups are a small table over
+  // source_types.csv; every type it does not name falls into «Інше». Ukrainian law (the core register, NATO and
+  // international acts included) first, its total, then EU law apart.
   const ACT_GROUPS = [
     ["laws", ["law", "ua_bill"]], ["cmu", ["cmu_resolution", "cmu_order"]], ["ssscip", ["ssscip_order"]], ["nbu", ["nbu_resolution"]],
     ["std", ["nd_tzi", "ssscip_std", "dstu", "vst"]], ["nato", ["nato_policy"]], ["other", null],
   ];
-  const AC_PARTS = ["done", "todo", "none"];
-  const actPart = (x) => (!hasReqs(x) ? "none" : isMapped(x) ? "done" : "todo");
+  const AC_PARTS = ["done", "todo", "closed", "none"];
+  const actPart = (x) => (!hasReqs(x) ? "none" : reqPart(x));
   function actsChartStats() {
-    const count = (xs) => { const n = { done: 0, todo: 0, none: 0, all: xs.length }; xs.forEach((x) => n[actPart(x)]++); return n; };
+    const count = (xs) => {
+      const n = { done: 0, todo: 0, closed: 0, none: 0, mapped: 0, processed: 0, all: xs.length };
+      xs.forEach((x) => { const p = actPart(x); n[p]++; if (p === "done") n[isMapped(x) ? "mapped" : "processed"]++; });
+      return n;
+    };
     const core = D.sources.filter((x) => x.scope === "core");
     const named = new Set(ACT_GROUPS.flatMap(([, ts]) => ts || []));
     const groups = ACT_GROUPS.map(([id, ts]) => ({ id, n: count(core.filter((x) => (ts ? ts.includes(x.type) : !named.has(x.type)))) }))
       .filter((g) => g.n.all);
     return { groups, ua: count(core), eu: count(D.sources.filter((x) => x.scope === "reference")) };
   }
+  // the words for a segment: done says how much of it is mapped and how much processed without a counterpart
+  const acSegWords = (p, n) => `${t("acPart_" + p)}: ${n[p]}${p === "done" && n.processed ? ` (${fmt(t("acDoneSplit"), n.mapped, n.processed)})` : ""}`;
   // a segment under 6% of its row keeps its number in the tooltip only
   function acRow(label, n, cls = "") {
-    const seg = (p) => (n[p] ? `<span class="ac-seg ac-${p}" data-grow="${n[p]}" title="${esc(`${label}. ${t("acPart_" + p)}: ${n[p]}`)}">${n[p] / n.all < 0.06 ? "" : n[p]}</span>` : "");
+    const seg = (p) => (n[p] ? `<span class="ac-seg ac-${p}" data-grow="${n[p]}" title="${esc(`${label}. ${acSegWords(p, n)}`)}"><span>${n[p] / n.all < 0.06 ? "" : n[p]}</span></span>` : "");
     return `<div class="ac-row${cls}"><span class="ac-label">${esc(label)}</span><span class="ac-bar">${AC_PARTS.map(seg).join("")}</span><span class="ac-n">${n.all}</span></div>`;
   }
   function actsChartHtml(compact) {
     const { groups, ua, eu } = actsChartStats();
     const rows = [...groups.map((g) => [t("acGroup_" + g.id), g.n, ""]), [t("acTotalUa"), ua, " ac-total"], [t("acGroup_eu"), eu, " ac-eu"]];
     const legend = AC_PARTS.map((p) => `<li><i class="ac-key ac-${p}"></i>${esc(t("acPart_" + p))}</li>`).join("");
-    const aria = fmt(t("acAria"), ua.done + ua.todo, ua.done, ua.all, eu.all);
+    const aria = fmt(t("acAria"), ua.done + ua.todo, ua.done, ua.mapped, ua.processed, ua.closed, ua.all, eu.all);
+    // the table spells done out as its two parts, so the reader of a screen reader gets what the tooltip says
+    const cols = ["mapped", "processed", "todo", "closed", "none"];
     const table = `<div class="sr-only"><table><caption>${esc(t("acTitle"))}</caption><thead><tr><th scope="col">${esc(t("acColGroup"))}</th>
-      ${AC_PARTS.map((p) => `<th scope="col">${esc(t("acPart_" + p))}</th>`).join("")}<th scope="col">${esc(t("acColAll"))}</th></tr></thead>
-      <tbody>${rows.map(([label, n]) => `<tr><th scope="row">${esc(label)}</th>${AC_PARTS.map((p) => `<td>${n[p]}</td>`).join("")}<td>${n.all}</td></tr>`).join("")}</tbody></table></div>`;
+      ${cols.map((p) => `<th scope="col">${esc(t("acCol_" + p))}</th>`).join("")}<th scope="col">${esc(t("acColAll"))}</th></tr></thead>
+      <tbody>${rows.map(([label, n]) => `<tr><th scope="row">${esc(label)}</th>${cols.map((p) => `<td>${n[p]}</td>`).join("")}<td>${n.all}</td></tr>`).join("")}</tbody></table></div>`;
     return `<figure class="acts-chart${compact ? " ac-compact" : ""}"><figcaption class="ac-cap"><b>${esc(t("acTitle"))}</b> <span class="muted">${esc(t("acScale"))}</span></figcaption>
       <ul class="ac-legend" aria-hidden="true">${legend}</ul>
       <div class="ac-rows" role="img" aria-label="${esc(aria)}">${rows.map(([label, n, cls]) => acRow(label, n, cls)).join("")}</div>${table}</figure>`;
@@ -5380,7 +5409,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     return `<div class="table-wrap"><table class="ql-table"><thead><tr><th scope="col">${esc(t("qlMetric"))}</th><th scope="col">${esc(fmt(t("qlNow"), q.version))}</th>${prev ? `<th scope="col">${esc(fmt(t("qlPrev"), prev.version))}</th>` : ""}</tr></thead><tbody>
       ${r.beta_scope ? row(t("qlConverged"), r.beta_done, r.beta_scope, fmt(t("qlConvergedHint"), (r.acts_pending_confirmation || []).length, r.beta_todo), prev && prev.beta_done) : ""}
       ${row(t("qlConvergedAll"), r.acts_converged, c.acts_in_force, t("qlConvergedAllHint"), prev && prev.acts_converged)}
-      ${row(t("qlMapped"), c.acts_mapped, c.acts_in_force, fmt(t("qlMappedHint"), c.acts_provisions_only, c.acts_restricted), prev && prev.acts_mapped)}
+      ${row(t("qlMapped"), c.acts_done, c.acts_open, fmt(t("qlMappedHint"), c.acts_mapped, c.acts_processed, c.acts_restricted), prev && prev.acts_done)}
       ${row(t("qlText"), c.acts_with_text, c.acts_in_scope, t("qlTextHint"), prev && prev.acts_with_text)}
       ${row(t("qlAiReview"), r.acts_ai_reviewed, r.acts_ai_reviewable, fmt(t("qlAiReviewHint"), r.ai_reviews.join(", ")), prev && prev.acts_ai_reviewed)}
       ${row(t("qlHuman"), r.mappings_human, c.mappings, "", prev && prev.mappings_human)}
@@ -5402,7 +5431,8 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     ["mil", (x, sec) => x.type === "nato_policy" || ["defence", "defence-industry", "nato-info", "state-secrets"].some((id) => sec.has(id))],
     ["other", () => true],
   ];
-  // Per milestone: its acts, how many are mapped, its mappings and how many of them a person has reviewed
+  // Per milestone: its acts, how many of those with a text available are done (mapped or processed, reqStats), its
+  // mappings and how many of them a person has reviewed
   function milestoneStats() {
     const acts = reqActs();
     const buckets = MILESTONES.map(() => []);
@@ -5414,7 +5444,8 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       const xs = buckets[i];
       const ids = new Set(xs.map((x) => x.id));
       const ms = D.mappings.filter((m) => m.control_id && D.provById[m.provision_id] && ids.has(D.provById[m.provision_id].source_id));
-      return { id, xs, done: xs.filter(isMapped).length, ms, rev: ms.filter(isReviewed).length };
+      const st = reqStats(xs);
+      return { id, xs, done: st.done.length, open: st.open, ms, rev: ms.filter(isReviewed).length };
     });
   }
   // How to contribute: mappings checked by a person, by area (the roadmap's milestones)
@@ -5426,13 +5457,13 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   }
   function roadmapHtml() {
     let current = -1;
-    const items = milestoneStats().map(({ id, xs, done, ms, rev }, i) => {
-      const complete = xs.length && done === xs.length && rev === ms.length;
+    const items = milestoneStats().map(({ id, xs, done, open, ms, rev }, i) => {
+      const complete = xs.length && done === open && rev === ms.length;
       if (!complete && current < 0) current = i;
       const state = complete ? "done" : i === current ? "now" : "next";
       return `<li class="ms ms-${state}"><div class="ms-head"><span class="ms-num">${i + 1}</span><b>${esc(t("ms_" + id))}</b><span class="badge">${esc(t("msState_" + state))}</span></div>
         <p class="ms-text">${esc(t("msText_" + id))}</p>
-        ${meterHtml(t("msActsLabel"), done, xs.length, "blue")}${meterHtml(t("msRevLabel"), rev, ms.length, "teal")}</li>`;
+        ${meterHtml(t("msActsLabel"), done, open, "blue")}${meterHtml(t("msRevLabel"), rev, ms.length, "teal")}</li>`;
     }).join("");
     return `<p>${esc(t("msIntro"))}</p><p class="dmeter-legend">${esc(t("meterLegend"))}</p><ol class="milestones">${items}</ol>`;
   }

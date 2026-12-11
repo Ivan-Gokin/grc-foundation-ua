@@ -728,6 +728,31 @@ def main():
     prov_rows, map_rows, wb_errors = mapdata.read_all(set(controls))
     errors.extend(wb_errors)
     provisions = {r["id"] for r in prov_rows}
+    # mapped_via (ACT-7): an act with requirements and no provisions of its own whose requirements are mapped in the
+    # rows of the acts it names; it counts as processed, so every act it names must have rows linked to a control
+    prov_src = {r["id"]: r["source_id"] for r in prov_rows}
+    with_ctl = {prov_src[m["provision_id"]] for m in map_rows if m.get("control_id") and m["provision_id"] in prov_src}
+    with_prov = set(prov_src.values())
+    for r in src_rows:
+        via = mapdata.split_ids(r.get("mapped_via", ""))
+        if not via:
+            continue
+        if r["role"] != "requirements":
+            err("sources.csv", r, f"mapped_via is for an act with requirements (role is {r['role']})")
+        if r["id"] in with_prov:
+            warnings.append(f"sources.csv:{r['_line']}: '{r['id']}' has provisions of its own and mapped_via: map the provisions or drop them")
+        if not r["mapping_scope_uk"]:
+            err("sources.csv", r, "mapped_via needs mapping_scope_uk saying which rows carry the act's requirements")
+        for x in via:
+            if x not in sources or x == r["id"]:
+                err("sources.csv", r, f"mapped_via '{x}' is not another act of the register")
+            elif x not in with_ctl:
+                err("sources.csv", r, f"mapped_via '{x}' has no provision mapped to a control")
+    # a decision an act's mapping_scope names (STD-2, ACT-1) counts as cited, as one in a «decisions» column does
+    for r in src_rows:
+        for d in re.findall(r"\b[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+\b", r["mapping_scope_uk"]):
+            if d in DECISIONS:
+                USED_DECISIONS.add(d)
     # retired codes stay retired: a deleted provision's code is never given to a new provision
     for r in load("retired_provisions.csv"):
         if r["id"] in provisions:

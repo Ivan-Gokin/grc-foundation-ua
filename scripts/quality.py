@@ -10,10 +10,13 @@ data/quality_history.csv keeps one row per data release, so the trend shows.
                                           data/quality_history.csv; run it when cutting a release
 
 What is counted:
-  coverage   in-force acts that set requirements, restricted text included (the site's figure, reqActs in
-             app.js): how many have at least one provision mapped to a control; of those with a public text, how
-             many only have provisions without a matching control and how many have their text in corpus/;
-             restricted acts (ДСК, ВСТ, NATO) are counted apart
+  coverage   in-force acts that set requirements, restricted text included (the site's figure, reqActs and
+             reqStats in app.js), split as the register chart splits them: done (mapped: at least one provision
+             mapped to a control; or processed without a counterpart: every provision that could be mapped has a
+             mapping row, «—» included, and the others only delegate or define, or the act's requirements are
+             mapped in the rows of the acts named in its mapped_via), not done with a public text (the work left),
+             and not done with a restricted text (ДСК, ВСТ, NATO, paid standards), which cannot be mapped publicly
+             and stays out of the denominator; of the acts with a public text, how many have their text in corpus/
   review     mappings drafted by AI and those a person has checked (reviews attributed to their pull request author, or a maintainer's check);
              acts that went through an AI hostile review (data/ai_reviews.csv), and acts whose last review
              round found no valid major comment: the beta target «mapped by AI, then reviewed and refined by AI
@@ -42,13 +45,15 @@ import scenarios as sclib  # noqa: E402
 
 DATA = ROOT / "data"
 HISTORY = DATA / "quality_history.csv"
-HISTORY_FIELDS = ["version", "date", "beta_scope", "beta_done", "acts_in_scope", "acts_mapped", "acts_with_text", "mappings", "mappings_human",
+HISTORY_FIELDS = ["version", "date", "beta_scope", "beta_done", "acts_in_scope", "acts_mapped", "acts_done", "acts_with_text", "mappings", "mappings_human",
                   "acts_ai_reviewed", "acts_converged", "rows_interpretation", "acts_edition_current", "owner_open", "scenarios",
                   "scenarios_complete", "scenarios_2026"]
 # Owner's decision of 2026-12-03: these kinds of acts are optional for the beta (НД ТЗІ: several transpose NIST
 # documents; NATO policies: nice to have; DSTU: transposed ISO standards). They stay in the register and may be
 # mapped, but the beta target counts the other acts.
 BETA_OPTIONAL_TYPES = {"nd_tzi", "nato_policy", "dstu"}
+# provisions that get mapped (BLUEPRINT 3.4); delegating and definitional ones are not
+MAPPABLE_TYPES = {"substantive", "recommendation"}
 DATE_RE = re.compile(r"(\d\d)\.(\d\d)\.(\d{4})")
 
 
@@ -112,6 +117,15 @@ def compute():
     open_acts = [s for s in acts if s["text_access"] != "restricted"]
     with_prov = {p["source_id"] for p in provisions}
     with_ctl = {prov_src[m["provision_id"]] for m in mappings if m.get("control_id") and m["provision_id"] in prov_src}
+    linked = {m["provision_id"] for m in mappings}  # any mapping row, «—» (no counterpart) included
+    unchecked = {p["source_id"] for p in provisions if p["provision_type"] in MAPPABLE_TYPES and p["id"] not in linked}
+    # processed without a control counterpart: provisions all accounted for, or mapped through other acts (mapped_via)
+    processed = [s for s in acts if s["id"] not in with_ctl
+                 and ((s["id"] in with_prov and s["id"] not in unchecked) or s.get("mapped_via"))]
+    mapped_all = [s for s in acts if s["id"] in with_ctl]
+    done_ids = {s["id"] for s in mapped_all + processed}
+    closed = [s for s in acts if s["id"] not in done_ids and s["text_access"] == "restricted"]
+    todo = [s for s in acts if s["id"] not in done_ids and s["text_access"] != "restricted"]
     mapped = [s for s in open_acts if s["id"] in with_ctl]
     only_prov = [s for s in open_acts if s["id"] in with_prov and s["id"] not in with_ctl]
     with_text = [s for s in open_acts if any(r["text"] == "published" for r in corpus.get(s["id"], []))]
@@ -157,8 +171,10 @@ def compute():
 
     return {
         "version": meta["version"], "date": meta["date"], "computed": dt.date.today().isoformat(),
-        "coverage": {"acts_in_force": len(acts), "acts_restricted": len(acts) - len(open_acts), "acts_in_scope": len(open_acts),
-                     "acts_mapped": len(mapped), "acts_provisions_only": len(only_prov), "acts_with_text": len(with_text),
+        "coverage": {"acts_in_force": len(acts), "acts_restricted": len(closed), "acts_in_scope": len(open_acts),
+                     "acts_mapped": len(mapped_all), "acts_processed": len(processed), "acts_done": len(done_ids),
+                     "acts_open": len(done_ids) + len(todo), "acts_todo": sorted(s["id"] for s in todo),
+                     "acts_provisions_only": len(only_prov), "acts_with_text": len(with_text),
                      "provisions": len(provisions), "mappings": len(mappings)},
         "review": {"mappings_ai": len(mappings) - len(human), "mappings_human": len(human),
                    "acts_ai_reviewed": len(acts_ai), "acts_ai_reviewable": len(mapped) + len(only_prov),
@@ -181,7 +197,7 @@ def compute():
 
 def history_row(q):
     c, r, sc = q["coverage"], q["review"], q["scenarios"]
-    return {"version": q["version"], "date": q["date"], "beta_scope": r["beta_scope"], "beta_done": r["beta_done"], "acts_in_scope": c["acts_in_scope"], "acts_mapped": c["acts_mapped"],
+    return {"version": q["version"], "date": q["date"], "beta_scope": r["beta_scope"], "beta_done": r["beta_done"], "acts_in_scope": c["acts_in_scope"], "acts_mapped": c["acts_mapped"], "acts_done": c["acts_done"],
             "acts_with_text": c["acts_with_text"], "mappings": c["mappings"], "mappings_human": r["mappings_human"],
             "acts_ai_reviewed": r["acts_ai_reviewed"], "acts_converged": r["acts_converged"], "rows_interpretation": sum(v for k, v in q["grounds"].items() if k != "text"),
             "acts_edition_current": q["freshness"]["same"], "owner_open": q["owner"]["open"], "scenarios": sc["total"],
@@ -206,8 +222,9 @@ def main():
     c, r, sc = q["coverage"], q["review"], q["scenarios"]
     pct = lambda a, b: f"{a}/{b} ({round(100 * a / b) if b else 0}%)"  # noqa: E731
     print(f"{q['version']}:")
-    print(f"  acts mapped to controls  {pct(c['acts_mapped'], c['acts_in_force'])}; provisions only: {c['acts_provisions_only']}; "
-          f"restricted text, not mapped yet: {c['acts_restricted']}")
+    print(f"  acts processed           {pct(c['acts_done'], c['acts_open'])} of the acts with an available text: mapped to controls "
+          f"{c['acts_mapped']}, processed without a counterpart {c['acts_processed']}; not processed yet: {len(c['acts_todo'])}; "
+          f"text not available (not in the count): {c['acts_restricted']}")
     print(f"  acts with text in corpus {pct(c['acts_with_text'], c['acts_in_scope'])}")
     print(f"  AI hostile review        {pct(r['acts_ai_reviewed'], r['acts_ai_reviewable'])} of mapped acts ({', '.join(r['ai_reviews'])})")
     print(f"  beta target (НД ТЗІ, NATO, DSTU optional): {pct(r['beta_done'], r['beta_scope'])}; not mapped yet: {r['beta_todo']}")

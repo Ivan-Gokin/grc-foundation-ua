@@ -174,6 +174,11 @@
             "name": "mapping_scope_en",
             "type": "string",
             "description": "Same in English."
+          },
+          {
+            "name": "mapped_via",
+            "type": "string",
+            "description": "Ids of the acts (separated by ';') in whose provisions this act's requirements are mapped, for an act with requirements that has no provisions of its own. Such an act counts as processed without a counterpart of its own (decision ACT-7); say how in mapping_scope."
           }
         ]
       }
