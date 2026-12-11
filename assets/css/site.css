@@ -2202,6 +2202,14 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .home-hero.hf-hero > :not(.hf-art) { grid-column: 1; }
 .hf-art { grid-column: 2; grid-row: 1 / span 6; align-self: center; justify-self: end; width: 100%; max-width: 440px; margin: 0; }
 .hf-art img { display: block; width: 100%; height: auto; }
+/* one drawing per theme: the light one unless the dark theme is on (chosen, or the system's without a choice) */
+.hf-art .hf-art-dark { display: none; }
+:root[data-theme="dark"] .hf-art .hf-art-light { display: none; }
+:root[data-theme="dark"] .hf-art .hf-art-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hf-art .hf-art-light { display: none; }
+  :root:not([data-theme="light"]) .hf-art .hf-art-dark { display: block; }
+}
 .home :is(.card, .hero-card, .flow li, .q, .key-chain, .panel) { clip-path: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
 .home .btn:not(.btn-primary) { clip-path: none; }
 .home > .hf-note { max-width: 72ch; margin: 12px 0 28px; font-size: var(--fs-ui); color: var(--muted); }

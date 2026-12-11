@@ -11,7 +11,7 @@
 <p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Почати</a><a class="btn btn-lg" href="#/craft?step=6&s=banks,personal-data">Приклад для банку</a></p>
 <p class="home-alt">Потрібні лише сценарії ризиків? <a href="#/craft?step=landscape">Хто атакує вашу галузь →</a></p>
 
-<figure class="hf-art"><img src="assets/img/hero-blueprint.uk.svg" alt="" width="460" height="300"></figure>
+<figure class="hf-art"><img class="hf-art-light" src="assets/img/hero-machine.uk.light.svg" alt="" width="460" height="300"><img class="hf-art-dark" src="assets/img/hero-machine.uk.dark.svg" alt="" width="460" height="300"></figure>
 
 </section>
 

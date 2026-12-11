@@ -11,7 +11,7 @@
 <p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Start</a><a class="btn btn-lg" href="#/craft?step=6&s=banks,personal-data">Example for a bank</a></p>
 <p class="home-alt">Only need the risk scenarios? <a href="#/craft?step=landscape">Who attacks your sector →</a></p>
 
-<figure class="hf-art"><img src="assets/img/hero-blueprint.en.svg" alt="" width="460" height="300"></figure>
+<figure class="hf-art"><img class="hf-art-light" src="assets/img/hero-machine.en.light.svg" alt="" width="460" height="300"><img class="hf-art-dark" src="assets/img/hero-machine.en.dark.svg" alt="" width="460" height="300"></figure>
 
 </section>
 
