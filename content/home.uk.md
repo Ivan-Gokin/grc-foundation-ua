@@ -11,9 +11,11 @@
 <p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Почати</a><a class="btn btn-lg" href="#/craft?step=6&s=banks,personal-data">Приклад для банку</a></p>
 <p class="home-alt">Потрібні лише сценарії ризиків? <a href="#/craft?step=landscape">Хто атакує вашу галузь →</a></p>
 
-<p class="hf-note">Ви відповідаєте лише на кілька запитань на першому кроці, решту сайт заповнить за вас: її досить переглянути. Це займає близько хвилини, відповіді нікуди не надсилаються. <span id="home-count"></span></p>
+<figure class="hf-art"><img src="assets/img/hero-blueprint.uk.svg" alt="" width="460" height="300"></figure>
 
 </section>
+
+<p class="hf-note">Ви відповідаєте лише на кілька запитань на першому кроці, решту сайт заповнить за вас: її досить переглянути. Це займає близько хвилини, відповіді нікуди не надсилаються. <span id="home-count"></span></p>
 
 <ol class="hf-how" aria-label="Чотири кроки">
 <li><a href="#/craft?step=about"><span class="hf-how-n">1</span><b>Хто ви</b><span>Шість запитань: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру, хмари й ШІ, ринок ЄС, роль у реагуванні на кіберінциденти.</span></a></li>

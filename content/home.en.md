@@ -11,9 +11,11 @@
 <p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Start</a><a class="btn btn-lg" href="#/craft?step=6&s=banks,personal-data">Example for a bank</a></p>
 <p class="home-alt">Only need the risk scenarios? <a href="#/craft?step=landscape">Who attacks your sector →</a></p>
 
-<p class="hf-note">You answer a few questions on the first step; the site fills in the rest for you, and you only need to look it over. It takes about a minute, and your answers are not sent anywhere. <span id="home-count"></span></p>
+<figure class="hf-art"><img src="assets/img/hero-blueprint.en.svg" alt="" width="460" height="300"></figure>
 
 </section>
+
+<p class="hf-note">You answer a few questions on the first step; the site fills in the rest for you, and you only need to look it over. It takes about a minute, and your answers are not sent anywhere. <span id="home-count"></span></p>
 
 <ol class="hf-how" aria-label="Four steps">
 <li><a href="#/craft?step=about"><span class="hf-how-n">1</span><b>Who you are</b><span>Six questions: what you do, what information you process, whether you run critical infrastructure, cloud and AI, the EU market, a role in cyber incident response.</span></a></li>
