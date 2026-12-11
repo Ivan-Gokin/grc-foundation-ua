@@ -2,7 +2,24 @@
 usage: deliverables.py <repo> <workspace> <outdir>   (outdir relative to repo, e.g. docs/review-2026-11)
 Writes: changes.csv (row-level diff v0 -> now), responses.md (every ruling, grouped by round and segment),
 open-issues.md (AUTHOR rulings not superseded, follow-ups, [ПЕРЕВІРИТИ] markers), decisions.md (ledger copy),
-author-decisions.md, log.md (rounds), contract.md."""
+author-decisions.md, log.md (rounds), contract.md.
+open-issues.md puts the owner's items first: AUTHOR items, owner questions, follow-ups, [ПЕРЕВІРИТИ] markers, frozen
+items; then the rows resting on an interpretation and the human check.
+Optional (env, off by default):
+  REVIEW_MAJORS=1          also write majors.md: every comment a reviewer raised as MAJOR or the chair ruled MAJOR,
+                           with the ruling and the action (the response letter to the major comments)
+  REVIEW_OWNER_Q=<prefix>  open-issues.md lists the open rows of data/owner_questions.csv whose id starts with the
+                           prefix (e.g. H11-Q) right after the AUTHOR items, and each AUTHOR item names its question
+  REVIEW_LEDGER_FROM=<s>   copy decisions.md from the first line that starts with <s> (a workspace ledger that
+                           begins with an earlier review's rulings)
+  REVIEW_LOG=<path>        publish this file as log.md instead of <workspace>/log.md
+  <workspace>/frozen.md    if present, a section of open-issues.md after the [ПЕРЕВІРИТИ] markers (frozen or
+                           deferred items)
+  <workspace>/human_check.md  if present, replaces the default text of the closing «Перевірка людиною» section
+  REVIEW_REDACT=<regex>    on every line of responses.md, majors.md, open-issues.md and decisions.md that matches the
+                           regex, replace English text quoted from the source (a quoted span of 3+ Latin words, or an
+                           unquoted run of 4+ Latin words with English function words) with «[текст вилучено]»:
+                           for sources whose text may not be copied into the repo (e.g. NATO documents)"""
 import sys, os, json, glob, re, csv, subprocess, shutil, collections
 repo, R = sys.argv[1], sys.argv[2]
 PERIOD = os.environ.get("REVIEW_PERIOD", "2026-11")  # shown in the headings
@@ -78,6 +95,13 @@ for r in author:
     rid = r.get("rid", "")
     closed = rid and (rid in auth_dec)
     open_items.append((r, closed))
+OQ = os.environ.get("REVIEW_OWNER_Q")
+oq_rows = []
+if OQ:
+    oq_rows = [q for q in csv.DictReader(open(f"{repo}/data/owner_questions.csv", encoding="utf-8"))
+               if q["id"].startswith(OQ) and q["status"] == "open"]
+def oq_of(rid):
+    return [q["id"] for q in oq_rows if rid and re.search(rf"(^|[ ;]){re.escape(rid)}($|[ ;])", q["refs"])]
 data = wbio.load(repo)
 markers = []
 for w in data.values():
@@ -106,34 +130,128 @@ for w in data.values():
     for rr in w["links"].values():
         for r in rr:
             if r.get("grounds") not in (None, "", "text"): grounds[r["grounds"]] += 1
+sec = iter(range(1, 20))
 with open(f"{out}/open-issues.md", "w", encoding="utf-8") as fh:
     fh.write(f"# Відкриті питання після рецензії ({PERIOD})\n\n")
-    fh.write("## 1. Питання до автора, які рецензія не могла вирішити\n\n")
+    fh.write(f"## {next(sec)}. Питання до автора, які рецензія не могла вирішити\n\n")
     for r, closed in open_items:
         if closed:
             continue
-        fh.write(f"- **{r.get('rid')}** `{r.get('loc', '')[:140]}`: {(r.get('action') or r.get('rationale') or '').strip()[:600]}\n")
+        q = oq_of(r.get("rid"))
+        fh.write(f"- **{r.get('rid')}** `{r.get('loc', '')[:140]}`: {(r.get('action') or r.get('rationale') or '').strip()[:600]}"
+                 + (f" → питання власнику {', '.join(q)}" if q else "") + "\n")
+    if OQ:
+        fh.write(f"\n## {next(sec)}. Відкриті питання власнику ({len(oq_rows)}; data/owner_questions.csv, id {OQ}…)\n\n"
+                 "Власник відповідає в data/owner_questions.csv (status, decision_uk, decided); після відповіді рядки, названі в питанні, виправляють, а позначки [ПЕРЕВІРИТИ] знімають.\n\n")
+        for q in oq_rows:
+            fh.write(f"- **{q['id']}** ({q['kind']}; `{q['act']}`" + (f" {q['provisions']}" if q['provisions'] else "") + f"): {q['question_uk']}"
+                     + (f" *Підстава:* {q['basis_uk']}" if q['basis_uk'] else "") + (f" *Звідки:* {q['refs']}" if q['refs'] else "") + "\n")
     fu = f"{R}/r6/followups.md"
     if os.path.exists(fu):
-        fh.write("\n## 2. Наскрізні питання, виявлені в раунді 6\n\n" + open(fu, encoding="utf-8").read() + "\n")
+        fh.write(f"\n## {next(sec)}. Наскрізні питання, виявлені в раунді 6\n\n" + open(fu, encoding="utf-8").read() + "\n")
     fu7 = f"{R}/r7/followups.md"
     if os.path.exists(fu7):
-        fh.write("\n## 2a. Наскрізні питання, виявлені в раунді 7\n\n" + open(fu7, encoding="utf-8").read() + "\n")
+        fh.write(f"\n## {next(sec)}. Наскрізні питання, виявлені в раунді 7\n\n" + open(fu7, encoding="utf-8").read() + "\n")
     fu8 = f"{R}/r8/followups.md"
     if os.path.exists(fu8):
-        fh.write("\n## 2b. Наскрізні питання, виявлені в раунді 8\n\n" + open(fu8, encoding="utf-8").read() + "\n")
+        fh.write(f"\n## {next(sec)}. Наскрізні питання, виявлені в раунді 8\n\n" + open(fu8, encoding="utf-8").read() + "\n")
     np_ = f"{R}/next_phase.md"
     if os.path.exists(np_):
-        fh.write("\n## 2c. Наступна фаза (ПКМУ 1533, 1799, 1281, 518, 205)\n\n" + open(np_, encoding="utf-8").read() + "\n")
-    fh.write(f"\n## 3. Рядки, що спираються на тлумачення (поле «Підстава»)\n\n"
-             + ", ".join(f"{k}: {v}" for k, v in sorted(grounds.items())) +
-             ". Тлумачення записані один раз у data/decisions.csv; рядки посилаються на них у стовпці «Рішення». Коли регулятор опублікує позицію, додайте її як рішення виду regulator і замініть посилання.\n")
-    fh.write(f"\n## 4. Позначки [ПЕРЕВІРИТИ] у даних ({len(um)})\n\n")
+        fh.write(f"\n## {next(sec)}. Наступна фаза (ПКМУ 1533, 1799, 1281, 518, 205)\n\n" + open(np_, encoding="utf-8").read() + "\n")
+    fh.write(f"\n## {next(sec)}. Позначки [ПЕРЕВІРИТИ] у даних ({len(um)})\n\n")
     for pid, where, m in um:
         fh.write(f"- `{pid}` ({where}): {m[:300]}\n")
-    fh.write("\n## 5. Перевірка людиною\n\nУсі зіставлення, змінені або додані ШІ, мають статус «ШІ (не вичитано)». "
-             "Вибірка з 50 рядків для юриста: `lawyer-sample.xlsx`.\n")
+    fz = f"{R}/frozen.md"
+    if os.path.exists(fz):
+        fh.write(f"\n## {next(sec)}. " + open(fz, encoding="utf-8").read().strip() + "\n")
+    fh.write(f"\n## {next(sec)}. Рядки, що спираються на тлумачення (поле «Підстава»)\n\n"
+             + ", ".join(f"{k}: {v}" for k, v in sorted(grounds.items())) +
+             ". Тлумачення записані один раз у data/decisions.csv; рядки посилаються на них у стовпці «Рішення». Коли регулятор опублікує позицію, додайте її як рішення виду regulator і замініть посилання.\n")
+    hc = f"{R}/human_check.md"
+    fh.write(f"\n## {next(sec)}. Перевірка людиною\n\n" + (open(hc, encoding="utf-8").read().strip() + "\n" if os.path.exists(hc) else
+             "Усі зіставлення, змінені або додані ШІ, мають статус «ШІ (не вичитано)». "
+             "Вибірка з 50 рядків для юриста: `lawyer-sample.xlsx`.\n"))
+
+# 4. response letter to the major comments (optional)
+if os.environ.get("REVIEW_MAJORS"):
+    revsev = {}
+    def raised_major(r):
+        who = []
+        for ref in r.get("from", []):
+            persona, _, n = ref.partition("#")
+            key = (r["_rnd"], r["_seg"], persona)
+            if key not in revsev:
+                fp = f"{R}/{r['_rnd']}/rev_{r['_seg']}_{persona}.jsonl"
+                lines = [l for l in open(fp, encoding="utf-8") if l.strip()] if os.path.exists(fp) else []
+                revsev[key] = [json.loads(l).get("sev") for l in lines]
+            if n.isdigit() and 0 < int(n) <= len(revsev[key]) and revsev[key][int(n) - 1] == "MAJOR":
+                who.append(persona)
+        return list(dict.fromkeys(who))
+    maj = [(r, raised_major(r)) for r in allr]
+    maj = [(r, w) for r, w in maj if w or r.get("sev") == "MAJOR"]
+    valid = lambda r: r.get("sev") == "MAJOR" and r.get("ruling") in ("VALID", "CLARIFY")
+    with open(f"{out}/majors.md", "w", encoding="utf-8") as fh:
+        fh.write(f"# Лист-відповідь на суттєві зауваження (hostile review, {PERIOD})\n\n"
+                 "Кожне зауваження, яке рецензент подав як суттєве (MAJOR) або голова секції визнав суттєвим, з рішенням голови і дією. "
+                 "«Дійсне суттєве» — рішення прийнято чи уточнено і рівень MAJOR після рішення голови; лише такі рахуються для зупинки. "
+                 "Повний перелік усіх рішень — responses.md.\n\n")
+        per = collections.OrderedDict()
+        for r, w in maj:
+            per.setdefault(r["_rnd"], [0, 0])[0] += 1
+            per[r["_rnd"]][1] += valid(r)
+        fh.write("| Раунд | Суттєвих (подано чи визнано) | Дійсних суттєвих |\n|---|---|---|\n")
+        for k, (a, b) in per.items():
+            fh.write(f"| {STAGE.get(k) or k[1:]} | {a} | {b} |\n")
+        cur = None
+        for r, w in maj:
+            key = (r["_rnd"], r["_seg"])
+            if key != cur:
+                cur = key
+                title = STAGE.get(r['_rnd']) or f"Раунд {r['_rnd'][1:]}"
+                fh.write(f"\n## {title}, {SEGNAME.get(r['_seg'], r['_seg'])}\n\n")
+            raised = f"подав як MAJOR: {', '.join(w)}" if w else "MAJOR за рішенням голови"
+            fh.write(f"- **{r.get('rid', '?')}** ({r.get('crit', '')}; {raised}; рівень після рішення: {r.get('sev', '')}) "
+                     f"`{r.get('loc', '')[:160]}` — **{RUL.get(r.get('ruling'), r.get('ruling'))}**. "
+                     f"{(r.get('rationale') or '').strip()[:700]}"
+                     + (f" *Дія:* {(r.get('action') or '').strip()[:500]}" if r.get("action") else "") + "\n")
+    print(f"majors {len(maj)}; valid {sum(valid(r) for r, _ in maj)}")
 for name in ("decisions.md", "log.md", "contract.md"):
-    shutil.copy(f"{R}/{name}", f"{out}/{name}")
+    shutil.copy(os.environ.get("REVIEW_LOG", f"{R}/log.md") if name == "log.md" else f"{R}/{name}", f"{out}/{name}")
+LF = os.environ.get("REVIEW_LEDGER_FROM")
+if LF:
+    led = open(f"{R}/decisions.md", encoding="utf-8").read().split("\n")
+    i = next(i for i, l in enumerate(led) if l.startswith(LF))
+    open(f"{out}/decisions.md", "w", encoding="utf-8").write("\n".join(led[i:]))
 if AD and not SCOPE: shutil.copy(AD, f"{out}/author-decisions.md")
+RX = os.environ.get("REVIEW_REDACT")
+if RX:
+    RED = "[текст вилучено]"
+    FUNC = re.compile(r"\b(the|of|and|shall|should|by|to|be|in|for|with|are|is|or|on|that|may|which|has|have|been|at|as|an|a|its|their|where|when|not|from|into|than|any|all|each|such)\b", re.I)
+    quoted = re.compile(r"([«\"“])([^«»\"“”\n]{1,600}?)([»\"”])")
+    TOK = r"\(?[A-Za-z][A-Za-z'’\-/]*[,.;:)]?"
+    run = re.compile(rf"(?<![\w/%.\-]){TOK}(?:\s+{TOK}){{3,}}")
+    OWN = {"ciso", "grc", "reg", "all", "grounds", "assumption", "decisions", "regulator", "text", "parameter", "notes",
+           "set", "link", "prov", "op", "ops", "append", "del", "add", "uk", "en", "summary", "ref", "applies", "to"}
+    def lower_words(t):  # source words, not the review's own field and persona names
+        return [w for w in re.findall(r"\b[a-z][a-z'’\-]+\b", t) if w not in OWN]
+    def red_line(line):
+        def q(m):
+            body = m.group(2)
+            lw = re.findall(r"[A-Za-z]{2,}", body)
+            cyr = len(re.findall(r"[А-Яа-яІіЇїЄєҐґ]", body))
+            if len(lw) >= 3 and sum(map(len, lw)) > 2 * cyr and len(lower_words(body)) >= 2:
+                return f"{m.group(1)}{RED}{m.group(3)}"
+            return m.group(0)
+        line = quoted.sub(q, line)
+        return run.sub(lambda m: RED if FUNC.search(m.group(0)) or len(lower_words(m.group(0))) >= 3 else m.group(0), line)
+    n = 0
+    for name in ("responses.md", "majors.md", "open-issues.md", "decisions.md"):
+        fp = f"{out}/{name}"
+        if not os.path.exists(fp):
+            continue
+        lines = open(fp, encoding="utf-8").read().split("\n")
+        new = [red_line(l) if re.search(RX, l) else l for l in lines]
+        n += sum(a != b for a, b in zip(lines, new))
+        open(fp, "w", encoding="utf-8").write("\n".join(new))
+    print(f"redacted lines {n}")
 print(f"responses {len(allr)}; open AUTHOR {sum(1 for _, c in open_items if not c)}; markers {len(um)}; grounds {dict(grounds)}")

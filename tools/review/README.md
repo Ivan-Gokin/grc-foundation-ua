@@ -17,7 +17,7 @@ The scripts never edit the workbooks on their own initiative. Reviewers and chai
 | `set_act_cond.py` | Sets act-level fields in `data/sources.csv`, such as `act_condition_uk` and `checked_edition`, and refuses to write unless the csv round-trip is byte-identical. |
 | `retired.py` | Rebuilds `data/retired_provisions.csv` from every applied `del_prov` op, so deleted codes are never reused. |
 | `changelog.py` | Compares the current workbooks with a frozen snapshot (`v0/`) and writes a per-row change CSV and a summary. |
-| `deliverables.py` | Builds the review record into `docs/<folder>`: responses, open issues, changes, ledger, owner decisions, log and contract. |
+| `deliverables.py` | Builds the review record into `docs/<folder>`: responses, open issues, changes, ledger, owner decisions, log and contract. Options (environment variables, listed in its docstring) add the response letter to the major comments (`majors.md`), the open owner questions in `open-issues.md`, and the replacement of quotes from texts that may not be copied into the repository (NATO documents). |
 | `lawyer_sample.py` | Draws a reproducible, stratified random sample of mapping rows (default 50, seed 20261113) for a lawyer's spot check, as an Excel file with empty verdict columns. |
 | `templates/reviewer.md` | Reviewer prompt. It returns comments with a verbatim quote, a severity, a rubric criterion and a concrete fix. |
 | `templates/chair.md` | Chair prompt. It discards unquoted comments, merges duplicates, rules each item (VALID, DOWNGRADE, INVALID, CLARIFY, SETTLED or AUTHOR) and writes the ops. |

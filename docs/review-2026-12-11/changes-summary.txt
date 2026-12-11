@@ -1,0 +1,10 @@
+v0  provisions 2497 substantive 2212 mapping rows 9439 with parameter 8148 «—» rows 856
+now provisions 2514 substantive 2229 mapping rows 9803 with parameter 8767 «—» rows 915
+workbook,prov_added,prov_deleted,prov_changed,type_changed,scope_changed,link_added,ctl_added,nocp_added,link_deleted,link_changed,rel_changed,param_set
+eu-law.xlsx,8,0,18,2,10,39,22,17,2,102,0,43
+incident-response.xlsx,0,0,2,0,0,28,28,0,0,9,0,11
+isms-baseline.xlsx,0,0,2,0,0,2,0,2,0,11,0,2
+law-80-94-vr.xlsx,0,0,1,0,0,2,2,0,0,4,0,2
+nato.xlsx,5,0,58,2,0,245,215,30,17,300,0,496
+nbu.xlsx,2,0,5,0,0,16,10,6,3,46,0,16
+system-protection.xlsx,2,0,10,0,0,55,51,4,1,56,0,58
