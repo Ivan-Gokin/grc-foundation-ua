@@ -539,11 +539,7 @@ a.card p { color: var(--muted); }
 .find .btn-quiet { margin-top: 6px; font-size: var(--fs-sm); }
 
 /* ============================================================ deco theme: graph paper, double rules, notches, display type */
-body {
-  background-color: var(--paper);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
+body { background-color: var(--paper); } /* graph paper only inside the home frame (.home-hero): a calmer page */
 .site-header { box-shadow: 0 3px 0 -2px var(--rule); }
 .site-footer { border-top: 1px solid var(--rule); box-shadow: 0 -3px 0 -2px var(--rule); }
 
@@ -552,10 +548,10 @@ body {
 .ctl-id, .q-num, .pager span {
   font-family: var(--display); font-stretch: 85%;
 }
-.nav a, .nav-menu > summary { text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-ui); font-weight: 500; }
+.nav a, .nav-menu > summary { font-family: var(--sans); font-stretch: 100%; font-size: var(--fs-ui); font-weight: 500; }
 .nav a:hover, .nav-menu > summary:hover { background: transparent; color: var(--seal); }
 .lang { letter-spacing: .08em; border-radius: 0; }
-.btn { text-transform: uppercase; border-radius: 0; border-color: var(--seal); }
+.btn { border-radius: 0; border-color: var(--seal); }
 .btn-primary { padding-left: 18px; padding-right: 18px; }
 .btn-quiet { font-family: var(--sans); text-transform: none; letter-spacing: 0; border-color: transparent; }
 legend, .menu-group, .toc > summary { text-transform: uppercase; letter-spacing: .14em; font-size: var(--fs-sm); font-weight: 600; color: var(--seal); }
@@ -581,8 +577,8 @@ h1 { font-weight: 500; }
 
 .home-hero h1 { font-weight: 500; line-height: 1.05; }
 
-.home h2 { display: flex; align-items: center; gap: 18px; text-transform: uppercase; letter-spacing: .14em; color: var(--seal); font-size: clamp(1.15rem, 2.2vw, 1.55rem); font-weight: 500; }
-.home h2::before, .home h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.home h2 { font-family: var(--sans); font-stretch: 100%; color: var(--ink); font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 600; margin-top: 3.2em; }
+.home h3 { font-family: var(--sans); font-stretch: 100%; }
 .home .home-cta { justify-content: flex-start; }
 .flow li { border-radius: 0; border-top: 2px solid var(--seal); background: var(--surface); }
 .flow li:last-child { border-top-color: var(--teal); }
@@ -675,7 +671,6 @@ a.card:hover { --ne: var(--accent); }
 .tag { background: var(--accent-tint); color: var(--ink); }
 .tag.tag-hit { outline: 1.5px solid var(--accent); font-weight: 600; }
 .why { margin: 0 0 6px; }
-.home h2::before, .home h2::after { background: var(--rule); }
 .flow li::before, .kc-steps li::before, .q-num { font-family: var(--sans); font-stretch: 100%; font-weight: 600; }
 
 /* violet: arrows, connectors, quote marks, relation symbols */
@@ -1333,7 +1328,7 @@ button.pill { font: inherit; font-size: var(--fs-ui); cursor: pointer; text-alig
 /* start page: hero, problem -> answer, two lanes (Kreslenyk, then your tool), limitations, status, updates */
 .home-hero.hf-hero { display: block; padding: 48px 56px 40px; }
 .hf-hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.25rem); font-weight: 600; line-height: 1.1; max-width: 900px; margin: 0 0 .45em; }
-.hf-eyebrow, :is(.home, .hf-scheme) .hf-kicker { margin: 0; font: 600 var(--fs-sm) var(--display); font-stretch: 85%; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.hf-eyebrow, :is(.home, .hf-scheme) .hf-kicker { margin: 0; font: 600 var(--fs-ui) var(--sans); letter-spacing: .01em; color: var(--accent); }
 .home-hero .hf-eyebrow { color: var(--frame-mark); margin-bottom: 14px; }
 .home-hero .hf-lead { font-size: clamp(1.02rem, 2.2vw, 1.18rem); line-height: 1.55; max-width: 62ch; color: var(--frame-ink); margin: 0 0 20px; }
 .hf-hero .home-cta { margin: 0; gap: 10px; }
@@ -1815,7 +1810,7 @@ b, strong { font-weight: 600; }
 .data-status .link-btn { font-size: inherit; }
 .scenarios > .data-status { margin: -4px 0 16px; }
 /* the menu in the header: the heading font in capitals, like the headings; the dropdown items stay in the text font */
-.nav > a, .nav-menu > summary { font-family: var(--display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .06em; font-size: var(--fs-ui); font-weight: 600; }
+.nav > a, .nav-menu > summary { font-family: var(--sans); font-stretch: 100%; font-size: var(--fs-ui); font-weight: 600; }
 
 /* the wizard's own header, in the content column: «Step 2 of 4 · part», a bar of the four parts, the part's steps as tabs */
 .craft-main { max-width: 1120px; margin: 0 auto; }
@@ -2199,4 +2194,18 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
   /* the three downloads in one row, so the first element is close to the first screen */
   .ck-page #ck-list .exports .btn { flex: 1 1 auto; }
   .ck-fold-all { margin: 0; }
+}
+
+/* ============================================================ home, calmer (2026-12-11): the drawing beside the hero text,
+   plain cards and buttons, the small print under the frame */
+.home-hero.hf-hero:has(.hf-art) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: 40px; }
+.home-hero.hf-hero > :not(.hf-art) { grid-column: 1; }
+.hf-art { grid-column: 2; grid-row: 1 / span 6; align-self: center; justify-self: end; width: 100%; max-width: 440px; margin: 0; }
+.hf-art img { display: block; width: 100%; height: auto; }
+.home :is(.card, .hero-card, .flow li, .q, .key-chain, .panel) { clip-path: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.home .btn:not(.btn-primary) { clip-path: none; }
+.home > .hf-note { max-width: 72ch; margin: 12px 0 28px; font-size: var(--fs-ui); color: var(--muted); }
+@media (max-width: 900px) {
+  .home-hero.hf-hero:has(.hf-art) { display: block; }
+  .hf-art { display: none; }
 }
