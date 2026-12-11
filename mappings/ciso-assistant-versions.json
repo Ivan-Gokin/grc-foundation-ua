@@ -5307,7 +5307,7 @@
  "urn:grc-foundation-ua:risk:library:ua-law-2121-iii": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "d472e06905eadb97d9be8ff854d3777004c87d7b5a493b1c77ea9b918c5c1fdd",
+  "fingerprint": "876a27b87f4414c5dd7064c32b86f535708cbc2f30c15a847e1205293a345ddb",
   "items": {
    "a43-2": "c6d298fde4 ст. 43 ч. 2 п. 4",
    "a44-1": "acd6fcadf7 ст. 44 ч. 1–4",
@@ -5320,9 +5320,9 @@
    "a67": "2464000ecd ст. 67 ч. 22 п. 2, ч. 24–26",
    "a71": "668ce6d05c ст. 71 ч. 4, 5, 8, 9"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10), requirements: 1 changed (ст. 45 ч. 1, 2, 4, 6–9, 18; ст. 39 ч. 7 пп. 16, 19).",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10), вимоги: змінено 1 (ст. 45 ч. 1, 2, 4, 6–9, 18; ст. 39 ч. 7 пп. 16, 19).",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-law-2155-viii": {
   "data": "data-2026.12.03",
