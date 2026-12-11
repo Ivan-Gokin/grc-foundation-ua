@@ -225,19 +225,19 @@ nato-ac-35-d-2000-rev8,nato-info,,"entity tags, register 2026-10",no,,,
 nato-ac-35-d-2000-rev8,defence,,"entity tags, register 2026-10",no,,,
 nato-ac-35-d-2001-rev2,nato-info,,"entity tags, register 2026-10",no,,,
 nato-ac-35-d-2001-rev2,defence,,"entity tags, register 2026-10",no,,,
-nato-ac-35-d-2001-rev3,nato-info,,"entity tags, register 2026-10",no,,,
-nato-ac-35-d-2001-rev3,defence,,"entity tags, register 2026-10",no,,,
+nato-ac-35-d-2001-rev3,nato-info,,"entity tags, register 2026-10",no,,,NATO-1
+nato-ac-35-d-2001-rev3,defence,nato-info,"entity tags, register 2026-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
 nato-ac-35-d-2002-rev4,nato-info,,"entity tags, register 2026-10",no,,,
 nato-ac-35-d-2002-rev4,defence,,"entity tags, register 2026-10",no,,,
-nato-ac-35-d-2002-rev5,nato-info,,"entity tags, register 2026-10",no,,,
-nato-ac-35-d-2002-rev5,defence,,"entity tags, register 2026-10",no,,,
+nato-ac-35-d-2002-rev5,nato-info,,"entity tags, register 2026-10",no,,,NATO-1
+nato-ac-35-d-2002-rev5,defence,nato-info,"entity tags, register 2026-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
 nato-ac-35-d-2003-rev4,nato-info,,"entity tags, register 2026-10",no,,,
 nato-ac-35-d-2003-rev4,defence,,"entity tags, register 2026-10",no,,,
 nato-ac-35-d-2003-rev4,defence-industry,,"entity tags, register 2026-10",no,,,
-nato-ac-35-d-2004-rev3,nato-info,,"entity tags, register 2026-10",no,,,
-nato-ac-35-d-2004-rev3,defence,,"entity tags, register 2026-10",no,,,
-nato-ac-35-d-2005-rev3,nato-info,,"entity tags, register 2026-10",no,,,
-nato-ac-35-d-2005-rev3,defence,,"entity tags, register 2026-10",no,,,
+nato-ac-35-d-2004-rev3,nato-info,,"entity tags, register 2026-10",no,,,NATO-1
+nato-ac-35-d-2004-rev3,defence,nato-info,"entity tags, register 2026-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
+nato-ac-35-d-2005-rev3,nato-info,,"entity tags, register 2026-10",no,,,NATO-1
+nato-ac-35-d-2005-rev3,defence,nato-info,"entity tags, register 2026-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
 nato-ac-35-d-2006,nato-info,,"entity tags, register 2026-10",no,,,REV-P-MIN-1
 nato-ac-35-d-2006,defence,,"entity tags, register 2026-10",no,,,
 nato-ac-35-n-2015-0022,nato-info,,"entity tags, register 2026-10",no,,,
@@ -246,12 +246,12 @@ nato-act-dir-040-13,nato-info,,"entity tags, register 2026-10",no,,,
 nato-act-dir-040-13,defence,,"entity tags, register 2026-10",no,,,
 nato-adatp-5636,nato-info,,"entity tags, register 2026-10",no,,,
 nato-adatp-5636,defence,,"entity tags, register 2026-10",no,,,
-nato-c-m-2002-49-rev1,nato-info,,"entity tags, register 2026-10",no,,,
-nato-c-m-2002-49-rev1,defence,,"entity tags, register 2026-10",no,,,
-nato-c-m-2002-60,nato-info,,"entity tags, register 2026-10",no,,,
-nato-c-m-2002-60,defence,,"entity tags, register 2026-10",no,,,
-nato-c-m-2007-0118,nato-info,,"entity tags, register 2026-10",no,,,
-nato-c-m-2007-0118,defence,,"entity tags, register 2026-10",no,,,
+nato-c-m-2002-49-rev1,nato-info,,"entity tags, register 2026-10",no,,,NATO-1
+nato-c-m-2002-49-rev1,defence,nato-info,"entity tags, register 2026-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
+nato-c-m-2002-60,nato-info,,"entity tags, register 2026-10",no,,,NATO-1
+nato-c-m-2002-60,defence,nato-info,"entity tags, register 2026-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
+nato-c-m-2007-0118,nato-info,,"entity tags, register 2026-10",no,,,NATO-1
+nato-c-m-2007-0118,defence,nato-info,"entity tags, register 2026-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
 nato-c-m-2008-0113,nato-info,,"entity tags, register 2026-10",no,,,
 nato-c-m-2008-0113,defence,,"entity tags, register 2026-10",no,,,
 nato-c-m-2015-0041-rev2,nato-info,,"entity tags, register 2026-10",no,,,
@@ -500,11 +500,11 @@ ua-ssscip-154-2026,ai-users,,review 2026-10-24: owners of state and private syst
 intl-coe-cets-225,ai-users,,review 2026-10-24: users of AI systems,no,,,
 nato-ac-35-d-2000-rev9,nato-info,,"same entity types as the previous revision, review-2026-11-10",no,,,
 nato-ac-35-d-2000-rev9,defence,,"same entity types as the previous revision, review-2026-11-10",no,,,
-nato-ac-35-d-2003-rev5,nato-info,,"same entity types as the previous revision, review-2026-11-10",no,,,
-nato-ac-35-d-2003-rev5,defence,,"same entity types as the previous revision, review-2026-11-10",no,,,
-nato-ac-35-d-2003-rev5,defence-industry,nato-info,"same entity types as the previous revision, review-2026-11-10; лише з інформацією НАТО: акт стосується систем чи контрактів з інформацією НАТО (concerns_uk, description_uk; P2-DEF-009)",no,,,
-nato-ac-35-d-2004-rev4,nato-info,,"same entity types as the previous revision, review-2026-11-10",no,,,
-nato-ac-35-d-2004-rev4,defence,,"same entity types as the previous revision, review-2026-11-10",no,,,
+nato-ac-35-d-2003-rev5,nato-info,,"same entity types as the previous revision, review-2026-11-10",no,,,NATO-1
+nato-ac-35-d-2003-rev5,defence,nato-info,"same entity types as the previous revision, review-2026-11-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
+nato-ac-35-d-2003-rev5,defence-industry,nato-info,"same entity types as the previous revision, review-2026-11-10; лише з інформацією НАТО: акт стосується систем чи контрактів з інформацією НАТО (concerns_uk, description_uk; P2-DEF-009)",no,,,NATO-1
+nato-ac-35-d-2004-rev4,nato-info,,"same entity types as the previous revision, review-2026-11-10",no,,,NATO-1
+nato-ac-35-d-2004-rev4,defence,nato-info,"same entity types as the previous revision, review-2026-11-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
 nato-ac-35-d-2020,nato-info,,"NATO information handling, review-2026-11-10",no,,,
 nato-ac-35-d-2020,defence,,"NATO information handling, review-2026-11-10",no,,,
 nato-ac-35-d-1035,nato-info,,"NATO information handling, review-2026-11-10",no,,,
@@ -515,18 +515,18 @@ nato-ac-35-d-1043,nato-info,,"NATO information handling, review-2026-11-10",no,,
 nato-ac-35-d-1043,defence,,"NATO information handling, review-2026-11-10",no,,,
 nato-ac-322-d-2004-0024-rev2,nato-info,,"NATO information handling, review-2026-11-10",no,,,
 nato-ac-322-d-2004-0024-rev2,defence,,"NATO information handling, review-2026-11-10",no,,,
-nato-c-m-2011-0043,nato-info,,"NATO information handling, review-2026-11-10",no,,,
-nato-c-m-2011-0043,defence,,"NATO information handling, review-2026-11-10",no,,,
-nato-c-m-2009-0021,nato-info,,"NATO information handling, review-2026-11-10",no,,,
-nato-c-m-2009-0021,defence,,"NATO information handling, review-2026-11-10",no,,,
-nato-c-m-2008-0116-rev1,nato-info,,"NATO information handling, review-2026-11-10",no,,,
-nato-c-m-2008-0116-rev1,defence,,"NATO information handling, review-2026-11-10",no,,,
-nato-ac-324-d-2014-0010-rev2,nato-info,,"NATO information handling, review-2026-11-10",no,,,
-nato-ac-324-d-2014-0010-rev2,defence,,"NATO information handling, review-2026-11-10",no,,,
-nato-c-m-2012-0014,nato-info,,"NATO information handling, review-2026-11-10",no,,,
-nato-c-m-2012-0014,defence,,"NATO information handling, review-2026-11-10",no,,,
-nato-personal-data-protection-framework-policy,nato-info,,"NATO information handling, review-2026-11-10",no,,,
-nato-personal-data-protection-framework-policy,defence,,"NATO information handling, review-2026-11-10",no,,,
+nato-c-m-2011-0043,nato-info,,"NATO information handling, review-2026-11-10",no,,,NATO-1
+nato-c-m-2011-0043,defence,nato-info,"NATO information handling, review-2026-11-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
+nato-c-m-2009-0021,nato-info,,"NATO information handling, review-2026-11-10",no,,,NATO-1
+nato-c-m-2009-0021,defence,nato-info,"NATO information handling, review-2026-11-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
+nato-c-m-2008-0116-rev1,nato-info,,"NATO information handling, review-2026-11-10",no,,,NATO-1
+nato-c-m-2008-0116-rev1,defence,nato-info,"NATO information handling, review-2026-11-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
+nato-ac-324-d-2014-0010-rev2,nato-info,,"NATO information handling, review-2026-11-10",no,,,NATO-1
+nato-ac-324-d-2014-0010-rev2,defence,nato-info,"NATO information handling, review-2026-11-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
+nato-c-m-2012-0014,nato-info,defence,"NATO information handling, review-2026-11-10; лише учасники операцій під проводом НАТО (NATO-2)",no,,,NATO-2
+nato-c-m-2012-0014,defence,,"NATO information handling, review-2026-11-10",no,,,NATO-2
+nato-personal-data-protection-framework-policy,nato-info,,"NATO information handling, review-2026-11-10",no,,,NATO-1
+nato-personal-data-protection-framework-policy,defence,nato-info,"NATO information handling, review-2026-11-10; лише з інформацією НАТО (NATO-1)",no,,,NATO-1
 nato-ac-35-d-1038-rev3,nato-info,,"non-NATO entities exchanging information with NATO, review-2026-11-10",no,,,REV-P-MIN-1
 nato-ac-35-d-1038-rev3,defence,,"non-NATO entities exchanging information with NATO, review-2026-11-10",no,,,
 nato-ac-322-d-2015-0031,nato-info,,"non-NATO entities exchanging information with NATO, review-2026-11-10",no,,,REV-P-MIN-1
