@@ -1849,14 +1849,14 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-egov-60-2018": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "38b4ed2d2b3a6f553f03c0d0f295c7fc5124c3a31721f1e9ee66622fe2a92e12",
+  "fingerprint": "92c72e892a3d043f019137634768fe8484de7b354494f7dd2902865b5ec0931a",
   "items": {
-   "r3": "45f6fee935 розд. III Вимог",
-   "r4": "f9c9a12e3f розд. IV Вимог"
+   "r3": "d46d668646 розд. III Вимог",
+   "r4": "43c4922293 розд. IV Вимог"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 2 changed (розд. III Вимог; розд. IV Вимог).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 2 (розд. III Вимог; розд. IV Вимог).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), mappings of provisions: 2 changed (розд. III Вимог; розд. IV Вимог).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), зіставлення положень: змінено 2 (розд. III Вимог; розд. IV Вимог).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-law-1089-ix": {
   "data": "data-2026.12.10",
@@ -3216,29 +3216,29 @@
  "urn:grc-foundation-ua:risk:library:mapping-ua-src-25-1995": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "f273f2bee269c2346353708247b2254e4e0a6caea23f7daaea64f5740cd2da10",
+  "fingerprint": "809ece643f2d418033031ceff67888fd7f80786517c2e45b842b2c9552c134cc",
   "items": {
-   "r4": "824dd8203a розд. 4, п. 5.7",
-   "r5-1": "7600da38c0 пп. 5.1, 5.2, 5.5, 5.6",
+   "r4": "79df06c528 розд. 4, п. 5.7",
+   "r5-1": "5e83d47d6d пп. 5.1, 5.2, 5.5, 5.6",
    "r5-3": "8b667b7928 пп. 5.3, 5.4"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 3 changed (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6; пп. 5.3, 5.4).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 3 (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6; пп. 5.3, 5.4).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), mappings of provisions: 2 changed (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), зіставлення положень: змінено 2 (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-src-25-1995-2": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "615f0a17fa64f037ed5d836ef083f11b0ddef76adc36a111afc0ed3bf72fca01",
+  "fingerprint": "3571d8b6ee974cf53d8dd6b3f2de0f08c5ced86ff492393fb8ed21e77f728c31",
   "items": {
-   "p4-1": "854e1dcc96 п. 4.1",
-   "p4-2": "33d3f20553 п. 4.2",
-   "p4-3": "a3119fa0d0 пп. 4.3.1–4.3.16, дод. 1",
-   "p5": "1cc14f4ab0 розд. 5, дод. 2"
+   "p4-1": "0d03b7366c п. 4.1",
+   "p4-2": "b9ec9224a6 п. 4.2",
+   "p4-3": "848b1d6a24 пп. 4.3.1–4.3.16, дод. 1",
+   "p5": "428a5e134e розд. 5, дод. 2"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 4 changed (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 4 (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), mappings of provisions: 4 changed (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), зіставлення положень: змінено 4 (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:mapping-ua-ssscip-141-2026": {
   "data": "data-2026.12.03",
@@ -5100,15 +5100,15 @@
  "urn:grc-foundation-ua:risk:library:ua-egov-60-2018": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "fecf3042cf421e0aa786c35462ec0e6da78ff652400022b78cadd98439b9161e",
+  "fingerprint": "9cdc88dc7a24ee66698a07f71c8a6bdf3d274be907e022a8d7dbc9246124bb91",
   "items": {
-   "r2": "7744143e34 розд. II пп. 1–5 Вимог",
-   "r3": "472403e87f розд. III Вимог",
+   "r2": "2419275b0e розд. II пп. 1–5 Вимог",
+   "r3": "1a0b2802b6 розд. III Вимог",
    "r4": "0fc12b3674 розд. IV Вимог"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (розд. IV Вимог).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (розд. IV Вимог).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 2 changed (розд. II пп. 1–5 Вимог; розд. III Вимог).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 2 (розд. II пп. 1–5 Вимог; розд. III Вимог).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-law-1089-ix": {
   "data": "data-2026.12.10",
@@ -6638,29 +6638,29 @@
  "urn:grc-foundation-ua:risk:library:ua-src-25-1995": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "c3df7a0926efa356ff59f935b5f92d57d357554c6ddda01f8c77e3c847e5d5fb",
+  "fingerprint": "754fa88a967975a463106e62e031095553f7c2d68d8aeaa6907c8ca564a585c9",
   "items": {
-   "r4": "084b40e9bc розд. 4, п. 5.7",
-   "r5-1": "9b6a20dba6 пп. 5.1, 5.2, 5.5, 5.6",
+   "r4": "bb76aed23d розд. 4, п. 5.7",
+   "r5-1": "87f30078e2 пп. 5.1, 5.2, 5.5, 5.6",
    "r5-3": "b512c1d1e8 пп. 5.3, 5.4"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 2 changed (розд. 4, п. 5.7; пп. 5.3, 5.4).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 2 (розд. 4, п. 5.7; пп. 5.3, 5.4).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 2 changed (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 2 (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-src-25-1995-2": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "2d15735e18272ea533937e627e6d6ba8f4ff22caade4542ce97345b584d9c92e",
+  "fingerprint": "e8a2c68df4106cd129f67b10798cbd836515b27422f6e9aec1886c97845ded67",
   "items": {
-   "p4-1": "973d1f60d0 п. 4.1",
+   "p4-1": "2c367028b2 п. 4.1",
    "p4-2": "bf7bdc5280 п. 4.2",
    "p4-3": "1091835b4a пп. 4.3.1–4.3.16, дод. 1",
    "p5": "b200f5d5bc розд. 5, дод. 2"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 4 changed (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 4 (п. 4.1; п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 1 changed (п. 4.1).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 1 (п. 4.1).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-141-2026": {
   "data": "data-2026.12.03",
