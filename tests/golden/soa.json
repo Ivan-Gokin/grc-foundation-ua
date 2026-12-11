@@ -4827,6 +4827,9 @@
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-75-2026:base:PR.AA-03"
      ],
+     "A.8.6": [
+      "ua-law-1089-ix:a33-2-8"
+     ],
      "A.8.7": [
       "ua-ssscip-75-2026:base:DE.CM-09",
       "ua-ssscip-75-2026:base:PR.PS-05"
@@ -5786,6 +5789,9 @@
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-75-2026:base:PR.AA-03"
      ],
+     "A.8.6": [
+      "ua-law-1089-ix:a33-2-8"
+     ],
      "A.8.7": [
       "ua-ssscip-75-2026:base:DE.CM-09",
       "ua-ssscip-75-2026:base:PR.PS-05"
@@ -6397,6 +6403,9 @@
       "ua-law-1089-ix:a31",
       "ua-law-1089-ix:a33-2-8",
       "ua-ssscip-75-2026:base:PR.IR-03"
+     ],
+     "PR.IR-04": [
+      "ua-law-1089-ix:a33-2-8"
      ],
      "PR.PS-01": [
       "ua-ndtzi-3.6-004-21:r7",
@@ -7235,6 +7244,9 @@
       "ua-law-1089-ix:a31",
       "ua-law-1089-ix:a33-2-8",
       "ua-ssscip-75-2026:base:PR.IR-03"
+     ],
+     "PR.IR-04": [
+      "ua-law-1089-ix:a33-2-8"
      ],
      "PR.PS-01": [
       "ua-ndtzi-3.6-004-21:r7",
