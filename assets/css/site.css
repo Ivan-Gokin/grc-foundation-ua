@@ -1425,6 +1425,11 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 .rv-layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 20px; }
 .rv-box { flex: 999 1 520px; min-width: 0; background: var(--surface); border: 1px solid var(--rule); padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
 .rv-box h2, .rv-aside h2 { margin: 0; font-size: var(--fs-lead); }
+.rv-mine { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.rv-mine p { margin: 0; }
+.rv-mine-files { margin: 0; padding-left: 18px; font-size: var(--fs-ui); }
+.rv-mine-files li { margin: 2px 0; overflow-wrap: anywhere; }
+.rv-prev { margin: 0 0 12px; }
 .rv-aside { flex: 1 1 280px; background: var(--surface); border: 1px solid var(--rule); padding: 20px 24px; }
 .rv-aside h3 { font-size: var(--fs-ui); margin: 16px 0 4px; }
 .rv-aside p, .rv-aside ul { margin: 4px 0; font-size: var(--fs-ui); color: var(--muted); }
