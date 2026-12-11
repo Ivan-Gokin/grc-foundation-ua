@@ -2,8 +2,6 @@
  "bank": {
   "sectors": "banks,personal-data",
   "acts": [
-   "intl-coe-ets-108",
-   "intl-eu-ua-association-agreement",
    "ua-cmu-1298-2023",
    "ua-law-1591-ix",
    "ua-law-1953-ix",
@@ -12,12 +10,10 @@
    "ua-law-2163-viii",
    "ua-law-2297-vi",
    "ua-law-2657-xii",
-   "ua-law-679-xiv",
    "ua-law-80-94-vr",
    "ua-law-851-iv",
    "ua-nbu-172-2023",
    "ua-nbu-178-2022",
-   "ua-nbu-24-2025",
    "ua-nbu-4-2021",
    "ua-nbu-43-2021",
    "ua-nbu-58-2023",
@@ -3934,9 +3930,6 @@
  "ki-operator": {
   "sectors": "ki,cii-1-2,telecom,personal-data",
   "acts": [
-   "intl-coe-ets-108",
-   "intl-coe-ets-185",
-   "intl-eu-ua-association-agreement",
    "ua-cmu-1109-2020",
    "ua-cmu-1298-2023",
    "ua-cmu-1335-2025",
@@ -7321,8 +7314,6 @@
  "authority": {
   "sectors": "state-bodies,public-sir,personal-data",
   "acts": [
-   "intl-coe-ets-108",
-   "intl-eu-ua-association-agreement",
    "ua-cmu-119-2024",
    "ua-cmu-1281-2025",
    "ua-cmu-1298-2023",
@@ -7341,7 +7332,6 @@
    "ua-cmu-497-2023",
    "ua-cmu-712-2025",
    "ua-cmu-736-2016",
-   "ua-cmu-835-2015",
    "ua-dstu-3396.0-96",
    "ua-dstu-3396.1-96",
    "ua-dstu-3396.2-97",
@@ -13031,8 +13021,6 @@
  "cloud-provider": {
   "sectors": "cloud,ict-suppliers,personal-data",
   "acts": [
-   "intl-coe-ets-108",
-   "intl-eu-ua-association-agreement",
    "ua-cmu-1298-2023",
    "ua-cmu-1335-2025",
    "ua-cmu-154-2025",
@@ -14553,8 +14541,6 @@
  "private-company": {
   "sectors": "personal-data,cloud-users",
   "acts": [
-   "intl-coe-ets-108",
-   "intl-eu-ua-association-agreement",
    "ua-cmu-1298-2023",
    "ua-law-2155-viii",
    "ua-law-2163-viii",
@@ -15433,8 +15419,6 @@
  "payment-institution": {
   "sectors": "payment-providers,personal-data",
   "acts": [
-   "intl-coe-ets-108",
-   "intl-eu-ua-association-agreement",
    "ua-cmu-1298-2023",
    "ua-law-1591-ix",
    "ua-law-1953-ix",
@@ -15443,7 +15427,6 @@
    "ua-law-2163-viii",
    "ua-law-2297-vi",
    "ua-law-2657-xii",
-   "ua-law-679-xiv",
    "ua-law-80-94-vr",
    "ua-law-851-iv",
    "ua-nbu-123-2024",
@@ -18481,8 +18464,6 @@
    "eu-reg-2022-2065",
    "eu-reg-2023-2854",
    "eu-reg-impl-2024-2690",
-   "intl-coe-ets-108",
-   "intl-eu-ua-association-agreement",
    "ua-cmu-1298-2023",
    "ua-cmu-1335-2025",
    "ua-cmu-154-2025",
@@ -21863,7 +21844,6 @@
   "acts": [
    "eu-reg-2022-2554",
    "eu-reg-del-2024-1774",
-   "intl-coe-ets-108",
    "ua-cmu-1298-2023",
    "ua-cmu-205-2025",
    "ua-law-2155-viii",
@@ -22966,7 +22946,6 @@
   "acts": [
    "eu-reg-2024-1689",
    "eu-reg-2026-1744",
-   "intl-coe-ets-108",
    "ua-cmu-1298-2023",
    "ua-law-2155-viii",
    "ua-law-2163-viii",
@@ -24150,7 +24129,6 @@
   "acts": [
    "eu-reg-2024-1689",
    "eu-reg-2026-1744",
-   "intl-coe-ets-108",
    "ua-cmu-1298-2023",
    "ua-law-2155-viii",
    "ua-law-2163-viii",
@@ -25140,7 +25118,6 @@
    "eu-reg-2022-2065",
    "eu-reg-2022-868",
    "eu-reg-impl-2024-2690",
-   "intl-coe-ets-108",
    "ua-cmu-1298-2023",
    "ua-law-2155-viii",
    "ua-law-2163-viii",
@@ -27853,7 +27830,6 @@
    "eu-reg-2023-2854",
    "eu-reg-2024-2847",
    "eu-reg-del-2022-30",
-   "intl-coe-ets-108",
    "ua-cmu-1298-2023",
    "ua-law-2155-viii",
    "ua-law-2163-viii",
@@ -27866,7 +27842,6 @@
    "ua-ndtzi-3.6-001-2000",
    "ua-ombudsman-1-02-14-2014",
    "ua-pres-505-1998",
-   "ua-src-41-2000",
    "ua-ssscip-836-2025",
    "ua-std-02-001-2026-r",
    "ua-std-03-002-2026-v"
