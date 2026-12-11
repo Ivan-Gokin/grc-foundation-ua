@@ -1010,17 +1010,17 @@
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-del-2025-301": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "b246d41829ba00b34c7cb4fb120a77c2b29072a3d96f77242a7287be09b345b5",
+  "fingerprint": "378820c6496a590bf7f18b76494e5011301cc464824ab39f055aad5360a2eacf",
   "items": {
-   "a1": "106b60d5cf ст. 1",
-   "a2": "9a90b37902 ст. 2",
-   "a3": "7384e1c700 ст. 3",
-   "a4": "b959ecba08 ст. 4",
-   "a5": "4871cb141e ст. 5"
+   "a1": "6a2db4dfbc ст. 1",
+   "a2": "7a9df1af11 ст. 2",
+   "a3": "beb871a823 ст. 3",
+   "a4": "85d81d134c ст. 4",
+   "a5": "ddc70e16e0 ст. 5"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 2 changed (ст. 1; ст. 5).",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: змінено 2 (ст. 1; ст. 5).",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 5 changed (ст. 1; ст. 2; ст. 3; ст. 4; ст. 5).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 5 (ст. 1; ст. 2; ст. 3; ст. 4; ст. 5).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-impl-2024-2690": {
   "data": "data-2026.12.03",
@@ -1084,13 +1084,13 @@
  "urn:grc-foundation-ua:risk:library:mapping-eu-reg-impl-2025-302": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "1973e3b8e2481f409768fcad49bf420f3c9d527d23e052c9e04efdfeb7d4fac9",
+  "fingerprint": "33e531947ae658d9a4aae7db6c97c7205300dd5b5011060d4cd9c0a17e597005",
   "items": {
-   "a1": "4c052a225b ст. 1–5"
+   "a1": "6d7aa25aed ст. 1–5"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10), mappings of provisions: 1 changed (ст. 1–5).",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), зіставлення положень: змінено 1 (ст. 1–5).",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), mappings of provisions: 1 changed (ст. 1–5).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), зіставлення положень: змінено 1 (ст. 1–5).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:mapping-nato-ac-324-d-2014-0010-rev2": {
   "data": "data-2026.12.10",
