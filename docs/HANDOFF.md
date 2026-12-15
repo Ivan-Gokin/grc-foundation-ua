@@ -165,4 +165,6 @@ These lived only in the old session's workspace or account:
 
 ## 9. Starting a new session
 
-Suggested first message: *"Read docs/HANDOFF.md in Ivan-Gokin/grc-foundation-ua and continue. Today I want to …"*
+The backlog is GitHub issues in three milestones (Запуск, Після запуску, Переписування); `CLAUDE.md` holds the
+working rules and is read automatically. Suggested first message: *"Work on issue #N in
+Ivan-Gokin/grc-foundation-ua. Read docs/HANDOFF.md first."*
