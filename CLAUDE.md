@@ -1,8 +1,23 @@
 # Working on this repository
 
 Кресленик (grc-foundation-ua): Ukrainian, EU and public NATO information-security requirements mapped to ISO/IEC
-27001:2022 and NIST CSF 2.0, with a site that builds a Statement of Applicability. Full context, plans and open work:
-**`docs/HANDOFF.md`** — read it before starting.
+27001:2022 and NIST CSF 2.0, with a site that builds a Statement of Applicability. Background is in
+`docs/HANDOFF.md`: read §1–2 only, other sections when the issue needs them. The v2 plan is `docs/BLUEPRINT_V2.md`:
+read only the sections the issue cites.
+
+## Keeping context small
+
+The owner pays per token. Read the issue first, then only what it needs.
+
+- Never read these whole; use `grep -n`, then read a line range: `assets/js/app.js` (~430 KB), `assets/js/i18n/*.js`,
+  `data/sources.csv`, `data/decisions.csv`, `data/translations_*.csv`, `data/owner_questions.csv`, anything in
+  `_site/`, `mappings/*.xlsx` (open with openpyxl and query, do not dump).
+- `app.js` map: views are `render<Name>()` (Shell, Controls, Review, Mapping, Text, Translations, Inbox, Owner,
+  Scenarios, Subscribe, Sources, System, Parameters, Checklist); grep `function renderX` to find one. Applicability
+  logic is in `assets/js/engine.js`; UI strings in `assets/js/i18n/{uk,en}.js`; page texts in `content/`.
+- Run checks quietly and show only failures, e.g. `python3 scripts/validate.py 2>&1 | grep -v WARN | tail -20`.
+- Use subagents for wide searches or reviews so their reading stays out of the main context.
+- One issue per session; start a new session for the next issue rather than continuing a long one.
 
 ## Where the work is
 
