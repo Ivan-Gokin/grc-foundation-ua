@@ -90,6 +90,35 @@ scenarios:
   - {id: CO2, en: "Monitor accounts for atypical sending and sign-in behaviour", uk: "Відстежувати нетипові розсилки та входи в облікові записи", gap_en: "Mass internal sending from a compromised account goes unnoticed", gap_uk: "Масова внутрішня розсилка зі скомпрометованого облікового запису лишається непоміченою", iso: [A.8.16], nist: ["AC-2(12)"], cis: ["8.11"], category: technical, csf: detect}
   - {id: CO3, en: "Scan attachments in internal as well as external mail", uk: "Перевіряти вкладення і у внутрішній, і в зовнішній пошті", gap_en: "Weaponised attachments from internal senders bypass filtering", gap_uk: "Шкідливі вкладення від внутрішніх відправників оминають фільтрацію", iso: [A.8.7], nist: ["SI-3"], cis: ["9.7"], category: technical, csf: protect}
   - {id: CO4, en: "Train staff to verify unexpected attachments, including from known colleagues", uk: "Навчити працівників перевіряти неочікувані вкладення, зокрема від знайомих колег", gap_en: "Lures exploit trust in known senders and active threads", gap_uk: "Приманки використовують довіру до знайомих відправників і чинного листування", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
+  explain:
+    steps_en:
+    - "The attacker obtains an employee's e-mail password, for example from an earlier phishing message or a leak."
+    - "They sign in to the mailbox from outside; nothing asks for a second factor."
+    - "They take a recent real message and resend it to dozens of colleagues, with the attachment swapped for a document that contains a macro."
+    - "Colleagues recognise the sender and the thread, open the document and enable the macro; the attacker gets a foothold on their computers (scenario S3)."
+    steps_uk:
+    - "Зловмисник здобуває пароль до пошти працівника, наприклад через попередній фішинговий лист або витік."
+    - "Він входить до скриньки ззовні; другого чинника ніхто не вимагає."
+    - "Він бере нещодавній справжній лист і пересилає його десяткам колег, замінивши вкладення документом із макросом."
+    - "Колеги впізнають відправника й листування, відкривають документ і вмикають макрос; зловмисник закріплюється на їхніх комп'ютерах (сценарій S3)."
+    why_en: "CO1 stops the attacker at the door: without the second factor a stolen password is useless. If it is missing, CO2 and CO3 are the next layer: monitoring notices the unusual mass sending, and scanning catches the document even though it comes from inside. CO4 is the last line: a colleague who checks an unexpected attachment by phone breaks the chain when the technical measures miss it."
+    why_uk: "CO1 зупиняє зловмисника на вході: без другого чинника викрадений пароль нічого не дає. Якщо її немає, наступний рубіж - CO2 і CO3: моніторинг помічає незвичну масову розсилку, а перевірка вкладень ловить документ, хоч він і надійшов зсередини. CO4 - остання лінія: колега, який перепитав про неочікуване вкладення телефоном, розриває ланцюжок, коли технічні заходи схибили."
+    likelihood_en:
+    - "Can any of your mailboxes be opened with a password alone, including from outside the office?"
+    - "Would anyone notice if one account sent the same message to fifty colleagues in ten minutes?"
+    - "Does your mail filter scan attachments between internal users, and are macros in documents allowed?"
+    likelihood_uk:
+    - "Чи можна відкрити бодай одну вашу скриньку лише паролем, зокрема поза офісом?"
+    - "Чи помітить хтось, якщо один обліковий запис за десять хвилин надішле той самий лист п'ятдесятьом колегам?"
+    - "Чи перевіряє ваш поштовий фільтр вкладення між внутрішніми користувачами, і чи дозволено макроси в документах?"
+    impact_en:
+    - "Whose mailbox would do most harm: whom do colleagues trust without question (management, HR, IT)?"
+    - "What can an attacker reach from the computers of those who open the attachment?"
+    impact_uk:
+    - "Чия скринька була б найнебезпечнішою: кому колеги довіряють беззастережно (керівництво, кадри, ІТ)?"
+    - "До чого зловмисник дістанеться з комп'ютерів тих, хто відкриє вкладення?"
+    register_en: "Risk: an attacker uses a compromised staff mailbox to send malicious documents to colleagues and gains access to their computers. Assets: e-mail, workstations. Existing controls: password sign-in, filtering of external mail. Likelihood and impact: on your own scale. Treatment: reduce; first CO1 and CO2. Owner: head of IT."
+    register_uk: "Ризик: зловмисник через скомпрометовану скриньку працівника розсилає колегам шкідливі документи й отримує доступ до їхніх комп'ютерів. Активи: пошта, робочі станції. Наявні заходи: вхід за паролем, фільтрація зовнішньої пошти. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1 і CO2. Власник: керівник ІТ."
   attack: [T1078, T1534]
   sectors: [M]
   seen_against: []
@@ -126,6 +155,35 @@ scenarios:
   - {id: CO1, en: "Patch internet-facing services promptly", uk: "Своєчасно оновлювати служби, доступні з інтернету", gap_en: "A known vulnerability is exploited", gap_uk: "Використано відому вразливість", iso: [A.8.8], nist: ["SI-2"], cis: ["7.7"], category: technical, csf: protect}
   - {id: CO2, en: "Scan internet-facing services for known vulnerabilities", uk: "Сканувати доступні з інтернету служби на відомі вразливості", gap_en: "Exposed vulnerable services go unnoticed", gap_uk: "Вразливі публічні служби лишаються непоміченими", iso: [A.8.8], nist: ["RA-5"], cis: ["7.6"], category: technical, csf: identify}
   - {id: CO3, en: "Remove or restrict internet-facing services that are not needed", uk: "Прибрати або обмежити непотрібні служби, доступні з інтернету", gap_en: "Unnecessary exposure widens the attack surface", gap_uk: "Зайва відкритість розширює поверхню атаки", iso: [A.8.9], nist: ["CM-7"], cis: ["4.8"], category: technical, csf: protect}
+  explain:
+    steps_en:
+    - "The attacker scans the internet for servers running a product with a newly published critical vulnerability."
+    - "They find your file-sharing server, still unpatched and reachable by anyone."
+    - "A ready-made exploit lets them run code on the server, and they install a backdoor."
+    - "From the server they reach the internal network and control it from outside (scenario S4)."
+    steps_uk:
+    - "Зловмисник сканує інтернет у пошуках серверів із продуктом, у якому щойно оприлюднили критичну вразливість."
+    - "Він знаходить ваш сервер для обміну файлами: не оновлений і доступний будь-кому."
+    - "Готовий експлойт дає змогу виконати код на сервері, і зловмисник встановлює бекдор."
+    - "Із сервера він дістається внутрішньої мережі й керує нею ззовні (сценарій S4)."
+    why_en: "CO3 removes the target: a service that is not on the internet cannot be attacked from it. For what must stay public, CO1 closes the hole and CO2 tells you where holes are, including on servers nobody remembers. Without CO2, patching depends on knowing every exposed service; without CO1, scanning only lists the problem."
+    why_uk: "CO3 прибирає саму ціль: службу, якої немає в інтернеті, звідти не атакують. Для того, що має лишатися публічним, CO1 закриває діру, а CO2 показує, де діри є, зокрема на серверах, про які всі забули. Без CO2 оновлення тримаються на тому, що ви знаєте кожну відкриту службу; без CO1 сканування лише перелічує проблему."
+    likelihood_en:
+    - "Do you have a complete list of what your organisation exposes to the internet, and when was it last checked?"
+    - "How many days pass between a vendor's critical fix and its installation on internet-facing systems?"
+    - "Is anything public only because it was easier that way (file sharing, remote desktops, admin panels)?"
+    likelihood_uk:
+    - "Чи маєте ви повний перелік того, що ваша організація відкриває в інтернет, і коли його востаннє перевіряли?"
+    - "Скільки днів минає між критичним виправленням від розробника та його встановленням на системах, доступних з інтернету?"
+    - "Чи є щось публічним лише тому, що так було простіше (обмін файлами, віддалені робочі столи, панелі адміністрування)?"
+    impact_en:
+    - "What data is on the exposed server, and what does it connect to inside the network?"
+    - "Would you notice that the server had been altered?"
+    impact_uk:
+    - "Які дані лежать на відкритому сервері і з чим він пов'язаний усередині мережі?"
+    - "Чи помітите ви, що сервер змінили?"
+    register_en: "Risk: an attacker exploits a known vulnerability in an internet-facing file server, installs a backdoor and enters the network. Assets: file-sharing server and its data. Existing controls: monthly patching. Likelihood and impact: on your own scale. Treatment: reduce; first CO3 and CO1. Owner: head of IT."
+    register_uk: "Ризик: зловмисник використовує відому вразливість файлового сервера, доступного з інтернету, встановлює бекдор і проникає в мережу. Активи: сервер для обміну файлами та дані на ньому. Наявні заходи: щомісячні оновлення. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO3 і CO1. Власник: керівник ІТ."
   attack: [T1190]
   sectors: [M]
   seen_against: []
@@ -165,6 +223,35 @@ scenarios:
   - {id: CO2, en: "Prevent office applications from launching script interpreters", uk: "Не дозволяти офісним застосункам запускати інтерпретатори скриптів", gap_en: "The macro-to-script chain runs unhindered", gap_uk: "Ланцюжок від макросу до скрипту виконується безперешкодно", iso: [A.8.9], nist: ["CM-7(2)"], cis: ["2.7"], category: technical, csf: protect}
   - {id: CO3, en: "Detect malicious payloads on endpoints", uk: "Виявляти шкідливий код на кінцевих пристроях", gap_en: "The backdoors run undetected", gap_uk: "Бекдори працюють непоміченими", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
   - {id: CO4, en: "Log and alert on scheduled task creation", uk: "Журналювати створення запланованих завдань і сповіщати про нього", gap_en: "Persistence goes unnoticed", gap_uk: "Закріплення лишається непоміченим", iso: [A.8.15, A.8.16], nist: ["AU-12", "SI-4"], cis: ["8.2"], category: technical, csf: detect}
+  explain:
+    steps_en:
+    - "A staff member opens a document from e-mail and enables its macro."
+    - "The macro writes a script to disk and starts it through a script interpreter; the script is the first backdoor."
+    - "The backdoor creates a scheduled task so that it starts again after every restart."
+    - "Later it downloads a second backdoor that takes commands from the attacker's server (scenario S4)."
+    steps_uk:
+    - "Працівник відкриває документ із пошти та вмикає в ньому макрос."
+    - "Макрос записує на диск скрипт і запускає його через інтерпретатор; цей скрипт і є першим бекдором."
+    - "Бекдор створює заплановане завдання, щоб запускатися знову після кожного перезавантаження."
+    - "Згодом він завантажує другий бекдор, який виконує команди з сервера зловмисника (сценарій S4)."
+    why_en: "The objectives break the chain at successive links. CO1 stops the macro from running at all; if a document gets through, CO2 stops the macro from starting a script. CO3 catches the backdoors themselves, and CO4 notices the scheduled task that keeps them alive. The first two prevent; the last two give you a chance to find what the first two missed."
+    why_uk: "Цілі розривають ланцюжок на послідовних ланках. CO1 не дає макросу запуститися взагалі; якщо документ проскочив, CO2 не дає макросу запустити скрипт. CO3 виявляє самі бекдори, а CO4 помічає заплановане завдання, яке їх підтримує. Перші дві запобігають; останні дві дають шанс знайти те, що проґавили перші."
+    likelihood_en:
+    - "Can staff enable macros in documents that came from e-mail or the internet?"
+    - "Can office applications on your computers start script interpreters such as PowerShell?"
+    - "Would your endpoint protection or logs show a new scheduled task on a user's computer?"
+    likelihood_uk:
+    - "Чи можуть працівники вмикати макроси в документах, що надійшли поштою чи з інтернету?"
+    - "Чи можуть офісні застосунки на ваших комп'ютерах запускати інтерпретатори скриптів, як-от PowerShell?"
+    - "Чи покаже ваш захист кінцевих пристроїв або журнали нове заплановане завдання на комп'ютері користувача?"
+    impact_en:
+    - "What could an attacker reach from an ordinary user's computer: shared folders, mail, other systems?"
+    - "How long would it take you to find every computer the document reached?"
+    impact_uk:
+    - "До чого зловмисник дістанеться з комп'ютера звичайного користувача: спільних папок, пошти, інших систем?"
+    - "Скільки часу знадобиться, щоб знайти всі комп'ютери, куди потрапив документ?"
+    register_en: "Risk: a document with a macro installs a persistent backdoor on a user's computer, giving the attacker control of it. Assets: workstations and what they can reach. Existing controls: antivirus. Likelihood and impact: on your own scale. Treatment: reduce; first CO1 and CO2. Owner: head of IT."
+    register_uk: "Ризик: документ із макросом встановлює на комп'ютер користувача бекдор, що переживає перезавантаження, і зловмисник отримує контроль над комп'ютером. Активи: робочі станції та все, до чого вони мають доступ. Наявні заходи: антивірус. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1 і CO2. Власник: керівник ІТ."
   attack: [T1204.002, T1059.005, T1218.005, T1053.005]
   sectors: [M]
   seen_against: []
@@ -200,6 +287,33 @@ scenarios:
   objectives:
   - {id: CO1, en: "Restrict outbound traffic to approved destinations", uk: "Обмежити вихідний трафік дозволеними адресами", gap_en: "The backdoor reaches attacker infrastructure freely", gap_uk: "Бекдор вільно звертається до інфраструктури зловмисника", iso: [A.8.20], nist: ["SC-7(5)"], cis: ["9.3"], category: technical, csf: protect}
   - {id: CO2, en: "Monitor outbound traffic for command-and-control patterns", uk: "Відстежувати у вихідному трафіку ознаки каналів керування", gap_en: "Command-and-control traffic goes unnoticed", gap_uk: "Трафік каналу керування лишається непоміченим", iso: [A.8.16], nist: ["SI-4(4)"], cis: ["13.3"], category: technical, csf: detect}
+  explain:
+    steps_en:
+    - "A backdoor is already running on a computer or server (scenarios S2 and S3)."
+    - "At intervals it sends ordinary-looking web requests to a server the attacker controls."
+    - "The replies carry commands: collect files, run programs, download more tools."
+    - "The results go back the same way, hidden among normal web traffic, for weeks or months."
+    steps_uk:
+    - "На комп'ютері чи сервері вже працює бекдор (сценарії S2 і S3)."
+    - "Час від часу він надсилає звичайні на вигляд вебзапити на сервер, який контролює зловмисник."
+    - "У відповідях - команди: зібрати файли, запустити програми, завантажити інші інструменти."
+    - "Результати повертаються тим самим шляхом і губляться серед звичайного вебтрафіку тижнями чи місяцями."
+    why_en: "CO1 makes the attacker's server unreachable: if computers, and servers above all, may talk only to approved destinations, the backdoor has no one to call. Not every organisation can restrict user computers that tightly, so CO2 matters too: beacons at regular intervals, unusual destinations and steady uploads stand out once someone looks. Without either, the backdoor works for as long as the attacker likes."
+    why_uk: "CO1 робить сервер зловмисника недосяжним: якщо комп'ютери, а надто сервери, можуть звертатися лише до дозволених адрес, бекдорові нікуди дзвонити. Так жорстко обмежити комп'ютери користувачів вдається не всім, тож важить і CO2: звернення через рівні проміжки, незвичні адреси та сталі вивантаження помітні, щойно хтось придивиться. Без жодної з цих цілей бекдор працює, скільки заманеться зловмисникові."
+    likelihood_en:
+    - "Can your servers reach any address on the internet, or only the ones they need?"
+    - "Do you keep proxy or firewall logs of outbound traffic, and does anyone review them?"
+    likelihood_uk:
+    - "Чи можуть ваші сервери звертатися до будь-якої адреси в інтернеті, чи лише до потрібних?"
+    - "Чи зберігаєте ви журнали проксі або міжмережевого екрана щодо вихідного трафіку, і чи хтось їх переглядає?"
+    impact_en:
+    - "Which data on the affected computers would interest a state intelligence service?"
+    - "How far back do your logs go, to tell what was taken and since when?"
+    impact_uk:
+    - "Які дані на уражених комп'ютерах зацікавили б державну розвідку?"
+    - "На скільки назад сягають ваші журнали, щоб з'ясувати, що забрали і відколи?"
+    register_en: "Risk: a backdoor on a compromised computer or server receives commands and sends data out over ordinary web traffic. Assets: servers, workstations, the data on them. Existing controls: firewall without outbound rules. Likelihood and impact: on your own scale. Treatment: reduce; first CO1 for servers, CO2 for the rest. Owner: head of IT."
+    register_uk: "Ризик: бекдор на скомпрометованому комп'ютері чи сервері отримує команди й вивантажує дані через звичайний вебтрафік. Активи: сервери, робочі станції, дані на них. Наявні заходи: міжмережевий екран без правил для вихідного трафіку. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1 для серверів, CO2 для решти. Власник: керівник ІТ."
   attack: [T1071.001]
   sectors: [M]
   seen_against: []
@@ -237,6 +351,35 @@ scenarios:
   - {id: CO2, en: "Remove local administrator rights from everyday accounts", uk: "Забрати права локального адміністратора у звичайних облікових записів", gap_en: "Installing software needs no extra approval", gap_uk: "Для встановлення програм не потрібен додатковий дозвіл", iso: [A.8.2], nist: ["AC-6(5)"], cis: ["5.4"], category: technical, csf: protect}
   - {id: CO3, en: "Alert on remote administration tools that connect to the internet", uk: "Сповіщати про засоби віддаленого адміністрування, що з'єднуються з інтернетом", gap_en: "A new remote session from outside goes unnoticed", gap_uk: "Новий віддалений сеанс ззовні лишається непоміченим", iso: [A.8.16], nist: ["SI-4"], cis: [], category: technical, csf: detect}
   - {id: CO4, en: "Train finance staff on tax-authority-themed lures", uk: "Навчити фінансових працівників розпізнавати приманки «від податкової»", gap_en: "The lure matches the reader's daily work", gap_uk: "Приманка збігається з повсякденною роботою читача", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
+  explain:
+    steps_en:
+    - "Mass e-mails imitating the tax authority reach accountants with a document about a 'request' or a 'debt'."
+    - "The document leads the reader to download and install a program, which is a legitimate remote administration tool."
+    - "Ordinary user rights allow the installation, and nothing flags the new tool."
+    - "The attacker connects through the tool and controls the computer as an IT administrator would (scenario S6 shows what follows)."
+    steps_uk:
+    - "Масові листи нібито від податкової надходять бухгалтерам із документом про «запит» чи «заборгованість»."
+    - "Документ спонукає завантажити й встановити програму; це легітимний засіб віддаленого адміністрування."
+    - "Звичайні права користувача дозволяють установлення, і нову програму ніхто не помічає."
+    - "Зловмисник підключається через цей засіб і керує комп'ютером, як адміністратор ІТ (що далі - у сценарії S6)."
+    why_en: "The tool is legitimate, so antivirus usually lets it run; the objectives therefore target installation and use. CO1 allows only the remote tools IT chose, and CO2 takes away the rights to install others. CO3 notices a remote session from outside, the moment control changes hands. CO4 helps the accountant recognise the lure, but on its own it fails sooner or later: the e-mail looks like daily work."
+    why_uk: "Засіб легітимний, тож антивірус зазвичай його пропускає; тому цілі спрямовано на встановлення й використання. CO1 дозволяє лише засоби віддаленого доступу, обрані ІТ, а CO2 забирає права встановлювати інші. CO3 помічає віддалений сеанс ззовні, тобто мить, коли керування переходить до чужих рук. CO4 допомагає бухгалтерові впізнати приманку, але сама рано чи пізно схибить: лист схожий на щоденну роботу."
+    likelihood_en:
+    - "Do your accountants work with local administrator rights?"
+    - "Could a user install a remote administration tool today without IT knowing?"
+    - "Do finance staff get mail from the tax authority often enough that one more would not surprise them?"
+    likelihood_uk:
+    - "Чи працюють ваші бухгалтери з правами локального адміністратора?"
+    - "Чи може користувач сьогодні встановити засіб віддаленого адміністрування так, що ІТ про це не знатиме?"
+    - "Чи отримують фінансисти листи від податкової так часто, що ще один їх не здивує?"
+    impact_en:
+    - "Is the computer used for remote banking or for signing reports with a qualified electronic signature?"
+    - "What could an attacker who controls that computer sign or send in your name?"
+    impact_uk:
+    - "Чи використовують цей комп'ютер для клієнт-банку або підписання звітів кваліфікованим електронним підписом?"
+    - "Що зловмисник, який керує цим комп'ютером, зможе підписати чи надіслати від вашого імені?"
+    register_en: "Risk: through a tax-authority-themed e-mail, an attacker gets an accountant to install a remote administration tool and takes control of the computer. Assets: accounting workstations. Existing controls: antivirus, users with local administrator rights. Likelihood and impact: on your own scale. Treatment: reduce; first CO2 and CO1. Owner: chief accountant together with head of IT."
+    register_uk: "Ризик: через лист нібито від податкової зловмисник змушує бухгалтера встановити засіб віддаленого адміністрування й перебирає керування комп'ютером. Активи: робочі місця бухгалтерії. Наявні заходи: антивірус, користувачі з правами локального адміністратора. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO2 і CO1. Власник: головний бухгалтер разом із керівником ІТ."
   attack: [T1566.001, T1219]
   sectors: []
   seen_against: [any]
@@ -275,6 +418,35 @@ scenarios:
   - {id: CO2, en: "Use a dedicated device for remote banking", uk: "Використовувати для дистанційного банкінгу окремий пристрій", gap_en: "Malware from e-mail reaches the banking session", gap_uk: "Шкідливе ПЗ з пошти дістається до банківського сеансу", iso: [A.8.1], nist: ["CM-7"], cis: [], category: technical, csf: protect}
   - {id: CO3, en: "Keep signing keys on hardware tokens, connected only when signing", uk: "Зберігати ключі підпису на апаратних носіях і під'єднувати їх лише для підписання", gap_en: "An attacker signs with keys left connected", gap_uk: "Зловмисник підписує ключами, які лишилися під'єднаними", iso: [A.5.17], nist: ["IA-5(2)"], cis: [], category: technical, csf: protect}
   - {id: CO4, en: "Agree payment limits and alerts on unusual payments with the bank", uk: "Погодити з банком ліміти платежів і сповіщення про незвичні платежі", gap_en: "An unusual payment goes through unchecked", gap_uk: "Незвичний платіж проходить без перевірки", iso: [A.8.16], nist: ["SI-4"], cis: [], category: process, csf: detect}
+  explain:
+    steps_en:
+    - "The attacker already controls the accountant's computer (scenario S5) and waits for a remote-banking session."
+    - "They copy the remote-banking password and the signing key file, or simply use the open session."
+    - "They prepare payments to accounts they control and sign them with the key that is still connected."
+    - "The bank sees a correctly signed payment from the usual computer and executes it."
+    steps_uk:
+    - "Зловмисник уже керує комп'ютером бухгалтера (сценарій S5) і чекає на сеанс клієнт-банку."
+    - "Він копіює пароль до клієнт-банку та файл ключа підпису або просто користується відкритим сеансом."
+    - "Він готує платежі на підконтрольні рахунки й підписує їх ключем, який досі підключено."
+    - "Банк бачить правильно підписаний платіж зі звичного комп'ютера й виконує його."
+    why_en: "As long as one computer is enough to pay, every compromise of that computer is a loss. CO1 removes that single point: a second person or a confirmation through another channel must agree. CO2 keeps malware from e-mail away from the banking session, and CO3 means a key that is not connected cannot be used. CO4 is the net under all of them: the bank stops or questions an unusual payment."
+    why_uk: "Поки для платежу досить одного комп'ютера, кожна його компрометація означає втрату. CO1 прибирає цю єдину точку: платіж має погодити друга людина або підтвердження іншим каналом. CO2 не підпускає шкідливе ПЗ з пошти до сеансу клієнт-банку, а CO3 гарантує, що непідключеним ключем не скористаються. CO4 - сітка під усім цим: банк зупиняє незвичний платіж або перепитує."
+    likelihood_en:
+    - "Can one person on one computer send a payment of any size?"
+    - "Is the remote-banking computer also used for e-mail and browsing?"
+    - "Is the signing key a file on disk, or a token that stays plugged in?"
+    likelihood_uk:
+    - "Чи може одна людина з одного комп'ютера надіслати платіж будь-якого розміру?"
+    - "Чи використовують комп'ютер для клієнт-банку ще й для пошти та перегляду сайтів?"
+    - "Ключ підпису - це файл на диску чи токен, який постійно підключено?"
+    impact_en:
+    - "What is the largest amount that could leave in one day before anyone checked?"
+    - "How quickly can you reach the bank to recall a payment?"
+    impact_uk:
+    - "Яка найбільша сума може піти за один день, перш ніж хтось перевірить?"
+    - "Як швидко ви зможете зв'язатися з банком, щоб відкликати платіж?"
+    register_en: "Risk: an attacker with control of the accountant's computer sends unauthorised payments through remote banking. Assets: bank accounts, signing keys, the remote-banking computer. Existing controls: a single signature, key stored as a file. Likelihood and impact: on your own scale. Treatment: reduce; first CO1 and CO3. Owner: chief financial officer."
+    register_uk: "Ризик: зловмисник, який керує комп'ютером бухгалтера, надсилає несанкціоновані платежі через клієнт-банк. Активи: банківські рахунки, ключі підпису, комп'ютер для клієнт-банку. Наявні заходи: один підпис, ключ у файлі. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1 і CO3. Власник: фінансовий директор."
   attack: [T1219]
   sectors: []
   seen_against: [any]
@@ -313,6 +485,33 @@ scenarios:
   - {id: CO2, en: "Tell staff that security authorities never send software to install", uk: "Пояснити працівникам, що органи кібербезпеки ніколи не надсилають ПЗ для встановлення", gap_en: "The authority's name lends the lure credibility", gap_uk: "Ім'я органу додає приманці переконливості", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
   - {id: CO3, en: "Block executables and password-protected archives downloaded from file-sharing services", uk: "Блокувати виконувані файли й захищені паролем архіви, завантажені з файлообмінників", gap_en: "The payload arrives through an allowed web service", gap_uk: "Шкідливий файл надходить через дозволений вебсервіс", iso: [A.8.23], nist: ["SC-7"], cis: ["9.3"], category: technical, csf: protect}
   - {id: CO4, en: "Detect malicious programs on endpoints", uk: "Виявляти шкідливі програми на кінцевих пристроях", gap_en: "The trojan runs undetected", gap_uk: "Троян працює непоміченим", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
+  explain:
+    steps_en:
+    - "Staff receive an e-mail apparently from the national cyber response team, warning of attacks and urging them to install 'protection software'."
+    - "The link leads to a password-protected archive on a file-sharing service; the password is in the e-mail, so the mail gateway cannot look inside."
+    - "The user unpacks and runs the program, believing it is required."
+    - "The program is a remote access trojan: the attacker now controls the computer."
+    steps_uk:
+    - "Працівники отримують лист нібито від національної команди реагування з попередженням про атаки й закликом установити «спеціалізоване захисне ПЗ»."
+    - "Посилання веде на захищений паролем архів у файлообміннику; пароль - у листі, тож поштовий шлюз не може зазирнути всередину."
+    - "Користувач розпаковує й запускає програму, вважаючи, що так треба."
+    - "Програма - троян віддаленого доступу: тепер комп'ютером керує зловмисник."
+    why_en: "The lure borrows authority, so the first two objectives answer it with a rule staff can remember: software comes only through IT (CO1), and security authorities never send programs to install (CO2). CO3 closes the technical path, since an encrypted archive from a file-sharing site defeats inspection. CO4 is the fallback once the trojan runs."
+    why_uk: "Приманка позичає чужий авторитет, тому перші дві цілі відповідають правилом, яке легко запам'ятати: ПЗ надходить лише через ІТ (CO1), а органи безпеки ніколи не надсилають програм для встановлення (CO2). CO3 закриває технічний шлях, адже зашифрований архів із файлообмінника не піддається перевірці. CO4 - запасний рубіж, коли троян уже запущено."
+    likelihood_en:
+    - "Do staff know who may tell them to install software, and that security authorities never do?"
+    - "Can users download and open password-protected archives from file-sharing sites?"
+    - "Can users run programs they downloaded themselves?"
+    likelihood_uk:
+    - "Чи знають працівники, хто може доручити їм установити програму, і що органи безпеки цього ніколи не роблять?"
+    - "Чи можуть користувачі завантажувати й відкривати захищені паролем архіви з файлообмінників?"
+    - "Чи можуть користувачі запускати програми, які завантажили самі?"
+    impact_en:
+    - "What could the attacker do from the computer of whoever is most likely to follow such an instruction?"
+    impact_uk:
+    - "Що зможе зробити зловмисник із комп'ютера того, хто найімовірніше виконає таку вказівку?"
+    register_en: "Risk: an e-mail impersonating a security authority gets staff to install a remote access trojan. Assets: workstations. Existing controls: antivirus, no rule on who may tell staff to install software. Likelihood and impact: on your own scale. Treatment: reduce; first CO1, CO2 and CO3. Owner: head of IT."
+    register_uk: "Ризик: лист від імені органу безпеки змушує працівників установити троян віддаленого доступу. Активи: робочі станції. Наявні заходи: антивірус, немає правила, хто може доручати встановлення ПЗ. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1, CO2 і CO3. Власник: керівник ІТ."
   attack: [T1566.002, T1204.002]
   sectors: []
   seen_against: [any]
@@ -351,6 +550,35 @@ scenarios:
   - {id: CO2, en: "Apply the vendor's interim mitigation until the fix is installed", uk: "Застосовувати тимчасові заходи виробника, доки не встановлено виправлення", gap_en: "The window between disclosure and patching stays open", gap_uk: "Вікно між оприлюдненням і оновленням лишається відкритим", iso: [A.8.8], nist: ["SI-2"], cis: [], category: process, csf: protect}
   - {id: CO3, en: "Restrict office applications from starting other programs", uk: "Обмежити офісним застосункам запуск інших програм", gap_en: "The exploit chain launches its implant", gap_uk: "Ланцюжок експлойту запускає імплант", iso: [A.8.9], nist: ["CM-7(2)"], cis: ["2.7"], category: technical, csf: protect}
   - {id: CO4, en: "Monitor outbound connections started by office applications", uk: "Відстежувати вихідні з'єднання, які починають офісні застосунки", gap_en: "The implant's first contact goes unnoticed", gap_uk: "Перше з'єднання імпланта лишається непоміченим", iso: [A.8.16], nist: ["SI-4(4)"], cis: ["13.3"], category: technical, csf: detect}
+  explain:
+    steps_en:
+    - "A vendor discloses an office-suite flaw that is already being exploited and releases a fix or an interim workaround."
+    - "Within days the attacker sends state bodies documents that exploit the flaw, on topics close to their work."
+    - "Opening the document is enough: the exploit makes the office application start another program, which installs an implant."
+    - "The implant contacts the attacker's server for commands; the same documents later appear in attacks on organisations in other countries."
+    steps_uk:
+    - "Розробник оприлюднює вразливість офісного пакета, яку вже використовують, і випускає виправлення чи тимчасовий обхідний захід."
+    - "За кілька днів зловмисник надсилає державним органам документи, що використовують цю вразливість, на теми їхньої роботи."
+    - "Досить відкрити документ: експлойт змушує офісний застосунок запустити іншу програму, яка встановлює імплант."
+    - "Імплант звертається до сервера зловмисника по команди; ті самі документи згодом бачать в атаках на організації інших країн."
+    why_en: "It is a race between your patching and the attacker's mailing. CO1 wins it if updates for actively exploited flaws go out in days, not weeks; CO2 covers the gap while the fix is not ready or not yet tested. CO3 blocks the step the exploit needs, an office application starting another program, so even an unpatched flaw does less harm. CO4 catches the implant's first call home."
+    why_uk: "Це перегони між вашими оновленнями та розсилкою зловмисника. CO1 їх виграє, якщо оновлення для вразливостей, які вже використовують, встановлюють за дні, а не тижні; CO2 закриває проміжок, поки виправлення немає або його ще не перевірили. CO3 блокує крок, без якого експлойт не обходиться, тобто запуск іншої програми офісним застосунком, тож і невиправлена вразливість шкодить менше. CO4 помічає перше звернення імпланта до свого сервера."
+    likelihood_en:
+    - "How long did it take you to install the last emergency office-suite update?"
+    - "Who follows vendors' and CERT-UA's warnings and decides on interim mitigations?"
+    - "Can office applications on your computers start other programs?"
+    likelihood_uk:
+    - "Скільки часу знадобилося, щоб установити останнє термінове оновлення офісного пакета?"
+    - "Хто стежить за попередженнями розробників і CERT-UA та вирішує щодо тимчасових заходів?"
+    - "Чи можуть офісні застосунки на ваших комп'ютерах запускати інші програми?"
+    impact_en:
+    - "Is your organisation, or one you work for, of interest to state intelligence services?"
+    - "What would leaving an implant on a staff computer for a month expose?"
+    impact_uk:
+    - "Чи цікава ваша організація, або та, на яку ви працюєте, державним розвідкам?"
+    - "Що відкриє імплант, який місяць пробув на комп'ютері працівника?"
+    register_en: "Risk: a document exploiting a newly disclosed office-suite flaw installs an implant before the update is applied. Assets: workstations, official correspondence. Existing controls: monthly updates. Likelihood and impact: on your own scale. Treatment: reduce; first CO1 and CO2. Owner: head of IT."
+    register_uk: "Ризик: документ, що використовує щойно оприлюднену вразливість офісного пакета, встановлює імплант до того, як застосовано оновлення. Активи: робочі станції, службове листування. Наявні заходи: щомісячні оновлення. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1 і CO2. Власник: керівник ІТ."
   attack: [T1203]
   sectors: [O]
   seen_against: [state-bodies]
@@ -389,6 +617,33 @@ scenarios:
   - {id: CO2, en: "Block executable files in e-mail and in archives attached to it", uk: "Блокувати виконувані файли в листах і вкладених архівах", gap_en: "The disguised executable reaches the user", gap_uk: "Замаскований виконуваний файл доходить до користувача", iso: [A.8.7], nist: ["SI-3"], cis: ["9.6"], category: technical, csf: protect}
   - {id: CO3, en: "Require multi-factor authentication so stolen passwords alone do not work", uk: "Вимагати багатофакторну автентифікацію, щоб самих викрадених паролів було замало", gap_en: "Stolen passwords open accounts", gap_uk: "Викрадені паролі відкривають облікові записи", iso: [A.8.5], nist: ["IA-2(1)"], cis: ["6.3"], category: technical, csf: protect}
   - {id: CO4, en: "Detect credential-stealing behaviour on endpoints", uk: "Виявляти на кінцевих пристроях дії з викрадення облікових даних", gap_en: "The stealer runs undetected", gap_uk: "Викрадач даних працює непоміченим", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
+  explain:
+    steps_en:
+    - "E-mails posing as central or regional authorities ask staff to update an app widely used in civil and military work."
+    - "The 'update' arrives as an attached archive or a link to a legitimate code-hosting service."
+    - "Running it starts a disguised stealer that collects stored passwords, sessions and files."
+    - "The attacker signs in to mail, messengers and other services with the stolen passwords."
+    steps_uk:
+    - "Листи нібито від центральних чи місцевих органів влади просять оновити застосунок, яким широко користуються в цивільних і військових системах."
+    - "«Оновлення» надходить архівом у вкладенні або посиланням на легітимний сервіс розміщення коду."
+    - "Запуск стартує замаскований викрадач, який збирає збережені паролі, сеанси та файли."
+    - "Зловмисник входить до пошти, месенджерів та інших сервісів за викраденими паролями."
+    why_en: "CO1 and CO2 keep the program from running: updates come only from official stores or IT, and executables do not arrive by e-mail. CO4 catches the stealer at work. CO3 limits the damage if all of these fail: with multi-factor authentication, a stolen password alone does not open the account."
+    why_uk: "CO1 і CO2 не дають програмі запуститися: оновлення - лише з офіційних магазинів чи через ІТ, а виконувані файли поштою не надходять. CO4 виявляє викрадача під час роботи. CO3 обмежує шкоду, якщо все це не спрацювало: з багатофакторною автентифікацією самого викраденого пароля не досить, щоб відкрити обліковий запис."
+    likelihood_en:
+    - "Do staff know how software on their computers is updated, and that updates never come by e-mail?"
+    - "Does your mail gateway block executables inside archives?"
+    - "Which of your accounts can still be opened with a password alone?"
+    likelihood_uk:
+    - "Чи знають працівники, як оновлюється ПЗ на їхніх комп'ютерах, і що оновлення ніколи не надходять поштою?"
+    - "Чи блокує ваш поштовий шлюз виконувані файли всередині архівів?"
+    - "Які ваші облікові записи досі можна відкрити лише паролем?"
+    impact_en:
+    - "Which services would an attacker open with the passwords saved on an ordinary staff computer?"
+    impact_uk:
+    - "Які сервіси відкриє зловмисник паролями, збереженими на комп'ютері звичайного працівника?"
+    register_en: "Risk: a fake app update from an e-mail steals stored passwords and the attacker uses them to sign in to work services. Assets: workstations, accounts in mail and messengers. Existing controls: attachment filtering by file type, passwords only. Likelihood and impact: on your own scale. Treatment: reduce; first CO2 and CO3. Owner: head of IT."
+    register_uk: "Ризик: підроблене оновлення застосунку з листа викрадає збережені паролі, і зловмисник входить із ними до робочих сервісів. Активи: робочі станції, облікові записи в пошті й месенджерах. Наявні заходи: фільтрація вкладень за типом, лише паролі. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO2 і CO3. Власник: керівник ІТ."
   attack: [T1566.001, T1204.002, T1555.003]
   sectors: []
   seen_against: [any]
@@ -427,6 +682,35 @@ scenarios:
   - {id: CO2, en: "Train staff on aid-themed and other topical lures", uk: "Навчити працівників розпізнавати приманки про допомогу та інші актуальні теми", gap_en: "The lure plays on the recipient's work", gap_uk: "Приманка грає на роботі одержувача", iso: [A.6.3], nist: ["AT-2(3)"], cis: ["14.2"], category: process, csf: protect}
   - {id: CO3, en: "Keep passwords in a managed password store, not in browsers", uk: "Зберігати паролі в керованому сховищі паролів, а не в браузерах", gap_en: "Browser-stored passwords are easy to take", gap_uk: "Паролі, збережені в браузері, легко забрати", iso: [A.5.17], nist: ["IA-5"], cis: [], category: technical, csf: protect}
   - {id: CO4, en: "Restrict traffic between workstations and alert on tunnelling tools", uk: "Обмежити трафік між робочими станціями й сповіщати про засоби тунелювання", gap_en: "The attacker moves to other computers unnoticed", gap_uk: "Зловмисник непомітно переходить на інші комп'ютери", iso: [A.8.22, A.8.16], nist: ["SC-7", "SI-4"], cis: ["12.2", "13.3"], category: technical, csf: detect}
+  explain:
+    steps_en:
+    - "An e-mail offers humanitarian aid and links to a compromised real site or a convincing fake."
+    - "The download is a shortcut file; opening it runs a remote HTML application that shows a decoy form."
+    - "Behind the form a loader starts and stays through a scheduled task."
+    - "The attacker takes passwords and sessions from browsers and messengers, then uses tunnelling tools to reach other computers."
+    steps_uk:
+    - "Лист пропонує гуманітарну допомогу й містить посилання на зламаний справжній сайт або переконливу підробку."
+    - "Завантажується ярлик; його відкриття запускає віддалений HTML-застосунок, який показує форму-приманку."
+    - "За формою стартує завантажувач і закріплюється через заплановане завдання."
+    - "Зловмисник забирає паролі й сеанси з браузерів і месенджерів, а потім через тунелі дістається інших комп'ютерів."
+    why_en: "CO1 removes the delivery trick: shortcut files and HTML applications from the internet have no business running on a work computer. CO2 helps staff pause before topical offers. CO3 leaves less to steal: passwords in a managed store are not lying in the browser. CO4 keeps the attacker on the first computer and makes the tunnel visible."
+    why_uk: "CO1 прибирає трюк із доставкою: ярликам і HTML-застосункам з інтернету нема чого запускатися на робочому комп'ютері. CO2 вчить працівників зупинитися перед злободенними пропозиціями. CO3 залишає менше для крадіжки: паролі в керованому сховищі не лежать у браузері. CO4 тримає зловмисника на першому комп'ютері й робить тунель помітним."
+    likelihood_en:
+    - "Can a shortcut or an HTML application downloaded from the internet run on your computers?"
+    - "Do staff save work passwords in browsers?"
+    - "Can workstations connect to each other directly?"
+    likelihood_uk:
+    - "Чи може на ваших комп'ютерах запуститися ярлик або HTML-застосунок, завантажений з інтернету?"
+    - "Чи зберігають працівники робочі паролі в браузерах?"
+    - "Чи можуть робочі станції з'єднуватися одна з одною напряму?"
+    impact_en:
+    - "Which accounts and conversations are in the browsers and messengers of staff who handle requests from outside?"
+    - "Do you hold patients' or citizens' data that those accounts would expose?"
+    impact_uk:
+    - "Які облікові записи й листування є в браузерах і месенджерах працівників, що обробляють звернення ззовні?"
+    - "Чи маєте ви дані пацієнтів або громадян, які відкриють ці облікові записи?"
+    register_en: "Risk: a humanitarian-aid lure installs a loader that steals browser and messenger data and spreads to other computers. Assets: workstations, accounts, personal data of patients or citizens. Existing controls: antivirus, passwords saved in browsers. Likelihood and impact: on your own scale. Treatment: reduce; first CO1 and CO3. Owner: head of IT, with the data protection officer."
+    register_uk: "Ризик: приманка з гуманітарною допомогою встановлює завантажувач, який викрадає дані браузерів і месенджерів та поширюється на інші комп'ютери. Активи: робочі станції, облікові записи, персональні дані пацієнтів або громадян. Наявні заходи: антивірус, паролі збережено в браузерах. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1 і CO3. Власник: керівник ІТ разом з відповідальним за захист персональних даних."
   attack: [T1204.001, T1218.005, T1053.005, T1555.003]
   sectors: [Q, O]
   seen_against: [state-bodies, health]
@@ -466,6 +750,35 @@ scenarios:
   - {id: CO3, en: "Separate process automation networks from office networks and the internet", uk: "Відокремити мережі автоматизації процесів від офісних мереж та інтернету", gap_en: "Access to the office network reaches control systems", gap_uk: "Доступ до офісної мережі веде до систем керування", iso: [A.8.22], nist: ["SC-7"], cis: ["12.2"], category: technical, csf: protect}
   - {id: CO4, en: "Monitor control systems for unauthorised changes and new software", uk: "Відстежувати несанкціоновані зміни й нове ПЗ в системах керування", gap_en: "Planted tools go unnoticed", gap_uk: "Закладені засоби лишаються непоміченими", iso: [A.8.16], nist: ["SI-4", "CM-3"], cis: [], category: technical, csf: detect}
   - {id: CO5, en: "Keep offline backups and manual operating procedures for core processes", uk: "Мати резервні копії поза мережею та ручні процедури роботи для основних процесів", gap_en: "Disruption cannot be recovered quickly", gap_uk: "Після порушення роботи не вдається швидко відновитися", iso: [A.8.13, A.5.30], nist: ["CP-9", "CP-10"], cis: ["11.4"], category: process, csf: recover}
+  explain:
+    steps_en:
+    - "The attacker compromises a supplier of software or support to energy, water or heating companies."
+    - "Through the supplier's software updates or standing remote access, they reach the customer's networks."
+    - "Because office and automation networks are connected, they move on to the systems that run the process."
+    - "They plant tools to disrupt operations and wait, apparently to time the disruption with physical strikes."
+    steps_uk:
+    - "Зловмисник зламує постачальника ПЗ чи підтримки для енерго-, водо- або теплопостачальних компаній."
+    - "Через оновлення ПЗ постачальника або його постійний віддалений доступ він потрапляє до мереж замовника."
+    - "Офісна мережа й мережа автоматизації пов'язані, тож він переходить до систем, що керують процесом."
+    - "Він залишає інструменти для порушення роботи й чекає, вочевидь, щоб збігтися в часі з фізичними ударами."
+    why_en: "Trust in the supplier is the way in, so CO1 and CO2 make it conditional: access opens on request, for a limited time and under watch, and software is checked before installation. CO3 stops a foothold in the office from reaching control systems. CO4 is how planted tools are found before they are used. CO5 accepts that some attacks succeed and keeps the core process running by hand while systems are rebuilt."
+    why_uk: "Шлях усередину - довіра до постачальника, тож CO1 і CO2 роблять її умовною: доступ відкривають на запит, на обмежений час і під наглядом, а ПЗ перевіряють перед установленням. CO3 не дає плацдарму в офісі дотягтися до систем керування. CO4 - спосіб знайти залишені інструменти до того, як ними скористаються. CO5 визнає, що деякі атаки вдаються, і дає змогу вести основний процес вручну, поки системи відновлюють."
+    likelihood_en:
+    - "Which suppliers can connect to your production systems right now, without asking?"
+    - "Are the automation networks reachable from the office network?"
+    - "How do you check a supplier's update before installing it?"
+    likelihood_uk:
+    - "Які постачальники можуть просто зараз, не питаючи, підключитися до ваших виробничих систем?"
+    - "Чи доступні мережі автоматизації з офісної мережі?"
+    - "Як ви перевіряєте оновлення від постачальника перед установленням?"
+    impact_en:
+    - "How long can you deliver your core service if control systems are unavailable?"
+    - "Who depends on that service, and what happens to them in winter?"
+    impact_uk:
+    - "Як довго ви зможете надавати основну послугу, якщо системи керування недоступні?"
+    - "Хто залежить від цієї послуги і що з ними буде взимку?"
+    register_en: "Risk: through a compromised supplier's software or remote access, an attacker reaches control systems and disrupts supply. Assets: process control systems, supplier connections. Existing controls: permanent supplier VPN, shared office and automation network. Likelihood and impact: on your own scale. Treatment: reduce; first CO1 and CO3, and CO5 for continuity. Owner: technical director."
+    register_uk: "Ризик: через ПЗ або віддалений доступ скомпрометованого постачальника зловмисник дістається систем керування й порушує постачання. Активи: системи керування технологічним процесом, підключення постачальників. Наявні заходи: постійний VPN постачальника, спільна офісна мережа й мережа автоматизації. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1 і CO3, а для безперервності CO5. Власник: технічний директор."
   attack: [T1195.002, T1199]
   sectors: [D, E]
   seen_against: [ki, ics]
@@ -504,6 +817,33 @@ scenarios:
   - {id: CO2, en: "Alert on changes to group policy and on tasks pushed from domain controllers", uk: "Сповіщати про зміни групової політики та завдання, розіслані з контролерів домену", gap_en: "The destructive policy goes out unnoticed", gap_uk: "Руйнівна політика поширюється непомітно", iso: [A.8.15, A.8.16], nist: ["AU-12", "SI-4"], cis: ["8.2"], category: technical, csf: detect}
   - {id: CO3, en: "Keep offline, tested backups and a plan to rebuild the directory", uk: "Мати перевірені резервні копії поза мережею та план відновлення каталогу", gap_en: "Wiped systems cannot be restored", gap_uk: "Стерті системи неможливо відновити", iso: [A.8.13, A.5.30], nist: ["CP-9", "CP-10"], cis: ["11.4"], category: process, csf: recover}
   - {id: CO4, en: "Detect destructive programs on endpoints", uk: "Виявляти руйнівні програми на кінцевих пристроях", gap_en: "The wiper runs unchecked", gap_uk: "Знищувач працює без перешкод", iso: [A.8.7], nist: ["SI-3"], cis: ["10.1"], category: technical, csf: detect}
+  explain:
+    steps_en:
+    - "The attacker has been in the network for weeks and obtains domain administrator rights from an ordinary workstation."
+    - "They create a group policy that copies a wiper from a domain controller to computers and schedules it to run."
+    - "At the chosen moment the wiper erases data and partition information on every computer the policy reached."
+    - "Machines will not start, and without offline backups the directory and systems have to be rebuilt from nothing."
+    steps_uk:
+    - "Зловмисник тижнями перебуває в мережі й здобуває права адміністратора домену зі звичайної робочої станції."
+    - "Він створює групову політику, яка копіює знищувач з контролера домену на комп'ютери й планує його запуск."
+    - "У визначену мить знищувач стирає дані та відомості про розділи на кожному комп'ютері, куди дійшла політика."
+    - "Комп'ютери не завантажуються, а без автономних резервних копій каталог і системи доводиться відбудовувати з нуля."
+    why_en: "Group policy is the attacker's delivery system, so CO1 keeps domain administrator rights out of reach of ordinary workstations, and CO2 raises an alarm when a policy or a task is pushed out. CO4 may stop the wiper on some machines. CO3 decides how it ends: with offline, tested backups and a rehearsed directory rebuild, the organisation is back in days rather than weeks."
+    why_uk: "Групова політика для зловмисника - система доставлення, тож CO1 тримає права адміністратора домену поза досяжністю звичайних робочих станцій, а CO2 здіймає тривогу, коли розгортають політику чи завдання. CO4 може зупинити знищувач на частині комп'ютерів. CO3 вирішує, чим усе скінчиться: з автономними перевіреними резервними копіями та відпрацьованим відновленням каталогу організація повертається до роботи за дні, а не тижні."
+    likelihood_en:
+    - "Do administrators sign in to the domain from the same computers they use for e-mail?"
+    - "Would a new group policy, or a task pushed from a domain controller, raise an alert?"
+    likelihood_uk:
+    - "Чи входять адміністратори до домену з тих самих комп'ютерів, з яких читають пошту?"
+    - "Чи здійме тривогу нова групова політика або завдання, розгорнуте з контролера домену?"
+    impact_en:
+    - "When did you last restore the directory and a sample of servers from offline backups?"
+    - "What stops if every Windows computer is wiped at once?"
+    impact_uk:
+    - "Коли ви востаннє відновлювали каталог і кілька серверів з автономних резервних копій?"
+    - "Що зупиниться, якщо всі комп'ютери з Windows буде стерто одночасно?"
+    register_en: "Risk: an attacker with domain administrator rights pushes a wiper to every computer through group policy. Assets: directory, servers, workstations, backups. Existing controls: online backups only, administrators work from ordinary computers. Likelihood and impact: on your own scale. Treatment: reduce; first CO3 and CO1. Owner: head of IT."
+    register_uk: "Ризик: зловмисник із правами адміністратора домену через групову політику розсилає знищувач на всі комп'ютери. Активи: каталог, сервери, робочі станції, резервні копії. Наявні заходи: лише онлайнові резервні копії, адміністратори працюють зі звичайних комп'ютерів. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO3 і CO1. Власник: керівник ІТ."
   attack: [T1484.001, T1561]
   sectors: [D]
   seen_against: [ki, ics]
@@ -540,6 +880,33 @@ scenarios:
   - {id: CO1, en: "Allow control commands only from approved control hosts", uk: "Дозволяти керувальні команди лише із затверджених керувальних вузлів", gap_en: "Any compromised host can command substations", gap_uk: "Будь-який скомпрометований вузол може керувати підстанціями", iso: [A.8.20, A.8.22], nist: ["SC-7", "AC-4"], cis: [], category: technical, csf: protect}
   - {id: CO2, en: "Monitor industrial networks for unexpected control commands", uk: "Відстежувати в промислових мережах неочікувані керувальні команди", gap_en: "Malicious commands go unnoticed", gap_uk: "Шкідливі команди лишаються непоміченими", iso: [A.8.16], nist: ["SI-4"], cis: [], category: technical, csf: detect}
   - {id: CO3, en: "Keep procedures and staff ready to restore supply manually", uk: "Мати процедури й людей, готових відновити постачання вручну", gap_en: "Supply stays off while systems are rebuilt", gap_uk: "Постачання не відновлюється, доки системи відбудовують", iso: [A.5.30], nist: ["CP-2", "CP-10"], cis: [], category: process, csf: recover}
+  explain:
+    steps_en:
+    - "An attacker already inside an energy company reaches the network that controls high-voltage substations."
+    - "They plant a program built for those specific substations, with their addresses and switching parameters."
+    - "They schedule it to send commands that switch the substations off, and plant wipers to slow recovery."
+    - "The substation equipment accepts commands from any host on its network, so only discovery before the scheduled time prevents the outage."
+    steps_uk:
+    - "Зловмисник, який уже перебуває в енергокомпанії, дістається мережі керування високовольтними підстанціями."
+    - "Він залишає програму, створену під конкретні підстанції, з їхніми адресами й параметрами перемикань."
+    - "Він планує надсилання команд на вимкнення підстанцій, а також знищувачі, щоб уповільнити відновлення."
+    - "Обладнання підстанцій приймає команди від будь-якого вузла своєї мережі, тож відключенню може запобігти лише виявлення до запланованої миті."
+    why_en: "CO1 makes control commands from an unapproved host fail, which is the step the whole attack relies on. CO2 sees an unexpected command or a new program on a control host and gives time to react; the real attack was stopped before it ran. CO3 shortens the outage if commands do get through: staff restore supply by hand while systems are rebuilt."
+    why_uk: "CO1 робить так, що команди з недозволеного вузла не виконуються, а саме на цьому кроці тримається вся атака. CO2 бачить неочікувану команду чи нову програму на вузлі керування й дає час відреагувати; справжню атаку зупинили до запуску. CO3 скорочує відключення, якщо команди все ж пройшли: персонал відновлює живлення вручну, поки системи відбудовують."
+    likelihood_en:
+    - "Which hosts can send control commands to your substations or field equipment?"
+    - "Does anyone watch the industrial network for commands outside normal operations?"
+    likelihood_uk:
+    - "Які вузли можуть надсилати команди керування вашим підстанціям чи польовому обладнанню?"
+    - "Чи стежить хтось за промисловою мережею, щоб помітити команди поза звичайною роботою?"
+    impact_en:
+    - "How many customers lose supply if the substations you control are switched off at once?"
+    - "How quickly can staff restore supply manually, and when was that last practised?"
+    impact_uk:
+    - "Скільки споживачів залишаться без живлення, якщо всі ваші підстанції вимкнуть одночасно?"
+    - "Як швидко персонал відновить живлення вручну і коли це востаннє відпрацьовували?"
+    register_en: "Risk: an attacker inside the network sends commands that switch off substations and wipes systems to slow recovery. Assets: substation control network, control hosts, dispatch. Existing controls: flat industrial network, manual procedures not rehearsed. Likelihood and impact: on your own scale. Treatment: reduce; first CO1 and CO3. Owner: technical director."
+    register_uk: "Ризик: зловмисник усередині мережі надсилає команди на вимкнення підстанцій і стирає системи, щоб уповільнити відновлення. Активи: мережа керування підстанціями, вузли керування, диспетчеризація. Наявні заходи: пласка промислова мережа, ручні процедури не відпрацьовано. Імовірність і вплив: за вашою шкалою. Обробка: знизити; насамперед CO1 і CO3. Власник: технічний директор."
   attack: []
   sectors: [D]
   seen_against: [ki, ics]

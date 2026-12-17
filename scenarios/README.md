@@ -67,6 +67,7 @@ About → Data status.
 | `event_*` | how it unfolded, anonymised |
 | `vulnerabilities` | the conditions that made it possible |
 | `objectives` | up to 8, each one passes the test "would it have prevented or detected this event?"; with the gap it closes, ISO/IEC 27001 Annex A (required), NIST SP 800-53, CIS Controls v8.1, CISO Assistant category and CSF function |
+| `explain` | the folded "Explanation" on the scenario page, both languages: `steps_*` (3 to 5 plain steps of how the attack unfolds), `why_*` (how the objectives work together; each objective's `gap_*` says what stays open without it), `likelihood_*` and `impact_*` (questions for the reader's own rating), `register_*` (an example register entry). The source is the scenario's `sources`. A warning when missing |
 | `attack` | MITRE ATT&CK technique ids, optional |
 | `sources` | the advisory (`ref`), its month, the public report (`via`, `url`) |
 
