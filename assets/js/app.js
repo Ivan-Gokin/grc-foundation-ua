@@ -502,7 +502,9 @@
     bindHeaderSearch();
     themeButton();
     const pv = document.getElementById("preview");
-    if (pv) { pv.hidden = !CFG.preview; pv.textContent = CFG.preview ? t("previewBannerShort") : ""; }
+    // narrow screens show the one-line form (site.css), with the full sentence as its tooltip
+    if (pv) { pv.hidden = !CFG.preview; pv.title = CFG.preview ? t("previewBannerShort") : "";
+      pv.innerHTML = CFG.preview ? `<span class="pv-full">${esc(t("previewBannerShort"))}</span><span class="pv-tiny">${esc(t("previewBannerTiny"))}</span>` : ""; }
     const meta = D.meta ? fmt(t("dataVersion"), D.meta.version, D.meta.date) : "";
     const report = repo ? `<a id="report" href="${esc(repo)}/issues/new?template=report.yml" target="_blank" rel="noopener" title="${esc(t("reportHint"))}">${ICON_FLAG} ${esc(t("footerReport"))}</a>` : "";
     document.getElementById("footer").innerHTML = `<p>${esc(t("footer"))} ${esc(meta)}</p>
