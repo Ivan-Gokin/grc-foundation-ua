@@ -58,7 +58,7 @@
   if (DARK && DARK.addEventListener) DARK.addEventListener("change", themeButton);
   const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "translations", "parameters", "checklist"];
   const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
-  const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview"];
+  const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"];
   // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
   // crafting the baseline, what comes after it, and reference. The baseline itself is "Craft your baseline".
   const CHAPTERS = [
