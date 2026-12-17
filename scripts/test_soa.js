@@ -1,5 +1,5 @@
 // Golden SoA: the regression test for every change to the data model.
-// For a fixed set of reader profiles it computes what step 6 of the SoA shows (the controls the law requires, and with the
+// For the golden personas (tests/golden/golden_personas.yaml) it computes what step 6 of the SoA shows (the controls the law requires, and with the
 // recommended acts) and the acts the profile sees, with the same engine as the site (assets/js/engine.js), and compares the
 // result with tests/golden/soa.json. Any change of a control, a provision behind it or an act fails the test.
 //   node scripts/test_soa.js            compare (exit 1 on a difference); reads data/ via the built _site (run build.py first)
@@ -11,27 +11,10 @@ const KrEngine = require("../assets/js/engine.js");
 const ROOT = path.join(__dirname, "..");
 const GOLDEN = path.join(ROOT, "tests/golden/soa.json");
 
-// The control profiles of the multi-jurisdiction plan (docs: "КРЕСЛЕНИК для багатьох юрисдикцій", step criterion)
-const PROFILES = {
-  bank: ["banks", "personal-data"],
-  "ki-operator": ["ki", "cii-1-2", "telecom", "personal-data"],
-  authority: ["state-bodies", "public-sir", "personal-data"],
-  "cloud-provider": ["cloud", "ict-suppliers", "personal-data"],
-  "private-company": ["personal-data", "cloud-users"],
-  "payment-institution": ["payment-providers", "personal-data"],
-  // a Ukrainian SaaS company with customers in the EU: the GDPR and NIS2 (Art. 26) bind it directly
-  "saas-eu": ["cloud", "personal-data", "eu-customers", "eu-digital"],
-  // a Ukrainian ICT provider to EU banks: only the DORA contract terms (Art. 30) reach it
-  "ict-to-eu-finance": ["ict-suppliers", "eu-fin-ict"],
-  // a Ukrainian AI developer selling on the EU market (no EU establishment): AI Act provider duties, Art. 22 representative
-  "ai-provider-eu": ["ai", "eu-products"],
-  // a Ukrainian company using AI whose output is used in the EU: AI Act deployer duties only
-  "ai-deployer-eu": ["ai-users", "eu-ai"],
-  // a Ukrainian online platform with users in the EU (no EU establishment): DSA, Art. 13 representative
-  "platform-eu": ["platforms", "eu-digital"],
-  // a Ukrainian maker of connected devices sold in the EU: Data Act product duties, CRA
-  "iot-vendor-eu": ["vendors", "eu-products"],
-};
+// The reader profiles: tests/golden/golden_personas.yaml (the same personas scripts/test_parity.js and
+// scripts/test_e2e.js run on). A new persona there adds an entry here: run --update and review the diff.
+const PERSONAS = require("./mini_yaml.js").parse(fs.readFileSync(path.join(ROOT, "tests/golden/golden_personas.yaml"), "utf8"), "golden_personas.yaml").personas;
+const PROFILES = Object.fromEntries(PERSONAS.map((x) => [x.id, x.sectors]));
 const FRAMEWORKS = ["iso27001-2022", "csf-2.0"];
 
 function csv(file) {
