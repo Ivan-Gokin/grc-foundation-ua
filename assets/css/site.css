@@ -1576,6 +1576,10 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 .sc-obj tbody th { white-space: nowrap; }
 .sc-iso { white-space: nowrap; } .sc-iso .muted { white-space: normal; font-size: var(--fs-sm); }
 .sc-left { border: 1px dashed var(--rule); padding: 4px 16px; margin: 20px 0; }
+.sc-explain { border: 1px solid var(--rule); padding: 4px 16px; margin: 20px 0; }
+.sc-explain > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.sc-explain h3 { margin: 16px 0 6px; }
+.sc-ex-reg { margin: 6px 0; padding: 6px 12px; border-left: 3px solid var(--rule); }
 .sc-paths li { margin-bottom: 8px; }
 .sc-review { border-top: 2px solid var(--rule); margin-top: 28px; padding-top: 8px; }
 .sc-review > summary { cursor: pointer; list-style-position: outside; }

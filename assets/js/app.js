@@ -62,7 +62,7 @@
   // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
   // crafting the baseline, what comes after it, and reference. The baseline itself is "Craft your baseline".
   const CHAPTERS = [
-    ["roles", "before"], ["compliance", "after"], ["risk", "after"], ["grc", "after"], ["ai", "after"], ["glossary", "ref"],
+    ["roles", "before"], ["compliance", "after"], ["risk", "after"], ["grc", "after"], ["ai", "after"], ["scenario", "ref"], ["glossary", "ref"],
   ].map(([id, stage]) => ({ id, stage }));
   const CHAPTER_MOVED = { ims: "grc" }; // old chapter ids that live on under another name
   const IN_EFFECT = (st) => st === "in_force";
@@ -3810,6 +3810,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       <h2>${esc(t("scObjH"))}</h2><p class="hint">${esc(t("scObjHint"))}</p>
       <div class="table-wrap"><table class="sc-obj"><thead><tr><th>#</th><th>${esc(t("scObjCol"))}</th><th>ISO/IEC 27001:2022</th><th>NIST SP 800-53</th><th>CIS v8.1</th><th>${esc(t("scCsfCol"))}</th><th>${esc(t("scStatusCol"))}</th></tr></thead><tbody>${objRows}</tbody></table></div>
       ${attack ? `<p class="hint">MITRE ATT&amp;CK: ${attack}</p>` : ""}
+      ${scExplainHtml(s)}
       <section class="sc-left"><h2>${esc(t("scLeftH"))}</h2><p>${esc(t("scLeft"))}</p></section>
       ${profiles.length ? `<h2>${esc(t("scSeenH"))}</h2><ul>${profiles.map((p) => `<li><b>${esc(p.id)}</b>: ${esc(p["confidence_" + lang])}. ${esc(t("scAlso"))} ${scLinkIds(p.scenarios.filter((x) => x !== s.id).join(", ") || "—")}</li>`).join("")}</ul>` : ""}
       ${paths.length ? `<ul class="sc-paths">${paths.map((p) => `<li>${esc(t("scPath"))} ${esc(scList("gains", p.objective))}: ${scLinkIds(p["steps_" + lang])}<br><span class="hint">${esc(p["note_" + lang])}</span></li>`).join("")}</ul>` : ""}
@@ -3817,6 +3818,24 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       <h2>${esc(t("scHistoryH"))}</h2><ul>${s.history.slice().reverse().map((h) => `<li>v${h.version}, ${esc(h.date)}: ${esc(h[lang])}</li>`).join("")}</ul>
       ${scReviewHtml(s)}
       <p class="sc-prevnext">${nav(i - 1, "scPrev")}${nav(i + 1, "scNext")}</p>`;
+  }
+
+  // "Explanation" (issue 129), folded: how the attack unfolds, why these objectives (each with what stays open without
+  // it), questions for likelihood and impact, an example register entry, and the source; an AI draft like the scenario
+  function scExplainHtml(s) {
+    const ex = s.explain, lang = S.lang;
+    if (!ex) return "";
+    const li = (xs) => (xs || []).map((x) => `<li>${scLinkIds(x)}</li>`).join("");
+    return `<details class="sc-explain"><summary>${esc(t("scExplainH"))} <span class="badge">${esc(t("scExplainAi"))}</span></summary>
+      <p class="hint">${esc(t("scExplainHint"))} <a href="#/guide?c=scenario">${esc(t("ch_scenario"))}</a></p>
+      <h3>${esc(t("scExSteps"))}</h3><ol>${li(ex["steps_" + lang])}</ol>
+      <h3>${esc(t("scExWhy"))}</h3><p>${scLinkIds(ex["why_" + lang])}</p>
+      <ul>${s.objectives.map((o) => `<li><b>${esc(o.id)}</b> ${esc(o[lang])}. <span class="hint">${esc(t("scExWithout"))} ${esc(o["gap_" + lang])}.</span></li>`).join("")}</ul>
+      <h3>${esc(t("scExApply"))}</h3><p>${esc(t("scExLikelihood"))}</p><ul>${li(ex["likelihood_" + lang])}</ul>
+      <p>${esc(t("scExImpact"))}</p><ul>${li(ex["impact_" + lang])}</ul>
+      <p>${esc(t("scExRegister"))}</p><blockquote class="sc-ex-reg">${scLinkIds(ex["register_" + lang])}</blockquote>
+      <h3>${esc(t("scExSource"))}</h3><ul>${s.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref)}</a> <span class="muted">(${esc(x.date)}, ${esc(t("scVia"))} ${esc(x.via)})</span></li>`).join("")}</ul>
+    </details>`;
   }
 
   // the review form: a verdict on the statement and on each objective, attributed to a GitHub login, sent as a CSV to
