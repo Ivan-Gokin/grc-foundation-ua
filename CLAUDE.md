@@ -50,6 +50,8 @@ The owner pays per token. Read the issue first, then only what it needs.
 python3 scripts/build.py
 python3 scripts/validate.py            # 0 errors; ~27 warnings are known open items
 node scripts/test_soa.js               # golden SoA; --update only when a change is meant to change an SoA
+node scripts/test_parity.js            # engine parity cases; --update only when a change is meant to change them
+node scripts/test_e2e.js               # Playwright smoke tests of _site/ (needs playwright + Chromium)
 python3 tools/parameters/extract.py --check && python3 tools/parameters/compare.py --check
 python3 scripts/static_pages.py --check
 python3 scripts/corpus.py check
