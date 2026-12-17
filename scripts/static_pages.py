@@ -90,6 +90,7 @@ T = {
         "data": "Дані", "data_line": "Для аналізу: {prov} (одне положення — один рядок) і {maps} (зіставлення), з'єднуються за provision_id. Опис полів — у {pkg}; для ШІ-агентів — {llms}.",
         "licence": "Дані — CC BY 4.0, «Кресленик відповідності СУІБ», версія даних {ver}. Довідковий матеріал, а не юридична консультація.",
         "preview": "Попередня версія: дані ще перевіряються. Не поширюйте посилання.",
+        "preview_tiny": "Попередня версія · не поширюйте посилання",
         "desc_act": "{ref}. Положень, зіставлених із заходами ISO/IEC 27001:2022 і NIST CSF 2.0: {n}.",
         "desc_act0": "{ref} у реєстрі Кресленика відповідності СУІБ.",
         "title_act": "{ref}: положення і заходи ISO/IEC 27001, NIST CSF 2.0 — Кресленик",
@@ -138,6 +139,7 @@ T = {
         "data": "Data", "data_line": "For analysis: {prov} (one row per provision) and {maps} (the mappings), joined on provision_id. Fields are described in {pkg}; for AI agents, {llms}.",
         "licence": "Data: CC BY 4.0, “Compliant ISMS Kreslenyk”, data version {ver}. A reference, not legal advice.",
         "preview": "Preview: the data is still being reviewed. Please do not share the link.",
+        "preview_tiny": "Preview · please do not share the link",
         "desc_act": "{ref}. Provisions mapped to ISO/IEC 27001:2022 and NIST CSF 2.0 controls: {n}.",
         "desc_act0": "{ref} in the register of Compliant ISMS Kreslenyk.",
         "title_act": "{ref}: provisions and ISO/IEC 27001, NIST CSF 2.0 controls — Kreslenyk",
@@ -320,7 +322,8 @@ def head(cx, lang, title, desc, path, root, alt_paths, ld, og_type="website", fe
 
 def frame(cx, lang, root, other_href, crumbs, body):
     t = T[lang]
-    banner = "" if cx.index else f'<div class="preview-banner">{esc(t["preview"])}</div>\n'
+    banner = "" if cx.index else (f'<div class="preview-banner" title="{esc(t["preview"])}"><span class="pv-full">{esc(t["preview"])}</span>'
+                                  f'<span class="pv-tiny">{esc(t["preview_tiny"])}</span></div>\n')
     data = t["data_line"].format(prov=f'<a href="{root}data/provisions.csv">provisions.csv</a>',
                                  maps=f'<a href="{root}data/mappings.csv">mappings.csv</a>',
                                  pkg=f'<a href="{root}data/datapackage.json">datapackage.json</a>',

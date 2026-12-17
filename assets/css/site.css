@@ -390,7 +390,16 @@ details.more p { margin: 6px 0 0; }
 .readable { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 4px 20px 8px; margin: 24px 0; }
 .readable h2 { margin-top: 16px; }
 .preview-banner { padding: 6px 24px; font-size: var(--fs-ui); text-align: center; }
-@media (max-width: 700px) { .preview-banner { padding: 6px 16px; text-align: left; } }
+.preview-banner .pv-tiny { display: none; }
+/* phones: the banner, the header and the wizard's step row stack up, so the banner keeps to one line and the header
+   to a slimmer row */
+@media (max-width: 700px) {
+  .preview-banner { padding: 3px 16px; font-size: var(--fs-sm); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preview-banner .pv-full { display: none; }
+  .preview-banner .pv-tiny { display: inline; }
+  .site-header { padding-top: 6px; padding-bottom: 6px; }
+  .brand-mark { width: 30px; height: 30px; }
+}
 .fw-group { margin: 10px 0 4px; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .fw-group:first-of-type { margin-top: 0; }
 .about-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
