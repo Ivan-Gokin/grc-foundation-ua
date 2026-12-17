@@ -22,13 +22,17 @@ How it reads (rerunnable; the output is sorted and the ids are stable):
   4. the hand-curated overrides.yaml then sets the subject of each measure, drops what the expressions misread
      (thresholds, quotes of another act), fixes fields and adds what they miss;
   5. one row per distinct value of a provision: when several links of the provision carry the same value, the row
-     points to the first link (ISO/IEC 27001 before NIST CSF, in the order of the workbook).
+     points to the first link (ISO/IEC 27001 before NIST CSF, in the order of the workbook);
+  6. a clause of any link that names rows of the result («рядки ua-nbu-178-2022:el-003, el-014») restates their values:
+     each time value it gives must be one of theirs, else the run fails (issue #145: Law 1591-IX restates the NBU
+     deadlines and is itself out of scope, so an edit there would not change parameters.csv).
 
 Usage:
   python3 tools/parameters/extract.py           write data/parameters.csv
   python3 tools/parameters/extract.py --raw     print what the expressions alone read (no overrides), to measure them
   python3 tools/parameters/extract.py --corpus  also check every value against the act's text in corpus/
   python3 tools/parameters/extract.py --check   do not write; exit 1 if data/parameters.csv differs (for CI)
+  any run exits 1 when a restated value (step 6) differs from the rows it cites
 
 Semantics of a row (also in data/datapackage.json):
   kind       deadline (time allowed to do something after an event) | frequency (the longest interval between two
@@ -459,6 +463,60 @@ def write(rows, path=OUT):
     return buf.getvalue()
 
 
+# ---------------------------------------------------------------- restatements (issue #145)
+# A parameter of one link may restate the values of another act's provision and name its rows: «… проміжне — протягом
+# 72 годин … (п. 19-2 …; рядки ua-nbu-178-2022:el-003, el-014, el-015)». The restating link is often out of scope (Law
+# 1591-IX cites NBU Regulation 178/2022), so its values never reach parameters.csv; an edit there («72» -> «48») would
+# pass unnoticed. Each such clause is read here and its time values must be among those of the rows it names.
+REF_RE = re.compile(r"(?<![\w-])((?:ua|eu|nato|int)-[a-z0-9-]+):([a-z0-9][a-z0-9.()-]*[a-z0-9)])")
+REF_MORE_RE = re.compile(r"\s*(?:,|\bі\b|\bта\b)\s*([a-z0-9][a-z0-9.()-]*[a-z0-9)])")
+TIME_MINUTES = {"minute": 1, "hour": 60, "day": 1440, "week": 10080, "month": 43200, "year": 525600}
+
+
+def cited_provisions(clause, prov_ids):
+    """The provision ids a clause names: «src:pid», and bare ids after it in the same list («…:el-003, el-014»)."""
+    out = []
+    for m in REF_RE.finditer(clause):
+        src = m.group(1)
+        if f"{src}:{m.group(2)}" in prov_ids:
+            out.append(f"{src}:{m.group(2)}")
+        pos = m.end()
+        while (more := REF_MORE_RE.match(clause, pos)) and f"{src}:{more.group(1)}" in prov_ids:
+            out.append(f"{src}:{more.group(1)}")
+            pos = more.end()
+    return list(OrderedDict.fromkeys(out))
+
+
+def _same_time(a, b):
+    if a[1] == b[1]:
+        return float(a[0]) == float(b[0])
+    if a[1] in TIME_MINUTES and b[1] in TIME_MINUTES:
+        return float(a[0]) * TIME_MINUTES[a[1]] == float(b[0]) * TIME_MINUTES[b[1]]
+    return False
+
+
+def restatement_check(maps, rows, prov_ids):
+    """Clauses that name rows of parameters.csv and give a time value none of those rows has. Returns a list of
+    (link label, clause value, cited provisions, their values)."""
+    values = {}
+    for r in rows:
+        values.setdefault(r["provision_id"], set()).add((r["value"], r["unit"]))
+    out = []
+    for m in maps:
+        for clause in split_clauses(m.get("parameter_uk") or ""):
+            cited = [p for p in cited_provisions(clause, prov_ids) if p != m["provision_id"] and p in values]
+            if not cited:
+                continue
+            known = set().union(*(values[p] for p in cited))
+            for f in find_values(clause):
+                if f["unit"] not in TIME_MINUTES and f["unit"] != "working_day" or THRESHOLD_RE.search(f["before"]):
+                    continue
+                if not any(_same_time((f["value"], f["unit"]), k) for k in known):
+                    label = f"{m['provision_id']} → {m['framework_id']} {m['control_id']}"
+                    out.append((label, clause[max(0, f["start"] - 40):f["end"]].strip(), cited, sorted(known)))
+    return out
+
+
 # ---------------------------------------------------------------- corpus check
 # English number words, for the EU texts («within four hours»)
 EN_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "ten": 10, "fourteen": 14, "thirty": 30}
@@ -538,6 +596,11 @@ def main():
     by = Counter((r["provision_id"].split(":")[0], r["kind"]) for r in rows)
     for (s, k), n in sorted(by.items()):
         print(f"  {s:24} {k:10} {n}")
+    stale = restatement_check(maps, rows, set(prov))
+    for label, said, cited, known in stale:
+        have = ", ".join(f"{v} {u}" for v, u in known)
+        print(f"error: {label}: «{said}» names {', '.join(cited)}, whose values are {have} "
+              "(edit the parameter of one side so they agree, or drop the row reference)", file=sys.stderr)
     if a.corpus:
         exact, loose, miss, nocorp = corpus_check(rows)
         print(f"corpus check: of {len(rows) - nocorp} values with a corpus text, {exact} found as written, {len(loose)} found "
@@ -546,6 +609,8 @@ def main():
             print(f"  apart: {r['provision_id']} {r['measure']} {r['value']} {r['unit']}")
         for r in miss:
             print(f"  not found: {r['provision_id']} {r['measure']} {r['value']} {r['unit']} «{r['source_fragment_uk']}»")
+    if stale:
+        raise SystemExit(f"{len(stale)} restated value(s) differ from the rows they cite")
 
 
 if __name__ == "__main__":
