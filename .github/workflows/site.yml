@@ -44,6 +44,10 @@ jobs:
           python3 tools/parameters/extract.py --check
           python3 tools/parameters/compare.py --check
           python3 scripts/test_parameters.py   # a restated value that differs from the cited rows fails (issue #145)
+      # data/sp800-53/: the CSF -> SP 800-53 bridge and the SP 800-53 links derived through CSF are written from the NIST
+      # files in data/sp800-53/nist/ and the mappings (issue #132): a mapping edit without a rerun leaves them stale
+      - name: Check the derived SP 800-53 links are up to date
+        run: python3 tools/sp800-53/derive.py --check
       # Attributed reviews: every row of a new file in reviews/ must name the pull request author's GitHub login
       # (attributed to the PR author, not cryptographically signed: SECURITY.md), and only the maintainer edits
       # files already there (to fill in «outcome»).
