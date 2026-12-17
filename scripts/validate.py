@@ -877,9 +877,22 @@ def main():
         if r["csf_id"] not in csf:
             err("sp800-53/map_csf-2.0_sp800-53r5.csv", r, f"unknown CSF id '{r['csf_id']}'")
         sid = r["sp800_53_id"]
-        if sid not in b53 and not re.match(r"^[A-Z]{2}$", sid):  # 2 letters = whole family
-            # e.g. IA-13 was added in SP 800-53 Release 5.2 and is not in the baseline file yet
-            warnings.append(f"sp800-53/map_csf-2.0_sp800-53r5.csv:{r['_line']}: '{sid}' not in baselines_ua.csv")
+        # 2 letters = whole family; the bridge is release 5.2.0 (IA-13, SA-24 are newer than the baselines)
+        if sid not in s53_ids and not re.match(r"^[A-Z]{2}$", sid):
+            err("sp800-53/map_csf-2.0_sp800-53r5.csv", r, f"'{sid}' is not in the NIST SP 800-53 catalog")
+    # NIST SP 800-53 -> ISO 27001 and the links derived through CSF (tools/sp800-53/derive.py --check keeps them current)
+    iso = controls.get("iso27001-2022", {})
+    for r in load("sp800-53/map_sp800-53r5_iso27001-2022.csv"):
+        if r["sp800_53_id"] not in s53_ids:
+            err("sp800-53/map_sp800-53r5_iso27001-2022.csv", r, f"'{r['sp800_53_id']}' is not in the NIST SP 800-53 catalog")
+        if r["iso_id"] not in iso:
+            err("sp800-53/map_sp800-53r5_iso27001-2022.csv", r, f"unknown ISO 27001 id '{r['iso_id']}'")
+    prov_ids = {r["id"] for r in prov_rows}
+    for r in load("sp800-53/derived_sp800-53r5.csv"):
+        if r["provision_id"] not in prov_ids:
+            err("sp800-53/derived_sp800-53r5.csv", r, f"unknown provision '{r['provision_id']}'")
+        if r["relationship"] != "related_derived" or r["triangulated"] != ("yes" if r["via_iso"] else "no"):
+            err("sp800-53/derived_sp800-53r5.csv", r, "relationship must be related_derived; triangulated = yes iff via_iso")
 
     check_parameters(prov_rows, map_rows, sectors, b53)
     check_checklists(prov_rows, sectors, src_rows)

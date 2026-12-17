@@ -2039,7 +2039,7 @@
       "path": "sp800-53/map_csf-2.0_sp800-53r5.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "NIST informative reference: NIST CSF 2.0 to NIST SP 800-53 Rev. 5.",
+      "description": "NIST CSF 2.0 to NIST SP 800-53 Rev. 5: every pair of the NIST concept crosswalk for SP 800-53 release 5.2.0 (draft; data/sp800-53/nist/), including category-level rows (RS.MA) and whole families (PT). The crosswalk gives no relationship types, so relationship is empty. Written by tools/sp800-53/derive.py.",
       "schema": {
         "fields": [
           {
@@ -2056,6 +2056,66 @@
           },
           {
             "name": "source",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sp800-53-map-sp800-53r5-iso27001-2022",
+      "path": "sp800-53/map_sp800-53r5_iso27001-2022.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "NIST OLIR mapping of SP 800-53 Rev. 5 to ISO/IEC 27001:2022 (2023-10-12, updated; data/sp800-53/nist/): pairs of identifiers only, no relationship types in the source. ISO clause sub-items (7.5.1) are cut to the project's ids (7.5). Used only to triangulate the derived links. Written by tools/sp800-53/derive.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "sp800_53_id",
+            "type": "string"
+          },
+          {
+            "name": "iso_id",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sp800-53-derived",
+      "path": "sp800-53/derived_sp800-53r5.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Derived, not mapped (NIST IR 8278r1 §2.3.2, Derived Relationship Mappings): provision to NIST SP 800-53 Rev. 5 through the provision's NIST CSF 2.0 links and the CSF to SP 800-53 bridge. relationship is always related_derived, since the bridge has no types. via_csf: the CSF ids that lead to the control; via_iso: the provision's ISO/IEC 27001 ids that NIST's SP 800-53 to ISO mapping also links to the control; triangulated=yes when both paths give the pair. Built from AI-drafted mappings («ШІ (не вичитано)»), not reviewed; does not enter the ISO or CSF Statement of Applicability. Written by tools/sp800-53/derive.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "sp800_53_id",
+            "type": "string"
+          },
+          {
+            "name": "relationship",
+            "type": "string"
+          },
+          {
+            "name": "via_csf",
+            "type": "string"
+          },
+          {
+            "name": "via_iso",
+            "type": "string"
+          },
+          {
+            "name": "triangulated",
             "type": "string"
           }
         ]
