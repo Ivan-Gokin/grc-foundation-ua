@@ -141,7 +141,9 @@ default `GITHUB_TOKEN` does not trigger CI, so a scheduled workflow needs a GitH
 - **Parameter register gap (to investigate):** changing «72 годин» to «48 годин» in a Law 1591-IX parameter
   (`mappings/nbu.xlsx`, sheet `iso27001-2022`, row 794) and rebuilding left `data/parameters.csv` unchanged and its
   checks green. Either that wording isn't extracted, or such edits slip past the register.
-- **Hostile review carry-overs:** the 15 round-5 fixes were never re-reviewed (`docs/review-2026-12-11/open-issues.md`);
+- **Hostile review carry-overs:** the 15 round-5 fixes were re-checked in a light round 6 with no major comments
+  (`docs/review-2026-12-11/round6.md`), but six of them (AC/35-D/2002-REV5, C-M(2002)49-REV1) only for consistency,
+  because those texts could not be fetched (the nbf.hu link for C-M(2002)49-REV1 no longer serves the PDF);
   owner question H11-Q24 (NATO RESTRICTED transmission inside Ukraine and to NATO nations); many «[ПЕРЕВІРИТИ]» markers
   (NBU 69 PDF annexes, EUCC 2024/482, newer EUR-Lex and zakon.rada editions were not checkable).
 - **Hero illustration:** the hero machine is final for now. A later, more playful picture was

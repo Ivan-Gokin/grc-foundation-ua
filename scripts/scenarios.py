@@ -49,6 +49,7 @@ NAMED = re.compile(r"\bUAC-\d|\bAPT ?\d|Sandworm|Fancy Bear|HATVIBE|CHERRYSPY|Sm
                    r"|SHADOWSNIFF|SALATSTEALER|AGINGFLY|Industroyer|CaddyWiper|COVENANT", re.I)
 BI = ("title", "exploits", "in", "gain", "event")  # fields every scenario has in both languages
 LANGS = ("uk", "en")
+EXPLAIN_LISTS, EXPLAIN_TEXTS = ("steps", "likelihood", "impact"), ("why", "register")  # explain block, issue 129
 WIP = {"uk": "Робота триває", "en": "Work in progress"}
 
 
@@ -170,6 +171,26 @@ def check(d, iso=None):
                 E(ow, f"category must be one of {sorted(CATEGORIES)}")
             if o.get("csf") not in CSF:
                 E(ow, f"csf must be one of {sorted(CSF)}")
+        ex = s.get("explain")
+        if ex is None:
+            warnings.append(f"risk-scenarios.yaml {w}: no explain block (how it unfolds, why these objectives, how to apply)")
+        else:
+            for k in EXPLAIN_LISTS + EXPLAIN_TEXTS:
+                for lang in LANGS:
+                    v = ex.get(f"{k}_{lang}")
+                    if not v or (k in EXPLAIN_LISTS and not (isinstance(v, list) and all(isinstance(x, str) and x for x in v))):
+                        E(w, f"explain.{k}_{lang} is required" + (" (a list of sentences)" if k in EXPLAIN_LISTS else ""))
+                    for x in (v if isinstance(v, list) else [v or ""]):
+                        m = NAMED.search(str(x))
+                        if m:
+                            E(w, f"explain.{k}_{lang} names '{m.group(0)}': groups and tools go in profiles, not in the scenario")
+                if k in EXPLAIN_LISTS and len(ex.get(f"{k}_en") or []) != len(ex.get(f"{k}_uk") or []):
+                    E(w, f"explain.{k}_en and {k}_uk need the same number of items")
+            if not 3 <= len(ex.get("steps_en") or []) <= 5:
+                E(w, "explain.steps_* needs 3 to 5 steps")
+            for lang in LANGS:  # objectives the explanation mentions must exist
+                for co in set(re.findall(r"\bCO\d+\b", " ".join(str(ex.get(f"{k}_{lang}", "")) for k in EXPLAIN_TEXTS))) - oids:
+                    E(w, f"explain ({lang}) mentions {co}, which the scenario does not have")
         for t in s.get("attack") or []:
             if not re.fullmatch(r"T\d{4}(\.\d{3})?", str(t)):
                 E(w, f"ATT&CK id '{t}' is not like T1566.001")
