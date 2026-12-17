@@ -138,8 +138,7 @@ p { margin: 0 0 .75em; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-mark { flex: none; width: 44px; height: 44px; }
-.brand-mark .bm-frame, .brand-mark .bm-arms { fill: var(--seal); }
-.brand-mark .bm-core { fill: var(--teal); }
+.brand-mark path { fill: var(--seal); }
 .brand-name { font-family: var(--display); font-weight: 600; font-stretch: 85%; font-size: var(--fs-h3); color: var(--ink); text-decoration: none; }
 
 .nav a {
