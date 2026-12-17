@@ -1,0 +1,72 @@
+# Golden personas: the reader profiles every regression check runs on (BLUEPRINT_V2 §6.2 Gate 2, §8 Track B).
+# Recorded on the current site (v1) before the rewrite, so the v2 engine and wizard can show they give the same result.
+#
+#   id        the persona's key in tests/golden/soa.json (do not rename: the golden SoA is keyed by it)
+#   about     who the persona is
+#   sectors   the profile (codes of data/sectors.csv), as a link to the site gives it: «#/craft?s=<sectors>»
+#   answers   optional: the step-1 questionnaire answers (data/questionnaire.csv: question -> options) that give exactly
+#             these sectors. scripts/test_e2e.js answers them in the browser and checks the profile the site builds.
+#             A persona with no answers is reached only by a link: no set of answers gives exactly its sectors
+#             (the questionnaire adds a sector the profile leaves out, or cannot give one it has).
+#
+# Used by: scripts/test_soa.js (golden SoA, engine.js), scripts/test_parity.js (engine parity cases),
+# scripts/test_e2e.js (the site in a browser). Values in [ ] and { } are JSON (a subset of YAML that
+# scripts/mini_yaml.js reads without a dependency).
+
+personas:
+  - id: bank
+    about: A bank (NBU-regulated) that processes personal data
+    sectors: ["banks", "personal-data"]
+    answers: {"q1": ["bank"], "q2": ["pd"], "q3": "no"}
+  - id: ki-operator
+    about: An operator of critical infrastructure in telecoms, category 1-2 critical information infrastructure
+    sectors: ["ki", "cii-1-2", "telecom", "personal-data"]
+  - id: authority
+    about: A public authority with state information resources
+    sectors: ["state-bodies", "public-sir", "personal-data"]
+  - id: cloud-provider
+    about: A cloud service provider that also supplies ICT services
+    sectors: ["cloud", "ict-suppliers", "personal-data"]
+  - id: private-company
+    about: A private company that uses cloud services
+    sectors: ["personal-data", "cloud-users"]
+    answers: {"q1": ["other"], "q2": ["pd"], "q3": "no", "q4": ["cloudUse"]}
+  - id: payment-institution
+    about: A payment service provider
+    sectors: ["payment-providers", "personal-data"]
+    answers: {"q1": ["payment"], "q2": ["pd"], "q3": "no"}
+  - id: saas-eu
+    about: A Ukrainian SaaS company with customers in the EU (GDPR, NIS2 Art. 26)
+    sectors: ["cloud", "personal-data", "eu-customers", "eu-digital"]
+    answers: {"q2": ["pd"], "q3": "no", "q4": ["cloudProvide"], "q5": ["customers", "digital"]}
+  - id: ict-to-eu-finance
+    about: A Ukrainian ICT provider to EU banks (DORA Art. 30 contract terms only)
+    sectors: ["ict-suppliers", "eu-fin-ict"]
+  - id: ai-provider-eu
+    about: A Ukrainian AI developer selling on the EU market, no EU establishment (AI Act provider, Art. 22)
+    sectors: ["ai", "eu-products"]
+    answers: {"q3": "no", "q4": ["aiProvide"], "q5": ["products"]}
+  - id: ai-deployer-eu
+    about: A Ukrainian company using AI whose output is used in the EU (AI Act deployer)
+    sectors: ["ai-users", "eu-ai"]
+    answers: {"q3": "no", "q4": ["aiUse"], "q5": ["ai"]}
+  - id: platform-eu
+    about: A Ukrainian online platform with users in the EU, no EU establishment (DSA Art. 13)
+    sectors: ["platforms", "eu-digital"]
+    answers: {"q1": ["platforms"], "q3": "no", "q5": ["digital"]}
+  - id: iot-vendor-eu
+    about: A Ukrainian maker of connected devices sold in the EU (Data Act, CRA)
+    sectors: ["vendors", "eu-products"]
+    answers: {"q1": ["vendors"], "q3": "no", "q5": ["products"]}
+  - id: defence-industry
+    about: A defence-industry company with state secrets and NATO classified information, CII category 1-2
+    sectors: ["defence-industry", "state-secrets", "nato-info", "cii-1-2"]
+    answers: {"q1": ["defind"], "q2": ["secrets", "nato"], "q3": "c12"}
+  - id: hospital
+    about: A health-care provider that uses cloud services, CII category 3-4
+    sectors: ["health", "personal-data", "cii-3-4", "cloud-users"]
+    answers: {"q1": ["health"], "q2": ["pd"], "q3": "c34", "q4": ["cloudUse"]}
+  - id: municipal-enterprise
+    about: A municipal enterprise that holds information for official use (ДСК); public-sector presumption AUTH-41
+    sectors: ["public-sector", "personal-data", "public-restricted"]
+    answers: {"q1": ["publicEnt"], "q2": ["pd", "restricted"], "q3": "no"}
