@@ -307,6 +307,8 @@ window.GRC_I18N.en = {
   "artd_isms-policy-case-studies": "Why policies matter, the documentation pyramid, what makes a good policy, and where to find examples.",
   "art_grc-systems-overview": "GRC systems overview",
   "artd_grc-systems-overview": "Why a GRC system, key functions, integrations, machine-readable compliance and systems with Ukrainian localisation.",
+  "art_risk-internal-control": "Risk and internal control",
+  "artd_risk-internal-control": "Bank and public-sector internal control, the Cybersecurity Risk Assessment Methodology No. 402 and international counterparts: a correspondence table, what can run as one process and where the requirements differ.",
 
   loading: "Loading data...",
   loadError: "Could not load the data: {0}. If you opened the file locally, run a simple web server in the project folder (python3 -m http.server).",
