@@ -55,6 +55,7 @@ node scripts/test_e2e.js               # Playwright smoke tests of _site/ (needs
 python3 tools/parameters/extract.py --check && python3 tools/parameters/compare.py --check
 python3 tools/sp800-53/derive.py --check  # rerun without --check after a mapping edit
 python3 scripts/static_pages.py --check
+python3 scripts/check_package.py      # data package keys and values (pip install frictionless==5.21.0)
 python3 scripts/corpus.py check
 node scripts/test_locate.js --min 95
 (cd _site && sha256sum -c --quiet data/SHA256SUMS)

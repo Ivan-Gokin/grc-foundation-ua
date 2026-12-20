@@ -80,6 +80,11 @@ jobs:
         run: python3 scripts/corpus.py check
       - name: Build the site into _site/ (also writes mappings/*.csv)
         run: python3 scripts/build.py
+      # types, allowed values, primary and foreign keys of every table in datapackage.json (issue #186)
+      - name: Check the data package with Frictionless
+        run: |
+          pip install frictionless==5.21.0
+          python3 scripts/check_package.py
       # the site finds the paragraph each provision cites in the act's text (assets/js/locate.js)
       - name: Test the paragraph locator against corpus/
         run: node scripts/test_locate.js --min 95

@@ -848,8 +848,11 @@ def main():
         for x in mapdata.split_ids(r.get("policies", "")):
             if x not in POLICIES:
                 err("mappings.csv", r, f"unknown document '{x}' in «Куди внести» (see data/policies.csv)")
-        if r["relationship"] == "no_relationship" and r["coverage"] != "none":
-            err("mappings.csv", r, "no_relationship requires coverage=none")
+        # coverage is derived from the relationship (issue #187): equal / subset_of = full,
+        # superset_of / intersects_with = partial, no_relationship = none
+        want = mapdata.DEFAULT_COVERAGE.get(r["relationship"])
+        if want and r["coverage"] != want:
+            err("mappings.csv", r, f"relationship={r['relationship']} requires coverage={want}")
         if r["date"] and not DATE_RE.match(r["date"]):
             err("mappings.csv", r, "date must be YYYY-MM-DD")
         if r["review_status"] == "reviewed" and not r["reviewed_by"]:
