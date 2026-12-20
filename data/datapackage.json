@@ -180,6 +180,30 @@
             "type": "string",
             "description": "Ids of the acts (separated by ';') in whose provisions this act's requirements are mapped, for an act with requirements that has no provisions of its own. Such an act counts as processed without a counterpart of its own (decision ACT-7); say how in mapping_scope."
           }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "type",
+            "reference": {
+              "resource": "source-types",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "kind",
+            "reference": {
+              "resource": "source-kinds",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "jurisdiction",
+            "reference": {
+              "resource": "jurisdictions",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -230,6 +254,23 @@
             "type": "string",
             "description": "Id of the body in actors.csv that issues acts of this type"
           }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "kind",
+            "reference": {
+              "resource": "source-kinds",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "jurisdiction",
+            "reference": {
+              "resource": "jurisdictions",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -265,7 +306,8 @@
             "name": "description_en",
             "type": "string"
           }
-        ]
+        ],
+        "primaryKey": "id"
       }
     },
     {
@@ -331,6 +373,16 @@
           {
             "name": "note_en",
             "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "parent",
+            "reference": {
+              "resource": "",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -467,6 +519,16 @@
             "type": "string",
             "description": "The category as an expression over organisation features (features.csv; pack spec v0.2): terms joined by ';' (or), atoms by '+' (and), '!' negates, e.g. established_in=EU. Empty: not expressed yet."
           }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "group",
+            "reference": {
+              "resource": "sector-groups",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -494,7 +556,8 @@
             "name": "label_en",
             "type": "string"
           }
-        ]
+        ],
+        "primaryKey": "id"
       }
     },
     {
@@ -551,6 +614,10 @@
             "type": "string",
             "description": "Same in English."
           }
+        ],
+        "primaryKey": [
+          "question",
+          "option"
         ]
       }
     },
@@ -600,6 +667,27 @@
             "type": "string",
             "description": "Optional: ids from decisions.csv (separated by ;) behind this row, e.g. why an exception applies."
           }
+        ],
+        "primaryKey": [
+          "source_id",
+          "sector_id",
+          "requires"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "sector_id",
+            "reference": {
+              "resource": "sectors",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -644,6 +732,16 @@
             "name": "statement_en",
             "type": "string"
           }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "jurisdiction",
+            "reference": {
+              "resource": "jurisdictions",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -679,7 +777,8 @@
             "type": "string",
             "description": "Link to the CIS template of the document, where the CIS guide links one; empty otherwise."
           }
-        ]
+        ],
+        "primaryKey": "id"
       }
     },
     {
@@ -698,6 +797,26 @@
             "name": "policy_id",
             "type": "string",
             "description": "Id in policies.csv."
+          }
+        ],
+        "primaryKey": [
+          "csf_id",
+          "policy_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "csf_id",
+            "reference": {
+              "resource": "controls-csf-2.0",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "policy_id",
+            "reference": {
+              "resource": "policies",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -741,6 +860,27 @@
           {
             "name": "verified",
             "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "source_id",
+          "relation",
+          "related_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "related_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -837,6 +977,10 @@
               "fields": "id"
             }
           }
+        ],
+        "primaryKey": [
+          "chain_id",
+          "step"
         ]
       }
     },
@@ -1002,6 +1146,34 @@
             "name": "verified",
             "type": "string"
           }
+        ],
+        "primaryKey": [
+          "from",
+          "relation",
+          "to"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "from",
+            "reference": {
+              "resource": "actors",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "to",
+            "reference": {
+              "resource": "actors",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -1036,6 +1208,27 @@
           {
             "name": "verified",
             "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "actor_id",
+          "source_id",
+          "relation"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "actor_id",
+            "reference": {
+              "resource": "actors",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -1077,7 +1270,15 @@
           {
             "name": "provision_type",
             "type": "string",
-            "description": "substantive (an obligation; map it) | delegating (only delegates to another act; link the child act instead) | definitional (scope/terms; do not map)."
+            "description": "substantive (an obligation; map it) | delegating (only delegates to another act; link the child act instead) | definitional (scope/terms; do not map).",
+            "constraints": {
+              "enum": [
+                "substantive",
+                "recommendation",
+                "delegating",
+                "definitional"
+              ]
+            }
           },
           {
             "name": "applies_to",
@@ -1113,6 +1314,16 @@
             "type": "string",
             "description": "Copied from sources.csv at build time."
           }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
         ]
       },
       "x-source": "mappings"
@@ -1122,7 +1333,7 @@
       "path": "mappings.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "Provision-to-control mappings (NIST IR 8477; the provision is the focal element). Generated at publication from the framework sheets of mappings/*.xlsx; edit the workbooks, not this file. An empty control_id with no_relationship means no counterpart in the framework.",
+      "description": "Provision-to-control mappings (NIST IR 8477; the provision is the focal element). Generated at publication from the framework sheets of mappings/*.xlsx; edit the workbooks, not this file. An empty control_id with no_relationship means no counterpart in the framework. Key: provision_id + framework_id + control_id; control_id is an empty string (not a missing value) in no_relationship rows, hence missingValues: [].",
       "schema": {
         "fields": [
           {
@@ -1141,17 +1352,40 @@
           {
             "name": "relationship",
             "type": "string",
-            "description": "equal | subset_of (provision narrower than control) | superset_of (provision broader) | intersects_with | no_relationship."
+            "description": "equal | subset_of (provision narrower than control) | superset_of (provision broader) | intersects_with | no_relationship.",
+            "constraints": {
+              "enum": [
+                "equal",
+                "subset_of",
+                "superset_of",
+                "intersects_with",
+                "no_relationship"
+              ]
+            }
           },
           {
             "name": "rationale",
             "type": "string",
-            "description": "semantic (the default) | syntactic | functional (NIST IR 8477)."
+            "description": "semantic (the default) | syntactic | functional (NIST IR 8477).",
+            "constraints": {
+              "enum": [
+                "semantic",
+                "syntactic",
+                "functional"
+              ]
+            }
           },
           {
             "name": "coverage",
             "type": "string",
-            "description": "Does implementing the control fully satisfy the provision? Derived from the relationship: equal / subset_of = full, superset_of / intersects_with = partial, no_relationship = none."
+            "description": "Does implementing the control fully satisfy the provision? Derived from the relationship: equal / subset_of = full, superset_of / intersects_with = partial, no_relationship = none.",
+            "constraints": {
+              "enum": [
+                "full",
+                "partial",
+                "none"
+              ]
+            }
           },
           {
             "name": "parameter_uk",
@@ -1179,7 +1413,15 @@
           {
             "name": "review_status",
             "type": "string",
-            "description": "ai_draft (generated by AI, not yet read by a person) | draft (written by a person, not yet reviewed) | imported (from the legacy matrix) | reviewed (checked by a second person, see reviewed_by)."
+            "description": "ai_draft (generated by AI, not yet read by a person) | draft (written by a person, not yet reviewed) | imported (from the legacy matrix) | reviewed (checked by a second person, see reviewed_by).",
+            "constraints": {
+              "enum": [
+                "ai_draft",
+                "draft",
+                "imported",
+                "reviewed"
+              ]
+            }
           },
           {
             "name": "date",
@@ -1195,7 +1437,29 @@
             "type": "string",
             "description": "Derived from decisions: the weakest kind among the row's decisions (assumption, then practice, then regulator), else text (the act itself)."
           }
-        ]
+        ],
+        "primaryKey": [
+          "provision_id",
+          "framework_id",
+          "control_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "framework_id",
+            "reference": {
+              "resource": "frameworks",
+              "fields": "id"
+            }
+          }
+        ],
+        "missingValues": []
       },
       "x-source": "mappings"
     },
@@ -1308,6 +1572,16 @@
             "type": "string",
             "description": "Who checked the reading: AI (machine reading, spot-checked, not proofread by a person) or the GitHub login of the person who did."
           }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -1351,6 +1625,16 @@
           {
             "name": "description_en",
             "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "policy_id",
+            "reference": {
+              "resource": "policies",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -1453,6 +1737,16 @@
             "name": "checked",
             "type": "string",
             "description": "AI (drafted by AI, not proofread) or the GitHub login of the person who checked the row against the acts."
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "doc_id",
+            "reference": {
+              "resource": "documents",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -1604,6 +1898,16 @@
             "type": "integer",
             "description": "Distinct controls its provisions lock in an SoA or CSF profile (act in force and mandatory, provision not a recommendation, relationship not no_relationship)."
           }
+        ],
+        "primaryKey": "source_id",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -1680,7 +1984,8 @@
             "name": "default",
             "type": "string"
           }
-        ]
+        ],
+        "primaryKey": "id"
       }
     },
     {
@@ -1714,6 +2019,16 @@
           {
             "name": "name_uk",
             "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "parent",
+            "reference": {
+              "resource": "",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -1761,6 +2076,16 @@
           {
             "name": "text_uk_source",
             "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "parent",
+            "reference": {
+              "resource": "",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -1847,7 +2172,16 @@
             "type": "string"
           }
         ],
-        "primaryKey": "edition"
+        "primaryKey": "edition",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
       }
     },
     {
@@ -2031,7 +2365,8 @@
             "name": "high_params_uk",
             "type": "string"
           }
-        ]
+        ],
+        "primaryKey": "id"
       }
     },
     {
@@ -2058,6 +2393,19 @@
             "name": "source",
             "type": "string"
           }
+        ],
+        "primaryKey": [
+          "csf_id",
+          "sp800_53_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "csf_id",
+            "reference": {
+              "resource": "controls-csf-2.0",
+              "fields": "id"
+            }
+          }
         ]
       }
     },
@@ -2081,6 +2429,19 @@
           {
             "name": "source",
             "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "sp800_53_id",
+          "iso_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "iso_id",
+            "reference": {
+              "resource": "controls-iso27001-2022",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -2117,6 +2478,19 @@
           {
             "name": "triangulated",
             "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "provision_id",
+          "sp800_53_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -2163,6 +2537,16 @@
           {
             "name": "applies_en",
             "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
           }
         ]
       }
@@ -2215,7 +2599,8 @@
             "name": "note_uk",
             "type": "string"
           }
-        ]
+        ],
+        "primaryKey": "id"
       }
     }
   ],
