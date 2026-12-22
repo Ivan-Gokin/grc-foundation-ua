@@ -50,7 +50,8 @@ The owner pays per token. Read the issue first, then only what it needs.
 ## Checks before merging
 
 Run `scripts/check.sh`. It builds the site and runs the same checks as CI (except who may edit `reviews/` and
-`scenarios/proposals/`), printing output only for a check that fails; it takes about two minutes. "NOT RUN" means a package is missing here: CI still runs that check, so say so in the PR.
+`scenarios/proposals/`), printing output only for a check that fails; it takes about two minutes. "NOT RUN" means a
+package is missing here: CI still runs that check, so say so in the PR.
 `validate.py` should give 0 errors; its warnings are known open items.
 
 While working, run only the check that covers your change; the commands are listed in the script. Use `--update` on
