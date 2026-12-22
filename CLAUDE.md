@@ -12,18 +12,17 @@ The owner pays per token. Read the issue first, then only what it needs.
 - Never read these whole; use `grep -n`, then read a line range: `assets/js/app.js` (~430 KB), `assets/js/i18n/*.js`,
   `data/sources.csv`, `data/decisions.csv`, `data/translations_*.csv`, `data/owner_questions.csv`, anything in
   `_site/`, `mappings/*.xlsx` (open with openpyxl and query, do not dump).
-- `app.js` map: views are `render<Name>()` (Shell, Controls, Review, Mapping, Text, Translations, Inbox, Owner,
-  Scenarios, Subscribe, Sources, System, Parameters, Checklist); grep `function renderX` to find one. Applicability
-  logic is in `assets/js/engine.js`; UI strings in `assets/js/i18n/{uk,en}.js`; page texts in `content/`.
-- Run checks quietly and show only failures, e.g. `python3 scripts/validate.py 2>&1 | grep -v WARN | tail -20`.
+- Leave `docs/review-*/`, `mappings/*.csv` and `data/**/*.csv` out of repo-wide searches unless you need them: their
+  lines are long, and one control id can return about 1 MB.
+- Views in `app.js` are `render<Name>()`; list them with `grep -n 'function render'`.
+- Run a single check quietly, e.g. `python3 scripts/validate.py 2>&1 | grep -v WARN | tail -20`.
 - Use subagents for wide searches or reviews so their reading stays out of the main context.
 - One issue per session; start a new session for the next issue rather than continuing a long one.
 
 ## Where the work is
 
-- The backlog is GitHub issues, grouped by milestone (Запуск, Після запуску, Переписування) and labelled by kind
-  (власник, запуск, дані, сайт, рецензія, переписування). Take tasks from issues; one issue, or a small related group,
-  per session.
+- The backlog is GitHub issues, grouped by milestone and labelled by kind. Take tasks from issues; one issue, or a
+  small related group, per session.
 - Close an issue through its pull request ("Closes #N" in the PR body), then add a short comment saying what was done
   and in which PR.
 - Issues labelled `власник` need the owner; do not do them on your own.
@@ -42,23 +41,20 @@ The owner pays per token. Read the issue first, then only what it needs.
 - The site is a pre-release until the owner switches `"indexing"` in `data/meta.json`; do not do it yourself.
 - `mappings/*.xlsx` are canonical; `mappings/*.csv` are generated copies. Review edits go through
   `tools/review/apply_ops.py`.
+- Several sessions may work here at once, so rebase on the latest `origin/main` before merging. Git cannot merge
+  `mappings/*.xlsx`: take main's copy and re-apply your ops file. Then rerun what writes the derived files instead of
+  resolving them by hand: `scripts/build.py` (`mappings/*.csv`), `tools/parameters/extract.py` and `compare.py`,
+  `tools/sp800-53/derive.py`. `data/datapackage.json` is written by hand, so merge it as text.
 - Data posts, pages and PRs say plainly that mappings are AI-drafted («ШІ (не вичитано)») until a person reviews them.
 
 ## Checks before merging
 
-```
-python3 scripts/build.py
-python3 scripts/validate.py            # 0 errors; ~25 warnings are known open items
-node scripts/test_soa.js               # golden SoA; --update only when a change is meant to change an SoA
-node scripts/test_parity.js            # engine parity cases; --update only when a change is meant to change them
-node scripts/test_e2e.js               # Playwright smoke tests of _site/ (needs playwright + Chromium)
-python3 tools/parameters/extract.py --check && python3 tools/parameters/compare.py --check
-python3 tools/sp800-53/derive.py --check  # rerun without --check after a mapping edit
-python3 scripts/static_pages.py --check
-python3 scripts/check_package.py      # data package keys and values (pip install frictionless==5.21.0)
-python3 scripts/corpus.py check
-node scripts/test_locate.js --min 95
-(cd _site && sha256sum -c --quiet data/SHA256SUMS)
-```
+Run `scripts/check.sh`. It builds the site and runs the same checks as CI (except who may edit `reviews/` and
+`scenarios/proposals/`), printing output only for a check that fails; it takes about two minutes. "NOT RUN" means a package is missing here: CI still runs that check, so say so in the PR.
+`validate.py` should give 0 errors; its warnings are known open items.
+
+While working, run only the check that covers your change; the commands are listed in the script. Use `--update` on
+`scripts/test_soa.js` (golden SoA) or `scripts/test_parity.js` (engine cases) only when the change is meant to change
+those results, and only after the rebase.
 
 Python 3.12+ with `openpyxl` and `pyyaml`; Node.js 18+.
