@@ -10404,6 +10404,7 @@ ua-cmu-1580-2025:p5,SR-3,related_derived,RS.MA-01,,no
 ua-cmu-1580-2025:p5,SR-8,related_derived,RS.MA-01,,no
 ua-cmu-1580-2025:p5-6-rs,PM-15,related_derived,ID.RA-02,,no
 ua-cmu-1580-2025:p5-6-rs,PM-16,related_derived,ID.RA-02,A.5.7,yes
+ua-cmu-1580-2025:p5-6-rs,RA-5,related_derived,ID.RA-08,,no
 ua-cmu-1580-2025:p5-6-rs,SI-5,related_derived,ID.RA-02,,no
 ua-cmu-1668-2025:p16,PM-2,related_derived,GV.RR-02,A.5.2,yes
 ua-cmu-1668-2025:p16,PM-13,related_derived,GV.RR-02,,no
@@ -11343,11 +11344,6 @@ ua-cmu-373-2006:p16,SI-2,related_derived,ID.IM-01,,no
 ua-cmu-373-2006:p16,SI-4,related_derived,ID.IM-01,,no
 ua-cmu-373-2006:p16,SR-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
 ua-cmu-373-2006:p16,SR-5,related_derived,ID.IM-01,,no
-ua-cmu-373-2006:p17,PM-2,related_derived,GV.RR-01,5.1,yes
-ua-cmu-373-2006:p17,PM-19,related_derived,GV.RR-01,,no
-ua-cmu-373-2006:p17,PM-23,related_derived,GV.RR-01,,no
-ua-cmu-373-2006:p17,PM-24,related_derived,GV.RR-01,,no
-ua-cmu-373-2006:p17,PM-29,related_derived,GV.RR-01,5.1,yes
 ua-cmu-373-2006:p17-2025,RA-2,related_derived,ID.AM-05,A.5.12,yes
 ua-cmu-373-2006:p17-2025,RA-3,related_derived,ID.AM-05,,no
 ua-cmu-373-2006:p17-2025,RA-9,related_derived,ID.AM-05,,no
@@ -16046,7 +16042,7 @@ ua-law-2163-viii:a9-p3-4-2,SC-4,related_derived,PR.DS-01,,no
 ua-law-2163-viii:a9-p3-4-2,SC-7,related_derived,PR.DS-01,,no
 ua-law-2163-viii:a9-p3-4-2,SC-12,related_derived,PR.DS-01,,no
 ua-law-2163-viii:a9-p3-4-2,SC-13,related_derived,PR.DS-01,,no
-ua-law-2163-viii:a9-p3-4-2,SC-28,related_derived,PR.DS-01,,no
+ua-law-2163-viii:a9-p3-4-2,SC-28,related_derived,PR.DS-01,A.5.10,yes
 ua-law-2163-viii:a9-p3-4-2,SC-32,related_derived,PR.DS-01,,no
 ua-law-2163-viii:a9-p3-4-2,SC-39,related_derived,PR.DS-01,,no
 ua-law-2163-viii:a9-p3-4-2,SC-43,related_derived,PR.DS-01,,no
@@ -17630,11 +17626,6 @@ ua-law-80-94-vr:a8-p9,SR-5,related_derived,ID.RA-09,A.5.21,yes
 ua-law-80-94-vr:a8-p9,SR-6,related_derived,ID.RA-09,,no
 ua-law-80-94-vr:a8-p9,SR-10,related_derived,ID.RA-09,,no
 ua-law-80-94-vr:a8-p9,SR-11,related_derived,ID.RA-09,,no
-ua-law-80-94-vr:a9-p1,PM-2,related_derived,GV.RR-01,5.1,yes
-ua-law-80-94-vr:a9-p1,PM-19,related_derived,GV.RR-01,,no
-ua-law-80-94-vr:a9-p1,PM-23,related_derived,GV.RR-01,,no
-ua-law-80-94-vr:a9-p1,PM-24,related_derived,GV.RR-01,,no
-ua-law-80-94-vr:a9-p1,PM-29,related_derived,GV.RR-01,5.1,yes
 ua-law-80-94-vr:a9-p2,PM-2,related_derived,GV.RR-02,5.3 A.5.2,yes
 ua-law-80-94-vr:a9-p2,PM-4,related_derived,GV.OV-03,,no
 ua-law-80-94-vr:a9-p2,PM-6,related_derived,GV.OV-03,5.3,yes

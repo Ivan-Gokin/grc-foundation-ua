@@ -90,3 +90,21 @@ personas:
     about: An operator of critical infrastructure that does not know its category yet
     sectors: ["ki", "kii", "personal-data"]
     answers: {"q2": ["pd"], "q3": "unknown"}
+  - id: authority-wizard
+    about: A public authority as the questionnaire records it (first answer only)
+    sectors: ["public-sector", "state-bodies", "personal-data"]
+  - id: telecom-no-ci
+    about: A telecom operator that is not critical infrastructure
+    sectors: ["telecom", "personal-data"]
+  - id: trust-provider
+    about: A trust service provider
+    sectors: ["trust", "personal-data"]
+  - id: municipal-hospital
+    about: A municipal hospital that uses cloud services
+    sectors: ["public-sector", "health", "personal-data", "cloud-users"]
+  - id: energy-ci-3-4
+    about: A private energy operator, CII category 3-4
+    sectors: ["ics", "cii-3-4", "personal-data"]
+  - id: payment-system-operator
+    about: A payment service provider that operates an important payment system (NBU oversight)
+    sectors: ["payment-providers", "nbu-oversight", "personal-data"]

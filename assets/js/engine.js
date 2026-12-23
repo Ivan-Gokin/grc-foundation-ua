@@ -55,7 +55,7 @@
       const picked = new Set(sectors);
       // a reader who ticked a narrower industry code under a ticked parent (a bank under «Фінансовий сектор») is that
       // sub-group, not every other one: descend only into the ticked children. A public body that ticked a status code
-      // («Органи влади та ОМС») keeps descending into all children (a ministry may also be a main NCS body).
+      // («Органи влади та ОМС») keeps descending into the information codes, but not into the main NCS bodies.
       const down = (id) => {
         if (out.has(id)) return;
         out.add(id);
@@ -68,7 +68,9 @@
           return;
         }
         const chosen = groupOf(id) === "industry" ? kids.filter((k) => picked.has(k)) : [];
-        (chosen.length ? chosen : kids).forEach(down);
+        // the main NCS bodies are a closed list (Law No. 2163-VIII Art. 8 part 2) with a code and a questionnaire answer (q6)
+        // of their own: an authority is one of them only if it ticked the code
+        (chosen.length ? chosen : kids.filter((k) => k !== "ncs-bodies" || picked.has(k))).forEach(down);
       };
       sectors.forEach(down);
       (expandedSectors(sectors) || []).forEach((id) => out.add(id));

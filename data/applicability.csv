@@ -400,7 +400,7 @@ ua-ssscip-285-2026,security-services,,"entity tags, register 2026-10; винят
 ua-ssscip-179-2026,ncs-bodies,,"entity tags, register 2026-10",no,,,
 ua-ssscip-179-2026,ki,,п. 8 Порядку; Закон № 2163-VIII ст. 9 ч. 3; AUTH-POS-3,no,,,AUTH-POS-3
 ua-ssscip-179-2026,response-subject,,п. 8 Порядку (суб'єкти національної системи реагування); Закон № 2163-VIII ст. 9 ч. 3,no,,,D179-PD1;ROLE-1
-ua-nbu-67-2024,finance,,п. 2 постанови; п. 2(3) розділу I,yes,nbu-oversight;nbu-ecbd,banks;nonbank-fi,REV-NO1-PD-A
+ua-nbu-67-2024,finance,,"п. 2 постанови; п. 2(3) розділу I; unless payment-providers — той самий критерій, що в REV-NO1-PD-A: надавач фінансових платіжних послуг є адресатом і тоді, коли він ще й важливий об'єкт оверсайта",yes,nbu-oversight;nbu-ecbd,banks;nonbank-fi;payment-providers,REV-NO1-PD-A
 ua-ssscip-402-2026,public-sector,,"entity tags, register 2026-10",no,,,
 ua-ssscip-402-2026,state-ir,public-sector,"entity tags, register 2026-10",no,,,D402-PD2
 ua-ssscip-402-2026,ki,,"entity tags, register 2026-10",no,,,
