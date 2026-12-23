@@ -117,10 +117,18 @@ personas:
   - id: eu-security-services
     about: A security-services provider with an establishment in the EU (NIS2 Annex I item 9)
     sectors: ["eu-established", "security-services"]
-  - id: state-supplier
-    about: A cloud provider whose services keep state systems running at risk level II-IV, with information for official use in its own system (owner decision AUTH-61)
-    sectors: ["cloud", "personal-data", "state-ir", "state-suppliers"]
-    answers: {"q1": ["other"], "q2": ["pd", "restricted"], "q3": "no", "q4": ["cloudProvide"], "q7": ["stateSupply"]}
+  - id: state-supplier-1
+    about: An IT supplier of state systems whose own system does not process the customer's information (Order 836, risk level I; AUTH-64)
+    sectors: ["ict-suppliers", "security-services", "personal-data", "state-suppliers-1"]
+    answers: {"q1": ["suppliers"], "q2": ["pd"], "q3": "no", "q7": ["supply1"]}
+  - id: state-supplier-2
+    about: A cloud provider of state systems whose own system processes open or confidential information (risk level II, Order 409)
+    sectors: ["cloud", "personal-data", "state-suppliers-2"]
+    answers: {"q1": ["other"], "q2": ["pd"], "q3": "no", "q4": ["cloudProvide"], "q7": ["supply2"]}
+  - id: state-supplier-3
+    about: A cloud provider of state systems whose own system processes information for official use (risk level III, Order 419)
+    sectors: ["cloud", "personal-data", "state-ir", "state-suppliers-3"]
+    answers: {"q1": ["other"], "q2": ["pd", "restricted"], "q3": "no", "q4": ["cloudProvide"], "q7": ["supply3"]}
   - id: authority-kszi
     about: A public authority that still has a KSZI with a valid attestation (owner decision AUTH-58)
     sectors: ["public-sector", "state-bodies", "personal-data", "public-restricted", "public-sir", "kszi"]

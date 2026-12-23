@@ -666,6 +666,11 @@
             "name": "decisions",
             "type": "string",
             "description": "Optional: ids from decisions.csv (separated by ;) behind this row, e.g. why an exception applies."
+          },
+          {
+            "name": "confidence",
+            "type": "string",
+            "description": "Optional: how sure it is that the source reaches this sector. low: binding acts refer to it only in general terms or its force is not confirmed; it still drives controls, with a mark. potential: no binding act refers to it for this sector; it goes with the recommended acts and drives no required control. Empty: no reservation."
           }
         ],
         "primaryKey": [

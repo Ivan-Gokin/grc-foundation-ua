@@ -325,6 +325,7 @@
     let s = [a.sector_id, ...rowRequires(a)].map(secLabel).join(" + ");
     const exc = listOf(a.except), unl = listOf(a.unless);
     if (exc.length) s += ` (${t("applExcept")} ${exc.map(secLabel).join(", ")}${unl.length ? `, ${t("applUnless")} ${unl.map(secLabel).join(", ")}` : ""})`;
+    if (a.confidence) s += ` (${t("conf_" + a.confidence)})`;
     return s;
   };
   const rowApplies = (a, exp, termPos) => E.rowApplies(a, exp, termPos);
@@ -342,6 +343,11 @@
     return `<p class="why"><b>${esc(t("whyYou"))}:</b> ${esc(acts.join("; "))}${term ? `; ${esc(t("whyProvision"))}: ${esc(term)}` : ""}</p>`;
   };
   const sourceApplies = (src, exp) => E.sourceApplies(src, exp);
+  // the act's confidence for the reader's profile ("" / low / potential), its badge and its words in a downloaded file
+  const confOf = (src) => (src && S.sectors.length ? E.sourceConfidence(src, expandedSectors()) : "");
+  const confBadgeOf = (c) => (c ? ` <span class="badge conf-${c}" title="${esc(t("conf_" + c + "_hint"))}">${esc(t("conf_" + c))}</span>` : "");
+  const confBadge = (src) => confBadgeOf(confOf(src));
+  const confText = (src) => { const c = confOf(src); return c ? t("conf_" + c) : ""; };
   const ancestorsOf = (id) => E.ancestorsOf(id);
   // forSources=false: the controls table (only Ukrainian acts in force drive controls)
   const sourceVisible = (src, exp, forSources) => E.sourceVisible(src, exp, forSources, engineState());
@@ -1397,7 +1403,7 @@
   // 5. The acts: mandatory ones as chains (locked), recommended to accept, EU law to follow.
   // The reader's own requirements (contracts, the parent company) are added later in the downloaded file.
   function craftActs(box) {
-    const rec = withS(WITH_REC, () => listedActs("core")).filter((x) => x.binding !== "mandatory");
+    const rec = withS(WITH_REC, () => listedActs("core")).filter((x) => x.binding !== "mandatory" || confOf(x) === "potential");
     // EU acts that bind the reader directly (a link to the EU market) are among the mandatory ones; the rest are to follow
     const euDirectIds = new Set(withS(MANDATORY, () => listedActs("core")).filter((x) => x.scope === "reference").map((x) => x.id));
     const eu = withS(WITH_REC, () => listedActs("reference")).filter((x) => !euDirectIds.has(x.id));
@@ -1405,7 +1411,7 @@
     const euItem = (x) => `<li><a href="#/sources?scope=reference&act=${esc(x.id)}">${esc(sourceRef(x))}</a> <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>
       ${L(x, "act_condition") ? `<span class="aa-desc block">${esc(L(x, "act_condition"))}</span>` : ""}</li>`;
     const check = (set, x) => `<li><label class="craft-check"><input type="checkbox" data-set="${set}" value="${esc(x.id)}"${(set === "rec" ? CR.recActs : CR.euActs).has(x.id) ? " checked" : ""}>
-      <span><a href="#/sources?act=${esc(x.id)}">${esc(sourceRef(x))}</a>${L(x, "description") ? `<span class="aa-desc block">${esc(L(x, "description"))}</span>` : ""}</span></label></li>`;
+      <span><a href="#/sources?act=${esc(x.id)}">${esc(sourceRef(x))}</a>${set === "rec" ? confBadge(x) : ""}${L(x, "description") ? `<span class="aa-desc block">${esc(L(x, "description"))}</span>` : ""}</span></label></li>`;
     box.innerHTML = `<h2 class="sr-only">${esc(t("craftYourAnswer"))}</h2><div class="craft-card"><h3 class="craft-sub">${esc(t("craftRequired"))}</h3><div id="craft-mandatory"></div></div>
       ${euOwn.length ? `<div class="craft-card"><h3 class="craft-sub">${esc(fmt(t("aaEuDirect"), euOwn.length))}</h3><p class="hint">${esc(t("aaEuDirectHint"))}</p><ul class="aa-list">${euOwn.map(euItem).join("")}</ul></div>` : ""}
       ${rec.length ? `<div class="craft-card"><h3 class="craft-sub">${esc(fmt(t("craftRecActs"), rec.length))}</h3><ul class="aa-list">${rec.map((x) => check("rec", x)).join("")}</ul></div>` : ""}
@@ -1642,7 +1648,9 @@
     const risk = soaRisk && soaRisk.get(r.c.id);
     const mark = (r.kind === "recommended" ? `<span class="badge">${esc(t("soaRecommended"))}</span>` : "")
       + (risk ? `<span class="badge rk-risk" title="${esc(fmt(t("soaRiskTitle"), risk.join(", ")))}">${esc(t("soaRiskBadge"))}</span>` : "")
-      + uniq(r.ds.map(groundsOf).filter(Boolean)).map(groundsBadge).join("");
+      + uniq(r.ds.map(groundsOf).filter(Boolean)).map(groundsBadge).join("")
+      // every act behind the control is of low confidence: the lock rests on them alone
+      + (r.ds.length && acts.every((id) => confOf(D.sourceById[id])) ? confBadgeOf(acts.some((id) => confOf(D.sourceById[id]) === "low") ? "low" : "potential") : "");
     const head = `<span class="ctl-id">${esc(r.c.id)}</span><span class="ctl-name">${esc(controlName(S.fw, r.c))}</span>${note}<span class="soa-mark">${mark}</span>`;
     const main = r.ds.length
       ? `<details class="soa-detail" data-ctl="${esc(r.c.id)}"><summary class="ctl-head">${head}<span class="chev" aria-hidden="true"></span></summary><div class="ctl-body"></div></details>`
@@ -1679,7 +1687,7 @@
     const yes = S.lang === "uk" ? "так" : "Y", no = S.lang === "uk" ? "ні" : "N";
     const reqBy = { required: t("xByLaw"), standard: "ISO/IEC 27001", recommended: t("xByRec"), optional: t("xByNone") };
     const why = { required: t("xWhyLaw"), standard: t("xWhyStandard"), recommended: t("xWhyRec"), optional: t("xWhyOwnDecision") };
-    const drivers = (ds) => ds.map((m) => { const p = D.provById[m.provision_id]; return `${sourceRef(D.sourceById[p.source_id])}, ${L(p, "ref")} [${GLYPH[m.relationship]} ${covLabel(m.coverage)}${reviewMark(m)}]`; }).join("\n");
+    const drivers = (ds) => ds.map((m) => { const p = D.provById[m.provision_id]; return `${sourceRef(D.sourceById[p.source_id])}, ${L(p, "ref")} [${GLYPH[m.relationship]} ${covLabel(m.coverage)}${reviewMark(m)}${confText(D.sourceById[p.source_id]) ? `; ${confText(D.sourceById[p.source_id])}` : ""}]`; }).join("\n");
     const params = (ds) => ds.filter((m) => L(m, "parameter")).map((m) => `${L(m, "parameter")} (${sourceRef(D.sourceById[D.provById[m.provision_id].source_id])}, ${L(D.provById[m.provision_id], "ref")})`).join("\n");
     // As on the site under each driver: whom the provision is limited to, the decisions it rests on (proposed ones
     // marked) and the author's caveat, one line per driver that has any; then each act's condition for the whole act, once per act
@@ -1961,7 +1969,7 @@
       const x = D.sourceById[id];
       const am = amendedBy(id);
       const desc = L(x, "description");
-      return `<span class="aa-node${hasReq(id) ? "" : " aa-pale"}"><a href="#/sources?act=${esc(id)}">${esc(sourceRef(x))}</a> ${chainWeight(x)}
+      return `<span class="aa-node${hasReq(id) ? "" : " aa-pale"}"><a href="#/sources?act=${esc(id)}">${esc(sourceRef(x))}</a> ${chainWeight(x)}${confBadge(x)}
         ${desc ? `<span class="aa-desc"${isFallback(x, "description") ? ' lang="uk"' : ""}>${esc(desc)}</span>` : ""}
         ${L(x, "act_condition") ? `<details class="aa-cond"><summary>${esc(t("actCondition"))}</summary><span${isFallback(x, "act_condition") ? ' lang="uk"' : ""}>${esc(L(x, "act_condition"))}</span></details>` : ""}
         ${am.length ? `<span class="act-amended">${esc(t("relIn_amends"))} ${esc(am.map((a) => shortRef(a, true)).join("; "))}</span>` : ""}</span>`;
@@ -2415,7 +2423,7 @@
     ].join("");
     return `<div class="prov">
       <div class="prov-line"><span class="prov-fit">${glyph(m.relationship)} ${esc(covLabel(m.coverage))}</span>
-        <span class="prov-ref">${esc(L(p, "ref"))}${statusBadge(m)}${p.provision_type === "recommendation" ? ` <span class="badge">${esc(t("bRecommended"))}</span>` : ""}${groundsBadge(groundsOf(m))}</span>
+        <span class="prov-ref">${esc(L(p, "ref"))}${statusBadge(m)}${p.provision_type === "recommendation" ? ` <span class="badge">${esc(t("bRecommended"))}</span>` : ""}${groundsBadge(groundsOf(m))}${confBadge(src)}</span>
         <span class="prov-links"><a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(m, ctlId)}</span></div>
       ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
       ${addrLine(p)}
@@ -5125,7 +5133,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const st = { ...engineState(), rec: true };
     const vis = exp ? provs.filter((p) => E.provisionVisible(p, exp, st)) : provs;
     const applies = !!vis.length && (!exp || !it.applies_to || !!termHit(it.applies_to));
-    const binds = vis.some((p) => p.provision_type === "substantive" && (D.sourceById[p.source_id] || {}).binding === "mandatory");
+    const binds = vis.some((p) => p.provision_type === "substantive" && (D.sourceById[p.source_id] || {}).binding === "mandatory" && confOf(D.sourceById[p.source_id]) !== "potential");
     return { provs, vis, other: provs.filter((p) => !vis.includes(p)), applies, status: binds ? "required" : "recommended" };
   }
   // the legal values of an element that fit the reader (all of them without a profile)

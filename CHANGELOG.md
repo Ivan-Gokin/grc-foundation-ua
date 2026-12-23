@@ -2,9 +2,10 @@
 
 ## Data (unreleased)
 
-- **Owner decisions of 2026-12-23 and rebuilt legal chains** (AUTH-58 to AUTH-62 in `data/decisions.csv`):
-  - **ND TZI documents bind only where a chain of regulations proves it**, and are not shown to banks. Proven: the control catalogue of ND TZI 3.6-006-24, through Orders 409, 419 and 843. Proven only for a valid KSZI: ND TZI 3.7-003-2023 and the documents it names (new code `kszi`). The other 2021-2024 documents and 1.6-005-2013 are now recommended. How the rule applies to each document is `ND-FORCE-1`, proposed.
-  - **Orders 409 and 419 reach a supplier only if it serves state systems or CII** at risk level II-IV (new code `state-suppliers`; CMU 373 item 21, Order 836).
+- **Owner decisions of 2026-12-23 and rebuilt legal chains** (AUTH-58 to AUTH-64 in `data/decisions.csv`):
+  - **ND TZI documents, broad reading with a confidence mark** (AUTH-58, AUTH-63; new column `confidence` in `data/applicability.csv`). Named directly by a binding act: no reservation (the control catalogue of ND TZI 3.6-006-24 through Orders 409, 419 and 843; for a valid KSZI, ND TZI 3.7-003-2023 and the documents it names, new code `kszi`). Mentioned only in general: binding with «низька впевненість». No reference for that reader: «можливо застосовний», shown with the recommended acts and locking nothing. The site, the static pages and the downloaded files show the mark. Banks see none of them (AUTH-59).
+  - **Suppliers by the risk level of Order 836** (AUTH-61, AUTH-64; codes `state-suppliers-1` to `-4`): level I, the basic measures; II, Order 409; III, Order 419; IV, a profile on request. Other IT suppliers, vendors and cloud providers no longer see Order 836.
+  - **SSSCIP Order 871 of 19.11.2026** (edge network device) added with its text: 16 provisions. It reaches customers of Internet access under CMU 205 and those who administer their facilities.
   - **The Defence Forces are presumed to hold information for official use**; the questionnaire ticks the answer in advance and says why. Presumptions no longer depend on the order of `data/sectors.csv`.
   - New question 7 in the questionnaire; new key chains `supplier-baseline` and `kszi-legacy`; Ministry of Defence Order 630/2024 in the register; approving orders of ND TZI 3.6-004-21, 3.6-006-24 and 3.7-003-2023.
 

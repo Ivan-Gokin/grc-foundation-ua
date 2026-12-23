@@ -1,13 +1,13 @@
 v0  provisions 2514 substantive 2229 mapping rows 9803 with parameter 8767 «—» rows 915
-now provisions 2529 substantive 2244 mapping rows 9932 with parameter 8905 «—» rows 932
+now provisions 2545 substantive 2259 mapping rows 9975 with parameter 8948 «—» rows 938
 workbook,prov_added,prov_deleted,prov_changed,type_changed,scope_changed,link_added,ctl_added,nocp_added,link_deleted,link_changed,rel_changed,param_set
 cloud.xlsx,0,0,11,0,11,1,1,0,1,4,0,1
 cmu-373-736.xlsx,0,0,0,0,0,7,5,2,6,21,0,7
 critical-infrastructure.xlsx,0,0,1,0,0,5,5,0,5,16,0,5
 incident-response.xlsx,2,0,11,0,11,12,11,1,3,9,0,12
-isms-baseline.xlsx,1,0,43,0,40,14,11,3,10,37,0,14
+isms-baseline.xlsx,1,0,54,0,51,14,11,3,10,39,0,14
 law-80-94-vr.xlsx,2,0,7,0,0,14,10,4,12,53,0,18
 nbu.xlsx,7,0,11,0,0,59,56,3,10,175,0,59
 personal-data.xlsx,0,0,0,0,0,0,0,0,1,1,0,0
 ssscip-75-2026.xlsx,0,0,0,0,0,0,0,0,2,7,0,0
-system-protection.xlsx,3,0,28,4,4,82,76,6,15,117,0,83
+system-protection.xlsx,19,0,26,0,4,125,113,12,15,117,0,126

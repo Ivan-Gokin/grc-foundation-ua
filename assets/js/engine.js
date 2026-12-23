@@ -91,6 +91,13 @@
       if (!exp) return true;
       return (D.applBySource[src.id] || []).some((a) => rowApplies(a, exp));
     }
+    // How sure it is that an act reaches the reader (data/applicability.csv, «confidence»): "" when a row without a mark
+    // applies; "low" when binding acts refer to the document only in general terms or its force is not confirmed
+    // (AUTH-63); "potential" when no binding act refers to it for this reader at all
+    function sourceConfidence(src, exp) {
+      const got = exp ? (D.applBySource[src.id] || []).filter((a) => rowApplies(a, exp)).map((a) => a.confidence || "") : [];
+      return !got.length || got.includes("") ? "" : got.includes("low") ? "low" : "potential";
+    }
     // The link to the EU market (sector group «eu»): an EU act reaches a Ukrainian reader only through it, so its
     // applicability rows name an EU-market code (data/sectors.csv) as the sector or in «requires».
     const isEu = (id) => !!D.sectorById[id] && D.sectorById[id].group === "eu";
@@ -131,6 +138,8 @@
           && !(exp && (D.provsBySource[src.id] || []).some((p) => D.drivingProv.has(p.id) && provisionVisible(p, exp, st)))) return false;
       }
       if (!st.rec && src.binding !== "mandatory") return false;
+      // a potentially applicable act goes with the recommended ones: it locks nothing
+      if (!st.rec && sourceConfidence(src, exp) === "potential") return false;
       if (forSources && st.scope === "reference") return sourceApplies(src, exp) || sourceAppliesLoose(src, exp);
       return sourceApplies(src, exp);
     }
@@ -148,7 +157,7 @@
         if (!parts.every((x) => (x.startsWith("!") ? !exp.has(x.slice(1)) : down.has(x)))) return false;
         const pos = parts.filter((x) => !x.startsWith("!"));
         const cover = rows.filter((a) => !pos.length || pos.some((x) => ancestorsOf(x).has(a.sector_id)));
-        return !cover.length || cover.some((a) => rowApplies(a, exp, pos));
+        return !cover.length || cover.some((a) => rowApplies(a, exp, pos) && (st.rec || a.confidence !== "potential"));
       });
     }
     const isDraft = (m) => m.review_status === "draft" || m.review_status === "ai_draft";
@@ -164,7 +173,7 @@
       });
       return out;
     }
-    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, isEu, euDirect, sourceAppliesLoose, ancestorsOf, sourceVisible, provisionVisible, driversFor, isDraft };
+    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, sourceConfidence, isEu, euDirect, sourceAppliesLoose, ancestorsOf, sourceVisible, provisionVisible, driversFor, isDraft };
   }
 
   const api = { indexCore, create, listOf, PRESUMED, IN_EFFECT };
