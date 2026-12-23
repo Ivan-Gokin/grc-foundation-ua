@@ -1,9 +1,9 @@
 question,multi,sort,option,sectors,exclusive,default,label_uk,label_en
 q1,yes,0,public,public-sector;state-bodies,,,"Орган державної влади, інший державний орган, орган місцевого самоврядування","Public authority, other state body, local self-government body"
-q1,yes,1,publicEnt,public-sector,,,"Державне чи комунальне підприємство, установа, організація","State-owned or municipal enterprise, institution or organisation"
+q1,yes,1,publicEnt,public-sector,,,"Державне чи комунальне підприємство, установа, організація (крім банків)","State-owned or municipal enterprise, institution or organisation (except banks)"
 q1,yes,2,defence,defence,,,Сили оборони,Defence Forces
 q1,yes,3,defind,defence-industry,,,Оборонна промисловість,Defence industry
-q1,yes,4,bank,banks,,,Банк,Bank
+q1,yes,4,bank,banks,,,"Банк, зокрема державний","Bank, including state-owned"
 q1,yes,5,payment,payment-providers,,,"Платіжна установа, установа електронних грошей або оператор поштового зв'язку з правом на платіжні послуги","Payment institution, e-money institution or postal operator entitled to provide payment services"
 q1,yes,6,insurer,insurers,,,Страховик,Insurer
 q1,yes,7,nonbank,nonbank-fi,,,"Кредитна спілка, фінансова компанія або ломбард","Credit union, finance company or pawnshop"

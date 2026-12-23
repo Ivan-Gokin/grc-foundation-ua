@@ -126,7 +126,7 @@ window.GRC_I18N.en = {
   conf_low: "low confidence",
   conf_potential: "potentially applicable",
   conf_low_hint: "Binding acts mention such documents only in general terms, or the document's force is not officially confirmed. Check whether it concerns you.",
-  conf_potential_hint: "No binding act refers to this document for your organisation, but it may concern you. It locks no controls.",
+  conf_potential_hint: "No binding act refers to this document for your organisation. It is worth considering, but there is too little ground to demand compliance, so it locks no controls.",
   q5Hint: "Some EU acts also bind organisations outside the EU: the GDPR if you offer goods or services to people in the EU, the CRA if your products are sold there, NIS2 if you provide cloud or managed services to customers there, the AI Act if the output of your AI systems is used there. Such acts become mandatory in your profile; other EU acts stay for orientation.",
   stage_before: "Before you start",
   stage_after: "After the Statement of Applicability",

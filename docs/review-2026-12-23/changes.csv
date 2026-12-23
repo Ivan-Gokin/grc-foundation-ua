@@ -54,12 +54,16 @@ system-protection.xlsx,ua-law-1907-ix:a46-p2,,provision changed: ref_uk,"ref_uk:
 nbu.xlsx,ua-law-1953-ix:a11-p2,,provision added,"ст. 11 ч. 1, 2, 7 (зі ст. 10 ч. 1, 2)"
 nbu.xlsx,ua-law-1953-ix:a11-p3,,provision added,ст. 11 ч. 3
 law-80-94-vr.xlsx,ua-law-2155-viii:a13-p5,,provision changed: ref_uk,"ref_uk: ст. 13 ч. 5 абз. 4, 5, 7, 8 → ст. 13 ч. 5 абз. 4, 5, 7, 8; ст. 24 ч. 2"
+law-80-94-vr.xlsx,ua-law-2155-viii:a14,,provision changed: applies_to,applies_to: public-sector;state-ir → public-sector+!banks;state-ir+!banks
+law-80-94-vr.xlsx,ua-law-2155-viii:a15-3,,provision changed: applies_to,applies_to: public-sector;state-ir → public-sector+!banks;state-ir+!banks
+law-80-94-vr.xlsx,ua-law-2155-viii:a17,,provision changed: applies_to,applies_to: public-sector → public-sector+!banks
 isms-baseline.xlsx,ua-law-2163-viii:a6-p2,,provision changed: applies_to,applies_to: ki;kii → ki+!finance;kii+!finance
 isms-baseline.xlsx,ua-law-2163-viii:a8-p7,,provision changed: applies_to,applies_to: state-ir;public-sector;kii → state-ir;public-sector;kii;state-secrets
 isms-baseline.xlsx,ua-law-2163-viii:a9-1-p7-3,,provision changed: applies_to,applies_to: ncs-bodies;state-bodies;security-services → csirt-sectoral-regional;ncs-bodies
 isms-baseline.xlsx,ua-law-2163-viii:a9-p3-2-8,,provision changed: applies_to,applies_to: state-bodies;ncs-bodies;defence;security-services → csirt-sectoral-regional;ncs-bodies
 isms-baseline.xlsx,ua-law-2163-viii:a9-p3-4-2,,provision changed: applies_to,applies_to: ncs-bodies;state-bodies;security-services;ki → ki;ncs-bodies;response-subject
 isms-baseline.xlsx,ua-law-2163-viii:a9-p3-5-2,,provision changed: applies_to,applies_to: ki;ncs-bodies;state-bodies;defence;security-services → csirt-sectoral-regional;ki+public-sector;ncs-bodies
+personal-data.xlsx,ua-law-2297-vi:a7-p2-6,,provision changed: applies_to,applies_to: health;public-sector → health;public-sector+!banks
 isms-baseline.xlsx,ua-law-2657-xii:a11-p2,,provision changed: applies_to,applies_to: personal-data → ∅
 isms-baseline.xlsx,ua-law-2657-xii:a11-p2-2,,provision changed: applies_to,applies_to: personal-data → ∅
 isms-baseline.xlsx,ua-law-2657-xii:a19-1,,provision changed: applies_to,applies_to: ki;ict-suppliers → ki;kii;ict-suppliers
@@ -333,6 +337,10 @@ nbu.xlsx,ua-law-1591-ix:a81-6,csf-2.0 ID.IM-01,mapping added,intersects_with/par
 nbu.xlsx,ua-law-1591-ix:a81-6,iso27001-2022 10.2,mapping added,intersects_with/partial
 critical-infrastructure.xlsx,ua-law-1882-ix:a10-p4,csf-2.0 —,mapping changed: notes_uk,
 critical-infrastructure.xlsx,ua-law-1882-ix:a10-p4,iso27001-2022 —,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a12-p7,csf-2.0 PR.DS-01,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a12-p7,csf-2.0 PR.DS-02,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a12-p7,iso27001-2022 A.5.12,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a12-p7,iso27001-2022 A.5.14,mapping changed: notes_uk,
 system-protection.xlsx,ua-law-1907-ix:a17,csf-2.0 GV.SC-05,mapping changed: notes_uk,
 system-protection.xlsx,ua-law-1907-ix:a17,csf-2.0 GV.SC-06,mapping changed: notes_uk,
 system-protection.xlsx,ua-law-1907-ix:a17,iso27001-2022 A.5.19,mapping changed: notes_uk,

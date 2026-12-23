@@ -75,8 +75,11 @@ personas:
     sectors: ["insurers", "personal-data"]
     answers: {"q1": ["insurer"], "q2": ["pd"], "q3": "no"}
   - id: state-bank
-    about: A state-owned bank (banks regulated by the NBU, and a public-sector body)
+    about: A state-owned bank that ticked both the bank and the public-sector code; it must see what any other bank sees (AUTH-65)
     sectors: ["public-sector", "banks", "personal-data"]
+  - id: state-bank-secrets
+    about: A state-owned bank that also processes state secrets; it keeps the state-secrets branches (AUTH-37)
+    sectors: ["public-sector", "banks", "personal-data", "state-secrets"]
   - id: bank-ci
     about: A bank that is an operator of critical infrastructure with category 1-2 critical information infrastructure
     sectors: ["banks", "personal-data", "cii-1-2"]

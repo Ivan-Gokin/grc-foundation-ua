@@ -76,7 +76,7 @@
  "urn:grc-foundation-ua:risk:library:eu-dir-2022-2555": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "04c3bf48c9065d82417d5ae8d19c31cbfcf48ca3a404628b481fdbd0b94bee87",
+  "fingerprint": "38516218afb0c57848934aebdaa69b2c9d7b10c4c7d4683bc938ef88c74b5303",
   "items": {
    "a20": "ca0fe3879e ст. 20",
    "a21-2a": "f568720757 ст. 21 ч. 2 п. a)",
@@ -93,9 +93,9 @@
    "a23": "b3cee4600d ст. 23 ч. 1, 3–4, 7",
    "a23-2": "882100a16c ст. 23 ч. 2"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:eu-dir-2022-2557": {
   "data": "data-2026.12.03",
@@ -4557,13 +4557,13 @@
  "urn:grc-foundation-ua:risk:library:ua-cmu-1062-2018": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "3d4e603a2156cbee1c31a241157e2badd1c0cecc9d2e52c200c0a489fe4c2799",
+  "fingerprint": "543444654129948fb832a10e0a9ac40461a1c0f8f3849a0471ff6d7699b619ca",
   "items": {
    "p4": "3d9632fb4f п. 4–9 Основних засад (визначення — п. 2 абз. 2)"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (п. 4–9 Основних засад (визначення — п. 2 абз. 2)).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (п. 4–9 Основних засад (визначення — п. 2 абз. 2)).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1109-2020": {
   "data": "data-2026.12.10",
@@ -4579,19 +4579,19 @@
  "urn:grc-foundation-ua:risk:library:ua-cmu-119-2024": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "6c898e7bcefe5fce13a8c5193ab5190785bafc64351ecfdbcc8a117c12d4b344",
+  "fingerprint": "46750af2e95933d59166074812594930513ac27eddeb3817a3287b5430dfaf1f",
   "items": {
    "p8": "cc21143d55 п. 8 Положення про формування та виконання Національної…",
    "p9": "161d2ef960 п. 7, 9 Положення про формування та виконання Національної…"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 added (п. 8 Положення про формування та виконання Національної програми інформатизації; пп. 11, 12…).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: додано 1 (п. 8 Положення про формування та виконання Національної програми інформатизації; пп. 11, 12…).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1281-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "206551f2ec936f82db360d4c1ea900944c213052a6bc67da78a5b6780f245f6d",
+  "fingerprint": "d1047c8b3455696088155081cd603f493afe20ea1d4568eb33b96b3443e54a87",
   "items": {
    "p1": "37747a941f п. 1 Порядку проведення інструктажів та систематичних…",
    "p10": "81802342c6 п. 10 Порядку проведення інструктажів та систематичних…",
@@ -4604,9 +4604,9 @@
    "p8": "80134e72b5 п. 8 Порядку проведення інструктажів та систематичних…",
    "p9": "ae49c29012 п. 9 Порядку проведення інструктажів та систематичних…"
   },
-  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121003
+  "note_en": "Changes in version 2026121004 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121004
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1298-2023": {
   "data": "data-2026.12.03",
@@ -4624,21 +4624,21 @@
   "version": 2026120303
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1335-2025": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "78bc5c37ae5ac36327c93f1510e3f3e572908115fb47f9aeafe206a7079fd6b3",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "e37424e951797585532ab7eb0ed390e4e65231822a4786ca3bb651c29c98f1a4",
   "items": {
    "p1": "21e7cfcc5d п. 1 Порядку формування та ведення відкритого переліку…",
    "p2": "430d14e808 п. 2 Порядку формування та ведення відкритого переліку…"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1471-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "0f982c003a246ac83c9f18309c3997f42ea400f029232fcda3655eeab17b5020",
+  "fingerprint": "1883c0820a247e37df6446c24012d5ef899bed285ba85694800a620df475af6a",
   "items": {
    "p1": "f15f614cc9 п. 1 Порядку взаємодії суб'єктів національної системи…",
    "p10": "47f65aa4ba п. 10 Порядку взаємодії суб'єктів національної системи…",
@@ -4652,14 +4652,14 @@
    "p8": "7b2b548ed6 п. 8 Порядку взаємодії суб'єктів національної системи…",
    "p9": "713c204518 п. 9 Порядку взаємодії суб'єктів національної системи…"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1516-2025": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "2d4d3062b0b58b3645971811a1a1f3c3b872004e19fd92275ade016afdd0d338",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "154062afb14a7086439a93ee0b69485f69ba62f9d0dfbbf3c09cd61392fe3b4a",
   "items": {
    "p1": "95dae68763 п. 1 абз. перший Порядку призначення керівника з…",
    "p1-2": "1f380e9eb7 п. 1 абз. другий Порядку призначення керівника з…",
@@ -4671,14 +4671,14 @@
    "p6": "17bb67d8f2 п. 6 Порядку призначення керівника з кіберзахисту на посаду…",
    "p7": "9d8007f652 п. 7 Порядку призначення керівника з кіберзахисту на посаду…"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03), requirements: 1 changed (п. 5 Порядку призначення керівника з кіберзахисту на посаду в органі державної влади).",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), вимоги: змінено 1 (п. 5 Порядку призначення керівника з кіберзахисту на посаду в органі державної влади).",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1533-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "e52ea961eeabb06361bcb05218c531902de78b488e609cc2f2a825fb4124c69c",
+  "fingerprint": "ed3d7edfbd1f6b9c9a9eec930233e704a7e88a7fd52841589e6086971fcfa8fb",
   "items": {
    "kr-3": "375ab04812 п. 3 Критеріїв віднесення інформації про характер, технічні…",
    "kr-4-5": "48a7fb0fee пп. 4–5 Критеріїв віднесення інформації про характер…",
@@ -4715,14 +4715,14 @@
    "pi-4": "080717ec1c п. 4 Порядку публічного інформування або звітування про…",
    "pi-7": "e5e23b3835 п. 7 Порядку публічного інформування або звітування про…"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-154-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "83b5b196077c0bedc865858806068e9922931de0a8b04293440a818af17a7d6b",
+  "fingerprint": "f78eb0e53ed154edc2514432050de0ae7dd94813247547b57b3f83473e1f73cc",
   "items": {
    "p2-2": "fbe84acc07 п. 2 абз. 2 постанови",
    "pk-1-2": "a333e854cb пп. 1–2 Порядку формування та використання електронних…",
@@ -4774,27 +4774,27 @@
    "vn-7": "1a832509c0 п. 7 Вимог до надавачів хмарних послуг та/або послуг центру…",
    "vn-8-9": "ad0983fcd3 пп. 8–9 Вимог до надавачів хмарних послуг та/або послуг…"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1580-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "5931ce10f192b73ac1f58deba06481afd7a934017420b23118e2dfd3901a0caa",
+  "fingerprint": "4b6eb1f9d71de5923fbacb10829465a50493f9c27758dcfaff30d39703e925b7",
   "items": {
    "p4": "b41e9e70cb п. 3, 4 Порядку",
    "p5": "4f215a219d п. 3 абз. другий, п. 5, 7, 8 Порядку",
    "p5-6-rs": "8600e1b907 п. 3 абз. другий, п. 5, 6 Порядку"
   },
-  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121002
+  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121003
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1668-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "d6165ef1934590233d26959f2558a2d4dbc4c3d4557352d0c4e9f9131f42c39a",
+  "fingerprint": "cd9e1f32ae663e988333be786482be6fa7e4d5669a051297ffeb6e761a51a26d",
   "items": {
    "p1": "15bdcfdfeb п. 1 Порядку здійснення державного контролю за додержанням…",
    "p13": "331466ad09 п. 13 Порядку здійснення державного контролю за додержанням…",
@@ -4811,28 +4811,28 @@
    "p7-9": "ae0567ef3e п. 7 абз. дев'ятий – одинадцятий Порядку здійснення…",
    "p9": "d3e88726b9 п. 9 Порядку здійснення державного контролю за додержанням…"
   },
-  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 1 changed (п. 23 абз. третій, четвертий; п. 17 підп. 3–5 Порядку здійснення державного контролю за…).",
-  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 1 (п. 23 абз. третій, четвертий; п. 17 підп. 3–5 Порядку здійснення державного контролю за…).",
-  "version": 2026121002
+  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121003
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1772-2002": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "7c054f739c64fca50649d51b93faf108681bb0fb3140bdab7a047999ca343052",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "5654164b80e84600948a5bcc8dbea4dbfc5cd0bc13a36fa574391538c739be52",
   "items": {
    "p3-av": "d104daaa86 п. 3 абз. восьмий",
    "p3-inc": "f4e4773673 п. 3 абз. четвертий, п'ятий",
    "p3-list": "0632105e06 п. 3 абз. другий, п. 3 абз. шостий",
    "p6": "1429ccabac п. 6"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03), requirements: 4 changed (п. 3 абз. другий, п. 3 абз. шостий; п. 3 абз. четвертий, п'ятий; п. 3 абз. восьмий; п. 6).",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), вимоги: змінено 4 (п. 3 абз. другий, п. 3 абз. шостий; п. 3 абз. четвертий, п'ятий; п. 3 абз. восьмий; п. 6).",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-1799-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "19574bf78712cf966882b321bffabc51bdf93f9369179bf757f434bb3543da20",
+  "fingerprint": "6b2c56f2344588a25663a1aee5e2b00cb07c78fcf28cde8c371a41fd3d9422ae",
   "items": {
    "p1": "6a56cc1aef п. 1 Порядку оцінювання стану кіберзахисту",
    "p10": "e09237b840 п. 10 Порядку оцінювання стану кіберзахисту",
@@ -4860,14 +4860,14 @@
    "p8": "08976ab94c п. 8 Порядку оцінювання стану кіберзахисту",
    "p9": "80029ac523 п. 9 Порядку оцінювання стану кіберзахисту"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-205-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "19e9df9fa852bfa314a483708017117c6d09f84a0b3fc2e141fa8a55d460a131",
+  "fingerprint": "e5e67d72c02fe68021cec36edeef7db9ecbfead0fe3d0833f7f062c7519ee2c1",
   "items": {
    "p11": "9b33879c1c п. 11, 21 абз. 3–7, 22, 32 Обов'язкових вимог",
    "p17-1": "7b9c1da94d п. 16 абз. 2, 17, 17-1, 18 абз. 1, 4–6, 9 Обов'язкових…",
@@ -4881,14 +4881,14 @@
    "p42": "863a9961da п. 35, 39, 40, 42",
    "p9": "17d4daff66 п. 3 пп. 7, п. 8, 9, 12 Обов'язкових вимог; додаток 1"
   },
-  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 1 changed (п. 3 пп. 7, п. 8, 9, 12 Обов'язкових вимог; додаток 1).",
-  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 1 (п. 3 пп. 7, п. 8, 9, 12 Обов'язкових вимог; додаток 1).",
-  "version": 2026121002
+  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121003
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-263-2022": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "12dade0251431a13b4091a0ba115317a0014a9ad2710c381f45b219bb2cf1388",
+  "fingerprint": "1f58695a825a22b461b14f19e470701da594b6c9f20409eeac68de231d7d30d2",
   "items": {
    "p1": "5385328f04 п. 1 абз. перший, п. 6",
    "p1-1": "af51dc3976 пп. 1 п. 1, п. 3",
@@ -4899,27 +4899,27 @@
    "p4": "0649977e88 п. 4",
    "p5": "4edf086757 п. 5"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10), requirements: 1 changed (абз. другий п. 1-1).",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), вимоги: змінено 1 (абз. другий п. 1-1).",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-311-2023": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "8313a95550e062c6702dc31d473d938fc7f0d97e159fb16e3cd7caa45ba493cd",
+  "fingerprint": "31a3ae502f8c4e45ea2abf2c2c41f85e20a68cbe12559275a9aac60f15df204c",
   "items": {
    "r13": "00934dab83 п. 13 Порядку передачі, збереження і доступу до резервних…",
    "r14": "b4008a7c54 п. 14, 23 Порядку передачі, збереження і доступу до…",
    "r6": "76b952097c п. 6, п. 18 підп. 2 Порядку функціонування Національного…"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-373-2006": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "b9adc19eff3575494c1037a9637695c33b32b945e69c75fef182f81511dafa5b",
+  "fingerprint": "587884d78d1dceb93ebc1738e33d0815f4e384f2b7eae0d97d6ff64987087052",
   "items": {
    "p1-3": "57f8f62f1b пп. 1-3",
    "p10": "b8e3e75ac4 п. 10",
@@ -4953,9 +4953,9 @@
    "p7": "2631846dd4 п. 7",
    "p8": "457894f3e3 п. 8"
   },
-  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 1 changed (п. 18).",
-  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 1 (п. 18).",
-  "version": 2026121002
+  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121003
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-415-2023": {
   "data": "data-2026.12.10",
@@ -4971,15 +4971,15 @@
  "urn:grc-foundation-ua:risk:library:ua-cmu-497-2023": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "c544b44953e8e35f44e9b817d89252c462102c7f7eb0ff22c5fe6eb42ae64bc7",
+  "fingerprint": "165468dbe6a0cc1cbea192d5f123205bda7194c1b1db0b605596d9e148772b50",
   "items": {
    "p13": "f0a6d3651f п. 12, 13 абз. третій, 14 абз. другий",
    "p15": "5b81ff8310 п. 15; п. 13 абз. другий",
    "p3": "928fcb6ed2 п. 3–6, 9–11"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (п. 12, 13 абз. третій, 14 абз. другий).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (п. 12, 13 абз. третій, 14 абз. другий).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-518-2019": {
   "data": "data-2026.12.03",
@@ -5004,9 +5004,9 @@
   "version": 2026120301
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-55-2018": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "d718325cffecd1329e862da9cc3bca75982823da9eb51fb0d10713e240350e17",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "1c8f44632b6ff34784be64a31c93357b12b3eac85a68fdb147e848f2ef9fe6de",
   "items": {
    "p11": "3f3019a287 п. 11, 13, 197–199 Типової інструкції",
    "p14": "0bea6b3d04 п. 10, 14, 56, 57 Типової інструкції",
@@ -5017,25 +5017,25 @@
    "p60": "50ef1f3fcc пп. 2, 12, 22, 60, 61, 67 Типової інструкції",
    "pp222": "554dd50c19 пп. 222–227 Типової інструкції з діловодства"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03), requirements: 8 changed (п. 11, 13, 197–199 Типової інструкції; пп. 2, 12, 22, 60, 61, 67 Типової інструкції; п. 29, 32, 33 Типової інструкції (визначення — п. 6 пп. 33); п. 21, 52–54 Типової інструкції; п. 203, 214, 217 Типової інструкції; п. 10, 14, 56, 57 Типової інструкції; п. 203–206 Типової інструкції; пп. 222–227 Типової інструкції з діловодства).",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), вимоги: змінено 8 (п. 11, 13, 197–199 Типової інструкції; пп. 2, 12, 22, 60, 61, 67 Типової інструкції; п. 29, 32, 33 Типової інструкції (визначення — п. 6 пп. 33); п. 21, 52–54 Типової інструкції; п. 203, 214, 217 Типової інструкції; п. 10, 14, 56, 57 Типової інструкції; п. 203–206 Типової інструкції; пп. 222–227 Типової інструкції з діловодства).",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-688-2005": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "877c677512ad6b334a64338c254b7ec7e1b941a2c57a5c3c7b75215d367a924e",
+  "fingerprint": "f5e3312959806fb256352fac55e868fa966b2f2fe42d49c29fe3d9523215a044",
   "items": {
    "p10-12": "1c9628d63e п. 10–12, 23 Положення (з п. 1)"
   },
-  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 1 changed (п. 10–12, 23 Положення (з п. 1)).",
-  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 1 (п. 10–12, 23 Положення (з п. 1)).",
-  "version": 2026121002
+  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121003
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-712-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "6d53a8fcfe7b9007ba1606e396893b162cfd1948546d688b0eadd5b1d2c35c04",
+  "fingerprint": "a6895a17446eedb27f0034d38a4ebe08028aa98ae8f126c58583020282c9cf4d",
   "items": {
    "p2-2": "d097b34afa п. 2 абз. другий постанови",
    "p2-3": "c0a1be6e8b п. 2 абз. третій постанови",
@@ -5062,14 +5062,14 @@
    "pp-5-4": "057672562c п. 5 абз. четвертий Порядку розроблення та затвердження…",
    "pp-5-5": "086fdaf132 п. 5 абз. п'ятий Порядку розроблення та затвердження…"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-736-2016": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "21a148206367a0a039fafbdec7715727ff576a8da987632fe7bbc6f5ebb8aaff",
+  "fingerprint": "a642022f5c5be79328e8d12683907d7ada076f83e341e8a199645b3f9447ebd9",
   "items": {
    "p100": "72ee859d0e пп. 100–107",
    "p108-109": "0d4a84e33b пп. 108–109",
@@ -5094,9 +5094,9 @@
    "p93-94": "39f979c3c1 пп. 93–94",
    "res-p4": "5c4c1a06f7 п. 4 постанови"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-75-2025": {
   "data": "data-2026.12.10",
@@ -5143,16 +5143,16 @@
  "urn:grc-foundation-ua:risk:library:ua-cmu-798-2023": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "4cf18e895a86c8473972e91155cd1fa0d0d24776a662a995ed0204473e330f63",
+  "fingerprint": "6682d16f128e8ca5271bbc062e5dc6e5dd0628ef0b2e894987bfef7747d51797",
   "items": {
    "p14": "f4544b04d8 п. 14 Порядку",
    "p4": "7787db82af п. 4–6, 11, 12 Порядку",
    "p8": "1b837fff98 п. 8 Порядку",
    "p9": "170d9e675f п. 9, 10 Порядку"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-cmu-818-2023": {
   "data": "data-2026.12.10",
@@ -5184,15 +5184,15 @@
  "urn:grc-foundation-ua:risk:library:ua-egov-60-2018": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "dbc7c4cbd944a55cb0d72e510ba414de8d6b1207fd37f8492da02fddbf5c23e5",
+  "fingerprint": "f1f246aecf6fb126884ef93c9a0d65de35fca456b367e3442f80bed665389a19",
   "items": {
    "r2": "b773757182 розд. II пп. 1–5 Вимог",
    "r3": "1a0b2802b6 розд. III Вимог",
    "r4": "0fc12b3674 розд. IV Вимог"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-law-1089-ix": {
   "data": "data-2026.12.10",
@@ -5320,7 +5320,7 @@
  "urn:grc-foundation-ua:risk:library:ua-law-1907-ix": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "448dd724b870fca4fc11f94dd33bda3abdce358b9974a7a29e5ef192edb64d60",
+  "fingerprint": "a89fe06eb14f5ea5ff3b1023c777cae449912d5558499ecd6524ecd335624790",
   "items": {
    "a1-p3": "4f99e9336c ст. 1 ч. 3; ст. 3 ч. 3 п. 13; ст. 34 ч. 6",
    "a13-p10": "112dad99a8 ст. 13 ч. 1 п. 10; ст. 14 ч. 1 п. 6; ст. 36 ч. 1 абз. 3 п.…",
@@ -5351,9 +5351,9 @@
    "d2": "7c273e57a8 ст. 2 ч. 1 пп. 1, 3, 8, 12, 14, 15, 20–22",
    "r12-p2-4": "6a8920f0c1 розд. XII п. 2 пп. 4 (обидва підпункти з цим номером)"
   },
-  "note_en": "Changes in version 2026121003 (data data-2026.12.10), requirements: 2 changed (ст. 36 ч. 1 абз. 2, ч. 2; ст. 17 ч. 2; ст. 36 ч. 1 абз. 3 пп. 2–5, 9–11; ст. 36 ч. 4; ст. 38 ч. 1 абз. 2; ст. 7 ч. 1; ст. 37 ч. 1…).",
-  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10), вимоги: змінено 2 (ст. 36 ч. 1 абз. 2, ч. 2; ст. 17 ч. 2; ст. 36 ч. 1 абз. 3 пп. 2–5, 9–11; ст. 36 ч. 4; ст. 38 ч. 1 абз. 2; ст. 7 ч. 1; ст. 37 ч. 1…).",
-  "version": 2026121003
+  "note_en": "Changes in version 2026121004 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121004
  },
  "urn:grc-foundation-ua:risk:library:ua-law-1953-ix": {
   "data": "data-2026.12.10",
@@ -5370,7 +5370,7 @@
  "urn:grc-foundation-ua:risk:library:ua-law-2075-ix": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "a30b2243fd02242bd51455d861ae1f21baeb83e0d8a5d136d3d557ed20f5ea6b",
+  "fingerprint": "91acab8d33d05165de40037ff4a457773aa7f4e23cc24a1a9cfb45b085e5039e",
   "items": {
    "a1-2": "a50b5f2124 ст. 1, ст. 2",
    "a10-p2": "0fe37f8a96 ст. 10 ч. 2",
@@ -5396,9 +5396,9 @@
    "a8-p1-9": "bad4307212 ст. 8 ч. 1 абз. дев'ятий",
    "a8-p2-4": "c61a0041c5 ст. 8 ч. 2–4; ст. 9 ч. 5"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-law-2121-iii": {
   "data": "data-2026.12.10",
@@ -5423,17 +5423,17 @@
  "urn:grc-foundation-ua:risk:library:ua-law-2155-viii": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "07cf4113e3966b117f0c10784c41d2257c2f82cc09869932d0184a1211198e2b",
+  "fingerprint": "84b0849abc771b07ddd514fb57c8593967071241fe99ae9bae784c68fdcc55f4",
   "items": {
    "a11-1": "0e6ceb1a8e ст. 11-1 ч. 2",
    "a11-2": "0c43fcc084 ст. 11-2 ч. 3",
    "a12": "2e2569cdc3 ст. 12 ч. 2",
    "a13": "f4c2d0beeb ст. 13 ч. 4; ст. 25 ч. 1, 5, 6, 10, 14",
    "a13-p5": "0f8ad09568 ст. 13 ч. 5 абз. 4, 5, 7, 8; ст. 24 ч. 2",
-   "a14": "3318933945 ст. 14 ч. 3, 4",
+   "a14": "a50aa7cac0 ст. 14 ч. 3, 4",
    "a15-2": "fd22402582 ст. 15-2 ч. 5",
-   "a15-3": "80224bc8ae ст. 15-3 ч. 6",
-   "a17": "f86c32433b ст. 17 ч. 2; ч. 8 абз. 2",
+   "a15-3": "cae18dc736 ст. 15-3 ч. 6",
+   "a17": "5f635292e3 ст. 17 ч. 2; ч. 8 абз. 2",
    "a19": "0bf7abe6b4 ст. 19 ч. 3",
    "a26": "79016ca8a1 ст. 26 ч. 4",
    "a30": "4d668d6503 ст. 30 ч. 7 абз. 1, 2",
@@ -5441,14 +5441,14 @@
    "a32": "300223d527 ст. 32 ч. 2, 6, 7, 9",
    "a34-4": "8692ee84ae ст. 34-4 ч. 1; ст. 34-6 ч. 7; ст. 34-8 ч. 5, 6"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (ст. 13 ч. 5 абз. 4, 5, 7, 8; ст. 24 ч. 2).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (ст. 13 ч. 5 абз. 4, 5, 7, 8; ст. 24 ч. 2).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 3 changed (ст. 14 ч. 3, 4; ст. 17 ч. 2; ч. 8 абз. 2; ст. 15-3 ч. 6).",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 3 (ст. 14 ч. 3, 4; ст. 17 ч. 2; ч. 8 абз. 2; ст. 15-3 ч. 6).",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-law-2163-viii": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "e17a4df885c4baa886f63594d69dcb7b4baa2b263fb6da67cedbd41d18330c04",
+  "fingerprint": "b4508e71866d60ec1be2a78184b870cd4ef6164bee7676284412596933dd8eac",
   "items": {
    "a1": "33465aa53d ст. 1",
    "a11": "454a8eb8a7 ст. 11",
@@ -5477,14 +5477,14 @@
    "a9-p3-4-5": "6d586eedbf ст. 9 ч. 3 п. 4 абз. п'ятий",
    "a9-p3-5-2": "169a519a65 ст. 9 ч. 3 п. 5 абз. другий"
   },
-  "note_en": "Changes in version 2026121006 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121006 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121006
+  "note_en": "Changes in version 2026121007 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121007 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121007
  },
  "urn:grc-foundation-ua:risk:library:ua-law-2297-vi": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "89d9499b41428a76212e37824b5ea2aede960a8224375cd571408ca0af9627c7",
+  "fingerprint": "be039aa9e26c8688eb93b4626293fa44038843451ec5a3537d9fb04ebb17b767",
   "items": {
    "a1": "5140360011 ст. 1",
    "a10-p2": "521257a63e ст. 10 ч. 2",
@@ -5530,14 +5530,14 @@
    "a6-p6": "915963cdf5 ст. 6 ч. 6",
    "a6-p8": "433c8485b3 ст. 6 ч. 8",
    "a7": "640f40a9d5 ст. 7 ч. 1–2",
-   "a7-p2-6": "e7e16e2d00 ст. 7 ч. 2 пп. 6, 6²",
+   "a7-p2-6": "a0a88b9f35 ст. 7 ч. 2 пп. 6, 6²",
    "a8": "ac8654c4e9 ст. 8 ч. 2",
    "a9-p1": "55d96e4ce0 ст. 9 ч. 1–2",
    "a9-p3": "7161a50860 ст. 9 ч. 3"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (ст. 7 ч. 2 пп. 6, 6²).",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (ст. 7 ч. 2 пп. 6, 6²).",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-law-2657-xii": {
   "data": "data-2026.12.10",
@@ -5561,7 +5561,7 @@
  "urn:grc-foundation-ua:risk:library:ua-law-2939-vi": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "e0fd85861265fb788a1ba3f74983cdeb903df1cbcb2501a86e566f2a42b3aed2",
+  "fingerprint": "c0451efc17ae2ecbd6b451fb4780cda755cea2a2545542287797f49a6a4a290c",
   "items": {
    "a10": "decc56864b ст. 10 ч. 2–4",
    "a10-1": "5c73070f6f ст. 10-1 ч. 3",
@@ -5571,9 +5571,9 @@
    "a7": "d93e3f8787 ст. 7 ч. 2",
    "a9": "6d88eb1903 ст. 9 ч. 1–3"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-law-3855-xii": {
   "data": "data-2026.12.03",
@@ -5597,7 +5597,7 @@
  "urn:grc-foundation-ua:risk:library:ua-law-80-94-vr": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "e4cf424eeb5f99062d2dfecc7951cabc13c452e126d8df5c387940caf6164af7",
+  "fingerprint": "94e07f8c685b463086f62be5115daee5132c8fa9bb0aa637c119f5d2f2165476",
   "items": {
    "a1": "d8fbec5576 ст. 1",
    "a10-p1": "579daa7818 ст. 10 ч. 1",
@@ -5640,9 +5640,9 @@
    "a9-p2": "7ee7222ef0 ст. 9 ч. 2",
    "a9-p3": "885870332a ст. 9 ч. 3"
   },
-  "note_en": "Changes in version 2026121006 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121006 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121006
+  "note_en": "Changes in version 2026121007 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121007 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121007
  },
  "urn:grc-foundation-ua:risk:library:ua-law-851-iv": {
   "data": "data-2026.12.10",
@@ -5672,16 +5672,16 @@
  "urn:grc-foundation-ua:risk:library:ua-moj-1000-2015": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "acc6a7f2bbc7ce5dfc3ddcbd4a6b6226d254be9b360a351196639451272b7873",
+  "fingerprint": "087a0a88f3e21b3d2511f750edc1514929061176b9b1ade4e63e5fa74ecde0cc",
   "items": {
    "r16": "dc384db5fd розд. XVI пп. 4–6",
    "r3-p2": "380d1d5fab розд. II гл. 8 п. 11; розд. III гл. 7 пп. 1, 2",
    "r4-3": "7b7f2baedb розд. I п. 14; розд. IV гл. 3 пп. 2, 3, 5–8; розд. V гл. 2…",
    "r8": "a547b33e1f розд. VIII гл. 1 пп. 8, 9, 11; гл. 2 пп. 2, 3; гл. 3 пп. 1…"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (розд. XVI пп. 4–6).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (розд. XVI пп. 4–6).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-nbu-123-2024": {
   "data": "data-2026.12.10",
@@ -6456,16 +6456,16 @@
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-2.3-025-24": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "9389de45766f15633a5e25f185a3daee23109379b96b2d6e1a79ccf082c2404b",
+  "fingerprint": "cd0a5f639e65582eb5cd00687d087169b64dd23f80bda2a295a64097590dfaca",
   "items": {
    "m5": "666d72574b розд. 5.1, 5.2.1, 5.2.2",
    "m5-2-3": "43276f0a90 розд. 5.2.3",
    "m5-2-4": "9b2dc90a77 розд. 5.2.4",
    "m5-ss": "776c6f7de9 розд. 5.1 (табл. 5.1), 5.2.1, 5.2.3, 5.2.4 (дії оцінювача)"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10), requirements: 4 changed (розд. 5.1, 5.2.1, 5.2.2; розд. 5.2.3; розд. 5.2.4; розд. 5.1 (табл. 5.1), 5.2.1, 5.2.3, 5.2.4 (дії оцінювача)).",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10), вимоги: змінено 4 (розд. 5.1, 5.2.1, 5.2.2; розд. 5.2.3; розд. 5.2.4; розд. 5.1 (табл. 5.1), 5.2.1, 5.2.3, 5.2.4 (дії оцінювача)).",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-2.3-025-24-2": {
   "data": "data-2026.12.10",
@@ -6546,13 +6546,13 @@
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-2.6-004-21": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "d9dfb67a798b761762e3ce785e50f6b16483d3dce5d4037303c167cda6509dbd",
+  "fingerprint": "f0aa0c3cf1c0cab881d3094a7931fa59c30270d29caaf3e13afa0d9694883198",
   "items": {
    "a5": "bf384f0526 розд. 5"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-2.7-002-99": {
   "data": "data-2026.12.10",
@@ -6580,7 +6580,7 @@
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-3.6-004-21": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "e0e31422a92083ae41b8df37079abc95d5a8fe164c2d8a6661903cabc8c3fd7a",
+  "fingerprint": "eea420b07266fd0063b93efd073fe2b8f3ec29d5c31287567eb2547220bfa8ed",
   "items": {
    "r5": "22591ab057 розд. 5, табл. 5.1",
    "r6-2": "6ccd4425a7 розд. 6.2",
@@ -6588,9 +6588,9 @@
    "r7": "fc4b49077a розд. 6.4, 7, 8.2–8.7",
    "r8-1": "5538746376 розд. 6.1, 8.1"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10), requirements: 5 changed (розд. 6.1, 8.1; розд. 6.3, табл. 6.1; розд. 6.4, 7, 8.2–8.7; розд. 6.2; розд. 5, табл. 5.1).",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10), вимоги: змінено 5 (розд. 6.1, 8.1; розд. 6.3, табл. 6.1; розд. 6.4, 7, 8.2–8.7; розд. 6.2; розд. 5, табл. 5.1).",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-3.6-005-21": {
   "data": "data-2026.12.10",
@@ -6607,15 +6607,15 @@
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-3.6-006-24": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "be9152a8e4700460af3ba407815c25aa309a44d320920f1cd942b09c10206eba",
+  "fingerprint": "a939ca99204e0555c46c73ab0b01481c1b96d7f943212bec685ecfe4597f1e10",
   "items": {
    "v5": "33cf205057 розд. 5.1, табл. 5.1",
    "v7": "7dc87aee80 розд. 6.2, 7, 7.1; додаток А",
    "v7-2": "b69313ed54 розд. 7.2"
   },
-  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121002
+  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121003
  },
  "urn:grc-foundation-ua:risk:library:ua-ndtzi-3.6-007-21": {
   "data": "data-2026.12.10",
@@ -6712,75 +6712,75 @@
   "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-pres-1229-1999": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "d0bfc992cb920574aab083db564efc7c079a47f29e38cd2d8a856797a43497e4",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "dc2cbcf1b9199f828201de4c21ddb9b52a6e1a05650912275e478eb0b17efee8",
   "items": {
    "p12": "99b4c064df п. 5, 6, 11, 12, 21 Положення",
    "p16": "0353bf03d9 п. 16 Положення",
    "p17": "86bc75576e п. 17, 20 Положення",
    "p18": "3679cef4f6 п. 18 Положення"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-pres-505-1998": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "5eac1694caa98618feb485e852942779208d9a3f49b8b6d923de23a46780a129",
+  "fingerprint": "5135068587e835a0debce646580f4a402ddace01d2e72a578fd0964d259eb578",
   "items": {
    "p12": "acb6d5cced п. 12 Положення",
    "p13": "656b754cd2 п. 13 Положення",
    "p5": "16efeeabc4 п. 5 Положення",
    "p7": "7c4de88a9c п. 7, 8 Положення"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-src-25-1995": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "8525b1435b0a271eac525f062cc2e5f032c6acf0599f58da722dbc04324e0264",
+  "fingerprint": "2af5c18a94d1af06342fa294c0bbb1a535dc1fc08fddac4cde5daa4d2466e88f",
   "items": {
    "r4": "72bb8ae1a8 розд. 4, п. 5.7",
    "r5-1": "cbba302bd0 пп. 5.1, 5.2, 5.5, 5.6",
    "r5-3": "b512c1d1e8 пп. 5.3, 5.4"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10), requirements: 2 changed (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6).",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10), вимоги: змінено 2 (розд. 4, п. 5.7; пп. 5.1, 5.2, 5.5, 5.6).",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-src-25-1995-2": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "9805d8bd7b84a13e8dd00a97853efe0b0413b553dd108a4aeb761f32090de8c1",
+  "fingerprint": "43dfbd3489fc5c8a75f9c330db74b5ff55a90abc1047fdd22ae7ae3bd8c2f6d2",
   "items": {
    "p4-1": "2c367028b2 п. 4.1",
    "p4-2": "3b09aabe29 п. 4.2",
    "p4-3": "bd0ef8b0a8 пп. 4.3.1–4.3.16, дод. 1",
    "p5": "4407594099 розд. 5, дод. 2"
   },
-  "note_en": "Changes in version 2026121004 (data data-2026.12.10), requirements: 3 changed (п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
-  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10), вимоги: змінено 3 (п. 4.2; пп. 4.3.1–4.3.16, дод. 1; розд. 5, дод. 2).",
-  "version": 2026121004
+  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121005
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-141-2026": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "71cbdc5b5ba5a15d7ded531951d65d03659a0e2a7f47ac8bb33746fdd80248e0",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "2357811ed6dc5ca555bc26d857a34199c232e8ff4af265f6deaede96ab35e5b6",
   "items": {
    "po": "381d99b28a п. 1, 3, 6–10, 14, 17, 18, 22, 23, 26, 29 Примірної…"
   },
-  "note_en": "Changes in version 2026120303 (data data-2026.12.03), requirements: 1 changed (п. 1, 3, 6–10, 14, 17, 18, 22, 23, 26, 29 Примірної публічної пропозиції; п. 8–11, 13…).",
-  "note_uk": "Зміни у версії 2026120303 (дані data-2026.12.03), вимоги: змінено 1 (п. 1, 3, 6–10, 14, 17, 18, 22, 23, 26, 29 Примірної публічної пропозиції; п. 8–11, 13…).",
-  "version": 2026120303
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-143-2026": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "fb5c6e8584bd5435160b7d177db25ef7b722d29a4bcb3fe025e68015ee66a3aa",
+  "fingerprint": "e408044ee7c5b5ef7e5fc853686872262215728b4d8faab6e849840d8ebe726b",
   "items": {
    "form": "3640dc05b2 Форма повідомлення про кіберінцидент, кібератаку…",
    "mr-1-1-3": "b3d58e9f63 розд. I пп. 1–3 Методичних рекомендацій щодо реагування на…",
@@ -6832,9 +6832,9 @@
    "tlp-5-2": "f6a1fb86f4 п. 5 абз. другий, п. 6 (таблиця 1 — межі поширення для…",
    "tlp-9": "2b36a058ad п. 9 Загальних правил обміну інформацією про…"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 48 changed (розд. I пп. 1–3 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. I п. 4 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. I п. 5 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. I п. 6 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. I п. 7, п. 8 абз. перший–дев'ятий Методичних рекомендацій щодо реагування на…; розд. I п. 8 абз. десятий Методичних рекомендацій щодо реагування на кіберінциденти…; додаток 2 до Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. II пп. 1–3 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. II п. 4 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. II п. 5 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та… and 38 more).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 48 (розд. I пп. 1–3 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. I п. 4 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. I п. 5 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. I п. 6 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. I п. 7, п. 8 абз. перший–дев'ятий Методичних рекомендацій щодо реагування на…; розд. I п. 8 абз. десятий Методичних рекомендацій щодо реагування на кіберінциденти…; додаток 2 до Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. II пп. 1–3 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. II п. 4 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та…; розд. II п. 5 Методичних рекомендацій щодо реагування на кіберінциденти, кібератаки та… і ще 38).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-154-2026": {
   "data": "data-2026.12.03",
@@ -6870,9 +6870,9 @@
   "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-179-2026": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "a8ea65eb0235d6eac0d985110bc74ff4e86e6c9e64ee4720249831186cc59eba",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "22bc9f760854f75cd7cb9aa1eb85d57a09c870a0d9a8f688162156e2d9c7c5c3",
   "items": {
    "p10": "426a45e3e1 п. 10 Порядку ведення репозитарію інформації про…",
    "p14": "94752afe25 п. 14 Порядку ведення репозитарію інформації про…",
@@ -6883,25 +6883,25 @@
    "p8": "60d90e2def п. 8 Порядку ведення репозитарію інформації про…",
    "p9": "c6403736d4 п. 9 Порядку ведення репозитарію інформації про…"
   },
-  "note_en": "Changes in version 2026120302 (data data-2026.12.03): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026120302 (дані data-2026.12.03): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026120302
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-20-2016": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "ed0b4e3e0b466b84606b2c2f3cfb91147a088126041ffa2b9e025caaab8dd11e",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "98e597b01f7c086e15919803f9df816c0aef7eb0b93c7f465893f4422faa3145",
   "items": {
    "r2-p5": "8e1b59ea2a розд. II, п. 5, 6"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03), requirements: 1 changed (розд. II, п. 5, 6).",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), вимоги: змінено 1 (розд. II, п. 5, 6).",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-285-2026": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "230dfff2269d5b54f1fc772ffb0559c6beecea5be5ea3a4cdedc40ea6e16af15",
+  "fingerprint": "888a4f7a97d7487993b1970a91f6f48e0a4df26dc76a4cc2981dacd7b8ab1a08",
   "items": {
    "ann1": "68ccafe31c додаток 1 до Методичних рекомендацій щодо проведення…",
    "ea-ann2": "edd5e59c02 додаток 2 до Методичних рекомендацій щодо проведення…",
@@ -6929,14 +6929,14 @@
    "sa-ii-7": "54d72605d7 п. 7 розділу II і додаток 3 Методичних рекомендацій щодо…",
    "sa-ii-8-ea-ii-13": "4fe3136f21 п. 8 розділу II Методичних рекомендацій щодо проведення…"
   },
-  "note_en": "Changes in version 2026121005 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121005 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121005
+  "note_en": "Changes in version 2026121006 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121006 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121006
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-402-2026": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "9e253cfac2c3f305fe72e53a2d3ac5414a6bdedd75072d7c99eabf1a2c9b434b",
+  "fingerprint": "5e585943800e5dd9aeb0267acae6d64fc319243bfbaabcfe8d6c3e6546305027",
   "items": {
    "i-1": "ed71576d61 п. 1 абз. перший розділу I Методики оцінювання ризиків…",
    "i-1-2": "649b1fe50a п. 1 абз. другий розділу I Методики оцінювання ризиків…",
@@ -6961,14 +6961,14 @@
    "vi-7": "3cf7ad1215 п. 7 розділу VI Методики оцінювання ризиків кібербезпеки",
    "vii": "179f175882 пп. 1–9 розділу VII і додатки 6–8 Методики оцінювання…"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-409-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "cd30a4907a3c2e21593f1e550beb12ba5dd94b4ea81be26b9a1594db09294693",
+  "fingerprint": "beb60474f6299d3918be4b681056aff410d3f99269913100e9a0055ba49ed7b6",
   "items": {
    "bp-1": "cb51699978 п. 1 Базового профілю безпеки («Управління обліковими…",
    "bp-10": "b4705b507e п. 10 Базового профілю безпеки («Блокування пристрою»)",
@@ -7055,14 +7055,14 @@
    "bp-84": "bde62ab5a6 п. 84 Базового профілю безпеки («Плани захисту інформації…",
    "bp-9": "087cc3759f п. 9 Базового профілю безпеки («Попередження про…"
   },
-  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121002
+  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121003
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-410-2026": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "a1eaa4466f792b9b718bb78a86234764c2f03ea46798e5da835a6622b21be4a6",
+  "fingerprint": "6c888492eb11c97424bcac2da1e16b0221573e140abc4503e6c18f2786dd73e8",
   "items": {
    "p1": "2273d6b182 п. 1 Порядку приєднання суб’єктів забезпечення кібербезпеки…",
    "p11": "f7e1f54293 п. 11 Порядку приєднання суб’єктів забезпечення…",
@@ -7077,14 +7077,14 @@
    "p7": "fdc4fc5acd п. 7 Порядку приєднання суб’єктів забезпечення кібербезпеки…",
    "p9": "7e0b682b1f п. 9 Порядку приєднання суб’єктів забезпечення кібербезпеки…"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10), requirements: 1 changed (п. 11 Порядку приєднання суб’єктів забезпечення кібербезпеки до платформи обміну інформацією…).",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10), вимоги: змінено 1 (п. 11 Порядку приєднання суб’єктів забезпечення кібербезпеки до платформи обміну інформацією…).",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-419-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "13fe71aebc930766fe62334349038a58f3f9d83690526223fe08bd0c3daa2216",
+  "fingerprint": "986711b70720ce73eb6caefc2391ff46de6ba24514fa87fa5ac4aa9eb8893181",
   "items": {
    "bp-1": "f5099a0f64 п. 1 Базового профілю безпеки системи, де обробляється…",
    "bp-10": "9a7bf0e862 п. 10 Базового профілю безпеки системи, де обробляється…",
@@ -7185,14 +7185,14 @@
    "bp-97": "ca60993a9e п. 97 Базового профілю безпеки системи, де обробляється…",
    "p1": "b1022b1af8 п. 1 наказу Адміністрації Держспецзв'язку № 419"
   },
-  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121003
+  "note_en": "Changes in version 2026121004 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121004 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121004
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-425-2026": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "f3db62a348a65856965485d0186ab4c9a99c637baca1513f82836ab71be710d2",
+  "fingerprint": "b6a33705814f37674d10c5bbae9316251d68bdf3f108fe26e1134017b6e4ac29",
   "items": {
    "r1-p1": "6b295eea4d п. 1 розділу I Порядку взаємодії галузевих та регіональних…",
    "r1-p2": "4052542005 п. 2 розділу I Порядку взаємодії галузевих та регіональних…",
@@ -7213,9 +7213,9 @@
    "r5-p1": "be601f0b01 п. 1 розділу V Порядку взаємодії галузевих та регіональних…",
    "r5-p2": "e4a664b203 п. 2 розділу V Порядку взаємодії галузевих та регіональних…"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-434-2025": {
   "data": "data-2026.12.03",
@@ -7244,7 +7244,7 @@
  "urn:grc-foundation-ua:risk:library:ua-ssscip-45-2007": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "c196479e66a165f6088ccaae21f015dc733084532ac0021b563a85e6fa97fbb7",
+  "fingerprint": "6888bd47a9322b6dcf0d2c3d563d6202764683d055e6ee7087d27382ff930b17",
   "items": {
    "p1-2": "3f574a7644 пп. 1–2 Порядку оновлення антивірусних програмних засобів…",
    "p3-4": "f31918281a пп. 3–4 Порядку оновлення антивірусних програмних засобів…",
@@ -7254,9 +7254,9 @@
    "p9-2": "7f63759a0c п. 9 абз. третій Порядку оновлення антивірусних програмних…",
    "p9-3": "0edeea8ecb п. 9 абз. четвертий Порядку оновлення антивірусних…"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-463-2023": {
   "data": "data-2026.12.03",
@@ -7374,18 +7374,18 @@
  "urn:grc-foundation-ua:risk:library:ua-ssscip-660-2014": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "54949e1842890d854f271243234934e3a6dbfd2f290d36af2d2239c847dbd73d",
+  "fingerprint": "d72d76f051e12a67932bab1bfc17e2554e2afe6aa42fcfe118ae96a8ceac7581",
   "items": {
    "p7-3": "2d174c30e4 пп. 3 п. 7"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-661-2025": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "262e2dfbed60540169e4bd8bde395ec843162b16aae64de0887fb3fd9b4d4125",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "a3bb89691f970f81d68e73abb1bcfba3fe860a8b847b4366002e21b96a861627",
   "items": {
    "dod": "70b440d0c6 додаток до Методичних рекомендацій щодо проведення…",
    "p10": "52ae5eb5ca п. 10 Методичних рекомендацій щодо проведення інструктажів…",
@@ -7407,9 +7407,9 @@
    "p7": "70214679a8 пп. 7, 8 Методичних рекомендацій щодо проведення…",
    "p9": "c3efe07b79 п. 9 Методичних рекомендацій щодо проведення інструктажів і…"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03), requirements: 1 changed (п. 19 Методичних рекомендацій щодо проведення інструктажів і тренінгів щодо кібергігієни).",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03), вимоги: змінено 1 (п. 19 Методичних рекомендацій щодо проведення інструктажів і тренінгів щодо кібергігієни).",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-72-2007": {
   "data": "data-2026.11.19",
@@ -7501,9 +7501,9 @@
   "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-771-2023": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "ef145b11aa0320a0561a43d1a87ff048ff807a456b4f30b2e2db0fe225dc1131",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "d598619ad51f069e4cb55300eae6605ab208e7ab7b575c1a300a67f9ddfac9f3",
   "items": {
    "r1-p1": "7211f838d8 п. 1 розділу I Положення про систему захищеного доступу…",
    "r1-p2-3": "fe8dc691c8 пп. 2–3 розділу I Положення про систему захищеного доступу…",
@@ -7513,14 +7513,14 @@
    "r3-p2": "2db121454b п. 2 розділу III Положення про систему захищеного доступу…",
    "r3-p4": "58ee923b3a п. 4 розділу III Положення про систему захищеного доступу…"
   },
-  "note_en": "Changes in version 2026120300 (data data-2026.12.03): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026120300 (дані data-2026.12.03): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026120300
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-798-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "a60b2694790380fe466b6875c699d7388dd96fa97395b648bf489d2f3e9f6670",
+  "fingerprint": "57d7cd52619f41cceb7b89d94257aadb6acf30436580fd57b307fe070ce3ff73",
   "items": {
    "i-1-3": "5aad292371 пп. 1–3 розділу I Методичних рекомендацій щодо типових…",
    "i-4": "193702583d п. 4 розділу I Методичних рекомендацій щодо типових вимог…",
@@ -7545,14 +7545,14 @@
    "iii-4-a15": "d7f8af6037 п. 4 абз. п'ятнадцятий розділу III Методичних рекомендацій…",
    "iii-4-a16": "9b394fdfd5 п. 4 абз. шістнадцятий розділу III Методичних рекомендацій…"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-810-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "fcd389ccc04043b01c82d3621aa3896173c3be56d0037d9e722a0bfbcae7f44b",
+  "fingerprint": "8af371d587678226ecdd848307f3532b2d70541d46796f0f80413205dbbcb719",
   "items": {
    "d1": "a4fe9c052d додаток 1 до Рекомендацій з оцінювання дотримання вимог…",
    "d2": "52e8e0fac8 додаток 2 до Рекомендацій з оцінювання дотримання вимог…",
@@ -7568,9 +7568,9 @@
    "iv-1-4": "0c921959da пп. 1–4 розділу IV Рекомендацій з оцінювання дотримання…",
    "iv-5-7": "247437f3da пп. 5–7 розділу IV Рекомендацій з оцінювання дотримання…"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-811-2025": {
   "data": "data-2026.12.03",
@@ -7598,7 +7598,7 @@
  "urn:grc-foundation-ua:risk:library:ua-ssscip-836-2025": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "c1736622b570e11f0662fc47ede74c94e740d8b7244ad0ff8669aa0fd5601731",
+  "fingerprint": "26b5a6ae4f21e25ff58736840abaa46cb0f2df14779ea4a0f6faa0b23135ac4e",
   "items": {
    "kc-1-3": "58e97d6c2d пп. 1–3 Критеріїв критичності товарів, робіт, послуг",
    "kc-4": "5013c323d5 п. 4 Критеріїв критичності товарів, робіт, послуг",
@@ -7621,9 +7621,9 @@
    "vm-5": "f9d2224cf8 п. 5 Вимог щодо запровадження постачальниками заходів…",
    "vm-6": "2ff23b0658 п. 6 Вимог щодо запровадження постачальниками заходів…"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10), requirements: 18 changed (пп. 1–2 Вимог щодо запровадження постачальниками заходів безпеки; п. 3 Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. другий, третій Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. четвертий, тринадцятий, чотирнадцятий Вимог щодо запровадження постачальниками…; п. 4 абз. п'ятий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. шостий, сьомий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. восьмий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. дев'ятий – дванадцятий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. п'ятнадцятий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. шістнадцятий – вісімнадцятий Вимог щодо запровадження постачальниками заходів безпеки and 8 more).",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10), вимоги: змінено 18 (пп. 1–2 Вимог щодо запровадження постачальниками заходів безпеки; п. 3 Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. другий, третій Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. четвертий, тринадцятий, чотирнадцятий Вимог щодо запровадження постачальниками…; п. 4 абз. п'ятий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. шостий, сьомий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. восьмий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. дев'ятий – дванадцятий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. п'ятнадцятий Вимог щодо запровадження постачальниками заходів безпеки; п. 4 абз. шістнадцятий – вісімнадцятий Вимог щодо запровадження постачальниками заходів безпеки і ще 8).",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-843-2025": {
   "data": "data-2026.12.10",
@@ -7829,7 +7829,7 @@
  "urn:grc-foundation-ua:risk:library:ua-ssscip-871-2026": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "b5a4ceb23cd7258cdcfc0f99cec4044b8ce62536b695fd7f065c99a3680d0a47",
+  "fingerprint": "3ab775b9ff3ee8bbe7c47d3a9f22066ea99b586065b20c3ca0595c2b5a6e5d15",
   "items": {
    "o2": "234ee56f62 розд. II пп. 1, 2",
    "o3": "6713e8b25b розд. II п. 3",
@@ -7848,37 +7848,37 @@
    "t7": "2d29841788 розд. III пп. 7, 12",
    "t9": "4c4b5c7230 розд. III п. 9"
   },
-  "note_en": "Changes in version 2026121000 (data data-2026.12.10): first version with a change log.",
-  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): перша версія з журналом змін.",
-  "version": 2026121000
+  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121001
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-93-2007": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "d6a4d5fe43c9feafc5e120a1c1f64f6d8a1c55c3dd429053ec771f83d6e6540d",
+  "fingerprint": "1a057443fe72aa35333a155e3e79dbaa6f0129ef0c4351a1fc8cf9b514f90143",
   "items": {
    "r2-p3": "7bcada422f розд. I п. 5, 6; розд. II п. 3, 5, 15, 17, 23, 24; розд. VI…",
    "r3-p3": "f10424030e розд. II п. 6; розд. III п. 3, 4, 9"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-ssscip-94-2008": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "e1c1fa40af41aa0fa4d4c647c5b38654ab06a72a5eb70c7ed822cf4fa0593ace",
+  "fingerprint": "3a463c9d5e17f6afa256c6449aef5869a62e9391753fededcdfd55474a6f3ac5",
   "items": {
    "p3": "e2b1ed3518 п. 3 (з пп. 1, 2; додатки 1, 2)"
   },
-  "note_en": "Changes in version 2026121001 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026121001 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026121001
+  "note_en": "Changes in version 2026121002 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121002
  },
  "urn:grc-foundation-ua:risk:library:ua-std-02-002-2026-v": {
   "data": "data-2026.12.10",
   "date": "2026-12-10",
-  "fingerprint": "56058752b85174069b6931c1f85a7342f741cd9c88a26233dc99b10e2436ca1b",
+  "fingerprint": "3116fd0cd08fad9dbadf4aa763cab6f5c7ca363d3c9c58160d88f0b7cf0face8",
   "items": {
    "r5-5": "a5dfbd8656 п. 5.5",
    "r6-1": "4dd8e0e2c7 розд. 6.1",
@@ -7894,21 +7894,21 @@
    "r7-7": "10ddb8c699 розд. 7.7",
    "r8": "0a7c65f5d9 розд. 8, дод. А"
   },
-  "note_en": "Changes in version 2026121002 (data data-2026.12.10), requirements: 4 changed (розд. 6.2; розд. 7.7; розд. 8, дод. А; п. 5.5).",
-  "note_uk": "Зміни у версії 2026121002 (дані data-2026.12.10), вимоги: змінено 4 (розд. 6.2; розд. 7.7; розд. 8, дод. А; п. 5.5).",
-  "version": 2026121002
+  "note_en": "Changes in version 2026121003 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121003 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121003
  },
  "urn:grc-foundation-ua:risk:library:ua-std-03-002-2026-v": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "14bbe9a67314dccafa834ff9c99fcd85a90cd3243076bd56b663f645fbf0677d",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "ba5bdf2b71f2e430ac104375aa04b9c5ebdb65d2d97037760696974b47ab5520",
   "items": {
    "r5-1": "f2b4e9f29e пп. 5.1.2–5.1.3",
    "r5-2": "1193f7027f пп. 5.1.4–5.2.11; додаток А"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-std-04-001-2026-v": {
   "data": "data-2026.12.10",
@@ -7926,16 +7926,16 @@
   "version": 2026121000
  },
  "urn:grc-foundation-ua:risk:library:ua-std-04-002-2026-v": {
-  "data": "data-2026.12.03",
-  "date": "2026-12-03",
-  "fingerprint": "8ae20cad8b2df7ca1b74d087a1e4a08dced24049299c449b6217cb0aabf2f6a6",
+  "data": "data-2026.12.10",
+  "date": "2026-12-10",
+  "fingerprint": "688207014aff2165b90a3c257833e808ba8cc56590b45b884a5631b0750049d8",
   "items": {
    "r5-1": "c785aa7b45 пп. 5.1.2–5.1.3",
    "r5-2": "1e59a43393 розд. 5.2, 7.4",
    "r7-3": "1d7276d717 пп. 6.9, 7.1–7.3; додаток Б"
   },
-  "note_en": "Changes in version 2026120301 (data data-2026.12.03): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026120301 (дані data-2026.12.03): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026120301
+  "note_en": "Changes in version 2026121000 (data data-2026.12.10): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026121000 (дані data-2026.12.10): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026121000
  }
 }

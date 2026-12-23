@@ -2,9 +2,10 @@
 
 ## Data (unreleased)
 
-- **Owner decisions of 2026-12-23 and rebuilt legal chains** (AUTH-58 to AUTH-64 in `data/decisions.csv`):
+- **Owner decisions of 2026-12-23 and rebuilt legal chains** (AUTH-58 to AUTH-66 in `data/decisions.csv`):
   - **ND TZI documents, broad reading with a confidence mark** (AUTH-58, AUTH-63; new column `confidence` in `data/applicability.csv`). Named directly by a binding act: no reservation (the control catalogue of ND TZI 3.6-006-24 through Orders 409, 419 and 843; for a valid KSZI, ND TZI 3.7-003-2023 and the documents it names, new code `kszi`). Mentioned only in general: binding with «низька впевненість». No reference for that reader: «можливо застосовний», shown with the recommended acts and locking nothing. The site, the static pages and the downloaded files show the mark. Banks see none of them (AUTH-59).
   - **Suppliers by the risk level of Order 836** (AUTH-61, AUTH-64; codes `state-suppliers-1` to `-4`): level I, the basic measures; II, Order 409; III, Order 419; IV, a profile on request. Other IT suppliers, vendors and cloud providers no longer see Order 836.
+  - **A state-owned bank is treated as any other bank** (AUTH-65; Law 2121-III Art. 7, Law 679-XIV Art. 7 items 32, 32-1, 33): public-sector duties are no longer shown to it, except the state-secrets branches (AUTH-37). Banks are also exempt from Order 93 (AUTH-66).
   - **SSSCIP Order 871 of 19.11.2026** (edge network device) added with its text: 16 provisions. It reaches customers of Internet access under CMU 205 and those who administer their facilities.
   - **The Defence Forces are presumed to hold information for official use**; the questionnaire ticks the answer in advance and says why. Presumptions no longer depend on the order of `data/sectors.csv`.
   - New question 7 in the questionnaire; new key chains `supplier-baseline` and `kszi-legacy`; Ministry of Defence Order 630/2024 in the register; approving orders of ND TZI 3.6-004-21, 3.6-006-24 and 3.7-003-2023.
