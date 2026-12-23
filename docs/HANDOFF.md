@@ -28,28 +28,8 @@ Applicability for an organisation profile.
 - Owner items: `data/owner_questions.csv` (44 open), `data/decisions.csv` (21 `proposed`), plus
   `docs/review-2026-12-11/open-issues.md`.
 
-**Checks (all must pass before merging):**
+Checks before merging and the owner's rules are in `CLAUDE.md`. One convention is only here:
 
-```
-python3 scripts/build.py
-python3 scripts/validate.py            # 0 errors; ~27 warnings are known open items
-node scripts/test_soa.js               # golden SoA; --update only when a change is meant to change an SoA
-python3 tools/parameters/extract.py --check && python3 tools/parameters/compare.py --check
-python3 scripts/static_pages.py --check    # includes the CSP meta on every page
-python3 scripts/corpus.py check
-node scripts/test_locate.js --min 95
-(cd _site && sha256sum -c --quiet data/SHA256SUMS)
-```
-
-**Conventions (owner's rules):**
-
-- Work on a feature branch, one PR at a time to `main`, merge only after CI is green; never stack PRs.
-- No @-mentions in GitHub text. Do not push tags (the owner tags releases himself).
-- Never put in the repo: ISO standard text (control ids only), NATO document text (paragraph refs and own-words
-  summaries only), SSSCIP СТД texts (state rights; kept outside the repo). Only publicly and legally available texts
-  from reliable sources. OpenKRITIS for cross-checking only.
-- No API tokens in the browser; no CAPTCHA solving; downloads need the owner's permission.
-- Do not make the site indexable before the owner says so.
 - Commits end with a `Co-Authored-By:` line for the model and, if used, a session link; PR bodies end with the
   generator note — follow the existing history.
 
@@ -167,6 +147,5 @@ These lived only in the old session's workspace or account:
 
 ## 9. Starting a new session
 
-The backlog is GitHub issues in three milestones (Запуск, Після запуску, Переписування); `CLAUDE.md` holds the
-working rules and is read automatically. Suggested first message: *"Work on issue #N in
-Ivan-Gokin/grc-foundation-ua. Read docs/HANDOFF.md first."*
+The backlog is GitHub issues, grouped by milestone; `CLAUDE.md` holds the working rules and is read automatically.
+Suggested first message: *"Work on issue #N in Ivan-Gokin/grc-foundation-ua."*

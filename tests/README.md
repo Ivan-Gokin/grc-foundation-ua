@@ -14,7 +14,7 @@ unless a person has reviewed them: the suite proves that the result has not chan
 
 In v2 terms: the golden SoA and parity cases are Track B (live data); the e2e smoke tests are the five Playwright
 tests of Track A. The data-format and build checks (`scripts/validate.py`, `scripts/static_pages.py --check`,
-`scripts/corpus.py check`, `data/SHA256SUMS`) complete the suite; all run in `.github/workflows/site.yml`.
+`scripts/corpus.py check`, `data/SHA256SUMS`) complete the suite. `scripts/check.sh` runs all of them, here and in CI.
 
 ```bash
 python3 scripts/build.py && node scripts/test_soa.js && node scripts/test_parity.js && node scripts/test_e2e.js
