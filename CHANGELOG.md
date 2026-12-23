@@ -3,7 +3,7 @@
 ## Data (unreleased)
 
 - **SA-7 and SA-8 in the ND TZI 3.6-006-24 levels** (`data/sp800-53/baselines_ua.csv`): SA-7 is withdrawn and no longer stands in the low, moderate and high levels; SA-8 now does, as Annexes А and Б say. All other level marks were compared with Annex Б and agree.
-- **Word copies of Orders 409, 419 and 843** (2025) in `corpus/ua/ssscip/`, with their tables restored. Not an official edition.
+- **Word copies of NDTZI 3.6-006-24 and Orders 409, 419 and 843** (2025) in `corpus/ua/`, with their tables restored and the NDTZI's figures included. The NDTZI, 409 and 419 were checked against the original PDFs; 843 only against the extracted text. Not an official edition.
 - **Owner decisions of 2026-12-23 and rebuilt legal chains** (AUTH-58 to AUTH-68 in `data/decisions.csv`):
   - **ND TZI documents, broad reading with a confidence mark** (AUTH-58, AUTH-63; new column `confidence` in `data/applicability.csv`). Named directly by a binding act: no reservation (the control catalogue of ND TZI 3.6-006-24 through Orders 409, 419 and 843; for a valid KSZI, ND TZI 3.7-003-2023 and the documents it names, new code `kszi`). Mentioned only in general: binding with «низька впевненість». No reference for that reader: «можливо застосовний», shown with the recommended acts and locking nothing. The site, the static pages and the downloaded files show the mark. Banks see none of them (AUTH-59).
   - **Suppliers by the risk level of Order 836** (AUTH-61, AUTH-64; codes `state-suppliers-1` to `-4`): level I, the basic measures; II, Order 409; III, Order 419; IV, a profile on request. Other IT suppliers, vendors and cloud providers no longer see Order 836.
