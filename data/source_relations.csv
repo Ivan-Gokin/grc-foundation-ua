@@ -58,8 +58,6 @@ ua-cmu-1516-2025,based_on,ua-law-2163-viii,Відповідно до ст. 5-1 �
 ua-cmu-1533-2025,based_on,ua-law-2163-viii,Відповідно до ч. 3 ст. 5 і ч. 7 ст. 9-1 Закону 2163-VIII,https://iplex.com.ua/doc.php?code=1533-2025-%D0%BF,high,no
 ua-cmu-75-2025,based_on,ua-law-1089-ix,"Відповідно до п. 15 ч. 1 ст. 5 і ст. 32 Закону ""Про електронні комунікації""",https://iplex.com.ua/doc.php?code=75-2025-%D0%BF,high,no
 ua-cmu-764-2024,based_on,ua-law-2155-viii,"Відповідно до статей Закону ""Про електронну ідентифікацію та електронні довірчі послуги""",https://iplex.com.ua/doc.php?code=764-2024-%D0%BF,high,no
-ua-cmu-205-2025,based_on,ua-law-74-98-vr,"Ґрунтується на Законі ""Про Національну програму інформатизації""",https://iplex.com.ua/doc.php?code=205-2025-%D0%BF,medium,no
-ua-cmu-119-2024,based_on,ua-law-74-98-vr,"Ґрунтується на Законі ""Про Національну програму інформатизації""",https://iplex.com.ua/doc.php?code=119-2024-%D0%BF,medium,no
 ua-cmu-447-2025,based_on,ua-law-4336-ix,Пакет змін до постанов уряду на виконання Закону 4336-IX,https://research.rada.gov.ua/uploads/documents/33542.pdf,medium,no
 ua-cmu-1470-2025,based_on,ua-law-4336-ix,nv.ua: серед підзаконних актів Закону 4336-IX,https://nv.ua/ukr/ukraine/events/zakon-4336-ix-klyuchovi-normativi-ta-pidzakonni-akti-dlya-kiberbezpeki-ukrajini-50624451.html,medium,no
 ua-cmu-1531-2025,based_on,ua-law-4336-ix,nv.ua: серед підзаконних актів Закону 4336-IX,https://nv.ua/ukr/ukraine/events/zakon-4336-ix-klyuchovi-normativi-ta-pidzakonni-akti-dlya-kiberbezpeki-ukrajini-50624451.html,medium,no
@@ -283,3 +281,30 @@ ua-std-04-001-2026-v,cites,ua-cmu-1471-2025,Бібліографія [4],https:/
 ua-std-04-002-2026-v,cites,ua-cmu-518-2019,П. 1.2 і бібліографія [4]: галузеві вимоги секторальних органів,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
 ua-std-04-002-2026-v,cites,ua-cmu-1426-2021,П. 1.2 і бібліографія [6]: політики кібербезпеки за організаційно-технічною моделлю,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
 ua-std-04-002-2026-v,cites,ua-cmu-1533-2025,"Бібліографія [5], [7]",https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-ssscip-409-2025,cites,ua-ndtzi-3.6-006-24,"Базовий профіль, графи 4, 5: заходи захисту і мінімальні параметри — відповідно до НД ТЗІ 3.6-006-24",,high,yes
+ua-ssscip-419-2025,cites,ua-ndtzi-3.6-006-24,"Базовий профіль, графи 4, 5: заходи захисту і мінімальні параметри — відповідно до НД ТЗІ 3.6-006-24",,high,yes
+ua-ssscip-843-2025,cites,ua-ndtzi-3.6-006-24,"Базовий профіль, графи 2, 3: заходи захисту і мінімальні параметри — відповідно до НД ТЗІ 3.6-006-24",,high,yes
+ua-ssscip-836-2025,based_on,ua-cmu-373-2006,ПКМУ № 373 п. 21: заходи безпеки для постачальників визначає Адміністрація Держспецзв'язку,,high,yes
+ua-ssscip-836-2025,applies,ua-ssscip-409-2025,Вимоги п. 5: постачальник II–IV рівнів ризику виконує базовий або галузевий профіль у власній ІКС,,high,yes
+ua-ssscip-836-2025,applies,ua-ssscip-419-2025,Вимоги п. 5: постачальник II–IV рівнів ризику виконує базовий або галузевий профіль у власній ІКС,,high,yes
+ua-ndtzi-3.7-003-2023,based_on,ua-law-80-94-vr,Ст. 10: вимоги і порядок створення КСЗІ визначає Адміністрація Держспецзв'язку,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ssscip-93-2007,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-1.1-002-99,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-1.4-001-2000,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-2.5-004-99,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-2.5-005-99,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-3.6-001-2000,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-3.7-001-99,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-3.6-003-2016,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-1.6-003-2004,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-3.6-004-21,розд. 2 «Нормативні посилання»; розд. 7: КСЗІ з базовими профілями,,high,yes
+ua-ssscip-810-2025,cites,ua-ndtzi-2.3-025-24,"розд. III пп. 4, 5 (Рекомендації, не нормативно-правовий акт)",,high,yes
+ua-mod-630-2024,cites,ua-ndtzi-3.7-003-2023,розд. II п. 4,https://iplex.com.ua/doc.php?code=z1500-24,medium,yes
+ua-mod-630-2024,cites,ua-ndtzi-2.5-005-99,розд. II п. 6,https://iplex.com.ua/doc.php?code=z1500-24,medium,yes
+ua-mod-630-2024,cites,ua-ndtzi-2.6-001-2011,"розд. IV пп. 4, 8",https://iplex.com.ua/doc.php?code=z1500-24,medium,yes
+ua-mod-630-2024,cites,ua-ssscip-93-2007,розд. IV п. 8 підп. 2,https://iplex.com.ua/doc.php?code=z1500-24,medium,yes
+ua-ssscip-871-2026,based_on,ua-cmu-205-2025,Преамбула наказу: підп. 8 п. 1 додатка 5 до Обов'язкових вимог,,high,yes
+ua-ssscip-871-2026,cites,ua-cmu-373-2006,розд. I п. 3: терміни,,high,yes
+ua-ssscip-871-2026,cites,ua-cmu-1335-2025,розд. I п. 5: перелік забороненого ПЗ і обладнання,,high,yes
+ua-ssscip-871-2026,cites,ua-cmu-1533-2025,розд. II п. 3: процедури Національного плану реагування,,high,yes
+ua-ssscip-871-2026,cites,ua-law-2163-viii,розд. I п. 5: ст. 4 ч. 4,,high,yes

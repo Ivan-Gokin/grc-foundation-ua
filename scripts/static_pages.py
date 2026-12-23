@@ -175,6 +175,11 @@ def read(path):
         return list(csv.DictReader(fh))
 
 
+# data/applicability.csv, «confidence»: the same words as conf_* in assets/js/i18n
+CONFIDENCE = {"uk": {"low": "низька впевненість", "potential": "можливо застосовний"},
+              "en": {"low": "low confidence", "potential": "potentially applicable"}}
+
+
 class Ctx:
     """Everything the pages need, loaded once from data/ and the generated provisions and mappings."""
 
@@ -248,6 +253,8 @@ class Ctx:
             unl = [self.sector(x, lang) for x in a["unless"].split(";") if x]
             if exc:
                 tag += f" ({t['except']}: {', '.join(exc)}" + (f"; {t['unless']}: {', '.join(unl)}" if unl else "") + ")"
+            if a.get("confidence"):
+                tag += f" ({CONFIDENCE[lang][a['confidence']]})"
             tags.append(tag)
         return tags
 

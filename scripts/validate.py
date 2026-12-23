@@ -502,6 +502,8 @@ def main():
             for x in filter(None, (r.get(col) or "").split(";")):
                 if x not in sectors:
                     err("applicability.csv", r, f"unknown sector '{x}' in {col}")
+        if r.get("confidence", "") not in ("", "low", "potential"):
+            err("applicability.csv", r, f"confidence='{r['confidence']}' not in low, potential (or empty)")
         check_decisions("applicability.csv", r, None)
         if r.get("unless") and not r.get("except"):
             err("applicability.csv", r, "unless needs except (it only lifts an exception)")

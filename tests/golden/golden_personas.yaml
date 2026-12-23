@@ -67,6 +67,79 @@ personas:
     sectors: ["health", "personal-data", "cii-3-4", "cloud-users"]
     answers: {"q1": ["health"], "q2": ["pd"], "q3": "c34", "q4": ["cloudUse"]}
   - id: municipal-enterprise
-    about: A municipal enterprise that holds information for official use (ДСК); public-sector presumption AUTH-41
-    sectors: ["public-sector", "personal-data", "public-restricted"]
+    about: A municipal enterprise that holds information for official use (ДСК); public-sector presumption AUTH-41 (restricted information and state information resources)
+    sectors: ["public-sector", "personal-data", "public-restricted", "public-sir"]
     answers: {"q1": ["publicEnt"], "q2": ["pd", "restricted"], "q3": "no"}
+  - id: insurer
+    about: An insurer that processes personal data (payment acts are shown with their condition; hostile review 2026-12-23)
+    sectors: ["insurers", "personal-data"]
+    answers: {"q1": ["insurer"], "q2": ["pd"], "q3": "no"}
+  - id: bank-secrets
+    about: A bank, state-owned or private, that processes state secrets; it sees the requirements for such systems (AUTH-67)
+    sectors: ["banks", "personal-data", "state-secrets"]
+  - id: state-railway
+    about: A joint-stock railway company owned by the state, an operator of critical infrastructure; treated as a corporation, not a public-sector body (AUTH-68)
+    sectors: ["state-companies", "ki", "kii", "cii-1-2", "ics", "personal-data"]
+  - id: private-railway
+    about: The same railway company in private ownership; it differs from state-railway only by potentially applicable acts (AUTH-68)
+    sectors: ["ki", "kii", "cii-1-2", "ics", "personal-data"]
+  - id: bank-ci
+    about: A bank that is an operator of critical infrastructure with category 1-2 critical information infrastructure
+    sectors: ["banks", "personal-data", "cii-1-2"]
+  - id: defence-forces
+    about: A military formation that ticked only the Defence Forces code
+    sectors: ["defence", "personal-data"]
+  - id: secrets-contractor
+    about: A private contractor whose system processes state secrets, without other codes
+    sectors: ["state-secrets", "personal-data"]
+  - id: ci-category-unknown
+    about: An operator of critical infrastructure that does not know its category yet
+    sectors: ["ki", "kii", "personal-data"]
+    answers: {"q2": ["pd"], "q3": "unknown"}
+  - id: authority-wizard
+    about: A public authority as the questionnaire records it (first answer only)
+    sectors: ["public-sector", "state-bodies", "personal-data"]
+  - id: telecom-no-ci
+    about: A telecom operator that is not critical infrastructure
+    sectors: ["telecom", "personal-data"]
+  - id: trust-provider
+    about: A trust service provider
+    sectors: ["trust", "personal-data"]
+  - id: municipal-hospital
+    about: A municipal hospital that uses cloud services
+    sectors: ["public-sector", "health", "personal-data", "cloud-users"]
+  - id: energy-ci-3-4
+    about: A private energy operator, CII category 3-4
+    sectors: ["ics", "cii-3-4", "personal-data"]
+  - id: payment-system-operator
+    about: A payment service provider that operates an important payment system (NBU oversight)
+    sectors: ["payment-providers", "nbu-oversight", "personal-data"]
+  - id: mtpl-bureau
+    about: The institution that runs the central MTPL insurance database (NBU 69/2025 names it a CI operator)
+    sectors: ["nbu-ecbd", "personal-data"]
+  - id: finance-company-oversight
+    about: A finance company that operates an important payment system (NBU oversight)
+    sectors: ["nonbank-fi", "nbu-oversight", "personal-data"]
+  - id: eu-security-services
+    about: A security-services provider with an establishment in the EU (NIS2 Annex I item 9)
+    sectors: ["eu-established", "security-services"]
+  - id: state-supplier-1
+    about: An IT supplier of state systems whose own system does not process the customer's information (Order 836, risk level I; AUTH-64)
+    sectors: ["ict-suppliers", "security-services", "personal-data", "state-suppliers-1"]
+    answers: {"q1": ["suppliers"], "q2": ["pd"], "q3": "no", "q7": ["supply1"]}
+  - id: state-supplier-2
+    about: A cloud provider of state systems whose own system processes open or confidential information (risk level II, Order 409)
+    sectors: ["cloud", "personal-data", "state-suppliers-2"]
+    answers: {"q1": ["other"], "q2": ["pd"], "q3": "no", "q4": ["cloudProvide"], "q7": ["supply2"]}
+  - id: state-supplier-3
+    about: A cloud provider of state systems whose own system processes information for official use (risk level III, Order 419)
+    sectors: ["cloud", "personal-data", "state-ir", "state-suppliers-3"]
+    answers: {"q1": ["other"], "q2": ["pd", "restricted"], "q3": "no", "q4": ["cloudProvide"], "q7": ["supply3"]}
+  - id: authority-kszi
+    about: A public authority that still has a KSZI with a valid attestation (owner decision AUTH-58)
+    sectors: ["public-sector", "state-bodies", "personal-data", "public-restricted", "public-sir", "kszi"]
+    answers: {"q1": ["public"], "q2": ["pd"], "q3": "no", "q7": ["kszi"]}
+  - id: defence-wizard
+    about: The Defence Forces through the questionnaire; the answers on information for official use and state information resources are ticked in advance (AUTH-60, AUTH-41)
+    sectors: ["defence", "personal-data", "public-restricted", "public-sir"]
+    answers: {"q1": ["defence"], "q2": ["pd"], "q3": "no"}

@@ -1,21 +1,21 @@
 question,multi,sort,option,sectors,exclusive,default,label_uk,label_en
 q1,yes,0,public,public-sector;state-bodies,,,"Орган державної влади, інший державний орган, орган місцевого самоврядування","Public authority, other state body, local self-government body"
-q1,yes,1,publicEnt,public-sector,,,"Державне чи комунальне підприємство, установа, організація","State-owned or municipal enterprise, institution or organisation"
-q1,yes,2,defence,defence,,,Сили оборони,Defence Forces
-q1,yes,3,defind,defence-industry,,,Оборонна промисловість,Defence industry
-q1,yes,4,bank,banks,,,Банк,Bank
-q1,yes,5,payment,payment-providers,,,"Платіжна установа, установа електронних грошей або оператор поштового зв'язку з правом на платіжні послуги","Payment institution, e-money institution or postal operator entitled to provide payment services"
-q1,yes,6,insurer,insurers,,,Страховик,Insurer
-q1,yes,7,nonbank,nonbank-fi,,,"Кредитна спілка, фінансова компанія або ломбард","Credit union, finance company or pawnshop"
-q1,yes,8,finance,finance,,,"Оператор платіжної системи, технологічний оператор чи інший учасник фінансового ринку","Payment system operator, technology operator or other financial-market participant"
-q1,yes,9,telecom,telecom,,,"Електронні комунікації: зв'язок, інтернет","Electronic communications: telecom, internet"
-q1,yes,10,infra,ics,,,"Енергетика, транспорт, водопостачання, промисловість","Energy, transport, water supply, industry"
-q1,yes,11,health,health,,,Охорона здоров'я,Healthcare
-q1,yes,12,platforms,platforms,,,Цифрові платформи,Digital platforms
-q1,yes,13,trust,trust,,,"Довірчі послуги, електронна ідентифікація","Trust services, electronic identification"
-q1,yes,14,vendors,vendors,,,Розробка програмного забезпечення чи обладнання,Software or hardware development
-q1,yes,15,suppliers,ict-suppliers;security-services,,,ІТ-послуги або послуги кібербезпеки для інших організацій,IT or cybersecurity services for other organisations
-q1,yes,16,other,,yes,,"Інше: торгівля, послуги, освіта тощо","Other: retail, services, education and so on"
+q1,yes,1,publicEnt,public-sector,,,"Державне чи комунальне підприємство, установа, організація (крім банків і товариств)","State-owned or municipal enterprise, institution or organisation (except banks and companies)"
+q1,yes,3,defence,defence,,,Сили оборони,Defence Forces
+q1,yes,4,defind,defence-industry,,,Оборонна промисловість,Defence industry
+q1,yes,5,bank,banks,,,Банк,Bank
+q1,yes,6,payment,payment-providers,,,"Платіжна установа, установа електронних грошей або оператор поштового зв'язку з правом на платіжні послуги","Payment institution, e-money institution or postal operator entitled to provide payment services"
+q1,yes,7,insurer,insurers,,,Страховик,Insurer
+q1,yes,8,nonbank,nonbank-fi,,,"Кредитна спілка, фінансова компанія або ломбард","Credit union, finance company or pawnshop"
+q1,yes,9,finance,finance,,,"Оператор платіжної системи, технологічний оператор чи інший учасник фінансового ринку","Payment system operator, technology operator or other financial-market participant"
+q1,yes,10,telecom,telecom,,,"Електронні комунікації: зв'язок, інтернет","Electronic communications: telecom, internet"
+q1,yes,11,infra,ics,,,"Енергетика, транспорт, водопостачання, промисловість","Energy, transport, water supply, industry"
+q1,yes,12,health,health,,,Охорона здоров'я,Healthcare
+q1,yes,13,platforms,platforms,,,Цифрові платформи,Digital platforms
+q1,yes,14,trust,trust,,,"Довірчі послуги, електронна ідентифікація","Trust services, electronic identification"
+q1,yes,15,vendors,vendors,,,Розробка програмного забезпечення чи обладнання,Software or hardware development
+q1,yes,16,suppliers,ict-suppliers;security-services,,,ІТ-послуги або послуги кібербезпеки для інших організацій,IT or cybersecurity services for other organisations
+q1,yes,17,other,,yes,,"Інше: торгівля, послуги, освіта тощо","Other: retail, services, education and so on"
 q2,yes,17,pd,personal-data,,yes,Персональні дані клієнтів або працівників,Personal data of customers or employees
 q2,yes,18,sir,public-sir,,,Державні інформаційні ресурси,State information resources
 q2,yes,19,restricted,public-restricted,,,"Службова інформація (гриф «Для службового користування», ДСК)","Official information (marked “For official use”, DSK)"
@@ -24,7 +24,7 @@ q2,yes,21,nato,nato-info,,,Інформація НАТО,NATO information
 q3,no,22,no,,,yes,Ні або не знаю,"No, or I don't know"
 q3,no,23,c12,cii-1-2,,,"Так, I або II категорії критичності","Yes, criticality category I or II"
 q3,no,24,c34,cii-3-4,,,"Так, III або IV категорії критичності","Yes, criticality category III or IV"
-q3,no,25,unknown,ki,,,"Так, але категорію не знаю","Yes, but I don't know the category"
+q3,no,25,unknown,ki;kii,,,"Так, але категорію не знаю","Yes, but I don't know the category"
 q4,yes,26,cloudProvide,cloud,,,Надаємо хмарні послуги або послуги ЦОД,We provide cloud or data centre services
 q4,yes,27,cloudUse,cloud-users,,,Користуємося хмарними послугами або ЦОД стороннього надавача,We use cloud services or a third-party data centre
 q4,yes,28,aiProvide,ai,,,Розробляємо системи ШІ або постачаємо їх іншим,We develop AI systems or supply them to others
@@ -40,3 +40,11 @@ q6,yes,37,none,,yes,yes,Жодна з цих ролей або не знаю,"No
 q6,yes,38,sectoral,csirt-sectoral-regional,,,Галузева чи регіональна команда реагування (CSIRT): утворили її у своєму складі або виконуємо її завдання,Sectoral or regional response team (CSIRT): we have established one or perform its tasks
 q6,yes,39,private,csirt-private,,,Приватна команда реагування: надаємо іншим послуги з реагування на кіберінциденти,Private response team: we provide cyber incident response services to others
 q6,yes,40,platform,platform-users,,,Користувач платформи обміну інформацією про кіберінциденти (наказ № 410): приєдналися або приєднуємося,User of the cyber incident information sharing platform (Order No. 410): we have joined or are joining
+q6,yes,41,ncs,ncs-bodies,,,"Основний суб'єкт національної системи кібербезпеки (Закон № 2163-VIII ст. 8 ч. 2): Держспецзв'язку, Нацполіція, СБУ, Міноборони, Генеральний штаб, розвідувальний орган, НБУ, МЗС","Main subject of the national cybersecurity system (Law No. 2163-VIII Art. 8 part 2): SSSCIP, National Police, SBU, Ministry of Defence, General Staff, an intelligence body, NBU, Ministry of Foreign Affairs"
+q7,yes,42,none,,yes,yes,Ні або не знаю,"No, or I don't know"
+q7,yes,47,kszi,kszi,,,Маємо комплексну систему захисту інформації (КСЗІ) з чинним атестатом або декларацією,We have a comprehensive information protection system (KSZI) with a valid attestation or declaration
+q7,yes,43,supply1,state-suppliers-1,,,"Постачаємо для систем держави чи ОКІІ, наша система не обробляє інформації замовника (I рівень ризику)",We supply state systems or CII; our own system does not process the customer's information (risk level I)
+q7,yes,44,supply2,state-suppliers-2,,,"Постачаємо для систем держави чи ОКІІ, наша система обробляє їхню відкриту або конфіденційну інформацію (II рівень)",We supply state systems or CII; our own system processes their open or confidential information (level II)
+q7,yes,45,supply3,state-suppliers-3,,,"Постачаємо для систем держави чи ОКІІ, наша система обробляє службову інформацію (III рівень)",We supply state systems or CII; our own system processes information for official use (level III)
+q7,yes,46,supply4,state-suppliers-4,,,"Постачаємо для систем держави чи ОКІІ, наша система обробляє державну таємницю (IV рівень)",We supply state systems or CII; our own system processes state secrets (level IV)
+q1,yes,2,stateCo,state-companies,,,"Акціонерне чи інше товариство, що належить державі (крім банків)",Joint-stock or other company owned by the state (except banks)

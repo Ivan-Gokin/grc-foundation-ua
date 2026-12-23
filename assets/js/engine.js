@@ -35,6 +35,7 @@
     D.provsBySource = {};
     provs.forEach((p) => (D.provsBySource[p.source_id] = D.provsBySource[p.source_id] || []).push(p));
     D.mappings = maps;
+    D.drivingProv = new Set(maps.filter((m) => m.control_id && m.relationship !== "no_relationship").map((m) => m.provision_id));
     return D;
   }
 
@@ -45,7 +46,9 @@
       const out = new Set(["general"]);
       const up = (id) => { if (out.has(id) || !D.sectorById[id]) return; out.add(id); D.parents[id].forEach(up); };
       sectors.forEach(up);
-      (D.presumed || PRESUMED).forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); });
+      // until nothing changes: a presumed code can itself bring a presumption (the Defence Forces hold information for
+      // official use, so they are a public body for it), and the result must not depend on the order of data/sectors.csv
+      for (let n = -1; n !== out.size;) { n = out.size; (D.presumed || PRESUMED).forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); }); }
       return out;
     }
     // selected sectors plus everything narrower (for provisions that apply to a sub-group only)
@@ -53,14 +56,23 @@
       const out = new Set(["general"]);
       const picked = new Set(sectors);
       // a reader who ticked a narrower industry code under a ticked parent (a bank under «Фінансовий сектор») is that
-      // sub-group, not every other one: descend only into the ticked children. Status codes keep descending into all
-      // children (a ministry with «Органи влади та ОМС» may also be a main NCS body).
+      // sub-group, not every other one: descend only into the ticked children. A public body that ticked a status code
+      // («Органи влади та ОМС») keeps descending into the information codes, but not into the main NCS bodies.
       const down = (id) => {
         if (out.has(id)) return;
         out.add(id);
         const kids = D.children[id] || [];
-        const chosen = D.sectorById[id] && D.sectorById[id].group === "industry" ? kids.filter((k) => picked.has(k)) : [];
-        (chosen.length ? chosen : kids).forEach(down);
+        const groupOf = (k) => (D.sectorById[k] || {}).group;
+        // a state or municipal enterprise ticks «Державний сектор» without a status code under it: it is not an authority,
+        // a main NCS body or a holder of information it did not tick, so it gets only the children it picked
+        if (groupOf(id) === "status" && kids.length && !kids.some((k) => groupOf(k) === "status" && picked.has(k))) {
+          kids.filter((k) => picked.has(k)).forEach(down);
+          return;
+        }
+        const chosen = groupOf(id) === "industry" ? kids.filter((k) => picked.has(k)) : [];
+        // the main NCS bodies are a closed list (Law No. 2163-VIII Art. 8 part 2) with a code and a questionnaire answer (q6)
+        // of their own: an authority is one of them only if it ticked the code
+        (chosen.length ? chosen : kids.filter((k) => k !== "ncs-bodies" || picked.has(k))).forEach(down);
       };
       sectors.forEach(down);
       (expandedSectors(sectors) || []).forEach((id) => out.add(id));
@@ -78,6 +90,13 @@
     function sourceApplies(src, exp) {
       if (!exp) return true;
       return (D.applBySource[src.id] || []).some((a) => rowApplies(a, exp));
+    }
+    // How sure it is that an act reaches the reader (data/applicability.csv, «confidence»): "" when a row without a mark
+    // applies; "low" when binding acts refer to the document only in general terms or its force is not confirmed
+    // (AUTH-63); "potential" when no binding act refers to it for this reader at all
+    function sourceConfidence(src, exp) {
+      const got = exp ? (D.applBySource[src.id] || []).filter((a) => rowApplies(a, exp)).map((a) => a.confidence || "") : [];
+      return !got.length || got.includes("") ? "" : got.includes("low") ? "low" : "potential";
     }
     // The link to the EU market (sector group «eu»): an EU act reaches a Ukrainian reader only through it, so its
     // applicability rows name an EU-market code (data/sectors.csv) as the sector or in «requires».
@@ -114,9 +133,13 @@
         if (src.status === "repealed" && !st.repealed) return false;
         if ((src.status === "draft" || src.status === "not_yet_in_force") && !st.pending) return false;
         if (!st.context && src.role !== "requirements") return false;
-        if (src.domain === "records" && !st.records) return false;
+        // a records-management act stays out of the list unless it drives a control for this reader: a lock without its act is unexplained
+        if (src.domain === "records" && !st.records
+          && !(exp && (D.provsBySource[src.id] || []).some((p) => D.drivingProv.has(p.id) && provisionVisible(p, exp, st)))) return false;
       }
       if (!st.rec && src.binding !== "mandatory") return false;
+      // a potentially applicable act goes with the recommended ones: it locks nothing
+      if (!st.rec && sourceConfidence(src, exp) === "potential") return false;
       if (forSources && st.scope === "reference") return sourceApplies(src, exp) || sourceAppliesLoose(src, exp);
       return sourceApplies(src, exp);
     }
@@ -134,7 +157,7 @@
         if (!parts.every((x) => (x.startsWith("!") ? !exp.has(x.slice(1)) : down.has(x)))) return false;
         const pos = parts.filter((x) => !x.startsWith("!"));
         const cover = rows.filter((a) => !pos.length || pos.some((x) => ancestorsOf(x).has(a.sector_id)));
-        return !cover.length || cover.some((a) => rowApplies(a, exp, pos));
+        return !cover.length || cover.some((a) => rowApplies(a, exp, pos) && (st.rec || a.confidence !== "potential"));
       });
     }
     const isDraft = (m) => m.review_status === "draft" || m.review_status === "ai_draft";
@@ -150,7 +173,7 @@
       });
       return out;
     }
-    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, isEu, euDirect, sourceAppliesLoose, ancestorsOf, sourceVisible, provisionVisible, driversFor, isDraft };
+    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, sourceConfidence, isEu, euDirect, sourceAppliesLoose, ancestorsOf, sourceVisible, provisionVisible, driversFor, isDraft };
   }
 
   const api = { indexCore, create, listOf, PRESUMED, IN_EFFECT };

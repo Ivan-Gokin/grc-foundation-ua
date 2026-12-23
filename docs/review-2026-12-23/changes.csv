@@ -1,0 +1,905 @@
+workbook,provision,mapping,change,detail
+isms-baseline.xlsx,ua-cmu-1062-2018:p4,,provision changed: applies_to,applies_to: public-sector → public-sector+!banks
+isms-baseline.xlsx,ua-cmu-119-2024:p8,,provision added,"п. 8 Положення про формування та виконання Національної програми інформатизації; пп. 11, 12, пп. 1 п. 16 Порядку проведення експертизи Національної програми інформатизації та її складових"
+isms-baseline.xlsx,ua-cmu-1281-2025:p1,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p10,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p2,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p3,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p4,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p5,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p6,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p7,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p8,,provision changed: applies_to,applies_to: defence+public-sector → defence
+isms-baseline.xlsx,ua-cmu-1281-2025:p9,,provision changed: applies_to,applies_to: public-sector → public-sector;defence
+incident-response.xlsx,ua-cmu-1533-2025:np-10,,"provision changed: summary_uk, applies_to",applies_to: ncs-bodies;state-bodies;ki;kii → ncs-bodies;state-bodies;ki;kii;response-subject
+incident-response.xlsx,ua-cmu-1533-2025:np-12,,provision changed: applies_to,applies_to: ncs-bodies;state-bodies;ki;kii → ncs-bodies;state-bodies;ki;kii;response-subject
+incident-response.xlsx,ua-cmu-1533-2025:np-18,,provision changed: applies_to,applies_to: ncs-bodies;state-bodies;ki+!banks;kii+!banks;state-ir;state-secrets → ncs-bodies;state-bodies;ki+!finance;kii+!finance;state-ir+!banks;state-secrets
+incident-response.xlsx,ua-cmu-1533-2025:np-20,,provision changed: applies_to,applies_to: csirt-sectoral-regional;ki → csirt-sectoral-regional;ki+public-sector;ncs-bodies
+incident-response.xlsx,ua-cmu-1533-2025:np-5,,"provision changed: summary_uk, applies_to",applies_to: ncs-bodies;state-bodies;ki;kii → ncs-bodies;state-bodies;ki;kii;response-subject
+incident-response.xlsx,ua-cmu-1533-2025:np-8,,"provision changed: summary_uk, applies_to",applies_to: ncs-bodies;state-bodies;ki;kii → ncs-bodies;state-bodies;ki;kii;response-subject
+cloud.xlsx,ua-cmu-154-2025:pk-6,,provision changed: applies_to,applies_to: cloud-users+public-sector;cloud-users+state-ir;cloud-users+kii → cloud-users+public-sector;cloud-users+state-ir;cloud-users+state-secrets;cloud-users+kii
+cloud.xlsx,ua-cmu-154-2025:pn-10-2,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance
+cloud.xlsx,ua-cmu-154-2025:pn-11,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance
+cloud.xlsx,ua-cmu-154-2025:pn-3,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance
+cloud.xlsx,ua-cmu-154-2025:pn-4,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance
+cloud.xlsx,ua-cmu-154-2025:pn-5,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance
+cloud.xlsx,ua-cmu-154-2025:pn-6,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance
+cloud.xlsx,ua-cmu-154-2025:pn-7-1,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance;cloud
+cloud.xlsx,ua-cmu-154-2025:pn-7-3,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance
+cloud.xlsx,ua-cmu-154-2025:pn-8-1,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance;cloud
+cloud.xlsx,ua-cmu-154-2025:pn-8-4,,provision changed: applies_to,applies_to: cloud-users+public-sector+!finance;cloud-users+state-ir+!finance → cloud-users+public-sector+!finance;cloud-users+state-ir+!finance;cloud-users+state-secrets+!finance
+incident-response.xlsx,ua-cmu-1580-2025:p4,,provision changed: applies_to,applies_to: ∅ → kii;state-ir;state-secrets
+incident-response.xlsx,ua-cmu-1580-2025:p5,,provision changed: applies_to,applies_to: ∅ → kii;state-ir;state-secrets
+incident-response.xlsx,ua-cmu-1580-2025:p5-6-rs,,provision added,"п. 3 абз. другий, п. 5, 6 Порядку"
+system-protection.xlsx,ua-cmu-205-2025:p17-1,,"provision changed: ref_uk, summary_uk","ref_uk: п. 16 абз. 2, 17, 17-1, 18 абз. 1, 4–6 Обов'язкових вимог; додаток 1 → п. 16 абз. 2, 17, 17-1, 18 абз. 1, 4–6, 9 Обов'язкових вимог; додаток 1"
+system-protection.xlsx,ua-cmu-205-2025:p26,,"provision changed: ref_uk, summary_uk","ref_uk: п. 24 пп. 3, п. 26 пп. 3 та абз. останній Обов'язкових вимог → п. 23, п. 24 пп. 3, п. 26 пп. 3 та абз. останній Обов'язкових вимог; додаток 1"
+system-protection.xlsx,ua-cmu-205-2025:p33-1,,provision changed: summary_uk,
+system-protection.xlsx,ua-cmu-205-2025:p9,,provision added,"п. 3 пп. 7, п. 8, 9, 12 Обов'язкових вимог; додаток 1"
+incident-response.xlsx,ua-cmu-497-2023:p15,,provision changed: applies_to,applies_to: state-ir;kii → ∅
+system-protection.xlsx,ua-cmu-688-2005:p10-12,,provision added,"п. 10–12, 23 Положення (з п. 1)"
+law-80-94-vr.xlsx,ua-cmu-764-2024:v32,,provision changed: summary_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v45,,provision changed: summary_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v70,,"provision changed: ref_uk, summary_uk","ref_uk: п. 62, 70 абз. 2–5, 72, 73 Вимог → п. 62, 70, 72, 73 Вимог"
+law-80-94-vr.xlsx,ua-cmu-764-2024:v77,,provision changed: summary_uk,
+critical-infrastructure.xlsx,ua-cmu-943-2020:p20,,"provision changed: ref_uk, summary_uk","ref_uk: п. 12, 20, 21, 23 Порядку → п. 12, 13, 20, 21, 23 Порядку"
+nbu.xlsx,ua-law-1591-ix:a25,,"provision changed: ref_uk, summary_uk","ref_uk: ч. 6, 10 ст. 25 → ч. 3 абз. 2, ч. 4, 6, 10 ст. 25; ч. 3, 5 ст. 61"
+nbu.xlsx,ua-law-1591-ix:a38-19,,provision changed: ref_uk,"ref_uk: пп. 2, 4–7 ч. 19, п. 1 ч. 21 ст. 38 → пп. 2, 4–7 ч. 19, п. 1 ч. 21 ст. 38; ч. 1–3 ст. 32"
+nbu.xlsx,ua-law-1591-ix:a51,,"provision changed: ref_uk, summary_uk",ref_uk: ч. 1–3 ст. 51; п. 64 ч. 1 ст. 1 → ч. 1–3 ст. 51; п. 64 ч. 1 ст. 1; ч. 17 ст. 86
+nbu.xlsx,ua-law-1591-ix:a53-1,,provision changed: summary_uk,
+nbu.xlsx,ua-law-1591-ix:a54,,provision changed: summary_uk,
+nbu.xlsx,ua-law-1591-ix:a81-6,,provision added,"п. 8 ч. 1 ст. 78; ч. 1, 6 ст. 81; ч. 6, 12 ст. 82; п. 6 ч. 8 ст. 11"
+system-protection.xlsx,ua-law-1907-ix:a36-p1,,"provision changed: ref_uk, summary_uk","ref_uk: ст. 36 ч. 1 абз. 3 пп. 2–5, 9–11; ст. 36 ч. 4; ст. 38 ч. 1 абз. 2; ст. 7 ч. 1 → ст. 36 ч. 1 абз. 3 пп. 2–5, 9–11; ст. 36 ч. 4; ст. 38 ч. 1 абз. 2; ст. 7 ч. 1; ст. 37 ч. 1; ст. 14 ч. 1 п. 3"
+system-protection.xlsx,ua-law-1907-ix:a39-p1,,provision changed: summary_uk,
+system-protection.xlsx,ua-law-1907-ix:a46-p2,,provision changed: ref_uk,"ref_uk: ст. 46 ч. 2 абз. 3 п. 3, абз. 4 → ст. 46 ч. 2 абз. 2 п. 3, абз. 3"
+nbu.xlsx,ua-law-1953-ix:a11-p2,,provision added,"ст. 11 ч. 1, 2, 7 (зі ст. 10 ч. 1, 2)"
+nbu.xlsx,ua-law-1953-ix:a11-p3,,provision added,ст. 11 ч. 3
+law-80-94-vr.xlsx,ua-law-2155-viii:a13-p5,,provision changed: ref_uk,"ref_uk: ст. 13 ч. 5 абз. 4, 5, 7, 8 → ст. 13 ч. 5 абз. 4, 5, 7, 8; ст. 24 ч. 2"
+law-80-94-vr.xlsx,ua-law-2155-viii:a14,,provision changed: applies_to,applies_to: public-sector;state-ir → public-sector+!banks;state-ir+!banks
+law-80-94-vr.xlsx,ua-law-2155-viii:a15-3,,provision changed: applies_to,applies_to: public-sector;state-ir → public-sector+!banks;state-ir+!banks
+law-80-94-vr.xlsx,ua-law-2155-viii:a17,,provision changed: applies_to,applies_to: public-sector → public-sector+!banks
+isms-baseline.xlsx,ua-law-2163-viii:a6-p2,,provision changed: applies_to,applies_to: ki;kii → ki+!finance;kii+!finance
+isms-baseline.xlsx,ua-law-2163-viii:a8-p7,,provision changed: applies_to,applies_to: state-ir;public-sector;kii → state-ir;public-sector;kii;state-secrets
+isms-baseline.xlsx,ua-law-2163-viii:a9-1-p7-3,,provision changed: applies_to,applies_to: ncs-bodies;state-bodies;security-services → csirt-sectoral-regional;ncs-bodies
+isms-baseline.xlsx,ua-law-2163-viii:a9-p3-2-8,,provision changed: applies_to,applies_to: state-bodies;ncs-bodies;defence;security-services → csirt-sectoral-regional;ncs-bodies
+isms-baseline.xlsx,ua-law-2163-viii:a9-p3-4-2,,provision changed: applies_to,applies_to: ncs-bodies;state-bodies;security-services;ki → ki;ncs-bodies;response-subject
+isms-baseline.xlsx,ua-law-2163-viii:a9-p3-5-2,,provision changed: applies_to,applies_to: ki;ncs-bodies;state-bodies;defence;security-services → csirt-sectoral-regional;ki+public-sector;ncs-bodies
+personal-data.xlsx,ua-law-2297-vi:a7-p2-6,,provision changed: applies_to,applies_to: health;public-sector → health;public-sector+!banks
+isms-baseline.xlsx,ua-law-2657-xii:a11-p2,,provision changed: applies_to,applies_to: personal-data → ∅
+isms-baseline.xlsx,ua-law-2657-xii:a11-p2-2,,provision changed: applies_to,applies_to: personal-data → ∅
+isms-baseline.xlsx,ua-law-2657-xii:a19-1,,provision changed: applies_to,applies_to: ki;ict-suppliers → ki;kii;ict-suppliers
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11-3,,provision added,ст. 8 ч. 11 п. 3
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,,"provision changed: ref_uk, summary_uk",ref_uk: ст. 8 ч. 11 пп. 2–3 → ст. 8 ч. 11 п. 2
+isms-baseline.xlsx,ua-law-851-iv:a7,,"provision changed: ref_uk, summary_uk",ref_uk: ст. 7 → ст. 7; ст. 8 ч. 3
+isms-baseline.xlsx,ua-moj-1000-2015:r16,,provision changed: summary_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r8,,"provision changed: ref_uk, summary_uk","ref_uk: розд. VIII гл. 1 пп. 8, 9, 11; гл. 2 п. 2; гл. 3 п. 1; гл. 7 пп. 5, 8, 12, 16; гл. 8 пп. 2, 3, 16–19 → розд. VIII гл. 1 пп. 8, 9, 11; гл. 2 пп. 2, 3; гл. 3 пп. 1, 2; гл. 7 пп. 5, 8, 12, 16; гл. 8 пп. 2, 3, 16–19"
+nbu.xlsx,ua-nbu-123-2024:p129,,"provision changed: ref_uk, summary_uk","ref_uk: пп. 4, 8 п. 129 глави 23 розділу VI → пп. 4, 8, 9 п. 129 глави 23 розділу VI"
+nbu.xlsx,ua-nbu-123-2024:p152,,"provision changed: ref_uk, summary_uk","ref_uk: п. 152–154, пп. 5 п. 156 глави 25 розділу VI → п. 152–154, пп. 5 п. 156 глави 25 розділу VI; п. 47–49 глави 8, п. 56 глави 10 розділу III"
+nbu.xlsx,ua-nbu-123-2024:p37-4,,provision added,пп. 4 п. 37 глави 6; пп. 3 п. 46 глави 8 розділу III
+nbu.xlsx,ua-nbu-123-2024:p46,,provision added,"пп. 1, 2 п. 46 глави 8; пп. 7 п. 37 глави 6; пп. 3 п. 51 глави 9 розділу III"
+nbu.xlsx,ua-nbu-123-2024:p53,,provision added,"п. 53–55 глави 10; п. 59 глави 10; п. 67, 75 глави 12 розділу III"
+nbu.xlsx,ua-nbu-123-2024:p83,,"provision changed: ref_uk, summary_uk","ref_uk: п. 83 глави 13; п. 60, пп. 12, 13 п. 61 глави 11 розділу III → п. 83 глави 13; п. 60, 61, 63, 64 глави 11 розділу III"
+nbu.xlsx,ua-nbu-172-2023:p11,,provision changed: summary_uk,
+nbu.xlsx,ua-nbu-172-2023:p28,,provision added,"п. 28 розділу III; п. 48 розділу V; п. 67 розділу IX; пп. 76, 77 розділу X Положення"
+nbu.xlsx,ua-nbu-172-2023:p7,,provision changed: ref_uk,"ref_uk: п. 3 постанови; пп. 3, 7, 10, 13 розділу I; пп. 58, 60 розділу VIII Положення → п. 3 постанови; пп. 3, 5, 7, 10, 13 розділу I; п. 19 розділу II; пп. 58, 60 розділу VIII Положення"
+nbu.xlsx,ua-nbu-178-2022:el-030,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p5,,"provision changed: ref_uk, summary_uk","ref_uk: розд. 5, 6, 11, 12.4, 12.5 → розд. 5, 6, 10, 11, 12.4, 12.5, 13"
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,,"provision changed: ref_uk, summary_uk","ref_uk: розд. 7, 8, 9.2 → розд. 7, 8, 9.2, 9.3.2, 12.2, додаток"
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5,,"provision changed: summary_uk, applies_to",applies_to: ∅ → state-ir;public-sector
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5-2-3,,provision changed: applies_to,applies_to: ∅ → state-ir;public-sector
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5-2-4,,provision changed: applies_to,applies_to: ∅ → state-ir;public-sector
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5-ss,,provision added,"розд. 5.1 (табл. 5.1), 5.2.1, 5.2.3, 5.2.4 (дії оцінювача)"
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6,,"provision changed: ref_uk, summary_uk","ref_uk: розд. 6.1.8, 6.2.3, 6.3.2–6.3.5 → розд. 6.1.8, 6.2.3, 6.3.2–6.3.5, 8.4 (абз. другий)"
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5-3,,"provision changed: ref_uk, summary_uk","ref_uk: розд. 6.3.6, 6.5.2–6.5.12 → розд. 6.3.6, 6.5.2–6.5.12, 8.3, 8.5"
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c8,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w6,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-2.6-004-21:a5,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z5,,provision changed: applies_to,applies_to: state-ir → kszi;state-ir
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z6,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-3.6-006-24:v7-2,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-1,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-3,,"provision changed: ref_uk, summary_uk","ref_uk: розд. 6.3, 6.4 → розд. 5.4, 6.3, 6.4"
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,,provision changed: summary_uk,
+law-80-94-vr.xlsx,ua-pres-505-1998:p12,,provision added,п. 12 Положення
+law-80-94-vr.xlsx,ua-pres-505-1998:p7,,"provision changed: ref_uk, summary_uk","ref_uk: п. 7, 8, 12 Положення → п. 7, 8 Положення"
+incident-response.xlsx,ua-ssscip-143-2026:mr-3-5,,provision changed: applies_to,applies_to: ∅ → ki;kii;public-sector;response-subject;state-ir;state-secrets
+incident-response.xlsx,ua-ssscip-143-2026:tax-3-4,,provision changed: applies_to,applies_to: ∅ → ki;kii;public-sector;response-subject;state-ir;state-secrets
+isms-baseline.xlsx,ua-ssscip-285-2026:ann1,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:ea-ann2,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:ea-i-2-3,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:ea-i-4,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:ea-ii-12,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:ea-ii-3-4,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:ea-ii-6,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:ea-ii-7-8,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:ea-ii-9-11,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:form,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:rp-10-12,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:rp-5-6,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:rp-7,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:rp-8-11,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:sa-ea-ii-2,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:sa-ea-ii-5,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:sa-ii-3-4,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:sa-ii-6,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:sa-ii-7,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-285-2026:sa-ii-8-ea-ii-13,,provision changed: applies_to,applies_to: ki;kii;state-ir → ki;kii;state-ir;state-secrets;defence
+isms-baseline.xlsx,ua-ssscip-836-2025:pd-4,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:pd-5,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-2;state-suppliers-3;state-suppliers-4
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-4-15,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-4-16-18,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-4-2-3,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-4-4-13-14,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-4-5,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-4-6-7,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-4-8,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-4-9-12,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-1
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-5,,provision changed: applies_to,applies_to: ict-suppliers;vendors;cloud → state-suppliers-2;state-suppliers-3;state-suppliers-4
+system-protection.xlsx,ua-ssscip-871-2026:o2,,provision added,"розд. II пп. 1, 2"
+system-protection.xlsx,ua-ssscip-871-2026:o3,,provision added,розд. II п. 3
+system-protection.xlsx,ua-ssscip-871-2026:o4,,provision added,"розд. II пп. 4, 7"
+system-protection.xlsx,ua-ssscip-871-2026:o5,,provision added,розд. II п. 5; розд. III п. 15
+system-protection.xlsx,ua-ssscip-871-2026:o6,,provision added,розд. II п. 6; розд. III п. 10
+system-protection.xlsx,ua-ssscip-871-2026:o8-1,,provision added,розд. II п. 8 підп. 1; розд. III п. 8
+system-protection.xlsx,ua-ssscip-871-2026:o8-2,,provision added,розд. II п. 8 підп. 2; розд. III п. 13
+system-protection.xlsx,ua-ssscip-871-2026:o9,,provision added,розд. II п. 9
+system-protection.xlsx,ua-ssscip-871-2026:s1,,provision added,розд. I пп. 1–4
+system-protection.xlsx,ua-ssscip-871-2026:s5,,provision added,розд. I п. 5
+system-protection.xlsx,ua-ssscip-871-2026:t1,,provision added,розд. III пп. 1–4
+system-protection.xlsx,ua-ssscip-871-2026:t11,,provision added,розд. III п. 11
+system-protection.xlsx,ua-ssscip-871-2026:t14,,provision added,розд. III п. 14
+system-protection.xlsx,ua-ssscip-871-2026:t5,,provision added,"розд. III пп. 5, 6"
+system-protection.xlsx,ua-ssscip-871-2026:t7,,provision added,"розд. III пп. 7, 12"
+system-protection.xlsx,ua-ssscip-871-2026:t9,,provision added,розд. III п. 9
+incident-response.xlsx,ua-ssscip-94-2008:p3,,provision added,"п. 3 (з пп. 1, 2; додатки 1, 2)"
+isms-baseline.xlsx,ua-cmu-1062-2018:p4,iso27001-2022 9.1,mapping changed: parameter_uk,
+critical-infrastructure.xlsx,ua-cmu-1109-2020:m3,iso27001-2022 A.5.31,mapping deleted,intersects_with
+critical-infrastructure.xlsx,ua-cmu-1109-2020:m3,iso27001-2022 —,mapping changed: notes_uk,
+isms-baseline.xlsx,ua-cmu-119-2024:p8,csf-2.0 —,mapping added,no_relationship/none
+isms-baseline.xlsx,ua-cmu-119-2024:p8,iso27001-2022 —,mapping added,no_relationship/none
+isms-baseline.xlsx,ua-cmu-119-2024:p9,csf-2.0 —,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-cmu-119-2024:p9,iso27001-2022 A.5.8,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-cmu-119-2024:p9,iso27001-2022 —,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-1298-2023:c8,csf-2.0 GV.OC-03,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-cmu-1298-2023:c8,csf-2.0 —,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-cmu-1298-2023:c8,iso27001-2022 A.5.36,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-cmu-1298-2023:c8,iso27001-2022 —,"mapping changed: parameter_uk, notes_uk",
+incident-response.xlsx,ua-cmu-1533-2025:np-11,csf-2.0 RS.MA-02,"mapping changed: parameter_uk, notes_uk",
+incident-response.xlsx,ua-cmu-1533-2025:np-20,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+incident-response.xlsx,ua-cmu-1533-2025:np-20,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+incident-response.xlsx,ua-cmu-1533-2025:np-20,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+cloud.xlsx,ua-cmu-154-2025:pk-6,csf-2.0 GV.SC-06,mapping changed: parameter_uk,
+cloud.xlsx,ua-cmu-154-2025:pk-6,iso27001-2022 A.5.23,mapping changed: parameter_uk,
+cloud.xlsx,ua-cmu-154-2025:pn-10,csf-2.0 PR.DS-11,"mapping changed: parameter_uk, notes_uk",
+cloud.xlsx,ua-cmu-154-2025:pn-10,iso27001-2022 A.8.13,"mapping changed: parameter_uk, notes_uk",
+cloud.xlsx,ua-cmu-154-2025:vn-8-9,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+cloud.xlsx,ua-cmu-154-2025:vn-8-9,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+incident-response.xlsx,ua-cmu-1580-2025:p5-6-rs,csf-2.0 ID.RA-02,mapping added,intersects_with/partial
+incident-response.xlsx,ua-cmu-1580-2025:p5-6-rs,csf-2.0 ID.RA-08,mapping added,intersects_with/partial
+incident-response.xlsx,ua-cmu-1580-2025:p5-6-rs,csf-2.0 —,mapping added,no_relationship/none
+incident-response.xlsx,ua-cmu-1580-2025:p5-6-rs,iso27001-2022 A.5.7,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-cmu-1668-2025:p23-3,iso27001-2022 A.8.34,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-cmu-1668-2025:p23-3,iso27001-2022 —,mapping changed: notes_uk,
+isms-baseline.xlsx,ua-cmu-1799-2025:p10,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-cmu-1799-2025:p10,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-cmu-1799-2025:p18,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-cmu-1799-2025:p18,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-cmu-1799-2025:p22,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-cmu-1799-2025:p22,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-cmu-1799-2025:p4,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-cmu-1799-2025:p4,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-cmu-1799-2025:p7,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-cmu-1799-2025:p7,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-205-2025:p11,csf-2.0 —,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-cmu-205-2025:p17-1,csf-2.0 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-cmu-205-2025:p17-1,iso27001-2022 A.5.37,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-205-2025:p26,csf-2.0 PR.PS-06,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-cmu-205-2025:p26,iso27001-2022 A.8.29,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-cmu-205-2025:p3-1,csf-2.0 GV.OC-04,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-205-2025:p3-1,csf-2.0 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-cmu-205-2025:p3-1,iso27001-2022 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-cmu-205-2025:p33-1,csf-2.0 ID.IM-02,mapping changed: parameter_uk,
+system-protection.xlsx,ua-cmu-205-2025:p33-1,csf-2.0 PR.DS-11,mapping changed: parameter_uk,
+system-protection.xlsx,ua-cmu-205-2025:p33-1,csf-2.0 PR.IR-03,mapping changed: parameter_uk,
+system-protection.xlsx,ua-cmu-205-2025:p33-1,iso27001-2022 A.5.30,mapping changed: parameter_uk,
+system-protection.xlsx,ua-cmu-205-2025:p33-1,iso27001-2022 A.8.13,mapping changed: parameter_uk,
+system-protection.xlsx,ua-cmu-205-2025:p33-1,iso27001-2022 A.8.14,mapping changed: parameter_uk,
+system-protection.xlsx,ua-cmu-205-2025:p9,csf-2.0 ID.AM-08,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-205-2025:p9,csf-2.0 PR.PS-06,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-205-2025:p9,iso27001-2022 A.5.8,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-205-2025:p9,iso27001-2022 A.8.25,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-263-2022:p1-1,iso27001-2022 —,mapping changed: notes_uk,
+system-protection.xlsx,ua-cmu-263-2022:p1-1-2,csf-2.0 PR.AA-05,mapping deleted,intersects_with
+system-protection.xlsx,ua-cmu-263-2022:p1-1-2,csf-2.0 PR.IR-03,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-cmu-263-2022:p1-1-2,iso27001-2022 A.5.15,mapping deleted,intersects_with
+system-protection.xlsx,ua-cmu-263-2022:p1-1-2,iso27001-2022 A.5.30,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-cmu-263-2022:p4,csf-2.0 GV.SC-10,mapping changed: notes_uk,
+system-protection.xlsx,ua-cmu-263-2022:p4,csf-2.0 PR.AA-05,mapping deleted,intersects_with
+system-protection.xlsx,ua-cmu-263-2022:p4,csf-2.0 PR.IR-03,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-263-2022:p4,csf-2.0 —,mapping changed: notes_uk,
+system-protection.xlsx,ua-cmu-263-2022:p4,iso27001-2022 A.5.15,mapping deleted,intersects_with
+system-protection.xlsx,ua-cmu-263-2022:p4,iso27001-2022 A.5.23,mapping changed: notes_uk,
+system-protection.xlsx,ua-cmu-263-2022:p4,iso27001-2022 A.5.30,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-263-2022:p4,iso27001-2022 —,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p16,csf-2.0 GV.OC-03,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p16,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+cmu-373-736.xlsx,ua-cmu-373-2006:p16,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+cmu-373-736.xlsx,ua-cmu-373-2006:p16,csf-2.0 ID.RA-06,"mapping changed: parameter_uk, notes_uk",
+cmu-373-736.xlsx,ua-cmu-373-2006:p16,iso27001-2022 6.1.3,"mapping changed: parameter_uk, notes_uk",
+cmu-373-736.xlsx,ua-cmu-373-2006:p16,iso27001-2022 A.5.31,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p17,csf-2.0 GV.RR-01,mapping deleted,intersects_with
+cmu-373-736.xlsx,ua-cmu-373-2006:p17,csf-2.0 —,mapping added,no_relationship/none
+cmu-373-736.xlsx,ua-cmu-373-2006:p17,iso27001-2022 5.1,mapping deleted,intersects_with
+cmu-373-736.xlsx,ua-cmu-373-2006:p17,iso27001-2022 —,mapping added,no_relationship/none
+cmu-373-736.xlsx,ua-cmu-373-2006:p17-2025,csf-2.0 ID.AM-05,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p17-2025,iso27001-2022 A.5.12,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p23,csf-2.0 GV.SC-05,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p23,csf-2.0 ID.RA-09,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p23,csf-2.0 PR.DS-01,mapping added,intersects_with/partial
+cmu-373-736.xlsx,ua-cmu-373-2006:p23,csf-2.0 PR.DS-02,mapping added,intersects_with/partial
+cmu-373-736.xlsx,ua-cmu-373-2006:p23,csf-2.0 —,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p23,iso27001-2022 A.5.21,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p23,iso27001-2022 A.8.24,mapping added,intersects_with/partial
+cmu-373-736.xlsx,ua-cmu-373-2006:p23,iso27001-2022 —,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p27,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+cmu-373-736.xlsx,ua-cmu-373-2006:p27,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+cmu-373-736.xlsx,ua-cmu-373-2006:p28,csf-2.0 GV.RM-06,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p28,csf-2.0 ID.RA-05,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p28,iso27001-2022 6.1.2,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p28,iso27001-2022 8.2,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p29,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p29,csf-2.0 RS.MA-01,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p29,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p29,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p32,csf-2.0 PR.AT-01,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p32,iso27001-2022 A.6.3,mapping changed: notes_uk,
+cmu-373-736.xlsx,ua-cmu-373-2006:p6,csf-2.0 ID.AM-05,mapping deleted,intersects_with
+cmu-373-736.xlsx,ua-cmu-373-2006:p6,iso27001-2022 A.5.12,mapping deleted,intersects_with
+incident-response.xlsx,ua-cmu-497-2023:p15,csf-2.0 ID.RA-08,mapping changed: parameter_uk,
+incident-response.xlsx,ua-cmu-497-2023:p15,iso27001-2022 A.8.8,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-cmu-518-2019:p5,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-cmu-518-2019:p5,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-cmu-518-2019:p5,csf-2.0 —,mapping changed: notes_uk,
+system-protection.xlsx,ua-cmu-688-2005:p10-12,csf-2.0 ID.AM-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-688-2005:p10-12,csf-2.0 ID.AM-02,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-688-2005:p10-12,csf-2.0 ID.AM-04,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-688-2005:p10-12,csf-2.0 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-cmu-688-2005:p10-12,iso27001-2022 A.5.9,mapping added,intersects_with/partial
+system-protection.xlsx,ua-cmu-688-2005:p10-12,iso27001-2022 —,mapping added,no_relationship/none
+incident-response.xlsx,ua-cmu-75-2025:p56,iso27001-2022 A.5.31,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-cmu-764-2024:v105,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v105,iso27001-2022 A.8.24,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v32,csf-2.0 PR.AA-02,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v32,iso27001-2022 A.5.16,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v45,csf-2.0 PR.PS-04,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v45,iso27001-2022 A.8.17,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v70,csf-2.0 PR.DS-02,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v70,iso27001-2022 A.8.24,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v77,csf-2.0 PR.DS-02,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-cmu-764-2024:v77,iso27001-2022 A.5.14,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-cmu-764-2024:v8,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v8,iso27001-2022 A.5.36,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v8,iso27001-2022 A.8.24,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v98,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-cmu-764-2024:v98,iso27001-2022 A.5.33,mapping changed: parameter_uk,
+critical-infrastructure.xlsx,ua-cmu-818-2023:p1,csf-2.0 PR.AA-05,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-cmu-818-2023:p1,csf-2.0 PR.DS-02,mapping changed: parameter_uk,
+critical-infrastructure.xlsx,ua-cmu-818-2023:p1,iso27001-2022 A.5.12,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-cmu-818-2023:p1,iso27001-2022 A.5.13,"mapping changed: parameter_uk, notes_uk",
+critical-infrastructure.xlsx,ua-cmu-818-2023:p1,iso27001-2022 A.5.14,"mapping changed: parameter_uk, notes_uk",
+critical-infrastructure.xlsx,ua-cmu-818-2023:p1,iso27001-2022 A.6.6,mapping added,intersects_with/partial
+critical-infrastructure.xlsx,ua-cmu-818-2023:p1,iso27001-2022 A.8.24,"mapping changed: parameter_uk, notes_uk",
+critical-infrastructure.xlsx,ua-cmu-818-2023:p1,iso27001-2022 A.8.3,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-cmu-818-2023:p3,csf-2.0 GV.OC-03,mapping deleted,intersects_with
+critical-infrastructure.xlsx,ua-cmu-818-2023:p3,csf-2.0 —,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-cmu-818-2023:p3,iso27001-2022 A.5.31,mapping deleted,intersects_with
+critical-infrastructure.xlsx,ua-cmu-818-2023:p3,iso27001-2022 —,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-cmu-943-2020:p16,iso27001-2022 A.5.12,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-cmu-943-2020:p20,csf-2.0 ID.AM-07,mapping added,intersects_with/partial
+critical-infrastructure.xlsx,ua-cmu-943-2020:p20,iso27001-2022 A.5.12,mapping added,intersects_with/partial
+critical-infrastructure.xlsx,ua-cmu-943-2020:p20,iso27001-2022 A.5.31,mapping deleted,intersects_with
+critical-infrastructure.xlsx,ua-cmu-943-2020:p20,iso27001-2022 —,mapping changed: notes_uk,
+nbu.xlsx,ua-law-1591-ix:a19,csf-2.0 GV.OV-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a19,iso27001-2022 9.2,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a25,csf-2.0 GV.SC-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a25,csf-2.0 GV.SC-07,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a25,iso27001-2022 A.5.19,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a25,iso27001-2022 A.5.20,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a26,csf-2.0 GV.SC-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a26,iso27001-2022 A.5.20,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a38-19,csf-2.0 —,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a38-19,iso27001-2022 —,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a40-6,csf-2.0 PR.PS-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a40-6,iso27001-2022 A.8.15,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a51,csf-2.0 DE.AE-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a51,csf-2.0 RS.MI-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a51,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a53-1,csf-2.0 PR.DS-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a53-1,iso27001-2022 A.5.14,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a54,csf-2.0 PR.DS-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a54,iso27001-2022 A.5.14,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a66-1,csf-2.0 GV.PO-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a66-1-3,csf-2.0 DE.AE-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a66-1-3,csf-2.0 ID.IM-03,mapping deleted,intersects_with
+nbu.xlsx,ua-law-1591-ix:a66-1-3,csf-2.0 ID.IM-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a66-1-3,iso27001-2022 A.5.27,mapping deleted,intersects_with
+nbu.xlsx,ua-law-1591-ix:a67-1,csf-2.0 PR.DS-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a67-1,csf-2.0 PR.PS-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a67-4,csf-2.0 GV.RR-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a67-4,iso27001-2022 A.6.2,mapping changed: notes_uk,
+nbu.xlsx,ua-law-1591-ix:a67-4,iso27001-2022 A.6.6,mapping deleted,intersects_with
+nbu.xlsx,ua-law-1591-ix:a68-1,csf-2.0 PR.AA-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a68-4,csf-2.0 PR.AA-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1591-ix:a81-6,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1591-ix:a81-6,iso27001-2022 10.2,mapping added,intersects_with/partial
+critical-infrastructure.xlsx,ua-law-1882-ix:a10-p4,csf-2.0 —,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a10-p4,iso27001-2022 —,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a12-p7,csf-2.0 PR.DS-01,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a12-p7,csf-2.0 PR.DS-02,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a12-p7,iso27001-2022 A.5.12,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-law-1882-ix:a12-p7,iso27001-2022 A.5.14,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a17,csf-2.0 GV.SC-05,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a17,csf-2.0 GV.SC-06,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a17,iso27001-2022 A.5.19,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a26-p6,csf-2.0 GV.OC-03,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a26-p6,iso27001-2022 A.5.31,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a26-p6,iso27001-2022 A.8.29,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a36-p1,csf-2.0 PR.PS-02,mapping changed: parameter_uk,
+system-protection.xlsx,ua-law-1907-ix:a36-p1,iso27001-2022 A.8.29,mapping added,intersects_with/partial
+system-protection.xlsx,ua-law-1907-ix:a36-p1,iso27001-2022 A.8.32,mapping changed: parameter_uk,
+system-protection.xlsx,ua-law-1907-ix:a36-p2,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+system-protection.xlsx,ua-law-1907-ix:a36-p2,iso27001-2022 A.5.10,mapping added,intersects_with/partial
+system-protection.xlsx,ua-law-1907-ix:a38-p2,csf-2.0 GV.SC-05,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a38-p2,iso27001-2022 A.5.23,mapping changed: notes_uk,
+system-protection.xlsx,ua-law-1907-ix:a39-p1,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-law-1907-ix:a39-p1,iso27001-2022 10.2,mapping added,intersects_with/partial
+system-protection.xlsx,ua-law-1907-ix:a43-p2,csf-2.0 ID.AM-03,mapping deleted,intersects_with
+system-protection.xlsx,ua-law-1907-ix:a43-p2,csf-2.0 PR.DS-02,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-law-1907-ix:a45-p1,iso27001-2022 A.5.5,mapping added,intersects_with/partial
+system-protection.xlsx,ua-law-1907-ix:a46-p2,csf-2.0 ID.IM-01,mapping changed: parameter_uk,
+system-protection.xlsx,ua-law-1907-ix:a46-p2,csf-2.0 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-law-1907-ix:a46-p2,iso27001-2022 10.2,mapping changed: parameter_uk,
+system-protection.xlsx,ua-law-1907-ix:a46-p2,iso27001-2022 —,mapping changed: parameter_uk,
+nbu.xlsx,ua-law-1953-ix:a11-p2,csf-2.0 GV.OC-03,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p2,csf-2.0 GV.SC-05,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p2,csf-2.0 PR.AA-05,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p2,csf-2.0 PR.DS-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p2,iso27001-2022 A.5.10,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p2,iso27001-2022 A.5.14,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p2,iso27001-2022 A.5.15,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p2,iso27001-2022 A.5.20,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p2,iso27001-2022 A.8.3,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p3,csf-2.0 GV.RR-04,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p3,iso27001-2022 A.6.2,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-1953-ix:a11-p3,iso27001-2022 A.6.6,mapping added,intersects_with/partial
+nbu.xlsx,ua-law-2121-iii:a45,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-1,csf-2.0 PR.AA-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-1,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-1,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-1,csf-2.0 —,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-1,iso27001-2022 A.5.17,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-1,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-1,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-1,iso27001-2022 —,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-law-2155-viii:a11-2,csf-2.0 RS.MI-01,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,csf-2.0 PR.AA-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,csf-2.0 —,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,iso27001-2022 A.5.17,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,iso27001-2022 A.8.24,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a12,iso27001-2022 —,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-law-2155-viii:a13-p5,csf-2.0 PR.AA-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a13-p5,iso27001-2022 A.8.24,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a26,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a26,iso27001-2022 A.5.33,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-2155-viii:a26,iso27001-2022 A.8.24,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-2163-viii:a6-p1-2,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-2163-viii:a6-p1-2,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-2163-viii:a6-p1-2,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-2163-viii:a6-p2,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-law-2163-viii:a6-p2,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-law-2163-viii:a8-p6,csf-2.0 PR.DS-11,"mapping changed: parameter_uk, notes_uk",
+isms-baseline.xlsx,ua-law-2163-viii:a8-p6,iso27001-2022 A.8.13,"mapping changed: parameter_uk, notes_uk",
+isms-baseline.xlsx,ua-law-2163-viii:a9-p3-4-2,csf-2.0 PR.DS-01,mapping changed: notes_uk,
+isms-baseline.xlsx,ua-law-2163-viii:a9-p3-4-2,iso27001-2022 A.5.10,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-law-2163-viii:a9-p3-5-2,csf-2.0 RS.CO-02,"mapping changed: parameter_uk, notes_uk",
+isms-baseline.xlsx,ua-law-2163-viii:a9-p3-5-2,iso27001-2022 A.5.24,"mapping changed: parameter_uk, notes_uk",
+isms-baseline.xlsx,ua-law-2163-viii:a9-p3-5-2,iso27001-2022 A.5.26,"mapping changed: parameter_uk, notes_uk",
+isms-baseline.xlsx,ua-law-2657-xii:a11-p2,csf-2.0 ID.AM-05,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-2657-xii:a11-p2,iso27001-2022 A.5.12,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-2657-xii:a19-1,csf-2.0 GV.OC-03,"mapping changed: parameter_uk, notes_uk",
+isms-baseline.xlsx,ua-law-2657-xii:a19-1,csf-2.0 PR.AA-05,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-law-2657-xii:a19-1,iso27001-2022 A.5.31,"mapping changed: parameter_uk, notes_uk",
+isms-baseline.xlsx,ua-law-2657-xii:a21-p2,csf-2.0 ID.AM-05,"mapping changed: parameter_uk, notes_uk",
+isms-baseline.xlsx,ua-law-2657-xii:a21-p2,iso27001-2022 A.5.12,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p1,csf-2.0 GV.PO-01,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p1,iso27001-2022 A.5.1,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11,csf-2.0 PR.DS-11,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11,iso27001-2022 A.8.13,"mapping changed: parameter_uk, notes_uk",
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11-3,csf-2.0 GV.SC-05,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11-3,csf-2.0 PR.DS-02,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11-3,csf-2.0 —,mapping added,no_relationship/none
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11-3,iso27001-2022 A.5.20,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11-3,iso27001-2022 A.5.23,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p11-3,iso27001-2022 —,mapping added,no_relationship/none
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,csf-2.0 GV.SC-05,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,csf-2.0 PR.DS-02,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,csf-2.0 PR.DS-11,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,csf-2.0 —,mapping deleted,no_relationship
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,iso27001-2022 A.5.20,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,iso27001-2022 A.5.23,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,iso27001-2022 A.7.10,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,iso27001-2022 A.8.13,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-law-80-94-vr:a8-p12,iso27001-2022 —,mapping deleted,no_relationship
+law-80-94-vr.xlsx,ua-law-80-94-vr:a9-p1,csf-2.0 GV.RR-01,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-law-80-94-vr:a9-p1,csf-2.0 —,mapping added,no_relationship/none
+law-80-94-vr.xlsx,ua-law-80-94-vr:a9-p1,iso27001-2022 5.1,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-law-80-94-vr:a9-p1,iso27001-2022 —,mapping added,no_relationship/none
+law-80-94-vr.xlsx,ua-law-80-94-vr:a9-p3,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-80-94-vr:a9-p3,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-80-94-vr:a9-p3,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+law-80-94-vr.xlsx,ua-law-80-94-vr:a9-p3,iso27001-2022 A.5.5,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-851-iv:a13-p3,csf-2.0 PR.DS-11,mapping changed: notes_uk,
+isms-baseline.xlsx,ua-law-851-iv:a13-p3,iso27001-2022 A.8.13,mapping changed: notes_uk,
+isms-baseline.xlsx,ua-law-851-iv:a7,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-851-iv:a7,iso27001-2022 A.5.33,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-law-851-iv:a9,csf-2.0 GV.PO-01,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-law-851-iv:a9,csf-2.0 —,mapping added,no_relationship/none
+isms-baseline.xlsx,ua-moj-1000-2015:r16,csf-2.0 RS.AN-03,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r16,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r16,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r8,csf-2.0 DE.CM-02,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r8,csf-2.0 PR.AA-06,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r8,csf-2.0 PR.IR-02,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r8,iso27001-2022 A.5.33,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r8,iso27001-2022 A.7.2,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-moj-1000-2015:r8,iso27001-2022 A.7.4,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-moj-1000-2015:r8,iso27001-2022 A.7.5,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p114,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p114,iso27001-2022 A.5.10,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p114,iso27001-2022 A.5.33,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p114,iso27001-2022 A.6.6,mapping deleted,intersects_with
+nbu.xlsx,ua-nbu-123-2024:p129,csf-2.0 ID.IM-03,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p129,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p129,iso27001-2022 10.1,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p132,csf-2.0 ID.RA-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p139,csf-2.0 GV.RM-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p139,csf-2.0 —,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p150,csf-2.0 PR.AT-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p152,csf-2.0 —,"mapping changed: parameter_uk, notes_uk",
+nbu.xlsx,ua-nbu-123-2024:p152,iso27001-2022 —,"mapping changed: parameter_uk, notes_uk",
+nbu.xlsx,ua-nbu-123-2024:p16,csf-2.0 GV.OV-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p16,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p171,csf-2.0 GV.OV-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p171,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p171,iso27001-2022 9.1,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p186-9,csf-2.0 DE.AE-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p186-9,csf-2.0 ID.IM-03,mapping deleted,intersects_with
+nbu.xlsx,ua-nbu-123-2024:p186-9,csf-2.0 ID.IM-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p186-9,csf-2.0 PR.DS-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p186-9,iso27001-2022 A.5.27,mapping deleted,intersects_with
+nbu.xlsx,ua-nbu-123-2024:p190,csf-2.0 PR.AA-06,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p190,csf-2.0 PR.IR-01,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-123-2024:p190,csf-2.0 PR.IR-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p190,iso27001-2022 A.7.3,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p190,iso27001-2022 A.7.8,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p193,csf-2.0 GV.RM-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p193,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p193,csf-2.0 GV.RR-04,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p193,csf-2.0 GV.SC-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p194,csf-2.0 GV.PO-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p194,csf-2.0 GV.RM-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p194,csf-2.0 ID.IM-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p194,iso27001-2022 A.5.1,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p195,csf-2.0 PR.DS-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p196,csf-2.0 GV.OV-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p196,csf-2.0 GV.RM-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p196-4,csf-2.0 DE.AE-08,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p196-4,csf-2.0 RS.AN-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p196-4,csf-2.0 RS.MA-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p198-1,iso27001-2022 A.5.37,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p198-2,csf-2.0 RS.MA-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p198-2,iso27001-2022 A.5.37,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p198-3,iso27001-2022 A.5.37,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p199-5,csf-2.0 PR.PS-03,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p199-5,iso27001-2022 A.7.10,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p199-7,iso27001-2022 A.8.1,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p200,csf-2.0 ID.IM-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p200,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p203,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p203,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p203,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p211,csf-2.0 RC.CO-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p213,csf-2.0 ID.RA-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p24,csf-2.0 GV.RR-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p24,csf-2.0 GV.RR-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p24,csf-2.0 ID.IM-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p37-4,csf-2.0 GV.RR-03,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p37-4,csf-2.0 PR.AT-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p37-4,iso27001-2022 7.2,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p37-4,iso27001-2022 A.6.3,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p41,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p46,csf-2.0 GV.PO-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p46,iso27001-2022 A.5.4,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p53,csf-2.0 —,mapping added,no_relationship/none
+nbu.xlsx,ua-nbu-123-2024:p53,iso27001-2022 A.5.37,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p57,csf-2.0 ID.AM-07,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p57,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p57,iso27001-2022 A.6.7,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p57-2,csf-2.0 ID.IM-04,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-123-2024:p57-2,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p57-2,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p57-2,csf-2.0 PR.DS-11,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p57-2,csf-2.0 RS.AN-06,mapping deleted,intersects_with
+nbu.xlsx,ua-nbu-123-2024:p57-2,csf-2.0 RS.AN-07,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p74-3,csf-2.0 ID.AM-08,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p74-3,csf-2.0 ID.RA-07,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p74-3,csf-2.0 PR.PS-06,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p74-3,iso27001-2022 A.8.29,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p79,csf-2.0 ID.AM-07,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p79,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p79,csf-2.0 —,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p79,iso27001-2022 A.5.14,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-123-2024:p79,iso27001-2022 A.6.6,mapping deleted,intersects_with
+nbu.xlsx,ua-nbu-123-2024:p83,csf-2.0 —,mapping added,no_relationship/none
+nbu.xlsx,ua-nbu-123-2024:p83,iso27001-2022 A.6.8,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-123-2024:p83,iso27001-2022 —,mapping added,no_relationship/none
+nbu.xlsx,ua-nbu-123-2024:p99,csf-2.0 PR.AT-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-143-2025:p33-2,iso27001-2022 A.8.30,mapping deleted,intersects_with
+nbu.xlsx,ua-nbu-172-2023:p11,csf-2.0 PR.AA-03,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-172-2023:p11,csf-2.0 PR.PS-04,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-172-2023:p11,iso27001-2022 A.8.15,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-172-2023:p11,iso27001-2022 A.8.5,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-172-2023:p28,csf-2.0 PR.DS-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-172-2023:p28,iso27001-2022 A.8.24,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-172-2023:p7,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-172-2023:p7,iso27001-2022 A.8.24,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-178-2022:el-014,csf-2.0 RS.CO-02,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-178-2022:el-014,iso27001-2022 A.5.26,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-178-2022:el-028,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-178-2022:el-032,csf-2.0 GV.OC-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-178-2022:el-032,iso27001-2022 A.5.31,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-4-2021:el-016,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-4-2021:el-021,iso27001-2022 A.5.18,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-4-2021:el-021,iso27001-2022 A.5.5,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-4-2021:el-021,iso27001-2022 —,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-43-2021:el-006,csf-2.0 RS.CO-02,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-43-2021:el-006,iso27001-2022 A.5.26,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-58-2023:p10,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-58-2023:p11,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-58-2023:p14,csf-2.0 PR.AA-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p14,iso27001-2022 A.8.24,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p14,iso27001-2022 A.8.5,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p17-3,csf-2.0 PR.AA-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p17-3,csf-2.0 PR.DS-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p17-3,iso27001-2022 A.5.14,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p17-3,iso27001-2022 A.8.5,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p72-1,csf-2.0 PR.DS-02,"mapping changed: parameter_uk, notes_uk",
+nbu.xlsx,ua-nbu-58-2023:p72-1,iso27001-2022 A.8.24,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-58-2023:p72-1,iso27001-2022 A.8.26,"mapping changed: parameter_uk, notes_uk",
+nbu.xlsx,ua-nbu-58-2023:p84,csf-2.0 ID.IM-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p84,csf-2.0 RC.CO-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-58-2023:p84,iso27001-2022 A.5.30,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-64-2018:el-039,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-66-2026:p22-1,csf-2.0 GV.OC-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-1,csf-2.0 ID.IM-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-1,iso27001-2022 A.5.30,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-2,csf-2.0 ID.IM-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-2,iso27001-2022 A.5.30,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-2-tr,csf-2.0 ID.IM-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-2-tr,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-3,csf-2.0 ID.RA-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-3,iso27001-2022 A.5.6,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-3,iso27001-2022 A.5.7,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-4,csf-2.0 PR.AT-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-4,csf-2.0 PR.AT-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-4,iso27001-2022 7.2,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p22-4,iso27001-2022 A.6.3,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p23,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p23,iso27001-2022 A.5.2,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p25,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p25,iso27001-2022 A.5.2,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-1,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-1,iso27001-2022 A.5.15,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-1,iso27001-2022 A.5.18,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-2,csf-2.0 ID.AM-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-2,csf-2.0 ID.AM-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-2,csf-2.0 PR.PS-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-2,iso27001-2022 A.5.9,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-2,iso27001-2022 A.8.15,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-3,csf-2.0 ID.IM-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-3,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-4,csf-2.0 PR.DS-11,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-4,csf-2.0 PR.PS-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-4,iso27001-2022 A.5.30,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-4,iso27001-2022 A.8.13,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-5,csf-2.0 PR.IR-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-5,iso27001-2022 A.5.30,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-5,iso27001-2022 A.8.14,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-6,csf-2.0 ID.RA-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-6,csf-2.0 PR.PS-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-6,iso27001-2022 A.8.8,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-7,csf-2.0 DE.CM-09,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-7,csf-2.0 PR.PS-05,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p27-7,iso27001-2022 A.8.7,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p29,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p29,csf-2.0 GV.RR-04,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p29,iso27001-2022 7.2,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p29,iso27001-2022 A.5.2,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p31,csf-2.0 GV.OC-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p31,iso27001-2022 A.5.31,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-66-2026:p31,iso27001-2022 A.5.34,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-80-2025:p29-12,iso27001-2022 A.5.14,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-80-2025:p29-12,iso27001-2022 A.8.26,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-80-2025:p29-8,csf-2.0 PR.DS-02,"mapping changed: parameter_uk, notes_uk",
+nbu.xlsx,ua-nbu-80-2025:p29-8,iso27001-2022 A.5.14,"mapping changed: parameter_uk, notes_uk",
+nbu.xlsx,ua-nbu-80-2025:p29-8,iso27001-2022 A.8.24,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-80-2025:p29-8,iso27001-2022 A.8.26,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-80-2025:p32,iso27001-2022 A.8.3,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-80-2025:p34-5,csf-2.0 PR.DS-02,"mapping changed: parameter_uk, notes_uk",
+nbu.xlsx,ua-nbu-80-2025:p34-5,iso27001-2022 A.5.17,"mapping changed: parameter_uk, notes_uk",
+nbu.xlsx,ua-nbu-80-2025:p42,csf-2.0 PR.IR-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-80-2025:p42,iso27001-2022 A.8.31,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-80-2025:p42,iso27001-2022 A.8.33,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-80-2025:p47,csf-2.0 PR.AA-05,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-80-2025:p47,iso27001-2022 A.5.15,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-88-2019:el-022,csf-2.0 GV.OV-03,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-88-2019:el-022,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-88-2019:el-022,iso27001-2022 9.2,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-88-2019:el-022,iso27001-2022 A.5.35,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-88-2019:el-038,csf-2.0 GV.RR-01,mapping changed: parameter_uk,
+nbu.xlsx,ua-nbu-95-2017:el-025,iso27001-2022 A.5.14,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-95-2017:el-030,iso27001-2022 A.5.14,mapping changed: notes_uk,
+nbu.xlsx,ua-nbu-95-2017:el-040,csf-2.0 RS.AN-06,mapping deleted,intersects_with
+nbu.xlsx,ua-nbu-95-2017:el-040,csf-2.0 RS.AN-07,mapping added,intersects_with/partial
+nbu.xlsx,ua-nbu-95-2017:el-076,iso27001-2022 A.8.24,mapping changed: notes_uk,
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,csf-2.0 GV.OV-03,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,csf-2.0 ID.RA-04,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,csf-2.0 ID.RA-05,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,csf-2.0 ID.RA-06,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,iso27001-2022 6.1.2,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,iso27001-2022 6.1.3,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,iso27001-2022 9.1,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.1-002-99:p6,iso27001-2022 A.8.3,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p5,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p5,iso27001-2022 A.5.2,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p5,iso27001-2022 A.5.5,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p5,iso27001-2022 A.6.5,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,csf-2.0 GV.PO-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,csf-2.0 ID.AM-08,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,csf-2.0 PR.AA-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,csf-2.0 PR.DS-01,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,iso27001-2022 A.5.1,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,iso27001-2022 A.5.10,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,iso27001-2022 A.5.15,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,iso27001-2022 A.5.17,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,iso27001-2022 A.6.4,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,iso27001-2022 A.7.10,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-1.4-001-2000:p7,iso27001-2022 A.8.30,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5,csf-2.0 GV.OV-03,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5,csf-2.0 ID.IM-02,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5,iso27001-2022 A.5.35,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5-ss,csf-2.0 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ndtzi-2.3-025-24:m5-ss,iso27001-2022 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,csf-2.0 GV.PO-01,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,csf-2.0 ID.AM-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,csf-2.0 ID.AM-02,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,csf-2.0 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,iso27001-2022 A.5.1,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,iso27001-2022 A.5.15,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,iso27001-2022 A.5.9,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c5,iso27001-2022 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6,csf-2.0 ID.RA-09,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6,iso27001-2022 A.5.21,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6,iso27001-2022 A.7.1,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5,csf-2.0 PR.AA-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5,iso27001-2022 A.5.17,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5,iso27001-2022 A.8.13,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5,iso27001-2022 A.8.2,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5,iso27001-2022 A.8.26,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5-3,csf-2.0 PR.AA-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5-3,csf-2.0 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5-3,iso27001-2022 A.5.16,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5-3,iso27001-2022 A.5.37,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5-3,iso27001-2022 A.8.13,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c6-5-3,iso27001-2022 A.8.26,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c8,csf-2.0 PR.PS-06,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c8,iso27001-2022 A.8.26,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c8,iso27001-2022 A.8.27,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-008-2002:c8,iso27001-2022 A.8.29,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,csf-2.0 GV.PO-01,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,csf-2.0 ID.AM-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,csf-2.0 ID.AM-02,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,csf-2.0 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,iso27001-2022 A.5.1,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,iso27001-2022 A.5.2,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,iso27001-2022 A.5.9,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,iso27001-2022 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w6,csf-2.0 PR.AA-05,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w6,iso27001-2022 A.5.15,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w6,iso27001-2022 A.7.1,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,csf-2.0 PR.AA-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,csf-2.0 PR.AA-03,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,csf-2.0 PR.IR-03,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,csf-2.0 PR.PS-04,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,csf-2.0 PR.PS-06,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,csf-2.0 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.5.17,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.5.30,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.5.37,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.8.13,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.8.15,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.8.2,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.8.26,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.8.27,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.8.29,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,iso27001-2022 A.8.5,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z5,csf-2.0 ID.RA-09,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z5,csf-2.0 PR.DS-02,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z6,csf-2.0 PR.PS-06,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z6,csf-2.0 —,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z6,iso27001-2022 A.8.32,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z6,iso27001-2022 —,"mapping changed: parameter_uk, notes_uk",
+system-protection.xlsx,ua-ndtzi-3.6-004-21:r5,csf-2.0 GV.OC-03,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-004-21:r5,csf-2.0 ID.AM-05,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-004-21:r5,iso27001-2022 6.1.3,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-004-21:r5,iso27001-2022 A.5.12,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-005-21:k1,csf-2.0 GV.RR-02,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-005-21:k1,iso27001-2022 A.5.2,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-005-21:k1,iso27001-2022 A.5.9,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-006-24:v7-2,csf-2.0 ID.RA-06,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.6-006-24:v7-2,iso27001-2022 6.1.3,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-001-99:t5,csf-2.0 GV.SC-05,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-3.7-001-99:t5,csf-2.0 GV.SC-06,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-001-99:t5,csf-2.0 PR.PS-06,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-001-99:t5,iso27001-2022 A.5.19,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-001-99:t5,iso27001-2022 A.5.20,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-3.7-001-99:t5,iso27001-2022 A.8.26,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-001-99:t5,iso27001-2022 A.8.29,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r5,csf-2.0 GV.SC-05,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r5,csf-2.0 GV.SC-06,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r5,iso27001-2022 A.5.19,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r5,iso27001-2022 A.5.20,mapping deleted,intersects_with
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-1,csf-2.0 ID.RA-06,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-1,iso27001-2022 6.1.3,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-3,csf-2.0 PR.PS-06,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-3,iso27001-2022 A.5.8,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,csf-2.0 GV.PO-01,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,csf-2.0 ID.RA-09,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,csf-2.0 PR.PS-06,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,csf-2.0 —,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,iso27001-2022 A.5.1,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,iso27001-2022 A.5.21,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,iso27001-2022 A.8.29,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,iso27001-2022 —,mapping changed: parameter_uk,
+personal-data.xlsx,ua-ombudsman-1-02-14-2014:tp-3-20,csf-2.0 GV.OC-03,mapping changed: notes_uk,
+personal-data.xlsx,ua-ombudsman-1-02-14-2014:tp-3-20,csf-2.0 RS.AN-06,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-pres-1229-1999:p16,csf-2.0 —,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-pres-1229-1999:p16,iso27001-2022 —,mapping changed: notes_uk,
+law-80-94-vr.xlsx,ua-pres-505-1998:p12,csf-2.0 GV.RR-04,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-pres-505-1998:p12,csf-2.0 PR.AA-05,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-pres-505-1998:p12,iso27001-2022 A.5.15,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-pres-505-1998:p12,iso27001-2022 A.6.1,mapping added,intersects_with/partial
+law-80-94-vr.xlsx,ua-pres-505-1998:p7,csf-2.0 GV.RR-04,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-pres-505-1998:p7,csf-2.0 PR.AA-05,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-pres-505-1998:p7,iso27001-2022 A.5.15,mapping deleted,intersects_with
+law-80-94-vr.xlsx,ua-pres-505-1998:p7,iso27001-2022 A.6.1,mapping deleted,intersects_with
+critical-infrastructure.xlsx,ua-ssscip-17-2025:md3,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+critical-infrastructure.xlsx,ua-ssscip-17-2025:md3,csf-2.0 GV.PO-01,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-ssscip-17-2025:md3,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+critical-infrastructure.xlsx,ua-ssscip-17-2025:md3,iso27001-2022 A.5.1,mapping changed: notes_uk,
+isms-baseline.xlsx,ua-ssscip-285-2026:form,csf-2.0 GV.OV-03,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-ssscip-285-2026:form,iso27001-2022 9.1,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ssscip-409-2025:bp-1,csf-2.0 PR.AA-01,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-409-2025:bp-1,iso27001-2022 A.5.16,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-409-2025:bp-38,csf-2.0 PR.AA-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-409-2025:bp-83,csf-2.0 GV.RR-02,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-409-2025:bp-83,iso27001-2022 A.5.2,mapping changed: notes_uk,
+incident-response.xlsx,ua-ssscip-410-2026:p11,csf-2.0 PR.AA-01,mapping deleted,intersects_with
+incident-response.xlsx,ua-ssscip-410-2026:p11,csf-2.0 —,mapping changed: notes_uk,
+incident-response.xlsx,ua-ssscip-410-2026:p11,iso27001-2022 A.5.16,mapping deleted,intersects_with
+incident-response.xlsx,ua-ssscip-410-2026:p11,iso27001-2022 —,mapping changed: notes_uk,
+incident-response.xlsx,ua-ssscip-410-2026:p7,csf-2.0 PR.AA-01,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-1,csf-2.0 PR.AA-05,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-1,iso27001-2022 A.5.18,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-14,iso27001-2022 A.8.24,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-42,csf-2.0 PR.AA-03,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-419-2025:bp-59,iso27001-2022 A.8.24,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-77,csf-2.0 PR.DS-01,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-77,csf-2.0 PR.DS-02,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-77,iso27001-2022 A.8.24,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-79,csf-2.0 PR.DS-01,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-79,csf-2.0 PR.DS-02,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-79,iso27001-2022 A.8.24,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-80,csf-2.0 PR.DS-01,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-80,csf-2.0 PR.DS-02,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-80,iso27001-2022 A.8.24,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-89,csf-2.0 GV.RR-02,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-89,iso27001-2022 A.5.19,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-89,iso27001-2022 A.5.2,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-90,csf-2.0 ID.IM-04,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-419-2025:bp-90,iso27001-2022 6.1.3,mapping changed: notes_uk,
+critical-infrastructure.xlsx,ua-ssscip-627-2024:r1,csf-2.0 ID.RA-06,mapping added,intersects_with/partial
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:ID.AM-08,iso27001-2022 A.5.8,mapping changed: notes_uk,
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:ID.AM-08,iso27001-2022 A.5.9,mapping changed: notes_uk,
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:ID.AM-08,iso27001-2022 A.8.25,mapping deleted,intersects_with
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:ID.IM-01,iso27001-2022 9.3,mapping deleted,intersects_with
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:PR.AT-01,csf-2.0 PR.AT-01,mapping changed: notes_uk,
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:PR.AT-01,iso27001-2022 A.6.3,mapping changed: notes_uk,
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:RS.CO-02,csf-2.0 RS.CO-02,mapping changed: parameter_uk,
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:RS.CO-02,iso27001-2022 A.5.24,mapping changed: parameter_uk,
+ssscip-75-2026.xlsx,ua-ssscip-75-2026:base:RS.CO-02,iso27001-2022 A.5.26,mapping changed: parameter_uk,
+system-protection.xlsx,ua-ssscip-810-2025:iv-1-4,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+system-protection.xlsx,ua-ssscip-810-2025:iv-1-4,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-ssscip-836-2025:pd-5,csf-2.0 GV.OC-03,mapping changed: parameter_uk,
+isms-baseline.xlsx,ua-ssscip-836-2025:pd-5,csf-2.0 GV.OV-03,mapping deleted,intersects_with
+isms-baseline.xlsx,ua-ssscip-836-2025:pd-5,csf-2.0 ID.IM-01,mapping added,intersects_with/partial
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-5,csf-2.0 GV.OC-03,mapping changed: notes_uk,
+isms-baseline.xlsx,ua-ssscip-836-2025:vm-5,iso27001-2022 6.1.3,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-843-2025:bp-1,csf-2.0 PR.AA-05,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-843-2025:bp-1,iso27001-2022 A.5.18,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-843-2025:bp-168,csf-2.0 GV.SC-07,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-843-2025:bp-168,iso27001-2022 A.5.21,mapping changed: notes_uk,
+system-protection.xlsx,ua-ssscip-843-2025:bp-72,csf-2.0 PR.AA-03,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o2,csf-2.0 PR.PS-02,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o2,iso27001-2022 A.8.8,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o3,csf-2.0 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ssscip-871-2026:o3,iso27001-2022 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ssscip-871-2026:o4,csf-2.0 PR.PS-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o4,iso27001-2022 A.8.9,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o5,csf-2.0 PR.DS-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o5,csf-2.0 PR.DS-11,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o5,iso27001-2022 A.8.13,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o5,iso27001-2022 A.8.24,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o6,csf-2.0 PR.AA-05,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o6,csf-2.0 PR.DS-02,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o6,csf-2.0 PR.PS-04,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o6,iso27001-2022 A.8.15,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o6,iso27001-2022 A.8.2,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o6,iso27001-2022 A.8.20,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o8-1,csf-2.0 PR.IR-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o8-1,iso27001-2022 A.8.20,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o8-1,iso27001-2022 A.8.21,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o8-2,csf-2.0 ID.RA-02,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o8-2,csf-2.0 PR.IR-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o8-2,iso27001-2022 A.5.7,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o8-2,iso27001-2022 A.8.23,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:o9,csf-2.0 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ssscip-871-2026:o9,iso27001-2022 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ssscip-871-2026:s5,csf-2.0 GV.SC-07,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:s5,iso27001-2022 A.5.21,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t1,csf-2.0 PR.IR-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t1,iso27001-2022 A.8.20,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t1,iso27001-2022 A.8.22,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t11,csf-2.0 DE.CM-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t11,iso27001-2022 A.8.16,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t14,csf-2.0 DE.CM-01,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t14,csf-2.0 PR.PS-04,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t14,iso27001-2022 A.8.15,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t5,csf-2.0 PR.AA-03,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t5,csf-2.0 PR.DS-02,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t5,iso27001-2022 A.8.20,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t5,iso27001-2022 A.8.5,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t7,csf-2.0 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ssscip-871-2026:t7,iso27001-2022 —,mapping added,no_relationship/none
+system-protection.xlsx,ua-ssscip-871-2026:t9,csf-2.0 PR.PS-04,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-871-2026:t9,iso27001-2022 A.8.17,mapping added,intersects_with/partial
+system-protection.xlsx,ua-ssscip-93-2007:r2-p3,csf-2.0 ID.IM-01,mapping changed: notes_uk,
+incident-response.xlsx,ua-ssscip-94-2008:p3,csf-2.0 RS.AN-07,mapping added,intersects_with/partial
+incident-response.xlsx,ua-ssscip-94-2008:p3,csf-2.0 RS.CO-02,mapping added,intersects_with/partial
+incident-response.xlsx,ua-ssscip-94-2008:p3,csf-2.0 RS.MA-01,mapping added,intersects_with/partial
+incident-response.xlsx,ua-ssscip-94-2008:p3,csf-2.0 RS.MI-01,mapping added,intersects_with/partial
+incident-response.xlsx,ua-ssscip-94-2008:p3,csf-2.0 RS.MI-02,mapping added,intersects_with/partial
+incident-response.xlsx,ua-ssscip-94-2008:p3,iso27001-2022 A.5.26,mapping added,intersects_with/partial
+incident-response.xlsx,ua-ssscip-94-2008:p3,iso27001-2022 A.5.28,mapping added,intersects_with/partial
+incident-response.xlsx,ua-ssscip-94-2008:p3,iso27001-2022 A.5.5,mapping added,intersects_with/partial

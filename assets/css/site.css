@@ -269,6 +269,7 @@ tr.flash > * { background: var(--seal-tint); transition: background .3s; }
 .gr-assumption, .gr-regulator, .gr-practice { border: 1px solid var(--seal); color: var(--seal); background: transparent; }
 .gr-regulator { border-style: solid; }
 .gr-assumption, .gr-practice { border-style: dotted; }
+.badge.conf-low, .badge.conf-potential { color: var(--warn); background: var(--warn-tint); border-color: transparent; }
 
 .gaps { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 12px; }
 .gaps > summary { cursor: pointer; list-style: revert; }
