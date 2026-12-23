@@ -67,8 +67,8 @@ personas:
     sectors: ["health", "personal-data", "cii-3-4", "cloud-users"]
     answers: {"q1": ["health"], "q2": ["pd"], "q3": "c34", "q4": ["cloudUse"]}
   - id: municipal-enterprise
-    about: A municipal enterprise that holds information for official use (ДСК); public-sector presumption AUTH-41
-    sectors: ["public-sector", "personal-data", "public-restricted"]
+    about: A municipal enterprise that holds information for official use (ДСК); public-sector presumption AUTH-41 (restricted information and state information resources)
+    sectors: ["public-sector", "personal-data", "public-restricted", "public-sir"]
     answers: {"q1": ["publicEnt"], "q2": ["pd", "restricted"], "q3": "no"}
   - id: insurer
     about: An insurer that processes personal data (payment acts are shown with their condition; hostile review 2026-12-23)
