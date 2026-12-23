@@ -604,6 +604,8 @@ window.GRC_I18N.en = {
   sysColLaw: "NIST CSF and legislation",
   sys53Acts: "Organisation-level acts (via NIST CSF)",
   sysActsOrgNote: "“Organisation-level acts” are the acts that require the control of the organisation as a whole through NIST CSF subcategories. They may include acts that do not reach this system (for example, the baseline profile for another kind of information): the system follows its own baseline profile, and each act's condition is given at step 5 and on the “Acts” sheet.",
+  sysColNote: "Note",
+  sysWithdrawn: "Withdrawn from NIST SP 800-53 Rev. 5, but the profile still requires it.",
   sysMachine: "Ukrainian control names are machine-translated.",
   sysPreview: "Preview. One NIST CSF subcategory corresponds to several NIST SP 800-53 controls, so the list is longer than needed. Treat it as candidates: keep what your system really needs and justify the rest.",
   sysDownload: "Download system profile (CSV)",

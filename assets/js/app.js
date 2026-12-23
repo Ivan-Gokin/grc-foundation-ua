@@ -4953,9 +4953,10 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const forCtl = (map, c) => [...new Set([...(map[c.id] || []), ...(map[c.family] || [])])].sort();
     const q = S.q.trim().toLowerCase();
     return D.b53.filter((c) => {
-      if (c.withdrawn === "yes") return false;
       c._base = S.baseline !== "none" && c[S.baseline] === "yes";
       c._sector = S.sprofile !== "none" && c[S.sprofile] === "yes";
+      // withdrawn in Rev. 5: hidden, unless the chosen profile still requires it (Order 843 and SA-12)
+      if (c.withdrawn === "yes" && !c._base && !c._sector) return false;
       c._plan = forCtl(p53, c);
       c._law = forCtl(l53, c);
       const lawMaps = c._law.flatMap((csf) => law[csf]);
@@ -4966,6 +4967,9 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       return true;
     });
   }
+  // a withdrawn control that a profile still requires: say so, and how the project reads it (PD-843-3 for SA-12)
+  const wdNote = (c) => (c.withdrawn !== "yes" ? "" : [t("sysWithdrawn"), ...Object.values(D.decById)
+    .filter((d) => (d.statement_en.match(/\b[A-Z]{2}-\d+(\(\d+\))?/g) || []).includes(c.id)).map((d) => decisionText(d.id))].join(" "));
   function drawSystem(main) {
     const rows = systemRows();
     const prof = (id) => D.profiles.find((p) => p.id === id);
@@ -4998,15 +5002,15 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
       </div>
       ${rows.length ? `<div class="table-wrap"><table class="system">
         <thead><tr><th scope="col">${esc(t("sysColId"))}</th>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map((c) => `<tr><th scope="row"><span class="ctl-id">${esc(c.id)}</span><span class="ctl-name">${esc(c.name_en)}</span>${S.lang === "uk" ? `<span class="muted small block">${esc(c.name_uk_machine)}</span>` : ""}</th>${cell(c)}</tr>`).join("")}</tbody>
+        <tbody>${rows.map((c) => `<tr><th scope="row"><span class="ctl-id">${esc(c.id)}</span><span class="ctl-name">${esc(c.name_en)}</span>${S.lang === "uk" ? `<span class="muted small block">${esc(c.name_uk_machine)}</span>` : ""}${c.withdrawn === "yes" ? `<span class="muted small block">${esc(wdNote(c))}</span>` : ""}</th>${cell(c)}</tr>`).join("")}</tbody>
       </table></div>` : `<p class="empty">${esc(t("sysNone"))}</p>`}`;
     main.querySelector("#y-csv").onclick = () => {
       const header = [t("sysColId"), "name_en", "name_uk_machine", t("sysColBaseline"), t("sysColParams"), t("sysColSector"), t("sysColPlan"), t("sysColLaw"), t("sys53Acts"),
-        t("xApplicable"), t("xOrgValue"), t("xPolicy"), t("xStatus"), t("xEvidence")];
+        t("xApplicable"), t("xOrgValue"), t("xPolicy"), t("xStatus"), t("xEvidence"), t("sysColNote")];
       const yes = S.lang === "uk" ? "так" : "Y";
       downloadCsv(`sp800-53_${S.baseline}_${new Date().toISOString().slice(0, 10)}.csv`, header,
         rows.map((c) => [c.id, c.name_en, c.name_uk_machine, c._base ? yes : "", c._base ? c[pcol] : "", c._sector ? yes : "", c._plan.join(", "), c._law.join(", "),
-          c._acts.map((id) => sourceRef(D.sourceById[id])).join("; "), "", "", "", "", ""]));
+          c._acts.map((id) => sourceRef(D.sourceById[id])).join("; "), "", "", "", "", "", wdNote(c)]));
     };
   }
 

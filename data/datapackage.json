@@ -2320,7 +2320,8 @@
           },
           {
             "name": "withdrawn",
-            "type": "string"
+            "type": "string",
+            "description": "yes if NIST SP 800-53 Rev. 5 withdrew the control, otherwise no; same marks as nist-sp800-53r5 in translations_sp800-53.csv."
           },
           {
             "name": "open",
