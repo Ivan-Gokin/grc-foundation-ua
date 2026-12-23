@@ -1,0 +1,56 @@
+id,group,title,story,built,agreed,checks,issues,criteria_met,criteria_open
+UC-B1,Build,Find out which requirements apply,"As a security lead, I want to describe my organisation in a few answers and see which acts bind it, so that I start from the law that applies and not from a full list.",yes,2026-12-22,end-to-end;golden-soa;engine-parity,,"The same answers always give the same acts and controls.
+Every act shown says why it applies. An assumption made for the reader is visible and can be changed.
+An act that applies only possibly, or with low confidence, is marked so. A possible one locks nothing.
+No answer leaves the browser.",
+UC-B2,Build,See the ISMS as a whole,"As someone new to this, I want to see the ISMS as a set of topics, so that I understand what I am building before I read any act.",no,2026-12-22,,149,,"Every requirement that applies hangs on one topic or more, and none is left out.
+A topic opens with what to do. The sources are folded below it, with a small ""mandatory"" mark beside it."
+UC-B3,Build,Know what to do in a topic,"As a security lead, I want each topic to give me the action, the number and the deadline that apply to me, so that I can act without reading the act.",partly,2026-12-22,parameters-extract;parameters-compare,163,"A value set by law stands next to the control it belongs to, with its source.
+Where two acts set different values, both are shown and the difference is explained.","All of this is in the topic itself, and no separate page of deadlines is needed."
+UC-B4,Build,Know what to do first,"As a small team, I want an order of work, so that I do not start with fifty things at once.",no,2026-12-22,,149,,"The order follows stated reasons: a legal deadline, a dependency, the attacks a measure stops.
+The reader can see the reason for each place in the order."
+UC-B5,Build,Write the documents and check a draft,"As a security lead, I want to know what a required document must contain and check my draft against it, so that nothing the law asks for is missing.",partly,2026-12-22,by hand,,"Each checklist item names the provision it comes from.
+The draft is read in the browser and is not sent anywhere.
+The result says it is a keyword search, not an assessment.",Every document an act requires has a checklist.
+UC-B6,Build,Choose risks and link them to measures,"As a security lead, I want ready risk scenarios with the measures that interrupt them, so that my choice of controls rests on threats as well as on law.",yes,2026-12-22,by hand,,"Each scenario names the public reports it rests on.
+A measure that a scenario relies on and the reader has excluded is pointed out.",
+UC-B7,Build,Take the result away,"As a security lead or adviser, I want the result in a spreadsheet or my GRC tool, so that the work goes on where I do it.",yes,2026-12-22,end-to-end;ciso-assistant-sync;oscal;export-guards,,"The result downloads as a workbook in the form the chosen framework uses (a Statement of Applicability, a target profile), with blank columns for the organisation's own decisions.
+Libraries load into the GRC tool as they are, with no conversion by hand.
+An update never silently deletes a requirement the user has already assessed.",
+UC-B8,Build,Explain a requirement to an auditor,"As a security lead, I want to show where each requirement comes from, so that an auditor can check it without taking my word.",yes,2026-12-22,static-pages;locator;corpus,,"From a control the reader reaches the provision, and from the provision the text of the act where it may be published.
+Every provision has a permanent address.
+Whether a person has reviewed the mapping is always visible.",
+UC-B9,Build,Come back to a client's profile,"As an adviser with several clients, I want to save each client's answers and open them again, so that I do not start over for each one.",partly,2026-12-23,,163,One profile can be remembered in the browser.,"A profile can be saved to a file and opened on another computer, with nothing sent to a server.
+An opened profile says which data version it was made with and what has changed since."
+UC-L1,Baselines,Start from a baseline that fits my size,"As a small organisation, I want a short set of measures that is enough for me, so that I do not have to adapt a set made for a large one.",no,2026-12-23,,,,"Every line says why it is there: required by law, stops a named threat, or good practice.
+What the law requires of this profile is always included, whatever the size.
+Everything above the legal minimum is called voluntary.
+A checklist is one way to export the baseline, not a separate text."
+UC-L2,Baselines,Validate a baseline,"As a regulator, association, provider or adviser, I want to test a set of measures against law and threats, so that I can say what following it does and does not achieve.",no,2026-12-23,,,,"Any list of control ids can be loaded, and it stays in the browser.
+The report names, for a chosen profile: legal requirements the set misses; threats it does not stop; measures with neither reason.
+The report never calls an organisation compliant."
+UC-R1,Review,Pick an act I know,"As a practitioner, I want to choose an act from my own field, so that I judge only what I understand.",yes,2026-12-22,end-to-end,,"Acts are grouped by field, and each shows how much of it a person has already reviewed.",
+UC-R2,Review,Check mappings and send the result,"As a reviewer, I want to judge a small batch and send it, so that I can help in 15 to 20 minutes.",yes,2026-12-22,end-to-end;reviews,,"A review file made on the site is accepted by the format check without editing.
+A review is published under the reviewer's name only with their consent.",
+UC-R3,Review,Dispute an interpretation,"As a lawyer, I want to challenge how a rule was read, not just report a typo, so that the reasoning gets corrected.",partly,2026-12-22,,,"Every interpretation is a numbered decision with its grounds.
+An error can be reported from any row.","A dispute about a decision has its own form, stays visible on the decision until it is settled, and gets a reasoned answer."
+UC-R4,Review,See my contribution,"As a reviewer, I want to see what I have checked and how much is left, so that the effort feels worthwhile.",yes,2026-12-22,by hand,,"Links the reviewer has already judged are not offered again.
+The state of review is counted from the data, not typed in.",
+UC-R5,Review,Measure how accurate the mappings are,"As the maintainer, I want two people to judge the same sample without seeing each other's answers, so that I can publish an error rate instead of an assurance.",no,2026-12-22,,185,,"The sample is drawn at random by a method written down beforehand.
+The published figure comes with its margin of error and the level of agreement between the two."
+UC-S1,Study,Compare acts on one subject,"As a researcher, or a security lead facing a new act that overlaps with old ones, I want to put acts side by side on one subject, so that I see what is the same, what is stricter and what is new.",partly,2026-12-22,,,Acts that touch the same control can be seen together.,"Two chosen acts can be compared directly, and the result lists what only one of them requires."
+UC-S2,Study,Find what the law requires and a standard does not,"As a researcher, I want the requirements with no counterpart in a framework, so that I can show where certification alone does not meet the law.",partly,2026-12-22,,,A provision with no counterpart is shown and is never dropped.,The list can be filtered by act and by who is bound.
+UC-S3,Study,Check that a higher rule reached the lower act,"As a policy analyst, I want to follow a requirement from the act that created it to the act that carries it out, so that I can see what was lost on the way.",partly,2026-12-22,data,,A chain names each act and the step between them.,A requirement of the higher act that no lower act carries is marked.
+UC-S4,Study,Find requirements that contradict each other,"As a policy analyst, I want conflicts between acts listed with an explanation, so that they can be fixed at the source.",partly,2026-12-22,parameters-compare,,"Conflicting deadlines and frequencies are listed, each with a stated way to deal with it.",Conflicts other than in values are covered.
+UC-S5,Study,Use and cite the data,"As a researcher, I want a fixed version I can cite, so that others can repeat my result.",partly,2026-12-22,data-package;checksums,169,"Every table has a published description, and every release can be verified by checksum.",A release has a permanent identifier (DOI) and a citation file.
+UC-S6,Study,Read a foreign country's rules in terms I know,"As a foreign partner, supplier or auditor, I want an unfamiliar country's requirements next to the controls I already work with, so that I can judge them without knowing its law.",partly,2026-12-23,static-pages,,"The whole path is available in English and in the country's own language, where that is another one.","Where a text is translated, it is marked so and names the authentic one.
+A foreign organisation can see which rules reach it through a contract and which bind it directly."
+UC-S7,Study,Learn on a worked example,"As a student or teacher, I want an invented organisation with a task and a worked answer, so that a class can practise scoping, risk and choice of controls without installing anything.",no,2026-12-23,,,,"The exercise runs on the public site, needs no account and fits one class.
+The worked answer names the data version, and a check fails when new data changes it."
+UC-M1,Maintain,Mark what I already have and see the gaps,"As an organisation with an ISMS, I want to see what is missing. Kreslenyk does as little of this as it can: the state of an ISMS is better kept in a GRC tool, so the answer is the export (UC-B7).",no,2026-12-22,,,The exported workbook has columns for the current state and its evidence.,
+UC-M2,Maintain,Learn what changed and what it means for me,"As a security lead, I want to hear about a change and see whether it touches my profile, so that I do not review everything again.",partly,2026-12-22,,167,"Changes can be followed in a feed, by act.",For a given profile the reader sees which controls and values changed.
+UC-I1,Integrate,Build automation on the requirements,"As a GRC engineer, I want the requirements as clean, versioned data, so that I can write checks and policies as code without reading statutes.",yes,2026-12-23,data-package;oscal;checksums,,"The data comes in open formats, with a schema that is itself checked.
+An id is never renamed or given to something else.
+Uncertainty is a field, not a remark: review status, confidence, decision.",
+UC-I2,Integrate,Add another country,"As a team in another country, I want to add my acts without touching the program, so that I maintain law and not code.",partly,2026-12-23,by hand,158,A country's data is a pack in a published format.,"The program holds no rule that belongs to one country.
+The site says what a pack does not cover."
