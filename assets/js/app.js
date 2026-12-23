@@ -1305,7 +1305,7 @@
       : byCat.includes("kii") ? `<p class="craft-notice">${esc(t("craftKiiByCategory"))}</p>` : "";
     const parentNote = parentNoteHtml(); // its swap buttons are bound by bindPanel(box, …) below
     // a non-bank FI that participates in NBU information systems also applies НБУ № 95 розд. III (п. 5 розд. I)
-    const nbuIsNote = exp.has("nonbank-fi") && !exp.has("nbu-is-participants") && !exp.has("banks") && D.sectorById["nbu-is-participants"]
+    const nbuIsNote = exp.has("finance") && !exp.has("nbu-is-participants") && !exp.has("banks") && D.sectorById["nbu-is-participants"]
       ? `<p class="craft-notice">${esc(t("craftNbuIsHint"))} <button type="button" class="link-btn" id="add-nbuis">${esc(fmt(t("craftAddCode"), secLabel("nbu-is-participants")))}</button></p>` : "";
     box.innerHTML = `<div class="craft-card">${answerHead("craftYourAnswer")}
       <div class="prof-groups">${groups || `<p>${esc(t("orgTypeGeneral"))}</p>`}</div>

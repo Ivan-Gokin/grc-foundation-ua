@@ -53,13 +53,20 @@
       const out = new Set(["general"]);
       const picked = new Set(sectors);
       // a reader who ticked a narrower industry code under a ticked parent (a bank under «Фінансовий сектор») is that
-      // sub-group, not every other one: descend only into the ticked children. Status codes keep descending into all
-      // children (a ministry with «Органи влади та ОМС» may also be a main NCS body).
+      // sub-group, not every other one: descend only into the ticked children. A public body that ticked a status code
+      // («Органи влади та ОМС») keeps descending into all children (a ministry may also be a main NCS body).
       const down = (id) => {
         if (out.has(id)) return;
         out.add(id);
         const kids = D.children[id] || [];
-        const chosen = D.sectorById[id] && D.sectorById[id].group === "industry" ? kids.filter((k) => picked.has(k)) : [];
+        const groupOf = (k) => (D.sectorById[k] || {}).group;
+        // a state or municipal enterprise ticks «Державний сектор» without a status code under it: it is not an authority,
+        // a main NCS body or a holder of information it did not tick, so it gets only the children it picked
+        if (groupOf(id) === "status" && kids.length && !kids.some((k) => groupOf(k) === "status" && picked.has(k))) {
+          kids.filter((k) => picked.has(k)).forEach(down);
+          return;
+        }
+        const chosen = groupOf(id) === "industry" ? kids.filter((k) => picked.has(k)) : [];
         (chosen.length ? chosen : kids).forEach(down);
       };
       sectors.forEach(down);

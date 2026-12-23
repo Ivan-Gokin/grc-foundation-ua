@@ -70,3 +70,19 @@ personas:
     about: A municipal enterprise that holds information for official use (ДСК); public-sector presumption AUTH-41
     sectors: ["public-sector", "personal-data", "public-restricted"]
     answers: {"q1": ["publicEnt"], "q2": ["pd", "restricted"], "q3": "no"}
+  - id: insurer
+    about: An insurer that processes personal data (payment acts are shown with their condition; hostile review 2026-12-23)
+    sectors: ["insurers", "personal-data"]
+    answers: {"q1": ["insurer"], "q2": ["pd"], "q3": "no"}
+  - id: state-bank
+    about: A state-owned bank (banks regulated by the NBU, and a public-sector body)
+    sectors: ["public-sector", "banks", "personal-data"]
+  - id: bank-ci
+    about: A bank that is an operator of critical infrastructure with category 1-2 critical information infrastructure
+    sectors: ["banks", "personal-data", "cii-1-2"]
+  - id: defence-forces
+    about: A military formation that ticked only the Defence Forces code
+    sectors: ["defence", "personal-data"]
+  - id: secrets-contractor
+    about: A private contractor whose system processes state secrets, without other codes
+    sectors: ["state-secrets", "personal-data"]

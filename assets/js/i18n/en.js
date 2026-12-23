@@ -180,7 +180,7 @@ window.GRC_I18N.en = {
   fwWhyBank: "Your profile includes banking. NBU Resolution No. 95 requires an information security management system in line with DSTU ISO/IEC 27001, so ISO/IEC 27001 is the natural choice.",
   fwWhyIso: "ISO/IEC 27001 is the international standard: you can be certified against it, and your partners and clients will recognise it.",
   fwWhyNonbank: "Your profile includes a non-bank financial institution. NBU Regulation No. 143 was drafted with regard to DSTU ISO/IEC 27001:2023 (Section I item 1), so ISO/IEC 27001 is the natural choice.",
-  fwWhyCsfNo75: "Your profile includes the defence industry or defence. The SSSCIP baseline measures (Order No. 75) are written in the language of NIST CSF 2.0, but that order does not bind your profile: CSF is a convenient common language with state customers and partners here, not a requirement. ISO/IEC 27001 is an equal choice if you need certification.",
+  fwWhyCsfNo75: "Your profile includes the defence industry or defence. The SSSCIP baseline measures (Order No. 75) are written in the language of NIST CSF 2.0, but that order does not bind your profile unless you are a state body with state information resources or official information: CSF is a convenient common language with state customers and partners here, not a requirement. ISO/IEC 27001 is an equal choice if you need certification.",
   craftFwPick: "Choose the framework",
   craftFwCount: "Your laws require {0} of {1} controls",
   craftFwCountIso: "Your laws require {0} of {1} Annex A controls and {2} of {3} requirements of clauses 4–10",
