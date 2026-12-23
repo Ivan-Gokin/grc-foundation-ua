@@ -38,6 +38,8 @@ parameters-compare|-|python3 tools/parameters/compare.py --check
 parameters-restated|-|python3 scripts/test_parameters.py
 # data/sp800-53/ follows the NIST files and the mappings (issue #132)
 sp800-53|-|python3 tools/sp800-53/derive.py --check
+# docs/requirements/: use-cases.csv is complete, names no country, and use-cases.md is built from it
+requirements|-|python3 scripts/use_cases.py --check
 # reviews/*.csv: format
 reviews|-|python3 scripts/reviews.py check
 # corpus/: only public texts that may be republished, each with its source (corpus/README.md)

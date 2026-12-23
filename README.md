@@ -21,6 +21,7 @@
 
 ### Супровід
 
+- **Для кого це, навіщо і чому так влаштовано** (для будь-якої країни, англійською): [`docs/CONCEPTS.md`](docs/CONCEPTS.md), [`docs/requirements/use-cases.md`](docs/requirements/use-cases.md).
 - **Що де лежить і як влаштовано дані:** [`docs/BLUEPRINT.uk.md`](docs/BLUEPRINT.uk.md).
 - **Як відтворити проєкт для іншої країни** (технічне рішення, розгортання, стандарти й нотації, робота з Claude, рецензування, інтеграція з GRC-системами): [`docs/REUSE.md`](docs/REUSE.md), англійською; інструменти рецензування — [`tools/review/`](tools/review/README.md).
 - **Як внести зміни** (зіставлення в Excel, решта даних у CSV, перевірка й локальне збирання): [`CONTRIBUTING.md`](CONTRIBUTING.md).
@@ -73,6 +74,7 @@ The rest of this file is for those who maintain the repository.
 
 ### Maintenance
 
+- **Who it is for, what for and why it works this way** (for any country): [`docs/CONCEPTS.md`](docs/CONCEPTS.md), [`docs/requirements/use-cases.md`](docs/requirements/use-cases.md).
 - **What is where and how the data is modelled:** [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md).
 - **How to build the same for another country** (technical solution, deployment, standards and notations, working with Claude, the review method, GRC integration): [`docs/REUSE.md`](docs/REUSE.md); review tooling in [`tools/review/`](tools/review/README.md).
 - **How to make changes** (mappings in Excel, other data in CSV, checks and a local build): [`CONTRIBUTING.md`](CONTRIBUTING.md).

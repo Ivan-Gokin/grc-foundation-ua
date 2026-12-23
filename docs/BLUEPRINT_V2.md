@@ -235,6 +235,8 @@ value_or_set := token | "(" token ( ";" token )* ")" ;
 
 ## 7. Реєстр історій користувачів (User Stories)
 
+> **Замінено:** чинний реєстр — [`docs/requirements/use-cases.md`](requirements/use-cases.md), без прив'язки до країни (правиться в `use-cases.csv`); відповідність старих ідентифікаторів US-* — у [`requirements/README.md`](requirements/README.md). Нижче — початкова пропозиція.
+
 * **Епік 1 — 10-хвилинний майстер СУІБ (vCISO / CISO):**
   * `US-1.1`: Швидке профілювання через пресети, видимі презумпції (`AUTH-41`) та підказки тризначної логіки Кліні (`needs_input`).
   * `US-1.2`: Розмежування `scope_unit` (`Entity` vs `CDE Environment`), виявлення колізій строків (`parameters.csv`) та перегляд судової практики (ст. 361–363 КК) у Slide-Over Inspector.

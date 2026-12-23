@@ -79,6 +79,7 @@ A source (`sources`) has these fields:
 - `number`, `adopted`;
 - `status`: in_force, repealed, not_yet_in_force, draft. A bill or a proposal is its kind with status `draft`;
 - `binding`, `role`, `scope`, `domain`, `text_access`, `url`, `last_verified`, `checked_edition`;
+- `mapped_via`: for a source whose requirements are mapped in the rows of other sources, the ids of those sources, separated by `;`;
 - new in v0.2: `binding_scope` and `bound_to`, for a court decision or an enforcement action. Empty: the source binds as law does. `parties`: it binds only the parties named in `bound_to`; `jurisdiction`: only within the jurisdiction named in `bound_to` (a court district); `persuasive`: it binds no one. For everyone it does not bind, it shows how the regulator or the court reads the law.
 
 A translation row has five fields:
