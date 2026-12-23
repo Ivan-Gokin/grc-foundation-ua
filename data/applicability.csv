@@ -334,8 +334,8 @@ ua-cmu-1580-2025,kii,,"entity tags, register 2026-10",no,,,
 ua-nbu-95-2017,banks,,п. 5 розділу I Положення,yes,,,
 ua-nbu-95-2017,nbu-is-participants,,п. 5 розділу I; розділ III,yes,,,AUTH-POS-6;REV-NO2-PD1
 ua-nbu-64-2018,banks,,п. 2 глави 1 розділу I Положення,yes,,,
-ua-nbu-43-2021,finance,,"entity tags, register 2026-10; виняток — п. 3(16), 4 розділу I: небанківські фінансові установи та установа ЄЦБД не є суб'єктами інформаційного захисту",no,nonbank-fi;nbu-ecbd,,REV-P-INS-1
-ua-nbu-4-2021,banks,,"п. 7 розділу I Положення (ред. 01.03.2025) [ПЕРЕВІРИТИ: чи поширюються вимоги на філії іноземних банків — Закон «Про банки і банківську діяльність», немає в бібліотеці]",yes,,,
+ua-nbu-43-2021,finance,,"entity tags, register 2026-10; виняток — п. 3(16), 4 розділу I: небанківські фінансові установи та установа ЄЦБД не є суб'єктами інформаційного захисту; unless nbu-oversight — операторів важливих платіжних систем і важливих технологічних операторів платіжних послуг п. 3(10), 3(16) розділу I називає суб'єктами прямо, без винятку для фінансових установ; REV-P-INS-1 виходить з того, що установа такою не є",no,nonbank-fi;nbu-ecbd,nbu-oversight,REV-P-INS-1
+ua-nbu-4-2021,banks,,п. 7 розділу I Положення (ред. 01.03.2025); НПА НБУ застосовуються й до філій іноземних банків (Закон № 2121-III ст. 3),yes,,,
 ua-nbu-178-2022,banks,,п. 6 розділу I: «поширюються на банки України»,yes,,,
 ua-nbu-88-2019,banks,,"пп. 1, 3 постанови; п. 2 розділу I Положення (текст корпусу, ред. 26.06.2026)",yes,,,
 ua-nbu-99-2025,finance,cloud-users,review 2026-10-24: banks and other NBU-supervised institutions that use cloud services; виняток nbu-ecbd — установу ЄЦБД серед адресатів не названо (REV-P-INS-1),no,nbu-ecbd,,REV-P-INS-1
@@ -659,3 +659,5 @@ ua-cmu-1580-2025,response-subject,,"пп. 3 абз. другий, 5, 6 Поря�
 ua-ssscip-143-2026,response-subject,,Загальні правила обміну (TLP) п. 2; ПКМУ № 1471 п. 8; ПКМУ № 1533 п. 12 абз. останній,yes,,,ROLE-1
 ua-ssscip-143-2026,platform-users,,Загальні правила обміну (TLP) п. 2: суб'єкти національної системи обміну інформацією,yes,,,ROLE-3
 ua-cmu-154-2025,state-secrets,cloud-users,"Порядок надання пп. 1, 3; Порядок каталогів п. 6: власник ІзОД, вимога щодо захисту якої встановлена законом, незалежно від форми власності; державна таємниця — така інформація (як у ПКМУ № 1580, 1533, 1668)",yes,,,REV-CL-PD-3
+eu-dir-2022-2555,eu-established,security-services,"Annex I(9): managed security service providers; Art. 2(1), 26(1)(b): entities established in the EU (H23 round 6); the code is wider than the Annex, see the act condition",yes,,,
+eu-dir-2022-2555,eu-established,ics,"Annex I(1), (2), (6), (7): energy, transport, drinking water, waste water; Annex II(5): manufacturing; Art. 2(1), 26(1): entities established in the EU (H23 round 6); the code is wider than the Annexes, see the act condition",yes,,,

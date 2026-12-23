@@ -111,3 +111,9 @@ personas:
   - id: mtpl-bureau
     about: The institution that runs the central MTPL insurance database (NBU 69/2025 names it a CI operator)
     sectors: ["nbu-ecbd", "personal-data"]
+  - id: finance-company-oversight
+    about: A finance company that operates an important payment system (NBU oversight)
+    sectors: ["nonbank-fi", "nbu-oversight", "personal-data"]
+  - id: eu-security-services
+    about: A security-services provider with an establishment in the EU (NIS2 Annex I item 9)
+    sectors: ["eu-established", "security-services"]

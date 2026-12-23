@@ -1743,3 +1743,123 @@ cases:
     fn: driversFor
     input: {"fw":"csf-2.0","includeDrafts":false,"sectors":["nbu-ecbd","personal-data"],"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
     expect: []
+  - id: finance-company-oversight/expanded
+    fn: expandedSectors
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"]}
+    expect: ["finance","general","ki","nbu-oversight","nonbank-fi","personal-data"]
+  - id: finance-company-oversight/selected-down
+    fn: selectedDown
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"]}
+    expect: ["finance","general","insurers","ki","nbu-oversight","nonbank-fi","personal-data"]
+  - id: finance-company-oversight/register/default
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-143-2025","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: finance-company-oversight/register/mandatory-only
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-143-2025","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026"]
+  - id: finance-company-oversight/register/eu-tab
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"reference","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["eu-dir-2015-2366","eu-dir-2022-2555","eu-dir-2022-2557","eu-reg-2016-679","eu-reg-2022-2554","eu-reg-del-2024-1774","eu-reg-del-2025-301","eu-reg-impl-2025-302"]
+  - id: finance-company-oversight/register/with-repealed
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":true,"pending":false,"context":false,"records":false}}
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-257-2023","ua-cmu-299-2023","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-143-2025","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-228-2024","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-54-2025","ua-ssscip-570-2023","ua-ssscip-601-2021","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: finance-company-oversight/register/with-pending
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":true,"context":false,"records":false}}
+    expect: ["ua-bill-12207","ua-bill-14150","ua-bill-14414","ua-bill-16123","ua-bill-8153","ua-bill-8238","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-143-2025","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: finance-company-oversight/register/with-context
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":true,"records":false}}
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-4466-ix","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-143-2025","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-702-2024","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: finance-company-oversight/register/with-records
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":true}}
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-143-2025","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: finance-company-oversight/control-acts/required
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":false,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-4466-ix","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-143-2025","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026"]
+  - id: finance-company-oversight/provisions/required
+    fn: provisionVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: {"count":549,"sha256":"c6b02d94a0284363f64ecf3db82ea7b7eefe79ad5d1ff3e67645ce6d7a443c53"}
+  - id: finance-company-oversight/control-acts/with-recommended
+    fn: sourceVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"forSources":false,"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-4466-ix","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-143-2025","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-702-2024","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: finance-company-oversight/provisions/with-recommended
+    fn: provisionVisible
+    input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: {"count":604,"sha256":"118f82bf3d257bda8b06a22fdb8633e4cb968fd0f946afc3f8f4c13500d0c51e"}
+  - id: finance-company-oversight/reviewed-controls/iso27001-2022
+    fn: driversFor
+    input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["nonbank-fi","nbu-oversight","personal-data"],"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: []
+  - id: finance-company-oversight/reviewed-controls/csf-2.0
+    fn: driversFor
+    input: {"fw":"csf-2.0","includeDrafts":false,"sectors":["nonbank-fi","nbu-oversight","personal-data"],"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: []
+  - id: eu-security-services/expanded
+    fn: expandedSectors
+    input: {"sectors":["eu-established","security-services"]}
+    expect: ["eu-established","general","security-services"]
+  - id: eu-security-services/selected-down
+    fn: selectedDown
+    input: {"sectors":["eu-established","security-services"]}
+    expect: ["csirt-private","eu-established","general","security-services"]
+  - id: eu-security-services/register/default
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":true,"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["eu-dir-2022-2555","eu-reg-2019-881","eu-reg-impl-2024-2690","ua-cmu-1298-2023","ua-cmu-1799-2025","ua-cmu-497-2023","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-ndtzi-1.6-003-2004","ua-ndtzi-2.3-005-2001","ua-ndtzi-2.3-025-24","ua-ndtzi-2.3-025-24-2","ua-ndtzi-2.3-025-24-3","ua-ndtzi-3.6-003-2016","ua-ombudsman-1-02-14-2014","ua-src-25-1995","ua-src-25-1995-2","ua-ssscip-141-2026","ua-ssscip-285-2026","ua-ssscip-438-2025","ua-ssscip-534-2026","ua-ssscip-810-2025"]
+  - id: eu-security-services/register/mandatory-only
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":true,"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["eu-dir-2022-2555","eu-reg-2019-881","eu-reg-impl-2024-2690","ua-cmu-1298-2023","ua-cmu-1799-2025","ua-cmu-497-2023","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-ndtzi-1.6-003-2004","ua-ndtzi-2.3-005-2001","ua-ndtzi-2.3-025-24","ua-ndtzi-2.3-025-24-2","ua-ndtzi-2.3-025-24-3","ua-ndtzi-3.6-003-2016","ua-ombudsman-1-02-14-2014","ua-ssscip-285-2026","ua-ssscip-438-2025","ua-ssscip-534-2026"]
+  - id: eu-security-services/register/eu-tab
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":true,"st":{"sectors":["eu-established","security-services"],"scope":"reference","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["eu-dir-2022-2555","eu-reg-2019-881","eu-reg-impl-2024-2690"]
+  - id: eu-security-services/register/with-repealed
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":true,"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":true,"pending":false,"context":false,"records":false}}
+    expect: ["eu-dir-2022-2555","eu-reg-2019-881","eu-reg-impl-2024-2690","ua-cmu-1298-2023","ua-cmu-1799-2025","ua-cmu-257-2023","ua-cmu-497-2023","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-ndtzi-1.6-003-2004","ua-ndtzi-2.3-005-2001","ua-ndtzi-2.3-025-24","ua-ndtzi-2.3-025-24-2","ua-ndtzi-2.3-025-24-3","ua-ndtzi-3.6-003-2016","ua-ombudsman-1-02-14-2014","ua-src-25-1995","ua-src-25-1995-2","ua-ssscip-141-2026","ua-ssscip-228-2024","ua-ssscip-285-2026","ua-ssscip-438-2025","ua-ssscip-534-2026","ua-ssscip-599-2023","ua-ssscip-810-2025"]
+  - id: eu-security-services/register/with-pending
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":true,"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":true,"context":false,"records":false}}
+    expect: ["eu-com-2026-11","eu-dir-2022-2555","eu-reg-2019-881","eu-reg-impl-2024-2690","intl-coe-cets-224","ua-bill-12207","ua-bill-14150","ua-bill-14414","ua-bill-8153","ua-cmu-1298-2023","ua-cmu-1799-2025","ua-cmu-497-2023","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-ndtzi-1.6-003-2004","ua-ndtzi-2.3-005-2001","ua-ndtzi-2.3-025-24","ua-ndtzi-2.3-025-24-2","ua-ndtzi-2.3-025-24-3","ua-ndtzi-3.6-003-2016","ua-ombudsman-1-02-14-2014","ua-src-25-1995","ua-src-25-1995-2","ua-ssscip-141-2026","ua-ssscip-285-2026","ua-ssscip-438-2025","ua-ssscip-534-2026","ua-ssscip-810-2025"]
+  - id: eu-security-services/register/with-context
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":true,"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":true,"records":false}}
+    expect: ["eu-dir-2022-2555","eu-reg-2019-881","eu-reg-2025-37","eu-reg-2025-38","eu-reg-impl-2024-2690","intl-coe-ets-108","ua-cmu-1298-2023","ua-cmu-1363-2020","ua-cmu-1799-2025","ua-cmu-497-2023","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-435-iv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-ndtzi-1.4-002-2008","ua-ndtzi-1.5-001-2000","ua-ndtzi-1.5-002-2012","ua-ndtzi-1.6-003-2004","ua-ndtzi-2.3-001-2001","ua-ndtzi-2.3-002-2001","ua-ndtzi-2.3-003-2001","ua-ndtzi-2.3-004-2001","ua-ndtzi-2.3-005-2001","ua-ndtzi-2.3-006-2001","ua-ndtzi-2.3-025-24","ua-ndtzi-2.3-025-24-2","ua-ndtzi-2.3-025-24-3","ua-ndtzi-2.6-001-2011","ua-ndtzi-2.7-009-2009","ua-ndtzi-2.7-010-2009","ua-ndtzi-2.7-011-2012","ua-ndtzi-3.6-003-2016","ua-ndtzi-4.7-001-2001","ua-ombudsman-1-02-14-2014","ua-src-25-1995","ua-src-25-1995-2","ua-src-41-2000","ua-ssscip-141-2026","ua-ssscip-285-2026","ua-ssscip-438-2025","ua-ssscip-534-2026","ua-ssscip-702-2024","ua-ssscip-810-2025","ua-std-02.03-001-2026-v"]
+  - id: eu-security-services/register/with-records
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":true,"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":true}}
+    expect: ["eu-dir-2022-2555","eu-reg-2019-881","eu-reg-impl-2024-2690","ua-cmu-1298-2023","ua-cmu-1799-2025","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-ndtzi-1.6-003-2004","ua-ndtzi-2.3-005-2001","ua-ndtzi-2.3-025-24","ua-ndtzi-2.3-025-24-2","ua-ndtzi-2.3-025-24-3","ua-ndtzi-3.6-003-2016","ua-ombudsman-1-02-14-2014","ua-src-25-1995","ua-src-25-1995-2","ua-ssscip-141-2026","ua-ssscip-285-2026","ua-ssscip-438-2025","ua-ssscip-534-2026","ua-ssscip-810-2025"]
+  - id: eu-security-services/control-acts/required
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":false,"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["eu-dir-2022-2555","eu-reg-2019-881","eu-reg-2025-37","eu-reg-2025-38","eu-reg-impl-2024-2690","intl-coe-ets-108","ua-cmu-1298-2023","ua-cmu-1363-2020","ua-cmu-1799-2025","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-435-iv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-ndtzi-1.4-002-2008","ua-ndtzi-1.5-001-2000","ua-ndtzi-1.5-002-2012","ua-ndtzi-1.6-003-2004","ua-ndtzi-2.3-001-2001","ua-ndtzi-2.3-002-2001","ua-ndtzi-2.3-003-2001","ua-ndtzi-2.3-004-2001","ua-ndtzi-2.3-005-2001","ua-ndtzi-2.3-006-2001","ua-ndtzi-2.3-025-24","ua-ndtzi-2.3-025-24-2","ua-ndtzi-2.3-025-24-3","ua-ndtzi-2.6-001-2011","ua-ndtzi-3.6-003-2016","ua-ombudsman-1-02-14-2014","ua-ssscip-285-2026","ua-ssscip-438-2025","ua-ssscip-534-2026"]
+  - id: eu-security-services/provisions/required
+    fn: provisionVisible
+    input: {"sectors":["eu-established","security-services"],"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: {"count":235,"sha256":"1914dce0d0ed9c37666d68122f43fa31cd69a93797f9928ba0b85dc868d9f7bc"}
+  - id: eu-security-services/control-acts/with-recommended
+    fn: sourceVisible
+    input: {"sectors":["eu-established","security-services"],"forSources":false,"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["eu-dir-2022-2555","eu-reg-2019-881","eu-reg-2025-37","eu-reg-2025-38","eu-reg-impl-2024-2690","intl-coe-ets-108","ua-cmu-1298-2023","ua-cmu-1363-2020","ua-cmu-1799-2025","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-435-iv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-ndtzi-1.4-002-2008","ua-ndtzi-1.5-001-2000","ua-ndtzi-1.5-002-2012","ua-ndtzi-1.6-003-2004","ua-ndtzi-2.3-001-2001","ua-ndtzi-2.3-002-2001","ua-ndtzi-2.3-003-2001","ua-ndtzi-2.3-004-2001","ua-ndtzi-2.3-005-2001","ua-ndtzi-2.3-006-2001","ua-ndtzi-2.3-025-24","ua-ndtzi-2.3-025-24-2","ua-ndtzi-2.3-025-24-3","ua-ndtzi-2.6-001-2011","ua-ndtzi-2.7-009-2009","ua-ndtzi-2.7-010-2009","ua-ndtzi-2.7-011-2012","ua-ndtzi-3.6-003-2016","ua-ndtzi-4.7-001-2001","ua-ombudsman-1-02-14-2014","ua-src-25-1995","ua-src-25-1995-2","ua-src-41-2000","ua-ssscip-141-2026","ua-ssscip-285-2026","ua-ssscip-438-2025","ua-ssscip-534-2026","ua-ssscip-702-2024","ua-ssscip-810-2025","ua-std-02.03-001-2026-v"]
+  - id: eu-security-services/provisions/with-recommended
+    fn: provisionVisible
+    input: {"sectors":["eu-established","security-services"],"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: {"count":248,"sha256":"c5b1169038e24996f4adcc402305faac7a6a62d629be876c004d1fbb4728bd2c"}
+  - id: eu-security-services/reviewed-controls/iso27001-2022
+    fn: driversFor
+    input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["eu-established","security-services"],"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: []
+  - id: eu-security-services/reviewed-controls/csf-2.0
+    fn: driversFor
+    input: {"fw":"csf-2.0","includeDrafts":false,"sectors":["eu-established","security-services"],"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: []
