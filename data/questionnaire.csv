@@ -24,7 +24,7 @@ q2,yes,21,nato,nato-info,,,Інформація НАТО,NATO information
 q3,no,22,no,,,yes,Ні або не знаю,"No, or I don't know"
 q3,no,23,c12,cii-1-2,,,"Так, I або II категорії критичності","Yes, criticality category I or II"
 q3,no,24,c34,cii-3-4,,,"Так, III або IV категорії критичності","Yes, criticality category III or IV"
-q3,no,25,unknown,ki,,,"Так, але категорію не знаю","Yes, but I don't know the category"
+q3,no,25,unknown,ki;kii,,,"Так, але категорію не знаю","Yes, but I don't know the category"
 q4,yes,26,cloudProvide,cloud,,,Надаємо хмарні послуги або послуги ЦОД,We provide cloud or data centre services
 q4,yes,27,cloudUse,cloud-users,,,Користуємося хмарними послугами або ЦОД стороннього надавача,We use cloud services or a third-party data centre
 q4,yes,28,aiProvide,ai,,,Розробляємо системи ШІ або постачаємо їх іншим,We develop AI systems or supply them to others
@@ -40,3 +40,4 @@ q6,yes,37,none,,yes,yes,Жодна з цих ролей або не знаю,"No
 q6,yes,38,sectoral,csirt-sectoral-regional,,,Галузева чи регіональна команда реагування (CSIRT): утворили її у своєму складі або виконуємо її завдання,Sectoral or regional response team (CSIRT): we have established one or perform its tasks
 q6,yes,39,private,csirt-private,,,Приватна команда реагування: надаємо іншим послуги з реагування на кіберінциденти,Private response team: we provide cyber incident response services to others
 q6,yes,40,platform,platform-users,,,Користувач платформи обміну інформацією про кіберінциденти (наказ № 410): приєдналися або приєднуємося,User of the cyber incident information sharing platform (Order No. 410): we have joined or are joining
+q6,yes,41,ncs,ncs-bodies,,,"Основний суб'єкт національної системи кібербезпеки (Закон № 2163-VIII ст. 8 ч. 2): Держспецзв'язку, Нацполіція, СБУ, Міноборони, Генеральний штаб, розвідувальний орган, НБУ, МЗС","Main subject of the national cybersecurity system (Law No. 2163-VIII Art. 8 part 2): SSSCIP, National Police, SBU, Ministry of Defence, General Staff, an intelligence body, NBU, Ministry of Foreign Affairs"

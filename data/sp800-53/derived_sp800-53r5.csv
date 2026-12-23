@@ -11100,35 +11100,48 @@ ua-cmu-373-2006:p14,SC-34,related_derived,DE.CM-09 PR.PS-05,,no
 ua-cmu-373-2006:p14,SC-35,related_derived,DE.CM-09,,no
 ua-cmu-373-2006:p14,SI-4,related_derived,DE.CM-09,,no
 ua-cmu-373-2006:p14,SI-7,related_derived,DE.CM-09,,no
-ua-cmu-373-2006:p16,AC-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,AT-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,AU-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,CA-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,CM-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,CP-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,IA-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,IR-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,MA-1,related_derived,GV.OC-03,,no
-ua-cmu-373-2006:p16,MP-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,PE-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,PL-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,PM-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,PM-4,related_derived,GV.OV-03,,no
-ua-cmu-373-2006:p16,PM-6,related_derived,GV.OV-03,,no
+ua-cmu-373-2006:p16,AC-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,AT-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,AU-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,CA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,CA-2,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,CA-5,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,CA-7,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,CA-8,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,CM-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,CP-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,CP-2,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,IA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,IR-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,IR-4,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,IR-8,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,MA-1,related_derived,GV.OC-03 ID.IM-01,,no
+ua-cmu-373-2006:p16,MP-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,PE-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,PL-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,PL-2,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,PM-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
 ua-cmu-373-2006:p16,PM-9,related_derived,ID.RA-06,,no
 ua-cmu-373-2006:p16,PM-18,related_derived,ID.RA-06,,no
 ua-cmu-373-2006:p16,PM-28,related_derived,GV.OC-03,,no
 ua-cmu-373-2006:p16,PM-30,related_derived,ID.RA-06,,no
-ua-cmu-373-2006:p16,PS-1,related_derived,GV.OC-03,A.5.31,yes
+ua-cmu-373-2006:p16,PS-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
 ua-cmu-373-2006:p16,PT,related_derived,GV.OC-03,,no
-ua-cmu-373-2006:p16,PT-1,related_derived,GV.OC-03,,no
-ua-cmu-373-2006:p16,RA-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,RA-7,related_derived,GV.OV-03 ID.RA-06,6.1.3,yes
-ua-cmu-373-2006:p16,SA-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,SC-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,SI-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,SR-1,related_derived,GV.OC-03,A.5.31,yes
-ua-cmu-373-2006:p16,SR-6,related_derived,GV.OV-03,,no
+ua-cmu-373-2006:p16,PT-1,related_derived,GV.OC-03 ID.IM-01,,no
+ua-cmu-373-2006:p16,RA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,RA-3,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,RA-5,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,RA-7,related_derived,ID.IM-01 ID.RA-06,6.1.3,yes
+ua-cmu-373-2006:p16,SA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,SA-8,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,SA-11,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,SA-17(6),related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,SC-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,SI-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,SI-2,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,SI-4,related_derived,ID.IM-01,,no
+ua-cmu-373-2006:p16,SR-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-cmu-373-2006:p16,SR-5,related_derived,ID.IM-01,,no
 ua-cmu-373-2006:p17,PM-2,related_derived,GV.RR-01,5.1,yes
 ua-cmu-373-2006:p17,PM-19,related_derived,GV.RR-01,,no
 ua-cmu-373-2006:p17,PM-23,related_derived,GV.RR-01,,no
@@ -12506,7 +12519,9 @@ ua-cmu-764-2024:v70,SR-12,related_derived,ID.AM-08,,no
 ua-cmu-764-2024:v77,AC-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-764-2024:v77,AT-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-764-2024:v77,AU-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-764-2024:v77,AU-16,related_derived,PR.DS-02,,no
 ua-cmu-764-2024:v77,CA-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-764-2024:v77,CA-3,related_derived,PR.DS-02,A.5.14,yes
 ua-cmu-764-2024:v77,CM-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-764-2024:v77,CP-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-764-2024:v77,IA-1,related_derived,GV.OC-03,A.5.36,yes
@@ -12523,7 +12538,19 @@ ua-cmu-764-2024:v77,PT-1,related_derived,GV.OC-03,,no
 ua-cmu-764-2024:v77,RA-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-764-2024:v77,SA-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-764-2024:v77,SC-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-764-2024:v77,SC-4,related_derived,PR.DS-02,,no
+ua-cmu-764-2024:v77,SC-7,related_derived,PR.DS-02,A.5.14,yes
+ua-cmu-764-2024:v77,SC-8,related_derived,PR.DS-02,A.5.14,yes
+ua-cmu-764-2024:v77,SC-11,related_derived,PR.DS-02,,no
+ua-cmu-764-2024:v77,SC-12,related_derived,PR.DS-02,,no
+ua-cmu-764-2024:v77,SC-13,related_derived,PR.DS-02,,no
+ua-cmu-764-2024:v77,SC-16,related_derived,PR.DS-02,,no
+ua-cmu-764-2024:v77,SC-40,related_derived,PR.DS-02,,no
+ua-cmu-764-2024:v77,SC-43,related_derived,PR.DS-02,,no
 ua-cmu-764-2024:v77,SI-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-764-2024:v77,SI-3,related_derived,PR.DS-02,,no
+ua-cmu-764-2024:v77,SI-4,related_derived,PR.DS-02,,no
+ua-cmu-764-2024:v77,SI-7,related_derived,PR.DS-02,,no
 ua-cmu-764-2024:v77,SR-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-764-2024:v8,AC-1,related_derived,GV.OC-03 PR.AA-05,A.5.15 A.5.2 A.5.36,yes
 ua-cmu-764-2024:v8,AC-2,related_derived,PR.AA-05,,no
@@ -12830,32 +12857,10 @@ ua-cmu-818-2023:p12,SI-4,related_derived,ID.IM-01,,no
 ua-cmu-818-2023:p12,SR-1,related_derived,ID.IM-01,,no
 ua-cmu-818-2023:p12,SR-2,related_derived,ID.IM-04,,no
 ua-cmu-818-2023:p12,SR-5,related_derived,ID.IM-01,,no
-ua-cmu-818-2023:p3,AC-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,AT-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,AU-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,CA-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,CM-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,CP-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,IA-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,IR-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,MA-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,MP-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,PE-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,PL-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,PM-1,related_derived,GV.OC-03,,no
 ua-cmu-818-2023:p3,PM-9,related_derived,ID.RA-06,,no
 ua-cmu-818-2023:p3,PM-18,related_derived,ID.RA-06,,no
-ua-cmu-818-2023:p3,PM-28,related_derived,GV.OC-03,,no
 ua-cmu-818-2023:p3,PM-30,related_derived,ID.RA-06,,no
-ua-cmu-818-2023:p3,PS-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,PT,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,PT-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,RA-1,related_derived,GV.OC-03,,no
 ua-cmu-818-2023:p3,RA-7,related_derived,ID.RA-06,6.1.3,yes
-ua-cmu-818-2023:p3,SA-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,SC-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,SI-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p3,SR-1,related_derived,GV.OC-03,,no
 ua-cmu-818-2023:p5,AC-4,related_derived,ID.AM-03,,no
 ua-cmu-818-2023:p5,AC-20,related_derived,ID.AM-02,,no
 ua-cmu-818-2023:p5,CA-3,related_derived,ID.AM-03,,no
@@ -14612,29 +14617,43 @@ ua-law-1907-ix:a39-kii,SA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-law-1907-ix:a39-kii,SC-1,related_derived,GV.OC-03,A.5.31,yes
 ua-law-1907-ix:a39-kii,SI-1,related_derived,GV.OC-03,A.5.31,yes
 ua-law-1907-ix:a39-kii,SR-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,AC-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,AT-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,AU-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,CA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-1907-ix:a39-p1,AC-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,AT-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,AU-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,CA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,CA-2,related_derived,ID.IM-01,,no
 ua-law-1907-ix:a39-p1,CA-3,related_derived,PR.DS-01,,no
-ua-law-1907-ix:a39-p1,CM-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-1907-ix:a39-p1,CA-5,related_derived,ID.IM-01,10.2,yes
+ua-law-1907-ix:a39-p1,CA-7,related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,CA-8,related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,CM-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,CP-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,CP-2,related_derived,ID.IM-01,,no
 ua-law-1907-ix:a39-p1,CP-9,related_derived,PR.DS-01,,no
-ua-law-1907-ix:a39-p1,IA-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,IR-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,MA-1,related_derived,GV.OC-03,,no
-ua-law-1907-ix:a39-p1,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-1907-ix:a39-p1,IA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,IR-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,IR-4,related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,IR-8,related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,MA-1,related_derived,GV.OC-03 ID.IM-01,,no
+ua-law-1907-ix:a39-p1,MP-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
 ua-law-1907-ix:a39-p1,MP-8,related_derived,PR.DS-01,,no
-ua-law-1907-ix:a39-p1,PE-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,PL-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,PM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-1907-ix:a39-p1,PE-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,PL-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,PL-2,related_derived,ID.IM-01,10.2,yes
+ua-law-1907-ix:a39-p1,PM-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
 ua-law-1907-ix:a39-p1,PM-28,related_derived,GV.OC-03,,no
-ua-law-1907-ix:a39-p1,PS-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-1907-ix:a39-p1,PS-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
 ua-law-1907-ix:a39-p1,PT,related_derived,GV.OC-03,,no
-ua-law-1907-ix:a39-p1,PT-1,related_derived,GV.OC-03,,no
-ua-law-1907-ix:a39-p1,RA-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,SA-1,related_derived,GV.OC-03,A.5.31,yes
-ua-law-1907-ix:a39-p1,SC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-1907-ix:a39-p1,PT-1,related_derived,GV.OC-03 ID.IM-01,,no
+ua-law-1907-ix:a39-p1,RA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,RA-3,related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,RA-5,related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,RA-7,related_derived,ID.IM-01,10.2,yes
+ua-law-1907-ix:a39-p1,SA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,SA-8,related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,SA-11,related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,SA-17(6),related_derived,ID.IM-01,,no
+ua-law-1907-ix:a39-p1,SC-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
 ua-law-1907-ix:a39-p1,SC-4,related_derived,PR.DS-01,,no
 ua-law-1907-ix:a39-p1,SC-7,related_derived,PR.DS-01,,no
 ua-law-1907-ix:a39-p1,SC-12,related_derived,PR.DS-01,A.8.24,yes
@@ -14643,11 +14662,13 @@ ua-law-1907-ix:a39-p1,SC-28,related_derived,PR.DS-01,,no
 ua-law-1907-ix:a39-p1,SC-32,related_derived,PR.DS-01,,no
 ua-law-1907-ix:a39-p1,SC-39,related_derived,PR.DS-01,,no
 ua-law-1907-ix:a39-p1,SC-43,related_derived,PR.DS-01,,no
-ua-law-1907-ix:a39-p1,SI-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-1907-ix:a39-p1,SI-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,SI-2,related_derived,ID.IM-01,,no
 ua-law-1907-ix:a39-p1,SI-3,related_derived,PR.DS-01,,no
-ua-law-1907-ix:a39-p1,SI-4,related_derived,PR.DS-01,,no
+ua-law-1907-ix:a39-p1,SI-4,related_derived,ID.IM-01 PR.DS-01,,no
 ua-law-1907-ix:a39-p1,SI-7,related_derived,PR.DS-01,,no
-ua-law-1907-ix:a39-p1,SR-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-1907-ix:a39-p1,SR-1,related_derived,GV.OC-03 ID.IM-01,A.5.31,yes
+ua-law-1907-ix:a39-p1,SR-5,related_derived,ID.IM-01,,no
 ua-law-1907-ix:a39-p2,AU-16,related_derived,PR.DS-02,,no
 ua-law-1907-ix:a39-p2,CA-3,related_derived,PR.DS-02,A.5.14,yes
 ua-law-1907-ix:a39-p2,SC-4,related_derived,PR.DS-02,,no
@@ -16490,7 +16511,17 @@ ua-law-2657-xii:a11-p2-2,SA-1,related_derived,GV.OC-03,,no
 ua-law-2657-xii:a11-p2-2,SC-1,related_derived,GV.OC-03,,no
 ua-law-2657-xii:a11-p2-2,SI-1,related_derived,GV.OC-03,,no
 ua-law-2657-xii:a11-p2-2,SR-1,related_derived,GV.OC-03,,no
-ua-law-2657-xii:a19-1,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-2657-xii:a19-1,AC-1,related_derived,GV.OC-03 PR.AA-05,A.5.31,yes
+ua-law-2657-xii:a19-1,AC-2,related_derived,PR.AA-05,,no
+ua-law-2657-xii:a19-1,AC-3,related_derived,PR.AA-05,A.8.3,yes
+ua-law-2657-xii:a19-1,AC-5,related_derived,PR.AA-05,,no
+ua-law-2657-xii:a19-1,AC-6,related_derived,PR.AA-05,,no
+ua-law-2657-xii:a19-1,AC-10,related_derived,PR.AA-05,,no
+ua-law-2657-xii:a19-1,AC-16,related_derived,PR.AA-05,,no
+ua-law-2657-xii:a19-1,AC-17,related_derived,PR.AA-05,A.5.14,yes
+ua-law-2657-xii:a19-1,AC-18,related_derived,PR.AA-05,A.5.14,yes
+ua-law-2657-xii:a19-1,AC-19,related_derived,PR.AA-05,A.5.14,yes
+ua-law-2657-xii:a19-1,AC-24,related_derived,PR.AA-05,A.8.3,yes
 ua-law-2657-xii:a19-1,AT-1,related_derived,GV.OC-03,A.5.31,yes
 ua-law-2657-xii:a19-1,AU-1,related_derived,GV.OC-03,A.5.31,yes
 ua-law-2657-xii:a19-1,AU-16,related_derived,PR.DS-02,,no
@@ -16500,6 +16531,7 @@ ua-law-2657-xii:a19-1,CM-1,related_derived,GV.OC-03,A.5.31,yes
 ua-law-2657-xii:a19-1,CP-1,related_derived,GV.OC-03,A.5.31,yes
 ua-law-2657-xii:a19-1,CP-9,related_derived,PR.DS-01,,no
 ua-law-2657-xii:a19-1,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-law-2657-xii:a19-1,IA-13,related_derived,PR.AA-05,,no
 ua-law-2657-xii:a19-1,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-law-2657-xii:a19-1,MA-1,related_derived,GV.OC-03,,no
 ua-law-2657-xii:a19-1,MP-1,related_derived,GV.OC-03,A.5.31,yes
@@ -17626,7 +17658,7 @@ ua-nbu-123-2024:p114,CA-8,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p114,CM-1,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p114,CP-1,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p114,CP-2,related_derived,ID.IM-01,,no
-ua-nbu-123-2024:p114,CP-9,related_derived,PR.DS-01,,no
+ua-nbu-123-2024:p114,CP-9,related_derived,PR.DS-01,A.5.33,yes
 ua-nbu-123-2024:p114,IA-1,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p114,IR-1,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p114,IR-4,related_derived,ID.IM-01,,no
@@ -17655,7 +17687,7 @@ ua-nbu-123-2024:p114,SC-4,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p114,SC-7,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p114,SC-12,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p114,SC-13,related_derived,PR.DS-01,,no
-ua-nbu-123-2024:p114,SC-28,related_derived,PR.DS-01,,no
+ua-nbu-123-2024:p114,SC-28,related_derived,PR.DS-01,A.5.10 A.5.33,yes
 ua-nbu-123-2024:p114,SC-32,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p114,SC-39,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p114,SC-43,related_derived,PR.DS-01,,no
@@ -17667,7 +17699,7 @@ ua-nbu-123-2024:p114,SI-7,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p114,SR-1,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p114,SR-5,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p114,SR-6,related_derived,GV.OV-03,,no
-ua-nbu-123-2024:p129,AC-1,related_derived,PR.AA-05,A.5.15,yes
+ua-nbu-123-2024:p129,AC-1,related_derived,ID.IM-03 PR.AA-05,A.5.15,yes
 ua-nbu-123-2024:p129,AC-2,related_derived,PR.AA-05,,no
 ua-nbu-123-2024:p129,AC-3,related_derived,PR.AA-05,A.5.15,yes
 ua-nbu-123-2024:p129,AC-5,related_derived,PR.AA-05,A.5.3,yes
@@ -17678,7 +17710,45 @@ ua-nbu-123-2024:p129,AC-17,related_derived,PR.AA-05,,no
 ua-nbu-123-2024:p129,AC-18,related_derived,PR.AA-05,,no
 ua-nbu-123-2024:p129,AC-19,related_derived,PR.AA-05,,no
 ua-nbu-123-2024:p129,AC-24,related_derived,PR.AA-05,,no
+ua-nbu-123-2024:p129,AT-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,AU-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,CA-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,CA-2,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,CA-5,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,CA-7,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,CA-8,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,CM-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,CP-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,CP-2,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,IA-1,related_derived,ID.IM-03,,no
 ua-nbu-123-2024:p129,IA-13,related_derived,PR.AA-05,,no
+ua-nbu-123-2024:p129,IR-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,IR-4,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,IR-8,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,MA-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,MP-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,PE-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,PL-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,PL-2,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,PM-1,related_derived,ID.IM-03,10.1,yes
+ua-nbu-123-2024:p129,PM-4,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,PM-31,related_derived,ID.IM-03,10.1,yes
+ua-nbu-123-2024:p129,PS-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,PT-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,RA-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,RA-3,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,RA-5,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,RA-7,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SA-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SA-4,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SA-8,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SA-11,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SC-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SI-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SI-2,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SI-4,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SR-1,related_derived,ID.IM-03,,no
+ua-nbu-123-2024:p129,SR-5,related_derived,ID.IM-03,,no
 ua-nbu-123-2024:p132,PM-9,related_derived,ID.RA-06,6.1.2,yes
 ua-nbu-123-2024:p132,PM-16,related_derived,ID.RA-05,,no
 ua-nbu-123-2024:p132,PM-18,related_derived,ID.RA-06,,no
@@ -18042,7 +18112,7 @@ ua-nbu-123-2024:p199-4,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nbu-123-2024:p199-4,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nbu-123-2024:p199-5,CM-9,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,CM-13,related_derived,ID.AM-08,,no
-ua-nbu-123-2024:p199-5,MA-2,related_derived,ID.AM-08,A.8.10,yes
+ua-nbu-123-2024:p199-5,MA-2,related_derived,ID.AM-08,A.7.10 A.8.10,yes
 ua-nbu-123-2024:p199-5,MA-6,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,PL-2,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,PM-22,related_derived,ID.AM-08,,no
@@ -18318,14 +18388,27 @@ ua-nbu-123-2024:p74-2,IA-13,related_derived,PR.AA-05,,no
 ua-nbu-123-2024:p74-3,CA-7,related_derived,ID.RA-07,,no
 ua-nbu-123-2024:p74-3,CM-3,related_derived,ID.RA-07,A.8.32,yes
 ua-nbu-123-2024:p74-3,CM-4,related_derived,ID.RA-07,,no
-ua-nbu-123-2024:p74-3,SA-3,related_derived,PR.PS-06,A.8.25,yes
-ua-nbu-123-2024:p74-3,SA-8,related_derived,PR.PS-06,,no
+ua-nbu-123-2024:p74-3,CM-9,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,CM-13,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,MA-2,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,MA-6,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,PL-2,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,PM-22,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,PM-23,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,SA-3,related_derived,ID.AM-08 PR.PS-06,A.8.25,yes
+ua-nbu-123-2024:p74-3,SA-4,related_derived,ID.AM-08,A.8.29,yes
+ua-nbu-123-2024:p74-3,SA-8,related_derived,ID.AM-08 PR.PS-06,,no
 ua-nbu-123-2024:p74-3,SA-10,related_derived,PR.PS-06,A.8.32,yes
-ua-nbu-123-2024:p74-3,SA-11,related_derived,PR.PS-06,,no
+ua-nbu-123-2024:p74-3,SA-11,related_derived,PR.PS-06,A.8.29,yes
 ua-nbu-123-2024:p74-3,SA-15,related_derived,PR.PS-06,A.8.25,yes
 ua-nbu-123-2024:p74-3,SA-15(13),related_derived,PR.PS-06,,no
 ua-nbu-123-2024:p74-3,SA-17,related_derived,PR.PS-06,A.8.25,yes
+ua-nbu-123-2024:p74-3,SA-22,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p74-3,SA-24,related_derived,PR.PS-06,,no
+ua-nbu-123-2024:p74-3,SI-12,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,SI-18,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,SR-5,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p74-3,SR-12,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p76,AC-1,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p76,AT-1,related_derived,ID.IM-01,,no
 ua-nbu-123-2024:p76,AU-1,related_derived,ID.IM-01,,no
@@ -18373,18 +18456,18 @@ ua-nbu-123-2024:p79,AC-5,related_derived,PR.AA-05,,no
 ua-nbu-123-2024:p79,AC-6,related_derived,PR.AA-05,A.5.15,yes
 ua-nbu-123-2024:p79,AC-10,related_derived,PR.AA-05,,no
 ua-nbu-123-2024:p79,AC-16,related_derived,PR.AA-05,,no
-ua-nbu-123-2024:p79,AC-17,related_derived,PR.AA-05,,no
-ua-nbu-123-2024:p79,AC-18,related_derived,PR.AA-05,,no
-ua-nbu-123-2024:p79,AC-19,related_derived,PR.AA-05,,no
+ua-nbu-123-2024:p79,AC-17,related_derived,PR.AA-05,A.5.14,yes
+ua-nbu-123-2024:p79,AC-18,related_derived,PR.AA-05,A.5.14,yes
+ua-nbu-123-2024:p79,AC-19,related_derived,PR.AA-05,A.5.14,yes
 ua-nbu-123-2024:p79,AC-24,related_derived,PR.AA-05,,no
-ua-nbu-123-2024:p79,CA-3,related_derived,PR.DS-01,,no
+ua-nbu-123-2024:p79,CA-3,related_derived,PR.DS-01,A.5.14,yes
 ua-nbu-123-2024:p79,CM-12,related_derived,ID.AM-07,,no
 ua-nbu-123-2024:p79,CM-13,related_derived,ID.AM-07,,no
 ua-nbu-123-2024:p79,CP-9,related_derived,PR.DS-01,A.5.33,yes
 ua-nbu-123-2024:p79,IA-13,related_derived,PR.AA-05,,no
 ua-nbu-123-2024:p79,MP-8,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p79,SC-4,related_derived,PR.DS-01,,no
-ua-nbu-123-2024:p79,SC-7,related_derived,PR.DS-01,,no
+ua-nbu-123-2024:p79,SC-7,related_derived,PR.DS-01,A.5.14,yes
 ua-nbu-123-2024:p79,SC-12,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p79,SC-13,related_derived,PR.DS-01,,no
 ua-nbu-123-2024:p79,SC-28,related_derived,PR.DS-01,A.5.33,yes
@@ -19110,25 +19193,34 @@ ua-nbu-172-2023:p11,AC-2,related_derived,PR.AA-01 PR.AA-05,A.5.18,yes
 ua-nbu-172-2023:p11,AC-3,related_derived,PR.AA-05,A.5.15,yes
 ua-nbu-172-2023:p11,AC-5,related_derived,PR.AA-05,,no
 ua-nbu-172-2023:p11,AC-6,related_derived,PR.AA-05,A.5.15,yes
+ua-nbu-172-2023:p11,AC-7,related_derived,PR.AA-03,A.8.5,yes
 ua-nbu-172-2023:p11,AC-10,related_derived,PR.AA-05,,no
+ua-nbu-172-2023:p11,AC-12,related_derived,PR.AA-03,,no
 ua-nbu-172-2023:p11,AC-14,related_derived,PR.AA-01,,no
 ua-nbu-172-2023:p11,AC-16,related_derived,PR.AA-05,,no
 ua-nbu-172-2023:p11,AC-17,related_derived,PR.AA-05,,no
 ua-nbu-172-2023:p11,AC-18,related_derived,PR.AA-05,,no
 ua-nbu-172-2023:p11,AC-19,related_derived,PR.AA-05,,no
 ua-nbu-172-2023:p11,AC-24,related_derived,PR.AA-05,,no
+ua-nbu-172-2023:p11,AU-2,related_derived,PR.PS-04,A.8.15,yes
+ua-nbu-172-2023:p11,AU-3,related_derived,PR.PS-04,A.8.15,yes
+ua-nbu-172-2023:p11,AU-6,related_derived,PR.PS-04,A.8.15,yes
+ua-nbu-172-2023:p11,AU-7,related_derived,PR.PS-04,,no
+ua-nbu-172-2023:p11,AU-11,related_derived,PR.PS-04,A.8.15,yes
+ua-nbu-172-2023:p11,AU-12,related_derived,PR.PS-04,A.8.15,yes
 ua-nbu-172-2023:p11,IA-1,related_derived,PR.AA-01,A.5.37,yes
-ua-nbu-172-2023:p11,IA-2,related_derived,PR.AA-01,,no
-ua-nbu-172-2023:p11,IA-3,related_derived,PR.AA-01,,no
+ua-nbu-172-2023:p11,IA-2,related_derived,PR.AA-01 PR.AA-03,,no
+ua-nbu-172-2023:p11,IA-3,related_derived,PR.AA-01 PR.AA-03,,no
 ua-nbu-172-2023:p11,IA-4,related_derived,PR.AA-01,,no
-ua-nbu-172-2023:p11,IA-5,related_derived,PR.AA-01,,no
-ua-nbu-172-2023:p11,IA-6,related_derived,PR.AA-01,,no
-ua-nbu-172-2023:p11,IA-7,related_derived,PR.AA-01,,no
-ua-nbu-172-2023:p11,IA-8,related_derived,PR.AA-01,,no
-ua-nbu-172-2023:p11,IA-9,related_derived,PR.AA-01,,no
-ua-nbu-172-2023:p11,IA-10,related_derived,PR.AA-01,,no
-ua-nbu-172-2023:p11,IA-11,related_derived,PR.AA-01,,no
+ua-nbu-172-2023:p11,IA-5,related_derived,PR.AA-01 PR.AA-03,,no
+ua-nbu-172-2023:p11,IA-6,related_derived,PR.AA-01,A.8.5,yes
+ua-nbu-172-2023:p11,IA-7,related_derived,PR.AA-01 PR.AA-03,,no
+ua-nbu-172-2023:p11,IA-8,related_derived,PR.AA-01 PR.AA-03,,no
+ua-nbu-172-2023:p11,IA-9,related_derived,PR.AA-01 PR.AA-03,,no
+ua-nbu-172-2023:p11,IA-10,related_derived,PR.AA-01 PR.AA-03,,no
+ua-nbu-172-2023:p11,IA-11,related_derived,PR.AA-01 PR.AA-03,,no
 ua-nbu-172-2023:p11,IA-13,related_derived,PR.AA-05,,no
+ua-nbu-172-2023:p11,SA-15(13),related_derived,PR.PS-04,,no
 ua-nbu-172-2023:p17,AU-16,related_derived,PR.DS-02,,no
 ua-nbu-172-2023:p17,CA-3,related_derived,PR.DS-02,,no
 ua-nbu-172-2023:p17,IA-12,related_derived,PR.AA-02,,no
@@ -19208,6 +19300,20 @@ ua-nbu-172-2023:p25,IA-8,related_derived,PR.AA-01,,no
 ua-nbu-172-2023:p25,IA-9,related_derived,PR.AA-01,,no
 ua-nbu-172-2023:p25,IA-10,related_derived,PR.AA-01,,no
 ua-nbu-172-2023:p25,IA-11,related_derived,PR.AA-01,,no
+ua-nbu-172-2023:p28,CA-3,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,CP-9,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,MP-8,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SC-4,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SC-7,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SC-12,related_derived,PR.DS-01,A.8.24,yes
+ua-nbu-172-2023:p28,SC-13,related_derived,PR.DS-01,A.8.24,yes
+ua-nbu-172-2023:p28,SC-28,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SC-32,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SC-39,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SC-43,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SI-3,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SI-4,related_derived,PR.DS-01,,no
+ua-nbu-172-2023:p28,SI-7,related_derived,PR.DS-01,,no
 ua-nbu-172-2023:p34,AC-1,related_derived,GV.OC-03,,no
 ua-nbu-172-2023:p34,AC-4,related_derived,DE.CM-09,A.5.14,yes
 ua-nbu-172-2023:p34,AC-9,related_derived,DE.CM-09,,no
@@ -21068,8 +21174,8 @@ ua-nbu-58-2023:p72-1,SC-4,related_derived,PR.DS-02,,no
 ua-nbu-58-2023:p72-1,SC-7,related_derived,PR.DS-02,,no
 ua-nbu-58-2023:p72-1,SC-8,related_derived,PR.DS-02,A.8.26,yes
 ua-nbu-58-2023:p72-1,SC-11,related_derived,PR.DS-02,,no
-ua-nbu-58-2023:p72-1,SC-12,related_derived,PR.DS-02,,no
-ua-nbu-58-2023:p72-1,SC-13,related_derived,PR.DS-02,A.8.26,yes
+ua-nbu-58-2023:p72-1,SC-12,related_derived,PR.DS-02,A.8.24,yes
+ua-nbu-58-2023:p72-1,SC-13,related_derived,PR.DS-02,A.8.24 A.8.26,yes
 ua-nbu-58-2023:p72-1,SC-16,related_derived,PR.DS-02,,no
 ua-nbu-58-2023:p72-1,SC-40,related_derived,PR.DS-02,,no
 ua-nbu-58-2023:p72-1,SC-43,related_derived,PR.DS-02,,no
@@ -22647,8 +22753,8 @@ ua-nbu-80-2025:p29-8,SC-4,related_derived,PR.DS-02,,no
 ua-nbu-80-2025:p29-8,SC-7,related_derived,PR.DS-02,A.5.14,yes
 ua-nbu-80-2025:p29-8,SC-8,related_derived,PR.DS-02,A.5.14 A.8.26,yes
 ua-nbu-80-2025:p29-8,SC-11,related_derived,PR.DS-02,,no
-ua-nbu-80-2025:p29-8,SC-12,related_derived,PR.DS-02,,no
-ua-nbu-80-2025:p29-8,SC-13,related_derived,PR.DS-02,A.8.26,yes
+ua-nbu-80-2025:p29-8,SC-12,related_derived,PR.DS-02,A.8.24,yes
+ua-nbu-80-2025:p29-8,SC-13,related_derived,PR.DS-02,A.8.24 A.8.26,yes
 ua-nbu-80-2025:p29-8,SC-16,related_derived,PR.DS-02,,no
 ua-nbu-80-2025:p29-8,SC-40,related_derived,PR.DS-02,,no
 ua-nbu-80-2025:p29-8,SC-43,related_derived,PR.DS-02,,no
@@ -24667,7 +24773,7 @@ ua-nbu-99-2025:el-017,SI-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nbu-99-2025:el-017,SR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-ndtzi-1.1-002-99:p6,AC-1,related_derived,GV.PO-01 PR.AA-05,A.5.1 A.5.15,yes
 ua-ndtzi-1.1-002-99:p6,AC-2,related_derived,PR.AA-05,,no
-ua-ndtzi-1.1-002-99:p6,AC-3,related_derived,PR.AA-05,A.5.15,yes
+ua-ndtzi-1.1-002-99:p6,AC-3,related_derived,PR.AA-05,A.5.15 A.8.3,yes
 ua-ndtzi-1.1-002-99:p6,AC-5,related_derived,PR.AA-05,,no
 ua-ndtzi-1.1-002-99:p6,AC-6,related_derived,PR.AA-05,A.5.15,yes
 ua-ndtzi-1.1-002-99:p6,AC-10,related_derived,PR.AA-05,,no
@@ -24675,7 +24781,7 @@ ua-ndtzi-1.1-002-99:p6,AC-16,related_derived,PR.AA-05,,no
 ua-ndtzi-1.1-002-99:p6,AC-17,related_derived,PR.AA-05,,no
 ua-ndtzi-1.1-002-99:p6,AC-18,related_derived,PR.AA-05,,no
 ua-ndtzi-1.1-002-99:p6,AC-19,related_derived,PR.AA-05,,no
-ua-ndtzi-1.1-002-99:p6,AC-24,related_derived,PR.AA-05,,no
+ua-ndtzi-1.1-002-99:p6,AC-24,related_derived,PR.AA-05,A.8.3,yes
 ua-ndtzi-1.1-002-99:p6,AT-1,related_derived,GV.PO-01,A.5.1,yes
 ua-ndtzi-1.1-002-99:p6,AT-2,related_derived,PR.AT-01,7.3,yes
 ua-ndtzi-1.1-002-99:p6,AT-3,related_derived,PR.AT-01,,no
@@ -24697,7 +24803,10 @@ ua-ndtzi-1.1-002-99:p6,MP-1,related_derived,GV.PO-01,A.5.1,yes
 ua-ndtzi-1.1-002-99:p6,PE-1,related_derived,GV.PO-01,A.5.1,yes
 ua-ndtzi-1.1-002-99:p6,PL-1,related_derived,GV.PO-01,A.5.1,yes
 ua-ndtzi-1.1-002-99:p6,PM-1,related_derived,GV.PO-01,A.5.1,yes
-ua-ndtzi-1.1-002-99:p6,PM-9,related_derived,ID.RA-06,6.1.2,yes
+ua-ndtzi-1.1-002-99:p6,PM-4,related_derived,GV.OV-03,,no
+ua-ndtzi-1.1-002-99:p6,PM-6,related_derived,GV.OV-03,9.1,yes
+ua-ndtzi-1.1-002-99:p6,PM-9,related_derived,ID.RA-04 ID.RA-06,6.1.2,yes
+ua-ndtzi-1.1-002-99:p6,PM-11,related_derived,ID.RA-04,,no
 ua-ndtzi-1.1-002-99:p6,PM-13,related_derived,GV.RR-04,,no
 ua-ndtzi-1.1-002-99:p6,PM-16,related_derived,ID.RA-05,,no
 ua-ndtzi-1.1-002-99:p6,PM-18,related_derived,ID.RA-06,,no
@@ -24707,14 +24816,17 @@ ua-ndtzi-1.1-002-99:p6,PS-7,related_derived,GV.RR-04,,no
 ua-ndtzi-1.1-002-99:p6,PS-9,related_derived,GV.RR-04,,no
 ua-ndtzi-1.1-002-99:p6,PT-1,related_derived,GV.PO-01,,no
 ua-ndtzi-1.1-002-99:p6,RA-1,related_derived,GV.PO-01,A.5.1,yes
-ua-ndtzi-1.1-002-99:p6,RA-2,related_derived,ID.RA-05,,no
-ua-ndtzi-1.1-002-99:p6,RA-3,related_derived,ID.RA-05,6.1.2,yes
-ua-ndtzi-1.1-002-99:p6,RA-7,related_derived,ID.RA-05 ID.RA-06,6.1.3,yes
+ua-ndtzi-1.1-002-99:p6,RA-2,related_derived,ID.RA-04 ID.RA-05,,no
+ua-ndtzi-1.1-002-99:p6,RA-3,related_derived,ID.RA-04 ID.RA-05,6.1.2,yes
+ua-ndtzi-1.1-002-99:p6,RA-7,related_derived,GV.OV-03 ID.RA-05 ID.RA-06,6.1.3,yes
+ua-ndtzi-1.1-002-99:p6,RA-8,related_derived,ID.RA-04,,no
+ua-ndtzi-1.1-002-99:p6,RA-9,related_derived,ID.RA-04,,no
 ua-ndtzi-1.1-002-99:p6,SA-1,related_derived,GV.PO-01,A.5.1,yes
 ua-ndtzi-1.1-002-99:p6,SA-15(13),related_derived,PR.PS-04,,no
 ua-ndtzi-1.1-002-99:p6,SC-1,related_derived,GV.PO-01,A.5.1,yes
 ua-ndtzi-1.1-002-99:p6,SI-1,related_derived,GV.PO-01,A.5.1,yes
 ua-ndtzi-1.1-002-99:p6,SR-1,related_derived,GV.PO-01,A.5.1,yes
+ua-ndtzi-1.1-002-99:p6,SR-6,related_derived,GV.OV-03,,no
 ua-ndtzi-1.4-001-2000:p5,PM-2,related_derived,GV.RR-02,A.5.2,yes
 ua-ndtzi-1.4-001-2000:p5,PM-3,related_derived,GV.RR-03,7.1,yes
 ua-ndtzi-1.4-001-2000:p5,PM-13,related_derived,GV.RR-02 GV.RR-04,7.2,yes
@@ -24736,44 +24848,67 @@ ua-ndtzi-1.4-001-2000:p5,SR-5,related_derived,ID.RA-09,A.5.21,yes
 ua-ndtzi-1.4-001-2000:p5,SR-6,related_derived,ID.RA-09,,no
 ua-ndtzi-1.4-001-2000:p5,SR-10,related_derived,ID.RA-09,,no
 ua-ndtzi-1.4-001-2000:p5,SR-11,related_derived,ID.RA-09,,no
-ua-ndtzi-1.4-001-2000:p7,AC-1,related_derived,PR.AA-05,A.5.36,yes
-ua-ndtzi-1.4-001-2000:p7,AC-2,related_derived,PR.AA-05,A.5.18,yes
-ua-ndtzi-1.4-001-2000:p7,AC-3,related_derived,PR.AA-05,,no
+ua-ndtzi-1.4-001-2000:p7,AC-1,related_derived,GV.PO-01 PR.AA-01 PR.AA-05,A.5.1 A.5.15 A.5.36,yes
+ua-ndtzi-1.4-001-2000:p7,AC-2,related_derived,PR.AA-01 PR.AA-05,A.5.18,yes
+ua-ndtzi-1.4-001-2000:p7,AC-3,related_derived,PR.AA-05,A.5.15,yes
 ua-ndtzi-1.4-001-2000:p7,AC-5,related_derived,PR.AA-05,,no
-ua-ndtzi-1.4-001-2000:p7,AC-6,related_derived,PR.AA-05,,no
+ua-ndtzi-1.4-001-2000:p7,AC-6,related_derived,PR.AA-05,A.5.15,yes
 ua-ndtzi-1.4-001-2000:p7,AC-10,related_derived,PR.AA-05,,no
+ua-ndtzi-1.4-001-2000:p7,AC-14,related_derived,PR.AA-01,,no
 ua-ndtzi-1.4-001-2000:p7,AC-16,related_derived,PR.AA-05,,no
 ua-ndtzi-1.4-001-2000:p7,AC-17,related_derived,PR.AA-05,,no
 ua-ndtzi-1.4-001-2000:p7,AC-18,related_derived,PR.AA-05,,no
 ua-ndtzi-1.4-001-2000:p7,AC-19,related_derived,PR.AA-05,,no
 ua-ndtzi-1.4-001-2000:p7,AC-24,related_derived,PR.AA-05,,no
+ua-ndtzi-1.4-001-2000:p7,AT-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,AT-2,related_derived,PR.AT-01,A.6.3,yes
 ua-ndtzi-1.4-001-2000:p7,AT-3,related_derived,PR.AT-01,A.6.3,yes
+ua-ndtzi-1.4-001-2000:p7,AU-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,AU-2,related_derived,PR.PS-04,A.8.15,yes
 ua-ndtzi-1.4-001-2000:p7,AU-3,related_derived,PR.PS-04,A.8.15,yes
 ua-ndtzi-1.4-001-2000:p7,AU-6,related_derived,PR.PS-04,A.6.8 A.8.15,yes
 ua-ndtzi-1.4-001-2000:p7,AU-7,related_derived,PR.PS-04 RS.AN-03,,no
 ua-ndtzi-1.4-001-2000:p7,AU-11,related_derived,PR.PS-04,A.8.15,yes
 ua-ndtzi-1.4-001-2000:p7,AU-12,related_derived,PR.PS-04,A.8.15,yes
+ua-ndtzi-1.4-001-2000:p7,CA-1,related_derived,GV.PO-01,9.3 A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,CA-3,related_derived,PR.DS-01,,no
 ua-ndtzi-1.4-001-2000:p7,CA-7,related_derived,ID.RA-07,9.3 A.5.36,yes
+ua-ndtzi-1.4-001-2000:p7,CM-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,CM-3,related_derived,ID.RA-07,9.3 A.8.32,yes
 ua-ndtzi-1.4-001-2000:p7,CM-4,related_derived,ID.RA-07,,no
 ua-ndtzi-1.4-001-2000:p7,CM-9,related_derived,ID.AM-08,,no
 ua-ndtzi-1.4-001-2000:p7,CM-13,related_derived,ID.AM-08,,no
 ua-ndtzi-1.4-001-2000:p7,CP,related_derived,PR.IR-03,,no
+ua-ndtzi-1.4-001-2000:p7,CP-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,CP-6,related_derived,PR.DS-11,,no
 ua-ndtzi-1.4-001-2000:p7,CP-9,related_derived,PR.DS-01 PR.DS-11,A.8.13,yes
+ua-ndtzi-1.4-001-2000:p7,IA-1,related_derived,GV.PO-01 PR.AA-01,A.5.1 A.5.36,yes
+ua-ndtzi-1.4-001-2000:p7,IA-2,related_derived,PR.AA-01,,no
+ua-ndtzi-1.4-001-2000:p7,IA-3,related_derived,PR.AA-01,,no
+ua-ndtzi-1.4-001-2000:p7,IA-4,related_derived,PR.AA-01,,no
+ua-ndtzi-1.4-001-2000:p7,IA-5,related_derived,PR.AA-01,A.5.17,yes
+ua-ndtzi-1.4-001-2000:p7,IA-6,related_derived,PR.AA-01,,no
+ua-ndtzi-1.4-001-2000:p7,IA-7,related_derived,PR.AA-01,,no
+ua-ndtzi-1.4-001-2000:p7,IA-8,related_derived,PR.AA-01,,no
+ua-ndtzi-1.4-001-2000:p7,IA-9,related_derived,PR.AA-01,,no
+ua-ndtzi-1.4-001-2000:p7,IA-10,related_derived,PR.AA-01,,no
+ua-ndtzi-1.4-001-2000:p7,IA-11,related_derived,PR.AA-01,,no
 ua-ndtzi-1.4-001-2000:p7,IA-13,related_derived,PR.AA-05,,no
 ua-ndtzi-1.4-001-2000:p7,IR,related_derived,PR.IR-03,,no
+ua-ndtzi-1.4-001-2000:p7,IR-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,IR-4,related_derived,DE.AE-06 RS.AN-03,A.5.26 A.5.27,yes
 ua-ndtzi-1.4-001-2000:p7,IR-6,related_derived,RS.MA-01,A.6.8,yes
 ua-ndtzi-1.4-001-2000:p7,IR-7,related_derived,RS.MA-01,,no
 ua-ndtzi-1.4-001-2000:p7,IR-8,related_derived,RS.MA-01,,no
+ua-ndtzi-1.4-001-2000:p7,MA-1,related_derived,GV.PO-01,A.5.1,yes
 ua-ndtzi-1.4-001-2000:p7,MA-2,related_derived,ID.AM-08,A.7.10 A.7.13,yes
 ua-ndtzi-1.4-001-2000:p7,MA-6,related_derived,ID.AM-08,A.7.13,yes
+ua-ndtzi-1.4-001-2000:p7,MP-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,MP-8,related_derived,PR.DS-01,,no
+ua-ndtzi-1.4-001-2000:p7,PE-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
+ua-ndtzi-1.4-001-2000:p7,PL-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,PL-2,related_derived,ID.AM-08,,no
+ua-ndtzi-1.4-001-2000:p7,PM-1,related_derived,GV.PO-01,9.3 A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,PM-4,related_derived,GV.OV-03,9.3,yes
 ua-ndtzi-1.4-001-2000:p7,PM-6,related_derived,GV.OV-03,,no
 ua-ndtzi-1.4-001-2000:p7,PM-12,related_derived,ID.RA-03,,no
@@ -24781,12 +24916,16 @@ ua-ndtzi-1.4-001-2000:p7,PM-15,related_derived,DE.AE-06,,no
 ua-ndtzi-1.4-001-2000:p7,PM-16,related_derived,DE.AE-06 ID.RA-03,,no
 ua-ndtzi-1.4-001-2000:p7,PM-22,related_derived,ID.AM-08,,no
 ua-ndtzi-1.4-001-2000:p7,PM-23,related_derived,ID.AM-08,,no
+ua-ndtzi-1.4-001-2000:p7,PS-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
+ua-ndtzi-1.4-001-2000:p7,PT-1,related_derived,GV.PO-01,,no
+ua-ndtzi-1.4-001-2000:p7,RA-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,RA-2,related_derived,ID.AM-05,A.5.12,yes
 ua-ndtzi-1.4-001-2000:p7,RA-3,related_derived,ID.AM-05 ID.RA-03,6.1.2 9.3,yes
 ua-ndtzi-1.4-001-2000:p7,RA-4,related_derived,DE.AE-06,,no
 ua-ndtzi-1.4-001-2000:p7,RA-7,related_derived,GV.OV-03,,no
 ua-ndtzi-1.4-001-2000:p7,RA-9,related_derived,ID.AM-05,,no
 ua-ndtzi-1.4-001-2000:p7,RA-10,related_derived,DE.AE-06,,no
+ua-ndtzi-1.4-001-2000:p7,SA-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,SA-3,related_derived,ID.AM-08,,no
 ua-ndtzi-1.4-001-2000:p7,SA-4,related_derived,GV.SC-06 ID.AM-08,A.8.30,yes
 ua-ndtzi-1.4-001-2000:p7,SA-8,related_derived,ID.AM-08 PR.IR-03,,no
@@ -24794,6 +24933,7 @@ ua-ndtzi-1.4-001-2000:p7,SA-9,related_derived,GV.SC-06,,no
 ua-ndtzi-1.4-001-2000:p7,SA-15(13),related_derived,PR.PS-04,,no
 ua-ndtzi-1.4-001-2000:p7,SA-22,related_derived,ID.AM-08,,no
 ua-ndtzi-1.4-001-2000:p7,SA-24,related_derived,PR.IR-03,,no
+ua-ndtzi-1.4-001-2000:p7,SC-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,SC-4,related_derived,PR.DS-01,,no
 ua-ndtzi-1.4-001-2000:p7,SC-6,related_derived,PR.IR-03,,no
 ua-ndtzi-1.4-001-2000:p7,SC-7,related_derived,PR.DS-01,,no
@@ -24805,6 +24945,7 @@ ua-ndtzi-1.4-001-2000:p7,SC-32,related_derived,PR.DS-01,,no
 ua-ndtzi-1.4-001-2000:p7,SC-36,related_derived,PR.IR-03,,no
 ua-ndtzi-1.4-001-2000:p7,SC-39,related_derived,PR.DS-01 PR.IR-03,,no
 ua-ndtzi-1.4-001-2000:p7,SC-43,related_derived,PR.DS-01,,no
+ua-ndtzi-1.4-001-2000:p7,SI-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,SI-2(7),related_derived,RS.AN-03,,no
 ua-ndtzi-1.4-001-2000:p7,SI-3,related_derived,PR.DS-01,,no
 ua-ndtzi-1.4-001-2000:p7,SI-4,related_derived,PR.DS-01,,no
@@ -24813,6 +24954,7 @@ ua-ndtzi-1.4-001-2000:p7,SI-7,related_derived,PR.DS-01,,no
 ua-ndtzi-1.4-001-2000:p7,SI-12,related_derived,ID.AM-08,,no
 ua-ndtzi-1.4-001-2000:p7,SI-13,related_derived,PR.IR-03,,no
 ua-ndtzi-1.4-001-2000:p7,SI-18,related_derived,ID.AM-08,,no
+ua-ndtzi-1.4-001-2000:p7,SR-1,related_derived,GV.PO-01,A.5.1 A.5.36,yes
 ua-ndtzi-1.4-001-2000:p7,SR-3,related_derived,RS.MA-01,,no
 ua-ndtzi-1.4-001-2000:p7,SR-5,related_derived,GV.SC-06 ID.AM-08,,no
 ua-ndtzi-1.4-001-2000:p7,SR-6,related_derived,GV.OV-03 GV.SC-06,,no
@@ -24830,47 +24972,9 @@ ua-ndtzi-1.6-005-2013:c5,RA-9,related_derived,ID.AM-05,,no
 ua-ndtzi-1.6-005-2013:c6,RA-2,related_derived,ID.AM-05,A.5.12,yes
 ua-ndtzi-1.6-005-2013:c6,RA-3,related_derived,ID.AM-05,,no
 ua-ndtzi-1.6-005-2013:c6,RA-9,related_derived,ID.AM-05,,no
-ua-ndtzi-2.3-025-24:m5,AC-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,AT-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,AU-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,CA-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,CA-2,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,CA-5,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,CA-7,related_derived,ID.IM-02,9.1 A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,CA-8,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,CM-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,CP-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,CP-2,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,CP-4,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,IA-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,IR-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,IR-3,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,IR-4,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,IR-8,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,MA-1,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,MP-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,PE-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,PL-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,PL-2,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,PM-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,PM-4,related_derived,GV.OV-03 ID.IM-02,,no
+ua-ndtzi-2.3-025-24:m5,PM-4,related_derived,GV.OV-03,,no
 ua-ndtzi-2.3-025-24:m5,PM-6,related_derived,GV.OV-03,9.1,yes
-ua-ndtzi-2.3-025-24:m5,PM-31,related_derived,ID.IM-02,9.1,yes
-ua-ndtzi-2.3-025-24:m5,PS-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,PT-1,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,RA-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,RA-3,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,RA-5,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,RA-7,related_derived,GV.OV-03 ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,SA-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,SA-8,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,SA-11,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,SC-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,SI-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,SI-2,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,SI-4,related_derived,ID.IM-02,,no
-ua-ndtzi-2.3-025-24:m5,SR-1,related_derived,ID.IM-02,A.5.36,yes
-ua-ndtzi-2.3-025-24:m5,SR-5,related_derived,ID.IM-02,,no
+ua-ndtzi-2.3-025-24:m5,RA-7,related_derived,GV.OV-03,,no
 ua-ndtzi-2.3-025-24:m5,SR-6,related_derived,GV.OV-03,,no
 ua-ndtzi-2.3-025-24:m5-2-3,AC-1,related_derived,ID.IM-02,A.5.36,yes
 ua-ndtzi-2.3-025-24:m5-2-3,AT-1,related_derived,ID.IM-02,A.5.36,yes
@@ -25110,14 +25214,15 @@ ua-ndtzi-2.5-008-2002:c6,SR-5,related_derived,ID.IM-02 ID.RA-09,A.5.21,yes
 ua-ndtzi-2.5-008-2002:c6,SR-6,related_derived,ID.RA-09,,no
 ua-ndtzi-2.5-008-2002:c6,SR-10,related_derived,ID.RA-09,,no
 ua-ndtzi-2.5-008-2002:c6,SR-11,related_derived,ID.RA-09,,no
-ua-ndtzi-2.5-008-2002:c6-5,AC-1,related_derived,PR.AA-05,,no
-ua-ndtzi-2.5-008-2002:c6-5,AC-2,related_derived,PR.AA-05,,no
-ua-ndtzi-2.5-008-2002:c6-5,AC-3,related_derived,PR.AA-05,A.8.3,yes
+ua-ndtzi-2.5-008-2002:c6-5,AC-1,related_derived,PR.AA-01 PR.AA-05,,no
+ua-ndtzi-2.5-008-2002:c6-5,AC-2,related_derived,PR.AA-01 PR.AA-05,A.8.2,yes
+ua-ndtzi-2.5-008-2002:c6-5,AC-3,related_derived,PR.AA-05,A.8.26 A.8.3,yes
 ua-ndtzi-2.5-008-2002:c6-5,AC-5,related_derived,PR.AA-05,A.5.3,yes
-ua-ndtzi-2.5-008-2002:c6-5,AC-6,related_derived,PR.AA-05,,no
+ua-ndtzi-2.5-008-2002:c6-5,AC-6,related_derived,PR.AA-05,A.8.2,yes
 ua-ndtzi-2.5-008-2002:c6-5,AC-7,related_derived,PR.AA-03,A.8.5,yes
 ua-ndtzi-2.5-008-2002:c6-5,AC-10,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5,AC-12,related_derived,PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5,AC-14,related_derived,PR.AA-01,,no
 ua-ndtzi-2.5-008-2002:c6-5,AC-16,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5,AC-17,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5,AC-18,related_derived,PR.AA-05,,no
@@ -25134,7 +25239,7 @@ ua-ndtzi-2.5-008-2002:c6-5,CM-1,related_derived,PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-008-2002:c6-5,CM-2,related_derived,PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-008-2002:c6-5,CM-3,related_derived,PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-008-2002:c6-5,CM-4,related_derived,PR.PS-01,A.8.9,yes
-ua-ndtzi-2.5-008-2002:c6-5,CM-5,related_derived,PR.PS-01,A.8.9,yes
+ua-ndtzi-2.5-008-2002:c6-5,CM-5,related_derived,PR.PS-01,A.8.2 A.8.9,yes
 ua-ndtzi-2.5-008-2002:c6-5,CM-6,related_derived,PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-008-2002:c6-5,CM-7,related_derived,PR.PS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5,CM-8,related_derived,PR.PS-01,A.8.9,yes
@@ -25145,15 +25250,18 @@ ua-ndtzi-2.5-008-2002:c6-5,CP,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-008-2002:c6-5,CP-6,related_derived,PR.IR-04,A.8.14,yes
 ua-ndtzi-2.5-008-2002:c6-5,CP-7,related_derived,PR.IR-04,A.8.14,yes
 ua-ndtzi-2.5-008-2002:c6-5,CP-8,related_derived,PR.IR-04,,no
-ua-ndtzi-2.5-008-2002:c6-5,CP-9,related_derived,PR.DS-01,A.8.13,yes
-ua-ndtzi-2.5-008-2002:c6-5,IA-2,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5,IA-3,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5,IA-5,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5,IA-7,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5,IA-8,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5,IA-9,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5,IA-10,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5,IA-11,related_derived,PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5,CP-9,related_derived,PR.DS-01,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-1,related_derived,PR.AA-01,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-2,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-3,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-4,related_derived,PR.AA-01,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-5,related_derived,PR.AA-01 PR.AA-03,A.5.17,yes
+ua-ndtzi-2.5-008-2002:c6-5,IA-6,related_derived,PR.AA-01,A.8.5,yes
+ua-ndtzi-2.5-008-2002:c6-5,IA-7,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-8,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-9,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-10,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5,IA-11,related_derived,PR.AA-01 PR.AA-03,,no
 ua-ndtzi-2.5-008-2002:c6-5,IA-13,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5,IR,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-008-2002:c6-5,MP-8,related_derived,PR.DS-01,,no
@@ -25166,7 +25274,7 @@ ua-ndtzi-2.5-008-2002:c6-5,SC-4,related_derived,PR.DS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5,SC-6,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-008-2002:c6-5,SC-7,related_derived,PR.DS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5,SC-12,related_derived,PR.DS-01,,no
-ua-ndtzi-2.5-008-2002:c6-5,SC-13,related_derived,PR.DS-01,,no
+ua-ndtzi-2.5-008-2002:c6-5,SC-13,related_derived,PR.DS-01,A.8.26,yes
 ua-ndtzi-2.5-008-2002:c6-5,SC-24,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-008-2002:c6-5,SC-28,related_derived,PR.DS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5,SC-32,related_derived,PR.DS-01,,no
@@ -25177,14 +25285,15 @@ ua-ndtzi-2.5-008-2002:c6-5,SI-3,related_derived,PR.DS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5,SI-4,related_derived,PR.DS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5,SI-7,related_derived,PR.DS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5,SI-13,related_derived,PR.IR-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,AC-1,related_derived,PR.AA-05,A.5.37,yes
-ua-ndtzi-2.5-008-2002:c6-5-3,AC-2,related_derived,DE.CM-03 PR.AA-05,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,AC-3,related_derived,PR.AA-05,A.8.3,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,AC-1,related_derived,PR.AA-01 PR.AA-05,A.5.37,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,AC-2,related_derived,DE.CM-03 PR.AA-01 PR.AA-05,A.5.16,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,AC-3,related_derived,PR.AA-05,A.8.26 A.8.3,yes
 ua-ndtzi-2.5-008-2002:c6-5-3,AC-5,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,AC-6,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,AC-7,related_derived,PR.AA-03,A.8.5,yes
 ua-ndtzi-2.5-008-2002:c6-5-3,AC-10,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,AC-12,related_derived,PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5-3,AC-14,related_derived,PR.AA-01,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,AC-16,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,AC-17,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,AC-18,related_derived,PR.AA-05,,no
@@ -25202,15 +25311,18 @@ ua-ndtzi-2.5-008-2002:c6-5-3,CA-7,related_derived,DE.CM-03,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,CM-10,related_derived,DE.CM-03,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,CM-11,related_derived,DE.CM-03,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,CP,related_derived,PR.IR-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,CP-9,related_derived,PR.DS-01,A.8.13,yes
-ua-ndtzi-2.5-008-2002:c6-5-3,IA-2,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,IA-3,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,IA-5,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,IA-7,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,IA-8,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,IA-9,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,IA-10,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,IA-11,related_derived,PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5-3,CP-9,related_derived,PR.DS-01,,no
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-1,related_derived,PR.AA-01,A.5.37,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-2,related_derived,PR.AA-01 PR.AA-03,A.5.16,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-3,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-4,related_derived,PR.AA-01,A.5.16,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-5,related_derived,PR.AA-01 PR.AA-03,A.5.16,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-6,related_derived,PR.AA-01,A.8.5,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-7,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-8,related_derived,PR.AA-01 PR.AA-03,A.5.16,yes
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-9,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-10,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-008-2002:c6-5-3,IA-11,related_derived,PR.AA-01 PR.AA-03,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,IA-13,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,IR,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,MP-8,related_derived,PR.DS-01,,no
@@ -25221,7 +25333,7 @@ ua-ndtzi-2.5-008-2002:c6-5-3,SC-4,related_derived,PR.DS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,SC-6,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,SC-7,related_derived,PR.DS-01,A.8.16,yes
 ua-ndtzi-2.5-008-2002:c6-5-3,SC-12,related_derived,PR.DS-01,,no
-ua-ndtzi-2.5-008-2002:c6-5-3,SC-13,related_derived,PR.DS-01,,no
+ua-ndtzi-2.5-008-2002:c6-5-3,SC-13,related_derived,PR.DS-01,A.8.26,yes
 ua-ndtzi-2.5-008-2002:c6-5-3,SC-24,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,SC-28,related_derived,PR.DS-01,,no
 ua-ndtzi-2.5-008-2002:c6-5-3,SC-32,related_derived,PR.DS-01,,no
@@ -25246,6 +25358,14 @@ ua-ndtzi-2.5-008-2002:c8,CM-11,related_derived,PR.PS-01,,no
 ua-ndtzi-2.5-008-2002:c8,PM-12,related_derived,ID.RA-03,,no
 ua-ndtzi-2.5-008-2002:c8,PM-16,related_derived,ID.RA-03,,no
 ua-ndtzi-2.5-008-2002:c8,RA-3,related_derived,ID.RA-03,6.1.2,yes
+ua-ndtzi-2.5-008-2002:c8,SA-3,related_derived,PR.PS-06,,no
+ua-ndtzi-2.5-008-2002:c8,SA-8,related_derived,PR.PS-06,,no
+ua-ndtzi-2.5-008-2002:c8,SA-10,related_derived,PR.PS-06,A.8.32 A.8.9,yes
+ua-ndtzi-2.5-008-2002:c8,SA-11,related_derived,PR.PS-06,A.8.29,yes
+ua-ndtzi-2.5-008-2002:c8,SA-15,related_derived,PR.PS-06,,no
+ua-ndtzi-2.5-008-2002:c8,SA-15(13),related_derived,PR.PS-06,,no
+ua-ndtzi-2.5-008-2002:c8,SA-17,related_derived,PR.PS-06,,no
+ua-ndtzi-2.5-008-2002:c8,SA-24,related_derived,PR.PS-06,,no
 ua-ndtzi-2.5-008-2002:c8,SI-5,related_derived,ID.RA-03,,no
 ua-ndtzi-2.5-010-2003:w5,AC-1,related_derived,GV.PO-01,A.5.1 A.5.2,yes
 ua-ndtzi-2.5-010-2003:w5,AT-1,related_derived,GV.PO-01,A.5.1 A.5.2,yes
@@ -25294,11 +25414,11 @@ ua-ndtzi-2.5-010-2003:w5,SR-3,related_derived,GV.SC-05,A.5.20,yes
 ua-ndtzi-2.5-010-2003:w5,SR-5,related_derived,GV.SC-05,A.5.20,yes
 ua-ndtzi-2.5-010-2003:w5,SR-6,related_derived,GV.SC-05,,no
 ua-ndtzi-2.5-010-2003:w5,SR-10,related_derived,GV.SC-05,,no
-ua-ndtzi-2.5-010-2003:w6,AC-1,related_derived,PR.AA-01 PR.AA-05,,no
+ua-ndtzi-2.5-010-2003:w6,AC-1,related_derived,PR.AA-01 PR.AA-05,A.5.15,yes
 ua-ndtzi-2.5-010-2003:w6,AC-2,related_derived,DE.CM-01 PR.AA-01 PR.AA-05,A.5.16 A.5.18,yes
-ua-ndtzi-2.5-010-2003:w6,AC-3,related_derived,PR.AA-05,,no
+ua-ndtzi-2.5-010-2003:w6,AC-3,related_derived,PR.AA-05,A.5.15,yes
 ua-ndtzi-2.5-010-2003:w6,AC-5,related_derived,PR.AA-05,,no
-ua-ndtzi-2.5-010-2003:w6,AC-6,related_derived,PR.AA-05,,no
+ua-ndtzi-2.5-010-2003:w6,AC-6,related_derived,PR.AA-05,A.5.15,yes
 ua-ndtzi-2.5-010-2003:w6,AC-10,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-010-2003:w6,AC-14,related_derived,PR.AA-01,,no
 ua-ndtzi-2.5-010-2003:w6,AC-16,related_derived,PR.AA-05,,no
@@ -25361,14 +25481,15 @@ ua-ndtzi-2.5-010-2003:w6,SR-5,related_derived,ID.RA-09,A.5.21,yes
 ua-ndtzi-2.5-010-2003:w6,SR-6,related_derived,ID.RA-09,,no
 ua-ndtzi-2.5-010-2003:w6,SR-10,related_derived,ID.RA-09,,no
 ua-ndtzi-2.5-010-2003:w6,SR-11,related_derived,ID.RA-09,,no
-ua-ndtzi-2.5-010-2003:w7,AC-1,related_derived,PR.AA-05,,no
-ua-ndtzi-2.5-010-2003:w7,AC-2,related_derived,PR.AA-05,,no
-ua-ndtzi-2.5-010-2003:w7,AC-3,related_derived,PR.AA-05,A.8.3,yes
+ua-ndtzi-2.5-010-2003:w7,AC-1,related_derived,PR.AA-01 PR.AA-05,,no
+ua-ndtzi-2.5-010-2003:w7,AC-2,related_derived,PR.AA-01 PR.AA-05,A.8.2,yes
+ua-ndtzi-2.5-010-2003:w7,AC-3,related_derived,PR.AA-05,A.8.26 A.8.3,yes
 ua-ndtzi-2.5-010-2003:w7,AC-5,related_derived,PR.AA-05,A.5.3,yes
-ua-ndtzi-2.5-010-2003:w7,AC-6,related_derived,PR.AA-05,,no
+ua-ndtzi-2.5-010-2003:w7,AC-6,related_derived,PR.AA-05,A.8.2,yes
 ua-ndtzi-2.5-010-2003:w7,AC-7,related_derived,PR.AA-03,A.8.5,yes
 ua-ndtzi-2.5-010-2003:w7,AC-10,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-010-2003:w7,AC-12,related_derived,PR.AA-03,,no
+ua-ndtzi-2.5-010-2003:w7,AC-14,related_derived,PR.AA-01,,no
 ua-ndtzi-2.5-010-2003:w7,AC-16,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-010-2003:w7,AC-17,related_derived,PR.AA-05,A.5.14,yes
 ua-ndtzi-2.5-010-2003:w7,AC-18,related_derived,PR.AA-05,A.5.14,yes
@@ -25386,7 +25507,7 @@ ua-ndtzi-2.5-010-2003:w7,CM-1,related_derived,PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-2,related_derived,PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-3,related_derived,PR.PS-01,A.8.32 A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-4,related_derived,PR.PS-01,A.8.9,yes
-ua-ndtzi-2.5-010-2003:w7,CM-5,related_derived,PR.PS-01,A.8.32 A.8.9,yes
+ua-ndtzi-2.5-010-2003:w7,CM-5,related_derived,PR.PS-01,A.8.2 A.8.32 A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-6,related_derived,PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-7,related_derived,PR.PS-01,,no
 ua-ndtzi-2.5-010-2003:w7,CM-8,related_derived,PR.PS-01,A.8.9,yes
@@ -25397,15 +25518,18 @@ ua-ndtzi-2.5-010-2003:w7,CP,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-010-2003:w7,CP-6,related_derived,PR.IR-04,,no
 ua-ndtzi-2.5-010-2003:w7,CP-7,related_derived,PR.IR-04,,no
 ua-ndtzi-2.5-010-2003:w7,CP-8,related_derived,PR.IR-04,,no
-ua-ndtzi-2.5-010-2003:w7,CP-9,related_derived,PR.DS-01,A.8.13,yes
-ua-ndtzi-2.5-010-2003:w7,IA-2,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-010-2003:w7,IA-3,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-010-2003:w7,IA-5,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-010-2003:w7,IA-7,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-010-2003:w7,IA-8,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-010-2003:w7,IA-9,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-010-2003:w7,IA-10,related_derived,PR.AA-03,,no
-ua-ndtzi-2.5-010-2003:w7,IA-11,related_derived,PR.AA-03,,no
+ua-ndtzi-2.5-010-2003:w7,CP-9,related_derived,PR.DS-01,,no
+ua-ndtzi-2.5-010-2003:w7,IA-1,related_derived,PR.AA-01,,no
+ua-ndtzi-2.5-010-2003:w7,IA-2,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-010-2003:w7,IA-3,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-010-2003:w7,IA-4,related_derived,PR.AA-01,,no
+ua-ndtzi-2.5-010-2003:w7,IA-5,related_derived,PR.AA-01 PR.AA-03,A.5.17,yes
+ua-ndtzi-2.5-010-2003:w7,IA-6,related_derived,PR.AA-01,A.8.5,yes
+ua-ndtzi-2.5-010-2003:w7,IA-7,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-010-2003:w7,IA-8,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-010-2003:w7,IA-9,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-010-2003:w7,IA-10,related_derived,PR.AA-01 PR.AA-03,,no
+ua-ndtzi-2.5-010-2003:w7,IA-11,related_derived,PR.AA-01 PR.AA-03,,no
 ua-ndtzi-2.5-010-2003:w7,IA-13,related_derived,PR.AA-05,,no
 ua-ndtzi-2.5-010-2003:w7,IR,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-010-2003:w7,MP-8,related_derived,PR.DS-01,,no
@@ -25414,16 +25538,21 @@ ua-ndtzi-2.5-010-2003:w7,PM-9,related_derived,PR.IR-04,6.1.2,yes
 ua-ndtzi-2.5-010-2003:w7,PM-12,related_derived,ID.RA-03,,no
 ua-ndtzi-2.5-010-2003:w7,PM-16,related_derived,ID.RA-03,,no
 ua-ndtzi-2.5-010-2003:w7,RA-3,related_derived,ID.RA-03,6.1.2,yes
-ua-ndtzi-2.5-010-2003:w7,SA-8,related_derived,PR.IR-03,,no
-ua-ndtzi-2.5-010-2003:w7,SA-15(13),related_derived,PR.PS-04,,no
-ua-ndtzi-2.5-010-2003:w7,SA-24,related_derived,PR.IR-03,,no
+ua-ndtzi-2.5-010-2003:w7,SA-3,related_derived,PR.PS-06,,no
+ua-ndtzi-2.5-010-2003:w7,SA-8,related_derived,PR.IR-03 PR.PS-06,,no
+ua-ndtzi-2.5-010-2003:w7,SA-10,related_derived,PR.PS-06,A.8.32 A.8.9,yes
+ua-ndtzi-2.5-010-2003:w7,SA-11,related_derived,PR.PS-06,A.8.29,yes
+ua-ndtzi-2.5-010-2003:w7,SA-15,related_derived,PR.PS-06,,no
+ua-ndtzi-2.5-010-2003:w7,SA-15(13),related_derived,PR.PS-04 PR.PS-06,,no
+ua-ndtzi-2.5-010-2003:w7,SA-17,related_derived,PR.PS-06,,no
+ua-ndtzi-2.5-010-2003:w7,SA-24,related_derived,PR.IR-03 PR.PS-06,,no
 ua-ndtzi-2.5-010-2003:w7,SC-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-ndtzi-2.5-010-2003:w7,SC-6,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-010-2003:w7,SC-7,related_derived,PR.DS-01 PR.DS-02,A.5.14,yes
-ua-ndtzi-2.5-010-2003:w7,SC-8,related_derived,PR.DS-02,A.5.14,yes
+ua-ndtzi-2.5-010-2003:w7,SC-8,related_derived,PR.DS-02,A.5.14 A.8.26,yes
 ua-ndtzi-2.5-010-2003:w7,SC-11,related_derived,PR.DS-02,,no
 ua-ndtzi-2.5-010-2003:w7,SC-12,related_derived,PR.DS-01 PR.DS-02,,no
-ua-ndtzi-2.5-010-2003:w7,SC-13,related_derived,PR.DS-01 PR.DS-02,,no
+ua-ndtzi-2.5-010-2003:w7,SC-13,related_derived,PR.DS-01 PR.DS-02,A.8.26,yes
 ua-ndtzi-2.5-010-2003:w7,SC-16,related_derived,PR.DS-02,,no
 ua-ndtzi-2.5-010-2003:w7,SC-24,related_derived,PR.IR-03,,no
 ua-ndtzi-2.5-010-2003:w7,SC-28,related_derived,PR.DS-01,,no
@@ -25457,33 +25586,20 @@ ua-ndtzi-2.7-002-99:k6,SR-5,related_derived,ID.RA-09,A.5.21,yes
 ua-ndtzi-2.7-002-99:k6,SR-6,related_derived,ID.RA-09,,no
 ua-ndtzi-2.7-002-99:k6,SR-10,related_derived,ID.RA-09,,no
 ua-ndtzi-2.7-002-99:k6,SR-11,related_derived,ID.RA-09,,no
-ua-ndtzi-3.6-001-2000:z5,AU-16,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,CA-3,related_derived,PR.DS-02,,no
 ua-ndtzi-3.6-001-2000:z5,SA-4,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z5,SA-5,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z5,SA-10,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z5,SA-11,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z5,SA-15,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z5,SA-17,related_derived,ID.RA-09,,no
-ua-ndtzi-3.6-001-2000:z5,SC-4,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SC-7,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SC-8,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SC-11,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SC-12,related_derived,PR.DS-02,A.8.24,yes
-ua-ndtzi-3.6-001-2000:z5,SC-13,related_derived,PR.DS-02,A.8.24,yes
-ua-ndtzi-3.6-001-2000:z5,SC-16,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SC-40,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SC-43,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SI-3,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SI-4,related_derived,PR.DS-02,,no
-ua-ndtzi-3.6-001-2000:z5,SI-7,related_derived,ID.RA-09 PR.DS-02,,no
+ua-ndtzi-3.6-001-2000:z5,SI-7,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z5,SR-5,related_derived,ID.RA-09,A.5.21,yes
 ua-ndtzi-3.6-001-2000:z5,SR-6,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z5,SR-10,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z5,SR-11,related_derived,ID.RA-09,,no
 ua-ndtzi-3.6-001-2000:z6,SA-3,related_derived,PR.PS-06,A.8.25,yes
 ua-ndtzi-3.6-001-2000:z6,SA-8,related_derived,PR.PS-06,,no
-ua-ndtzi-3.6-001-2000:z6,SA-10,related_derived,PR.PS-06,,no
+ua-ndtzi-3.6-001-2000:z6,SA-10,related_derived,PR.PS-06,A.8.32,yes
 ua-ndtzi-3.6-001-2000:z6,SA-11,related_derived,PR.PS-06,A.8.29,yes
 ua-ndtzi-3.6-001-2000:z6,SA-15,related_derived,PR.PS-06,A.8.25,yes
 ua-ndtzi-3.6-001-2000:z6,SA-15(13),related_derived,PR.PS-06,,no
@@ -25917,10 +26033,10 @@ ua-ndtzi-3.7-001-99:t5,RA-3,related_derived,ID.RA-04,6.1.2,yes
 ua-ndtzi-3.7-001-99:t5,RA-8,related_derived,ID.RA-04,,no
 ua-ndtzi-3.7-001-99:t5,RA-9,related_derived,ID.RA-04,,no
 ua-ndtzi-3.7-001-99:t5,SA-3,related_derived,PR.PS-06,A.5.8,yes
-ua-ndtzi-3.7-001-99:t5,SA-4,related_derived,GV.SC-05 ID.RA-09,A.5.20 A.5.8,yes
+ua-ndtzi-3.7-001-99:t5,SA-4,related_derived,GV.SC-06 ID.RA-09,A.5.8,yes
 ua-ndtzi-3.7-001-99:t5,SA-5,related_derived,ID.RA-09,,no
 ua-ndtzi-3.7-001-99:t5,SA-8,related_derived,PR.PS-06,,no
-ua-ndtzi-3.7-001-99:t5,SA-9,related_derived,GV.SC-05,A.5.8,yes
+ua-ndtzi-3.7-001-99:t5,SA-9,related_derived,GV.SC-06,A.5.8,yes
 ua-ndtzi-3.7-001-99:t5,SA-10,related_derived,ID.RA-09 PR.PS-06,,no
 ua-ndtzi-3.7-001-99:t5,SA-11,related_derived,ID.RA-09 PR.PS-06,,no
 ua-ndtzi-3.7-001-99:t5,SA-15,related_derived,ID.RA-09 PR.PS-06,A.5.8,yes
@@ -25928,10 +26044,9 @@ ua-ndtzi-3.7-001-99:t5,SA-15(13),related_derived,PR.PS-06,,no
 ua-ndtzi-3.7-001-99:t5,SA-17,related_derived,ID.RA-09 PR.PS-06,,no
 ua-ndtzi-3.7-001-99:t5,SA-24,related_derived,PR.PS-06,,no
 ua-ndtzi-3.7-001-99:t5,SI-7,related_derived,ID.RA-09,,no
-ua-ndtzi-3.7-001-99:t5,SR-3,related_derived,GV.SC-05,A.5.20 A.5.21,yes
-ua-ndtzi-3.7-001-99:t5,SR-5,related_derived,GV.SC-05 ID.RA-09,A.5.20 A.5.21,yes
-ua-ndtzi-3.7-001-99:t5,SR-6,related_derived,GV.SC-05 ID.RA-09,,no
-ua-ndtzi-3.7-001-99:t5,SR-10,related_derived,GV.SC-05 ID.RA-09,,no
+ua-ndtzi-3.7-001-99:t5,SR-5,related_derived,GV.SC-06 ID.RA-09,A.5.21,yes
+ua-ndtzi-3.7-001-99:t5,SR-6,related_derived,GV.SC-06 ID.RA-09,,no
+ua-ndtzi-3.7-001-99:t5,SR-10,related_derived,ID.RA-09,,no
 ua-ndtzi-3.7-001-99:t5,SR-11,related_derived,ID.RA-09,,no
 ua-ndtzi-3.7-003-2023:r5,AC-1,related_derived,PR.AA-05,A.5.2,yes
 ua-ndtzi-3.7-003-2023:r5,AC-2,related_derived,PR.AA-05,,no
@@ -25951,12 +26066,10 @@ ua-ndtzi-3.7-003-2023:r5,PM-19,related_derived,GV.RR-02,,no
 ua-ndtzi-3.7-003-2023:r5,PM-23,related_derived,GV.RR-02,,no
 ua-ndtzi-3.7-003-2023:r5,PM-24,related_derived,GV.RR-02,,no
 ua-ndtzi-3.7-003-2023:r5,PM-29,related_derived,GV.RR-02,A.5.2,yes
-ua-ndtzi-3.7-003-2023:r5,SA-4,related_derived,GV.SC-05,A.5.20,yes
-ua-ndtzi-3.7-003-2023:r5,SA-9,related_derived,GV.SC-05,A.5.2,yes
-ua-ndtzi-3.7-003-2023:r5,SR-3,related_derived,GV.SC-05,A.5.20,yes
-ua-ndtzi-3.7-003-2023:r5,SR-5,related_derived,GV.SC-05,A.5.20,yes
-ua-ndtzi-3.7-003-2023:r5,SR-6,related_derived,GV.SC-05,,no
-ua-ndtzi-3.7-003-2023:r5,SR-10,related_derived,GV.SC-05,,no
+ua-ndtzi-3.7-003-2023:r5,SA-4,related_derived,GV.SC-06,,no
+ua-ndtzi-3.7-003-2023:r5,SA-9,related_derived,GV.SC-06,A.5.2,yes
+ua-ndtzi-3.7-003-2023:r5,SR-5,related_derived,GV.SC-06,,no
+ua-ndtzi-3.7-003-2023:r5,SR-6,related_derived,GV.SC-06,,no
 ua-ndtzi-3.7-003-2023:r6-1,AC-1,related_derived,GV.OC-03 GV.PO-01,7.5 A.5.1 A.5.31,yes
 ua-ndtzi-3.7-003-2023:r6-1,AC-4,related_derived,ID.AM-03,,no
 ua-ndtzi-3.7-003-2023:r6-1,AC-20,related_derived,ID.AM-02,,no
@@ -25979,17 +26092,20 @@ ua-ndtzi-3.7-003-2023:r6-1,PL-8,related_derived,ID.AM-03,,no
 ua-ndtzi-3.7-003-2023:r6-1,PM-1,related_derived,GV.OC-03 GV.PO-01,7.5 A.5.1 A.5.31,yes
 ua-ndtzi-3.7-003-2023:r6-1,PM-5,related_derived,ID.AM-02,,no
 ua-ndtzi-3.7-003-2023:r6-1,PM-7,related_derived,ID.AM-03,,no
-ua-ndtzi-3.7-003-2023:r6-1,PM-9,related_derived,ID.RA-04,6.1.2 7.5,yes
+ua-ndtzi-3.7-003-2023:r6-1,PM-9,related_derived,ID.RA-04 ID.RA-06,6.1.2 7.5,yes
 ua-ndtzi-3.7-003-2023:r6-1,PM-11,related_derived,ID.RA-04,,no
 ua-ndtzi-3.7-003-2023:r6-1,PM-12,related_derived,ID.RA-03,,no
 ua-ndtzi-3.7-003-2023:r6-1,PM-16,related_derived,ID.RA-03,,no
+ua-ndtzi-3.7-003-2023:r6-1,PM-18,related_derived,ID.RA-06,,no
 ua-ndtzi-3.7-003-2023:r6-1,PM-28,related_derived,GV.OC-03,6.1.2 7.5,yes
+ua-ndtzi-3.7-003-2023:r6-1,PM-30,related_derived,ID.RA-06,7.5,yes
 ua-ndtzi-3.7-003-2023:r6-1,PS-1,related_derived,GV.OC-03 GV.PO-01,7.5 A.5.1 A.5.31,yes
 ua-ndtzi-3.7-003-2023:r6-1,PT,related_derived,GV.OC-03,,no
 ua-ndtzi-3.7-003-2023:r6-1,PT-1,related_derived,GV.OC-03 GV.PO-01,,no
 ua-ndtzi-3.7-003-2023:r6-1,RA-1,related_derived,GV.OC-03 GV.PO-01,7.5 A.5.1 A.5.31,yes
 ua-ndtzi-3.7-003-2023:r6-1,RA-2,related_derived,ID.AM-05 ID.RA-04,A.5.12,yes
 ua-ndtzi-3.7-003-2023:r6-1,RA-3,related_derived,ID.AM-05 ID.RA-03 ID.RA-04,6.1.2,yes
+ua-ndtzi-3.7-003-2023:r6-1,RA-7,related_derived,ID.RA-06,6.1.3,yes
 ua-ndtzi-3.7-003-2023:r6-1,RA-8,related_derived,ID.RA-04,,no
 ua-ndtzi-3.7-003-2023:r6-1,RA-9,related_derived,ID.AM-05 ID.RA-04,,no
 ua-ndtzi-3.7-003-2023:r6-1,SA-1,related_derived,GV.OC-03 GV.PO-01,7.5 A.5.1 A.5.31,yes
@@ -25999,11 +26115,11 @@ ua-ndtzi-3.7-003-2023:r6-1,SC-1,related_derived,GV.OC-03 GV.PO-01,7.5 A.5.1 A.5.
 ua-ndtzi-3.7-003-2023:r6-1,SI-1,related_derived,GV.OC-03 GV.PO-01,7.5 A.5.1 A.5.31,yes
 ua-ndtzi-3.7-003-2023:r6-1,SI-5,related_derived,ID.RA-03,,no
 ua-ndtzi-3.7-003-2023:r6-1,SR-1,related_derived,GV.OC-03 GV.PO-01,7.5 A.5.1 A.5.31,yes
-ua-ndtzi-3.7-003-2023:r6-3,SA-3,related_derived,PR.PS-06,,no
+ua-ndtzi-3.7-003-2023:r6-3,SA-3,related_derived,PR.PS-06,A.5.8,yes
 ua-ndtzi-3.7-003-2023:r6-3,SA-8,related_derived,PR.PS-06,A.8.27,yes
 ua-ndtzi-3.7-003-2023:r6-3,SA-10,related_derived,PR.PS-06,,no
 ua-ndtzi-3.7-003-2023:r6-3,SA-11,related_derived,PR.PS-06,,no
-ua-ndtzi-3.7-003-2023:r6-3,SA-15,related_derived,PR.PS-06,,no
+ua-ndtzi-3.7-003-2023:r6-3,SA-15,related_derived,PR.PS-06,A.5.8,yes
 ua-ndtzi-3.7-003-2023:r6-3,SA-15(13),related_derived,PR.PS-06,,no
 ua-ndtzi-3.7-003-2023:r6-3,SA-17,related_derived,PR.PS-06,A.8.27,yes
 ua-ndtzi-3.7-003-2023:r6-3,SA-24,related_derived,PR.PS-06,,no
@@ -26043,21 +26159,26 @@ ua-ndtzi-3.7-003-2023:r6-5,PT-1,related_derived,GV.PO-01,,no
 ua-ndtzi-3.7-003-2023:r6-5,RA-1,related_derived,GV.PO-01,7.5 A.5.1 A.5.37,yes
 ua-ndtzi-3.7-003-2023:r6-5,SA-1,related_derived,GV.PO-01,7.5 A.5.1 A.5.37,yes
 ua-ndtzi-3.7-003-2023:r6-5,SA-3,related_derived,ID.AM-08 PR.PS-06,,no
-ua-ndtzi-3.7-003-2023:r6-5,SA-4,related_derived,ID.AM-08,A.8.29,yes
+ua-ndtzi-3.7-003-2023:r6-5,SA-4,related_derived,ID.AM-08 ID.RA-09,A.8.29,yes
+ua-ndtzi-3.7-003-2023:r6-5,SA-5,related_derived,ID.RA-09,7.5 A.5.37,yes
 ua-ndtzi-3.7-003-2023:r6-5,SA-8,related_derived,ID.AM-08 PR.PS-06,,no
-ua-ndtzi-3.7-003-2023:r6-5,SA-10,related_derived,PR.PS-06,A.8.9,yes
-ua-ndtzi-3.7-003-2023:r6-5,SA-11,related_derived,PR.PS-06,A.8.29,yes
-ua-ndtzi-3.7-003-2023:r6-5,SA-15,related_derived,PR.PS-06,,no
+ua-ndtzi-3.7-003-2023:r6-5,SA-10,related_derived,ID.RA-09 PR.PS-06,A.8.9,yes
+ua-ndtzi-3.7-003-2023:r6-5,SA-11,related_derived,ID.RA-09 PR.PS-06,A.8.29,yes
+ua-ndtzi-3.7-003-2023:r6-5,SA-15,related_derived,ID.RA-09 PR.PS-06,,no
 ua-ndtzi-3.7-003-2023:r6-5,SA-15(13),related_derived,PR.PS-06,,no
-ua-ndtzi-3.7-003-2023:r6-5,SA-17,related_derived,PR.PS-06,,no
+ua-ndtzi-3.7-003-2023:r6-5,SA-17,related_derived,ID.RA-09 PR.PS-06,,no
 ua-ndtzi-3.7-003-2023:r6-5,SA-22,related_derived,ID.AM-08,,no
 ua-ndtzi-3.7-003-2023:r6-5,SA-24,related_derived,PR.PS-06,,no
 ua-ndtzi-3.7-003-2023:r6-5,SC-1,related_derived,GV.PO-01,7.5 A.5.1 A.5.37,yes
 ua-ndtzi-3.7-003-2023:r6-5,SI-1,related_derived,GV.PO-01,7.5 A.5.1 A.5.37,yes
+ua-ndtzi-3.7-003-2023:r6-5,SI-7,related_derived,ID.RA-09,,no
 ua-ndtzi-3.7-003-2023:r6-5,SI-12,related_derived,ID.AM-08,,no
 ua-ndtzi-3.7-003-2023:r6-5,SI-18,related_derived,ID.AM-08,,no
 ua-ndtzi-3.7-003-2023:r6-5,SR-1,related_derived,GV.PO-01,7.5 A.5.1 A.5.37,yes
-ua-ndtzi-3.7-003-2023:r6-5,SR-5,related_derived,ID.AM-08,,no
+ua-ndtzi-3.7-003-2023:r6-5,SR-5,related_derived,ID.AM-08 ID.RA-09,A.5.21,yes
+ua-ndtzi-3.7-003-2023:r6-5,SR-6,related_derived,ID.RA-09,,no
+ua-ndtzi-3.7-003-2023:r6-5,SR-10,related_derived,ID.RA-09,,no
+ua-ndtzi-3.7-003-2023:r6-5,SR-11,related_derived,ID.RA-09,,no
 ua-ndtzi-3.7-003-2023:r6-5,SR-12,related_derived,ID.AM-08,,no
 ua-ombudsman-1-02-14-2014:pk-5-13,AC-1,related_derived,ID.IM-01,,no
 ua-ombudsman-1-02-14-2014:pk-5-13,AT-1,related_derived,ID.IM-01,,no
@@ -26562,6 +26683,22 @@ ua-pres-1229-1999:p18,SA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-1229-1999:p18,SC-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-1229-1999:p18,SI-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-1229-1999:p18,SR-1,related_derived,GV.OC-03,A.5.31,yes
+ua-pres-505-1998:p12,AC-1,related_derived,PR.AA-05,A.5.15,yes
+ua-pres-505-1998:p12,AC-2,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,AC-3,related_derived,PR.AA-05,A.5.15,yes
+ua-pres-505-1998:p12,AC-5,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,AC-6,related_derived,PR.AA-05,A.5.15,yes
+ua-pres-505-1998:p12,AC-10,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,AC-16,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,AC-17,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,AC-18,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,AC-19,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,AC-24,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,IA-13,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p12,PM-13,related_derived,GV.RR-04,,no
+ua-pres-505-1998:p12,PS-1,related_derived,GV.RR-04,,no
+ua-pres-505-1998:p12,PS-7,related_derived,GV.RR-04,,no
+ua-pres-505-1998:p12,PS-9,related_derived,GV.RR-04,,no
 ua-pres-505-1998:p13,AC-1,related_derived,GV.PO-01,,no
 ua-pres-505-1998:p13,AT-1,related_derived,GV.PO-01,,no
 ua-pres-505-1998:p13,AU-1,related_derived,GV.PO-01,,no
@@ -26610,17 +26747,7 @@ ua-pres-505-1998:p5,SR-3,related_derived,GV.SC-05,A.5.21,yes
 ua-pres-505-1998:p5,SR-5,related_derived,GV.SC-05,A.5.21,yes
 ua-pres-505-1998:p5,SR-6,related_derived,GV.SC-05,,no
 ua-pres-505-1998:p5,SR-10,related_derived,GV.SC-05,,no
-ua-pres-505-1998:p7,AC-1,related_derived,GV.OC-03 PR.AA-05,A.5.15 A.5.31,yes
-ua-pres-505-1998:p7,AC-2,related_derived,PR.AA-05,,no
-ua-pres-505-1998:p7,AC-3,related_derived,PR.AA-05,A.5.15,yes
-ua-pres-505-1998:p7,AC-5,related_derived,PR.AA-05,,no
-ua-pres-505-1998:p7,AC-6,related_derived,PR.AA-05,A.5.15,yes
-ua-pres-505-1998:p7,AC-10,related_derived,PR.AA-05,,no
-ua-pres-505-1998:p7,AC-16,related_derived,PR.AA-05,,no
-ua-pres-505-1998:p7,AC-17,related_derived,PR.AA-05,,no
-ua-pres-505-1998:p7,AC-18,related_derived,PR.AA-05,,no
-ua-pres-505-1998:p7,AC-19,related_derived,PR.AA-05,,no
-ua-pres-505-1998:p7,AC-24,related_derived,PR.AA-05,,no
+ua-pres-505-1998:p7,AC-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,AT-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,AU-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,AU-16,related_derived,PR.DS-02,,no
@@ -26630,7 +26757,6 @@ ua-pres-505-1998:p7,CM-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,CP-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,CP-9,related_derived,PR.DS-01,,no
 ua-pres-505-1998:p7,IA-1,related_derived,GV.OC-03,A.5.31,yes
-ua-pres-505-1998:p7,IA-13,related_derived,PR.AA-05,,no
 ua-pres-505-1998:p7,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,MA-1,related_derived,GV.OC-03,,no
 ua-pres-505-1998:p7,MP-1,related_derived,GV.OC-03,A.5.31,yes
@@ -26638,11 +26764,8 @@ ua-pres-505-1998:p7,MP-8,related_derived,PR.DS-01,,no
 ua-pres-505-1998:p7,PE-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,PL-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,PM-1,related_derived,GV.OC-03,A.5.31,yes
-ua-pres-505-1998:p7,PM-13,related_derived,GV.RR-04,,no
 ua-pres-505-1998:p7,PM-28,related_derived,GV.OC-03,,no
-ua-pres-505-1998:p7,PS-1,related_derived,GV.OC-03 GV.RR-04,A.5.31,yes
-ua-pres-505-1998:p7,PS-7,related_derived,GV.RR-04,,no
-ua-pres-505-1998:p7,PS-9,related_derived,GV.RR-04,,no
+ua-pres-505-1998:p7,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-pres-505-1998:p7,PT,related_derived,GV.OC-03,,no
 ua-pres-505-1998:p7,PT-1,related_derived,GV.OC-03,,no
 ua-pres-505-1998:p7,RA-1,related_derived,GV.OC-03,A.5.31,yes
@@ -31910,14 +32033,18 @@ ua-ssscip-627-2024:r1,PL-8,related_derived,ID.AM-03,,no
 ua-ssscip-627-2024:r1,PM-2,related_derived,GV.RR-02,A.5.2,yes
 ua-ssscip-627-2024:r1,PM-5,related_derived,ID.AM-02,,no
 ua-ssscip-627-2024:r1,PM-7,related_derived,ID.AM-03,,no
+ua-ssscip-627-2024:r1,PM-9,related_derived,ID.RA-06,6.1.2,yes
 ua-ssscip-627-2024:r1,PM-12,related_derived,ID.RA-03,,no
 ua-ssscip-627-2024:r1,PM-13,related_derived,GV.RR-02,,no
 ua-ssscip-627-2024:r1,PM-16,related_derived,ID.RA-03,,no
+ua-ssscip-627-2024:r1,PM-18,related_derived,ID.RA-06,,no
 ua-ssscip-627-2024:r1,PM-19,related_derived,GV.RR-02,,no
 ua-ssscip-627-2024:r1,PM-23,related_derived,GV.RR-02,,no
 ua-ssscip-627-2024:r1,PM-24,related_derived,GV.RR-02,,no
 ua-ssscip-627-2024:r1,PM-29,related_derived,GV.RR-02,A.5.2,yes
+ua-ssscip-627-2024:r1,PM-30,related_derived,ID.RA-06,,no
 ua-ssscip-627-2024:r1,RA-3,related_derived,ID.RA-03,6.1.2,yes
+ua-ssscip-627-2024:r1,RA-7,related_derived,ID.RA-06,6.1.3,yes
 ua-ssscip-627-2024:r1,RA-9,related_derived,GV.SC-07,,no
 ua-ssscip-627-2024:r1,SA-4,related_derived,GV.SC-07,,no
 ua-ssscip-627-2024:r1,SA-5,related_derived,ID.AM-02,,no

@@ -86,3 +86,7 @@ personas:
   - id: secrets-contractor
     about: A private contractor whose system processes state secrets, without other codes
     sectors: ["state-secrets", "personal-data"]
+  - id: ci-category-unknown
+    about: An operator of critical infrastructure that does not know its category yet
+    sectors: ["ki", "kii", "personal-data"]
+    answers: {"q2": ["pd"], "q3": "unknown"}

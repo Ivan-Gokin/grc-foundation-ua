@@ -35,6 +35,7 @@
     D.provsBySource = {};
     provs.forEach((p) => (D.provsBySource[p.source_id] = D.provsBySource[p.source_id] || []).push(p));
     D.mappings = maps;
+    D.drivingProv = new Set(maps.filter((m) => m.control_id && m.relationship !== "no_relationship").map((m) => m.provision_id));
     return D;
   }
 
@@ -121,7 +122,9 @@
         if (src.status === "repealed" && !st.repealed) return false;
         if ((src.status === "draft" || src.status === "not_yet_in_force") && !st.pending) return false;
         if (!st.context && src.role !== "requirements") return false;
-        if (src.domain === "records" && !st.records) return false;
+        // a records-management act stays out of the list unless it drives a control for this reader: a lock without its act is unexplained
+        if (src.domain === "records" && !st.records
+          && !(exp && (D.provsBySource[src.id] || []).some((p) => D.drivingProv.has(p.id) && provisionVisible(p, exp, st)))) return false;
       }
       if (!st.rec && src.binding !== "mandatory") return false;
       if (forSources && st.scope === "reference") return sourceApplies(src, exp) || sourceAppliesLoose(src, exp);
