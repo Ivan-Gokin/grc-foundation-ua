@@ -11976,11 +11976,12 @@ ua-cmu-55-2018:pp222,SC-43,related_derived,PR.DS-01,,no
 ua-cmu-55-2018:pp222,SI-3,related_derived,PR.DS-01,,no
 ua-cmu-55-2018:pp222,SI-4,related_derived,PR.DS-01,,no
 ua-cmu-55-2018:pp222,SI-7,related_derived,PR.DS-01,,no
-ua-cmu-688-2005:p10-12,AC-20,related_derived,ID.AM-02,,no
+ua-cmu-688-2005:p10-12,AC-20,related_derived,ID.AM-02 ID.AM-04,,no
 ua-cmu-688-2005:p10-12,CM-8,related_derived,ID.AM-01 ID.AM-02,A.5.9,yes
 ua-cmu-688-2005:p10-12,PM-5,related_derived,ID.AM-01 ID.AM-02,,no
 ua-cmu-688-2005:p10-12,SA-5,related_derived,ID.AM-02,,no
-ua-cmu-688-2005:p10-12,SA-9,related_derived,ID.AM-02,,no
+ua-cmu-688-2005:p10-12,SA-9,related_derived,ID.AM-02 ID.AM-04,,no
+ua-cmu-688-2005:p10-12,SR-2,related_derived,ID.AM-04,,no
 ua-cmu-712-2025:pa-11-8,AC-1,related_derived,ID.IM-01,,no
 ua-cmu-712-2025:pa-11-8,AT-1,related_derived,ID.IM-01,,no
 ua-cmu-712-2025:pa-11-8,AU-1,related_derived,ID.IM-01,,no
@@ -24618,13 +24619,13 @@ ua-nbu-95-2017:el-040,AC-4,related_derived,ID.AM-03,,no
 ua-nbu-95-2017:el-040,AU-2,related_derived,PR.PS-04,,no
 ua-nbu-95-2017:el-040,AU-3,related_derived,PR.PS-04,,no
 ua-nbu-95-2017:el-040,AU-6,related_derived,PR.PS-04,,no
-ua-nbu-95-2017:el-040,AU-7,related_derived,PR.PS-04 RS.AN-06,,no
+ua-nbu-95-2017:el-040,AU-7,related_derived,PR.PS-04 RS.AN-07,,no
 ua-nbu-95-2017:el-040,AU-11,related_derived,PR.PS-04,,no
 ua-nbu-95-2017:el-040,AU-12,related_derived,PR.PS-04,,no
 ua-nbu-95-2017:el-040,CA-3,related_derived,ID.AM-03,,no
 ua-nbu-95-2017:el-040,CA-9,related_derived,ID.AM-03,,no
-ua-nbu-95-2017:el-040,IR-4,related_derived,RS.AN-06,,no
-ua-nbu-95-2017:el-040,IR-6,related_derived,RS.AN-06,,no
+ua-nbu-95-2017:el-040,IR-4,related_derived,RS.AN-07,,no
+ua-nbu-95-2017:el-040,IR-6,related_derived,RS.AN-07,,no
 ua-nbu-95-2017:el-040,PL-2,related_derived,ID.AM-03,,no
 ua-nbu-95-2017:el-040,PL-8,related_derived,ID.AM-03,,no
 ua-nbu-95-2017:el-040,PM-7,related_derived,ID.AM-03,,no
@@ -27199,14 +27200,11 @@ ua-ombudsman-1-02-14-2014:tp-3-18,SI-5,related_derived,ID.RA-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,AC-1,related_derived,GV.OC-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,AT-1,related_derived,GV.OC-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,AU-1,related_derived,GV.OC-03,,no
-ua-ombudsman-1-02-14-2014:tp-3-20,AU-7,related_derived,RS.AN-06,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,CA-1,related_derived,GV.OC-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,CM-1,related_derived,GV.OC-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,CP-1,related_derived,GV.OC-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,IA-1,related_derived,GV.OC-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,IR-1,related_derived,GV.OC-03,,no
-ua-ombudsman-1-02-14-2014:tp-3-20,IR-4,related_derived,RS.AN-06,,no
-ua-ombudsman-1-02-14-2014:tp-3-20,IR-6,related_derived,RS.AN-06,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,MA-1,related_derived,GV.OC-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,MP-1,related_derived,GV.OC-03,,no
 ua-ombudsman-1-02-14-2014:tp-3-20,PE-1,related_derived,GV.OC-03,,no
