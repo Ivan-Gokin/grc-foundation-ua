@@ -18269,13 +18269,15 @@ ua-nbu-123-2024:p193,PM-1,related_derived,GV.PO-01,A.5.1 A.5.2,yes
 ua-nbu-123-2024:p193,PM-2,related_derived,GV.RR-02,A.5.2,yes
 ua-nbu-123-2024:p193,PM-9,related_derived,GV.RM-02,6.1.2,yes
 ua-nbu-123-2024:p193,PM-12,related_derived,ID.RA-03,,no
-ua-nbu-123-2024:p193,PM-13,related_derived,GV.RR-02,,no
+ua-nbu-123-2024:p193,PM-13,related_derived,GV.RR-02 GV.RR-04,,no
 ua-nbu-123-2024:p193,PM-16,related_derived,ID.RA-03,A.5.7,yes
 ua-nbu-123-2024:p193,PM-19,related_derived,GV.RR-02,,no
 ua-nbu-123-2024:p193,PM-23,related_derived,GV.RR-02,,no
 ua-nbu-123-2024:p193,PM-24,related_derived,GV.RR-02,,no
 ua-nbu-123-2024:p193,PM-29,related_derived,GV.RR-02,A.5.2,yes
-ua-nbu-123-2024:p193,PS-1,related_derived,GV.PO-01,A.5.1 A.5.2,yes
+ua-nbu-123-2024:p193,PS-1,related_derived,GV.PO-01 GV.RR-04,A.5.1 A.5.2,yes
+ua-nbu-123-2024:p193,PS-7,related_derived,GV.RR-04,A.5.2,yes
+ua-nbu-123-2024:p193,PS-9,related_derived,GV.RR-04,A.5.2,yes
 ua-nbu-123-2024:p193,PT-1,related_derived,GV.PO-01,,no
 ua-nbu-123-2024:p193,RA-1,related_derived,GV.PO-01,A.5.1 A.5.2,yes
 ua-nbu-123-2024:p193,RA-3,related_derived,ID.RA-03,6.1.2,yes
@@ -18446,6 +18448,7 @@ ua-nbu-123-2024:p199-4,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nbu-123-2024:p199-4,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nbu-123-2024:p199-4,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nbu-123-2024:p199-4,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nbu-123-2024:p199-5,CM-7(9),related_derived,PR.PS-03,,no
 ua-nbu-123-2024:p199-5,CM-9,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,CM-13,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,MA-2,related_derived,ID.AM-08,A.7.10 A.8.10,yes
@@ -18456,7 +18459,12 @@ ua-nbu-123-2024:p199-5,PM-23,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,SA-3,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,SA-4,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,SA-8,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p199-5,SA-10(3),related_derived,PR.PS-03,,no
 ua-nbu-123-2024:p199-5,SA-22,related_derived,ID.AM-08,,no
+ua-nbu-123-2024:p199-5,SC-3(1),related_derived,PR.PS-03,,no
+ua-nbu-123-2024:p199-5,SC-39(1),related_derived,PR.PS-03,,no
+ua-nbu-123-2024:p199-5,SC-49,related_derived,PR.PS-03,,no
+ua-nbu-123-2024:p199-5,SC-51,related_derived,PR.PS-03,,no
 ua-nbu-123-2024:p199-5,SI-12,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,SI-18,related_derived,ID.AM-08,,no
 ua-nbu-123-2024:p199-5,SR-5,related_derived,ID.AM-08,,no
@@ -18594,6 +18602,26 @@ ua-nbu-123-2024:p41,PM-24,related_derived,GV.RR-02,,no
 ua-nbu-123-2024:p41,PM-29,related_derived,GV.RR-02,A.5.2,yes
 ua-nbu-123-2024:p41,RA-7,related_derived,GV.OV-03,,no
 ua-nbu-123-2024:p41,SR-6,related_derived,GV.OV-03,,no
+ua-nbu-123-2024:p46,AC-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,AT-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,AU-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,CA-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,CM-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,CP-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,IA-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,IR-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,MA-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,MP-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,PE-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,PL-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,PM-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,PS-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,PT-1,related_derived,GV.PO-01,,no
+ua-nbu-123-2024:p46,RA-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,SA-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,SC-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,SI-1,related_derived,GV.PO-01,A.5.4,yes
+ua-nbu-123-2024:p46,SR-1,related_derived,GV.PO-01,A.5.4,yes
 ua-nbu-123-2024:p57,AC-1,related_derived,GV.PO-01 GV.PO-02 PR.AA-05,A.5.1,yes
 ua-nbu-123-2024:p57,AC-2,related_derived,PR.AA-05,A.5.18,yes
 ua-nbu-123-2024:p57,AC-3,related_derived,PR.AA-05,,no

@@ -46,7 +46,7 @@ cases:
   - id: no-profile/provisions/required
     fn: provisionVisible
     input: {"sectors":[],"st":{"sectors":[],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":1942,"sha256":"6f26af84c62f899cea23d858b85120b80953905fb8c26753cb2958952e9cdde5"}
+    expect: {"count":1943,"sha256":"15a686451dad073a9194cdbf09271926e6111ea8e108edbf2ec698dc19c01c06"}
   - id: no-profile/control-acts/with-recommended
     fn: sourceVisible
     input: {"sectors":[],"forSources":false,"st":{"sectors":[],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -54,7 +54,7 @@ cases:
   - id: no-profile/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":[],"st":{"sectors":[],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":2172,"sha256":"7d56ddc19669bba0680c1c54f60042544c9f12171e4d8e43dbf3527bc5fa7444"}
+    expect: {"count":2173,"sha256":"d439dbc6f311abb9c7d977f8a02c40aa21652a4b862a95040a4dd7b153a40395"}
   - id: no-profile/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":[],"st":{"sectors":[],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -406,7 +406,7 @@ cases:
   - id: payment-institution/provisions/required
     fn: provisionVisible
     input: {"sectors":["payment-providers","personal-data"],"st":{"sectors":["payment-providers","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":379,"sha256":"8becd9ddd1d4063c0399658356be97cd5d077ef998197a0c88c5a023aadd5907"}
+    expect: {"count":380,"sha256":"a61a4fcf05774c40a48f7a305ad7820b5cffef41ba2ed206ffdca3dc8a86521b"}
   - id: payment-institution/control-acts/with-recommended
     fn: sourceVisible
     input: {"sectors":["payment-providers","personal-data"],"forSources":false,"st":{"sectors":["payment-providers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -414,7 +414,7 @@ cases:
   - id: payment-institution/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["payment-providers","personal-data"],"st":{"sectors":["payment-providers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":379,"sha256":"8becd9ddd1d4063c0399658356be97cd5d077ef998197a0c88c5a023aadd5907"}
+    expect: {"count":380,"sha256":"a61a4fcf05774c40a48f7a305ad7820b5cffef41ba2ed206ffdca3dc8a86521b"}
   - id: payment-institution/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["payment-providers","personal-data"],"st":{"sectors":["payment-providers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1626,55 +1626,55 @@ cases:
   - id: payment-system-operator/expanded
     fn: expandedSectors
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"]}
-    expect: ["finance","general","nbu-oversight","payment-providers","personal-data"]
+    expect: ["finance","general","ki","nbu-oversight","payment-providers","personal-data"]
   - id: payment-system-operator/selected-down
     fn: selectedDown
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"]}
-    expect: ["finance","general","nbu-oversight","payment-providers","personal-data"]
+    expect: ["finance","general","ki","nbu-oversight","payment-providers","personal-data"]
   - id: payment-system-operator/register/default
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: ["ua-cmu-1298-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-67-2024","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014"]
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
   - id: payment-system-operator/register/mandatory-only
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: ["ua-cmu-1298-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-67-2024","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014"]
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026"]
   - id: payment-system-operator/register/eu-tab
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"reference","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: ["eu-dir-2015-2366","eu-dir-2022-2555","eu-reg-2016-679","eu-reg-2022-2554","eu-reg-del-2024-1774","eu-reg-del-2025-301","eu-reg-impl-2025-302"]
+    expect: ["eu-dir-2015-2366","eu-dir-2022-2555","eu-dir-2022-2557","eu-reg-2016-679","eu-reg-2022-2554","eu-reg-del-2024-1774","eu-reg-del-2025-301","eu-reg-impl-2025-302"]
   - id: payment-system-operator/register/with-repealed
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":true,"pending":false,"context":false,"records":false}}
-    expect: ["ua-cmu-1298-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-67-2024","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014"]
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-257-2023","ua-cmu-299-2023","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-228-2024","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-54-2025","ua-ssscip-570-2023","ua-ssscip-601-2021","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
   - id: payment-system-operator/register/with-pending
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":true,"context":false,"records":false}}
-    expect: ["ua-bill-14414","ua-bill-8153","ua-cmu-1298-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-67-2024","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014"]
+    expect: ["ua-bill-12207","ua-bill-14150","ua-bill-14414","ua-bill-16123","ua-bill-8153","ua-bill-8238","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
   - id: payment-system-operator/register/with-context
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":true,"records":false}}
-    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-64-2025","ua-nbu-67-2024","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014"]
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-64-2025","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-702-2024","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
   - id: payment-system-operator/register/with-records
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":true,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":true}}
-    expect: ["ua-cmu-1298-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-67-2024","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014"]
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
   - id: payment-system-operator/control-acts/required
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":false,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-64-2025","ua-nbu-67-2024","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014"]
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-64-2025","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026"]
   - id: payment-system-operator/provisions/required
     fn: provisionVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":379,"sha256":"8becd9ddd1d4063c0399658356be97cd5d077ef998197a0c88c5a023aadd5907"}
+    expect: {"count":549,"sha256":"d5e9373a023603103a275414e3b4e5fd0a6f0b4ead8bceb1df2689676662ae98"}
   - id: payment-system-operator/control-acts/with-recommended
     fn: sourceVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"forSources":false,"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-64-2025","ua-nbu-67-2024","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014"]
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1591-ix","ua-law-1882-ix","ua-law-1953-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-123-2024","ua-nbu-172-2023","ua-nbu-43-2021","ua-nbu-58-2023","ua-nbu-64-2025","ua-nbu-66-2026","ua-nbu-67-2024","ua-nbu-69-2025","ua-nbu-70-2026","ua-nbu-80-2025","ua-nbu-82-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-702-2024","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
   - id: payment-system-operator/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":379,"sha256":"8becd9ddd1d4063c0399658356be97cd5d077ef998197a0c88c5a023aadd5907"}
+    expect: {"count":604,"sha256":"4aee82e440174a21084bd1484c33729665a501df43a1ae2c4e6e3d64c0815af4"}
   - id: payment-system-operator/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["payment-providers","nbu-oversight","personal-data"],"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1682,4 +1682,64 @@ cases:
   - id: payment-system-operator/reviewed-controls/csf-2.0
     fn: driversFor
     input: {"fw":"csf-2.0","includeDrafts":false,"sectors":["payment-providers","nbu-oversight","personal-data"],"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: []
+  - id: mtpl-bureau/expanded
+    fn: expandedSectors
+    input: {"sectors":["nbu-ecbd","personal-data"]}
+    expect: ["finance","general","ki","nbu-ecbd","personal-data"]
+  - id: mtpl-bureau/selected-down
+    fn: selectedDown
+    input: {"sectors":["nbu-ecbd","personal-data"]}
+    expect: ["finance","general","ki","nbu-ecbd","personal-data"]
+  - id: mtpl-bureau/register/default
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":true,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1882-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-66-2026","ua-nbu-69-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: mtpl-bureau/register/mandatory-only
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":true,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1882-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-66-2026","ua-nbu-69-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026"]
+  - id: mtpl-bureau/register/eu-tab
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":true,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"reference","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["eu-dir-2015-2366","eu-dir-2022-2555","eu-dir-2022-2557","eu-reg-2016-679","eu-reg-2022-2554","eu-reg-del-2024-1774","eu-reg-del-2025-301","eu-reg-impl-2025-302"]
+  - id: mtpl-bureau/register/with-repealed
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":true,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":true,"pending":false,"context":false,"records":false}}
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-257-2023","ua-cmu-299-2023","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1882-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-66-2026","ua-nbu-69-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-228-2024","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-54-2025","ua-ssscip-570-2023","ua-ssscip-601-2021","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: mtpl-bureau/register/with-pending
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":true,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":true,"context":false,"records":false}}
+    expect: ["ua-bill-12207","ua-bill-14150","ua-bill-14414","ua-bill-16123","ua-bill-8153","ua-bill-8238","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1882-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-66-2026","ua-nbu-69-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: mtpl-bureau/register/with-context
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":true,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":true,"records":false}}
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-law-1882-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-66-2026","ua-nbu-69-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-702-2024","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: mtpl-bureau/register/with-records
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":true,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":true}}
+    expect: ["ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1882-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2657-xii","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-66-2026","ua-nbu-69-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: mtpl-bureau/control-acts/required
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":false,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1882-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-66-2026","ua-nbu-69-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026"]
+  - id: mtpl-bureau/provisions/required
+    fn: provisionVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":false,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: {"count":308,"sha256":"6297406ee17cda7708c4c1ec3e068dc1af9be40af16bd1cfc4ee96dfb25a0fad"}
+  - id: mtpl-bureau/control-acts/with-recommended
+    fn: sourceVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"forSources":false,"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: ["intl-coe-ets-108","intl-eu-ua-association-agreement","ua-cmu-1298-2023","ua-cmu-1533-2025","ua-cmu-337-2026","ua-cmu-415-2023","ua-cmu-497-2023","ua-dstu-4163-2020","ua-law-1882-ix","ua-law-2155-viii","ua-law-2163-viii","ua-law-2297-vi","ua-law-2463-ix","ua-law-2657-xii","ua-law-435-iv","ua-law-679-xiv","ua-law-80-94-vr","ua-law-851-iv","ua-moj-1000-2015","ua-nbu-66-2026","ua-nbu-69-2025","ua-ndtzi-3.6-004-21","ua-ombudsman-1-02-14-2014","ua-ssscip-143-2026","ua-ssscip-17-2025","ua-ssscip-179-2026","ua-ssscip-402-2026","ua-ssscip-410-2026","ua-ssscip-425-2026","ua-ssscip-463-2023","ua-ssscip-702-2024","ua-ssscip-798-2025","ua-std-04-002-2026-v"]
+  - id: mtpl-bureau/provisions/with-recommended
+    fn: provisionVisible
+    input: {"sectors":["nbu-ecbd","personal-data"],"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: {"count":363,"sha256":"bea7c1ea2921a62d77c99ba89f70710482e4e3bbfafe2ab3008b7bc54ffdf5a9"}
+  - id: mtpl-bureau/reviewed-controls/iso27001-2022
+    fn: driversFor
+    input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["nbu-ecbd","personal-data"],"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
+    expect: []
+  - id: mtpl-bureau/reviewed-controls/csf-2.0
+    fn: driversFor
+    input: {"fw":"csf-2.0","includeDrafts":false,"sectors":["nbu-ecbd","personal-data"],"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
     expect: []

@@ -108,3 +108,6 @@ personas:
   - id: payment-system-operator
     about: A payment service provider that operates an important payment system (NBU oversight)
     sectors: ["payment-providers", "nbu-oversight", "personal-data"]
+  - id: mtpl-bureau
+    about: The institution that runs the central MTPL insurance database (NBU 69/2025 names it a CI operator)
+    sectors: ["nbu-ecbd", "personal-data"]
