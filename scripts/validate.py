@@ -615,7 +615,12 @@ def main():
             err(name, r, "empty name")
         if r["withdrawn"] not in ("", "yes"):
             err(name, r, f"withdrawn must be 'yes' or empty, not '{r['withdrawn']}'")
-    b53_ids = {r["id"] for r in load("sp800-53/baselines_ua.csv")}
+    b53_rows = load("sp800-53/baselines_ua.csv")
+    b53_ids = {r["id"] for r in b53_rows}
+    s53_wd = {r["id"] for r in s53_rows if r["edition"] in s53_orig and r["withdrawn"] == "yes"}
+    for r in b53_rows:
+        if (r["withdrawn"] == "yes") != (r["id"] in s53_wd):
+            err("sp800-53/baselines_ua.csv", r, f"withdrawn is '{r['withdrawn']}', but {name} says otherwise for the NIST catalog")
     if s53_ids and b53_ids - s53_ids:
         errors.append(f"{name}: the NIST catalog lacks {len(b53_ids - s53_ids)} ids of sp800-53/baselines_ua.csv, e.g. {sorted(b53_ids - s53_ids)[0]}")
     for e in eds.values():
