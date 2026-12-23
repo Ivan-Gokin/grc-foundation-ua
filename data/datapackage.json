@@ -2502,6 +2502,75 @@
       }
     },
     {
+      "name": "sp800-53-crosscheck",
+      "path": "sp800-53/crosscheck.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Where to start reviewing: mappings that NIST's crosswalks do not support. The CSF 2.0 to SP 800-53 and SP 800-53 to ISO/IEC 27001 files are joined and read in both directions, and each mapping of a provision is compared with the provision's mappings to the other framework; the rows here share no SP 800-53 control with any of them. Unsupported is not wrong: the NIST files are sparse and have no relationship types. Counts and method: docs/crosscheck.md. Written by tools/sp800-53/crosscheck.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework_id",
+            "type": "string"
+          },
+          {
+            "name": "control_id",
+            "type": "string"
+          },
+          {
+            "name": "usual_support",
+            "type": "number",
+            "description": "Share of this control's other rows that are supported; the file is sorted by it, highest first."
+          },
+          {
+            "name": "no_overlap",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            },
+            "description": "yes when none of the provision's mappings is supported."
+          },
+          {
+            "name": "has",
+            "type": "string",
+            "description": "The provision's controls in the other framework, separated by spaces."
+          },
+          {
+            "name": "nist_expects",
+            "type": "string",
+            "description": "The controls of the other framework that NIST links to this one, separated by spaces."
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "description": "REG-EU-01 when the link comes from ENISA's mapping table; these rows are last."
+          }
+        ],
+        "primaryKey": [
+          "provision_id",
+          "framework_id",
+          "control_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "sp800-53-profiles",
       "path": "sp800-53/profiles.csv",
       "format": "csv",

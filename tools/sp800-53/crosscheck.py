@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Cross-check of the act → ISO/IEC 27001 and act → NIST CSF mappings through the NIST crosswalks (issues #132, #161).
+
+A provision is mapped to both frameworks directly, never one from the other (docs/BLUEPRINT.md §3.5). NIST publishes two
+links that go through SP 800-53: CSF 2.0 → SP 800-53 and SP 800-53 → ISO 27001. Joined, and read backwards as well, they
+tell which ISO controls and which CSF subcategories share an SP 800-53 control. So each mapping of a provision can be
+compared with the provision's mappings to the other framework:
+
+  supported    NIST links the control to at least one control the provision has in the other framework
+  policy_only  it does so only through the «policy and procedures» controls (AC-1, AT-1 …), which link almost everything
+  unsupported  no link: a person should look at this row before the others
+  no_path      nothing to compare: NIST never links this control to the other framework, or the provision has no
+               mapping there
+
+This is a check, not a source: it never adds, changes or approves a mapping. «Unsupported» is not «wrong» (the NIST files
+are sparse and have no relationship types) and «supported» is not «right» (both mappings mostly come from one AI).
+
+Inputs: data/sp800-53/map_csf-2.0_sp800-53r5.csv and map_sp800-53r5_iso27001-2022.csv (written by derive.py), mappings/*.xlsx.
+Outputs (sorted, rerunnable):
+  data/sp800-53/crosscheck.csv   the unsupported rows, the most unusual first:
+      usual_support  share of this control's other rows that are supported; a high share makes the exception worth a look
+      no_overlap     yes when none of the provision's mappings is supported
+      has            the provision's controls in the other framework
+      nist_expects   the controls NIST links to this one there
+      decision       REG-EU-01 when the link comes from ENISA's mapping table; these rows are last
+  docs/crosscheck.md             the counts, and the agreement expected by chance
+
+Usage:
+  python3 tools/sp800-53/crosscheck.py           write both files and print the counts
+  python3 tools/sp800-53/crosscheck.py --check   fail if a file is not what the inputs give
+"""
+import csv
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mapdata  # noqa: E402
+from derive import to_csv  # noqa: E402
+
+D = ROOT / "data" / "sp800-53"
+CSF, ISO = "csf-2.0", "iso27001-2022"
+OTHER = {CSF: ISO, ISO: CSF}
+NAMES = {CSF: "NIST CSF 2.0", ISO: "ISO/IEC 27001:2022"}
+VERDICTS = ["supported", "policy_only", "unsupported", "no_path"]
+# links taken from ENISA's mapping table cite this decision; there NIST disagrees with ENISA, not with an AI draft, so
+# these rows go last
+PUBLISHED = "REG-EU-01"
+
+
+def rows_of(path):
+    with open(path, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def crosswalk():
+    """{framework: {control: {control of the other framework: the SP 800-53 controls they share}}}, both directions."""
+    by_sp = defaultdict(lambda: (set(), set()))
+    for r in rows_of(D / "map_csf-2.0_sp800-53r5.csv"):
+        by_sp[r["sp800_53_id"]][0].add(r["csf_id"])
+    for r in rows_of(D / "map_sp800-53r5_iso27001-2022.csv"):
+        by_sp[r["sp800_53_id"]][1].add(r["iso_id"])
+    links = {CSF: defaultdict(lambda: defaultdict(set)), ISO: defaultdict(lambda: defaultdict(set))}
+    for sp, (csfs, isos) in by_sp.items():
+        for c in csfs:
+            for i in isos:
+                links[CSF][c][i].add(sp)
+                links[ISO][i][c].add(sp)
+    return links
+
+
+def verdict(linked, others):
+    """linked: {control of the other framework: shared SP 800-53 controls}; others: what the provision has there."""
+    if not linked or not others:
+        return "no_path"
+    shared = set().union(*(linked.get(o, set()) for o in others))
+    if not shared:
+        return "unsupported"
+    return "policy_only" if all(s.endswith("-1") for s in shared) else "supported"
+
+
+def compute():
+    links = crosswalk()
+    frameworks = [r["id"] for r in rows_of(ROOT / "data" / "frameworks.csv")]
+    provisions, mappings, errors = mapdata.read_all(frameworks)
+    if errors:
+        sys.exit("mappings: " + "; ".join(errors[:5]))
+    enisa = {(m["provision_id"], m["framework_id"], m["control_id"]) for m in mappings if PUBLISHED in m["decisions"]}
+    prov = defaultdict(lambda: {CSF: set(), ISO: set()})
+    for m in mappings:
+        if m["framework_id"] in OTHER and m["control_id"] not in mapdata.NONE_CONTROL and m["relationship"] != "no_relationship":
+            prov[m["provision_id"]][m["framework_id"]].add(m["control_id"])
+    out = [(p, fw, c, verdict(links[fw].get(c), prov[p][OTHER[fw]])) for p in sorted(prov) for fw in (ISO, CSF) for c in sorted(prov[p][fw])]
+    return links, prov, out, {p["id"]: p["source_id"] for p in provisions}, enisa
+
+
+def chance(links, prov, out, fw):
+    """Share of the checkable rows that would be supported if each were set against the controls of every provision in turn."""
+    sides = Counter(frozenset(v[OTHER[fw]]) for v in prov.values() if v[OTHER[fw]])
+    total = sum(sides.values())
+    hit = {}
+    for _, f, c, v in out:
+        if f == fw and v != "no_path" and c not in hit:
+            hit[c] = sum(n for s, n in sides.items() if verdict(links[fw][c], s) == "supported") / total
+    rows = [hit[c] for _, f, c, v in out if f == fw and v != "no_path"]
+    return sum(rows) / len(rows)
+
+
+def queue(links, prov, out, enisa):
+    seen, good, per_prov = Counter(), Counter(), defaultdict(set)
+    for p, fw, c, v in out:
+        if v != "no_path":
+            seen[fw, c] += 1
+            good[fw, c] += v != "unsupported"
+            per_prov[p].add(v)
+    rows = []
+    for p, fw, c, v in out:
+        if v != "unsupported":
+            continue
+        # this row is left out; one imaginary supported and one unsupported row keep a control with few rows off the top
+        usual = (good[fw, c] + 1) / (seen[fw, c] - 1 + 2)
+        rows.append((p, fw, c, f"{usual:.2f}", "yes" if per_prov[p] == {"unsupported"} else "no",
+                     " ".join(sorted(prov[p][OTHER[fw]])), " ".join(sorted(links[fw][c])), PUBLISHED if (p, fw, c) in enisa else ""))
+    rows.sort(key=lambda r: (r[7] != "", -float(r[3]), r[4] != "yes", r[0], r[1], r[2]))
+    return rows
+
+
+def report(links, prov, out, act, enisa, rows):
+    refs = {r["id"]: r["short_ref_uk"] for r in rows_of(ROOT / "data" / "sources.csv")}
+    n = {fw: Counter(v for _, f, _, v in out if f == fw) for fw in (ISO, CSF)}
+    pct = lambda a, b: f"{100 * a / b:.0f}%"
+    t = ["# Перехресна перевірка зіставлень через кросволки NIST", "",
+         "_Згенеровано `tools/sp800-53/crosscheck.py`. Не редагуйте вручну: змініть зіставлення і запустіть скрипт знову._", "",
+         "Кожне положення зіставлено з ISO/IEC 27001 і NIST CSF 2.0 окремо. NIST публікує два зв'язки через SP 800-53: "
+         "CSF 2.0 → SP 800-53 і SP 800-53 → ISO 27001. Якщо з'єднати їх і прочитати в обидва боки, видно, які заходи ISO і "
+         "підкатегорії CSF мають спільний захід SP 800-53. Так зіставлення положення з одним фреймворком перевіряє "
+         "зіставлення з іншим.", "",
+         "**Це підказка, з чого почати вичитку, а не оцінка правильності.** «Без опори» не означає «помилка»: файли NIST "
+         "неповні й не мають типів відношень. «З опорою» не означає «правильно»: обидва зіставлення здебільшого чернетки "
+         "одного ШІ, і він міг знати ті самі таблиці NIST. "
+         "Перевірка нічого не змінює і нічого не блокує.", "",
+         "## Підсумок", "",
+         "| | " + " | ".join(NAMES[fw] for fw in (ISO, CSF)) + " |", "|---|---:|---:|"]
+    label = {"supported": "З опорою: NIST пов'язує захід з іншим зіставленням цього положення",
+             "policy_only": "Лише через заходи «політика та процедури» (AC-1, AT-1…): слабка опора",
+             "unsupported": "Без опори: переглянути першими",
+             "no_path": "Немає з чим порівняти: NIST не пов'язує цей захід з іншим фреймворком або положення там не зіставлено"}
+    t += [f"| {label[v]} | " + " | ".join(str(n[fw][v]) for fw in (ISO, CSF)) + " |" for v in VERDICTS]
+    share = {fw: (n[fw]["supported"], sum(n[fw].values()) - n[fw]["no_path"]) for fw in (ISO, CSF)}
+    t += ["| **Частка з опорою серед тих, які можна порівняти** | " + " | ".join(f"**{pct(*share[fw])}**" for fw in (ISO, CSF)) + " |",
+          "| Стільки збіглося б випадково | " + " | ".join(f"{100 * chance(links, prov, out, fw):.0f}%" for fw in (ISO, CSF)) + " |", "",
+          "Випадковий рівень — це частка, яку дала б та сама перевірка, якби зіставлення кожного положення порівнювали із "
+          "зіставленнями довільного іншого положення.", "",
+          f"Положень, у яких жодне зіставлення не має опори: {len({r[0] for r in rows if r[4] == 'yes'})}.", "",
+          "## Черга на вичитку", "",
+          f"`data/sp800-53/crosscheck.csv`: {len(rows)} рядків без опори. Угорі ті, де розбіжність найнезвичніша: цей захід в "
+          "інших положеннях зазвичай має опору (`usual_support`). Стовпець `has` — що положення має в іншому фреймворку, "
+          "`nist_expects` — чого очікував би NIST.", "",
+          "Рядки з `decision` стоять у кінці. Їхні зв'язки взято з таблиці ENISA за рішенням укладача (REG-EU-01), "
+          "тож тут розходяться NIST і ENISA, а не NIST і чернетка ШІ.", "",
+          "## Акти з найбільшою часткою рядків без опори", "",
+          "Акти, у яких можна порівняти щонайменше 30 зіставлень.", "", "| Акт | Без опори | Усього | Частка |", "|---|---:|---:|---:|"]
+    total, bad = Counter(), Counter()
+    from_enisa = {act[p] for p, _, _ in enisa}
+    for p, _, _, v in out:
+        if v != "no_path":
+            total[act[p]] += 1
+            bad[act[p]] += v == "unsupported"
+    top = sorted((s for s in total if total[s] >= 30), key=lambda s: (-bad[s] / total[s], s))[:10]
+    t += [f"| {refs[s]}{" (зв'язки з таблиці ENISA)" if s in from_enisa else ""} | {bad[s]} | {total[s]} | {pct(bad[s], total[s])} |" for s in top]
+    return "\n".join(t) + "\n"
+
+
+def main(check):
+    links, prov, out, act, enisa = compute()
+    rows = queue(links, prov, out, enisa)
+    files = {D / "crosscheck.csv": to_csv(["provision_id", "framework_id", "control_id", "usual_support", "no_overlap", "has",
+                                           "nist_expects", "decision"], rows),
+             ROOT / "docs" / "crosscheck.md": report(links, prov, out, act, enisa, rows)}
+    stale = [p for p, text in files.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
+    if check:
+        if stale:
+            sys.exit("out of date (run python3 tools/sp800-53/crosscheck.py): " + ", ".join(p.name for p in stale))
+        return
+    for p in stale:
+        p.write_text(files[p], encoding="utf-8")
+    for fw in (ISO, CSF):
+        n = Counter(v for _, f, _, v in out if f == fw)
+        print(f"{NAMES[fw]}: " + ", ".join(f"{v} {n[v]}" for v in VERDICTS))
+    print("written: " + (", ".join(p.name for p in stale) or "nothing changed"))
+
+
+if __name__ == "__main__":
+    main("--check" in sys.argv[1:])
