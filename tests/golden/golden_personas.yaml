@@ -74,12 +74,15 @@ personas:
     about: An insurer that processes personal data (payment acts are shown with their condition; hostile review 2026-12-23)
     sectors: ["insurers", "personal-data"]
     answers: {"q1": ["insurer"], "q2": ["pd"], "q3": "no"}
-  - id: state-bank
-    about: A state-owned bank that ticked both the bank and the public-sector code; it must see what any other bank sees (AUTH-65)
-    sectors: ["public-sector", "banks", "personal-data"]
-  - id: state-bank-secrets
-    about: A state-owned bank that also processes state secrets; it keeps the state-secrets branches (AUTH-37)
-    sectors: ["public-sector", "banks", "personal-data", "state-secrets"]
+  - id: bank-secrets
+    about: A bank, state-owned or private, that processes state secrets; it sees the requirements for such systems (AUTH-67)
+    sectors: ["banks", "personal-data", "state-secrets"]
+  - id: state-railway
+    about: A joint-stock railway company owned by the state, an operator of critical infrastructure; treated as a corporation, not a public-sector body (AUTH-68)
+    sectors: ["state-companies", "ki", "kii", "cii-1-2", "ics", "personal-data"]
+  - id: private-railway
+    about: The same railway company in private ownership; it differs from state-railway only by potentially applicable acts (AUTH-68)
+    sectors: ["ki", "kii", "cii-1-2", "ics", "personal-data"]
   - id: bank-ci
     about: A bank that is an operator of critical infrastructure with category 1-2 critical information infrastructure
     sectors: ["banks", "personal-data", "cii-1-2"]
