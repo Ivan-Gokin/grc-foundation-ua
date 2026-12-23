@@ -92,9 +92,9 @@ ua-dstu-3396.1-96,state-ir,,"entity tags, register 2026-10",no,,,
 ua-dstu-3396.1-96,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-dstu-3396.2-97,state-ir,,"entity tags, register 2026-10",no,,,
 ua-dstu-3396.2-97,state-secrets,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-1.1-002-99,state-ir,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-1.1-002-99,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-1.1-003-99,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-1.4-001-2000,state-ir,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-1.4-001-2000,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-1.4-002-2008,vendors,,"entity tags, register 2026-10",no,,,AUTH-55
 ua-ndtzi-1.4-002-2008,security-services,,"entity tags, register 2026-10",no,,,AUTH-55
 ua-ndtzi-1.5-001-2000,vendors,,"entity tags, register 2026-10",no,,,AUTH-55
@@ -104,7 +104,7 @@ ua-ndtzi-1.5-002-2012,security-services,,"entity tags, register 2026-10",no,,,AU
 ua-ndtzi-1.6-003-2004,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-1.6-003-2004,state-ir,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-1.6-003-2004,security-services,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-1.6-005-2013,state-ir,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-1.6-005-2013,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-1.6-006-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.2-008-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.2-009-2015,state-secrets,,"entity tags, register 2026-10",no,,,
@@ -125,31 +125,30 @@ ua-ndtzi-2.3-019-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.3-020-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.3-023-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.3-024-2015,state-secrets,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.3-025-24,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.3-025-24,public-sector,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-2.3-025-24,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-2.3-025-24,public-sector,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-2.3-025-24,security-services,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.3-025-24-2,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.3-025-24-2,public-sector,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-2.3-025-24-2,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-2.3-025-24-2,public-sector,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-2.3-025-24-2,security-services,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.3-025-24-3,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.3-025-24-3,public-sector,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-2.3-025-24-3,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-2.3-025-24-3,public-sector,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-2.3-025-24-3,security-services,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.4-010-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.4-011-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.4-014-2015,state-secrets,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.5-004-99,state-ir,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-2.5-004-99,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-2.5-004-99,vendors,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.5-005-99,state-ir,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-2.5-005-99,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-2.5-006-99,state-ir,,"entity tags, register 2026-10",no,,,AUTH-55
 ua-ndtzi-2.5-006-99,state-secrets,,"entity tags, register 2026-10",no,,,AUTH-55
-ua-ndtzi-2.5-008-2002,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.5-010-2003,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-2.5-010-2003,public-sector,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-2.5-008-2002,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-2.5-010-2003,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-2.5-012-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.6-001-2011,state-ir,,"entity tags, register 2026-10",no,,,AUTH-55
 ua-ndtzi-2.6-001-2011,security-services,,"entity tags, register 2026-10",no,,,AUTH-55
 ua-ndtzi-2.6-001-2011,vendors,,"entity tags, register 2026-10",no,,,AUTH-55
-ua-ndtzi-2.6-004-21,state-ir,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-2.6-004-21,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-2.7-002-99,state-ir,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.7-002-99,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-2.7-009-2009,vendors,,"entity tags, register 2026-10",no,,,AUTH-55
@@ -163,22 +162,22 @@ ua-ndtzi-2.7-012-2015,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-3.6-003-2016,state-secrets,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-3.6-003-2016,state-ir,,"entity tags, register 2026-10",no,,,
 ua-ndtzi-3.6-003-2016,security-services,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-004-21,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-004-21,public-sector,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-004-21,personal-data,,"розд. 5, табл. 5.1: ІС з персональними даними незалежно від форми власності (U-D-03)",yes,,,
+ua-ndtzi-3.6-004-21,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-004-21,public-sector,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-004-21,personal-data,,"розд. 5, табл. 5.1: ІС з персональними даними незалежно від форми власності (U-D-03)",yes,banks,,AUTH-58;AUTH-59
 ua-ndtzi-3.6-004-21,cii-1-2,,"розд. 5, табл. 5.1: ІС на ОКІІ I–II категорій критичності за ПКМУ № 943 і № 1109 (U-D-03); виняток — обидві постанови не поширюються на банки та інших осіб під наглядом НБУ (№ 943 — п. 1 абз. другий Порядку; № 1109 — п. 1 Порядку віднесення)",yes,finance,,
-ua-ndtzi-3.6-001-2000,state-ir,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-3.6-001-2000,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-3.6-001-2000,vendors,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-005-21,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-005-21,public-sector,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-006-24,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-006-24,public-sector,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-007-21,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-007-21,public-sector,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-008-21,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.6-008-21,public-sector,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.7-001-99,state-ir,,"entity tags, register 2026-10",no,,,
-ua-ndtzi-3.7-003-2023,state-ir,,"entity tags, register 2026-10",no,,,
+ua-ndtzi-3.6-005-21,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-005-21,public-sector,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-006-24,state-ir,public-sector,"ПКМУ № 712 (Порядок розроблення п. 3); накази № 409, № 419, № 843 — заходи і параметри за НД ТЗІ 3.6-006-24",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-006-24,public-sector,,"ПКМУ № 712 (Порядок розроблення п. 3); накази № 409, № 419, № 843 — заходи і параметри за НД ТЗІ 3.6-006-24",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-007-21,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-007-21,public-sector,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-008-21,state-ir,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.6-008-21,public-sector,,"entity tags, register 2026-10",no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.7-001-99,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
+ua-ndtzi-3.7-003-2023,kszi,,Закон № 80/94-ВР ст. 13 п. 1-1; наказ № 93 розд. I п. 5; НД ТЗІ 3.7-003-2023 розд. 2,no,banks,,AUTH-58;AUTH-59
 ua-ndtzi-4.7-001-2001,vendors,,"entity tags, register 2026-10",no,,,AUTH-55
 ua-ndtzi-4.7-001-2001,security-services,,"entity tags, register 2026-10",no,,,AUTH-55
 ua-src-41-2000,vendors,,"entity tags, register 2026-10",no,,,
@@ -660,3 +659,7 @@ ua-ssscip-143-2026,platform-users,,Загальні правила обміну 
 ua-cmu-154-2025,state-secrets,cloud-users,"Порядок надання пп. 1, 3; Порядок каталогів п. 6: власник ІзОД, вимога щодо захисту якої встановлена законом, незалежно від форми власності; державна таємниця — така інформація (як у ПКМУ № 1580, 1533, 1668)",yes,,,REV-CL-PD-3
 eu-dir-2022-2555,eu-established,security-services,"Annex I(9): managed security service providers; Art. 2(1), 26(1)(b): entities established in the EU (H23 round 6); the code is wider than the Annex, see the act condition",yes,,,
 eu-dir-2022-2555,eu-established,ics,"Annex I(1), (2), (6), (7): energy, transport, drinking water, waste water; Annex II(5): manufacturing; Art. 2(1), 26(1): entities established in the EU (H23 round 6); the code is wider than the Annexes, see the act condition",yes,,,
+ua-ssscip-409-2025,state-suppliers,,"ПКМУ № 373 п. 21; наказ № 836, Вимоги пп. 2, 3, 5 (Мін'юст № 1975/45381): постачання II–IV рівнів ризику — базовий профіль в ІКС постачальника",yes,banks,,REV-X1-XSC-2;AUTH-61
+ua-ssscip-419-2025,state-suppliers,state-ir,"ПКМУ № 373 п. 21; наказ № 836, Вимоги пп. 2, 3, 5 (Мін'юст № 1975/45381): постачання II–IV рівнів ризику — базовий профіль в ІКС постачальника; № 419 — коли в ІКС постачальника є службова інформація",yes,banks,,REV-X1-XSC-2;AUTH-61
+ua-ndtzi-3.6-006-24,state-suppliers,,"ПКМУ № 373 п. 21; наказ № 836, Вимоги пп. 2, 3, 5 (Мін'юст № 1975/45381): постачання II–IV рівнів ризику — базовий профіль в ІКС постачальника; заходи і параметри профілю — за НД ТЗІ 3.6-006-24",yes,banks,,AUTH-58;AUTH-61
+ua-mod-630-2024,defence,kszi,розд. I Порядку: КСЗІ в системах Міноборони,no,,,AUTH-58

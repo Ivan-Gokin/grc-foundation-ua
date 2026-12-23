@@ -93,8 +93,11 @@ system-protection.xlsx,ua-ndtzi-2.5-010-2003:w5,,provision changed: summary_uk,
 system-protection.xlsx,ua-ndtzi-2.5-010-2003:w6,,provision changed: summary_uk,
 system-protection.xlsx,ua-ndtzi-2.5-010-2003:w7,,provision changed: summary_uk,
 system-protection.xlsx,ua-ndtzi-2.6-004-21:a5,,provision changed: summary_uk,
-system-protection.xlsx,ua-ndtzi-3.6-001-2000:z6,,provision changed: summary_uk,
-system-protection.xlsx,ua-ndtzi-3.6-006-24:v7-2,,provision changed: summary_uk,
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z5,,provision changed: applies_to,applies_to: state-ir → kszi
+system-protection.xlsx,ua-ndtzi-3.6-001-2000:z6,,"provision changed: summary_uk, provision_type",provision_type: substantive → recommendation
+system-protection.xlsx,ua-ndtzi-3.6-006-24:v5,,provision changed: provision_type,provision_type: substantive → recommendation
+system-protection.xlsx,ua-ndtzi-3.6-006-24:v7,,provision changed: provision_type,provision_type: substantive → recommendation
+system-protection.xlsx,ua-ndtzi-3.6-006-24:v7-2,,"provision changed: summary_uk, provision_type",provision_type: substantive → recommendation
 system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-1,,provision changed: summary_uk,
 system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-3,,"provision changed: ref_uk, summary_uk","ref_uk: розд. 6.3, 6.4 → розд. 5.4, 6.3, 6.4"
 system-protection.xlsx,ua-ndtzi-3.7-003-2023:r6-5,,provision changed: summary_uk,

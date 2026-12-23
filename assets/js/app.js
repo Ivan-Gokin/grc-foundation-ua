@@ -1043,7 +1043,7 @@
     D.sectors.filter((x) => x.only_under && ids.has(x.id)).forEach((x) => {
       if (!listOf(x.only_under).some(under)) { ids.delete(x.id); listOf(x.otherwise).forEach((o) => ids.add(o)); }
     });
-    presumed().forEach(([ifId, thenId]) => { if (under(ifId)) ids.add(thenId); });
+    for (let n = -1; n !== ids.size;) { n = ids.size; presumed().forEach(([ifId, thenId]) => { if (under(ifId)) ids.add(thenId); }); } // as expandedSectors
     return [...ids].filter((id) => D.sectorById[id]);
   };
   // The questionnaire's answers read back from a profile (a link or the home page's one-click types)
@@ -1270,7 +1270,30 @@
         else if (e.target.checked) { const x = form.querySelector(`input[name="${q}"][value="${ex}"]`); if (x) x.checked = false; }
         QA[q] = [...form.querySelectorAll(`input[name="${q}"]:checked`)].map((x) => x.value);
       } else QA[q] = e.target.value;
+      presetQ2();
     });
+    // answers to question 2 that question 1 presumes (data/sectors.csv, «implies»: a public body or the Defence Forces hold
+    // information for official use) are ticked in advance and stay ticked, with a line that says why; a tick set this way
+    // goes when the answer to question 1 that brought it goes
+    const autoQ2 = new Set();
+    const presetQ2 = () => {
+      const q1 = QUIZ.q1.opts.filter(([id]) => QA.q1.includes(id)).flatMap(([, ids]) => ids);
+      const exp = q1.length ? E.expandedSectors(q1) : new Set();
+      const want = presumed().filter(([ifId]) => exp.has(ifId)).map(([, thenId]) => thenId);
+      QUIZ.q2.opts.forEach(([id, ids]) => {
+        const box2 = form.querySelector(`input[name="q2"][value="${id}"]`);
+        if (!box2) return;
+        if (ids.some((x) => want.includes(x))) { if (!box2.checked) { box2.checked = true; autoQ2.add(id); } }
+        else if (autoQ2.has(id)) { box2.checked = false; autoQ2.delete(id); }
+      });
+      QA.q2 = [...form.querySelectorAll('input[name="q2"]:checked')].map((x) => x.value);
+      const names = QUIZ.q2.opts.filter(([, ids]) => ids.some((x) => want.includes(x))).map(([id]) => quizLabel("q2", id));
+      let note = form.querySelector("#q2-preset");
+      if (!note) { form.querySelector("#q-2").insertAdjacentHTML("beforeend", '<p class="hint" id="q2-preset" aria-live="polite"></p>'); note = form.querySelector("#q2-preset"); }
+      note.textContent = names.length ? fmt(t("q2Preset"), names.join("; ")) : "";
+      note.hidden = !names.length;
+    };
+    if (QA.touched || S.sectors.length) presetQ2();
     // «show my profile» walks through the review steps; «straight to the SoA» skips them (they stay in the step rail)
     const go = (step) => {
       S.sectors = quizSectors();

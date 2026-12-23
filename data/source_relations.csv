@@ -281,3 +281,25 @@ ua-std-04-001-2026-v,cites,ua-cmu-1471-2025,Бібліографія [4],https:/
 ua-std-04-002-2026-v,cites,ua-cmu-518-2019,П. 1.2 і бібліографія [4]: галузеві вимоги секторальних органів,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
 ua-std-04-002-2026-v,cites,ua-cmu-1426-2021,П. 1.2 і бібліографія [6]: політики кібербезпеки за організаційно-технічною моделлю,https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
 ua-std-04-002-2026-v,cites,ua-cmu-1533-2025,"Бібліографія [5], [7]",https://csi.cip.gov.ua/uk/pages/standards-catalog,high,yes
+ua-ssscip-409-2025,cites,ua-ndtzi-3.6-006-24,"Базовий профіль, графи 4, 5: заходи захисту і мінімальні параметри — відповідно до НД ТЗІ 3.6-006-24",,high,yes
+ua-ssscip-419-2025,cites,ua-ndtzi-3.6-006-24,"Базовий профіль, графи 4, 5: заходи захисту і мінімальні параметри — відповідно до НД ТЗІ 3.6-006-24",,high,yes
+ua-ssscip-843-2025,cites,ua-ndtzi-3.6-006-24,"Базовий профіль, графи 2, 3: заходи захисту і мінімальні параметри — відповідно до НД ТЗІ 3.6-006-24",,high,yes
+ua-ssscip-836-2025,based_on,ua-cmu-373-2006,ПКМУ № 373 п. 21: заходи безпеки для постачальників визначає Адміністрація Держспецзв'язку,,high,yes
+ua-ssscip-836-2025,applies,ua-ssscip-409-2025,Вимоги п. 5: постачальник II–IV рівнів ризику виконує базовий або галузевий профіль у власній ІКС,,high,yes
+ua-ssscip-836-2025,applies,ua-ssscip-419-2025,Вимоги п. 5: постачальник II–IV рівнів ризику виконує базовий або галузевий профіль у власній ІКС,,high,yes
+ua-ndtzi-3.7-003-2023,based_on,ua-law-80-94-vr,Ст. 10: вимоги і порядок створення КСЗІ визначає Адміністрація Держспецзв'язку,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ssscip-93-2007,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-1.1-002-99,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-1.4-001-2000,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-2.5-004-99,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-2.5-005-99,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-3.6-001-2000,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-3.7-001-99,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-3.6-003-2016,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-1.6-003-2004,розд. 2 «Нормативні посилання»,,high,yes
+ua-ndtzi-3.7-003-2023,cites,ua-ndtzi-3.6-004-21,розд. 2 «Нормативні посилання»; розд. 7: КСЗІ з базовими профілями,,high,yes
+ua-ssscip-810-2025,cites,ua-ndtzi-2.3-025-24,"розд. III пп. 4, 5 (Рекомендації, не нормативно-правовий акт)",,high,yes
+ua-mod-630-2024,cites,ua-ndtzi-3.7-003-2023,розд. II п. 4,https://iplex.com.ua/doc.php?code=z1500-24,medium,yes
+ua-mod-630-2024,cites,ua-ndtzi-2.5-005-99,розд. II п. 6,https://iplex.com.ua/doc.php?code=z1500-24,medium,yes
+ua-mod-630-2024,cites,ua-ndtzi-2.6-001-2011,"розд. IV пп. 4, 8",https://iplex.com.ua/doc.php?code=z1500-24,medium,yes
+ua-mod-630-2024,cites,ua-ssscip-93-2007,розд. IV п. 8 підп. 2,https://iplex.com.ua/doc.php?code=z1500-24,medium,yes

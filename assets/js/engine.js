@@ -46,7 +46,9 @@
       const out = new Set(["general"]);
       const up = (id) => { if (out.has(id) || !D.sectorById[id]) return; out.add(id); D.parents[id].forEach(up); };
       sectors.forEach(up);
-      (D.presumed || PRESUMED).forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); });
+      // until nothing changes: a presumed code can itself bring a presumption (the Defence Forces hold information for
+      // official use, so they are a public body for it), and the result must not depend on the order of data/sectors.csv
+      for (let n = -1; n !== out.size;) { n = out.size; (D.presumed || PRESUMED).forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); }); }
       return out;
     }
     // selected sectors plus everything narrower (for provisions that apply to a sub-group only)

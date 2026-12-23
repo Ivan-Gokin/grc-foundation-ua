@@ -2,6 +2,12 @@
 
 ## Data (unreleased)
 
+- **Owner decisions of 2026-12-23 and rebuilt legal chains** (AUTH-58 to AUTH-62 in `data/decisions.csv`):
+  - **ND TZI documents bind only where a chain of regulations proves it**, and are not shown to banks. Proven: the control catalogue of ND TZI 3.6-006-24, through Orders 409, 419 and 843. Proven only for a valid KSZI: ND TZI 3.7-003-2023 and the documents it names (new code `kszi`). The other 2021-2024 documents and 1.6-005-2013 are now recommended. How the rule applies to each document is `ND-FORCE-1`, proposed.
+  - **Orders 409 and 419 reach a supplier only if it serves state systems or CII** at risk level II-IV (new code `state-suppliers`; CMU 373 item 21, Order 836).
+  - **The Defence Forces are presumed to hold information for official use**; the questionnaire ticks the answer in advance and says why. Presumptions no longer depend on the order of `data/sectors.csv`.
+  - New question 7 in the questionnaire; new key chains `supplier-baseline` and `kszi-legacy`; Ministry of Defence Order 630/2024 in the register; approving orders of ND TZI 3.6-004-21, 3.6-006-24 and 3.7-003-2023.
+
 - **Hostile review 2026-12-23: the path from law to the reader's SoA** (`docs/review-2026-12-23/`). Ten rounds (round cap), 423 rulings, 136 valid majors: 35 → 49 → 19 → 7 → 6 → 4 → 4 → 3 → 3 → 6. All were fixed; the round-10 fixes were not re-reviewed, so the review stopped on the cap, not on convergence. First review of applicability, act conditions, the questionnaire and the test profiles; also the acts whose earlier reviews had not converged, ND TZI, NBU 172, 82, 69, CMU 1298, 798, Order 627. All changed rows stay «ШІ (не вичитано)». Main changes:
   - **Engine (`assets/js/engine.js`):** a reader who ticks only «Державний сектор» no longer gets duties that bind only public authorities; record-keeping acts are listed when they drive a control.
   - **Who sees which act:** a critical-infrastructure operator that does not know its category now sees the duties of CII owners; holders of state secrets see CMU 1799, 1668, 1580 and Order 285; the Defence Forces see CMU 1281; NBU oversight objects and the MTPL bureau are shown as critical-infrastructure operators (NBU 69). Payment, register, KSZI-era, NATO, NIS2, DORA and CRA acts carry conditions that say whom they do not bind.
