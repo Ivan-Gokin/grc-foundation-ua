@@ -2,6 +2,7 @@
 
 ## Data (unreleased)
 
+- **A random sample on the review page** (#185; `data/review_sample.csv`, `python3 scripts/reviews.py sample`). The page offered mappings of one act at a time, so reviews could not show how many mappings are wrong overall. It now also offers 10 at a time from 300 drawn at random from 9,306 (acts in force whose text is in the library), across acts and both frameworks. When the first 50 are checked it shows the share of errors with a 95% interval. No one has checked any yet.
 - **Three checks: consistency, completeness, scope** (`docs/review-2026-12-24/checks.md`, AI pass, not read by a human).
   - *Same requirement, same mapping* (`tools/review/siblings.py`). Orders 409, 419 and 843 restate the same SP 800-53 controls, and some actions with the same wording were mapped differently: 60 mappings added (four of them in near-identical provisions of other acts), 5 replaced, 2 removed. The differences left are places where Order 843 says more. In the test profiles only suppliers under Orders 409 and 419 get new controls: 7.3, 8.3 and A.7.9 for level II, 7.3 for level III.
   - *Missed duties* (`tools/review/uncovered.py`). One missing duty found in the Ukrainian acts: Law 1953-IX Art. 47(6) and 23(5), the Regulator's access to the premises and information systems of a finance company or pawnshop during an inspection. A.8.13 added to CMU 764 item 51.

@@ -75,6 +75,7 @@ sectors ──< applicability >── sources ──< provisions ──< mapping
 | `questionnaire.csv` | the answers of the four step-1 questions and the types each gives | `question`, `multi`, `option`, `sectors`, `exclusive`, `default`, `label_uk`, `label_en` |
 | `sector_groups.csv` | a group of entity types in the filter | `id`, labels |
 | `applicability.csv` | "source X concerns entity type Y" (optionally "and also Z") | `source_id`, `sector_id`, `requires`, `except`, `unless`, `decisions`, `basis`, `verified` |
+| `review_sample.csv` | a place in the random sample of mappings that people check to measure the share of errors (drawn once, frozen) | `n`, `provision_id`, `framework`, `control` |
 | `decisions.csv` | one interpretation a row rests on, written once: the author's assumption, a regulator's position or established practice | `id` (AUTH-30, REG-01), `kind`, `status` (`decided` / `proposed`), `date`, `statement_uk`, `statement_en` |
 | `source_relations.csv` | a link in a regulatory chain | `source_id`, `relation`, `related_id`, `basis_uk`, `source_url`, `confidence` |
 | `provisions.csv` (from «Вимоги» in `mappings/*.xlsx`) | one requirement inside a source (article, paragraph) | `id`, `source_id`, `ref_uk`, `provision_type`, `applies_to` |

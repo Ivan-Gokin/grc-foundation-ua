@@ -1828,6 +1828,39 @@
       }
     },
     {
+      "name": "review-sample",
+      "path": "review_sample.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The random sample of mappings that people check to measure the share of errors (scripts/reviews.py sample): drawn once from acts in force whose text is in the library, in random order, and then frozen. A mapping corrected after its review stays in the list, so its id may no longer be in the mappings.",
+      "schema": {
+        "fields": [
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "place in the sample; the first 50 are checked first"
+          },
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework",
+            "type": "string",
+            "description": "iso27001-2022 or csf-2.0"
+          },
+          {
+            "name": "control",
+            "type": "string",
+            "description": "the mapped control when the sample was drawn; «—» for «no matching control»"
+          }
+        ],
+        "primaryKey": [
+          "n"
+        ]
+      }
+    },
+    {
       "name": "review-priority",
       "path": "review_priority.csv",
       "format": "csv",
