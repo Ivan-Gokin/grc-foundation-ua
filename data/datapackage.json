@@ -2571,6 +2571,71 @@
       }
     },
     {
+      "name": "sp800-53-crosscheck-missing",
+      "path": "sp800-53/crosscheck_missing.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The reverse of crosscheck.csv: controls a provision may lack. NIST links the control to one the provision has (not only through a policy-and-procedures control), and at least 70% of the other provisions with that one have both. Mostly justified exceptions; a control is added only when the act's text requires it. Counts and method: docs/crosscheck.md. Written by tools/sp800-53/crosscheck.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework_id",
+            "type": "string"
+          },
+          {
+            "name": "control_id",
+            "type": "string",
+            "description": "The control the provision does not have."
+          },
+          {
+            "name": "usual_pair",
+            "type": "number",
+            "description": "Share of the other provisions with a control from via that also have this one."
+          },
+          {
+            "name": "via",
+            "type": "string",
+            "description": "The provision's controls that suggest it, separated by spaces."
+          },
+          {
+            "name": "act_has",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            },
+            "description": "yes when another provision of the same act has the control, so the reader lacks nothing; the no rows come first."
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "description": "REG-EU-01 when the provision's links come from ENISA's mapping table; these rows are last."
+          }
+        ],
+        "primaryKey": [
+          "provision_id",
+          "framework_id",
+          "control_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "sp800-53-profiles",
       "path": "sp800-53/profiles.csv",
       "format": "csv",

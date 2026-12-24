@@ -3104,16 +3104,17 @@ eu-reg-2022-2554:a6-1,PL-1,related_derived,ID.IM-01,A.5.1,yes
 eu-reg-2022-2554:a6-1,PL-2,related_derived,ID.IM-01,,no
 eu-reg-2022-2554:a6-1,PM-1,related_derived,ID.IM-01,6.1.1 A.5.1,yes
 eu-reg-2022-2554:a6-1,PM-3,related_derived,GV.RM-03,,no
-eu-reg-2022-2554:a6-1,PM-9,related_derived,GV.RM-01 GV.RM-03,6.1.1 6.1.2,yes
+eu-reg-2022-2554:a6-1,PM-9,related_derived,GV.RM-01 GV.RM-03 ID.RA-06,6.1.1 6.1.2,yes
 eu-reg-2022-2554:a6-1,PM-16,related_derived,ID.RA-05,,no
-eu-reg-2022-2554:a6-1,PM-30,related_derived,GV.RM-03,,no
+eu-reg-2022-2554:a6-1,PM-18,related_derived,ID.RA-06,,no
+eu-reg-2022-2554:a6-1,PM-30,related_derived,GV.RM-03 ID.RA-06,,no
 eu-reg-2022-2554:a6-1,PS-1,related_derived,ID.IM-01,A.5.1,yes
 eu-reg-2022-2554:a6-1,PT-1,related_derived,ID.IM-01,,no
 eu-reg-2022-2554:a6-1,RA-1,related_derived,ID.IM-01,A.5.1,yes
 eu-reg-2022-2554:a6-1,RA-2,related_derived,ID.RA-05,,no
 eu-reg-2022-2554:a6-1,RA-3,related_derived,ID.IM-01 ID.RA-05,6.1.2 8.2,yes
 eu-reg-2022-2554:a6-1,RA-5,related_derived,ID.IM-01,,no
-eu-reg-2022-2554:a6-1,RA-7,related_derived,GV.RM-01 GV.RM-03 ID.IM-01 ID.RA-05,6.1.3,yes
+eu-reg-2022-2554:a6-1,RA-7,related_derived,GV.RM-01 GV.RM-03 ID.IM-01 ID.RA-05 ID.RA-06,6.1.3,yes
 eu-reg-2022-2554:a6-1,SA-1,related_derived,ID.IM-01,A.5.1,yes
 eu-reg-2022-2554:a6-1,SA-8,related_derived,ID.IM-01,,no
 eu-reg-2022-2554:a6-1,SA-11,related_derived,ID.IM-01,,no
@@ -18955,7 +18956,7 @@ ua-nbu-143-2025:p11-4,PM-9,related_derived,ID.RA-06,,no
 ua-nbu-143-2025:p11-4,PM-18,related_derived,ID.RA-06,,no
 ua-nbu-143-2025:p11-4,PM-30,related_derived,ID.RA-06,,no
 ua-nbu-143-2025:p11-4,RA-7,related_derived,ID.RA-06,6.1.3,yes
-ua-nbu-143-2025:p11-5,AT-3,related_derived,PR.AT-02,,no
+ua-nbu-143-2025:p11-5,AT-3,related_derived,PR.AT-02,A.6.3,yes
 ua-nbu-143-2025:p13-1,PM-2,related_derived,GV.RR-02,A.5.2,yes
 ua-nbu-143-2025:p13-1,PM-13,related_derived,GV.RR-02,,no
 ua-nbu-143-2025:p13-1,PM-19,related_derived,GV.RR-02,,no
@@ -20353,18 +20354,20 @@ ua-nbu-43-2021:el-002,MP-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nbu-43-2021:el-002,PE-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nbu-43-2021:el-002,PL-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nbu-43-2021:el-002,PM-1,related_derived,GV.OC-03,A.5.31,yes
-ua-nbu-43-2021:el-002,PM-9,related_derived,ID.RA-04,6.1.2,yes
+ua-nbu-43-2021:el-002,PM-9,related_derived,ID.RA-04 ID.RA-06,6.1.2,yes
 ua-nbu-43-2021:el-002,PM-11,related_derived,ID.RA-04,,no
 ua-nbu-43-2021:el-002,PM-12,related_derived,ID.RA-03,,no
 ua-nbu-43-2021:el-002,PM-16,related_derived,ID.RA-03 ID.RA-05,,no
+ua-nbu-43-2021:el-002,PM-18,related_derived,ID.RA-06,,no
 ua-nbu-43-2021:el-002,PM-28,related_derived,GV.OC-03,6.1.2,yes
+ua-nbu-43-2021:el-002,PM-30,related_derived,ID.RA-06,,no
 ua-nbu-43-2021:el-002,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nbu-43-2021:el-002,PT,related_derived,GV.OC-03,,no
 ua-nbu-43-2021:el-002,PT-1,related_derived,GV.OC-03,,no
 ua-nbu-43-2021:el-002,RA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nbu-43-2021:el-002,RA-2,related_derived,ID.RA-04 ID.RA-05,,no
 ua-nbu-43-2021:el-002,RA-3,related_derived,ID.RA-03 ID.RA-04 ID.RA-05,6.1.2,yes
-ua-nbu-43-2021:el-002,RA-7,related_derived,ID.RA-05,6.1.3,yes
+ua-nbu-43-2021:el-002,RA-7,related_derived,ID.RA-05 ID.RA-06,6.1.3,yes
 ua-nbu-43-2021:el-002,RA-8,related_derived,ID.RA-04,,no
 ua-nbu-43-2021:el-002,RA-9,related_derived,ID.RA-04,,no
 ua-nbu-43-2021:el-002,SA-1,related_derived,GV.OC-03,A.5.31,yes
@@ -26144,10 +26147,11 @@ ua-ndtzi-2.5-010-2003:w7,AU-11,related_derived,PR.PS-04,A.8.15,yes
 ua-ndtzi-2.5-010-2003:w7,AU-12,related_derived,PR.PS-04,A.8.15,yes
 ua-ndtzi-2.5-010-2003:w7,AU-16,related_derived,PR.DS-02,,no
 ua-ndtzi-2.5-010-2003:w7,CA-3,related_derived,PR.DS-01 PR.DS-02,A.5.14,yes
+ua-ndtzi-2.5-010-2003:w7,CA-7,related_derived,ID.RA-07,,no
 ua-ndtzi-2.5-010-2003:w7,CM-1,related_derived,PR.PS-01,A.5.37 A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-2,related_derived,PR.PS-01,A.8.9,yes
-ua-ndtzi-2.5-010-2003:w7,CM-3,related_derived,PR.PS-01,A.8.32 A.8.9,yes
-ua-ndtzi-2.5-010-2003:w7,CM-4,related_derived,PR.PS-01,A.8.9,yes
+ua-ndtzi-2.5-010-2003:w7,CM-3,related_derived,ID.RA-07 PR.PS-01,A.8.32 A.8.9,yes
+ua-ndtzi-2.5-010-2003:w7,CM-4,related_derived,ID.RA-07 PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-5,related_derived,PR.PS-01,A.8.2 A.8.32 A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-6,related_derived,PR.PS-01,A.8.9,yes
 ua-ndtzi-2.5-010-2003:w7,CM-7,related_derived,PR.PS-01,,no
@@ -28053,8 +28057,8 @@ ua-ssscip-154-2026:iii-pi,IA-11,related_derived,PR.AA-03,,no
 ua-ssscip-154-2026:iii-pi,IA-13,related_derived,PR.AA-05,,no
 ua-ssscip-154-2026:iii-pi,IR-8,related_derived,ID.IM-04,A.5.24,yes
 ua-ssscip-154-2026:iii-pi,PL-2,related_derived,ID.IM-04,A.5.34,yes
-ua-ssscip-154-2026:iii-pi,RA-3,related_derived,ID.RA-01,,no
-ua-ssscip-154-2026:iii-pi,RA-5,related_derived,ID.RA-01,,no
+ua-ssscip-154-2026:iii-pi,RA-3,related_derived,ID.RA-01,A.8.8,yes
+ua-ssscip-154-2026:iii-pi,RA-5,related_derived,ID.RA-01,A.8.8,yes
 ua-ssscip-154-2026:iii-pi,SA-8,related_derived,PR.DS-10,,no
 ua-ssscip-154-2026:iii-pi,SA-11(2),related_derived,ID.RA-01,,no
 ua-ssscip-154-2026:iii-pi,SA-15(7),related_derived,ID.RA-01,,no
@@ -28073,7 +28077,7 @@ ua-ssscip-154-2026:iii-pi,SC-40,related_derived,PR.DS-10,,no
 ua-ssscip-154-2026:iii-pi,SC-43,related_derived,PR.DS-10,,no
 ua-ssscip-154-2026:iii-pi,SI-3,related_derived,PR.DS-10,,no
 ua-ssscip-154-2026:iii-pi,SI-4,related_derived,DE.CM-09 ID.RA-01 PR.DS-10,A.8.16,yes
-ua-ssscip-154-2026:iii-pi,SI-5,related_derived,ID.RA-01,,no
+ua-ssscip-154-2026:iii-pi,SI-5,related_derived,ID.RA-01,A.8.8,yes
 ua-ssscip-154-2026:iii-pi,SI-7,related_derived,DE.CM-09 PR.DS-10,,no
 ua-ssscip-154-2026:iii-pi,SI-10,related_derived,PR.DS-10,,no
 ua-ssscip-154-2026:iii-pi,SI-16,related_derived,PR.DS-10,,no
@@ -32180,10 +32184,11 @@ ua-ssscip-505-2024:bc,SI-4,related_derived,ID.IM-02,,no
 ua-ssscip-505-2024:bc,SR-1,related_derived,ID.IM-02,,no
 ua-ssscip-505-2024:bc,SR-2,related_derived,ID.IM-04,,no
 ua-ssscip-505-2024:bc,SR-5,related_derived,ID.IM-02,,no
+ua-ssscip-505-2024:ccm,CA-7,related_derived,ID.RA-07,,no
 ua-ssscip-505-2024:ccm,CM-1,related_derived,PR.PS-01,,no
 ua-ssscip-505-2024:ccm,CM-2,related_derived,PR.PS-01,,no
-ua-ssscip-505-2024:ccm,CM-3,related_derived,PR.PS-01,A.8.32,yes
-ua-ssscip-505-2024:ccm,CM-4,related_derived,PR.PS-01,,no
+ua-ssscip-505-2024:ccm,CM-3,related_derived,ID.RA-07 PR.PS-01,A.8.32,yes
+ua-ssscip-505-2024:ccm,CM-4,related_derived,ID.RA-07 PR.PS-01,,no
 ua-ssscip-505-2024:ccm,CM-5,related_derived,PR.PS-01,A.8.32,yes
 ua-ssscip-505-2024:ccm,CM-6,related_derived,PR.PS-01,,no
 ua-ssscip-505-2024:ccm,CM-7,related_derived,PR.PS-01,,no
@@ -32576,12 +32581,13 @@ ua-ssscip-505-2024:pm,RA-3,related_derived,GV.SC-10,,no
 ua-ssscip-505-2024:pm,RA-5,related_derived,GV.SC-10,,no
 ua-ssscip-505-2024:pm,RA-7,related_derived,GV.SC-10,,no
 ua-ssscip-505-2024:pm,RA-9,related_derived,GV.SC-04 GV.SC-07,A.5.22,yes
-ua-ssscip-505-2024:pm,SA-4,related_derived,GV.SC-06 GV.SC-07 GV.SC-10,A.5.20,yes
-ua-ssscip-505-2024:pm,SA-9,related_derived,GV.SC-04 GV.SC-06 GV.SC-07 GV.SC-10,A.5.22,yes
+ua-ssscip-505-2024:pm,SA-4,related_derived,GV.SC-05 GV.SC-06 GV.SC-07 GV.SC-10,A.5.20,yes
+ua-ssscip-505-2024:pm,SA-9,related_derived,GV.SC-04 GV.SC-05 GV.SC-06 GV.SC-07 GV.SC-10,A.5.22,yes
 ua-ssscip-505-2024:pm,SR-2,related_derived,GV.SC-10,A.5.19 A.5.20,yes
-ua-ssscip-505-2024:pm,SR-3,related_derived,GV.SC-07 GV.SC-10,A.5.20,yes
-ua-ssscip-505-2024:pm,SR-5,related_derived,GV.SC-06 GV.SC-10,A.5.20,yes
-ua-ssscip-505-2024:pm,SR-6,related_derived,GV.SC-04 GV.SC-06 GV.SC-07 GV.SC-10,A.5.22,yes
+ua-ssscip-505-2024:pm,SR-3,related_derived,GV.SC-05 GV.SC-07 GV.SC-10,A.5.20,yes
+ua-ssscip-505-2024:pm,SR-5,related_derived,GV.SC-05 GV.SC-06 GV.SC-10,A.5.20,yes
+ua-ssscip-505-2024:pm,SR-6,related_derived,GV.SC-04 GV.SC-05 GV.SC-06 GV.SC-07 GV.SC-10,A.5.22,yes
+ua-ssscip-505-2024:pm,SR-10,related_derived,GV.SC-05,,no
 ua-ssscip-505-2024:pss,AU-2,related_derived,PR.PS-04,A.8.15,yes
 ua-ssscip-505-2024:pss,AU-3,related_derived,PR.PS-04,A.8.15,yes
 ua-ssscip-505-2024:pss,AU-6,related_derived,PR.PS-04,A.8.15,yes
