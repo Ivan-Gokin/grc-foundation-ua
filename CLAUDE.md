@@ -44,7 +44,7 @@ The owner pays per token. Read the issue first, then only what it needs.
 - Several sessions may work here at once, so rebase on the latest `origin/main` before merging. Git cannot merge
   `mappings/*.xlsx`: take main's copy and re-apply your ops file. Then rerun what writes the derived files instead of
   resolving them by hand: `scripts/build.py` (`mappings/*.csv`), `tools/parameters/extract.py` and `compare.py`,
-  `tools/sp800-53/derive.py`. `data/datapackage.json` is written by hand, so merge it as text.
+  `tools/sp800-53/derive.py`, then `tools/sp800-53/crosscheck.py`. `data/datapackage.json` is written by hand, so merge it as text.
 - Data posts, pages and PRs say plainly that mappings are AI-drafted («ШІ (не вичитано)») until a person reviews them.
 
 ## Checks before merging

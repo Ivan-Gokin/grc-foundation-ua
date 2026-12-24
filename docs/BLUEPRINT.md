@@ -232,7 +232,7 @@ Other columns:
 
 **AI-generated mappings.** They are welcome as a first pass, but they never go straight to `reviewed`. A person reads each row against the text of the act (paragraph number, edition, relationship, coverage), corrects it, fills in `reviewed_by` and only then sets `reviewed`. The site shows `ai_draft` rows with an "AI, not reviewed" badge and a warning above the table, and marks them in every export.
 
-Map each provision to both frameworks directly. Do not derive ISO mappings from CSF ones or the other way round: the imprecision compounds.
+Map each provision to both frameworks directly. Do not derive ISO mappings from CSF ones or the other way round: the imprecision compounds. The NIST crosswalks serve only as a cross-check: `tools/sp800-53/crosscheck.py` lists the rows they do not support, for a person to look at first (`docs/crosscheck.md`).
 
 ### 3.6 Export columns
 
