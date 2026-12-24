@@ -23,10 +23,18 @@ Outputs (sorted, rerunnable):
       has            the provision's controls in the other framework
       nist_expects   the controls NIST links to this one there
       decision       REG-EU-01 when the link comes from ENISA's mapping table; these rows are last
+  data/sp800-53/crosscheck_missing.csv   the reverse check: controls a provision may lack. NIST links a CSF subcategory to
+                                 about nine ISO controls, so its links alone suggest far too much. A control is listed
+                                 only when NIST links it to one the provision has (not just through «policy and
+                                 procedures») and at least USUAL of the other provisions with that one have both:
+      usual_pair     that share, the highest one when several controls of the provision suggest it
+      via            the provision's controls that suggest it
+      act_has        yes when another provision of the same act has the control: then the reader's SoA or profile lacks
+                     nothing, and the row only shows how the act's controls are spread; the «no» rows come first
   docs/crosscheck.md             the counts, and the agreement expected by chance
 
 Usage:
-  python3 tools/sp800-53/crosscheck.py           write both files and print the counts
+  python3 tools/sp800-53/crosscheck.py           write the files and print the counts
   python3 tools/sp800-53/crosscheck.py --check   fail if a file is not what the inputs give
 """
 import csv
@@ -48,6 +56,8 @@ VERDICTS = ["supported", "policy_only", "unsupported", "no_path"]
 # links taken from ENISA's mapping table cite this decision; there NIST disagrees with ENISA, not with an AI draft, so
 # these rows go last
 PUBLISHED = "REG-EU-01"
+USUAL = 0.7     # the reverse check: how often two linked controls must go together in the other provisions
+MIN_ROWS = 10   # and in how many other provisions at least
 
 
 def rows_of(path):
@@ -127,7 +137,40 @@ def queue(links, prov, out, enisa):
     return rows
 
 
-def report(links, prov, out, act, enisa, rows):
+def missing(links, prov, act, enisa):
+    """(rows, candidates): the controls the reverse check finds absent, and {framework: [present, all]} candidates."""
+    both = {p: v for p, v in prov.items() if v[CSF] and v[ISO]}
+    from_enisa = {p for p, _, _ in enisa}
+    in_act = {(act[p], fw, c) for p, v in prov.items() for fw in v for c in v[fw]}
+    rows, seen = [], {ISO: [0, 0], CSF: [0, 0]}
+    for fw in (CSF, ISO):
+        have, pair = Counter(), Counter()
+        for v in both.values():
+            for c in v[fw]:
+                have[c] += 1
+                pair.update((c, o) for o in v[OTHER[fw]])
+        for p, v in both.items():
+            found = {}
+            for c in v[fw]:
+                if have[c] - 1 < MIN_ROWS:
+                    continue
+                for o, shared in links[fw].get(c, {}).items():
+                    share = (pair[c, o] - (o in v[OTHER[fw]])) / (have[c] - 1)
+                    if share >= USUAL and not all(x.endswith("-1") for x in shared):
+                        found.setdefault(o, []).append((share, c))
+            for o, via in found.items():
+                present = o in v[OTHER[fw]]
+                seen[OTHER[fw]][0] += present
+                seen[OTHER[fw]][1] += 1
+                if not present:
+                    rows.append((p, OTHER[fw], o, f"{max(via)[0]:.2f}", " ".join(sorted(c for _, c in via)),
+                                 "yes" if (act[p], OTHER[fw], o) in in_act else "no",
+                                 PUBLISHED if p in from_enisa else ""))
+    rows.sort(key=lambda r: (r[6] != "", r[5] == "yes", -float(r[3]), r[0], r[1], r[2]))
+    return rows, seen
+
+
+def report(links, prov, out, act, enisa, rows, absent, seen):
     refs = {r["id"]: r["short_ref_uk"] for r in rows_of(ROOT / "data" / "sources.csv")}
     n = {fw: Counter(v for _, f, _, v in out if f == fw) for fw in (ISO, CSF)}
     pct = lambda a, b: f"{100 * a / b:.0f}%"
@@ -160,6 +203,16 @@ def report(links, prov, out, act, enisa, rows):
           "`nist_expects` — чого очікував би NIST.", "",
           "Рядки з `decision` стоять у кінці. Їхні зв'язки взято з таблиці ENISA за рішенням укладача (REG-EU-01), "
           "тож тут розходяться NIST і ENISA, а не NIST і чернетка ШІ.", "",
+          "## Зворотна перевірка: чого може бракувати", "",
+          f"`data/sp800-53/crosscheck_missing.csv`: {len(absent)} заходів, яких положення не має, хоча їх варто було б очікувати. "
+          f"З них {sum(r[5] == 'yes' for r in absent)} має інше положення того самого акта (`act_has` = yes): для читача це не "
+          f"прогалина. Решту, {sum(r[5] == 'no' for r in absent)}, не має весь акт; ці рядки вгорі, з них і починати. "
+          "Самих зв'язків NIST для цього замало: одна підкатегорія CSF веде приблизно до дев'яти заходів ISO. Тому рядок "
+          "потрапляє сюди, лише якщо NIST пов'язує цей захід із тим, який положення вже має (`via`), і щонайменше "
+          f"{USUAL:.0%} інших положень із `via` мають обидва (`usual_pair`).", "",
+          "Серед таких очікуваних заходів у зіставленнях уже є "
+          + " і ".join(f"{pct(*seen[fw])} для {NAMES[fw]}" for fw in (ISO, CSF)) + ". Решта — винятки: часто виправдані, бо "
+          "положення вужче за звичайне, а інколи справді пропущені. Додавати захід можна, лише якщо цього вимагає текст акта.", "",
           "## Акти з найбільшою часткою рядків без опори", "",
           "Акти, у яких можна порівняти щонайменше 30 зіставлень.", "", "| Акт | Без опори | Усього | Частка |", "|---|---:|---:|---:|"]
     total, bad = Counter(), Counter()
@@ -176,9 +229,11 @@ def report(links, prov, out, act, enisa, rows):
 def main(check):
     links, prov, out, act, enisa = compute()
     rows = queue(links, prov, out, enisa)
+    absent, seen = missing(links, prov, act, enisa)
     files = {D / "crosscheck.csv": to_csv(["provision_id", "framework_id", "control_id", "usual_support", "no_overlap", "has",
                                            "nist_expects", "decision"], rows),
-             ROOT / "docs" / "crosscheck.md": report(links, prov, out, act, enisa, rows)}
+             ROOT / "docs" / "crosscheck.md": report(links, prov, out, act, enisa, rows, absent, seen),
+             D / "crosscheck_missing.csv": to_csv(["provision_id", "framework_id", "control_id", "usual_pair", "via", "act_has", "decision"], absent)}
     stale = [p for p, text in files.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
     if check:
         if stale:
@@ -188,7 +243,8 @@ def main(check):
         p.write_text(files[p], encoding="utf-8")
     for fw in (ISO, CSF):
         n = Counter(v for _, f, _, v in out if f == fw)
-        print(f"{NAMES[fw]}: " + ", ".join(f"{v} {n[v]}" for v in VERDICTS))
+        print(f"{NAMES[fw]}: " + ", ".join(f"{v} {n[v]}" for v in VERDICTS)
+              + f"; reverse: {seen[fw][1] - seen[fw][0]} of {seen[fw][1]} expected controls are absent")
     print("written: " + (", ".join(p.name for p in stale) or "nothing changed"))
 
 
