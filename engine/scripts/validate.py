@@ -612,7 +612,7 @@ def main():
         if not (r["assessment_uk"] and r["assessment_en"]):
             err("approximation.csv", r, "assessment_uk and assessment_en name the assessment and its date")
 
-    # translations: Ukrainian editions of a framework's text, compared on the Translations page
+    # translations: Ukrainian editions of a framework's text, side by side
     eds = {}
     for r in load("translation_editions.csv"):
         if r["edition"] in eds:
@@ -992,8 +992,6 @@ def main():
     errors.extend(sc_err)
     warnings.extend(sc_warn)
     warnings.append(f"risk-scenarios.yaml: {len(sc.get('scenarios') or [])} scenarios, all AI drafts (work in progress)")
-    for f in sorted(scenarios.PROPOSALS.glob("*.json")):
-        errors.extend(f"scenarios/proposals/{x}" for x in scenarios.check_proposal(f, sc))
 
     if not errors:
         # mappings/<workbook>.csv: the readable copies that make pull requests reviewable; build.py writes them

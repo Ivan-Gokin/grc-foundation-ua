@@ -8,7 +8,7 @@
 #
 # Needs Python 3.12+ (openpyxl, pyyaml; frictionless for the data package) and Node.js 18+ (playwright with Chromium for
 # the end-to-end tests; ajv and ajv-formats for OSCAL; found through NODE_PATH). Checks only that depend on the pull
-# request itself (who may edit ua/reviews/ and ua/scenarios/proposals/) stay in the workflow.
+# request itself (who may edit ua/reviews/) stay in the workflow.
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
 

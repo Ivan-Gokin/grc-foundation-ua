@@ -12,11 +12,9 @@ Outputs (under <out>, normally _site/):
   data/ciso-assistant/risk-scenarios.yaml      a CISO Assistant library: a threat per scenario, a reference control
                                                per control objective
 
-Proposals: the site's "Propose a scenario" form sends a JSON file to scenarios/proposals/ through GitHub; the
-pull request is the discussion. A maintainer translates an accepted proposal into data/risk-scenarios.yaml.
+New scenarios come from the issue form "scenario source": a link to a report and a sentence on why it matters.
 
 usage: python3 engine/scripts/scenarios.py export [outdir=_site]           # check, then write the outputs
-       python3 engine/scripts/scenarios.py proposals [--author LOGIN] [FILES]  # check proposal files (CI)
 """
 import argparse
 import csv
@@ -33,11 +31,8 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import digest  # noqa: E402
 
-from paths import DATA, SCENARIOS, SITE
+from paths import DATA, SITE
 SOURCE = DATA / "risk-scenarios.yaml"
-PROPOSALS = SCENARIOS / "proposals"
-PROPOSAL_FORMAT = "grc-foundation-ua/risk-scenario-proposal@1"
-LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 PACKAGER = "grc-foundation-ua"
 LIB_URN = f"urn:{PACKAGER}:risk:library:risk-scenarios"
 CATEGORIES = {"technical", "process", "policy", "procedure", "physical"}  # CISO Assistant reference_control.category
@@ -404,63 +399,13 @@ def export(out, d, site, pub=None):
     return files + ["data/ciso-assistant/risk-scenarios.yaml"]
 
 
-def check_proposal(path, d, author=None):
-    """Errors in one proposal file (scenarios/proposals/*.json)."""
-    name, errs = Path(path).name, []
-    try:
-        x = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (ValueError, UnicodeDecodeError) as e:
-        return [f"{name}: not valid JSON ({e})"]
-    lists = d["lists"]
-    E = errs.append
-    if x.get("format") != PROPOSAL_FORMAT:
-        E(f"{name}: format must be {PROPOSAL_FORMAT}")
-    if not LOGIN.match(str(x.get("proposed_by", ""))):
-        E(f"{name}: proposed_by must be a GitHub login")
-    elif author and x["proposed_by"].lower() != author.lower():
-        E(f"{name}: attributed to «{x['proposed_by']}», but the pull request author is «{author}»")
-    for f in ("title", "exploits", "in", "gain_text", "event"):
-        if not str(x.get(f, "")).strip():
-            E(f"{name}: «{f}» is empty")
-    for f, lst in (("actor", "actors"), ("gain", "gains"), ("threat_action", "threat_actions")):
-        if x.get(f) and x[f] not in lists[lst]:
-            E(f"{name}: {f} «{x[f]}» is not in the lists")
-    for f, lst in (("system_classes", "system_classes"), ("affects", "affects")):
-        if not x.get(f):
-            E(f"{name}: «{f}» needs at least one value")
-        for v in x.get(f) or []:
-            if v not in lists[lst]:
-                E(f"{name}: {f} «{v}» is not in the lists")
-    objs = x.get("objectives") or []
-    if not objs or len(objs) > MAX_OBJECTIVES:
-        E(f"{name}: give 1 to {MAX_OBJECTIVES} control objectives")
-    iso = iso_ids()
-    for o in objs:
-        for c in o.get("iso") or []:
-            if c not in iso:
-                E(f"{name}: ISO control «{c}» does not exist")
-    if not any(str(src.get("url", "")).startswith("https://") for src in x.get("sources") or []):
-        E(f"{name}: needs a source link (https://)")
-    return errs
-
-
 def main():
     ap = argparse.ArgumentParser(description="Risk scenarios (work in progress): check and export.")
     sub = ap.add_subparsers(dest="cmd")
     e = sub.add_parser("export", help="check data/risk-scenarios.yaml and write the outputs")
     e.add_argument("outdir", nargs="?", default=str(SITE))
-    pr = sub.add_parser("proposals", help="check proposal files")
-    pr.add_argument("--author", help="GitHub login of the pull request author: every file must name it")
-    pr.add_argument("files", nargs="*", help="default: every scenarios/proposals/*.json")
     a = ap.parse_args()
     d = load()
-    if a.cmd == "proposals":
-        files = a.files or sorted(str(f) for f in PROPOSALS.glob("*.json"))
-        errs = [x for f in files for x in check_proposal(f, d, a.author)]
-        for x in errs:
-            print(f"::error::{x}")
-        print(f"{len(files)} proposals, {len(errs)} errors")
-        sys.exit(1 if errs else 0)
     out = Path(a.outdir if a.cmd == "export" else SITE)
     errors, warnings = check(d)
     for w in warnings:

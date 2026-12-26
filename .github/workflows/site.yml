@@ -53,15 +53,6 @@ jobs:
           added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'ua/reviews/*.csv')
           if [ -n "$added" ]; then python3 engine/scripts/reviews.py check --author "$AUTHOR" $added; fi
           python3 engine/scripts/reviews.py check
-      # Proposed risk scenarios: a new file in ua/scenarios/proposals/ must name the pull request author.
-      - name: Check proposed risk scenarios (ua/scenarios/proposals/*.json)
-        if: github.event_name == 'pull_request'
-        env:
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: |
-          added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'ua/scenarios/proposals/*.json')
-          if [ -n "$added" ]; then python3 engine/scripts/scenarios.py proposals --author "$AUTHOR" $added; fi
       - name: Install what the browser and OSCAL checks need
         run: |
           npm install --no-save --no-package-lock --prefix /tmp/checks playwright@1.63.0 ajv@8 ajv-formats@3

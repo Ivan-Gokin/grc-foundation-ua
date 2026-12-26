@@ -1615,6 +1615,11 @@
             "description": "policies.id of the matching document in «Куди внести»; empty if none."
           },
           {
+            "name": "topic_id",
+            "type": "string",
+            "description": "The topic of the ISMS the document belongs to (topics.csv)."
+          },
+          {
             "name": "name_uk",
             "type": "string"
           },
@@ -1638,6 +1643,13 @@
             "fields": "policy_id",
             "reference": {
               "resource": "policies",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "topic_id",
+            "reference": {
+              "resource": "topics",
               "fields": "id"
             }
           }
@@ -2216,7 +2228,7 @@
       "path": "translation_editions.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "Editions of a framework's text (NIST CSF 2.0) or control names (NIST SP 800-53) compared on the Translations page: the original, official and standard Ukrainian adaptations, and the project's machine translation.",
+      "description": "Editions of a framework's text (NIST CSF 2.0) or control names (NIST SP 800-53), for comparing translations: the original, official and standard Ukrainian adaptations, and the project's machine translation.",
       "schema": {
         "fields": [
           {

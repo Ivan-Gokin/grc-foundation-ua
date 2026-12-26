@@ -44,10 +44,9 @@ About → Data status.
 |---|---|
 | The library (source) | `ua/data/risk-scenarios.yaml` |
 | Checks and exports | `engine/scripts/scenarios.py` (validate.py and build.py call it) |
-| Site | `#/risks` (Cyber risks): your threat landscape, your cyber risk register, the library, scenario pages, propose; `#/subscribe` |
+| Site | `#/risks` (Cyber risks): who attacks and your scenarios; `#/scenarios`: the library and scenario pages; `#/subscribe` |
 | Atom feeds | `feeds/scenarios/<uk\|en>/all.xml` and one per questionnaire sector; the laws feeds are `feeds/laws/<uk\|en>/…` (`engine/scripts/updates.py`) |
 | CISO Assistant library | `data/ciso-assistant/risk-scenarios.yaml`, also in `ciso-assistant-libraries.zip` and in the register's zip |
-| Proposals | `ua/scenarios/proposals/*.json`, one per pull request |
 | Reviews | `ua/reviews/*.csv`, the same log as mapping reviews, attributed to the pull request author |
 
 ## A scenario
@@ -94,11 +93,10 @@ scenario:S1,scenario,CO2,wrong,,"Say: monitor for mass internal sending",octocat
 version the reviewer saw; a verdict older than the scenario's `changed` date no longer counts. Two confirmations
 make a part reviewed, as for mappings. `engine/scripts/reviews.py check` and `inbox` handle these rows.
 
-## Proposals
+## New scenarios
 
-The site's form writes `ua/scenarios/proposals/<date>_<title>_<login>.json` through GitHub's "new file" page. CI
-checks the file (`engine/scripts/scenarios.py proposals --author <PR author>`). A maintainer translates an accepted
-proposal into `ua/data/risk-scenarios.yaml`, gives it the next id and closes the pull request.
+A report of an attack comes through the issue form "scenario source": a link and one sentence. A maintainer builds the
+scenario from it under the rules above and gives it the next id.
 
 ## On the site
 
