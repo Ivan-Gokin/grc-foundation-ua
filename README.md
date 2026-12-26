@@ -10,12 +10,12 @@
 
 **Сайт:** https://ivan-gokin.github.io/grc-foundation-ua/. Що він дає і для кого — на головній сторінці; як побудовано дані — у розділі «Методика»; завантаження даних (Excel, CSV, JSON-LD) і плани — у розділі «Про проєкт».
 
-**Дані для аналізу** (pandas, SQL, Power Query, імпорт у GRC-системи) — дві нормалізовані таблиці, а не людські `mappings/*.csv`/`.xlsx`, де текст вимоги стоїть лише в першому рядку положення:
+**Дані для аналізу** (pandas, SQL, Power Query, імпорт у GRC-системи) — дві нормалізовані таблиці, а не людські `ua/mappings/*.csv`/`.xlsx`, де текст вимоги стоїть лише в першому рядку положення:
 
 - [`data/provisions.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/provisions.csv) — одне положення — один рядок (`id`, `source_id`, `ref_uk`, `summary_uk`, `provision_type`, `applies_to`, `act_condition_uk`);
 - [`data/mappings.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/mappings.csv) — одне зіставлення — один рядок (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
 
-З'єднання: `mappings.provision_id = provisions.id`, наприклад `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Опис полів — [`data/datapackage.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/datapackage.json); обидва файли збирає `scripts/build.py`, у git їх немає. Без JavaScript: [сторінки актів](https://ivan-gokin.github.io/grc-foundation-ua/laws/) з постійним посиланням на кожне положення (`laws/<акт>/#<код>`) і [`llms.txt`](https://ivan-gokin.github.io/grc-foundation-ua/llms.txt) для ШІ-агентів.
+З'єднання: `mappings.provision_id = provisions.id`, наприклад `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Опис полів — [`ua/data/datapackage.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/datapackage.json); обидва файли збирає `engine/scripts/build.py`, у git їх немає. Без JavaScript: [сторінки актів](https://ivan-gokin.github.io/grc-foundation-ua/laws/) з постійним посиланням на кожне положення (`laws/<акт>/#<код>`) і [`llms.txt`](https://ivan-gokin.github.io/grc-foundation-ua/llms.txt) для ШІ-агентів.
 
 Цей файл далі — для тих, хто супроводжує репозиторій.
 
@@ -23,11 +23,11 @@
 
 - **Для кого це, навіщо і чому так влаштовано** (для будь-якої країни, англійською): [`docs/CONCEPTS.md`](docs/CONCEPTS.md), [`docs/requirements/use-cases.md`](docs/requirements/use-cases.md).
 - **Що де лежить і як влаштовано дані:** [`docs/BLUEPRINT.uk.md`](docs/BLUEPRINT.uk.md).
-- **Як відтворити проєкт для іншої країни** (технічне рішення, розгортання, стандарти й нотації, робота з Claude, рецензування, інтеграція з GRC-системами): [`docs/REUSE.md`](docs/REUSE.md), англійською; інструменти рецензування — [`tools/review/`](tools/review/README.md).
+- **Як відтворити проєкт для іншої країни** (технічне рішення, розгортання, стандарти й нотації, робота з Claude, рецензування, інтеграція з GRC-системами): [`docs/REUSE.md`](docs/REUSE.md), англійською; інструменти рецензування — [`ua/tools/review/`](ua/tools/review/README.md).
 - **Як внести зміни** (зіставлення в Excel, решта даних у CSV, перевірка й локальне збирання): [`CONTRIBUTING.md`](CONTRIBUTING.md).
-- **Пакети юрисдикцій** — стандартний формат обміну, який збирає збірка (`_site/packs/`, по пакету на юрисдикцію, переклади окремими таблицями): [`docs/spec/pack-v0.md`](docs/spec/pack-v0.md). **Еталонний SoA** (`node scripts/test_soa.js`) перевіряє, що зміна даних чи схеми не змінює положення про застосовність контрольних профілів, якщо цього не задумано.
+- **Пакети юрисдикцій** — стандартний формат обміну, який збирає збірка (`_site/packs/`, по пакету на юрисдикцію, переклади окремими таблицями): [`engine/spec/pack-v0.md`](engine/spec/pack-v0.md). **Еталонний SoA** (`node engine/scripts/test_soa.js`) перевіряє, що зміна даних чи схеми не змінює положення про застосовність контрольних профілів, якщо цього не задумано.
 - **Публікація.** Кожна зміна в `main` перевіряється і публікується на GitHub Pages автоматично (`.github/workflows/site.yml`, джерело Pages: GitHub Actions); pull request лише перевіряється. Зібраний сайт зберігається з кожним запуском: Actions → запуск → Artifacts → `site`.
-- **Попередній режим і перемикач індексації.** Поки дані вичитуються, сайт закрито від пошукових систем і на кожній сторінці є банер. Усе це вмикає одне поле в `data/meta.json`: `"indexing": "noindex"` (зараз). На запуску поставте `"indexing": "index"`: збірка (`scripts/build.py` → `scripts/static_pages.py`) прибере `<meta name="robots">` з `index.html` і всіх сторінок актів, вимкне банер (`preview: false` в опублікованому `config.js`), а `robots.txt` дозволить індексацію й назве `sitemap.xml`. За `noindex` `robots.txt` забороняє все, а `sitemap.xml` збирається, але ніде не оголошується. Що ще зробити на запуску (Search Console, кореневий `robots.txt` домену) — у [`docs/findability-audit.md`](docs/findability-audit.md).
+- **Попередній режим і перемикач індексації.** Поки дані вичитуються, сайт закрито від пошукових систем і на кожній сторінці є банер. Усе це вмикає одне поле в `ua/data/meta.json`: `"indexing": "noindex"` (зараз). На запуску поставте `"indexing": "index"`: збірка (`engine/scripts/build.py` → `engine/scripts/static_pages.py`) прибере `<meta name="robots">` з `index.html` і всіх сторінок актів, вимкне банер (`preview: false` в опублікованому `config.js`), а `robots.txt` дозволить індексацію й назве `sitemap.xml`. За `noindex` `robots.txt` забороняє все, а `sitemap.xml` збирається, але ніде не оголошується. Що ще зробити на запуску (Search Console, кореневий `robots.txt` домену) — у [`docs/findability-audit.md`](docs/findability-audit.md).
 - **Історія даних**, зокрема звідки вони походять і які зіставлення згенерував ШІ: [`CHANGELOG.md`](CHANGELOG.md).
 - **Безпека:** як повідомити про вразливість і як перевірити завантажені файли (`data/SHA256SUMS`, `gh attestation verify`): [`SECURITY.md`](SECURITY.md).
 
@@ -35,21 +35,21 @@
 
 Дві ліцензії, обидві дозволяють використовувати, змінювати і поширювати проєкт, зокрема комерційно:
 
-- **код** — [Apache-2.0](LICENSE): `scripts/`, `tools/`, `assets/js/`, `assets/css/`, `index.html`, `404.html`, `.github/`;
-- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `data/`, `mappings/`, `content/`, `scenarios/`, `docs/`, якщо вказати джерело: «Кресленик відповідності СУІБ, версія даних <версія>, https://ivan-gokin.github.io/grc-foundation-ua/».
+- **код** — [Apache-2.0](LICENSE): `engine/scripts/`, `tools/`, `engine/assets/js/`, `engine/assets/css/`, `index.html`, `404.html`, `.github/`;
+- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, якщо вказати джерело: «Кресленик відповідності СУІБ, версія даних <версія>, https://ivan-gokin.github.io/grc-foundation-ua/».
 
 Код до 2026-12-03 поширювався під CC BY 4.0; ті версії лишаються доступними на тих умовах.
 
 Сторонні матеріали зберігають власний статус:
 
-- тексти офіційних документів України не є об'єктами авторського права; їх копії з офіційних джерел — у `corpus/`, звідки взято кожну — в `corpus/index.csv`; тексти стандартів і документів НАТО там не публікуються (`corpus/README.md`);
+- тексти офіційних документів України не є об'єктами авторського права; їх копії з офіційних джерел — у `ua/corpus/`, звідки взято кожну — в `ua/corpus/index.csv`; тексти стандартів і документів НАТО там не публікуються (`ua/corpus/README.md`);
 - тексти NIST CSF 2.0, SP 800-53 і відповідність CSF 2.0 до SP 800-53 — роботи уряду США;
 - український текст CSF 2.0 взято з наказу Держспецзв'язку № 75 від 30.01.2026;
-- українські назви заходів SP 800-53 у `data/translations_sp800-53.csv` взято з НД ТЗІ 3.6-006-24 (офіційний документ Держспецзв'язку); наведено лише назви, без текстів заходів;
-- текст стандарту СТД-04-002-2026-В у `data/translations_csf-2.0.csv` (редакція `std-04-002-2026-v`) не поширюється під CC BY 4.0: права на нього належать державі в особі ДНДІ ТКЗІ; його наведено лише для порівняння на сторінці перекладів, офіційний текст — на csi.cip.gov.ua;
+- українські назви заходів SP 800-53 у `ua/data/translations_sp800-53.csv` взято з НД ТЗІ 3.6-006-24 (офіційний документ Держспецзв'язку); наведено лише назви, без текстів заходів;
+- текст стандарту СТД-04-002-2026-В у `ua/data/translations_csf-2.0.csv` (редакція `std-04-002-2026-v`) не поширюється під CC BY 4.0: права на нього належать державі в особі ДНДІ ТКЗІ; його наведено лише для порівняння на сторінці перекладів, офіційний текст — на csi.cip.gov.ua;
 - ISO/IEC 27001 не відтворюється: лише ідентифікатори заходів і власні короткі назви;
-- назви політик і стандартів у `data/policies.csv` і їх зіставлення з CSF 2.0 у `data/csf_policies.csv` взято з CIS/MS-ISAC NIST Cybersecurity Framework Policy Template Guide (2024); самі шаблони не відтворюються, і за умовами CIS їх не можна використовувати з метою отримання прибутку;
-- бібліотеки в `assets/vendor/` і шрифти в `assets/fonts/` мають власні ліцензії (MIT, Apache 2.0, SIL OFL): див. заголовки файлів бібліотек і файли `OFL-*.txt`.
+- назви політик і стандартів у `engine/catalogs/policies.csv` і їх зіставлення з CSF 2.0 у `engine/catalogs/csf_policies.csv` взято з CIS/MS-ISAC NIST Cybersecurity Framework Policy Template Guide (2024); самі шаблони не відтворюються, і за умовами CIS їх не можна використовувати з метою отримання прибутку;
+- бібліотеки в `engine/assets/vendor/` і шрифти в `engine/assets/fonts/` мають власні ліцензії (MIT, Apache 2.0, SIL OFL): див. заголовки файлів бібліотек і файли `OFL-*.txt`.
 
 Це довідковий інструмент, а не юридична консультація.
 
@@ -63,12 +63,12 @@ An open reference of cybersecurity requirements for organisations operating in U
 
 **Site:** https://ivan-gokin.github.io/grc-foundation-ua/. What it offers and for whom is on the home page; how the data is built is in "Methodology"; data downloads (Excel, CSV, JSON-LD) and plans are in "About".
 
-**Data for analysis** (pandas, SQL, Power Query, import into GRC systems): two normalised tables, not the human `mappings/*.csv`/`.xlsx`, where the requirement text is only on the first row of each provision:
+**Data for analysis** (pandas, SQL, Power Query, import into GRC systems): two normalised tables, not the human `ua/mappings/*.csv`/`.xlsx`, where the requirement text is only on the first row of each provision:
 
 - [`data/provisions.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/provisions.csv), one row per provision (`id`, `source_id`, `ref_uk`/`ref_en`, `summary_uk`/`summary_en`, `provision_type`, `applies_to`, `act_condition_en`);
 - [`data/mappings.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/mappings.csv), one row per mapping (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
 
-Join: `mappings.provision_id = provisions.id`, e.g. `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Fields: [`data/datapackage.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/datapackage.json); `scripts/build.py` writes both files, they are not in git. Without JavaScript: [the acts' pages](https://ivan-gokin.github.io/grc-foundation-ua/en/laws/) with a permanent link to each provision (`laws/<act>/#<code>`) and [`llms.txt`](https://ivan-gokin.github.io/grc-foundation-ua/llms.txt) for AI agents.
+Join: `mappings.provision_id = provisions.id`, e.g. `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Fields: [`ua/data/datapackage.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/datapackage.json); `engine/scripts/build.py` writes both files, they are not in git. Without JavaScript: [the acts' pages](https://ivan-gokin.github.io/grc-foundation-ua/en/laws/) with a permanent link to each provision (`laws/<act>/#<code>`) and [`llms.txt`](https://ivan-gokin.github.io/grc-foundation-ua/llms.txt) for AI agents.
 
 The rest of this file is for those who maintain the repository.
 
@@ -76,11 +76,11 @@ The rest of this file is for those who maintain the repository.
 
 - **Who it is for, what for and why it works this way** (for any country): [`docs/CONCEPTS.md`](docs/CONCEPTS.md), [`docs/requirements/use-cases.md`](docs/requirements/use-cases.md).
 - **What is where and how the data is modelled:** [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md).
-- **How to build the same for another country** (technical solution, deployment, standards and notations, working with Claude, the review method, GRC integration): [`docs/REUSE.md`](docs/REUSE.md); review tooling in [`tools/review/`](tools/review/README.md).
+- **How to build the same for another country** (technical solution, deployment, standards and notations, working with Claude, the review method, GRC integration): [`docs/REUSE.md`](docs/REUSE.md); review tooling in [`ua/tools/review/`](ua/tools/review/README.md).
 - **How to make changes** (mappings in Excel, other data in CSV, checks and a local build): [`CONTRIBUTING.md`](CONTRIBUTING.md).
-- **Jurisdiction packs**, the standard exchange format the build writes (`_site/packs/`, one pack per jurisdiction, translations in their own tables): [`docs/spec/pack-v0.md`](docs/spec/pack-v0.md). The **golden SoA** (`node scripts/test_soa.js`) checks that a change to the data or the schema does not change the SoA of the control profiles unless it is meant to.
+- **Jurisdiction packs**, the standard exchange format the build writes (`_site/packs/`, one pack per jurisdiction, translations in their own tables): [`engine/spec/pack-v0.md`](engine/spec/pack-v0.md). The **golden SoA** (`node engine/scripts/test_soa.js`) checks that a change to the data or the schema does not change the SoA of the control profiles unless it is meant to.
 - **Publishing.** Every change to `main` is checked and published to GitHub Pages automatically (`.github/workflows/site.yml`, Pages source: GitHub Actions); pull requests are only checked. The built site is kept with every run: Actions → the run → Artifacts → `site`.
-- **Preview mode and the indexing switch.** While the data is being reviewed, the site is closed to search engines and every page shows a banner. One field in `data/meta.json` controls all of it: `"indexing": "noindex"` (now). At launch set `"indexing": "index"`: the build (`scripts/build.py` → `scripts/static_pages.py`) removes `<meta name="robots">` from `index.html` and every act page, turns the banner off (`preview: false` in the published `config.js`), and writes a `robots.txt` that allows crawling and names `sitemap.xml`. With `noindex`, `robots.txt` disallows everything and `sitemap.xml` is built but not advertised. What else to do at launch (Search Console, the host's root `robots.txt`) is in [`docs/findability-audit.md`](docs/findability-audit.md).
+- **Preview mode and the indexing switch.** While the data is being reviewed, the site is closed to search engines and every page shows a banner. One field in `ua/data/meta.json` controls all of it: `"indexing": "noindex"` (now). At launch set `"indexing": "index"`: the build (`engine/scripts/build.py` → `engine/scripts/static_pages.py`) removes `<meta name="robots">` from `index.html` and every act page, turns the banner off (`preview: false` in the published `config.js`), and writes a `robots.txt` that allows crawling and names `sitemap.xml`. With `noindex`, `robots.txt` disallows everything and `sitemap.xml` is built but not advertised. What else to do at launch (Search Console, the host's root `robots.txt`) is in [`docs/findability-audit.md`](docs/findability-audit.md).
 - **Data history**, including where the data came from and which mappings were generated by AI: [`CHANGELOG.md`](CHANGELOG.md).
 - **Security:** how to report a vulnerability and how to verify downloaded files (`data/SHA256SUMS`, `gh attestation verify`): [`SECURITY.md`](SECURITY.md).
 
@@ -88,21 +88,21 @@ The rest of this file is for those who maintain the repository.
 
 Two licences, both of which let you use, change and share the project, including commercially:
 
-- **code**: [Apache-2.0](LICENSE): `scripts/`, `tools/`, `assets/js/`, `assets/css/`, `index.html`, `404.html`, `.github/`;
-- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `data/`, `mappings/`, `content/`, `scenarios/`, `docs/`, as long as you credit the source: "Compliant ISMS Kreslenyk, data version <version>, https://ivan-gokin.github.io/grc-foundation-ua/".
+- **code**: [Apache-2.0](LICENSE): `engine/scripts/`, `tools/`, `engine/assets/js/`, `engine/assets/css/`, `index.html`, `404.html`, `.github/`;
+- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, as long as you credit the source: "Compliant ISMS Kreslenyk, data version <version>, https://ivan-gokin.github.io/grc-foundation-ua/".
 
 Until 2026-12-03 the code was distributed under CC BY 4.0; those versions remain available on those terms.
 
 Third-party material keeps its own status:
 
-- texts of Ukrainian official documents are not subject to copyright; copies from official sources are in `corpus/`, and where each came from in `corpus/index.csv`; standards and NATO documents are not published there (`corpus/README.md`);
+- texts of Ukrainian official documents are not subject to copyright; copies from official sources are in `ua/corpus/`, and where each came from in `ua/corpus/index.csv`; standards and NATO documents are not published there (`ua/corpus/README.md`);
 - NIST CSF 2.0, SP 800-53 and the CSF 2.0 to SP 800-53 mapping are works of the US government;
 - the Ukrainian CSF 2.0 text comes from SSSCIP Order No. 75 of 30.01.2026;
-- the Ukrainian SP 800-53 control names in `data/translations_sp800-53.csv` come from ND TZI 3.6-006-24 (an official SSSCIP document); only the names are given, not the control texts;
-- the text of standard СТД-04-002-2026-В in `data/translations_csf-2.0.csv` (edition `std-04-002-2026-v`) is not under CC BY 4.0: the rights belong to the state, represented by ДНДІ ТКЗІ; it is shown only for comparison on the translations page, and the official text is on csi.cip.gov.ua;
+- the Ukrainian SP 800-53 control names in `ua/data/translations_sp800-53.csv` come from ND TZI 3.6-006-24 (an official SSSCIP document); only the names are given, not the control texts;
+- the text of standard СТД-04-002-2026-В in `ua/data/translations_csf-2.0.csv` (edition `std-04-002-2026-v`) is not under CC BY 4.0: the rights belong to the state, represented by ДНДІ ТКЗІ; it is shown only for comparison on the translations page, and the official text is on csi.cip.gov.ua;
 - ISO/IEC 27001 is not reproduced: only control identifiers and the project's own short labels;
-- the policy and standard names in `data/policies.csv` and their correlation with CSF 2.0 in `data/csf_policies.csv` come from the CIS/MS-ISAC NIST Cybersecurity Framework Policy Template Guide (2024); the templates themselves are not reproduced, and CIS's terms say they are not to be used for profit;
-- the libraries in `assets/vendor/` and the fonts in `assets/fonts/` have their own licences (MIT, Apache 2.0, SIL OFL): see the library file headers and the `OFL-*.txt` files.
+- the policy and standard names in `engine/catalogs/policies.csv` and their correlation with CSF 2.0 in `engine/catalogs/csf_policies.csv` come from the CIS/MS-ISAC NIST Cybersecurity Framework Policy Template Guide (2024); the templates themselves are not reproduced, and CIS's terms say they are not to be used for profit;
+- the libraries in `engine/assets/vendor/` and the fonts in `engine/assets/fonts/` have their own licences (MIT, Apache 2.0, SIL OFL): see the library file headers and the `OFL-*.txt` files.
 
 This is a reference tool, not legal advice.
 

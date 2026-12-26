@@ -2,27 +2,27 @@
 
 Audit of 2026-12-10, branch `feature/findability` (issues #94, #95, #96). It covers what a crawler, an AI agent or a script sees when it makes a plain HTTP request to the site, and what Google needs to index the site and list its data.
 
-**Коротко українською.** Сайт — односторінковий застосунок на JavaScript з хеш-маршрутами, тож без JavaScript ні пошуковик, ні ШІ-агент не бачили нічого, крім заглушки. У цій гілці додано статичні сторінки актів (`laws/`, `en/laws/`) з постійним якорем для кожного положення, `llms.txt`, `sitemap.xml`, `robots.txt`, посилання в `noscript`, Open Graph, канонічні адреси, schema.org (`Dataset` на головній, `Legislation` на сторінках актів) і посилання на стрічки Atom у `<head>`. Індексацію вмикає одне поле `"indexing"` у `data/meta.json` (зараз `noindex`). Що лишилося зробити, зокрема на запуску, — у розділі «Що лишилося».
+**Коротко українською.** Сайт — односторінковий застосунок на JavaScript з хеш-маршрутами, тож без JavaScript ні пошуковик, ні ШІ-агент не бачили нічого, крім заглушки. У цій гілці додано статичні сторінки актів (`laws/`, `en/laws/`) з постійним якорем для кожного положення, `llms.txt`, `sitemap.xml`, `robots.txt`, посилання в `noscript`, Open Graph, канонічні адреси, schema.org (`Dataset` на головній, `Legislation` на сторінках актів) і посилання на стрічки Atom у `<head>`. Індексацію вмикає одне поле `"indexing"` у `ua/data/meta.json` (зараз `noindex`). Що лишилося зробити, зокрема на запуску, — у розділі «Що лишилося».
 
 ## The indexing switch
 
-`data/meta.json` → `"indexing"`:
+`ua/data/meta.json` → `"indexing"`:
 
 | | `noindex` (now, pre-release) | `index` (launch) |
 |---|---|---|
 | `<meta name="robots">` on `index.html` and every static page | `noindex, nofollow` | removed |
-| preview banner (`preview` in the published `assets/js/config.js`; static pages) | on | off |
+| preview banner (`preview` in the published `ua/site/config.js`; static pages) | on | off |
 | `robots.txt` | `Disallow: /`, no Sitemap line | `Allow: /` and `Sitemap: <site>sitemap.xml` |
 | `sitemap.xml` | built, not advertised | built and named in `robots.txt` |
 | `llms.txt` | built, with a pre-release note | built |
 
-`scripts/static_pages.py` applies it during `scripts/build.py`; `scripts/validate.py` rejects any other value. `404.html` keeps `noindex` in both states (it is an error page).
+`engine/scripts/static_pages.py` applies it during `engine/scripts/build.py`; `engine/scripts/validate.py` rejects any other value. `404.html` keeps `noindex` in both states (it is an error page).
 
 ## What was checked and found
 
 | Area | Before this branch | Now |
 |---|---|---|
-| Content without JavaScript | Only `<noscript>`: "data is in data/ of the repository", no link. Everything else is rendered by `app.js`. | `noscript` links the act pages, `llms.txt` and the data files, and names `provisions.csv` + `mappings.csv` as the format for analysis. 674 static act pages (337 acts × uk/en) and 2 indexes, no JavaScript. |
+| Content without JavaScript | Only `<noscript>`: "data is in ua/data/ of the repository", no link. Everything else is rendered by `app.js`. | `noscript` links the act pages, `llms.txt` and the data files, and names `provisions.csv` + `mappings.csv` as the format for analysis. 674 static act pages (337 acts × uk/en) and 2 indexes, no JavaScript. |
 | Hash routing (`#/sources`, `#/mapping?…`, `#/text?…`) | Search engines treat every route as the home page; none of the routes can be indexed or shared as a page of its own. | Unchanged in the SPA (by design). The static pages give each act a real URL and each provision a stable anchor: `laws/<source_id>/#<code>`. The SPA shows that address with a copy button on the mapping page, review cards, the controls lists, the gaps list, the text page and in the register. |
 | Titles per route | `setTitle` is called by most views: Acts, Controls, Methodology, About, Contribute, Guide, Scenarios, Translations, Text, Mapping, Review, Updates (`#/subscribe`), SoA steps. Home and unknown routes keep the site title. Unknown routes fall back to Home, with no "not found" page. | Unchanged; adequate for a hash SPA. Static pages have their own `<title>`: `<act>: положення і заходи ISO/IEC 27001, NIST CSF 2.0 — Кресленик`. |
 | Meta description | One static description for the whole SPA. | Unchanged for the SPA; each static page has its own (act reference, number of mapped provisions, the act's description). |
@@ -43,14 +43,14 @@ Audit of 2026-12-10, branch `feature/findability` (issues #94, #95, #96). It cov
 
 ## Fixed in this branch
 
-1. Static act pages with stable provision anchors, retired-code anchors (`data/retired_provisions.csv`), links back to the SPA (act, each mapping, the act's text) — #94, #95.
+1. Static act pages with stable provision anchors, retired-code anchors (`ua/data/retired_provisions.csv`), links back to the SPA (act, each mapping, the act's text) — #94, #95.
 2. English variants of the static pages (`en/laws/`): cheap, since every page is generated from the same data with English fields where they exist (Ukrainian fallbacks marked `lang="uk"`). Hreflang pairs them.
 3. `llms.txt`, `sitemap.xml`, `robots.txt`; `noscript` with direct links — #94.
 4. "Copy link" / permanent link beside provisions in the SPA — #95.
 5. README, Methodology and About point to `provisions.csv` + `mappings.csv` with a join example — #96.
 6. Open Graph and Twitter meta, canonical, Dataset JSON-LD, feed and JSON-LD `<link rel="alternate">` in `index.html`.
 7. One switch for indexing, the banner, `robots.txt` and the sitemap line.
-8. A build check (`scripts/static_pages.py check`, run by `build.py` and standalone with `--check`): every provision and retired code has its anchor on its act's page in both languages, no anchor repeats, the sitemap lists every act page, and `robots.txt` and the robots meta tags match the switch.
+8. A build check (`engine/scripts/static_pages.py check`, run by `build.py` and standalone with `--check`): every provision and retired code has its anchor on its act's page in both languages, no anchor repeats, the sitemap lists every act page, and `robots.txt` and the robots meta tags match the switch.
 
 ## What remains (recommendations)
 
@@ -58,7 +58,7 @@ In order of value for the effort:
 
 1. **At launch (with `"indexing": "index"`):** add a URL-prefix property for `https://ivan-gokin.github.io/grc-foundation-ua/` in Google Search Console (and Bing Webmaster Tools), submit `sitemap.xml` there, and run the Rich Results Test on the home page (Dataset) and one act page. Without a root `robots.txt` this is the only way search engines learn about the sitemap. Alternatively create the user site repository `Ivan-Gokin/ivan-gokin.github.io` with a root `robots.txt` that names `https://ivan-gokin.github.io/grc-foundation-ua/sitemap.xml`, or move the site to a custom domain, which also puts `robots.txt` and `llms.txt` at a real host root.
 2. **Make the ELI IRIs answer 200.** Generate a small static page at each `eli/<path>/index.html` (and `/ukr`, `/eng`) with `<link rel="canonical">` to `laws/<source_id>/` and a meta refresh, instead of relying on `404.html` + JavaScript. Then the identifiers published in `eli.jsonld` resolve for crawlers and linked-data clients. This changes where ELI links land (static page instead of the SPA register), so it is left to the owner.
-3. ~~**Point the Atom feed entries at the static act pages** (`laws/<id>/`) instead of `#/sources?act=…`~~ Done for the laws feeds (`scripts/updates.py`) and the new per-act feeds (`feeds/acts/<lang>/<id>.xml`, `scripts/act_feeds.py`, #99). The scenario feeds link scenarios, which have no static pages yet.
+3. ~~**Point the Atom feed entries at the static act pages** (`laws/<id>/`) instead of `#/sources?act=…`~~ Done for the laws feeds (`engine/scripts/updates.py`) and the new per-act feeds (`feeds/acts/<lang>/<id>.xml`, `engine/scripts/act_feeds.py`, #99). The scenario feeds link scenarios, which have no static pages yet.
 4. **Load `data/site/mapping_texts.csv` only on routes that need it.** It is 9.2 MB (1.5 MB gzipped) and downloads in the background on every visit, including the home page; a mobile visitor pays for it. Splitting it per act, or fetching it on the mapping/controls/export routes only, would cut the home page to about a third.
 5. **An `og:image`** (a 1200×630 PNG with the site name; SVG is not accepted by social networks), then `twitter:card=summary_large_image`.
 6. **Static pages for controls** (`controls/iso27001-2022/A.5.1/`: which provisions require each control), the second most-searched entry point after acts; same generator, same switch.

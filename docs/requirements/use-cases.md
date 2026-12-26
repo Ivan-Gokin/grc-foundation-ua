@@ -1,4 +1,4 @@
-<!-- Built from use-cases.csv by scripts/use_cases.py. Do not edit by hand. -->
+<!-- Built from use-cases.csv by engine/scripts/use_cases.py. Do not edit by hand. -->
 
 # Use cases
 

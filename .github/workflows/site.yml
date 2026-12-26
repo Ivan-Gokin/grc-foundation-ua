@@ -8,7 +8,7 @@ on:
   pull_request:
   workflow_dispatch:
   # every night after midnight in Kyiv (22:15 UTC is 00:15 in winter, 01:15 in summer): the feeds get the digest of the
-  # day just ended even when nothing was pushed (scripts/digest.py)
+  # day just ended even when nothing was pushed (engine/scripts/digest.py)
   schedule:
     - cron: "15 22 * * *"
 
@@ -25,20 +25,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write  # to commit the readable copies of the workbooks (mappings/*.csv), the step near the end
+      contents: write  # to commit the readable copies of the workbooks (ua/mappings/*.csv), the step near the end
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0  # the laws feeds date new, changed and repealed acts from the history of data/sources.csv
+          fetch-depth: 0  # the laws feeds date new, changed and repealed acts from the history of ua/data/sources.csv
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
       - run: pip install openpyxl==3.1.5 pyyaml==6.0.2 frictionless==5.21.0
-      # Attributed reviews: every row of a new file in reviews/ must name the pull request author's GitHub login
+      # Attributed reviews: every row of a new file in ua/reviews/ must name the pull request author's GitHub login
       # (attributed to the PR author, not cryptographically signed: SECURITY.md), and only the maintainer edits
       # files already there (to fill in «outcome»).
-      - name: Check attributed reviews (reviews/*.csv)
+      - name: Check attributed reviews (ua/reviews/*.csv)
         if: github.event_name == 'pull_request'
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
@@ -46,43 +46,43 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           git fetch --no-tags origin "$BASE"  # no --depth: it would make the clone shallow and drop the history the laws feeds need
-          edited=$(git diff --name-only --diff-filter=MDR "$BASE" HEAD -- 'reviews/*.csv')
+          edited=$(git diff --name-only --diff-filter=MDR "$BASE" HEAD -- 'ua/reviews/*.csv')
           if [ -n "$edited" ] && [ "$AUTHOR" != "$OWNER" ]; then
             echo "::error::only the maintainer changes existing review files: $edited"; exit 1
           fi
-          added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'reviews/*.csv')
-          if [ -n "$added" ]; then python3 scripts/reviews.py check --author "$AUTHOR" $added; fi
-          python3 scripts/reviews.py check
-      # Proposed risk scenarios: a new file in scenarios/proposals/ must name the pull request author.
-      - name: Check proposed risk scenarios (scenarios/proposals/*.json)
+          added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'ua/reviews/*.csv')
+          if [ -n "$added" ]; then python3 engine/scripts/reviews.py check --author "$AUTHOR" $added; fi
+          python3 engine/scripts/reviews.py check
+      # Proposed risk scenarios: a new file in ua/scenarios/proposals/ must name the pull request author.
+      - name: Check proposed risk scenarios (ua/scenarios/proposals/*.json)
         if: github.event_name == 'pull_request'
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'scenarios/proposals/*.json')
-          if [ -n "$added" ]; then python3 scripts/scenarios.py proposals --author "$AUTHOR" $added; fi
+          added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'ua/scenarios/proposals/*.json')
+          if [ -n "$added" ]; then python3 engine/scripts/scenarios.py proposals --author "$AUTHOR" $added; fi
       - name: Install what the browser and OSCAL checks need
         run: |
           npm install --no-save --no-package-lock --prefix /tmp/checks playwright@1.63.0 ajv@8 ajv-formats@3
           /tmp/checks/node_modules/.bin/playwright install --with-deps chromium
       # the build and every check that does not depend on the pull request itself; the list is in the script, which is
       # also what to run before a merge
-      - name: Build the site into _site/ (also writes mappings/*.csv) and run the checks
+      - name: Build the site into _site/ (also writes ua/mappings/*.csv) and run the checks
         env:
           NODE_PATH: /tmp/checks/node_modules
-        run: scripts/check.sh --ci
-      # mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.
+        run: engine/scripts/check.sh --ci
+      # ua/mappings/<workbook>.csv are readable copies of the workbooks, so a pull request shows which rows changed.
       # CI commits them when they changed. A pull request from a fork cannot be updated: there a stale copy is only a
       # warning (a contributor who uploaded a workbook on GitHub has no terminal), and the push to main after the merge
       # commits the copies.
       - name: Commit the readable copies of the workbooks
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         run: |
-          if [ -n "$(git status --porcelain -- 'mappings/*.csv' mappings/ciso-assistant-versions.json)" ]; then
+          if [ -n "$(git status --porcelain -- 'ua/mappings/*.csv' ua/mappings/ciso-assistant-versions.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -- 'mappings/*.csv' mappings/ciso-assistant-versions.json
+            git add -- 'ua/mappings/*.csv' ua/mappings/ciso-assistant-versions.json
             git commit -m "Update the readable copies of the workbooks"
             git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
           fi
@@ -90,14 +90,14 @@ jobs:
         env:
           FROM_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
         run: |
-          stale=$(git status --porcelain -- 'mappings/*.csv' mappings/ciso-assistant-versions.json)
+          stale=$(git status --porcelain -- 'ua/mappings/*.csv' ua/mappings/ciso-assistant-versions.json)
           if [ -z "$stale" ]; then exit 0; fi
           if [ "$FROM_FORK" = "true" ]; then
-            echo "::warning::the readable copies (mappings/*.csv) are out of date; they are updated after the merge. Changed rows:"
-            git diff --stat -- 'mappings/*.csv'
+            echo "::warning::the readable copies (ua/mappings/*.csv) are out of date; they are updated after the merge. Changed rows:"
+            git diff --stat -- 'ua/mappings/*.csv'
             exit 0
           fi
-          echo "::error::run python3 scripts/build.py and commit mappings/*.csv and mappings/ciso-assistant-versions.json"; exit 1
+          echo "::error::run python3 engine/scripts/build.py and commit ua/mappings/*.csv and ua/mappings/ciso-assistant-versions.json"; exit 1
       # The built site is kept with every run (Actions -> the run -> Artifacts -> site), so it can be
       # downloaded and opened locally even while the repository is private and Pages is off.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

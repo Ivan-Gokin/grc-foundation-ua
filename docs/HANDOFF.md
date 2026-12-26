@@ -11,7 +11,7 @@ Applicability for an organisation profile.
 
 - Repo: https://github.com/Ivan-Gokin/grc-foundation-ua (owner's GitHub account; PRs are opened under it)
 - Site: https://ivan-gokin.github.io/grc-foundation-ua/ — a GitHub Pages SPA with hash routes
-- State: **pre-release**. `data/meta.json` has `"indexing": "noindex"` and the site shows the banner «Не поширюйте
+- State: **pre-release**. `ua/data/meta.json` has `"indexing": "noindex"` and the site shows the banner «Не поширюйте
   посилання». The owner flips `"indexing": "index"` at launch (planned **31 December 2026**, see §5).
 - Data version: `data-2026.12.10` (release not yet tagged, see §4).
 - Size: 348 sources, 2,514 provisions, 9,803 mappings. **All mappings are AI-drafted («ШІ (не вичитано)»); none has
@@ -20,12 +20,12 @@ Applicability for an organisation profile.
 
 ## 2. How the repo works
 
-- `mappings/*.xlsx` are canonical; `mappings/*.csv` are readable copies built from them (`scripts/build.py`).
-  Review edits go through `tools/review/apply_ops.py` (env `REVIEW_DATE`, `REVIEW_BY`).
+- `ua/mappings/*.xlsx` are canonical; `ua/mappings/*.csv` are readable copies built from them (`engine/scripts/build.py`).
+  Review edits go through `ua/tools/review/apply_ops.py` (env `REVIEW_DATE`, `REVIEW_BY`).
 - Published data: `_site/data/provisions.csv`, `mappings.csv`, `SHA256SUMS` (+ build provenance attestation in CI).
-- App: mostly `assets/js/app.js` (one ~5,500-line file), `assets/js/safe.js` (sanitiser), `assets/js/theme.js`,
-  `assets/js/i18n/{uk,en}.js`, `assets/css/site.css`; page text in `content/*.md`.
-- Owner items: `data/owner_questions.csv` (44 open), `data/decisions.csv` (21 `proposed`), plus
+- App: mostly `engine/assets/js/app.js` (one ~5,500-line file), `engine/assets/js/safe.js` (sanitiser), `engine/assets/js/theme.js`,
+  `engine/assets/js/i18n/{uk,en}.js`, `engine/assets/css/site.css`; page text in `ua/content/*.md`.
+- Owner items: `ua/data/owner_questions.csv` (44 open), `ua/data/decisions.csv` (21 `proposed`), plus
   `docs/review-2026-12-11/open-issues.md`.
 
 Checks before merging and the owner's rules are in `CLAUDE.md`. One convention is only here:
@@ -42,22 +42,22 @@ Checks before merging and the owner's rules are in `CLAUDE.md`. One convention i
   attestation, CSV formula-injection guard, CSP meta on all pages, Actions pinned to SHAs, SECURITY.md, Excel cells
   over 32,767 characters cut with a note.
 - **Coverage** (#115–#118): honest register chart («текст недоступний»), NBU 69/2025, Law 2121-III, Order 509,
-  4670-IX, 1089-IX a33-2-8, 15 public NATO documents (`mappings/nato.xlsx`), remaining EU acts, Order 60/2018, two
+  4670-IX, 1089-IX a33-2-8, 15 public NATO documents (`ua/mappings/nato.xlsx`), remaining EU acts, Order 60/2018, two
   1995 ТР.
 - **Hostile review of all new mappings, 5 rounds** (#119–#123): valid majors per round 124 → 60 → 45 → 18 → 15;
   stopped on the round cap; the 15 round-5 fixes were not re-reviewed. Record: `docs/review-2026-12-11/`
   (majors letter, all 772 rulings, ledger, change record, open issues).
 - **Contributors** (#124): reviewers see what they already checked («Ваші рецензії» panel on the review page, «ваших
-  N» in the act list, new batches skip judged links, a note on cards); fork PRs with stale `mappings/*.csv` get a
+  N» in the act list, new batches skip judged links, a note on cards); fork PRs with stale `ua/mappings/*.csv` get a
   warning, not an error (CI commits the copies after the merge); CONTRIBUTING and the PR template updated.
 - **Home page** (#125, #126): calmer type (normal-case menu and headings, plain cards, graph paper only inside the
   hero), and a hero drawing — a machine that takes in ≈200 acts and puts out one SoA
-  (`assets/img/hero-machine.{uk,en}.{light,dark}.svg`, switched by theme, hidden under 900 px).
+  (`engine/assets/img/hero-machine.{uk,en}.{light,dark}.svg`, switched by theme, hidden under 900 px).
 
 ## 4. Waiting on the owner (not code)
 
-- [ ] **Answer owner items**: 21 proposed decisions and 44 open questions (`data/decisions.csv`,
-  `data/owner_questions.csv`). Quick ones first: ACT-1, ACT-2, ACT-4–6, EU-1–3 (an act's role only); then ACT-3,
+- [ ] **Answer owner items**: 21 proposed decisions and 44 open questions (`ua/data/decisions.csv`,
+  `ua/data/owner_questions.csv`). Quick ones first: ACT-1, ACT-2, ACT-4–6, EU-1–3 (an act's role only); then ACT-3,
   ACT-7, EU-4, NATO-1/2, STD-1/2; leave D1799-PD4, D-836-CH2, D-836-P20, ROLE-1–3 for a calm session. Once marked,
   a session sets them `decided` with the date.
 - [ ] **Branch protection** on `main` (Settings → Rules → Rulesets): require a PR (0 approvals), require the `build`
@@ -119,7 +119,7 @@ default `GITHUB_TOKEN` does not trigger CI, so a scheduled workflow needs a GitH
 ## 7. Smaller open items
 
 - **Parameter register gap (to investigate):** changing «72 годин» to «48 годин» in a Law 1591-IX parameter
-  (`mappings/nbu.xlsx`, sheet `iso27001-2022`, row 794) and rebuilding left `data/parameters.csv` unchanged and its
+  (`ua/mappings/nbu.xlsx`, sheet `iso27001-2022`, row 794) and rebuilding left `ua/data/parameters.csv` unchanged and its
   checks green. Either that wording isn't extracted, or such edits slip past the register.
 - **Hostile review carry-overs:** the 15 round-5 fixes were re-checked in a light round 6 with no major comments
   (`docs/review-2026-12-11/round6.md`), but six of them (AC/35-D/2002-REV5, C-M(2002)49-REV1) only for consistency,

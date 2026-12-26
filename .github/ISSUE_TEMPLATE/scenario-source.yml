@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Достатньо посилання й одного речення. Сценарій за правилами бібліотеки (scenarios/README.md) складе супровідник, а виконавця, жертв, вектор атаки й мету звірить із джерелом.
-        A link and one sentence are enough. The maintainer builds the scenario under the library's rules (scenarios/README.md) and checks the actor, the victims, the attack vector and the goal against the source.
+        Достатньо посилання й одного речення. Сценарій за правилами бібліотеки (ua/scenarios/README.md) складе супровідник, а виконавця, жертв, вектор атаки й мету звірить із джерелом.
+        A link and one sentence are enough. The maintainer builds the scenario under the library's rules (ua/scenarios/README.md) and checks the actor, the victims, the attack vector and the goal against the source.
   - type: input
     id: url
     attributes:

@@ -9,13 +9,13 @@ read only the sections the issue cites.
 
 The owner pays per token. Read the issue first, then only what it needs.
 
-- Never read these whole; use `grep -n`, then read a line range: `assets/js/app.js` (~430 KB), `assets/js/i18n/*.js`,
-  `data/sources.csv`, `data/decisions.csv`, `data/translations_*.csv`, `data/owner_questions.csv`, anything in
-  `_site/`, `mappings/*.xlsx` (open with openpyxl and query, do not dump).
-- Leave `docs/review-*/`, `mappings/*.csv` and `data/**/*.csv` out of repo-wide searches unless you need them: their
+- Never read these whole; use `grep -n`, then read a line range: `engine/assets/js/app.js` (~430 KB), `engine/assets/js/i18n/*.js`,
+  `ua/data/sources.csv`, `ua/data/decisions.csv`, `ua/data/translations_*.csv`, `ua/data/owner_questions.csv`, anything in
+  `_site/`, `ua/mappings/*.xlsx` (open with openpyxl and query, do not dump).
+- Leave `docs/review-*/`, `ua/mappings/*.csv` and `ua/data/**/*.csv` out of repo-wide searches unless you need them: their
   lines are long, and one control id can return about 1 MB.
 - Views in `app.js` are `render<Name>()`; list them with `grep -n 'function render'`.
-- Run a single check quietly, e.g. `python3 scripts/validate.py 2>&1 | grep -v WARN | tail -20`.
+- Run a single check quietly, e.g. `python3 engine/scripts/validate.py 2>&1 | grep -v WARN | tail -20`.
 - Use subagents for wide searches or reviews so their reading stays out of the main context.
 - One issue per session; start a new session for the next issue rather than continuing a long one.
 
@@ -38,24 +38,24 @@ The owner pays per token. Read the issue first, then only what it needs.
   in your own words only), SSSCIP СТД texts, or any text that is not publicly and legally available from a reliable
   source. OpenKRITIS is for cross-checking only.
 - No API tokens in the browser; do not solve CAPTCHAs; ask before downloading files.
-- The site is a pre-release until the owner switches `"indexing"` in `data/meta.json`; do not do it yourself.
-- `mappings/*.xlsx` are canonical; `mappings/*.csv` are generated copies. Review edits go through
-  `tools/review/apply_ops.py`.
+- The site is a pre-release until the owner switches `"indexing"` in `ua/data/meta.json`; do not do it yourself.
+- `ua/mappings/*.xlsx` are canonical; `ua/mappings/*.csv` are generated copies. Review edits go through
+  `ua/tools/review/apply_ops.py`.
 - Several sessions may work here at once, so rebase on the latest `origin/main` before merging. Git cannot merge
-  `mappings/*.xlsx`: take main's copy and re-apply your ops file. Then rerun what writes the derived files instead of
-  resolving them by hand: `scripts/build.py` (`mappings/*.csv`), `tools/parameters/extract.py` and `compare.py`,
-  `tools/sp800-53/derive.py`, then `tools/sp800-53/crosscheck.py`. `data/datapackage.json` is written by hand, so merge it as text.
+  `ua/mappings/*.xlsx`: take main's copy and re-apply your ops file. Then rerun what writes the derived files instead of
+  resolving them by hand: `engine/scripts/build.py` (`ua/mappings/*.csv`), `ua/tools/parameters/extract.py` and `compare.py`,
+  `engine/tools/sp800-53/derive.py`, then `engine/tools/sp800-53/crosscheck.py`. `ua/data/datapackage.json` is written by hand, so merge it as text.
 - Data posts, pages and PRs say plainly that mappings are AI-drafted («ШІ (не вичитано)») until a person reviews them.
 
 ## Checks before merging
 
-Run `scripts/check.sh`. It builds the site and runs the same checks as CI (except who may edit `reviews/` and
-`scenarios/proposals/`), printing output only for a check that fails; it takes about two minutes. "NOT RUN" means a
+Run `engine/scripts/check.sh`. It builds the site and runs the same checks as CI (except who may edit `ua/reviews/` and
+`ua/scenarios/proposals/`), printing output only for a check that fails; it takes about two minutes. "NOT RUN" means a
 package is missing here: CI still runs that check, so say so in the PR.
 `validate.py` should give 0 errors; its warnings are known open items.
 
 While working, run only the check that covers your change; the commands are listed in the script. Use `--update` on
-`scripts/test_soa.js` (golden SoA) or `scripts/test_parity.js` (engine cases) only when the change is meant to change
+`engine/scripts/test_soa.js` (golden SoA) or `engine/scripts/test_parity.js` (engine cases) only when the change is meant to change
 those results, and only after the rebase.
 
 Python 3.12+ with `openpyxl` and `pyyaml`; Node.js 18+.

@@ -24,24 +24,24 @@ Every row carries its provenance and review status.
 
 ```
 index.html, 404.html       the site (single page; 404.html resolves /eli/... addresses)
-assets/                    styles, scripts, fonts and vendored libraries
-assets/js/config.js        repository URL and other settings  <- edit before publishing
-content/                   page texts in Markdown, uk and en: home, method, about, guide/ chapters, articles/
-mappings/*.xlsx            provisions and their mappings to the frameworks: edited by hand
-mappings/*.csv             readable copies of the workbooks, written by build.py (and by CI): do not edit
-mappings/ciso-assistant-versions.json  versions of the CISO Assistant libraries, written by build.py (and by CI): do not edit
-data/*.csv                 everything else: sources, chains, entity types, framework controls
-data/sp800-53/             system-level data (phase 2)
-corpus/                    texts of the register's acts and the source ledger corpus/index.csv (corpus/README.md)
-data/datapackage.json      column descriptions of the published files (Frictionless Data Package)
-data/meta.json             data version and date shown on the site
-scripts/validate.py        data checks
-scripts/build.py           builds the site into _site/ (adds the generated files, see below)
-scripts/mapdata.py         reads and writes the mapping workbooks
-scripts/corpus.py          adds texts to corpus/, checks the ledger, writes the source ledger workbook
+engine/assets/                    styles, scripts, fonts and vendored libraries
+ua/site/config.js        repository URL and other settings  <- edit before publishing
+ua/content/                   page texts in Markdown, uk and en: home, method, about, guide/ chapters, articles/
+ua/mappings/*.xlsx            provisions and their mappings to the frameworks: edited by hand
+ua/mappings/*.csv             readable copies of the workbooks, written by build.py (and by CI): do not edit
+ua/mappings/ciso-assistant-versions.json  versions of the CISO Assistant libraries, written by build.py (and by CI): do not edit
+ua/data/*.csv                 everything else: sources, chains, entity types, framework controls
+ua/data/sp800-53/             system-level data (phase 2)
+ua/corpus/                    texts of the register's acts and the source ledger ua/corpus/index.csv (ua/corpus/README.md)
+ua/data/datapackage.json      column descriptions of the published files (Frictionless Data Package)
+ua/data/meta.json             data version and date shown on the site
+engine/scripts/validate.py        data checks
+engine/scripts/build.py           builds the site into _site/ (adds the generated files, see below)
+engine/scripts/mapdata.py         reads and writes the mapping workbooks
+engine/scripts/corpus.py          adds texts to ua/corpus/, checks the ledger, writes the source ledger workbook
 docs/                      this blueprint, the reuse guide (REUSE.md), review records (review-YYYY-MM/)
-tools/review/              AI review tooling: segment views, prompt templates, edit operations, ledger
-data/retired_provisions.csv  provision codes deleted during review: never reused (validate.py enforces it)
+ua/tools/review/              AI review tooling: segment views, prompt templates, edit operations, ledger
+ua/data/retired_provisions.csv  provision codes deleted during review: never reused (validate.py enforces it)
 .github/                   the publish workflow, issue and pull request templates
 ```
 
@@ -49,10 +49,10 @@ Nothing generated is kept in git, so every fact lives in one place. On every pus
 
 | Published file | Built from | For |
 |---|---|---|
-| `data/provisions.csv`, `data/mappings.csv` | `mappings/*.xlsx` | the site and software |
+| `data/provisions.csv`, `data/mappings.csv` | `ua/mappings/*.xlsx` | the site and software |
 | `data/eli.jsonld` | `sources.csv`, `source_relations.csv` | ELI metadata (3.4) |
 | `data/grc-foundation-ua.xlsx` | all of the above, joined | people: register, chains and mappings with names and texts |
-| `mappings/<workbook>.csv` (kept in the repository) | the workbook of the same name | reviewers: a row per provision, then a row per link, with act and control names, so a pull request shows which rows changed. `validate.py` warns when a copy is out of date; CI commits fresh copies on branches of this repository |
+| `ua/mappings/<workbook>.csv` (kept in the repository) | the workbook of the same name | reviewers: a row per provision, then a row per link, with act and control names, so a pull request shows which rows changed. `validate.py` warns when a copy is out of date; CI commits fresh copies on branches of this repository |
 
 How to check and build the site locally: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
@@ -78,12 +78,12 @@ sectors ──< applicability >── sources ──< provisions ──< mapping
 | `review_sample.csv` | a place in the random sample of mappings that people check to measure the share of errors (drawn once, frozen) | `n`, `provision_id`, `framework`, `control` |
 | `decisions.csv` | one interpretation a row rests on, written once: the author's assumption, a regulator's position or established practice | `id` (AUTH-30, REG-01), `kind`, `status` (`decided` / `proposed`), `date`, `statement_uk`, `statement_en` |
 | `source_relations.csv` | a link in a regulatory chain | `source_id`, `relation`, `related_id`, `basis_uk`, `source_url`, `confidence` |
-| `provisions.csv` (from «Вимоги» in `mappings/*.xlsx`) | one requirement inside a source (article, paragraph) | `id`, `source_id`, `ref_uk`, `provision_type`, `applies_to` |
-| `mappings.csv` (from the framework sheets in `mappings/*.xlsx`) | provision-to-control relationship | `provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk` |
+| `provisions.csv` (from «Вимоги» in `ua/mappings/*.xlsx`) | one requirement inside a source (article, paragraph) | `id`, `source_id`, `ref_uk`, `provision_type`, `applies_to` |
+| `mappings.csv` (from the framework sheets in `ua/mappings/*.xlsx`) | provision-to-control relationship | `provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk` |
 | `controls_*.csv` | a control or requirement of a framework | `id`, `level`, `parent` |
 | `frameworks.csv` | a supported framework | `id`, `tier`, `controls_file` |
 
-Column-level descriptions are in `data/datapackage.json`. `provisions.csv` and `mappings.csv` are not kept in the repository: the build makes them from the workbooks (4.4).
+Column-level descriptions are in `ua/data/datapackage.json`. `provisions.csv` and `mappings.csv` are not kept in the repository: the build makes them from the workbooks (4.4).
 
 ### 3.1 Identifiers
 
@@ -144,7 +144,7 @@ Provision IDs are `<source_id>:<local reference>`, for example `ua-cmu-373-2006:
 - **`text_access`**: `public` or `restricted` (marked "ДСК" or NATO INV, or no lawful public copy exists, as for national standards whose texts are sold, decision ACT-3). Restricted documents are listed so readers know they exist, but they cannot be mapped publicly.
 - **`mapping_scope_*`**: what the act's mapping covers and what it deliberately leaves out, once for the whole act. A decision the note rests on is named by its id (`ACT-1`); `validate.py` counts such a decision as cited.
 - **`mapped_via`**: for an act with requirements and no provisions of its own whose requirements are mapped in the rows of other acts, the ids of those acts separated by `;` (`ua-law-80-94-vr`); say which rows in `mapping_scope`. `validate.py` checks that every act named has provisions linked to a control.
-- **A processed act** (decision ACT-7; the status page, the menu, the roadmap, `scripts/quality.py`): an act with requirements is "mapped" when at least one of its provisions is linked to a control; "processed with no counterpart" when no provision is, but every provision typed obligation or recommendation has a mapping row («—» included) and the rest only delegate or define, or the act has `mapped_via`. An act with requirements and `text_access=restricted` that is not processed yet is shown apart ("text not available") and left out of the denominator of the work left.
+- **A processed act** (decision ACT-7; the status page, the menu, the roadmap, `engine/scripts/quality.py`): an act with requirements is "mapped" when at least one of its provisions is linked to a control; "processed with no counterpart" when no provision is, but every provision typed obligation or recommendation has a mapping row («—» included) and the rest only delegate or define, or the act has `mapped_via`. An act with requirements and `text_access=restricted` that is not processed yet is shown apart ("text not available") and left out of the denominator of the work left.
 - **Approximation** (`approximation.csv`, EU acts only, one row per act): how far Ukraine has implemented the act, as a study or official review assessed it: `status` is `implemented`, `partial`, `not_implemented`, `in_progress` or `not_subject` (the act is not for Ukraine to implement, e.g. it binds only EU institutions). An act without a row has no such assessment. `assessment_uk` / `assessment_en` name the assessment and its date, and may add later steps from this register; a delegated or implementing act not assessed on its own keeps `status` blank and points to its parent act there. The current source is Annex 1 of the IEP/IER study (Oleksiuk, 2025), legislation as of November 2024. The acts it lists, apart from `not_subject`, are Ukraine's EU-integration agenda in the digital field.
 
 ### 3.3 Entity types and applicability
@@ -178,7 +178,7 @@ Selection logic: choosing a type includes its parents and `general` when matchin
 
 ### 3.4 Regulatory chains: decoupling requirements
 
-For readers this is explained in the Methodology (`content/method.*.md`, with an example); here are the recording rules.
+For readers this is explained in the Methodology (`ua/content/method.*.md`, with an example); here are the recording rules.
 
 Requirements often sit several levels deep: a law delegates to the Cabinet of Ministers, which delegates to SSSCIP. Chains are recorded in the vocabulary of the ELI ontology, so they can be exchanged with EUR-Lex and national gazettes that publish ELI metadata. To avoid counting the same requirement twice:
 
@@ -204,7 +204,7 @@ Requirements often sit several levels deep: a law delegates to the Cabinet of Mi
    - `definitional`: scope, terms. Do not map it, but it can go into the description.
 3. When an act is replaced, add a `repeals` relation from the new act, set the old one to `repealed`, and map the new act.
 
-**Machine-readable chains.** On publication, `scripts/build.py` turns `sources.csv` and `source_relations.csv` into `data/eli.jsonld`: every act as an `eli:LegalResource` (bills and proposals as `eli:Work`) with its ELI, type, date, force, issuer, official-language title and the chain links as ELI properties (pillar II). The file is not kept in the repository.
+**Machine-readable chains.** On publication, `engine/scripts/build.py` turns `sources.csv` and `source_relations.csv` into `data/eli.jsonld`: every act as an `eli:LegalResource` (bills and proposals as `eli:Work`) with its ELI, type, date, force, issuer, official-language title and the chain links as ELI properties (pillar II). The file is not kept in the repository.
 
 **Key chains.** `chains.csv` (a chain's title and short description) and `chain_steps.csv` (the steps in order: act, provision, what it does in the chain) narrate a path through the register; the site shows them folded at the top of the Acts page, above the list; with a profile, those that concern the reader come first. The links between the acts are still recorded in `source_relations.csv`: a key chain explains them, it does not replace them.
 
@@ -227,17 +227,17 @@ Other columns:
 - **`rationale`**: `semantic` (meaning; the default, empty in the workbooks), `syntactic` (wording), `functional` (outcome).
 - **`coverage`** (derived, not in the workbooks): does implementing the control fully satisfy the provision? It follows the relationship as in the table above. This is what the reader acts on: `partial` means the ISMS alone is not enough.
 - **`parameter_uk`**: a value the law sets for something the organisation would otherwise define, such as a retention period, a review frequency or a reporting deadline. On export these become the "legal minimum" next to the blank "organisation value" column. When several provisions set different values for one control, the site lists all of them, and the strictest one wins.
-- **`policies`** («Куди внести»): ids from `data/policies.csv`, the documents where the requirement belongs. The list is a base to start from, not templates: the 36 policy and standard names of the CIS/MS-ISAC NIST CSF Policy Template Guide (2024), plus the documents Ukrainian law asks for that the guide lacks (`origin=ua`: the NBU interaction procedure, the instruction on official information, the state secrets procedure and others). Each row picks the documents by what the row says; the guide's own correlation of CSF subcategories with documents is kept in `data/csf_policies.csv` and shown on CSF controls for reference. Specifics (a report column the regulator expects, a recommendation) go in the note. The organisation's own reference goes in the export's blank column. Parameters and notes are kept in Ukrainian only; the English site shows them marked as Ukrainian.
-- **`review_status`**: `ai_draft` (generated by AI, not yet read by a person), `draft` (proposed by a person, not reviewed), `imported` (from an earlier dataset), `reviewed` (checked by a second person, `reviewed_by` filled). AI-generated rows also start `mapped_by` with "AI". Outside reviews do not edit this column: they are files in `reviews/` attributed to the pull request author (one per pull request, format in `reviews/README.md`), and the site computes a link's status from them: one confirmation makes it checked once, two make it reviewed, an open «wrong» or «unsure» puts it under discussion. `reviewed` in the workbook still wins. `scripts/reviews.py inbox` groups the open verdicts for the maintainer, who records the outcome of each verdict in its file: on the site's `#/inbox` page, downloaded as `outcomes.csv` and written by `scripts/reviews.py apply`.
-- **`decisions`** («Рішення», on provisions, mappings and applicability rows): ids from `data/decisions.csv`, separated by `;`, when a row rests on an interpretation rather than the act text. Each interpretation is written once in the register, with its kind (`assumption`: the author's working assumption; `regulator`: a published regulator position, source cited; `practice`: established practice), its date and, for an assumption, its status: `decided` by the author, or `proposed` by a reviewer and awaiting the author. The id of an owner's decision is the one used in the review record (AUTH-30), so the reasoning can be traced. **`grounds`** in `provisions.csv` and `mappings.csv` is derived: the weakest kind among the row's decisions (assumption, then practice, then regulator), else `text`. A mapping with `text` inherits its provision's grounds. When the regulator publishes a position, add it as a `regulator` decision and replace the reference; the rows follow.
+- **`policies`** («Куди внести»): ids from `engine/catalogs/policies.csv`, the documents where the requirement belongs. The list is a base to start from, not templates: the 36 policy and standard names of the CIS/MS-ISAC NIST CSF Policy Template Guide (2024), plus the documents Ukrainian law asks for that the guide lacks (`origin=ua`: the NBU interaction procedure, the instruction on official information, the state secrets procedure and others). Each row picks the documents by what the row says; the guide's own correlation of CSF subcategories with documents is kept in `engine/catalogs/csf_policies.csv` and shown on CSF controls for reference. Specifics (a report column the regulator expects, a recommendation) go in the note. The organisation's own reference goes in the export's blank column. Parameters and notes are kept in Ukrainian only; the English site shows them marked as Ukrainian.
+- **`review_status`**: `ai_draft` (generated by AI, not yet read by a person), `draft` (proposed by a person, not reviewed), `imported` (from an earlier dataset), `reviewed` (checked by a second person, `reviewed_by` filled). AI-generated rows also start `mapped_by` with "AI". Outside reviews do not edit this column: they are files in `ua/reviews/` attributed to the pull request author (one per pull request, format in `ua/reviews/README.md`), and the site computes a link's status from them: one confirmation makes it checked once, two make it reviewed, an open «wrong» or «unsure» puts it under discussion. `reviewed` in the workbook still wins. `engine/scripts/reviews.py inbox` groups the open verdicts for the maintainer, who records the outcome of each verdict in its file: on the site's `#/inbox` page, downloaded as `outcomes.csv` and written by `engine/scripts/reviews.py apply`.
+- **`decisions`** («Рішення», on provisions, mappings and applicability rows): ids from `ua/data/decisions.csv`, separated by `;`, when a row rests on an interpretation rather than the act text. Each interpretation is written once in the register, with its kind (`assumption`: the author's working assumption; `regulator`: a published regulator position, source cited; `practice`: established practice), its date and, for an assumption, its status: `decided` by the author, or `proposed` by a reviewer and awaiting the author. The id of an owner's decision is the one used in the review record (AUTH-30), so the reasoning can be traced. **`grounds`** in `provisions.csv` and `mappings.csv` is derived: the weakest kind among the row's decisions (assumption, then practice, then regulator), else `text`. A mapping with `text` inherits its provision's grounds. When the regulator publishes a position, add it as a `regulator` decision and replace the reference; the rows follow.
 
 **AI-generated mappings.** They are welcome as a first pass, but they never go straight to `reviewed`. A person reads each row against the text of the act (paragraph number, edition, relationship, coverage), corrects it, fills in `reviewed_by` and only then sets `reviewed`. The site shows `ai_draft` rows with an "AI, not reviewed" badge and a warning above the table, and marks them in every export.
 
-Map each provision to both frameworks directly. Do not derive ISO mappings from CSF ones or the other way round: the imprecision compounds. The NIST crosswalks serve only as a cross-check: `tools/sp800-53/crosscheck.py` lists the rows they do not support, for a person to look at first (`docs/crosscheck.md`).
+Map each provision to both frameworks directly. Do not derive ISO mappings from CSF ones or the other way round: the imprecision compounds. The NIST crosswalks serve only as a cross-check: `engine/tools/sp800-53/crosscheck.py` lists the rows they do not support, for a person to look at first (`docs/crosscheck.md`).
 
 ### 3.6 Export columns
 
-The site exports what the reader sees and adds blank columns for the organisation's work. What to fill in is explained to readers in the last step of "Build your Statement of Applicability" (`content/craft/soa.*.md`); the columns are set by `exportCraft` in `assets/js/app.js`. For ISO 27001 it is a draft Statement of Applicability, for CSF 2.0 a draft target profile. The SoA is built in one place only, the wizard: the Controls page links to its last step with the reader's profile and framework.
+The site exports what the reader sees and adds blank columns for the organisation's work. What to fill in is explained to readers in the last step of "Build your Statement of Applicability" (`ua/content/craft/soa.*.md`); the columns are set by `exportCraft` in `engine/assets/js/app.js`. For ISO 27001 it is a draft Statement of Applicability, for CSF 2.0 a draft target profile. The SoA is built in one place only, the wizard: the Controls page links to its last step with the reader's profile and framework.
 
 ## 4. Maintaining the list of laws
 
@@ -256,7 +256,7 @@ The site exports what the reader sees and adds blank columns for the organisatio
 3. Add one row per entity type to `applicability.csv`, with `basis` (why it applies) and `verified=yes` if you checked the scope article. Acts with no direct duties get no rows and `role=context`.
 4. Add its links to `source_relations.csv` with the ELI property that fits (3.4): at least `based_on` for the act it was adopted under. If it repeals an act, set the old act's `status` to `repealed`.
 5. If it contains requirements (`role=requirements`), add its provisions (4.4).
-6. Run `python3 scripts/validate.py` and open a pull request. CI runs the same check, and publishes the site once the change is merged.
+6. Run `python3 engine/scripts/validate.py` and open a pull request. CI runs the same check, and publishes the site once the change is merged.
 
 ### 4.2 Bills and EU acts
 
@@ -276,7 +276,7 @@ The site exports what the reader sees and adds blank columns for the organisatio
 
 ### 4.4 Adding provisions and mappings
 
-Provisions and mappings live in `mappings/*.xlsx`, one workbook per group of acts (`nbu.xlsx`, `law-80-94-vr.xlsx`...). Each workbook has:
+Provisions and mappings live in `ua/mappings/*.xlsx`, one workbook per group of acts (`nbu.xlsx`, `law-80-94-vr.xlsx`...). Each workbook has:
 
 - **«Вимоги»**: one row per requirement of an act: `Акт` (source id), `Код` (short permanent code, e.g. `p40`; leave empty and it is made from the paragraph), `Пункт`, `Вимога`, `Тип`, `Стосується лише`, `Застереження`, and optional English columns.
 - **one sheet per framework**, named by its id (`iso27001-2022`, `csf-2.0`): one row per link: `Акт` + `Пункт` exactly as in «Вимоги» (copy them), `Захід`, `Відношення`, `Обґрунтування`, and optionally `Сила`, `Покриття`, `Параметр за законом`, `Куди внести`, `Примітка`, `Статус`, `Хто зіставив`, `Хто перевірив`, `Дата`. `Захід` «—» means the requirement has no counterpart in the framework.
@@ -294,7 +294,7 @@ Column headers have notes, and the columns with fixed values have drop-down list
 
 - **Monthly:** check the SSSCIP news feed and zakon.rada.gov.ua for new or changed cybersecurity acts. A GitHub issue template "New or changed act" exists for this.
 - **Quarterly:** sort `sources.csv` by `last_verified` and recheck the oldest in-force rows. `validate.py --stats` prints counts of unverified rows.
-- **Release:** update `data/meta.json` (version, date), add a `CHANGELOG.md` entry, and tag the commit (`data-2026.11`). People can cite a specific version.
+- **Release:** update `ua/data/meta.json` (version, date), add a `CHANGELOG.md` entry, and tag the commit (`data-2026.11`). People can cite a specific version.
 
 ### 4.6 Translations
 
@@ -306,16 +306,16 @@ Ukrainian is the primary language of the data. English titles, descriptions and 
 - NIST publications are US government works in the public domain.
 - **ISO text is copyrighted.** Only control identifiers and the project's own short labels are published. Never paste ISO wording into the data.
 - NATO documents: list only what is publicly available. Restricted documents are listed by reference only.
-- The text corpus (`corpus/`) holds only texts that are public and may be republished: Ukrainian official documents yes; NATO documents and SSSCIP standards (СТД: the state owns them through ДНДІ ТКЗІ) ledger-only; standards (DSTU, ISO, VST) and restricted documents never. `scripts/corpus.py check` enforces it in CI; rules in `corpus/README.md`.
+- The text corpus (`ua/corpus/`) holds only texts that are public and may be republished: Ukrainian official documents yes; NATO documents and SSSCIP standards (СТД: the state owns them through ДНДІ ТКЗІ) ledger-only; standards (DSTU, ISO, VST) and restricted documents never. `engine/scripts/corpus.py check` enforces it in CI; rules in `ua/corpus/README.md`.
 
 ## 5. How the site works
 
-- `index.html` loads `config.js`, `i18n/uk.js`, `i18n/en.js` (interface strings, one file per language), `engine.js` and `app.js`, plus two libraries kept in `assets/vendor/`: PapaParse (CSV) and marked (Markdown). SheetJS (also vendored) loads only when someone exports to Excel.
+- `index.html` loads `config.js`, `i18n/uk.js`, `i18n/en.js` (interface strings, one file per language), `engine.js` and `app.js`, plus two libraries kept in `engine/assets/vendor/`: PapaParse (CSV) and marked (Markdown). SheetJS (also vendored) loads only when someone exports to Excel.
 - `404.html` resolves the project's ELI addresses (`/eli/...`) to the act in the register.
-- **Without JavaScript** (`scripts/static_pages.py`, run by `build.py`): `laws/` and `en/laws/` list every act; `laws/<source_id>/` is one page per act with its register entry and its provisions, each with its controls and an anchor `#<code>` (the provision id after the first `:`), so `laws/<source_id>/#<code>` is the provision's permanent address; retired codes keep an anchor with a pointer. Also `llms.txt` (the data explained for AI agents), `sitemap.xml` and `robots.txt`. The build fails if a provision has no anchor or an act page is missing from the sitemap. The SPA shows the permanent address with a copy button beside each provision.
-- **Indexing switch:** `"indexing"` in `data/meta.json`. `noindex` (pre-release): every page carries `<meta name="robots" content="noindex, nofollow">`, the banner is on, `robots.txt` disallows everything. `index` (launch): the robots meta tags go, the banner goes (`preview: false` in the published `config.js`), `robots.txt` allows crawling and names `sitemap.xml`. Findings and launch steps: `docs/findability-audit.md`.
-- `app.js` fetches the CSV files from `data/` (two of them built from the workbooks), builds the indexes and renders the views: **Home** (`content/home.*.md`), **Build your Statement of Applicability** (`#/craft?step=1-6`: three questions, then the profile, the issuing bodies, the framework, the acts and the SoA, each step with guidance from `content/craft/`; choices live only for the visit and go into a multi-sheet Excel download; `#/start` and the old chapter links open the matching step), **Guides** (chapters from `content/guide/`, listed in the `CHAPTERS` constant of `app.js`, with a header menu and a side panel), **Controls** (one view for both levels: the ISMS frameworks ISO/IEC 27001 and NIST CSF 2.0, and NIST SP 800-53 for an information system), **Legal sources** (tabs for Ukrainian law and the EU reference list, each as a list or as chains), **Methodology** (`content/method.*.md`), **Articles** (Markdown from `content/articles/`, shown in the guide's menu), **How to contribute** (`content/contribute.*.md`, with the review meter) and **About** (`content/about.*.md`; data downloads and plans are filled in by `app.js`). Old `#/system`, `#/data` and `#/guide` links still work. A link like `#/method#heading-id` scrolls to that heading.
-- Markdown conventions in `content/`: a paragraph that starts with **Мета.** / **Goal.**, **Результат.** / **Result.** or **Типові помилки** / **Common mistakes** (with the list after it) is shown as a callout; an italic-only line right under a heading is the "Covers:" line.
+- **Without JavaScript** (`engine/scripts/static_pages.py`, run by `build.py`): `laws/` and `en/laws/` list every act; `laws/<source_id>/` is one page per act with its register entry and its provisions, each with its controls and an anchor `#<code>` (the provision id after the first `:`), so `laws/<source_id>/#<code>` is the provision's permanent address; retired codes keep an anchor with a pointer. Also `llms.txt` (the data explained for AI agents), `sitemap.xml` and `robots.txt`. The build fails if a provision has no anchor or an act page is missing from the sitemap. The SPA shows the permanent address with a copy button beside each provision.
+- **Indexing switch:** `"indexing"` in `ua/data/meta.json`. `noindex` (pre-release): every page carries `<meta name="robots" content="noindex, nofollow">`, the banner is on, `robots.txt` disallows everything. `index` (launch): the robots meta tags go, the banner goes (`preview: false` in the published `config.js`), `robots.txt` allows crawling and names `sitemap.xml`. Findings and launch steps: `docs/findability-audit.md`.
+- `app.js` fetches the CSV files from `ua/data/` (two of them built from the workbooks), builds the indexes and renders the views: **Home** (`ua/content/home.*.md`), **Build your Statement of Applicability** (`#/craft?step=1-6`: three questions, then the profile, the issuing bodies, the framework, the acts and the SoA, each step with guidance from `ua/content/craft/`; choices live only for the visit and go into a multi-sheet Excel download; `#/start` and the old chapter links open the matching step), **Guides** (chapters from `ua/content/guide/`, listed in the `CHAPTERS` constant of `app.js`, with a header menu and a side panel), **Controls** (one view for both levels: the ISMS frameworks ISO/IEC 27001 and NIST CSF 2.0, and NIST SP 800-53 for an information system), **Legal sources** (tabs for Ukrainian law and the EU reference list, each as a list or as chains), **Methodology** (`ua/content/method.*.md`), **Articles** (Markdown from `ua/content/articles/`, shown in the guide's menu), **How to contribute** (`ua/content/contribute.*.md`, with the review meter) and **About** (`ua/content/about.*.md`; data downloads and plans are filled in by `app.js`). Old `#/system`, `#/data` and `#/guide` links still work. A link like `#/method#heading-id` scrolls to that heading.
+- Markdown conventions in `ua/content/`: a paragraph that starts with **Мета.** / **Goal.**, **Результат.** / **Result.** or **Типові помилки** / **Common mistakes** (with the list after it) is shown as a callout; an italic-only line right under a heading is the "Covers:" line.
 - The state (language, view, sectors, framework, toggles) is kept in the URL hash, so a filtered view can be shared as a link.
 - Nothing is sent anywhere. All filtering and export happen in the browser.
 
@@ -329,13 +329,13 @@ Selection logic for the controls table:
 
 ## 6. Phase 2: system level
 
-The organisation level (ISO 27001 or CSF 2.0) says what the organisation commits to. The system level (NIST SP 800-53) is where controls are selected and parameterised for each information system. In Controls, "Information system → NIST SP 800-53" shows, for each control, where the requirement comes from. The sources are described in `data/sp800-53/profiles.csv`:
+The organisation level (ISO 27001 or CSF 2.0) says what the organisation commits to. The system level (NIST SP 800-53) is where controls are selected and parameterised for each information system. In Controls, "Information system → NIST SP 800-53" shows, for each control, where the requirement comes from. The sources are described in `ua/data/sp800-53/profiles.csv`:
 
 | `kind` | Source | How the SP 800-53 controls are obtained |
 |---|---|---|
 | `baseline` | SSSCIP baseline security profiles (Orders No. 409/2025, 419/2025, 843/2025) and the three baseline profiles of ND TZI 3.6-006-24 (low, moderate, high; Annex A) | directly: column `<id>` and parameters `<id>_params_uk` in `baselines_ua.csv` |
 | `plan` | baseline cyber protection measures, the mandatory part of the cyber protection plan (Order No. 75/2026) | the CSF subcategories of that act's provisions, filtered by the object's category (`applies_to`), expanded through the NIST CSF 2.0 to SP 800-53 mapping (`map_csf-2.0_sp800-53r5.csv`) |
-| - | CSF and legislation | the CSF subcategories that all other acts require (mappings in `mappings/*.xlsx`), expanded through the same mapping |
+| - | CSF and legislation | the CSF subcategories that all other acts require (mappings in `ua/mappings/*.xlsx`), expanded through the same mapping |
 | `sector` | sector security profiles (Art. 10 of Law No. 80/94-VR) | like `baseline`; none approved yet |
 
 To add a sector profile once approved: add the act to `sources.csv`, a `kind=sector` row to `profiles.csv`, and two columns to `baselines_ua.csv` (`<id>` with `yes` for the profile's controls and `<id>_params_uk` with the parameters). The site picks it up without code changes.
@@ -344,7 +344,7 @@ The mapping over-selects, so treat the expansion as candidates to tailor, not a 
 
 ## 7. Quality gates
 
-`scripts/validate.py` fails CI on: unknown columns or values in the workbooks, a link whose `Акт` + `Пункт` is not in «Вимоги», a paragraph or code used twice, duplicate or malformed IDs, references to unknown sources/sectors/provisions/controls, invalid enumerations, bad dates or URLs, a BOM in a CSV, a mapping to a function or category instead of a subcategory/control, and a `reviewed` mapping without a reviewer. It fails on a decision id that is not in `decisions.csv`, and on a note that still carries a dated «Припущення автора (…)» sentence instead of an id. It warns about decisions no row cites and lists the `proposed` ones. It also fails on a malformed or duplicate `eli` and on an unknown ELI property in `relation`. It warns about unverified rows and draft mappings.
+`engine/scripts/validate.py` fails CI on: unknown columns or values in the workbooks, a link whose `Акт` + `Пункт` is not in «Вимоги», a paragraph or code used twice, duplicate or malformed IDs, references to unknown sources/sectors/provisions/controls, invalid enumerations, bad dates or URLs, a BOM in a CSV, a mapping to a function or category instead of a subcategory/control, and a `reviewed` mapping without a reviewer. It fails on a decision id that is not in `decisions.csv`, and on a note that still carries a dated «Припущення автора (…)» sentence instead of an id. It warns about decisions no row cites and lists the `proposed` ones. It also fails on a malformed or duplicate `eli` and on an unknown ELI property in `relation`. It warns about unverified rows and draft mappings.
 
 ## 8. Roadmap: the user's journey
 
@@ -363,8 +363,8 @@ The site serves one path, shown on the start page as a diagram ("How to build a 
 Planned, roughly in order:
 
 1. **URN guard** (before going public; held during alpha, owner's decision of 2026-11-19). The build fails if a requirement URN or an implementation group of the last release disappears without being listed as retired. CISO Assistant deletes a requirement missing from a new version together with its assessments, and drops a missing group from the audits that selected it. A repealed provision stays in the library, marked as repealed.
-2. **Policy links** (done 2026-11-19). A `url` column in `data/policies.csv`, taken from the hyperlinks in the CIS/MS-ISAC NIST CSF Policy Template Guide (2024); a "Documents" sheet in the SoA export with clickable links (34 of the 36 CIS documents; the guide gives none for "802.11 Wireless" and "Secure Coding"); the links in the CISO Assistant `typical_evidence`. Links only: the templates are not copied.
-3. **Release feed and Excel changes sheet.** An Atom feed of releases (data version, date, note, libraries changed), so users can subscribe; a "Changes since version X" sheet in the SoA export, keyed by the permanent provision IDs, so a user can merge a new download into the old one by hand. CISO Assistant does not check our site for new releases. Since 2026-12-02 `scripts/ciso_assistant_sync.py` does it on the user's side: it reads `data/ciso-assistant/index.json` (written by `build.py`), uploads the newer libraries and applies the update, holding any update that removes requirements (`docs/CISO_ASSISTANT_SYNC.md`).
+2. **Policy links** (done 2026-11-19). A `url` column in `engine/catalogs/policies.csv`, taken from the hyperlinks in the CIS/MS-ISAC NIST CSF Policy Template Guide (2024); a "Documents" sheet in the SoA export with clickable links (34 of the 36 CIS documents; the guide gives none for "802.11 Wireless" and "Secure Coding"); the links in the CISO Assistant `typical_evidence`. Links only: the templates are not copied.
+3. **Release feed and Excel changes sheet.** An Atom feed of releases (data version, date, note, libraries changed), so users can subscribe; a "Changes since version X" sheet in the SoA export, keyed by the permanent provision IDs, so a user can merge a new download into the old one by hand. CISO Assistant does not check our site for new releases. Since 2026-12-02 `engine/scripts/ciso_assistant_sync.py` does it on the user's side: it reads `data/ciso-assistant/index.json` (written by `build.py`), uploads the newer libraries and applies the update, holding any update that removes requirements (`docs/CISO_ASSISTANT_SYNC.md`).
 4. **A CISO Assistant preset per profile.** CISO Assistant presets (library object `preset`) scaffold objects and a guided journey: compliance assessments with implementation groups already selected, a risk assessment, applied controls, policies. The site would generate one at step 6 from the user's answers: an audit for each applicable act with that profile's groups, and an empty risk assessment. This carries the profile into the tool, which a framework library alone cannot.
-5. **Reference risk scenarios** from the techniques used against Ukrainian organisations. A threats library (MITRE ATT&CK techniques, each tied to the public reports that show its use in Ukraine) and a risk-scenario sheet for CISO Assistant's import of a risk assessment (it matches scenarios by `ref_id`, so a re-import updates them). No likelihood or impact values: the analyst decides whether a scenario applies, rates it and compares it with the risk appetite. Each scenario lists the mitigating controls, and marks those the profile already requires by law. This content goes stale in months, so it needs an owner and a review cycle before it ships. **Work in progress since 2026-12-01:** 13 AI-drafted scenarios from CERT-UA advisories in `data/risk-scenarios.yaml`, following the exchange-layer model (who exploits which weakness, in which system class, to gain what; control objectives with ISO/IEC 27001, NIST SP 800-53 and CIS crosswalks), with Atom feeds, a CISO Assistant library and risk assessment sheet, reviews and proposals attributed to the pull request author (`scenarios/README.md`). Marking the objectives a profile already requires by law, and an owner with a review cycle, are still open.
+5. **Reference risk scenarios** from the techniques used against Ukrainian organisations. A threats library (MITRE ATT&CK techniques, each tied to the public reports that show its use in Ukraine) and a risk-scenario sheet for CISO Assistant's import of a risk assessment (it matches scenarios by `ref_id`, so a re-import updates them). No likelihood or impact values: the analyst decides whether a scenario applies, rates it and compares it with the risk appetite. Each scenario lists the mitigating controls, and marks those the profile already requires by law. This content goes stale in months, so it needs an owner and a review cycle before it ships. **Work in progress since 2026-12-01:** 13 AI-drafted scenarios from CERT-UA advisories in `ua/data/risk-scenarios.yaml`, following the exchange-layer model (who exploits which weakness, in which system class, to gain what; control objectives with ISO/IEC 27001, NIST SP 800-53 and CIS crosswalks), with Atom feeds, a CISO Assistant library and risk assessment sheet, reviews and proposals attributed to the pull request author (`ua/scenarios/README.md`). Marking the objectives a profile already requires by law, and an owner with a review cycle, are still open.
 6. **Guides:** importing into CISO Assistant, and writing policies from the templates.

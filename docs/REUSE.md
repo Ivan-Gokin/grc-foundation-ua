@@ -15,10 +15,10 @@ It covers:
 
 | Output | Who uses it | Where it comes from |
 |---|---|---|
-| A register of legal and regulatory acts, with status, issuer, ELI identifier, who each act concerns, and the chains between acts (law → resolution → order) | compliance and legal teams | `data/sources.csv`, `applicability.csv`, `source_relations.csv` |
-| Provisions (article and paragraph level) mapped to ISO 27001 controls and CSF 2.0 subcategories, with relationship, coverage, legal parameter and grounds | CISOs, GRC analysts, auditors | `mappings/*.xlsx`, published as `data/provisions.csv` and `data/mappings.csv` |
+| A register of legal and regulatory acts, with status, issuer, ELI identifier, who each act concerns, and the chains between acts (law → resolution → order) | compliance and legal teams | `ua/data/sources.csv`, `applicability.csv`, `source_relations.csv` |
+| Provisions (article and paragraph level) mapped to ISO 27001 controls and CSF 2.0 subcategories, with relationship, coverage, legal parameter and grounds | CISOs, GRC analysts, auditors | `ua/mappings/*.xlsx`, published as `data/provisions.csv` and `data/mappings.csv` |
 | A profile-driven draft SoA and draft CSF target profile, downloadable as Excel, with blank columns for the organisation's decisions | the organisation building an ISMS | the site (all in the browser) |
-| A system level: the NIST SP 800-53 baselines and the controls the legislation drives | system owners and security architects | `data/sp800-53/` |
+| A system level: the NIST SP 800-53 baselines and the controls the legislation drives | system owners and security architects | `ua/data/sp800-53/` |
 | Machine-readable data: CSV, a Frictionless data package, ELI JSON-LD and a joined Excel workbook | integrators, researchers, GRC tools | the build step |
 | A review record: every ruling, the open issues, the owner's decisions and a lawyer sample | reviewers and auditors of the dataset | `docs/review-2026-11/` |
 
@@ -31,21 +31,21 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
                  │                                         │
                  ▼                                         ▼
    ┌───────────────────────┐     ┌────────────────────────────────────────────┐
-   │  text library (local)  │────▶│  data/*.csv        register, sectors, chains │
-   │  clean .txt prints      │     │  mappings/*.xlsx   provisions + mappings     │
+   │  text library (local)  │────▶│  ua/data/*.csv        register, sectors, chains │
+   │  clean .txt prints      │     │  ua/mappings/*.xlsx   provisions + mappings     │
    └───────────────────────┘     └───────────────┬────────────────────────────┘
                                                  │ git push / pull request
                                                  ▼
                          ┌──────────────────────────────────────────────┐
                          │ GitHub Actions                                 │
-                         │  scripts/validate.py  → fail on any error      │
-                         │  scripts/build.py     → _site/ + generated data │
+                         │  engine/scripts/validate.py  → fail on any error      │
+                         │  engine/scripts/build.py     → _site/ + generated data │
                          └───────────────┬──────────────────────────────┘
                                          │ main only
                                          ▼
                          ┌──────────────────────────────────────────────┐
                          │ GitHub Pages: static site, no backend          │
-                         │  index.html + assets/js/app.js reads data/*.csv │
+                         │  index.html + engine/assets/js/app.js reads ua/data/*.csv │
                          │  filtering and Excel export in the browser      │
                          └──────────────────────────────────────────────┘
 ```
@@ -54,36 +54,36 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
 
 - **No server, no database, no accounts.** The site is static HTML and JS. It fetches CSV, filters in the browser, and builds Excel with SheetJS client-side. Nothing the reader enters leaves the browser. Hosting costs nothing, and the whole site can be mirrored.
 - **Two editing surfaces.** Lawyers and compliance staff edit provisions and mappings in **Excel workbooks**, with drop-downs and header notes. Everything else is **CSV**, which GitHub renders as a table. Generated files are never committed, so every fact lives in exactly one place.
-- **Validation is the gate.** `scripts/validate.py` fails CI on unknown values, broken references, duplicate or reused IDs, malformed ELIs, a `reviewed` row without a reviewer, and a decision id missing from the decision register (BLUEPRINT §7). Nothing reaches the site without passing it.
-- **Permanent identifiers.** Provision and act IDs are never renamed or reused. Deleted provision codes go to `data/retired_provisions.csv`, which validation enforces. People link to rows, and GRC tools will import them.
+- **Validation is the gate.** `engine/scripts/validate.py` fails CI on unknown values, broken references, duplicate or reused IDs, malformed ELIs, a `reviewed` row without a reviewer, and a decision id missing from the decision register (BLUEPRINT §7). Nothing reaches the site without passing it.
+- **Permanent identifiers.** Provision and act IDs are never renamed or reused. Deleted provision codes go to `ua/data/retired_provisions.csv`, which validation enforces. People link to rows, and GRC tools will import them.
 
 **Stack:**
 
 | Part | Technology |
 |---|---|
-| Site | one `index.html`, vanilla JS (`assets/js/app.js`, about 2,200 lines; UI strings in `assets/js/i18n/<lang>.js`), CSS; vendored PapaParse (CSV), marked (Markdown), SheetJS (Excel, loaded on demand) |
-| Page texts | Markdown in `content/` (home, method, about, guide chapters, articles, the "Craft your baseline" steps), one file per language |
-| Data tooling | Python 3.12, `openpyxl` 3.1.5 only (`scripts/mapdata.py`, `validate.py`, `build.py`) |
+| Site | one `index.html`, vanilla JS (`engine/assets/js/app.js`, about 2,200 lines; UI strings in `engine/assets/js/i18n/<lang>.js`), CSS; vendored PapaParse (CSV), marked (Markdown), SheetJS (Excel, loaded on demand) |
+| Page texts | Markdown in `ua/content/` (home, method, about, guide chapters, articles, the "Craft your baseline" steps), one file per language |
+| Data tooling | Python 3.12, `openpyxl` 3.1.5 only (`engine/scripts/mapdata.py`, `validate.py`, `build.py`) |
 | CI/CD | GitHub Actions (`.github/workflows/site.yml`): validate and build on every pull request; publish to Pages on `main`; the built site is kept as a run artifact |
-| Review tooling | `tools/review/` (Python, JSON Lines): segment views, prompt generation, edit operations, ledger, deliverables, lawyer sample. See §8 |
+| Review tooling | `ua/tools/review/` (Python, JSON Lines): segment views, prompt generation, edit operations, ledger, deliverables, lawyer sample. See §8 |
 
 ## 3. Deployment
 
 1. **Fork or copy** the repository. Keep the history if you want to cite this project as the origin; that satisfies the CC BY 4.0 licence condition.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.** The workflow needs no secrets.
-3. **Edit `assets/js/config.js`:**
+3. **Edit `ua/site/config.js`:**
    - `repoUrl` and `branch`;
    - `defaultLang`;
    - `heroExample`: the provision, framework and control shown on the home page;
    - `preview` (the published copy follows the indexing switch, next item).
-4. **Keep preview mode on while the data is unreviewed.** `"indexing": "noindex"` in `data/meta.json` keeps `<meta name="robots" content="noindex, nofollow">` on every page, the banner on, and a `robots.txt` that disallows crawling. Set `"indexing": "index"` only after human review; the build then opens the site to search engines and names `sitemap.xml` in `robots.txt`. Set `site_url` in the same file: the static pages, the sitemap and `llms.txt` use it for canonical addresses (`docs/findability-audit.md`).
+4. **Keep preview mode on while the data is unreviewed.** `"indexing": "noindex"` in `ua/data/meta.json` keeps `<meta name="robots" content="noindex, nofollow">` on every page, the banner on, and a `robots.txt` that disallows crawling. Set `"indexing": "index"` only after human review; the build then opens the site to search engines and names `sitemap.xml` in `robots.txt`. Set `site_url` in the same file: the static pages, the sitemap and `llms.txt` use it for canonical addresses (`docs/findability-audit.md`).
 5. **Run it locally:**
    ```bash
    pip install openpyxl==3.1.5
-   python3 scripts/validate.py --stats
-   python3 scripts/build.py && python3 -m http.server 8000 -d _site
+   python3 engine/scripts/validate.py --stats
+   python3 engine/scripts/build.py && python3 -m http.server 8000 -d _site
    ```
-6. **Release.** Bump `data/meta.json` (version, date), add a `CHANGELOG.md` entry, and tag the commit (`data-YYYY.MM`) so users can cite a version.
+6. **Release.** Bump `ua/data/meta.json` (version, date), add a `CHANGELOG.md` entry, and tag the commit (`data-YYYY.MM`) so users can cite a version.
 
 A private repository works as well: the built site is attached to every Actions run (Artifacts → `site`) and opens locally.
 
@@ -91,19 +91,19 @@ A private repository works as well: the built site is attached to every Actions 
 
 | Standard or notation | Used for | Where |
 |---|---|---|
-| **ISO/IEC 27001:2022** | organisation-level framework; draft SoA. Clauses 4–10 shown as their own block, Annex A controls as SoA rows | `data/controls_iso27001-2022.csv` (IDs and the project's own short labels only, never ISO text) |
-| **NIST CSF 2.0** | organisation-level framework; draft target profile; mapped at subcategory level only | `data/controls_csf-2.0.csv` (an official national translation is used where one exists) |
-| **NIST SP 800-53 Rev. 5** + the official CSF 2.0 → SP 800-53 mapping | system level; national baseline profiles | `data/sp800-53/` |
-| **NIST IR 8477** (set-theory relationship mapping, the OLIR method) | every mapping row: `equal`, `subset_of`, `superset_of`, `intersects_with`, `no_relationship`; rationale `semantic`, `syntactic`, `functional`; strength 1–10. The provision is the focal element: "provision X is a *relationship* of control Y" | `mappings/*.xlsx`, BLUEPRINT §3.5 |
+| **ISO/IEC 27001:2022** | organisation-level framework; draft SoA. Clauses 4–10 shown as their own block, Annex A controls as SoA rows | `engine/catalogs/controls_iso27001-2022.csv` (IDs and the project's own short labels only, never ISO text) |
+| **NIST CSF 2.0** | organisation-level framework; draft target profile; mapped at subcategory level only | `engine/catalogs/controls_csf-2.0.csv` (an official national translation is used where one exists) |
+| **NIST SP 800-53 Rev. 5** + the official CSF 2.0 → SP 800-53 mapping | system level; national baseline profiles | `ua/data/sp800-53/` |
+| **NIST IR 8477** (set-theory relationship mapping, the OLIR method) | every mapping row: `equal`, `subset_of`, `superset_of`, `intersects_with`, `no_relationship`; rationale `semantic`, `syntactic`, `functional`; strength 1–10. The provision is the focal element: "provision X is a *relationship* of control Y" | `ua/mappings/*.xlsx`, BLUEPRINT §3.5 |
 | **Coverage** (project extension) | does implementing the control satisfy the provision: `full`, `partial` or `none`. Defaults follow the relationship | same |
 | **ELI** (European Legislation Identifier), pillars I and II; ELI ontology 1.5, ELI-DL for bills | an identifier for every act; chains as ELI properties (`based_on`, `amends`, `repeals`, `transposes`, `applies`...) | `sources.csv` (`eli`), `source_relations.csv`, published as `data/eli.jsonld` |
 | **JSON-LD** | machine-readable register and chains | `data/eli.jsonld` (built) |
-| **Frictionless Data Package** | column descriptions of every published file | `data/datapackage.json` |
-| **CSV** (RFC 4180, UTF-8, no BOM in git; a BOM added on download for Excel) | all non-mapping data | `data/` |
+| **Frictionless Data Package** | column descriptions of every published file | `ua/data/datapackage.json` |
+| **CSV** (RFC 4180, UTF-8, no BOM in git; a BOM added on download for Excel) | all non-mapping data | `ua/data/` |
 | **`applies_to` expressions** (project notation) | narrowing a provision to entity types. `;` = OR, `+` = AND, `!` = NOT. Example: `public-sector;public-sector+state-secrets` = public sector, or public sector with state secrets. An exception for the whole act (Order 75 is not for banks unless they hold state secrets) goes once in `applicability.csv` (`except`, `unless`), not as `!banks` on every provision | provisions; evaluated in `app.js`; checked in `validate.py` |
-| **Decision register** (project notation) | every interpretation a row rests on, written once in `data/decisions.csv` with an id, a kind (`assumption`, `regulator`, `practice`), a date and a status (`decided` / `proposed`); rows cite ids in `decisions`. `grounds` is derived from the kinds | provisions, mappings and applicability rows; checked in `validate.py` |
+| **Decision register** (project notation) | every interpretation a row rests on, written once in `ua/data/decisions.csv` with an id, a kind (`assumption`, `regulator`, `practice`), a date and a status (`decided` / `proposed`); rows cite ids in `decisions`. `grounds` is derived from the kinds | provisions, mappings and applicability rows; checked in `validate.py` |
 | **`review_status`** | `ai_draft`, `draft`, `imported` or `reviewed` (reviewed requires `reviewed_by`). The site badges AI rows and every export marks them | mappings |
-| **Edit operations** (project notation, JSON Lines) | machine-applicable changes to the workbooks, each with a ruling id and a reason | `tools/review/apply_ops.py` docstring |
+| **Edit operations** (project notation, JSON Lines) | machine-applicable changes to the workbooks, each with a ruling id and a reason | `ua/tools/review/apply_ops.py` docstring |
 | **OSCAL 1.2** (catalog, profile, Control Mapping model) | planned export; §9 | — |
 
 ## 5. Data conventions that make it work
@@ -116,7 +116,7 @@ Each of these rules came from a review defect that kept recurring. Keep them.
 4. **The parameter is the legal minimum, in the act's own words, with the paragraph cited.** Watch for three errors: dropping an alternative trigger or an addressee (narrowing), stating as general what the text limits (widening), and citing the wrong paragraph.
 5. **Delegating and definitional provisions are not mapped.** The child act carries the requirement, and the chain records the legal basis (BLUEPRINT §3.4).
 6. **Scope lives at two levels.** The act condition (`act_condition_uk` in `sources.csv`) states who the act binds and who it excludes. `applies_to` narrows individual provisions. The site shows both.
-7. **Interpretations are labelled, dated and written once.** Each lives in the decision register (`data/decisions.csv`) under an id, with its kind (author's assumption, regulator's position, practice) and whether the author has confirmed it; rows cite the id. A reader can tell what the act says from what someone concluded, and a lawyer can check every interpretation in one file.
+7. **Interpretations are labelled, dated and written once.** Each lives in the decision register (`ua/data/decisions.csv`) under an id, with its kind (author's assumption, regulator's position, practice) and whether the author has confirmed it; rows cite the id. A reader can tell what the act says from what someone concluded, and a lawyer can check every interpretation in one file.
 8. **Owner decisions are numbered** (AUTH-01, AUTH-02, …) and listed in one file. Rows cite them. Reviewers treat them as settled unless they bring a new primary text.
 9. **Primary sources only.** Use the official legal portal or the issuing body's own site. Mirror sites are never the basis of a check. If the text cannot be seen, write `[ПЕРЕВІРИТИ: …]` ("to check"), not a guess.
 10. **Copyright.** National official texts are usually free to quote. NIST works are public domain. ISO text is copyrighted, so publish identifiers and your own labels only. Check each source's notice; national standards often forbid reproduction.
@@ -129,17 +129,17 @@ Each of these rules came from a review defect that kept recurring. Keep them.
 
 | Item | File(s) | What to do |
 |---|---|---|
-| Acts register | `data/sources.csv`, `source_types.csv`, `source_relations.csv`, `chains.csv`, `chain_steps.csv` | Empty them and fill them for your jurisdiction. Keep the column set. |
+| Acts register | `ua/data/sources.csv`, `source_types.csv`, `source_relations.csv`, `chains.csv`, `chain_steps.csv` | Empty them and fill them for your jurisdiction. Keep the column set. |
 | ID prefixes and ELI paths | the same files | Change the `ua-` prefix to your ISO 3166 code (`pl-law-…`) and use the ELI jurisdiction segment (`eli/pl/sejm/law/…`). If your country publishes **official ELI**, use it; EU member states usually do. |
 | Who an act concerns | `sectors.csv`, `sector_groups.csv`, `applicability.csv` | Build your own entity taxonomy: critical-infrastructure categories, public sector, regulated sectors, kinds of protected information. Keep `general` and multi-parent types. Expect it to change during review, but add codes sparingly: each new code multiplies the `applies_to` combinations. |
-| Text corpus and source ledger | `corpus/` (`index.csv`, texts per document type); `GROUP`, `METADATA_ONLY_TYPES`, `NO_TEXT_TYPES` in `scripts/corpus.py` | Empty it and add your acts' texts with `scripts/corpus.py add`. Check first which documents are free of copyright in your country, and keep standards and restricted documents out. |
-| Mapping workbooks | `mappings/*.xlsx` | Start one workbook per group of acts. Copy an existing workbook, clear its rows, and keep the sheets and headers. |
-| Workbook headers and labels | `scripts/mapdata.py` (`PROV_SHEET`, `PROV_COLS`, `LINK_COLS`, value labels) | They are in Ukrainian. Translate the header texts and help notes; keep the field names. |
-| Languages | `*_uk` / `*_en` columns; `assets/js/i18n/<lang>.js` (one file per language); `content/*.uk.md`, `*.en.md`; `config.js` `defaultLang` | The code assumes two languages: a primary one in the `_uk` columns and English in the `_en` columns. **Easiest path:** keep the column names and treat `_uk` as "primary language". **Clean path:** rename the suffix in `mapdata.py`, `build.py`, `validate.py`, `app.js` and `datapackage.json` (about 60 places) and rename the i18n block and content files. |
+| Text corpus and source ledger | `ua/corpus/` (`index.csv`, texts per document type); `GROUP`, `METADATA_ONLY_TYPES`, `NO_TEXT_TYPES` in `engine/scripts/corpus.py` | Empty it and add your acts' texts with `engine/scripts/corpus.py add`. Check first which documents are free of copyright in your country, and keep standards and restricted documents out. |
+| Mapping workbooks | `ua/mappings/*.xlsx` | Start one workbook per group of acts. Copy an existing workbook, clear its rows, and keep the sheets and headers. |
+| Workbook headers and labels | `engine/scripts/mapdata.py` (`PROV_SHEET`, `PROV_COLS`, `LINK_COLS`, value labels) | They are in Ukrainian. Translate the header texts and help notes; keep the field names. |
+| Languages | `*_uk` / `*_en` columns; `engine/assets/js/i18n/<lang>.js` (one file per language); `ua/content/*.uk.md`, `*.en.md`; `config.js` `defaultLang` | The code assumes two languages: a primary one in the `_uk` columns and English in the `_en` columns. **Easiest path:** keep the column names and treat `_uk` as "primary language". **Clean path:** rename the suffix in `mapdata.py`, `build.py`, `validate.py`, `app.js` and `datapackage.json` (about 60 places) and rename the i18n block and content files. |
 | National framework translation | `controls_csf-2.0.csv` (`text_uk`), `frameworks.csv` notes | Use an official translation if your regulator published one, and credit it. |
-| System-level baselines | `data/sp800-53/profiles.csv`, `baselines_ua.csv` | Add your national baseline profiles if any exist. Otherwise keep only the CSF expansion. |
-| Page texts | `content/` | Rewrite the home, method, about and guide pages for your audience. The methodology chapter is mostly reusable. |
-| Review contract and personas | `tools/review/templates/contract.example.md`, `personas.example.json`, `project.example.json` | Name your regulators, your audience and your primary-source rule (§8). |
+| System-level baselines | `ua/data/sp800-53/profiles.csv`, `baselines_ua.csv` | Add your national baseline profiles if any exist. Otherwise keep only the CSF expansion. |
+| Page texts | `ua/content/` | Rewrite the home, method, about and guide pages for your audience. The methodology chapter is mostly reusable. |
+| Review contract and personas | `ua/tools/review/templates/contract.example.md`, `personas.example.json`, `project.example.json` | Name your regulators, your audience and your primary-source rule (§8). |
 
 **A sensible order of work:**
 
@@ -162,7 +162,7 @@ The Ukrainian dataset was built and reviewed in Claude, with the person acting a
 | **Resuming agents** (SendMessage) | Agents stopped by usage limits were resumed with "continue from where you stopped; re-read live values before writing ops". |
 | **Owner questions** (AskUserQuestion) | Legal-interpretation forks were put to the owner as 2–3 options with a recommendation; answers became numbered owner decisions (AUTH-xx). |
 | **File reading and PDF skills** (`file-reading`, `pdf-reading`) | Turned the owner's PDF prints of the acts into the plain-text library. |
-| **`xlsx` skill / openpyxl** | Workbook reading and writing, through `scripts/mapdata.py` only, so formats stay valid. |
+| **`xlsx` skill / openpyxl** | Workbook reading and writing, through `engine/scripts/mapdata.py` only, so formats stay valid. |
 | **Domain skills** (`iso27001`, `nist-csf`) | Useful for drafting mappings and checking control semantics. |
 | **Web search and fetch** | Finding editions and checking the regulators' own sites. The official Ukrainian legal portal blocks automated fetching, so the owner supplied prints; plan for that. |
 | **Language skill** (`ukrainize-text` or your language's equivalent) | Recommended for primary-language wording hygiene in parameters and notes. |
@@ -213,11 +213,11 @@ From round 10 on, a comment counts as MAJOR **only if it changes what the SoA or
 
 ### 8.2 The text library comes first
 
-Most real defects were found by reading the **current edition** of the act, and the delegated acts it makes binding, paragraph by paragraph. This repository keeps it as `corpus/` with the ledger `corpus/index.csv` (`corpus/README.md`). Build one: one row per act with the edition date, the path to a clean text, and notes such as "original 2021 text only, do not use for amended points". Every prompt points to it. A legal claim is ruled VALID only if someone checked it against that library or the issuer's own site.
+Most real defects were found by reading the **current edition** of the act, and the delegated acts it makes binding, paragraph by paragraph. This repository keeps it as `ua/corpus/` with the ledger `ua/corpus/index.csv` (`ua/corpus/README.md`). Build one: one row per act with the edition date, the path to a clean text, and notes such as "original 2021 text only, do not use for amended points". Every prompt points to it. A legal claim is ruled VALID only if someone checked it against that library or the issuer's own site.
 
 ### 8.3 Running it
 
-See [`tools/review/README.md`](../tools/review/README.md) for the commands. Per round:
+See [`ua/tools/review/README.md`](../tools/review/README.md) for the commands. Per round:
 1. `segments.py` writes one view per segment (an act, or half of a long act).
 2. `mkprompts.py --kind review` writes the reviewer prompts; run them as sub-agents.
 3. `mkprompts.py --kind chair` writes the chair prompts; run one chair per segment.
@@ -276,14 +276,14 @@ AI review is a filter, not a sign-off. Every AI-touched row stays `ai_draft` unt
 
 ### 9.2 Integration with GRC tools
 
-The data is already structured so that each integration is an **export script in `scripts/`**, run by `build.py`, with the output published next to the CSV. The SoA *decisions* (applicable or not, justification, status, evidence) belong to each organisation. Exports therefore carry the **requirements, their legal basis and the mappings**, which the GRC tool then uses to pre-fill an assessment.
+The data is already structured so that each integration is an **export script in `engine/scripts/`**, run by `build.py`, with the output published next to the CSV. The SoA *decisions* (applicable or not, justification, status, evidence) belong to each organisation. Exports therefore carry the **requirements, their legal basis and the mappings**, which the GRC tool then uses to pre-fill an assessment.
 
 | Target | What to export | Mapping of our fields | Status |
 |---|---|---|---|
 | **OSCAL catalog** (one per act or per workbook) | provisions as controls or parts with stable IDs; act metadata in `metadata`; ELI as a link | `id` → control `id`; `ref_uk` → label prop; `summary_*` → part `statement` | to build |
 | **OSCAL Control Mapping model** (OSCAL 1.2) | one `mapping-collection` per framework: source = the national catalog, target = the ISO 27001 or CSF 2.0 catalog | `relationship`: `equal` → `equal-to`, `subset_of` → `subset-of`, `superset_of` → `superset-of`, `intersects_with` → `intersects-with`, `no_relationship` → `no-relationship`; `rationale` → `matching-rationale` (`semantic`, `syntactic`, `functional`); `coverage` and `strength` → map coverage and confidence props; `review_status` and `grounds` → props | to build; the value sets line up almost one-to-one |
 | **OSCAL profile** ("legal baseline" for a chosen entity profile) | the controls with legal drivers for a profile, with `set-parameter` values from the legal parameters | `parameter_*` → `set-parameters`; `applies_to` evaluated at export | to build; the bridge to SSP tooling such as Compliance Trestle |
-| **CISO Assistant** (intuitem, open source) | a framework library per group of acts (YAML, built from its Excel template with `convert_library_v2.py`), and mapping libraries to the ISO 27001:2022, CSF 2.0 and SP 800-53 frameworks that CISO Assistant already ships | node URN = permanent provision ID; `applies_to` → implementation groups (OR only; the exact condition in the annotation); mappings follow the NIST OLIR convention (`equal`, `subset`, `superset`, `intersect`), both directions; a row with a legal value is at most `intersect` into the act; AI-draft mark in annotations | **done**: `scripts/export_ciso_assistant.py`, run by `build.py`; published as `data/ciso-assistant-libraries.zip`. Loaded into a CISO Assistant backend in testing: 12 frameworks, 476 requirements. Each library has its own version, raised only when its content changes, with a "what changed" note in its description, so CISO Assistant's library update applies new releases (`mappings/ciso-assistant-versions.json`) |
+| **CISO Assistant** (intuitem, open source) | a framework library per group of acts (YAML, built from its Excel template with `convert_library_v2.py`), and mapping libraries to the ISO 27001:2022, CSF 2.0 and SP 800-53 frameworks that CISO Assistant already ships | node URN = permanent provision ID; `applies_to` → implementation groups (OR only; the exact condition in the annotation); mappings follow the NIST OLIR convention (`equal`, `subset`, `superset`, `intersect`), both directions; a row with a legal value is at most `intersect` into the act; AI-draft mark in annotations | **done**: `engine/scripts/export_ciso_assistant.py`, run by `build.py`; published as `data/ciso-assistant-libraries.zip`. Loaded into a CISO Assistant backend in testing: 12 frameworks, 476 requirements. Each library has its own version, raised only when its content changes, with a "what changed" note in its description, so CISO Assistant's library update applies new releases (`ua/mappings/ciso-assistant-versions.json`) |
 | **NIST OLIR** | an Informative Reference submission (the national acts as reference documents against CSF 2.0) | the same IR 8477 relationships | optional; gives international visibility |
 | **Commercial GRC platforms** (ServiceNow IRM, Archer, OneTrust, Drata or Vanta custom frameworks, Eramba) | a flat "authority document → citation → control" CSV, plus a mapping CSV | provision → citation; act → authority document; mapping rows as-is | confirm each vendor's current import template before building; most accept CSV |
 | **Static API** | per-provision and per-act JSON under `/api/` (generated), keyed by the permanent IDs, plus a release feed so tools can poll for changes | — | to build; costs nothing on Pages |
