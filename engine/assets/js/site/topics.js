@@ -300,6 +300,6 @@ function drawFramework(box) {
   const d = box.querySelector(".fw-fold");
   d.addEventListener("toggle", (e) => { if (e.target === d) fwOpen = d.open; });
   box.querySelectorAll('input[name="craft-fw"]').forEach((r) => r.addEventListener("change", () => {
-    S.fw = r.value; W.fw = r.value; CR.fwChosen = true; markDirty(); redrawHere();
+    S.fw = r.value; W.fw = r.value; CR.fwChosen = true; fwOpen = true; markDirty(); redrawHere();
   }));
 }
