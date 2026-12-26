@@ -9,6 +9,7 @@ Usage:  python3 scripts/validate.py            # validate
 Needs openpyxl (pip install openpyxl) to read the workbooks.
 """
 import csv
+import json
 import re
 import sys
 from collections import Counter
@@ -293,6 +294,46 @@ def check_checklists(prov_rows, sectors, src_rows):
         err("documents.csv", {"_line": "-"}, f"document '{d}' has no elements in {name}")
 
 
+def check_country(acts, codes):
+    """country.json, what the site's code knows about the country: every act, act type, legal category, control, baseline
+    and question it names exists, and every text key is in both languages."""
+    c = json.loads((DATA / "country.json").read_text(encoding="utf-8"))
+    bad = lambda what, x: errors.append(f"country.json: {what} '{x}' does not exist")
+    kinds = {r["id"] for r in load("source_types.csv")}
+    controls = {r["id"] for f in ("controls_iso27001-2022.csv", "controls_csf-2.0.csv") for r in load(f)}
+    frameworks = {r["id"] for r in load("frameworks.csv")}
+    bases = {r["id"] for r in load("sp800-53/profiles.csv")}
+    options = {(r["question"], r["option"]) for r in load("questionnaire.csv")}
+    rules, areas, ci, sysb = c["framework_rules"]["list"], c["milestones"]["list"], c["critical"], c["system_baselines"]
+    named = {
+        "act": [r["act"] for r in rules if "act" in r] + [a for a, _ in sysb["acts"]],
+        "act type": [k for k in c["act_types"] if k != "_about"] + c["treaty_types"] + [t for _, ts in c["act_groups"] for t in ts or []]
+        + [t for r in areas for t in r.get("types", [])],
+        "legal category": [x for r in rules for k in ("is", "not", "ticked") for x in r.get(k, [])] + [x for r in areas for x in r.get("sectors", [])]
+        + c["closed_lists"] + [ci["operator"], ci["owner"], *ci["categories"]] + [x for x, _ in sysb["first"]]
+        + [x for xs in sysb["related"].values() for x in xs] + [x for o in c["offers"] for x in (o["is"], o["add"], *o["not"])]
+        + [r["sector"] for k in ("instead", "holder") for r in c["questionnaire"][k]] + [x for _, xs in c["ai_modes"]["list"] for x in xs],
+        "control": c["incident_controls"] + c["duty_controls"],
+        "framework": [r["fw"] for r in rules],
+        "baseline": [b for _, b in sysb["first"]] + [b for _, b in sysb["acts"]] + list(sysb["related"]),
+    }
+    for what, known in (("act", acts), ("act type", kinds), ("legal category", codes), ("control", controls), ("framework", frameworks), ("baseline", bases)):
+        for x in sorted({x for x in named[what] if x not in known}):
+            bad(what, x)
+    for q, o in [(r["q"], r[k]) for r in c["questionnaire"]["instead"] for k in ("then", "else")] + [(r["q"], r["answer"]) for r in c["questionnaire"]["holder"]]:
+        if (q, o) not in options:
+            bad("answer", f"{q}:{o}")
+    if any(k in rules[-1] for k in ("is", "not", "ticked", "act")) or not areas[-1].get("rest"):
+        errors.append("country.json: the last framework rule and the last milestone must fit everything")
+    texts = [r["why"] for r in rules] + [o["text"] for o in c["offers"]] + [v["short"] for k, v in c["act_types"].items() if k != "_about"]
+    for lang in ("uk", "en"):
+        i18n = (DATA.parent / "assets" / "js" / "i18n" / f"{lang}.js").read_text(encoding="utf-8")
+        for k in sorted({k for k in texts if not re.search(rf"\b{re.escape(k)}:", i18n)}):
+            bad(f"text ({lang})", k)
+        for rx, _ in c["act_names"][lang]:
+            re.compile(rx)
+
+
 def unique(name, rows, key="id", pattern=ID_RE):
     seen = set()
     for r in rows:
@@ -311,7 +352,6 @@ def main():
     stats = "--stats" in sys.argv
 
     # every CSV in data/ described in datapackage.json has exactly the columns its schema lists, in that order
-    import json
     pkg = json.loads((DATA / "datapackage.json").read_text(encoding="utf-8"))
     for res in pkg["resources"]:
         path = DATA / res["path"]
@@ -967,6 +1007,8 @@ def main():
                 err("owner_questions.csv", r, "a decided or dropped question needs decision_uk and decided (YYYY-MM-DD)")
             if not r["question_uk"].strip():
                 err("owner_questions.csv", r, "empty question_uk")
+
+    check_country(sources, sectors)
 
     if stats:
         print("Sources by scope:", dict(Counter(r["scope"] for r in src_rows)))

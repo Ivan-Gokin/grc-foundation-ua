@@ -102,14 +102,17 @@
   const optional = (p, empty) => p.catch(() => empty);
   async function loadAll() {
     const json = (f) => fetch(`data/${f}`).then((r) => r.json());
-    const [tables, revs, cix, meta, pkg, params, ckDocs, ckItems, sample] = await Promise.all([Promise.all(FILES.map(loadCsv)),
+    const [tables, revs, cix, meta, pkg, params, ckDocs, ckItems, sample, country] = await Promise.all([Promise.all(FILES.map(loadCsv)),
       optional(loadCsv("reviews.csv"), []), optional(loadCsv("corpus-index.csv"), []),
       optional(json("meta.json"), null), optional(json("datapackage.json"), null), optional(loadCsv("parameters.csv"), []),
-      optional(loadCsv("documents.csv"), []), optional(loadCsv("doc_checklists.csv"), []), optional(loadCsv("review_sample.csv"), [])]);
+      optional(loadCsv("documents.csv"), []), optional(loadCsv("doc_checklists.csv"), []), optional(loadCsv("review_sample.csv"), []), json("country.json")]);
     const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
     const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx] = tables;
     // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (assets/js/engine.js)
-    KrEngine.indexCore(D, { sources, sectors, appl, provs, maps });
+    // what the code has to know about the country: names, kinds of acts, notices (country.json)
+    D.country = country;
+    D.actNames = Object.fromEntries(["uk", "en"].map((l) => [l, country.act_names[l].map(([re, to]) => [new RegExp(re), to])]));
+    KrEngine.indexCore(D, { sources, sectors, appl, provs, maps, country });
     E = KrEngine.create(D);
     initQuiz(quiz);
     D.sourceByEli = by(sources, "eli");
@@ -317,7 +320,7 @@
   // Who an act and a provision apply to, and which controls they drive: assets/js/engine.js (shared with the golden SoA
   // test, scripts/test_soa.js). These wrappers pass it the reader's profile and switches.
   let E = null; // KrEngine.create(D), once the data is loaded
-  const presumed = () => D.presumed || KrEngine.PRESUMED; // from data/sectors.csv, column «implies»
+  const presumed = () => D.presumed; // from data/sectors.csv, column «implies»
   const listOf = KrEngine.listOf;
   const engineState = () => ({ sectors: S.sectors, rec: S.rec, scope: S.scope, repealed: S.repealed, pending: S.pending, context: S.context, records: S.records });
   const expandedSectors = () => E.expandedSectors(S.sectors);
@@ -331,13 +334,14 @@
     if (a.confidence) s += ` (${t("conf_" + a.confidence)})`;
     return s;
   };
+  // the first term of an applies_to expression that fits the reader ("" when none or no profile)
+  const termHit = (applies) => (S.sectors.length && applies ? E.termsFor(applies, expandedSectors(), selectedDown())[0] || "" : "");
   const rowApplies = (a, exp, termPos) => E.rowApplies(a, exp, termPos);
   // «Why you see this»: the act's applicability rows and the provision's «Стосується лише» terms that match the reader
   const whyAct = (src) => { const exp = S.sectors.length ? expandedSectors() : null; return exp ? (D.applBySource[src.id] || []).filter((a) => rowApplies(a, exp)) : []; };
   const whyTerm = (p) => {
     if (!S.sectors.length || !p.applies_to) return "";
-    const exp = expandedSectors(), down = selectedDown();
-    const hit = p.applies_to.split(";").find((term) => term.split("+").filter(Boolean).every((x) => (x.startsWith("!") ? !exp.has(x.slice(1)) : down.has(x))));
+    const hit = termHit(p.applies_to);
     return hit ? hit.split("+").map((x) => (x.startsWith("!") ? `${t("applExcept")} ${secLabel(x.slice(1))}` : secLabel(x))).join(" + ") : "";
   };
   const whyLine = (src, p) => {
@@ -360,14 +364,9 @@
   // ------------------------------------------------------------------ labels
   const typeLabel = (id) => L(D.types[id], "label") || id;
   // The body that issued an act: its type's issuer; treaties together; any other act of a type without one, «other bodies»
-  const issuerOf = (x) => L(D.types[x.type], "issuer") || t(x.type === "international_agreement" ? "craftIntl" : "craftOtherBodies");
+  const issuerOf = (x) => L(D.types[x.type], "issuer") || t(D.country.treaty_types.includes(x.type) ? "craftIntl" : "craftOtherBodies");
   // Acts are named by the issuer, the number and the date in words, so the date reads at a glance:
   // "CMU No. 373 dated 20 August 2022", "КМУ № 373 від 20 серпня 2022 р."
-  const REF_TYPES = {
-    uk: [[/^Постанов[аи] Правління (Національного банку України|НБУ)/, "НБУ"], [/^Постанов[аи] (Кабінету Міністрів України|КМУ)/, "КМУ"], [/^Наказ Держспецзв[’']язку/, "Держспецзв’язку"],
-      [/^Закон України/, "Закон"], [/^Указ Президента України/, "Указ Президента"], [/^Наказ СБУ/, "СБУ"]],
-    en: [[/^NBU Board Resolutions?/, "NBU"], [/^CMU Resolutions?/, "CMU"], [/^SSSCIP Order/, "SSSCIP"], [/^Law of Ukraine/, "Law"], [/^SBU Order/, "SBU"]],
-  };
   const MONTHS = {
     uk: ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
     en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -375,7 +374,7 @@
   function niceRef(ref) {
     const lang = S.lang === "en" ? "en" : "uk";
     let out = ref;
-    REF_TYPES[lang].forEach(([re, to]) => { out = out.replace(re, to); });
+    D.actNames[lang].forEach(([re, to]) => { out = out.replace(re, to); });
     return out.replace(/\s+(of|від)\s+(\d{2})\.(\d{2})\.(\d{4})(?=$|[\s,;)])/g, (_, w, d, m, y) =>
       lang === "en" ? ` dated ${+d} ${MONTHS.en[+m - 1]} ${y}` : ` від ${+d} ${MONTHS.uk[+m - 1]} ${y} р.`);
   }
@@ -927,10 +926,6 @@
   // requirements in force (context, repealed, drafts, not yet in force). The groups are a small table over
   // source_types.csv; every type it does not name falls into «Інше». Ukrainian law (the core register, NATO and
   // international acts included) first, its total, then EU law apart.
-  const ACT_GROUPS = [
-    ["laws", ["law", "ua_bill"]], ["cmu", ["cmu_resolution", "cmu_order"]], ["ssscip", ["ssscip_order"]], ["nbu", ["nbu_resolution"]],
-    ["std", ["nd_tzi", "ssscip_std", "dstu", "vst"]], ["nato", ["nato_policy"]], ["other", null],
-  ];
   const AC_PARTS = ["done", "todo", "closed", "none"];
   const actPart = (x) => (!hasReqs(x) ? "none" : reqPart(x));
   function actsChartStats() {
@@ -940,8 +935,8 @@
       return n;
     };
     const core = D.sources.filter((x) => x.scope === "core");
-    const named = new Set(ACT_GROUPS.flatMap(([, ts]) => ts || []));
-    const groups = ACT_GROUPS.map(([id, ts]) => ({ id, n: count(core.filter((x) => (ts ? ts.includes(x.type) : !named.has(x.type)))) }))
+    const named = new Set(D.country.act_groups.flatMap(([, ts]) => ts || []));
+    const groups = D.country.act_groups.map(([id, ts]) => ({ id, n: count(core.filter((x) => (ts ? ts.includes(x.type) : !named.has(x.type)))) }))
       .filter((g) => g.n.all);
     return { groups, ua: count(core), eu: count(D.sources.filter((x) => x.scope === "reference")) };
   }
@@ -1064,9 +1059,10 @@
       QA[q] = hit.length || q === "q1" || q === "q2" ? hit : QUIZ[q].defaults.slice();
     });
     // a public authority (state-bodies) reads back as the first answer only; bare public-sector as the enterprise answer
-    QA.q1 = QA.q1.filter((x) => x !== (S.sectors.includes("state-bodies") ? "publicEnt" : "public"));
+    const back = D.country.questionnaire;
+    back.instead.forEach((r) => { QA[r.q] = QA[r.q].filter((x) => x !== (S.sectors.includes(r.sector) ? r.then : r.else)); });
     // a private holder of ДСК or ДІР: state-ir without public-sector (quizSectors)
-    if (S.sectors.includes("state-ir") && !S.sectors.includes("public-sector") && !QA.q2.some((x) => x === "sir" || x === "restricted")) QA.q2.push("restricted");
+    back.holder.forEach((r) => { if (S.sectors.includes(r.sector) && !S.sectors.includes(r.not) && !QA[r.q].some((x) => r.unless.includes(x))) QA[r.q].push(r.answer); });
     const c =QUIZ.q3.opts.find(([, ids]) => ids.length && ids.some((id) => S.sectors.includes(id)));
     QA.q3 = c ? c[0] : "no";
   }
@@ -1103,23 +1099,18 @@
     if (scData) SC.reg = null;
     location.hash = to || "#/craft?step=1";
   }
-  const CSF_SECTORS = ["public-sector", "state-bodies", "defence", "defence-industry", "cii-1-2", "cii-3-4", "ki"];
   // How many controls of a framework have legal drivers for this profile (mandatory acts only)
   const lawCount = (fw) => withS(MANDATORY, () => Object.keys(driversFor(fw, expandedSectors(), true)).length);
   // The framework the profile points to, and why: the sector rule, unless the acts mapped so far give that framework
   // nothing and the other one something. Returns [framework, reason key, reason arguments, note key].
-  // Each reason names only an act that reaches the profile: banks → НБУ № 95 (ISO/IEC 27001 ISMS); a CSF sector → Order 75
-  // (written in CSF) when it applies; a financial profile that Order 75 does not reach (its ki/kii rows except finance)
-  // is supervised by the NBU, so ISO; defence without Order 75 → CSF as a common language; non-bank FIs → НБУ № 143.
+  // The rules are the country's (country.json, «framework_rules»); each reason names only an act that reaches the profile.
   function recFw() {
     const exp = expandedSectors();
     const has = (id) => !!exp && exp.has(id);
-    const o75 = D.sourceById["ua-ssscip-75-2026"];
-    const has75 = !o75 || sourceApplies(o75, exp);
-    const csf = S.sectors.some((id) => CSF_SECTORS.includes(id)) && (has75 || !has("finance"));
-    const rule = has("banks") ? ["iso27001-2022", "fwWhyBank"]
-      : csf ? ["csf-2.0", has75 ? "fwWhyCsf" : "fwWhyCsfNo75"]
-      : has("nonbank-fi") ? ["iso27001-2022", "fwWhyNonbank"] : ["iso27001-2022", "fwWhyIso"];
+    const actApplies = (id) => !D.sourceById[id] || sourceApplies(D.sourceById[id], exp);
+    const r = D.country.framework_rules.list.find((x) => (!x.is || x.is.some(has)) && (!x.not || !x.not.some(has))
+      && (!x.ticked || S.sectors.some((id) => x.ticked.includes(id))) && (!x.act || actApplies(x.act)));
+    const rule = [r.fw, r.why];
     const other = rule[0] === "csf-2.0" ? "iso27001-2022" : "csf-2.0";
     const n = lawCount(rule[0]), m = lawCount(other);
     if (!n && m) return [other, "fwWhyCoverage", [fwLabel(fwRow(other)), m, fwLabel(fwRow(rule[0]))], ""];
@@ -1323,33 +1314,32 @@
   function craftProfile(box) {
     const groups = profGroupsHtml();
     const acts = withS(MANDATORY, () => listedActs("core")).length;
-    const exp = expandedSectors() || new Set();
+    const exp = expandedSectors() || new Set(), CI = D.country.critical;
     // CI operator and CII owner brought only by a category code from question 3 (cii-1-2, cii-3-4 have both as parents):
     // the generic «untick the code» advice would drop the category too, so they are explained by their own notice
-    const byCat = S.sectors.some((id) => CATEGORY_CODES.includes(id)) ? ["ki", "kii"].filter((id) => exp.has(id) && !S.sectors.includes(id)) : [];
+    const byCat = S.sectors.some((id) => CI.categories.includes(id)) ? [CI.operator, CI.owner].filter((id) => exp.has(id) && !S.sectors.includes(id)) : [];
     // codes the profile holds without the reader ticking them: broader groups of the ticked ones, and presumptions
     const implied = [...exp].filter((id) => id !== "general" && !S.sectors.includes(id) && D.sectorById[id] && D.sectorById[id].selectable === "yes" && !byCat.includes(id));
     // CII owner is a status of its own (Law 2163-VIII Art. 1(1)(19)); a category code from question 3 brings it, «don't know» does not.
     // CI operator (Law 1882-IX Art. 1(1)(14)) is another: a category brings both, and the reader may hold only one of them
-    const kiiNote = exp.has("ki") && !exp.has("kii")
+    const kiiNote = exp.has(CI.operator) && !exp.has(CI.owner)
       ? `<p class="craft-notice">${esc(t("craftKiiMissing"))} <button type="button" class="link-btn" id="add-kii">${esc(t("craftKiiAdd"))}</button></p>`
-      : byCat.length === 2 ? `<p class="craft-notice">${esc(fmt(t("craftCatBoth"), secLabel("ki"), secLabel("kii"), t("appliesOnly")))}</p>`
-      : byCat.includes("kii") ? `<p class="craft-notice">${esc(t("craftKiiByCategory"))}</p>` : "";
+      : byCat.length === 2 ? `<p class="craft-notice">${esc(fmt(t("craftCatBoth"), secLabel(CI.operator), secLabel(CI.owner), t("appliesOnly")))}</p>`
+      : byCat.includes(CI.owner) ? `<p class="craft-notice">${esc(t("craftKiiByCategory"))}</p>` : "";
     const parentNote = parentNoteHtml(); // its swap buttons are bound by bindPanel(box, …) below
     // a non-bank FI that participates in NBU information systems also applies НБУ № 95 розд. III (п. 5 розд. I)
-    const nbuIsNote = exp.has("finance") && !exp.has("nbu-is-participants") && !exp.has("banks") && D.sectorById["nbu-is-participants"]
-      ? `<p class="craft-notice">${esc(t("craftNbuIsHint"))} <button type="button" class="link-btn" id="add-nbuis">${esc(fmt(t("craftAddCode"), secLabel("nbu-is-participants")))}</button></p>` : "";
+    const offers = D.country.offers.filter((o) => exp.has(o.is) && !o.not.some((id) => exp.has(id)) && D.sectorById[o.add]);
+    const offerNotes = offers.map((o) => `<p class="craft-notice">${esc(t(o.text))} <button type="button" class="link-btn" data-offer="${esc(o.add)}">${esc(fmt(t("craftAddCode"), secLabel(o.add)))}</button></p>`).join("");
     box.innerHTML = `<div class="craft-card">${answerHead("craftYourAnswer")}
       <div class="prof-groups">${groups || `<p>${esc(t("orgTypeGeneral"))}</p>`}</div>
       ${implied.length ? `<p class="hint">${esc(fmt(t("craftImplied"), implied.map(secLabel).join(", ")))}</p>` : ""}
       <p class="craft-figure">${esc(fmt(t("craftProfileActs"), acts))}</p>
-      ${kiiNote}${noCategory() ? `<p class="craft-notice">${esc(t("craftNoCategory"))}</p>` : ""}${parentNote}${nbuIsNote}
+      ${kiiNote}${noCategory() ? `<p class="craft-notice">${esc(t("craftNoCategory"))}</p>` : ""}${parentNote}${offerNotes}
       <details class="craft-adjust"><summary>${esc(t("craftAdjust"))}</summary>${sectorChips(false)}</details></div>`;
     bindPanel(box, () => { QA.touched = false; render(); });
     const addKii = box.querySelector("#add-kii");
-    if (addKii) addKii.onclick = () => { S.sectors = [...S.sectors, "kii"]; QA.touched = false; render(); };
-    const addNbuIs = box.querySelector("#add-nbuis");
-    if (addNbuIs) addNbuIs.onclick = () => { S.sectors = [...S.sectors, "nbu-is-participants"]; QA.touched = false; render(); };
+    if (addKii) addKii.onclick = () => { S.sectors = [...S.sectors, D.country.critical.owner]; QA.touched = false; render(); };
+    box.querySelectorAll("[data-offer]").forEach((b) => { b.onclick = () => { S.sectors = [...S.sectors, b.dataset.offer]; QA.touched = false; render(); }; });
     const det = box.querySelector(".craft-adjust");
     if (craftAdjustOpen) det.open = true;
     det.addEventListener("toggle", () => { craftAdjustOpen = det.open; });
@@ -1372,7 +1362,7 @@
         <a href="#/sources?scope=core&s=${sParam()}${types.length === 1 ? `&type=${esc(types[0])}` : ""}">${esc(t("craftSeeActs"))}</a></li>`;
     }).join("");
     // a CI operator also answers to the sectoral body for CI protection, whose acts are not in the register
-    const sect = (expandedSectors() || new Set()).has("ki") ? `<p class="craft-notice">${esc(t("craftSectoralBody"))}</p>` : "";
+    const sect = (expandedSectors() || new Set()).has(D.country.critical.operator) ? `<p class="craft-notice">${esc(t("craftSectoralBody"))}</p>` : "";
     box.innerHTML = `<div class="craft-card">${answerHead("craftYourAnswer")}<ul class="actor-list">${rows}</ul>${sect}</div>`;
   }
 
@@ -1452,10 +1442,9 @@
     if (r.kind === "recommended") { if (on) CR.unpicked.delete(r.c.id); else CR.unpicked.add(r.c.id); }
     else if (r.kind === "optional") { if (on) CR.picked.add(r.c.id); else CR.picked.delete(r.c.id); }
   }
-  const needsSystems = () => S.sectors.some((id) => ["public-sir", "public-restricted", "nato-info"].includes(id));
+  const needsSystems = () => D.country.system_baselines.first.some(([id]) => S.sectors.includes(id));
   // a CI profile without a criticality category holds the measures of both category groups of Order 75 (step 2, step 6, README)
-  const CATEGORY_CODES = ["cii-1-2", "cii-3-4"];
-  const noCategory = () => { const e = expandedSectors() || new Set(); return e.has("ki") && !CATEGORY_CODES.some((id) => e.has(id)); };
+  const noCategory = () => { const e = expandedSectors() || new Set(); return e.has(D.country.critical.operator) && !D.country.critical.categories.some((id) => e.has(id)); };
   const SYS_STATE = { drafts: true, sb: true, sp: true, sl: true, sprofile: "none" };
   let craftTab = "org";
   const SOA_FILTERS = ["all", "required", "recommended", "off", "risks"];
@@ -1665,7 +1654,6 @@
   // the rules and, when needed, NIST SP 800-53. Blank columns are for the organisation's own work; its own controls
   // and requirements go in as new rows.
   // controls whose legal parameters name the incident report recipients and deadlines
-  const INCIDENT_CTLS = ["RS.MA-01", "RS.CO-02", "RS.CO-03", "A.5.24", "A.5.25", "A.5.26"];
   // Every decision a download rests on or names: the decisions of the mapping rows it holds (drivers and «Без відповідника»
   // rows), the proposed ones of the system baseline, and every register id cited in the text of any cell (act conditions,
   // legal parameters, caveats) or in the statement of a decision already on the list. Tokens that are not register ids
@@ -1749,10 +1737,10 @@
     // the bodies whose acts bind you, with room for their role, contacts and reporting deadlines
     const byIssuer = new Map();
     mandatory.forEach((x) => { const who = issuerOf(x); if (!byIssuer.has(who)) byIssuer.set(who, []); byIssuer.get(who).push(x); });
-    const ki = (expandedSectors() || new Set()).has("ki");
+    const ki = (expandedSectors() || new Set()).has(D.country.critical.operator);
     // the bodies the reader reports incidents to (CSIRT, CERT-UA, НКЦК, СБУ) mostly issue none of its acts: point to the
     // legal parameters of the incident controls the law requires, where they and the deadlines are named
-    const incCtls = rows.filter((r) => r.kind === "required" && INCIDENT_CTLS.includes(r.c.id) && r.ds.some((m) => L(m, "parameter"))).map((r) => r.c.id);
+    const incCtls = rows.filter((r) => r.kind === "required" && D.country.incident_controls.includes(r.c.id) && r.ds.some((m) => L(m, "parameter"))).map((r) => r.c.id);
     sheets.push({ name: t("xSheetRegulators"), header: [t("xBody"), t("xActsCount"), t("xActsList"), t("xRoleYou"), t("xContact"), t("xChannel"), t("xDeadline"), t("xOwner")],
       rows: [...byIssuer].sort((a, b) => b[1].length - a[1].length).map(([who, xs]) => [who, xs.length, xs.map((x) => sourceRef(x)).join("\n"), "", "", "", "", ""])
         // a CI operator's sectoral body for CI protection: its requirements by category are not in the register
@@ -1856,9 +1844,8 @@
   function guessBaseline() {
     if (sysBaseGuessed) return;
     sysBaseGuessed = true;
-    if (S.sectors.includes("nato-info")) S.baseline = "nato";
-    else if (S.sectors.includes("public-restricted")) S.baseline = "dsk";
-    else if (S.sectors.includes("public-sir")) S.baseline = "open";
+    const hit = D.country.system_baselines.first.find(([id]) => S.sectors.includes(id));
+    if (hit) S.baseline = hit[1];
   }
   const searchField = () => `<label class="search ctl-search"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="q" type="search" value="${esc(S.q)}" placeholder="${esc(t("ctlSearchPh"))}" aria-label="${esc(t("search"))}" autocomplete="off"></label>`;
@@ -2056,14 +2043,11 @@
   const addrLine = (p, cls = "prov-addr") => (p && p.applies_to ? `<p class="${cls}"><b>${esc(t("appliesOnly"))}:</b> ${esc(appliesText(p.applies_to))}</p>` : "");
   // A list names an act by kind and number («НБУ 95/2017», «Закон 2297-VI»); the full name and date are in the
   // tooltip and on the act's own card. Kinds without a number (standards, EU acts, agreements) keep their short name.
-  const SHORT_KIND = { law: "kLaw", presidential_decree: "kDecree", cmu_resolution: "kCmu", cmu_order: "kCmu", nbu_resolution: "kNbu",
-    ssscip_order: "kSsscip", sbu_order: "kSbu", moj_order: "kMoj", ombudsman_order: "kOmbudsman", nccc_decision: "kNccc", ua_bill: "kBill" };
-  const YEAR_KINDS = new Set(["cmu_resolution", "cmu_order", "nbu_resolution", "ssscip_order", "sbu_order", "nccc_decision"]);
   function shortRef(src) {
     if (!src) return "";
-    const k = SHORT_KIND[src.type];
+    const kind = D.country.act_types[src.type] || {}, k = kind.short;
     if (k && src.number) {
-      const yr = YEAR_KINDS.has(src.type) && src.adopted && !/\/\d{4}$/.test(src.number) ? `/${src.adopted.slice(0, 4)}` : "";
+      const yr = kind.year && src.adopted && !/\/\d{4}$/.test(src.number) ? `/${src.adopted.slice(0, 4)}` : "";
       return `${t(k)} ${src.number}${yr}`;
     }
     const ref = rawRef(src);
@@ -4128,7 +4112,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     if (!exp) return [];
     const out = new Map();
     D.mappings.forEach((m) => {
-      if (m.framework_id !== "iso27001-2022" || !["A.5.24", "A.5.26", "A.5.34"].includes(m.control_id)) return;
+      if (m.framework_id !== "iso27001-2022" || !D.country.duty_controls.includes(m.control_id)) return;
       const pr = D.provById[m.provision_id], src = pr && D.sourceById[pr.source_id];
       if (src && sourceVisible(src, exp, false)) out.set(src.id, src);
     });
@@ -4721,7 +4705,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     </div>`;
   }
   function sysBand() {
-    const want = { open: ["state-ir", "public-sir", "public-sector", "state-bodies"], dsk: ["public-restricted", "state-ir"], nato: ["nato-info"] };
+    const want = D.country.system_baselines.related;
     const rows = D.profiles.filter((p) => p.kind === "baseline").sort((a, b) => +a.sort - +b.sort).map((p) => {
       const n = D.b53.filter((c) => c[p.id] === "yes").length;
       const src = D.sourceById[p.source_id];
@@ -5089,8 +5073,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   // data/parameters.csv (tools/parameters/extract.py): deadlines, frequencies and minimums read out of «Параметр за
   // законом». Two views: the three SSSCIP baseline profiles side by side per SP 800-53 measure, and every value in a
   // table with filters. The free text of the parameter stays the source; every row links to its mapping.
-  const PRM_PROFILES = [["ua-ssscip-409-2025", "open"], ["ua-ssscip-419-2025", "dsk"], ["ua-ssscip-843-2025", "nato"]];
-  const PRM_IDS = new Set(PRM_PROFILES.map((p) => p[0]));
+  const prmProfs = () => D.country.system_baselines.acts;
   const PRM_MIN = { minute: 1, hour: 60, day: 1440, working_day: 1440, week: 10080, month: 43200, year: 525600 };
   const PRM_KINDS = ["deadline", "frequency", "retention", "minimum", "maximum"];
   const PS = { only: true, act: "incidents", kind: "", q: "" };
@@ -5100,15 +5083,15 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   function prmProfiles(rows) {
     const b53 = Object.fromEntries(D.b53.map((c) => [c.id, c]));
     const by = new Map();
-    rows.filter((r) => PRM_IDS.has(prmAct(r)) && r.measure).forEach((r) => {
+    rows.filter((r) => prmProfs().some((p) => p[0] === prmAct(r)) && r.measure).forEach((r) => {
       const k = `${r.measure}|${r.kind}`;
       if (!by.has(k)) by.set(k, { measure: r.measure, kind: r.kind, subject: r.subject, cells: {} });
-      const col = PRM_PROFILES.find((p) => p[0] === prmAct(r))[1];
+      const col = prmProfs().find((p) => p[0] === prmAct(r))[1];
       (by.get(k).cells[col] = by.get(k).cells[col] || []).push(r);
     });
     return [...by.values()].map((x) => {
       const ctl = b53[x.measure.split(" ")[0]] || {};
-      const sig = PRM_PROFILES.map(([, col]) => (x.cells[col] ? x.cells[col].map((r) => `${r.operator}${r.value}${r.unit}`).sort().join(";") : ctl[col] === "yes" ? "org" : "none"));
+      const sig = prmProfs().map(([, col]) => (x.cells[col] ? x.cells[col].map((r) => `${r.operator}${r.value}${r.unit}`).sort().join(";") : ctl[col] === "yes" ? "org" : "none"));
       // values differ: among the profiles that have the control, not all set the same number (or one sets none)
       const valueDiffer = new Set(sig.filter((x) => x !== "none")).size > 1;
       return { ...x, ctl, sig, differ: new Set(sig).size > 1, valueDiffer };
@@ -5143,9 +5126,9 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     box.innerHTML = `<details class="prm-fold" id="prm-prof-fold"${open ? " open" : ""}><summary><h2>${esc(t("prmProfilesH"))}</h2> <span class="muted">(${list.length})</span></summary><p class="hint">${esc(t("prmProfilesHint"))}</p>
       <p><label class="toggle"><input type="checkbox" id="prm-only"${PS.only ? " checked" : ""}> ${esc(fmt(t("prmOnlyDiff"), all.filter((x) => x.differ).length, all.length))}</label></p>
       <div class="table-wrap"><table class="system prm-prof">
-        <thead><tr><th scope="col">${esc(t("prmColMeasure"))}</th>${PRM_PROFILES.map(([, col]) => `<th scope="col">${esc(t("prmCol_" + col))}</th>`).join("")}</tr></thead>
+        <thead><tr><th scope="col">${esc(t("prmColMeasure"))}</th>${prmProfs().map(([, col]) => `<th scope="col">${esc(t("prmCol_" + col))}</th>`).join("")}</tr></thead>
         <tbody>${list.map((x) => `<tr${x.valueDiffer ? ' class="prm-diff"' : ""}><th scope="row"><span class="ctl-id">${esc(x.measure)}</span><span class="ctl-name">${esc(x.subject)}</span><span class="muted small block">${esc(t("prmKind_" + x.kind))}</span></th>
-          ${PRM_PROFILES.map(([, col]) => `<td data-label="${esc(t("prmCol_" + col))}">${cell(x, col)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+          ${prmProfs().map(([, col]) => `<td data-label="${esc(t("prmCol_" + col))}">${cell(x, col)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
     box.querySelector("#prm-only").onchange = (e) => { PS.only = e.target.checked; drawPrmProfiles(rows); };
     const fold = box.querySelector("#prm-prof-fold");
     fold.addEventListener("toggle", () => { PS.profOpen = fold.open; });
@@ -5154,7 +5137,7 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
     const box = document.getElementById("prm-all");
     const acts = [...new Set(rows.map(prmAct))].sort((a, b) => rows.filter((r) => prmAct(r) === b).length - rows.filter((r) => prmAct(r) === a).length);
     const q = normQ(PS.q);
-    const list = rows.filter((r) => (PS.act === "incidents" ? !PRM_IDS.has(prmAct(r)) : PS.act === "profiles" ? PRM_IDS.has(prmAct(r)) : !PS.act || prmAct(r) === PS.act)
+    const list = rows.filter((r) => (PS.act === "incidents" ? !prmProfs().some((p) => p[0] === prmAct(r)) : PS.act === "profiles" ? prmProfs().some((p) => p[0] === prmAct(r)) : !PS.act || prmAct(r) === PS.act)
       && (!PS.kind || r.kind === PS.kind)
       && (!q || normQ([r.subject, r.measure, r.condition_uk, r.source_fragment_uk, r.provision_id].join(" ")).includes(q)))
       .sort((a, b) => a.subject.localeCompare(b.subject, "uk") || prmSize(a) - prmSize(b));
@@ -5193,13 +5176,6 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   const ckDocs = () => (D.ckDocs || []).slice().sort((a, b) => +a.sort - +b.sort);
   const ckItems = (doc) => (D.ckItems || []).filter((x) => x.doc_id === doc).sort((a, b) => +a.sort - +b.sort);
   const ckPh = (doc) => CK_PH.common.concat(CK_PH[doc] || []);
-  // the first term of an applies_to expression that fits the reader ("" when none or no profile): the test of whyTerm()
-  function termHit(applies) {
-    if (!applies || !S.sectors.length) return "";
-    const exp = expandedSectors(), down = selectedDown();
-    return applies.split(";").filter(Boolean).find((term) => term.split("+").filter(Boolean)
-      .every((x) => (x.startsWith("!") ? !exp.has(x.slice(1)) : down.has(x)))) || "";
-  }
   // Whether an element reaches the reader, through which provisions, and whether one of them binds the reader (a
   // substantive provision of a mandatory act) or they only recommend it. No profile: every provision, no filter.
   function ckState(it) {
@@ -5436,10 +5412,8 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   function aiModeKey() {
     const exp = S.sectors.length ? expandedSectors() : null;
     if (!exp) return "";
-    if (exp.has("state-secrets") || exp.has("nato-info")) return "secret";
-    if (exp.has("public-restricted") || exp.has("state-ir") || exp.has("public-sector")) return "official";
-    if (exp.has("finance")) return "finance";
-    if (exp.has("personal-data")) return "pd";
+    const hit = D.country.ai_modes.list.find(([, ids]) => ids.some((id) => exp.has(id)));
+    if (hit) return hit[0];
     return "general";
   }
   function aiProfileHtml() {
@@ -5601,24 +5575,18 @@ REVIEW_BY="human review" python3 tools/review/apply_ops.py . ops.jsonl</pre>`;
   }
   // Mapping roadmap: laws first, then regulations sector by sector. Each act in force that sets requirements goes to
   // the first milestone it belongs to; progress is counted from the data (acts with mapped provisions, reviewed mappings).
-  const MILESTONES = [
-    ["laws", (x) => x.type === "law"],
-    ["banks", (x, sec) => x.type === "nbu_resolution" || sec.has("finance")],
-    ["ci", (x, sec) => ["ki", "kii", "cii-1-2", "cii-3-4", "ics"].some((id) => sec.has(id))],
-    ["gov", (x, sec) => ["public-sector", "ncs-bodies", "state-ir", "public-sir", "public-restricted"].some((id) => sec.has(id))],
-    ["mil", (x, sec) => x.type === "nato_policy" || ["defence", "defence-industry", "nato-info", "state-secrets"].some((id) => sec.has(id))],
-    ["other", () => true],
-  ];
   // Per milestone: its acts, how many of those with a text available are done (mapped or processed, reqStats), its
   // mappings and how many of them a person has reviewed
   function milestoneStats() {
     const acts = reqActs();
+    const MILESTONES = D.country.milestones.list;
+    const fits = (r, x, sec) => r.rest || (r.types || []).includes(x.type) || (r.sectors || []).some((id) => sec.has(id));
     const buckets = MILESTONES.map(() => []);
     acts.forEach((x) => {
       const sec = new Set((D.applBySource[x.id] || []).map((a) => a.sector_id));
-      buckets[MILESTONES.findIndex(([, test]) => test(x, sec))].push(x);
+      buckets[MILESTONES.findIndex((r) => fits(r, x, sec))].push(x);
     });
-    return MILESTONES.map(([id], i) => {
+    return MILESTONES.map(({ id }, i) => {
       const xs = buckets[i];
       const ids = new Set(xs.map((x) => x.id));
       const ms = D.mappings.filter((m) => m.control_id && D.provById[m.provision_id] && ids.has(D.provById[m.provision_id].source_id));

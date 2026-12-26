@@ -5,14 +5,10 @@
   "use strict";
 
   const listOf = (s) => (s || "").split(";").filter(Boolean);
-  // Owner's presumption AUTH-41: every public-sector body processes information for official use (restricted information),
-  // so it gets the rows for systems with restricted information without ticking it.
-  // Presumptions now come from data/sectors.csv (column «implies»); this default is kept for callers that index no sectors
-  const PRESUMED = [["public-sector", "public-restricted"]];
   const IN_EFFECT = (st) => st === "in_force";
 
   // The indexes the engine needs, built from the tables as loaded (rows of objects). D is filled in place.
-  function indexCore(D, { sources, sectors, appl, provs, maps }) {
+  function indexCore(D, { sources, sectors, appl, provs, maps, country }) {
     const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
     D.sources = sources;
     D.sourceById = by(sources);
@@ -25,6 +21,8 @@
       D.parents[x.id] = listOf(x.parent);
       D.parents[x.id].forEach((pid) => (D.children[pid] = D.children[pid] || []).push(x.id));
     });
+    // categories that are closed lists: a broader category never brings them, only a tick of their own (country.json)
+    D.closedLists = new Set((country && country.closed_lists) || []);
     D.applBySource = {};
     D.unverifiedAppl = 0;
     appl.forEach((r) => {
@@ -48,7 +46,7 @@
       sectors.forEach(up);
       // until nothing changes: a presumed code can itself bring a presumption (the Defence Forces hold information for
       // official use, so they are a public body for it), and the result must not depend on the order of data/sectors.csv
-      for (let n = -1; n !== out.size;) { n = out.size; (D.presumed || PRESUMED).forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); }); }
+      for (let n = -1; n !== out.size;) { n = out.size; D.presumed.forEach(([ifId, thenId]) => { if (out.has(ifId)) up(thenId); }); }
       return out;
     }
     // selected sectors plus everything narrower (for provisions that apply to a sub-group only)
@@ -70,9 +68,7 @@
           return;
         }
         const chosen = groupOf(id) === "industry" ? kids.filter((k) => picked.has(k)) : [];
-        // the main NCS bodies are a closed list (Law No. 2163-VIII Art. 8 part 2) with a code and a questionnaire answer (q6)
-        // of their own: an authority is one of them only if it ticked the code
-        (chosen.length ? chosen : kids.filter((k) => k !== "ncs-bodies" || picked.has(k))).forEach(down);
+(chosen.length ? chosen : kids.filter((k) => !D.closedLists.has(k) || picked.has(k))).forEach(down);
       };
       sectors.forEach(down);
       (expandedSectors(sectors) || []).forEach((id) => out.add(id));
@@ -143,18 +139,21 @@
       if (forSources && st.scope === "reference") return sourceApplies(src, exp) || sourceAppliesLoose(src, exp);
       return sourceApplies(src, exp);
     }
+    // applies_to, the only parser of it: ';' = any of the terms; '+' = every part of a term; '!' = the reader must not be
+    // in that sector. The terms that fit a reader (exp: the expanded profile, down: selectedDown).
+    function termsFor(applies, exp, down) {
+      return applies.split(";").filter((term) => term.split("+").filter(Boolean).every((x) => (x.startsWith("!") ? !exp.has(x.slice(1)) : down.has(x))));
+    }
     function provisionVisible(p, exp, st) {
       if (!p || !sourceVisible(D.sourceById[p.source_id], exp, false, st)) return false;
       // a provision the act only recommends (methodological recommendations inside a binding act) goes with the recommended acts
       if (!st.rec && p.provision_type === "recommendation") return false;
       if (!exp || !p.applies_to) return true;
-      // ';' = any of the terms; '+' = every part of a term; '!' = the reader must not be in that sector
       // a term counts only if an applicability row that covers it (its sector or a broader one) applies to the reader
       const down = selectedDown(st.sectors);
       const rows = D.applBySource[p.source_id] || [];
-      return p.applies_to.split(";").some((term) => {
+      return termsFor(p.applies_to, exp, down).some((term) => {
         const parts = term.split("+").filter(Boolean);
-        if (!parts.every((x) => (x.startsWith("!") ? !exp.has(x.slice(1)) : down.has(x)))) return false;
         const pos = parts.filter((x) => !x.startsWith("!"));
         const cover = rows.filter((a) => !pos.length || pos.some((x) => ancestorsOf(x).has(a.sector_id)));
         return !cover.length || cover.some((a) => rowApplies(a, exp, pos) && (st.rec || a.confidence !== "potential"));
@@ -173,10 +172,10 @@
       });
       return out;
     }
-    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, sourceConfidence, isEu, euDirect, sourceAppliesLoose, ancestorsOf, sourceVisible, provisionVisible, driversFor, isDraft };
+    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, sourceConfidence, isEu, euDirect, sourceAppliesLoose, ancestorsOf, sourceVisible, termsFor, provisionVisible, driversFor, isDraft };
   }
 
-  const api = { indexCore, create, listOf, PRESUMED, IN_EFFECT };
+  const api = { indexCore, create, listOf, IN_EFFECT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.KrEngine = api;
 })(this);

@@ -36,6 +36,7 @@ function csv(file) {
 function load(dir) {
   const t = (f) => csv(path.join(dir, f));
   return KrEngine.indexCore({}, {
+    country: JSON.parse(fs.readFileSync(path.join(dir, "country.json"), "utf8")),
     sources: t("sources.csv"), sectors: t("sectors.csv"), appl: t("applicability.csv"),
     provs: t("provisions.csv"), maps: t("mappings.csv"),
   });

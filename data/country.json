@@ -1,0 +1,230 @@
+{
+ "_about": "Everything the site's code needs to know about this country: names, act kinds, which framework to suggest, notices. The code (engine/) names no act, body or legal category; it reads them here. Keys such as \"fwWhyBank\" are texts in i18n/. Checked by engine/scripts/validate.py.",
+ "act_names": {
+  "_about": "How an act's short reference is shortened in lists: [regular expression, replacement].",
+  "uk": [
+   ["^Постанов[аи] Правління (Національного банку України|НБУ)", "НБУ"],
+   ["^Постанов[аи] (Кабінету Міністрів України|КМУ)", "КМУ"],
+   ["^Наказ Держспецзв[’']язку", "Держспецзв’язку"],
+   ["^Закон України", "Закон"],
+   ["^Указ Президента України", "Указ Президента"],
+   ["^Наказ СБУ", "СБУ"]
+  ],
+  "en": [
+   ["^NBU Board Resolutions?", "NBU"],
+   ["^CMU Resolutions?", "CMU"],
+   ["^SSSCIP Order", "SSSCIP"],
+   ["^Law of Ukraine", "Law"],
+   ["^SBU Order", "SBU"]
+  ]
+ },
+ "act_types": {
+  "_about": "Kinds of acts (source_types.csv) a list names by a short word and the number; year: the number restarts every year, so the year is shown.",
+  "law": {
+   "short": "kLaw"
+  },
+  "presidential_decree": {
+   "short": "kDecree"
+  },
+  "cmu_resolution": {
+   "short": "kCmu",
+   "year": true
+  },
+  "cmu_order": {
+   "short": "kCmu",
+   "year": true
+  },
+  "nbu_resolution": {
+   "short": "kNbu",
+   "year": true
+  },
+  "ssscip_order": {
+   "short": "kSsscip",
+   "year": true
+  },
+  "sbu_order": {
+   "short": "kSbu",
+   "year": true
+  },
+  "moj_order": {
+   "short": "kMoj"
+  },
+  "ombudsman_order": {
+   "short": "kOmbudsman"
+  },
+  "nccc_decision": {
+   "short": "kNccc",
+   "year": true
+  },
+  "ua_bill": {
+   "short": "kBill"
+  }
+ },
+ "treaty_types": ["international_agreement"],
+ "act_groups": [
+  [
+   "laws",
+   ["law", "ua_bill"]
+  ],
+  [
+   "cmu",
+   ["cmu_resolution", "cmu_order"]
+  ],
+  [
+   "ssscip",
+   ["ssscip_order"]
+  ],
+  [
+   "nbu",
+   ["nbu_resolution"]
+  ],
+  [
+   "std",
+   ["nd_tzi", "ssscip_std", "dstu", "vst"]
+  ],
+  [
+   "nato",
+   ["nato_policy"]
+  ],
+  ["other", null]
+ ],
+ "milestones": {
+  "_about": "Areas of the mapping work, on the contribute and review pages. An act goes to the first area whose types or legal categories fit it; the last area takes the rest.",
+  "list": [
+   {
+    "id": "laws",
+    "types": ["law"]
+   },
+   {
+    "id": "banks",
+    "types": ["nbu_resolution"],
+    "sectors": ["finance"]
+   },
+   {
+    "id": "ci",
+    "sectors": ["ki", "kii", "cii-1-2", "cii-3-4", "ics"]
+   },
+   {
+    "id": "gov",
+    "sectors": ["public-sector", "ncs-bodies", "state-ir", "public-sir", "public-restricted"]
+   },
+   {
+    "id": "mil",
+    "types": ["nato_policy"],
+    "sectors": ["defence", "defence-industry", "nato-info", "state-secrets"]
+   },
+   {
+    "id": "other",
+    "rest": true
+   }
+  ]
+ },
+ "framework_rules": {
+  "_about": "Which framework to suggest: the first rule that fits. is: the reader's category or a broader one; ticked: one the reader ticked; act: this act applies to the reader; not: is not. why: the reason shown. Banks: NBU 95/2017 asks for an ISO/IEC 27001 ISMS. Critical infrastructure and public bodies: Order 75 is written in CSF. A financial profile that Order 75 does not reach is supervised by the NBU. Non-bank financial institutions: NBU 143/2021.",
+  "list": [
+   {
+    "is": ["banks"],
+    "fw": "iso27001-2022",
+    "why": "fwWhyBank"
+   },
+   {
+    "ticked": ["public-sector", "state-bodies", "defence", "defence-industry", "cii-1-2", "cii-3-4", "ki"],
+    "act": "ua-ssscip-75-2026",
+    "fw": "csf-2.0",
+    "why": "fwWhyCsf"
+   },
+   {
+    "ticked": ["public-sector", "state-bodies", "defence", "defence-industry", "cii-1-2", "cii-3-4", "ki"],
+    "not": ["finance"],
+    "fw": "csf-2.0",
+    "why": "fwWhyCsfNo75"
+   },
+   {
+    "is": ["nonbank-fi"],
+    "fw": "iso27001-2022",
+    "why": "fwWhyNonbank"
+   },
+   {
+    "fw": "iso27001-2022",
+    "why": "fwWhyIso"
+   }
+  ]
+ },
+ "system_baselines": {
+  "_about": "A reader who ticked one of these categories needs NIST SP 800-53 for the systems too, with this baseline (sp800-53/profiles.csv) chosen first; the first that fits. related: categories a baseline is marked for on the map of bodies. acts: the act that sets each baseline's values.",
+  "first": [
+   ["nato-info", "nato"],
+   ["public-restricted", "dsk"],
+   ["public-sir", "open"]
+  ],
+  "related": {
+   "open": ["state-ir", "public-sir", "public-sector", "state-bodies"],
+   "dsk": ["public-restricted", "state-ir"],
+   "nato": ["nato-info"]
+  },
+  "acts": [
+   ["ua-ssscip-409-2025", "open"],
+   ["ua-ssscip-419-2025", "dsk"],
+   ["ua-ssscip-843-2025", "nato"]
+  ]
+ },
+ "closed_lists": ["ncs-bodies"],
+ "critical": {
+  "_about": "Critical infrastructure: operator, owner of critical information infrastructure, and the categories that bring both.",
+  "operator": "ki",
+  "owner": "kii",
+  "categories": ["cii-1-2", "cii-3-4"]
+ },
+ "offers": [
+  {
+   "_about": "A category offered on the profile when the reader is in one and not in the others.",
+   "is": "finance",
+   "not": ["nbu-is-participants", "banks"],
+   "add": "nbu-is-participants",
+   "text": "craftNbuIsHint"
+  }
+ ],
+ "questionnaire": {
+  "_about": "Reading answers back from a profile. instead: when the category is in the profile, drop this answer, otherwise the other one. holder: a private holder of restricted information.",
+  "instead": [
+   {
+    "q": "q1",
+    "sector": "state-bodies",
+    "then": "publicEnt",
+    "else": "public"
+   }
+  ],
+  "holder": [
+   {
+    "q": "q2",
+    "sector": "state-ir",
+    "not": "public-sector",
+    "unless": ["sir", "restricted"],
+    "answer": "restricted"
+   }
+  ]
+ },
+ "incident_controls": ["RS.MA-01", "RS.CO-02", "RS.CO-03", "A.5.24", "A.5.25", "A.5.26"],
+ "duty_controls": ["A.5.24", "A.5.26", "A.5.34"],
+ "ai_modes": {
+  "_about": "Which row of the guide on AI models fits: the first list the reader is in; otherwise «general».",
+  "list": [
+   [
+    "secret",
+    ["state-secrets", "nato-info"]
+   ],
+   [
+    "official",
+    ["public-restricted", "state-ir", "public-sector"]
+   ],
+   [
+    "finance",
+    ["finance"]
+   ],
+   [
+    "pd",
+    ["personal-data"]
+   ]
+  ]
+ }
+}
