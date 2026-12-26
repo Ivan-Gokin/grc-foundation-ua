@@ -10,19 +10,19 @@ import { renderInbox } from "./inbox.js";
 import { winPage } from "./lists.js";
 import { renderArticles } from "./pages.js";
 import { renderParameters } from "./parameters.js";
+import { renderCraft } from "./path.js";
 import { CRAFT_STEPS } from "./profile.js";
 import { renderSources } from "./register.js";
 import { renderMapping, renderReview } from "./review.js";
+import { renderRisks } from "./risks.js";
 import { writeHash } from "./route.js";
 import { renderScenarios } from "./scenarios.js";
 import { renderShell } from "./shell.js";
 import { renderText } from "./texts.js";
-import { renderTranslations } from "./translations.js";
 import { renderSubscribe } from "./updates.js";
-import { renderCraft } from "./wizard.js";
 
 export const needsTexts = () => ["controls", "sources", "review", "mapping", "inbox", "text", "guide"].includes(S.view)
-  || (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "soa");
+  || (S.view === "craft" && CRAFT_STEPS[S.step - 1] !== "who");
 export function render() {
   renderShell();
   writeHash();
@@ -34,6 +34,6 @@ export function render() {
       .catch((e) => { app.innerHTML = `<p class="notice">${esc(fmt(t("loadError"), e.message))}</p>`; });
     return;
   }
-  ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, translations: renderTranslations, parameters: renderParameters, checklist: renderChecklist, inbox: renderInbox, scenarios: renderScenarios, subscribe: renderSubscribe })[S.view]();
+  ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, risks: renderRisks, parameters: renderParameters, checklist: renderChecklist, inbox: renderInbox, scenarios: renderScenarios, subscribe: renderSubscribe })[S.view]();
   if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
 }

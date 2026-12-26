@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How much of each act a person has checked, and in which order the acts should be reviewed (issue #97).
 
-Review state of a mapping: the same rule as the site's status badge (reviewInfo() in engine/assets/js/app.js). The workbook's
+Review state of a mapping: the same rule as the site's status badge (reviewInfo() in engine/assets/js/site/). The workbook's
 «перевірено» (review_status = reviewed, with «Хто перевірив») makes a link reviewed. Otherwise the attributed reviews in
 reviews/*.csv decide: two confirmations («correct») make it reviewed, one makes it checked once, and an open «wrong»,
 «unsure» or «missing» puts it under discussion. A verdict given before the row last changed does not count, nor does one

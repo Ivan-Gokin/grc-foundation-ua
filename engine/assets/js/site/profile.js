@@ -63,17 +63,18 @@ export function quizFromSectors() {
   const c =QUIZ.q3.opts.find(([, ids]) => ids.length && ids.some((id) => S.sectors.includes(id)));
   QA.q3 = c ? c[0] : "no";
 }
-// One path in four parts, each a question: who you are, what the law requires, who is attacking you, where to start.
-// The parts hold the steps; the strip under the header shows the parts on every page, the tabs above a step its part's steps.
-export const CRAFT_STEPS = ["about", "profile", "actors", "framework", "acts", "landscape", "scenarios", "soa"];
-export const CRAFT_OLD = ["about", "profile", "actors", "framework", "acts", "soa"]; // numbered addresses before the risks joined
-export const PARTS = [{ id: "who", steps: ["about", "profile"] }, { id: "law", steps: ["actors", "framework", "acts"] },
-  { id: "threats", steps: ["landscape", "scenarios"] }, { id: "start", steps: ["soa"] }];
+// One path in three steps: who you are, your ISMS by topic, take it away.
+export const CRAFT_STEPS = ["who", "isms", "take"];
 export const stepNo = (key) => CRAFT_STEPS.indexOf(key) + 1;
-export const partOf = (key) => PARTS.find((x) => x.steps.includes(key));
-// Only step 1 asks questions; steps 2–5 are filled in from the answers (the reader reviews them and may adjust);
-// step 6 is the file. The rail shows these three groups on one connected line.
-export const CRAFT_FROM = { context: "profile", actors: "actors", standard: "framework", requirements: "acts", soa: "soa" }; // old guide chapters now live here
+// Addresses from before: the wizard had six steps (numbered), then eight (named). Each now has a place on the path; the
+// acts and their issuers are in the topic of obligations.
+const OLD_STEPS = { about: "who", profile: "isms", actors: "isms", framework: "isms", acts: "isms", soa: "isms", landscape: "risks", scenarios: "risks" };
+const OLD_NUMBERS = ["about", "profile", "actors", "framework", "acts", "soa"];
+export function oldStep(v) {
+  const name = OLD_STEPS[v] ? v : OLD_NUMBERS[Math.min(Math.max(parseInt(v, 10) || 1, 1), OLD_NUMBERS.length) - 1];
+  return { step: OLD_STEPS[name], topic: ["actors", "acts"].includes(name) ? "obligations" : "", name };
+}
+export const CRAFT_FROM = { context: "profile", actors: "actors", standard: "framework", requirements: "acts", soa: "soa" }; // guide chapters that became steps
 export const CR = { recActs: new Set(), euActs: new Set(), picked: new Set(), unpicked: new Set(), fwChosen: false, dirty: false, soaFilter: "all", sysGuessed: false };
 export const W = { sectors: null, fw: null }; // the wizard's own profile and framework (Explore keeps its filters in S)
 // choices made after the questions; once there are any, leaving the page asks first
@@ -93,7 +94,7 @@ export function craftReset(to) {
   S.sectors = [];
   CR.sysGuessed = false;
   if (scData) SC.reg = null;
-  location.hash = to || "#/craft?step=1";
+  location.hash = to || "#/craft?step=who";
 }
 // How many controls of a framework have legal drivers for this profile (mandatory acts only)
 export const lawCount = (fw) => withS(MANDATORY, () => Object.keys(driversFor(fw, expandedSectors(), true)).length);

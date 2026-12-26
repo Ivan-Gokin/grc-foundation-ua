@@ -1,6 +1,6 @@
 id,sort,name_uk,name_en,do_uk,do_en
 leadership,10,Керівництво і політики,Leadership and policies,"Призначте, хто відповідає за безпеку, затвердьте політику і виділіть людей та гроші.","Name who is responsible for security, approve the policy, and give people and money to it."
-obligations,20,Вимоги до вас,What you must comply with,"Складіть перелік законів, договорів і сторін, яким ви щось винні, і визначте межі СУІБ.","List the laws, contracts and parties you owe something to, and set the boundaries of the ISMS."
+obligations,20,Вимоги до вас,What you must comply with,"Складіть перелік законів, договорів і сторін, перед якими маєте зобов'язання, і визначте межі СУІБ.","List the laws, contracts and parties you owe something to, and set the boundaries of the ISMS."
 risk,30,Ризики,Risks,"Оцініть, що може статися і які будуть наслідки, та вирішіть, що робити з кожним ризиком.","Work out what can happen and what it would cost you, and decide what to do about each risk."
 assets,40,Активи та інформація,Assets and information,"Ведіть облік систем, пристроїв і даних. Визначте, що з них найважливіше і як з ними поводитися.","Keep track of systems, devices and data. Decide which matter most and how to handle them."
 people,50,Люди,People,"Перевіряйте тих, кого берете на роботу, навчайте всіх і забирайте доступ, коли людина йде.","Check people before you hire them, train everyone, and take access back when someone leaves."

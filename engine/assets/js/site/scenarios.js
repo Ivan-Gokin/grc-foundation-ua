@@ -1,10 +1,9 @@
 // Risk scenarios: the library and the page of one scenario.
 import { CFG, D, L, S, app, esc, fmt, focusHeading, linkKey, setTitle, store, t, uniq } from "./core.js";
 import { csvCell, download } from "./files.js";
-import { craftHref, ghProfile, scHref } from "./links.js";
-import { expandedSectors, selectedDown, sourceVisible, verDate, withS } from "./model.js";
+import { ghProfile, scHref } from "./links.js";
+import { expandedSectors, sParam, selectedDown, sourceVisible, verDate, withS } from "./model.js";
 import { W, recFw } from "./profile.js";
-import { bindScPropose, scProposeHtml } from "./propose.js";
 import { render } from "./render.js";
 import { LOGIN_RE, REVIEW_HEAD, RV, saveRV } from "./reviews.js";
 import { rkStatus } from "./risks.js";
@@ -20,7 +19,8 @@ SC.v = SC.v || {};
 SC.pick = SC.pick || null;
 SC.p = SC.p || {};
 export const saveSC = () => store.set("grc-scenarios", JSON.stringify(SC));
-export let scData = null, scLoading = null;
+export let scData = null;
+let scLoading = null;
 export function loadScenarios() {
   if (!scLoading) scLoading = fetch("data/risk-scenarios.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
@@ -41,12 +41,9 @@ export function scState(s, part) {
   return { state: against ? "disputed" : yes >= 2 ? "reviewed" : yes ? "checked" : "", all };
 }
 const scBadge = (st) => `<span class="badge ${st ? "rs-" + st : "sc-ai"}">${esc(st ? t("rs_" + st) : t("scAiDraft"))}</span>`;
-function scWip() {
-  return `<p class="sc-wip" role="note"><span class="badge sc-wip-badge">${esc(t("scWip"))}</span> ${esc(scData ? scData.meta["note_" + S.lang] || scData.meta.note_uk : t("scWipNote"))}</p>`;
-}
 // The library of scenarios (Explore), one scenario with its review form, and the proposal form (Contribute)
 export function renderScenarios() {
-  const head = S.sid ? t("scLibTitle") : t(S.stab === "propose" ? "scTab_propose" : "scLibTitle");
+  const head = S.sid ? t("scLibTitle") : t("scLibTitle");
   if (!scData) {
     app.innerHTML = `<article class="page review scenarios"><h1>${esc(head)}</h1><p class="muted">${esc(t("loading"))}</p></article>`;
     loadScenarios().then(() => { if (S.view === "scenarios") renderScenarios(); })
@@ -54,17 +51,15 @@ export function renderScenarios() {
     return;
   }
   const s = S.sid && scData.byId[S.sid];
-  const crumbs = S.stab === "propose" && !S.sid
-    ? `<p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("scTab_propose"))}</p>`
-    : s ? "" : `<p class="crumbs">${esc(t("navExplore"))} › ${esc(t("scLibTitle"))}</p>`;
+  const crumbs = s ? "" : `<p class="crumbs">${esc(t("navExplore"))} › ${esc(t("scLibTitle"))}</p>`;
   const body = s ? scenarioHtml(s) : S.sid ? `<p class="notice">${esc(fmt(t("scUnknown"), S.sid))}</p>`
-    : S.stab === "propose" ? scProposeHtml() : scLibraryHtml();
+    : scLibraryHtml();
   app.innerHTML = `<article class="page review scenarios">${crumbs}${s ? "" : `<h1>${esc(head)}</h1>`}
       ${s ? "" : rkStatus(true)}${body}</article>`;
   if (s) { setTitle(`${s.id} ${s["title_" + S.lang]}`); bindScenarioReview(s); }
   else {
     setTitle(head);
-    if (S.stab === "propose") bindScPropose(); else bindScLibrary();
+    bindScLibrary();
   }
   focusHeading();
 }
@@ -104,7 +99,7 @@ function scLibraryHtml() {
       <p class="hint" role="status">${esc(fmt(t("scShown"), list.length, scData.scenarios.length))}</p>
       <ul class="sc-list">${list.map(scCard).join("") || `<li class="empty">${esc(t("scNone"))}</li>`}</ul>
       ${paths ? `<h2>${esc(t("scPathsH"))}</h2><p class="hint">${esc(t("scPathsHint"))}</p><ul class="sc-paths">${paths}</ul>` : ""}
-      <p class="hint">${esc(t("scLibToWizard"))} <a href="${craftHref("landscape")}">${esc(t("ps_threats"))}</a> · <a href="${scHref({ tab: "propose" })}">${esc(t("scTab_propose"))}</a></p>`;
+      <p class="hint">${esc(t("scLibToWizard"))} <a href="#/risks?step=landscape${S.sectors.length ? `&s=${sParam()}` : ""}">${esc(t("cs_landscape"))}</a> · <a href="#/contribute">${esc(t("navContribute"))}</a></p>`;
 }
 const scLinkIds = (text) => esc(text).replace(/\bS(\d+)\b/g, (m) => (scData.byId[m] ? `<a href="${scHref({ id: m })}">${m}</a>` : m));
 function bindScLibrary() {

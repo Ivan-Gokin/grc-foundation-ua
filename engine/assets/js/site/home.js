@@ -20,8 +20,6 @@ export async function renderHome() {
   fill("home-changes", `<div>${homeChanges()}</div>`);
   scrollToAnchor();
 }
-// "Not sure, or just looking?": the way past the questions, on Home and in step 1
-export const quizSkip = () => `<p class="q-skip-top">${esc(t("qSkipLead"))} <a href="#/craft?step=2&s=general">${esc(t("qSkipAll"))}</a><span aria-hidden="true"> · </span><a href="#/sources?scope=core&s=">${esc(t("qSkipBrowse"))}</a></p>`;
 // The start page counts acts, not mappings: how many acts with requirements (reqStats) are done, how many of the
 // rest have a text to map, and how many of the mapped ones a person has checked in full
 function homeActStats() {

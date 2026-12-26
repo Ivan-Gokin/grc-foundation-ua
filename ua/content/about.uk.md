@@ -12,9 +12,9 @@
 
 <div class="hf-lanes">
 <section class="hf-card hf-lane here" aria-labelledby="hf-l1"><h3 class="hf-kicker" id="hf-l1">У Кресленику</h3><ol class="hf-steps">
-<li><b><a href="#/craft?step=1">Ваші акти</a></b><span>Які акти вас стосуються і хто ваш регулятор.</span></li>
-<li><b><a href="#/craft?step=landscape">Сценарії ризиків</a></b><span>Атаки на організації вашої галузі в Україні за звітами CERT-UA та дослідників: чим скористався зловмисник і які заходи його зупиняють.</span></li>
-<li><b><a href="#/craft?step=soa">Заготовка положення про застосовність</a></b><span>Для кожного заходу: чи він обов’язковий, за яким актом, що саме вимагає акт і від яких сценаріїв він захищає.</span></li>
+<li><b><a href="#/craft?step=who">Ваші акти</a></b><span>Які акти вас стосуються і хто ваш регулятор.</span></li>
+<li><b><a href="#/risks?step=landscape">Сценарії ризиків</a></b><span>Атаки на організації вашої галузі в Україні за звітами CERT-UA та дослідників: чим скористався зловмисник і які заходи його зупиняють.</span></li>
+<li><b><a href="#/craft?step=isms">Заготовка положення про застосовність</a></b><span>Для кожного заходу: чи він обов’язковий, за яким актом, що саме вимагає акт і від яких сценаріїв він захищає.</span></li>
 <li><b>Перелік документів</b><span>У які документи внести вимоги; для базових — шаблони CIS.</span></li>
 <li><b><a href="data/ciso-assistant-libraries.zip" download>Бібліотеки для GRC-платформи CISO Assistant</a></b><span>Кожен зіставлений акт — окремий фреймворк, уже пов’язаний зі стандартами; а також бібліотека сценаріїв ризиків.</span></li>
 </ol></section>
@@ -30,7 +30,7 @@
 
 <p class="hf-loop"><b>↻ Акти змінилися —</b> виходить <a href="#/subscribe">новий випуск</a>. Оновіть бібліотеку в CISO Assistant — відповіді на незмінені вимоги лишаться; в Excel зміни поки переносите вручну.</p>
 
-<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Почати</a></p>
+<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=who">Почати</a></p>
 
 </div>
 

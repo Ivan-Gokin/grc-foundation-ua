@@ -1,9 +1,9 @@
 // The reader's threats and risk register.
-import { D, L, S, esc, fmt, t, uniq } from "./core.js";
+import { D, L, S, app, esc, fmt, focusHeading, setTitle, t, uniq } from "./core.js";
 import { download, downloadWorkbook } from "./files.js";
 import { craftHref, scHref } from "./links.js";
-import { secLabel } from "./model.js";
-import { CRAFT_STEPS } from "./profile.js";
+import { sParam, secLabel } from "./model.js";
+import { pageGuide, whyHtml } from "./path.js";
 import { render } from "./render.js";
 import {
   SC, loadScenarios, rkIso, rkSoaSet, saveSC, scData, scList, scProfileSet, scRegPicked, scSourceLine, scState,
@@ -18,10 +18,10 @@ export function scProfileChips() {
     const items = D.sectors.filter((x) => x.selectable === "yes" && x.group === "industry");
     return `<div class="notice rk-pick"><p>${esc(t("noOrgTypeUpd"))} ${esc(t("rkPickHere"))}</p>
         <div class="pills">${items.map((x) => `<a class="pill" href="#/${S.view}?lang=${S.lang}&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div>
-        <p class="hint"><a href="#/craft?step=1">${esc(t("rkAnswer"))}</a></p></div>`;
+        <p class="hint"><a href="#/craft?step=who">${esc(t("rkAnswer"))}</a></p></div>`;
   }
   return `<p class="rk-profile"><span class="muted">${esc(t("rkFromAnswers"))}</span> ${S.sectors.map((id) => `<span class="rk-chip">${esc(secLabel(id))}</span>`).join("")}
-      <span class="rk-chip rk-chip-plain">${esc(t("rkUkraine"))}</span> <a href="${craftHref(2)}">${esc(t("rkChange"))}</a></p>`;
+      <span class="rk-chip rk-chip-plain">${esc(t("rkUkraine"))}</span> <a href="${craftHref("who")}">${esc(t("rkChange"))}</a></p>`;
 }
 // one line under the title: the weakness and where, in the same order as the statement
 function scBrief(s) {
@@ -29,12 +29,26 @@ function scBrief(s) {
   return `Використовує ${s.exploits_uk}${s.exploits_uk.includes(",") ? "," : ""} ${s.in_uk}.`;
 }
 
-// ------------------------------------------------------------------ part 3 of the path: who is attacking you
-// The landscape and the scenarios are steps of the craft wizard; they need the scenarios, which load on their own
+// ------------------------------------------------------------------ the page of threats: who attacks, and the scenarios to take
+// Reached from the topic of risks; the scenarios chosen here mark controls in the topics and go into the download
+export async function renderRisks() {
+  const step = S.rkStep || "landscape", s = S.sectors.length ? `&s=${sParam()}` : "";
+  const tab = (k) => `<a href="#/risks?step=${k}${s}"${k === step ? ' aria-current="page"' : ""}>${esc(t("cs_" + k))}</a>`;
+  app.innerHTML = `<article class="craft"><div class="craft-main"><p class="crumbs"><a href="${craftHref("isms")}&topic=risk">${esc(t("ps_isms"))}</a> › ${esc(t("rkCrumb"))}</p>
+      <p class="craft-tabs">${tab("landscape")}${tab("scenarios")}</p>
+      <div class="prose craft-guide" id="craft-guide"><h1>${esc(t("cs_" + step))}</h1></div>${whyHtml()}
+      ${scProfileChips()}<section class="craft-answer" id="craft-answer"></section>
+      <nav class="pager craft-pager"><a class="pager-prev" href="${craftHref("isms")}&topic=risk"><span>${esc(t("chPrev"))}</span>${esc(t("ps_isms"))}</a>
+        ${step === "landscape" ? `<a class="pager-next" href="#/risks?step=scenarios${s}"><span>${esc(t("chNext"))}</span>${esc(t("cs_scenarios"))}</a>` : ""}</nav></div></article>`;
+  setTitle(t("cs_" + step));
+  const box = document.getElementById("craft-answer");
+  if (S.sectors.length) ({ landscape: rkLandscape, scenarios: rkScenarios })[step](box);
+  if (await pageGuide(`content/craft/${step}.${S.lang}.md`, () => S.view === "risks" && (S.rkStep || "landscape") === step)) focusHeading(document.getElementById("craft-guide"));
+}
 function scWait(box) {
   if (scData) return false;
   box.innerHTML = `<p class="muted">${esc(t("loading"))}</p>`;
-  loadScenarios().then(() => { if (S.view === "craft" && ["landscape", "scenarios"].includes(CRAFT_STEPS[S.step - 1])) render(); })
+  loadScenarios().then(() => { if (S.view === "risks") render(); })
     .catch((e) => { box.innerHTML = `<p class="notice">${esc(t("scLoadErr"))} ${esc(e.message)}</p>`; });
   return true;
 }
@@ -44,7 +58,7 @@ export function rkStatus(noLink) {
   return `<p class="data-status">${esc(fmt(t("rkStatus"), rev, all.length))} · ${esc(t("rkStatusWip"))}${noLink ? "" : ` · <a href="#/scenarios?lang=${S.lang}">${esc(t("rkLibLink"))}</a>`}</p>`;
 }
 // Who attacks organisations like yours: the groups behind the scenarios, by where they were seen, with what they were after
-export function rkLandscape(box) {
+function rkLandscape(box) {
   if (scWait(box)) return;
   const prof = scProfileSet();
   const groups = { sector: [], any: [], other: [] };
@@ -73,7 +87,7 @@ export function rkLandscape(box) {
       <ul class="rk-group-sc">${scs.map((s) => `<li><a href="${scHref({ id: s.id })}">${esc(s.id)}</a> ${esc(s["title_" + S.lang])}<br><span class="hint">${esc(t("rkSeenAgainst"))} ${esc(s["seen_" + S.lang])}</span></li>`).join("")}</ul>
       <div class="rk-group-src">${esc(t("rkLatest"))}<br><a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(latest.ref.split(" (")[0])}</a>${latest.ref.split(" (")[0].includes(scYear(latest)) ? "" : `, ${esc(latest.date)}`}</div></article>`;
   const section = (key, list) => list.length ? `<h3>${esc(t("rkGroups_" + key))}</h3>${key === "any" ? `<p class="hint">${esc(t("rkGroupsAnyHint"))}</p>` : ""}${list.map(card).join("")}` : "";
-  box.innerHTML = `<div class="craft-card craft-strip"><div id="strip-profile"></div>${rkStatus()}</div>
+  box.innerHTML = `<div class="craft-card craft-strip">${rkStatus()}</div>
       <h2>${esc(t("rkAimsH"))}</h2><div class="rk-aims">${aims}</div>
       <h2>${esc(t("rkGroupsH"))}</h2>
       ${prof && !groups.sector.length ? `<p class="hint">${esc(t("rkNoneInSector"))}</p>` : ""}
@@ -86,7 +100,7 @@ let rkFilter = "all";
 const rkOpen = new Set(["sector", "any"]); // groups open, kept across redraws; the other sectors start folded
 // 3. The register: the scenarios to take into a risk assessment, in the layout of the SoA on step 6. The columns of the
 // download follow CISO Assistant's risk assessment, cut down to what public sources can fill
-export function rkScenarios(box) {
+function rkScenarios(box) {
   if (scWait(box)) return;
   const prof = scProfileSet(), soa = rkSoaSet();
   scRegPicked();
@@ -96,7 +110,7 @@ export function rkScenarios(box) {
   const gaps = (s) => (soa ? rkIso(s).filter((c) => !soa.has(c)) : []);
   const count = () => fmt(t("levelPicked"), SC.reg.ids.length, all.length);
   const rec = all.filter((s) => scWhere(s, prof) !== "other").map((s) => s.id);
-  box.innerHTML = `<div class="craft-card craft-strip"><div id="strip-profile"></div>${rkStatus()}
+  box.innerHTML = `<div class="craft-card craft-strip">${rkStatus()}
         ${soa ? "" : `<p class="hint">${esc(t("rkSoaCsf"))}</p>`}</div>
       <div class="rk-rec" id="rk-rec"></div>
       <section class="craft-card level-pane level-org" aria-labelledby="rk-title">

@@ -87,7 +87,7 @@ The real overlap of regimes is in the **public sector**. A budget fund manager r
 3. Keep one risk register with a "regime" field (internal control, cyber, ISMS), so that each report is a filter, not a separate piece of work.
 4. Assign roles to the three lines once and write down who among them is responsible for cyber risk.
 5. Put the deadlines, yearly assessment, policy review, management review, audit report, in one annual calendar.
-6. Map controls to ISO/IEC 27001 and CSF 2.0 so that one control covers the requirements of several acts; that is what [your Statement of Applicability](#/craft?step=1) does.
+6. Map controls to ISO/IEC 27001 and CSF 2.0 so that one control covers the requirements of several acts; that is what [your Statement of Applicability](#/craft?step=who) does.
 
 ## 8. What is already on the site
 

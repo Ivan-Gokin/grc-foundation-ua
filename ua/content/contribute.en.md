@@ -19,7 +19,6 @@ The order in which acts are mapped (laws first, then regulations sector by secto
 <li><a data-ic="error" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=mapping-error.yml" target="_blank" rel="noopener"><b>Found a wrong mapping?</b><span>"Report an error" is next to every mapping and at the bottom of every page: the form opens with the provision and the control filled in. Or fill in the form directly</span></a></li>
 <li><a data-ic="act" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=new-or-changed-act.yml" target="_blank" rel="noopener"><b>An act is missing or has changed?</b><span>Tell us through a short GitHub form</span></a></li>
 <li><a data-ic="report" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=scenario-source.yml" target="_blank" rel="noopener"><b>Know a recent report of an attack in Ukraine?</b><span>Send the link and one sentence on why it matters: a risk scenario will be built from it. Scenarios can also be reviewed on their pages</span></a></li>
-<li><a data-ic="scenario" href="#/scenarios?tab=propose"><b>Have a scenario ready?</b><span>Propose it through the form: it composes the scenario statement as you fill in the fields and opens a pull request on GitHub</span></a></li>
 <li><a data-ic="idea" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=idea.yml" target="_blank" rel="noopener"><b>Missing something for your work?</b><span>Describe the task and what gets in the way in a short form</span></a></li>
 </ul>
 ## Acknowledgements

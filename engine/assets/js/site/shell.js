@@ -5,7 +5,7 @@ import {
 } from "./core.js";
 import { craftHref } from "./links.js";
 import { sParam } from "./model.js";
-import { CRAFT_STEPS, LAST_STEP_KEY, PARTS, partOf } from "./profile.js";
+import { CRAFT_STEPS, LAST_STEP_KEY, stepNo } from "./profile.js";
 import { render } from "./render.js";
 import { actsMenuLine, bindHeaderSearch } from "./search.js";
 
@@ -19,7 +19,7 @@ export function renderShell() {
   const cur = (on) => (on ? ' aria-current="page"' : "");
   const menu = (id, label, on, body) => `<details class="nav-menu" id="${id}"><summary${cur(on)}>${esc(label)}</summary><div class="menu">${body}</div></details>`;
   const sub = ([v, k]) => `<li><a href="#/${v}"${cur(S.view === v)}>${esc(t(k))}</a></li>`;
-  // Intro, the baseline wizard, the register to explore freely, and the help chapters; Methodology is also in the footer
+  // The path, the register to explore freely, and the help chapters; Methodology is also in the footer
   // the reader's path: the SoA, then the risks that go with it, then the register to explore freely
   // the path (who you are … where to start) is the strip under the header; the header holds the rest
   // the Reference menu (acts, controls, scenarios, map and the tools), Updates, Contribute (the call to action) and
@@ -27,32 +27,27 @@ export function renderShell() {
   const repoUrl = (CFG.repoUrl || "").replace(/\/$/, "");
   const rich = (href, on, k, d, ext) => `<li><a href="${href}"${cur(on)}${ext ? ' target="_blank" rel="noopener"' : ""}><b>${esc(t(k))}</b><span>${esc(d)}</span></a></li>`;
   // two menus: «Довідник» (the reference: acts, controls, scenarios and the tools built on them) and «Про проєкт»
-  const dirOn = ["sources", "controls", "translations", "parameters", "checklist"].includes(S.view) || (S.view === "scenarios" && S.stab !== "propose");
+  const dirOn = ["sources", "controls", "parameters", "checklist", "scenarios"].includes(S.view);
   const dirBody = `<ul class="menu-rich">
         ${rich("#/sources", S.view === "sources", "navSources", actsMenuLine())}
         ${rich("#/controls", S.view === "controls", "navControls", t("navControlsD"))}
-        ${rich("#/scenarios", S.view === "scenarios" && S.stab !== "propose", "navScenarios", t("navScenariosD"))}
+        ${rich("#/scenarios", S.view === "scenarios", "navScenarios", t("navScenariosD"))}
         ${rich("#/about#about-ncs", false, "navMap", t("navMapD"))}
         ${rich("#/parameters", S.view === "parameters", "navParams", t("navParamsD"))}
-        ${rich(`#/checklist${S.sectors.length ? `?s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}
-        ${rich("#/translations", S.view === "translations", "navTranslations", t("navTranslationsD"))}</ul>`;
+        ${rich(`#/checklist${S.sectors.length ? `?s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}</ul>`;
   const aboutBody = `<ul class="menu-rich">
         ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
         ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
         ${repoUrl ? rich(repoUrl, false, "navGithub", t("navGithubD"), true) : ""}</ul>`;
-  // the way into the wizard: «Почати»; once there is a profile, «Продовжити · крок N з 4» to the step last seen
+  // the way into the path: «Почати»; once there is a profile, «Продовжити · N/3» to the step last seen
   const onCraft = S.view === "craft", last = store.get(LAST_STEP_KEY);
   const goStep = onCraft ? CRAFT_STEPS[S.step - 1] : S.sectors.length && CRAFT_STEPS.includes(last) ? last : "";
-  const goPart = goStep ? PARTS.indexOf(partOf(goStep)) + 1 : 0;
-  // on the wizard, a part of several screens says which one: «Крок 2/4 · 3/3»
-  const goScreens = goStep ? partOf(goStep).steps : [];
-  const goLabel = !goStep ? t("navStart") : !onCraft ? fmt(t("navContinue"), goPart, PARTS.length)
-    : goScreens.length > 1 ? fmt(t("navStepSub"), goPart, PARTS.length, goScreens.indexOf(goStep) + 1, goScreens.length) : fmt(t("navStepShort"), goPart, PARTS.length);
-  const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=about"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goLabel)}</span></a>`;
+  const goLabel = goStep ? fmt(t(onCraft ? "navStepShort" : "navContinue"), stepNo(goStep), CRAFT_STEPS.length) : t("navStart");
+  const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=who"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goLabel)}</span></a>`;
   const dropdown = (id, icon, k, on, body, cls = "") => `<details class="nav-menu" id="${id}"><summary${cur(on)}>${icon}<span>${esc(t(k))}</span></summary><div class="menu menu-wide${cls}">${body}</div></details>`;
   const nav = go + dropdown("dir-menu", ICON_BOOK, "navDirectory", dirOn, dirBody)
     + `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
-    + `<a href="#/contribute" data-view="contribute"${cur(S.view === "contribute" || (S.view === "scenarios" && S.stab === "propose"))}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
+    + `<a href="#/contribute" data-view="contribute"${cur(S.view === "contribute")}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
     + dropdown("about-menu", ICON_INFO, "navAbout", ["about", "method", "guide", "articles"].includes(S.view), aboutBody, " menu-narrow");
   const repo = (CFG.repoUrl || "").replace(/\/$/, "");
   document.getElementById("header").innerHTML = `

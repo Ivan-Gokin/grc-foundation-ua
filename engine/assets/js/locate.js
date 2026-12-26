@@ -1,7 +1,7 @@
 /* Finds the paragraph a provision cites in the text of its act (corpus/), from the reference as the mapping gives it:
    «ст. 8 ч. 2», «п. 14 розділу V», «пп. 108–109», «розд. II п. 6 Методичних рекомендацій ...», «додаток 2 до ...»,
    «ID.IM-04 (...)». Best effort: the reader is told the paragraph was found by its number, and can open the whole text.
-   Used by app.js in the browser and by engine/scripts/test_locate.js under node. */
+   Used by the site in the browser and by engine/scripts/test_locate.js under node. */
 (function (root) {
   "use strict";
   const ROMAN = "[IVXLC]+";

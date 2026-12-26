@@ -15,7 +15,7 @@ export async function loadAll() {
     optional(json("meta.json"), null), optional(json("datapackage.json"), null), optional(loadCsv("parameters.csv"), []),
     optional(loadCsv("documents.csv"), []), optional(loadCsv("doc_checklists.csv"), []), optional(loadCsv("review_sample.csv"), []), json("country.json")]);
   const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
-  const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx] = tables;
+  const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx, topics, ctlTopics] = tables;
   // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (engine/assets/js/engine.js)
   // what the code has to know about the country: names, kinds of acts, notices (country.json)
   D.country = country;
@@ -31,6 +31,9 @@ export async function loadAll() {
   // Ukraine's approximation of EU acts (data/approximation.csv), shown on the act's row in the register
   D.approxById = by(approx, "source_id");
   D.polById = by(pols);
+  // the parts of an ISMS, and the one each control belongs to
+  D.topics = topics.sort((a, b) => +a.sort - +b.sort);
+  D.topicOf = Object.fromEntries(ctlTopics.map((r) => [`${r.framework_id}|${r.control_id}`, r.topic_id]));
   D.cisBySub = {};
   csfPols.forEach((r) => (D.cisBySub[r.csf_id] = D.cisBySub[r.csf_id] || []).push(r.policy_id));
   D.relsOut = {}; D.relsIn = {};

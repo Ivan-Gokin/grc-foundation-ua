@@ -12,9 +12,9 @@
 
 <div class="hf-lanes">
 <section class="hf-card hf-lane here" aria-labelledby="hf-l1"><h3 class="hf-kicker" id="hf-l1">In Kreslenyk</h3><ol class="hf-steps">
-<li><b><a href="#/craft?step=1">Your acts</a></b><span>Which acts apply to you and who your regulator is.</span></li>
-<li><b><a href="#/craft?step=landscape">Risk scenarios</a></b><span>Attacks on organisations in your sector in Ukraine, from CERT-UA and researchers' reports: what the attacker exploited and which controls stop them.</span></li>
-<li><b><a href="#/craft?step=soa">A draft Statement of Applicability</a></b><span>For each control: whether it is mandatory, under which act, what exactly the act requires, and which scenarios it protects against.</span></li>
+<li><b><a href="#/craft?step=who">Your acts</a></b><span>Which acts apply to you and who your regulator is.</span></li>
+<li><b><a href="#/risks?step=landscape">Risk scenarios</a></b><span>Attacks on organisations in your sector in Ukraine, from CERT-UA and researchers' reports: what the attacker exploited and which controls stop them.</span></li>
+<li><b><a href="#/craft?step=isms">A draft Statement of Applicability</a></b><span>For each control: whether it is mandatory, under which act, what exactly the act requires, and which scenarios it protects against.</span></li>
 <li><b>A list of documents</b><span>Which documents the requirements go into; CIS templates for the basic ones.</span></li>
 <li><b><a href="data/ciso-assistant-libraries.zip" download>Libraries for the CISO Assistant GRC platform</a></b><span>Each mapped act as its own framework, already linked to the standards; and the risk scenario library.</span></li>
 </ol></section>
@@ -30,7 +30,7 @@
 
 <p class="hf-loop"><b>↻ When the acts change,</b> a <a href="#/subscribe">new release</a> comes out. Update the library in CISO Assistant and your answers to unchanged requirements stay; in Excel you carry the changes over by hand for now.</p>
 
-<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Start</a></p>
+<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=who">Start</a></p>
 
 </div>
 

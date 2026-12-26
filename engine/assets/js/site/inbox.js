@@ -3,7 +3,6 @@ import { D, L, S, app, esc, fmt, focusHeading, setTitle, store, t, uniq } from "
 import { csvCell, download } from "./files.js";
 import { actHref, discussLinks, ghProfile, mappingHref } from "./links.js";
 import { controlName, fwLabel, fwRow, sourceRef, verDate } from "./model.js";
-import { renderOwner } from "./owner.js";
 import { SC_FW } from "./scenarios.js";
 
 // ------------------------------------------------------------------ review inbox (the maintainer's)
@@ -62,11 +61,7 @@ function inboxData() {
   return { items, candidates, closed, reviewers: reviewers.size, multi: multi.length, agree };
 }
 
-// the two queues of the inbox: verdicts from the reviews, and the questions the AI reviews left to the owner
-export const inboxTabs = () => `<p class="ib-tabs">${[["reviews", "ibTabReviews", ""], ["owner", "ibTabOwner", "&tab=owner"]].map(([k, label, q]) =>
-  S.ibTab === k ? `<b aria-current="page">${esc(t(label))}</b>` : `<a href="#/inbox?lang=${S.lang}${q}">${esc(t(label))}</a>`).join("")}</p>`;
 export function renderInbox() {
-  if (S.ibTab === "owner") { renderOwner(); return; }
   setTitle(t("ibTitle"));
   const d = inboxData();
   const count = (st) => d.items.filter((it) => it.state === st).length;
@@ -85,7 +80,6 @@ export function renderInbox() {
   app.innerHTML = `<article class="page review inbox">
       <p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
       <h1>${esc(t("ibTitle"))} <span class="mp-id">${esc(D.meta ? D.meta.version : "")}</span></h1>
-      ${inboxTabs()}
       <p class="lead">${esc(t("ibLead"))}</p>
       <div class="rv-tiles">${tile(openVerdicts, fmt(t("ibTileOpen"), d.reviewers), "muted")}${tile(d.items.length, fmt(t("ibTileLinks"), D.mappings.length.toLocaleString(S.lang === "uk" ? "uk-UA" : "en-GB")), "muted")}${tile(ruling, t("ibTileRuling"), "bad")}${tile(d.multi ? Math.round((d.agree / d.multi) * 100) + "%" : "—", fmt(t("ibTileAgree"), d.multi), "ok")}</div>
       ${d.closed ? `<p class="hint">${esc(fmt(t("ibClosed"), d.closed))}</p>` : ""}

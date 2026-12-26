@@ -1,11 +1,12 @@
-// End-to-end smoke tests of the built site in a real browser (Playwright, Chromium): the user's paths through the
-// current site (v1), recorded before the rewrite so the new site can show it gives the same results
-// (BLUEPRINT_V2 §8: five Playwright smoke tests; personas in ua/tests/golden/golden_personas.yaml).
+// End-to-end smoke tests of the built site in a real browser (Playwright, Chromium): the user's paths through it
+// (personas in ua/tests/golden/golden_personas.yaml).
 //   1 questionnaire  the step-1 answers of every persona that has them give exactly its profile (sectors)
-//   2 soa-export     the SoA step shows the controls the golden SoA requires, and its CSV and XLSX downloads work
-//   3 register       the register (#/sources) lists the acts the golden SoA names, for every persona
-//   4 review         a mapping review is marked, signed and downloaded, and the file passes engine/scripts/reviews.py check
-//   5 no-egress      every view, in Ukrainian and English, renders with no script error and no request off the site
+//   2 topics         every control stands in one topic with its lock, and so does every requirement without a control and every value
+//   3 soa-export     the last step's CSV holds the controls the golden SoA requires, and the XLSX is a workbook
+//   4 old-links      addresses of the former wizard and of the pages that are gone open the right place
+//   5 register       the register (#/sources) lists the acts the golden SoA names, for every persona
+//   6 review         a mapping review is marked, signed and downloaded, and the file passes engine/scripts/reviews.py check
+//   7 no-egress      every view, in Ukrainian and English, renders with no script error and no request off the site
 // Every test also fails on a request to another host or a script error (zero-egress: nothing leaves the browser).
 //   python3 engine/scripts/build.py && node engine/scripts/test_e2e.js        run all (serves _site/ on a local port)
 //   node engine/scripts/test_e2e.js --only register,review              run some
@@ -85,23 +86,91 @@ async function download(page, selector) {
   return { name: d.suggestedFilename(), file: await d.path() };
 }
 
-// --- the five tests -----------------------------------------------------------------------------------------------
+// --- the tests ----------------------------------------------------------------------------------------------------
 const TESTS = {
   async questionnaire(browser, base, fails) {
     const withAnswers = PERSONAS.filter((x) => x.answers);
     for (const p of withAnswers) {
       await withPage(browser, base, fails, `questionnaire/${p.id}`, async (page) => {
-        await page.goto(`${base}#/craft?step=about`);
+        await page.goto(`${base}#/craft?step=who`);
         await page.waitForSelector("#q-go");
         for (const box of await page.$$("#app input[type=checkbox]:checked")) await box.uncheck(); // clear the defaults
         for (const [q, val] of Object.entries(p.answers)) for (const v of [].concat(val)) await page.check(`input[name="${q}"][value="${v}"]`);
         await page.click("#q-go");
-        await page.waitForURL(/step=profile/);
+        await page.waitForURL(/step=isms/);
         const d = setDiff(p.sectors, sectorsOf(page.url()));
         if (d) fails.push(`questionnaire/${p.id}: the answers give another profile: ${d}`);
       });
     }
     return `${withAnswers.length} personas answered`;
+  },
+
+  async topics(browser, base, fails) {
+    const KrEngine = require("../assets/js/engine.js");
+    const t = (f) => parseCsv(fs.readFileSync(path.join(SITE, "data", f), "utf8"));
+    const D = KrEngine.indexCore({}, { country: JSON.parse(fs.readFileSync(path.join(SITE, "data/country.json"), "utf8")),
+      sources: t("sources.csv"), sectors: t("sectors.csv"), appl: t("applicability.csv"), provs: t("provisions.csv"), maps: t("mappings.csv") });
+    const E = KrEngine.create(D), params = t("parameters.csv");
+    const table = parseCsv(fs.readFileSync(path.join(SITE, "data/control_topics.csv"), "utf8"));
+    let n = 0, nv = 0;
+    for (const p of PERSONAS) {
+      for (const fw of ["iso27001-2022", "csf-2.0"]) {
+        const label = `topics/${p.id}/${fw}`;
+        await withPage(browser, base, fails, label, async (page) => {
+          await page.goto(`${base}#/craft?lang=uk&s=${p.sectors.join(",")}&step=isms&fw=${fw}&fwc=1`);
+          await page.click("#tp-open");
+          const got = await page.$$eval("details.topic[data-topic]", (ts) => ts.flatMap((x) => [...x.querySelectorAll(".soa-row")].map((r) =>
+            ({ topic: x.dataset.topic, id: r.querySelector(".ctl-id").textContent, law: r.classList.contains("soa-required"), locked: !r.querySelector("input[data-pick]") }))));
+          const mine = table.filter((r) => r.framework_id === fw);
+          const key = (r) => `${r.topic}|${r.id}`;
+          if (new Set(got.map((r) => r.id)).size !== got.length) fails.push(`${label}: a control is shown twice`);
+          const d = setDiff(mine.map((r) => `${r.topic_id}|${r.control_id}`), got.map(key));
+          if (d) fails.push(`${label}: controls in the topics: ${d}`);
+          const want = Object.keys(GOLDEN[p.id].frameworks[fw].required);
+          const e = setDiff(want, got.filter((r) => r.law && r.locked).map((r) => r.id));
+          if (e) fails.push(`${label}: controls locked by law differ from the golden SoA: ${e}`);
+          // the count on the filter says the same
+          const pill = (await page.locator('[data-fn="required"]').innerText()).trim();
+          if (+pill !== want.length) fails.push(`${label}: the page says ${pill} required, the golden SoA ${want.length}`);
+          // counted here from the data: the requirements no control covers, and the values the law sets
+          const st = { sectors: p.sectors, scope: "core", rec: false }, exp = E.expandedSectors(p.sectors);
+          const gaps = D.mappings.filter((m) => m.framework_id === fw && !m.control_id && m.relationship === "no_relationship"
+            && D.provById[m.provision_id].provision_type !== "definitional" && E.provisionVisible(D.provById[m.provision_id], exp, st)).length;
+          const gapsOn = await page.locator("#topic-obligations .gap-list > li").count();
+          if (gaps !== gapsOn) fails.push(`${label}: ${gapsOn} requirements without a control on the page, ${gaps} in the data`);
+          const topicOf = Object.fromEntries(table.map((r) => [`${r.framework_id}|${r.control_id}`, r.topic_id]));
+          const values = new Set(params.filter((r) => E.provisionVisible(D.provById[r.provision_id], exp, st)
+            && (!r.addressee || E.termsFor(r.addressee, exp, E.selectedDown(p.sectors)).length))
+            .map((r) => [topicOf[`${r.framework_id}|${r.control_id}`], r.measure, r.subject, r.kind, r.operator, r.value, r.unit, r.provision_id.split(":")[0], r.condition_uk].join("|"))).size;
+          const valuesOn = await page.locator("details.topic[data-topic] .tpv-l").count();
+          if (values !== valuesOn) fails.push(`${label}: ${valuesOn} values set by law on the page, ${values} in the data`);
+          n += want.length + gaps; nv += values;
+        });
+      }
+    }
+    return `${n} requirements and ${nv} values of ${PERSONAS.length} personas in their topics`;
+  },
+
+  async "old-links"(browser, base, fails) {
+    const s = "s=banks,personal-data";
+    const cases = [
+      ["craft?step=1", "#/craft", "step=who"], ["craft?step=about", "#/craft", "step=who"], ["craft?step=2&s=general", "#/craft", "step=isms"],
+      ["craft?step=profile", "#/craft", "step=who"], [`craft?step=6&${s}`, "#/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "#/craft", "fw=csf-2.0"],
+      [`craft?step=acts&${s}`, "#/craft", "step=isms", "#topic-obligations[open]"], [`craft?step=landscape&${s}`, "#/risks", "step=landscape"],
+      [`craft?step=scenarios&${s}`, "#/risks", "step=scenarios"], [`risks?step=3&${s}`, "#/risks", "step=scenarios"], ["risks?step=1", "#/craft", "step=who"],
+      ["translations?std=csf-2.0", "#/method", ""], ["scenarios?tab=propose", "#/contribute", ""], ["inbox?tab=owner", "#/inbox", ""],
+      ["guide?c=requirements", "#/craft", "step=isms"], ["scenarios?id=S1", "#/scenarios", "id=S1"], ["start", "#/craft", "step=who"],
+    ];
+    for (const [from, view, part, sel] of cases) {
+      await withPage(browser, base, fails, `old-links/${from}`, async (page) => {
+        await page.goto(`${base}#/${from}`);
+        await page.waitForSelector("#app h1");
+        if (sel) await page.waitForSelector(sel);
+        const hash = new URL(page.url()).hash;
+        if (!hash.startsWith(view) || !hash.includes(part)) fails.push(`old-links/${from}: opened ${hash}`);
+      });
+    }
+    return `${cases.length} addresses`;
   },
 
   async "soa-export"(browser, base, fails) {
@@ -110,7 +179,7 @@ const TESTS = {
       const p = PERSONAS.find((x) => x.id === id);
       const label = `soa-export/${id}/${fw}`;
       await withPage(browser, base, fails, label, async (page) => {
-        await page.goto(`${base}#/craft?lang=uk&s=${p.sectors.join(",")}&step=soa&fw=${fw}&fwc=1`);
+        await page.goto(`${base}#/craft?lang=uk&s=${p.sectors.join(",")}&step=take&fw=${fw}&fwc=1`);
         await page.waitForSelector("#soa-csv");
         // CSV: the rows the law requires (applicable, «Закон») are the golden SoA's required controls among the rows
         const csv = await download(page, "#soa-csv");
@@ -123,10 +192,6 @@ const TESTS = {
         const want = Object.keys(GOLDEN[id].frameworks[fw].required).filter((c) => ids.has(c));
         const d = setDiff(want, law);
         if (d) fails.push(`${label}: CSV rows required by law differ from the golden SoA: ${d}`);
-        // the pill «required by law N» on the page says the same number
-        const pills = await page.locator("button.rv-pill").allInnerTexts();
-        const pill = pills.map((x) => x.match(/^вимагає закон\s+(\d+)/)).find(Boolean);
-        if (!pill || +pill[1] !== law.length) fails.push(`${label}: the page says ${pill ? pill[1] : "nothing"} required, the CSV ${law.length}`);
         // XLSX: a workbook (a ZIP file) under the expected name
         const x = await download(page, "#soa-xlsx");
         const head = fs.readFileSync(x.file).subarray(0, 2).toString("latin1");
@@ -229,9 +294,9 @@ const TESTS = {
   },
 
   async "no-egress"(browser, base, fails) {
-    const craft = ["about", "profile", "actors", "framework", "acts", "landscape", "scenarios", "soa"].map((s) => `craft?step=${s}&s=banks,personal-data`);
+    const craft = ["who", "isms", "take"].map((s) => `craft?step=${s}&s=banks,personal-data`).concat(["landscape", "scenarios"].map((s) => `risks?step=${s}&s=banks,personal-data`));
     const views = ["home", ...craft, "controls?s=banks,personal-data", "sources", "method", "articles", "about", "contribute", "review",
-      "mapping", "inbox", "scenarios", "subscribe", "translations", "parameters", "checklist", "guide"];
+      "mapping", "inbox", "scenarios", "subscribe", "parameters", "checklist", "guide"];
     let n = 0;
     for (const lang of ["uk", "en"]) {
       await withPage(browser, base, fails, `no-egress/${lang}`, async (page) => {

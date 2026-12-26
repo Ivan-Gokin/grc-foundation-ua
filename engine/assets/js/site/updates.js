@@ -93,7 +93,7 @@ function renderSubscribeNow() {
   const repo = (CFG.repoUrl || "").replace(/\/$/, "");
   app.innerHTML = `<article class="page subscribe"><h1>${esc(t("subTitle"))}</h1>
       <p class="lead">${esc(t("subLead"))}</p>
-      ${S.sectors.length ? `<p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref("profile")}">${esc(t("craftAdjust"))}</a></p>` : scProfileChips()}
+      ${S.sectors.length ? `<p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref("isms")}">${esc(t("craftAdjust"))}</a></p>` : scProfileChips()}
       ${recentHtml}
       <h2>${esc(t("subSubH"))}</h2>
       <fieldset class="sub-picks"><legend>${esc(t("subPickLegend"))}</legend>

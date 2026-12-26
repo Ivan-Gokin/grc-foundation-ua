@@ -8,7 +8,7 @@ export const FILES = [
   "site/provisions.csv", "site/mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
   "sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/profiles.csv",
   "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "decisions.csv", "policies.csv", "csf_policies.csv",
-  "questionnaire.csv", "approximation.csv",
+  "questionnaire.csv", "approximation.csv", "topics.csv", "control_topics.csv",
 ];
 // The emblem: three 60-degree rhombuses (governance, risk, compliance) turning around a triangle, inside a hexagon.
 // Decorative next to the site name, so it is hidden from screen readers.
@@ -52,7 +52,7 @@ export function themeButton() {
     };
   });
 }
-export const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "translations", "parameters", "checklist"];
+export const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "parameters", "checklist"];
 export const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
 export const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"];
 // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before

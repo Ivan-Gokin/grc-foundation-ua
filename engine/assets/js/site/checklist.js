@@ -76,9 +76,9 @@ function drawCkList(doc) {
   const prof = document.getElementById("ck-profile");
   const off = rows.filter((x) => !x.s.applies).length;
   prof.innerHTML = S.sectors.length
-    ? `<p class="hint">${esc(t("cs_profile"))}: ${esc(ckProfileText())} · <a href="${craftHref("profile")}">${esc(t("craftAdjust"))}</a></p>
+    ? `<p class="hint">${esc(t("cs_profile"))}: ${esc(ckProfileText())} · <a href="${craftHref("isms")}">${esc(t("craftAdjust"))}</a></p>
         ${off ? `<label class="toggle"><input type="checkbox" id="ck-all"${CK.all ? " checked" : ""}><span>${esc(fmt(t("ckAll"), off))}</span></label>` : ""}`
-    : `<p>${esc(t("noOrgType"))} <a href="#/craft?step=about">${esc(t("noOrgTypeLink"))}</a></p>`;
+    : `<p>${esc(t("noOrgType"))} <a href="#/craft?step=who">${esc(t("noOrgTypeLink"))}</a></p>`;
   const all = prof.querySelector("#ck-all");
   if (all) all.onchange = () => { CK.all = all.checked; drawCkList(doc); drawCkCheck(doc); };
   const req = shown.filter((x) => x.s.status === "required").length;
@@ -261,9 +261,9 @@ function aiModeKey() {
 }
 export function aiProfileHtml() {
   const k = aiModeKey();
-  if (!k) return `<div class="craft-card ai-profile"><p>${esc(t("aiProfileNone"))} <a href="#/craft?step=about">${esc(t("noOrgTypeLink"))}</a></p></div>`;
+  if (!k) return `<div class="craft-card ai-profile"><p>${esc(t("aiProfileNone"))} <a href="#/craft?step=who">${esc(t("noOrgTypeLink"))}</a></p></div>`;
   const rows = [1, 2, 3].map((m) => `<tr><th scope="row">${esc(t("aiMode" + m))}</th><td><span class="badge ai-v ai-v-${esc(t(`aiV_${k}_${m}`))}">${esc(t("aiVerdict_" + t(`aiV_${k}_${m}`)))}</span> ${esc(t(`aiW_${k}_${m}`))}</td></tr>`).join("");
-  return `<div class="craft-card ai-profile"><p class="hint">${esc(t("cs_profile"))}: ${esc(ckProfileText())} · <a href="${craftHref("profile")}">${esc(t("craftAdjust"))}</a></p>
+  return `<div class="craft-card ai-profile"><p class="hint">${esc(t("cs_profile"))}: ${esc(ckProfileText())} · <a href="${craftHref("isms")}">${esc(t("craftAdjust"))}</a></p>
       <div class="table-wrap"><table class="system ai-modes"><thead><tr><th scope="col">${esc(t("aiColMode"))}</th><th scope="col">${esc(t("aiColYou"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="hint">${esc(t("aiProfileNote"))}</p></div>`;
 }

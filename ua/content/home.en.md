@@ -6,10 +6,10 @@
 
 <p class="hf-subline">Next step: automate checking your controls (GRC engineering).</p>
 
-<p class="hf-lead">One ISMS for all your acts, with no duplicated requirements. Go through four steps from “Who you are” to “Where to start” and get an Excel file: which ISO 27001 or NIST CSF controls you need, which provision of which act says so, and which attacks on your sector they protect against.</p>
+<p class="hf-lead">One ISMS for all your acts, with no duplicated requirements. Say who you are, look over your ISMS topic by topic, and take away an Excel file: which ISO 27001 or NIST CSF controls you need, which provision of which act says so, and which attacks on your sector they protect against.</p>
 
-<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=1">Start</a><a class="btn btn-lg" href="#/craft?step=6&s=banks,personal-data">Example for a bank</a></p>
-<p class="home-alt">Only need the risk scenarios? <a href="#/craft?step=landscape">Who attacks your sector →</a></p>
+<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=who">Start</a><a class="btn btn-lg" href="#/craft?step=isms&s=banks,personal-data">Example for a bank</a></p>
+<p class="home-alt">Only need the risk scenarios? <a href="#/risks?step=landscape">Who attacks your sector →</a></p>
 
 <figure class="hf-art"><img class="hf-art-light" src="assets/img/hero-machine.en.light.svg" alt="" width="460" height="300"><img class="hf-art-dark" src="assets/img/hero-machine.en.dark.svg" alt="" width="460" height="300"></figure>
 
@@ -17,11 +17,10 @@
 
 <p class="hf-note">You answer a few questions on the first step; the site fills in the rest for you, and you only need to look it over. It takes about a minute, and your answers are not sent anywhere. <span id="home-count"></span></p>
 
-<ol class="hf-how" aria-label="Four steps">
-<li><a href="#/craft?step=about"><span class="hf-how-n">1</span><b>Who you are</b><span>Six questions: what you do, what information you process, whether you run critical infrastructure, cloud and AI, the EU market, a role in cyber incident response.</span></a></li>
-<li><a href="#/craft?step=actors"><span class="hf-how-n">2</span><b>What the law requires</b><span>Your regulators, your standard (ISO 27001 or NIST CSF) and the acts that apply to you.</span></a></li>
-<li><a href="#/craft?step=landscape"><span class="hf-how-n">3</span><b>Who is attacking you</b><span>Scenarios of attacks on organisations in your sector in Ukraine.</span></a></li>
-<li><a href="#/craft?step=soa"><span class="hf-how-n">4</span><b>Where to start</b><span>A Statement of Applicability in Excel: the controls, the provisions of the acts they come from, and the scenarios they protect against.</span></a></li>
+<ol class="hf-how hf-how-3" aria-label="Three steps">
+<li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Who you are</b><span>Six questions: what you do, what information you process, whether you run critical infrastructure, cloud and AI, the EU market, a role in cyber incident response.</span></a></li>
+<li><a href="#/craft?step=isms"><span class="hf-how-n">2</span><b>Your ISMS</b><span>Sixteen topics, from leadership to backups: what to do, by when, which of it is mandatory, and who attacks your sector.</span></a></li>
+<li><a href="#/craft?step=take"><span class="hf-how-n">3</span><b>Take it away</b><span>A Statement of Applicability in Excel or CISO Assistant: the controls, the provisions of the acts they come from, and the scenarios they protect against.</span></a></li>
 </ol>
 
 

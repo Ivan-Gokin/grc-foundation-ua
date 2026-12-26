@@ -15,7 +15,7 @@ export function parentNoteHtml() {
       ${esc(t("craftParentPick"))} ${kidsOf(id).map((k) => `<button type="button" class="link-btn" data-swap="${esc(id)}" data-to="${esc(k)}">${esc(secLabel(k))}</button>`).join(" · ")}</p>`).join("");
 }
 // the swap buttons of parentNoteHtml(): replace the bare code by the picked narrower one
-export function bindSwap(root, rerender) {
+function bindSwap(root, rerender) {
   root.querySelectorAll("button[data-swap]").forEach((b) => { b.onclick = () => { S.sectors = S.sectors.filter((x) => x !== b.dataset.swap).concat(b.dataset.to); rerender(); }; });
 }
 export function sectorChips(withSearch = true) {
@@ -26,7 +26,7 @@ export function sectorChips(withSearch = true) {
     return `<details class="chip-group"${open ? " open" : ""}><summary>${esc(L(g, "label"))}</summary>${items.map(chip).join("")}</details>`;
   }).join("");
   return `<fieldset class="chips"><legend>${esc(t("orgType"))}</legend>
-      <p class="hint">${esc(t("orgTypeHint"))} <a href="#/craft?step=1">${esc(t("orgTypeQuiz"))}</a></p>
+      <p class="hint">${esc(t("orgTypeHint"))} <a href="#/craft?step=who">${esc(t("orgTypeQuiz"))}</a></p>
       ${withSearch ? searchBox() : ""}
       ${!S.sectors.length ? (withSearch ? `<p class="none-note">${esc(t("noOrgType"))}</p>` : "") : S.sectors.every((id) => id === "general") ? `<p class="none-note">${esc(t("orgTypeGeneral"))}</p>` : ""}
       ${withSearch ? parentNoteHtml() : ""}

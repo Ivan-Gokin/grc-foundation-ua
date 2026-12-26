@@ -1,6 +1,6 @@
 # Roles and authorities
 
-<p class="chapter-lead">Settle this before you <a href="#/craft?step=1">build your Statement of Applicability</a>: every requirement and control on it needs someone who owns it. Start with people: who decides, who does the work, who checks.</p>
+<p class="chapter-lead">Settle this before you <a href="#/craft?step=who">build your Statement of Applicability</a>: every requirement and control on it needs someone who owns it. Start with people: who decides, who does the work, who checks.</p>
 
 ## Why it matters
 

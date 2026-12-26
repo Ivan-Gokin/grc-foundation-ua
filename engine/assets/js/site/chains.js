@@ -57,7 +57,7 @@ export function drawApplicable(box, compact) {
     return `<li>${node(id)}${ch.length && depth < 8 ? `<ul>${ch.map((k) => walk(k, depth + 1, seen)).join("")}</ul>` : ""}</li>`;
   };
   const chainsHtml = chained.map((id) => `<ul class="tree aa-chain">${walk(id, 0, new Set([id]))}</ul>`).join("");
-  // on the wizard's step the acts come first as one flat list; how they hang together folds away
+  // on the path the acts come first as one flat list; how they hang together folds away
   const flat = [...keep].sort(byRank);
   if (compact) {
     box.innerHTML = `<section class="aa" id="aa">

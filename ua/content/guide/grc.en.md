@@ -1,6 +1,6 @@
 # GRC engineering
 
-<p class="chapter-lead">What you build when you <a href="#/craft?step=1">build your Statement of Applicability</a> is the foundation for automating controls: a minimal, integrated set of requirements for each asset.</p>
+<p class="chapter-lead">What you build when you <a href="#/craft?step=who">build your Statement of Applicability</a> is the foundation for automating controls: a minimal, integrated set of requirements for each asset.</p>
 
 *Covers: ISO/IEC 27001:2022, clauses 5-10 · harmonised structure of ISO management system standards · NIST CSF 2.0, GOVERN function*
 

@@ -2,7 +2,7 @@
 
 Select the scenarios that could happen to you. The library is still small, so nothing is selected by default: the ones recommended for your industry take one click.
 
-The scenarios you select go into a cyber risk register, and the controls against them are marked on the "Where to start" step. The register downloads there together with your Statement of Applicability: as a sheet in the same Excel file, or in the archive for CISO Assistant.
+The scenarios you select go into a cyber risk register, and the controls against them are marked in the topics of your ISMS. The register downloads there together with your Statement of Applicability: as a sheet in the same Excel file, or in the archive for CISO Assistant.
 
 The register's columns follow CISO Assistant's risk assessment, cut down to what public sources can fill: the scenario, who is behind it, where it was seen and the controls to consider. The rest is yours to do in your own tool:
 

@@ -1,5 +1,5 @@
 /* Compliant ISMS Kreslenyk: who an act and its provisions apply to, and which controls they drive.
- * Pure functions over the loaded data, with no DOM: the site (app.js) and the regression test
+ * Pure functions over the loaded data, with no DOM: the site (site/*.js) and the regression test
  * (engine/scripts/test_soa.js) run the same code. Browser: window.KrEngine; Node: require("./engine.js"). */
 (function (root) {
   "use strict";

@@ -11,7 +11,7 @@ data/quality_history.csv keeps one row per data release, so the trend shows.
 
 What is counted:
   coverage   in-force acts that set requirements, restricted text included (the site's figure, reqActs and
-             reqStats in app.js), split as the register chart splits them: done (mapped: at least one provision
+             reqStats in the site), split as the register chart splits them: done (mapped: at least one provision
              mapped to a control; or processed without a counterpart: every provision that could be mapped has a
              mapping row, «—» included, and the others only delegate or define, or the act's requirements are
              mapped in the rows of the acts named in its mapped_via), not done with a public text (the work left),
@@ -109,7 +109,7 @@ def compute():
     for r in _csv(CORPUS / "index.csv"):
         corpus.setdefault(r["source_id"], []).append(r)
 
-    # coverage, as the site counts it (reqActs in app.js): acts in force with requirements, restricted text included;
+    # coverage, as the site counts it (reqActs in the site): acts in force with requirements, restricted text included;
     # the figures about texts and AI review stay with the acts whose text is public
     acts = [s for s in sources if s["scope"] == "core" and s["status"] == "in_force" and s["role"] == "requirements"]
     open_acts = [s for s in acts if s["text_access"] != "restricted"]

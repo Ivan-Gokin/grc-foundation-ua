@@ -9,7 +9,7 @@ const PRM_KINDS = ["deadline", "frequency", "retention", "minimum", "maximum"];
 const PS = { only: true, act: "incidents", kind: "", q: "" };
 export const prmAct = (r) => r.provision_id.split(":")[0];
 export const prmVal = (r) => `${{ "<=": "≤ ", ">=": "≥ " }[r.operator] || ""}${r.value} ${t("prmU_" + r.unit)}`;
-const prmSize = (r) => +r.value * (PRM_MIN[r.unit] || 1);
+export const prmSize = (r) => +r.value * (PRM_MIN[r.unit] || 1);
 function prmProfiles(rows) {
   const b53 = Object.fromEntries(D.b53.map((c) => [c.id, c]));
   const by = new Map();

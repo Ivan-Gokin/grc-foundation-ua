@@ -7,7 +7,6 @@ import { writeHash } from "./route.js";
 // Bands of bodies (actors.csv) above the organisation and its information systems. Every count and link is
 // computed from the register, so the map follows the data. Relations (actor_relations.csv) are drawn only for
 // the selected body, to keep the picture readable.
-const MAP_BANDS = ["coord", "main", "other"];
 // acts in force in the core register that put requirements on organisations
 // (the same acts the list shows by default: no drafts, repealed, context or records management)
 function actsIssuedBy(id) {
