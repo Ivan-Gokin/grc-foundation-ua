@@ -326,16 +326,23 @@ def write_csv(path, fields, rows):
 
 def bust_cache(page):
     """Add ?v=<content hash> to the page's own scripts and stylesheets, so a browser that cached the previous
-    version (GitHub Pages lets browsers keep files for 10 minutes) fetches the new ones as soon as it gets the page."""
-    import hashlib
-    import re
-    html = page.read_text(encoding="utf-8")
+    version (GitHub Pages lets browsers keep files for 10 minutes) fetches the new ones as soon as it gets the page.
+    The site's modules (assets/js/site/) import each other, so they all carry one version, the hash of the whole set, in
+    the page and in their imports: two versions of one module would run twice. The page also names every module, so the
+    browser fetches them at once instead of one import after another."""
+    modules = sorted((OUT / "assets" / "js" / "site").glob("*.js"))
+    whole = hashlib.sha256(b"".join(f.read_bytes() for f in modules)).hexdigest()[:10]
+    for f in modules:
+        f.write_text(re.sub(r'(from "\./[\w-]+\.js)"', rf'\1?v={whole}"', f.read_text(encoding="utf-8")), encoding="utf-8")
+    text = page.read_text(encoding="utf-8")
 
     def stamp(m):
         f = OUT / m.group(2)
-        v = hashlib.sha256(f.read_bytes()).hexdigest()[:10] if f.exists() else ""
+        v = whole if f in modules else hashlib.sha256(f.read_bytes()).hexdigest()[:10] if f.exists() else ""
         return f'{m.group(1)}="{m.group(2)}?v={v}"' if v else m.group(0)
-    page.write_text(re.sub(r'(src|href)="(assets/[^"?]+\.(?:js|css))"', stamp, html), encoding="utf-8")
+    text = re.sub(r'(src|href)="(assets/[^"?]+\.(?:js|css))"', stamp, text)
+    preload = "".join(f'  <link rel="modulepreload" href="assets/js/site/{f.name}?v={whole}">\n' for f in modules)
+    page.write_text(text.replace("</head>", preload + "</head>", 1), encoding="utf-8")
 
 
 _POLICIES = {}
