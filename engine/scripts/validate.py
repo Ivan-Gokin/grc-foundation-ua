@@ -334,6 +334,23 @@ def check_country(acts, codes):
             re.compile(rx)
 
 
+def check_topics():
+    """topics.csv and control_topics.csv: every clause requirement, control and subcategory hangs on exactly one topic."""
+    topics = {r["id"]: r for r in load("topics.csv")}
+    for r in topics.values():
+        for f in ("name_uk", "name_en", "do_uk", "do_en"):
+            if not r[f].strip():
+                err("topics.csv", r, f"empty {f}")
+    rows = load("control_topics.csv")
+    got = Counter((r["framework_id"], r["control_id"]) for r in rows)
+    want = {(fw["id"], c["id"]) for fw in load("frameworks.csv") if fw["tier"] == "organisation"
+            for c in load(fw["controls_file"]) if c["level"] in ("requirement", "control", "subcategory")}
+    for what, xs in (("no topic", want - set(got)), ("not a control", set(got) - want), ("more than one topic", {k for k, n in got.items() if n > 1})):
+        errors.extend(f"control_topics.csv: {fw} {c}: {what}" for fw, c in sorted(xs))
+    errors.extend(f"control_topics.csv: unknown topic '{x}'" for x in sorted({r["topic_id"] for r in rows} - set(topics)))
+    errors.extend(f"topics.csv: '{x}' has no control" for x in sorted(set(topics) - {r["topic_id"] for r in rows}))
+
+
 def unique(name, rows, key="id", pattern=ID_RE):
     seen = set()
     for r in rows:
@@ -1009,6 +1026,7 @@ def main():
                 err("owner_questions.csv", r, "empty question_uk")
 
     check_country(sources, sectors)
+    check_topics()
 
     if stats:
         print("Sources by scope:", dict(Counter(r["scope"] for r in src_rows)))

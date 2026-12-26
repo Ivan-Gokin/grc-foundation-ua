@@ -2129,6 +2129,89 @@
       }
     },
     {
+      "name": "topics",
+      "path": "topics.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The parts of an ISMS the site shows a reader: a name and one sentence on what to do. The project's own wording, drafted with AI and not reviewed.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "name_uk",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "do_uk",
+            "type": "string",
+            "description": "What to do, in one sentence, Ukrainian."
+          },
+          {
+            "name": "do_en",
+            "type": "string",
+            "description": "The same in English."
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "control-topics",
+      "path": "control_topics.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The topic each control, clause requirement and subcategory belongs to: exactly one. Acts reach a topic through their mappings to controls, so a new act needs no row here.",
+      "schema": {
+        "fields": [
+          {
+            "name": "framework_id",
+            "type": "string"
+          },
+          {
+            "name": "control_id",
+            "type": "string"
+          },
+          {
+            "name": "topic_id",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "framework_id",
+          "control_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "framework_id",
+            "reference": {
+              "resource": "frameworks",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "topic_id",
+            "reference": {
+              "resource": "topics",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "translation-editions",
       "path": "translation_editions.csv",
       "format": "csv",
