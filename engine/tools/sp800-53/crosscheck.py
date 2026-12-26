@@ -15,15 +15,15 @@ compared with the provision's mappings to the other framework:
 This is a check, not a source: it never adds, changes or approves a mapping. «Unsupported» is not «wrong» (the NIST files
 are sparse and have no relationship types) and «supported» is not «right» (both mappings mostly come from one AI).
 
-Inputs: data/sp800-53/map_csf-2.0_sp800-53r5.csv and map_sp800-53r5_iso27001-2022.csv (written by derive.py), mappings/*.xlsx.
+Inputs: engine/catalogs/sp800-53/map_csf-2.0_sp800-53r5.csv and map_sp800-53r5_iso27001-2022.csv (written by derive.py), ua/mappings/*.xlsx.
 Outputs (sorted, rerunnable):
-  data/sp800-53/crosscheck.csv   the unsupported rows, the most unusual first:
+  ua/data/sp800-53/crosscheck.csv   the unsupported rows, the most unusual first:
       usual_support  share of this control's other rows that are supported; a high share makes the exception worth a look
       no_overlap     yes when none of the provision's mappings is supported
       has            the provision's controls in the other framework
       nist_expects   the controls NIST links to this one there
       decision       REG-EU-01 when the link comes from ENISA's mapping table; these rows are last
-  data/sp800-53/crosscheck_missing.csv   the reverse check: controls a provision may lack. NIST links a CSF subcategory to
+  ua/data/sp800-53/crosscheck_missing.csv   the reverse check: controls a provision may lack. NIST links a CSF subcategory to
                                  about nine ISO controls, so its links alone suggest far too much. A control is listed
                                  only when NIST links it to one the provision has (not just through «policy and
                                  procedures») and at least USUAL of the other provisions with that one have both:
@@ -198,13 +198,13 @@ def report(links, prov, out, act, enisa, rows, absent, seen):
           "зіставленнями довільного іншого положення.", "",
           f"Положень, у яких жодне зіставлення не має опори: {len({r[0] for r in rows if r[4] == 'yes'})}.", "",
           "## Черга на вичитку", "",
-          f"`data/sp800-53/crosscheck.csv`: {len(rows)} рядків без опори. Угорі ті, де розбіжність найнезвичніша: цей захід в "
+          f"`ua/data/sp800-53/crosscheck.csv`: {len(rows)} рядків без опори. Угорі ті, де розбіжність найнезвичніша: цей захід в "
           "інших положеннях зазвичай має опору (`usual_support`). Стовпець `has` — що положення має в іншому фреймворку, "
           "`nist_expects` — чого очікував би NIST.", "",
           "Рядки з `decision` стоять у кінці. Їхні зв'язки взято з таблиці ENISA за рішенням укладача (REG-EU-01), "
           "тож тут розходяться NIST і ENISA, а не NIST і чернетка ШІ.", "",
           "## Зворотна перевірка: чого може бракувати", "",
-          f"`data/sp800-53/crosscheck_missing.csv`: {len(absent)} заходів, яких положення не має, хоча їх варто було б очікувати. "
+          f"`ua/data/sp800-53/crosscheck_missing.csv`: {len(absent)} заходів, яких положення не має, хоча їх варто було б очікувати. "
           f"З них {sum(r[5] == 'yes' for r in absent)} має інше положення того самого акта (`act_has` = yes): для читача це не "
           f"прогалина. Решту, {sum(r[5] == 'no' for r in absent)}, не має весь акт; ці рядки вгорі, з них і починати. "
           "Самих зв'язків NIST для цього замало: одна підкатегорія CSF веде приблизно до дев'яти заходів ISO. Тому рядок "

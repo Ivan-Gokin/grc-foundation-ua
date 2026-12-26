@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Comparisons over data/parameters.csv (issue #101), written to docs/parameters-conflicts.md:
+"""Comparisons over ua/data/parameters.csv (issue #101), written to docs/parameters-conflicts.md:
 
   1. the SSSCIP baseline profiles side by side (Orders 409, 419, 843), per NIST SP 800-53 measure, where they differ:
      a different value, or a value in one profile where another has the control without a value or lacks the control
-     (whether a profile has the control at all: data/sp800-53/baselines_ua.csv);
+     (whether a profile has the control at all: ua/data/sp800-53/baselines_ua.csv);
   2. conflicts: rows of different acts with the same subject and kind and a different value, whose addressees overlap.
      Overlap is read from the addressee expressions (sectors.csv codes): «direct» when one addressee is the other or a
      narrower case of it (banks within finance), «possible» when one organisation can be both (a bank that is also a CI
@@ -198,10 +198,10 @@ def render(rows):
     conf = conflicts(rows)
     L = ["# Параметри за законом: розбіжності профілів і суперечності строків",
          "",
-         "_Згенеровано `ua/tools/parameters/compare.py` з `data/parameters.csv`; пояснення до пар — `ua/tools/parameters/conflicts.yaml`. "
+         "_Згенеровано `ua/tools/parameters/compare.py` з `ua/data/parameters.csv`; пояснення до пар — `ua/tools/parameters/conflicts.yaml`. "
          "Не редагуйте вручну: змініть дані чи пояснення і запустіть скрипт знову._",
          "",
-         "Таблиця `data/parameters.csv` — це машинне прочитання стовпця «Параметр за законом» (issue #101). Першоджерелом "
+         "Таблиця `ua/data/parameters.csv` — це машинне прочитання стовпця «Параметр за законом» (issue #101). Першоджерелом "
          "лишається вільний текст параметра і текст акта. Усі рядки мають позначку `checked = AI`: їх перевірено вибірково, "
          "людина їх ще не вичитала. Зіставлення через ці висновки не змінюються.",
          "",
@@ -211,7 +211,7 @@ def render(rows):
          "## 1. Профілі № 409, № 419 і № 843: де значення різняться",
          "",
          "Для кожного заходу NIST SP 800-53, який має числове значення хоча б в одному профілі. «Заходу немає в профілі» — "
-         "захід не входить до профілю (`data/sp800-53/baselines_ua.csv`); «є захід, значення не задано» — захід є, але "
+         "захід не входить до профілю (`ua/data/sp800-53/baselines_ua.csv`); «є захід, значення не задано» — захід є, але "
          "профіль не встановлює числа, і його визначає організація.",
          "",
          "| Захід | Що вимірюється | Вид | № 409 (відкрита, конфіденційна) | № 419 (службова) | № 843 (NATO RESTRICTED) |",
@@ -285,9 +285,9 @@ def render(rows):
     if open_n:
         L += [f"Без пояснення: {open_n} пар (позначені «не розібрано»); їх варто розібрати людині.", ""]
     L += ["## Як оновити", "",
-          "```", "python3 ua/tools/parameters/extract.py      # data/parameters.csv із «Параметра за законом»",
+          "```", "python3 ua/tools/parameters/extract.py      # ua/data/parameters.csv із «Параметра за законом»",
           "python3 ua/tools/parameters/compare.py      # цей файл", "python3 engine/scripts/validate.py              # перевірка", "```", "",
-          "CI (`.github/workflows/site.yml`) запускає обидва скрипти з `--check`: якщо `data/parameters.csv` чи цей файл "
+          "CI (`.github/workflows/site.yml`) запускає обидва скрипти з `--check`: якщо `ua/data/parameters.csv` чи цей файл "
           "застаріли, перевірка не проходить.", ""]
     return "\n".join(L)
 

@@ -29,7 +29,7 @@ NATIONAL = re.compile(
 
 
 def known_checks():
-    text = (ENGINE / "engine/scripts/check.sh").read_text(encoding="utf-8")
+    text = (ENGINE / "scripts/check.sh").read_text(encoding="utf-8")
     block = text.split("<<'LIST'\n", 1)[1].split("\nLIST\n", 1)[0]
     return {line.split("|", 1)[0] for line in block.splitlines() if line and not line.startswith("#")} | {"by hand"}
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from paths import COUNTRY, ENGINE, ROOT
 with tempfile.TemporaryDirectory() as d:
     out = Path(d) / "ops.jsonl"
-    r = subprocess.run([sys.executable, str(ENGINE / "engine/scripts/reviews.py"), "ops", "--dir", str(COUNTRY / "ua/tests/reviews"), "--out", str(out)],
+    r = subprocess.run([sys.executable, str(ENGINE / "scripts/reviews.py"), "ops", "--dir", str(COUNTRY / "tests/reviews"), "--out", str(out)],
                        cwd=ROOT, capture_output=True, text=True)
     ops = [json.loads(x) for x in out.read_text().splitlines() if x.strip()]
     kinds = [o["op"] for o in ops]
@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as d:
         problems.append(f"set_link {ops[0]['set']}")
     if "1 to decide by hand" not in r.stderr:
         problems.append("the «missing» verdict is not listed for a person")
-    a = subprocess.run([sys.executable, str(COUNTRY / "ua/tools/review/apply_ops.py"), str(ROOT), str(out), "--dry"], cwd=ROOT, capture_output=True, text=True)
+    a = subprocess.run([sys.executable, str(COUNTRY / "tools/review/apply_ops.py"), str(ROOT), str(out), "--dry"], cwd=ROOT, capture_output=True, text=True)
     if "errors 0" not in a.stdout:
         problems.append("apply_ops: " + a.stdout.strip())
 print("reviews ops: " + ("ok" if not problems else "; ".join(problems)))
