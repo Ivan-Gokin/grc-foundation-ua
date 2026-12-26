@@ -45,7 +45,7 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
                                          ▼
                          ┌──────────────────────────────────────────────┐
                          │ GitHub Pages: static site, no backend          │
-                         │  index.html + engine/assets/js/app.js reads ua/data/*.csv │
+                         │  index.html + engine/assets/js/site/ reads data/*.csv      │
                          │  filtering and Excel export in the browser      │
                          └──────────────────────────────────────────────┘
 ```
@@ -61,7 +61,7 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
 
 | Part | Technology |
 |---|---|
-| Site | one `index.html`, vanilla JS (`engine/assets/js/app.js`, about 2,200 lines; UI strings in `engine/assets/js/i18n/<lang>.js`), CSS; vendored PapaParse (CSV), marked (Markdown), SheetJS (Excel, loaded on demand) |
+| Site | one `index.html`, vanilla JS (ES modules in `engine/assets/js/site/`, one per page, no build step; UI strings in `engine/assets/js/i18n/<lang>.js`), CSS; vendored PapaParse (CSV), marked (Markdown), SheetJS (Excel, loaded on demand) |
 | Page texts | Markdown in `ua/content/` (home, method, about, guide chapters, articles, the "Craft your baseline" steps), one file per language |
 | Data tooling | Python 3.12, `openpyxl` 3.1.5 only (`engine/scripts/mapdata.py`, `validate.py`, `build.py`) |
 | CI/CD | GitHub Actions (`.github/workflows/site.yml`): validate and build on every pull request; publish to Pages on `main`; the built site is kept as a run artifact |
@@ -100,7 +100,7 @@ A private repository works as well: the built site is attached to every Actions 
 | **JSON-LD** | machine-readable register and chains | `data/eli.jsonld` (built) |
 | **Frictionless Data Package** | column descriptions of every published file | `ua/data/datapackage.json` |
 | **CSV** (RFC 4180, UTF-8, no BOM in git; a BOM added on download for Excel) | all non-mapping data | `ua/data/` |
-| **`applies_to` expressions** (project notation) | narrowing a provision to entity types. `;` = OR, `+` = AND, `!` = NOT. Example: `public-sector;public-sector+state-secrets` = public sector, or public sector with state secrets. An exception for the whole act (Order 75 is not for banks unless they hold state secrets) goes once in `applicability.csv` (`except`, `unless`), not as `!banks` on every provision | provisions; evaluated in `app.js`; checked in `validate.py` |
+| **`applies_to` expressions** (project notation) | narrowing a provision to entity types. `;` = OR, `+` = AND, `!` = NOT. Example: `public-sector;public-sector+state-secrets` = public sector, or public sector with state secrets. An exception for the whole act (Order 75 is not for banks unless they hold state secrets) goes once in `applicability.csv` (`except`, `unless`), not as `!banks` on every provision | provisions; evaluated in `engine/assets/js/engine.js`; checked in `validate.py` |
 | **Decision register** (project notation) | every interpretation a row rests on, written once in `ua/data/decisions.csv` with an id, a kind (`assumption`, `regulator`, `practice`), a date and a status (`decided` / `proposed`); rows cite ids in `decisions`. `grounds` is derived from the kinds | provisions, mappings and applicability rows; checked in `validate.py` |
 | **`review_status`** | `ai_draft`, `draft`, `imported` or `reviewed` (reviewed requires `reviewed_by`). The site badges AI rows and every export marks them | mappings |
 | **Edit operations** (project notation, JSON Lines) | machine-applicable changes to the workbooks, each with a ruling id and a reason | `ua/tools/review/apply_ops.py` docstring |
@@ -129,13 +129,14 @@ Each of these rules came from a review defect that kept recurring. Keep them.
 
 | Item | File(s) | What to do |
 |---|---|---|
+| Country rules | `ua/data/country.json` | Names of acts, act types and groups, milestones, system baselines, closed lists, the incident controls. The code in `engine/` reads them and holds no country id; `validate.py` checks them. |
 | Acts register | `ua/data/sources.csv`, `source_types.csv`, `source_relations.csv`, `chains.csv`, `chain_steps.csv` | Empty them and fill them for your jurisdiction. Keep the column set. |
 | ID prefixes and ELI paths | the same files | Change the `ua-` prefix to your ISO 3166 code (`pl-law-…`) and use the ELI jurisdiction segment (`eli/pl/sejm/law/…`). If your country publishes **official ELI**, use it; EU member states usually do. |
 | Who an act concerns | `sectors.csv`, `sector_groups.csv`, `applicability.csv` | Build your own entity taxonomy: critical-infrastructure categories, public sector, regulated sectors, kinds of protected information. Keep `general` and multi-parent types. Expect it to change during review, but add codes sparingly: each new code multiplies the `applies_to` combinations. |
 | Text corpus and source ledger | `ua/corpus/` (`index.csv`, texts per document type); `GROUP`, `METADATA_ONLY_TYPES`, `NO_TEXT_TYPES` in `engine/scripts/corpus.py` | Empty it and add your acts' texts with `engine/scripts/corpus.py add`. Check first which documents are free of copyright in your country, and keep standards and restricted documents out. |
 | Mapping workbooks | `ua/mappings/*.xlsx` | Start one workbook per group of acts. Copy an existing workbook, clear its rows, and keep the sheets and headers. |
 | Workbook headers and labels | `engine/scripts/mapdata.py` (`PROV_SHEET`, `PROV_COLS`, `LINK_COLS`, value labels) | They are in Ukrainian. Translate the header texts and help notes; keep the field names. |
-| Languages | `*_uk` / `*_en` columns; `engine/assets/js/i18n/<lang>.js` (one file per language); `ua/content/*.uk.md`, `*.en.md`; `config.js` `defaultLang` | The code assumes two languages: a primary one in the `_uk` columns and English in the `_en` columns. **Easiest path:** keep the column names and treat `_uk` as "primary language". **Clean path:** rename the suffix in `mapdata.py`, `build.py`, `validate.py`, `app.js` and `datapackage.json` (about 60 places) and rename the i18n block and content files. |
+| Languages | `*_uk` / `*_en` columns; `engine/assets/js/i18n/<lang>.js` (one file per language); `ua/content/*.uk.md`, `*.en.md`; `config.js` `defaultLang` | The code assumes two languages: a primary one in the `_uk` columns and English in the `_en` columns. **Easiest path:** keep the column names and treat `_uk` as "primary language". **Clean path:** rename the suffix in `mapdata.py`, `build.py`, `validate.py`, the site modules and `datapackage.json` (about 60 places) and rename the i18n block and content files. |
 | National framework translation | `controls_csf-2.0.csv` (`text_uk`), `frameworks.csv` notes | Use an official translation if your regulator published one, and credit it. |
 | System-level baselines | `ua/data/sp800-53/profiles.csv`, `baselines_ua.csv` | Add your national baseline profiles if any exist. Otherwise keep only the CSF expansion. |
 | Page texts | `ua/content/` | Rewrite the home, method, about and guide pages for your audience. The methodology chapter is mostly reusable. |

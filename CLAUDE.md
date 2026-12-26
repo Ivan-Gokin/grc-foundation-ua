@@ -2,19 +2,23 @@
 
 Кресленик (grc-foundation-ua): Ukrainian, EU and public NATO information-security requirements mapped to ISO/IEC
 27001:2022 and NIST CSF 2.0, with a site that builds a Statement of Applicability. Background is in
-`docs/HANDOFF.md`: read §1–2 only, other sections when the issue needs them. The v2 plan is `docs/BLUEPRINT_V2.md`:
-read only the sections the issue cites.
+`docs/HANDOFF.md`: read §1–2 only, other sections when the issue needs them. `docs/BLUEPRINT_V2.md` is
+an old plan that was not followed; do not work from it.
 
 ## Keeping context small
 
 The owner pays per token. Read the issue first, then only what it needs.
 
-- Never read these whole; use `grep -n`, then read a line range: `engine/assets/js/app.js` (~430 KB), `engine/assets/js/i18n/*.js`,
+- Never read these whole; use `grep -n`, then read a line range: `engine/assets/js/i18n/*.js`, `engine/assets/css/site.css`,
   `ua/data/sources.csv`, `ua/data/decisions.csv`, `ua/data/translations_*.csv`, `ua/data/owner_questions.csv`, anything in
   `_site/`, `ua/mappings/*.xlsx` (open with openpyxl and query, do not dump).
 - Leave `docs/review-*/`, `ua/mappings/*.csv` and `ua/data/**/*.csv` out of repo-wide searches unless you need them: their
   lines are long, and one control id can return about 1 MB.
-- Views in `app.js` are `render<Name>()`; list them with `grep -n 'function render'`.
+- `engine/` holds what any country could use (site code, scripts, catalogues of frameworks and topics); `ua/` holds what is
+  Ukrainian (acts, mappings, texts, reviews, `ua/data/country.json` with the rules the code reads). No country id in
+  `engine/assets/js/`: a new rule goes into `country.json`.
+- The site's code is `engine/assets/js/site/*.js`, one module per page; `main.js` starts it, `path.js` and `topics.js` are the
+  main path. Views are `render<Name>()`; list them with `grep -rn 'function render' engine/assets/js/site`.
 - Run a single check quietly, e.g. `python3 engine/scripts/validate.py 2>&1 | grep -v WARN | tail -20`.
 - Use subagents for wide searches or reviews so their reading stays out of the main context.
 - One issue per session; start a new session for the next issue rather than continuing a long one.
@@ -49,8 +53,7 @@ The owner pays per token. Read the issue first, then only what it needs.
 
 ## Checks before merging
 
-Run `engine/scripts/check.sh`. It builds the site and runs the same checks as CI (except who may edit `ua/reviews/` and
-`ua/scenarios/proposals/`), printing output only for a check that fails; it takes about two minutes. "NOT RUN" means a
+Run `engine/scripts/check.sh`. It builds the site and runs the same checks as CI (except who may edit `ua/reviews/`), printing output only for a check that fails; it takes about two minutes. "NOT RUN" means a
 package is missing here: CI still runs that check, so say so in the PR.
 `validate.py` should give 0 errors; its warnings are known open items.
 

@@ -16,14 +16,17 @@ Applicability for an organisation profile.
 - Data version: `data-2026.12.10` (release not yet tagged, see §4).
 - Size: 348 sources, 2,514 provisions, 9,803 mappings. **All mappings are AI-drafted («ШІ (не вичитано)»); none has
   been checked by a person yet.** Getting human reviewers is the main pre-launch task.
-- Licences: code Apache-2.0, data CC BY 4.0 (the СТД-04-002 Annex A text on the translations page is excluded).
+- Licences: code Apache-2.0, data CC BY 4.0 (the СТД-04-002 Annex A text in `ua/data/translations_csf-2.0.csv` is excluded).
 
 ## 2. How the repo works
 
+- `engine/` is the part any country could use, `ua/` the Ukrainian part; the rules the code needs from a country are in
+  `ua/data/country.json`. They become two repositories only when a second country has someone to run it.
 - `ua/mappings/*.xlsx` are canonical; `ua/mappings/*.csv` are readable copies built from them (`engine/scripts/build.py`).
   Review edits go through `ua/tools/review/apply_ops.py` (env `REVIEW_DATE`, `REVIEW_BY`).
 - Published data: `_site/data/provisions.csv`, `mappings.csv`, `SHA256SUMS` (+ build provenance attestation in CI).
-- App: mostly `engine/assets/js/app.js` (one ~5,500-line file), `engine/assets/js/safe.js` (sanitiser), `engine/assets/js/theme.js`,
+- App: ES modules in `engine/assets/js/site/` (one per page, started by `main.js`, no build step), `engine/assets/js/engine.js`
+  (which act and provision reaches whom), `engine/assets/js/safe.js` (sanitiser), `engine/assets/js/theme.js`,
   `engine/assets/js/i18n/{uk,en}.js`, `engine/assets/css/site.css`; page text in `ua/content/*.md`.
 - Owner items: `ua/data/owner_questions.csv` (44 open), `ua/data/decisions.csv` (21 `proposed`), plus
   `docs/review-2026-12-11/open-issues.md`.

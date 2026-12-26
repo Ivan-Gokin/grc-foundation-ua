@@ -35,7 +35,7 @@
 
 Дві ліцензії, обидві дозволяють використовувати, змінювати і поширювати проєкт, зокрема комерційно:
 
-- **код** — [Apache-2.0](LICENSE): `engine/scripts/`, `tools/`, `engine/assets/js/`, `engine/assets/css/`, `index.html`, `404.html`, `.github/`;
+- **код** — [Apache-2.0](LICENSE): `engine/scripts/`, `engine/tools/`, `ua/tools/`, `engine/assets/js/`, `engine/assets/css/`, `ua/site/`, `.github/`;
 - **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, якщо вказати джерело: «Кресленик відповідності СУІБ, версія даних <версія>, https://ivan-gokin.github.io/grc-foundation-ua/».
 
 Код до 2026-12-03 поширювався під CC BY 4.0; ті версії лишаються доступними на тих умовах.
@@ -46,7 +46,7 @@
 - тексти NIST CSF 2.0, SP 800-53 і відповідність CSF 2.0 до SP 800-53 — роботи уряду США;
 - український текст CSF 2.0 взято з наказу Держспецзв'язку № 75 від 30.01.2026;
 - українські назви заходів SP 800-53 у `ua/data/translations_sp800-53.csv` взято з НД ТЗІ 3.6-006-24 (офіційний документ Держспецзв'язку); наведено лише назви, без текстів заходів;
-- текст стандарту СТД-04-002-2026-В у `ua/data/translations_csf-2.0.csv` (редакція `std-04-002-2026-v`) не поширюється під CC BY 4.0: права на нього належать державі в особі ДНДІ ТКЗІ; його наведено лише для порівняння на сторінці перекладів, офіційний текст — на csi.cip.gov.ua;
+- текст стандарту СТД-04-002-2026-В у `ua/data/translations_csf-2.0.csv` (редакція `std-04-002-2026-v`) не поширюється під CC BY 4.0: права на нього належать державі в особі ДНДІ ТКЗІ; його наведено лише для порівняння перекладів, офіційний текст — на csi.cip.gov.ua;
 - ISO/IEC 27001 не відтворюється: лише ідентифікатори заходів і власні короткі назви;
 - назви політик і стандартів у `engine/catalogs/policies.csv` і їх зіставлення з CSF 2.0 у `engine/catalogs/csf_policies.csv` взято з CIS/MS-ISAC NIST Cybersecurity Framework Policy Template Guide (2024); самі шаблони не відтворюються, і за умовами CIS їх не можна використовувати з метою отримання прибутку;
 - бібліотеки в `engine/assets/vendor/` і шрифти в `engine/assets/fonts/` мають власні ліцензії (MIT, Apache 2.0, SIL OFL): див. заголовки файлів бібліотек і файли `OFL-*.txt`.
@@ -88,7 +88,7 @@ The rest of this file is for those who maintain the repository.
 
 Two licences, both of which let you use, change and share the project, including commercially:
 
-- **code**: [Apache-2.0](LICENSE): `engine/scripts/`, `tools/`, `engine/assets/js/`, `engine/assets/css/`, `index.html`, `404.html`, `.github/`;
+- **code**: [Apache-2.0](LICENSE): `engine/scripts/`, `engine/tools/`, `ua/tools/`, `engine/assets/js/`, `engine/assets/css/`, `ua/site/`, `.github/`;
 - **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, as long as you credit the source: "Compliant ISMS Kreslenyk, data version <version>, https://ivan-gokin.github.io/grc-foundation-ua/".
 
 Until 2026-12-03 the code was distributed under CC BY 4.0; those versions remain available on those terms.
@@ -99,7 +99,7 @@ Third-party material keeps its own status:
 - NIST CSF 2.0, SP 800-53 and the CSF 2.0 to SP 800-53 mapping are works of the US government;
 - the Ukrainian CSF 2.0 text comes from SSSCIP Order No. 75 of 30.01.2026;
 - the Ukrainian SP 800-53 control names in `ua/data/translations_sp800-53.csv` come from ND TZI 3.6-006-24 (an official SSSCIP document); only the names are given, not the control texts;
-- the text of standard СТД-04-002-2026-В in `ua/data/translations_csf-2.0.csv` (edition `std-04-002-2026-v`) is not under CC BY 4.0: the rights belong to the state, represented by ДНДІ ТКЗІ; it is shown only for comparison on the translations page, and the official text is on csi.cip.gov.ua;
+- the text of standard СТД-04-002-2026-В in `ua/data/translations_csf-2.0.csv` (edition `std-04-002-2026-v`) is not under CC BY 4.0: the rights belong to the state, represented by ДНДІ ТКЗІ; it is given only for comparing translations, and the official text is on csi.cip.gov.ua;
 - ISO/IEC 27001 is not reproduced: only control identifiers and the project's own short labels;
 - the policy and standard names in `engine/catalogs/policies.csv` and their correlation with CSF 2.0 in `engine/catalogs/csf_policies.csv` come from the CIS/MS-ISAC NIST Cybersecurity Framework Policy Template Guide (2024); the templates themselves are not reproduced, and CIS's terms say they are not to be used for profit;
 - the libraries in `engine/assets/vendor/` and the fonts in `engine/assets/fonts/` have their own licences (MIT, Apache 2.0, SIL OFL): see the library file headers and the `OFL-*.txt` files.
