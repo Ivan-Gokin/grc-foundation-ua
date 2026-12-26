@@ -25,7 +25,7 @@ const OPEN_T = new Set(); // topics the reader opened, kept while the page is us
 const topicOf = (fw, id) => D.topicOf[`${fw}|${id}`];
 
 export function drawTopics(box) {
-  const redraw = () => { if (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "isms") render(); };
+  const redraw = () => { if (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "isms") redrawHere(); };
   if (!scData) loadScenarios().then(redraw).catch(() => {});
   const rows = craftRows(), risks = riskMap(), fw = fwRow(S.fw);
   if (S.topicNew) { OPEN_T.add(S.topic); S.anchor = S.anchor || `topic-${S.topic}`; S.topicNew = false; } // a link to one topic
@@ -132,7 +132,6 @@ export function drawTopics(box) {
   const nameFold = () => { foldBtn.textContent = t(anyOpen() ? "tpCloseAll" : "tpOpenAll"); };
   foldBtn.onclick = () => foldAll(!anyOpen());
   list.addEventListener("toggle", nameFold, true);
-  nameFold();
   const bulk = (on) => { rows.filter((r) => !isLocked(r)).forEach((r) => setPicked(r, on)); draw(); };
   box.querySelector("#pick-all").onclick = () => bulk(true);
   box.querySelector("#pick-none").onclick = () => bulk(false);
@@ -144,6 +143,7 @@ export function drawTopics(box) {
     show();
   }
   draw();
+  nameFold();
 }
 
 // one control: the lock or the box, its name, marks; the provisions behind it open in place
@@ -247,19 +247,23 @@ function bindActs(b) {
     if (c.checked) set.add(c.value); else set.delete(c.value);
     markDirty();
     // an accepted act brings controls to every topic; the page is drawn again where the reader stands
-    if (c.dataset.set === "rec") { recOpen = true; redrawAt(`input[data-set="rec"][value="${CSS.escape(c.value)}"]`); }
+    if (c.dataset.set === "rec") { recOpen = true; redrawHere(); }
   }));
   const rec = b.querySelector(".tp-rec");
   if (rec && recOpen) rec.open = true;
   if (rec) rec.addEventListener("toggle", () => { recOpen = rec.open; });
 }
 let recOpen = false;
-// The page drawn again after a choice, with the reader where they were: same scroll, same control in focus
-function redrawAt(sel) {
-  const y = window.scrollY;
+// The page drawn again, after a choice or once the scenarios have loaded, with the reader where they were: the same
+// scroll, and the same control in focus
+function redrawHere() {
+  const a = document.activeElement, y = window.scrollY;
+  const at = (el) => ["name", "value", "data-set", "data-pick", "data-sf"].filter((k) => el.hasAttribute(k)).map((k) => `[${k}="${CSS.escape(el.getAttribute(k))}"]`).join("");
+  const sel = !a || a === document.body ? "" : a.id ? `#${CSS.escape(a.id)}` : at(a) ? a.localName + at(a)
+    : a.localName === "summary" && a.parentElement.id ? `#${CSS.escape(a.parentElement.id)} > summary` : "";
   render();
   window.scrollTo(0, y);
-  const el = document.querySelector(sel);
+  const el = sel && document.querySelector(sel);
   if (el) el.focus({ preventScroll: true });
 }
 
@@ -285,7 +289,7 @@ function drawFramework(box) {
     const inClauses = got.filter((id) => clauses.has(id)).length;
     return fmt(t("craftFwCountIso"), got.length - inClauses, leafs(fw) - clauses.size, inClauses, clauses.size);
   };
-  box.innerHTML = `<details class="fw-fold"${fwOpen ? " open" : ""}><summary>${esc(t("tpStandard"))}: <b>${esc(fwLabel(fwRow(S.fw)))}</b>${S.fw === rec ? ` <span class="muted">${esc(t("craftRecommended"))}</span>` : ""}</summary>
+  box.innerHTML = `<details class="fw-fold" id="fw-fold"${fwOpen ? " open" : ""}><summary>${esc(t("tpStandard"))}: <b>${esc(fwLabel(fwRow(S.fw)))}</b>${S.fw === rec ? ` <span class="muted">${esc(t("craftRecommended"))}</span>` : ""}</summary>
       <p class="craft-figure">${esc(fmt(t("craftFwRec"), fwLabel(fwRow(rec))))}</p><p>${esc(fmt(t(why), ...args))}</p>
       ${note ? `<p class="craft-notice">${esc(t(note))}</p>` : ""}
       <fieldset class="fw-choice"><legend>${esc(t("craftFwPick"))}</legend>
@@ -296,6 +300,6 @@ function drawFramework(box) {
   const d = box.querySelector(".fw-fold");
   d.addEventListener("toggle", (e) => { if (e.target === d) fwOpen = d.open; });
   box.querySelectorAll('input[name="craft-fw"]').forEach((r) => r.addEventListener("change", () => {
-    S.fw = r.value; W.fw = r.value; CR.fwChosen = true; markDirty(); redrawAt(`input[name="craft-fw"][value="${CSS.escape(r.value)}"]`);
+    S.fw = r.value; W.fw = r.value; CR.fwChosen = true; markDirty(); redrawHere();
   }));
 }

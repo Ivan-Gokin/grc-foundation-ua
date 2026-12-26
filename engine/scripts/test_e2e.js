@@ -179,6 +179,8 @@ const TESTS = {
     await withPage(browser, base, fails, "keeps-choices", async (page) => {
       const focus = () => page.evaluate(() => document.activeElement.value || document.activeElement.tagName);
       const hash = () => new URL(page.url()).hash;
+      // the scenarios arrive late and draw the page again: that must not move the reader either
+      await page.route("**/risk-scenarios.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
       // the standard the reader picked: the same through the threats, a reload and back; the focus stays on it
       await page.goto(`${base}#/craft?lang=uk&s=banks&step=isms`);
       await page.click(".fw-fold > summary");
@@ -187,6 +189,8 @@ const TESTS = {
       await page.waitForFunction(() => location.hash.includes("fwc=1"));
       const fw = await page.$eval('input[name="craft-fw"]:checked', (x) => x.value);
       if ((await focus()) !== fw) bad(`focus after the standard is on ${await focus()}`);
+      await page.waitForTimeout(1200);
+      if ((await focus()) !== fw) bad(`focus once the scenarios have loaded is on ${await focus()}`);
       await page.goto(`${base}#/risks?step=scenarios&s=banks`);
       await page.waitForSelector("#rk-list");
       await page.evaluate(() => { window.onbeforeunload = null; });
@@ -202,8 +206,16 @@ const TESTS = {
       await page.click(".tp-rec > summary");
       const rec = await page.$eval('input[data-set="rec"]', (x) => { x.focus(); return x.value; });
       await page.keyboard.press("Space");
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(1200);
       if ((await focus()) !== rec) bad(`focus after a recommended act is on ${await focus()}`);
+    });
+    await withPage(browser, base, fails, "keeps-choices/late", async (page) => {
+      await page.route("**/risk-scenarios.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
+      await page.goto(`${base}#/craft?lang=uk&s=banks&step=isms&topic=incidents`);
+      await page.waitForSelector("#topic-incidents[open]");
+      await page.waitForTimeout(1300);
+      const y = await page.$eval("#topic-incidents", (x) => x.getBoundingClientRect().top);
+      if (y < 0 || y > 300) bad(`a linked topic is at ${Math.round(y)} px once the scenarios have loaded`);
     });
     return "the standard, the focus and the linked topic";
   },
