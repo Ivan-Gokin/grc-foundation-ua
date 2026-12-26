@@ -184,7 +184,9 @@ function valuesHtml(rows) {
   const by = new Map();
   rows.forEach((r) => { const k = `${r.measure}|${r.subject}|${r.kind}`; if (!by.has(k)) by.set(k, []); by.get(k).push(r); });
   const uk = S.lang === "en" ? ' lang="uk"' : ""; // the subjects and conditions are read from the Ukrainian texts
-  const items = [...by.values()].map((rs) => {
+  // of one kind, the shortest first: a first notice stands before a final report
+  const least = (rs) => Math.min(...rs.map(prmSize));
+  const items = [...by.values()].sort((a, b) => a[0].kind.localeCompare(b[0].kind) || least(a) - least(b)).map((rs) => {
     // the same value from several rows of one act is one line
     const lines = [...new Map(rs.map((r) => [`${prmVal(r)}|${prmAct(r)}|${r.condition_uk}`, r])).values()].sort((a, b) => prmSize(a) - prmSize(b));
     const differ = new Set(lines.map(prmVal)).size > 1;
