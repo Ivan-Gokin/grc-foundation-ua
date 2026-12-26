@@ -215,6 +215,14 @@ const TESTS = {
       const first = parseCsv(fs.readFileSync(f.file, "utf8"))[0];
       const keys = await page.locator(".rv-card").evaluateAll((xs) => xs.map((x) => x.dataset.card));
       if (keys.includes([first.provision_id, first.framework, first.control].join("|"))) fails.push("review sample: a mapping already sent is offered again");
+      await page.goto(`${base}#/review?lang=uk&step=pick`); // the same for one industry: only its own acts
+      await page.selectOption("#rv-ind", "banks");
+      await page.click("#rv-sample");
+      await page.waitForSelector(".rv-card button[data-v]");
+      const bank = await page.locator(".rv-card").evaluateAll((xs) => xs.map((x) => x.dataset.card.split(":")[0]));
+      const appl = parseCsv(fs.readFileSync(path.join(SITE, "data/applicability.csv"), "utf8"));
+      const foreign = bank.filter((id) => !appl.some((r) => r.source_id === id && (r.sector_id !== "general" || r.requires)));
+      if (bank.length !== 10 || foreign.length) fails.push(`review sample: banks got ${bank.length} mappings, not from bank acts: ${foreign.join(", ")}`);
       summary += `; ${n} from the sample`;
     });
     return summary;

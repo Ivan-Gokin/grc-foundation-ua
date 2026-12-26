@@ -2609,24 +2609,42 @@
       .map((x) => mKey(x.m));
   }
 
-  // The random sample: the only batch that says how many mappings are wrong overall. The first SAMPLE_GOAL rows are
-  // checked by one person, then by a second one, then the rest of the list. A verdict counts even if the row was
-  // corrected later (the list is frozen), unless the maintainer rejected it.
+  // The random sample: the only batch that says how many mappings are wrong overall. Rows no one has checked come
+  // first, in the frozen order; when none are left, those with one verdict get a second opinion. A verdict counts even
+  // if the row was corrected later (the list is frozen), unless the maintainer rejected it.
   const SAMPLE_GOAL = 50;
+  const verdictsOn = (k) => Object.values((D.revByLink || {})[k] || {});
   function sampleBatch(n) {
+    if (RV.ind) return industryLinks(RV.ind).map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
     const mine = myVerdicts();
-    return D.sample.map((k, i) => ({ k, i, seen: Object.keys((D.revByLink || {})[k] || {}).length }))
+    return D.sample.map((k, i) => ({ k, i, seen: verdictsOn(k).length }))
       .filter((x) => D.mapByKey[x.k] && !mine[x.k] && x.seen < 2)
-      .sort((a, b) => (a.i >= SAMPLE_GOAL) - (b.i >= SAMPLE_GOAL) || a.seen - b.seen || a.i - b.i)
+      .sort((a, b) => a.seen - b.seen || a.i - b.i)
       .slice(0, n).map((x) => x.k);
   }
+  // Unchecked links of the acts written for an industry: a row of the act names it (or a narrower code), not everyone.
+  // Same acts as in the sample: in force, with the text on the site. These verdicts do not make an error rate.
+  const industries = () => D.sectors.filter((x) => x.selectable === "yes" && (x.group === "industry" || (["status", "critical"].includes(x.group) && !D.parents[x.id].length)));
+  function industryLinks(id) {
+    const ids = [id]; ids.forEach((x) => (D.children[x] || []).forEach((c) => { if (!ids.includes(c)) ids.push(c); }));
+    const exps = ids.map((x) => E.expandedSectors([x]));
+    const own = new Set(D.sources.filter((src) => src.status === "in_force" && corpusTexts(src.id).length
+      && (D.applBySource[src.id] || []).some((a) => (a.sector_id !== "general" || a.requires) && exps.some((exp) => E.rowApplies(a, exp)))).map((src) => src.id));
+    const mine = myVerdicts(), orgFw = new Set(D.orgFrameworks.map((f) => f.id));
+    return D.mappings.filter((m) => orgFw.has(m.framework_id) && D.provById[m.provision_id] && own.has(D.provById[m.provision_id].source_id) && !isReviewed(m))
+      .map(mKey).filter((k) => !mine[k] && !verdictsOn(k).length);
+  }
+  // The rate is read off whole blocks of SAMPLE_GOAL rows from the top of the list: rows further down that someone
+  // checked in another batch would over-represent the acts people like to check.
   function sampleStats() {
-    const out = { n: 0, correct: 0, wrong: 0, open: 0 };
+    const verdicts = (k) => new Set(verdictsOn(k).filter((r) => !/^(rejected|superseded)/.test(r.outcome || "")).map((r) => r.verdict));
     // rows that left the data before anyone judged them cannot be checked: the next ones take their place
-    D.sample.filter((k) => D.mapByKey[k] || (D.revByLink || {})[k]).slice(0, SAMPLE_GOAL).forEach((k) => {
-      const vs = new Set(Object.values(D.revByLink[k] || {}).filter((r) => !/^(rejected|superseded)/.test(r.outcome || "")).map((r) => r.verdict));
-      if (!vs.size) return;
-      out.n++;
+    const rows = D.sample.filter((k) => D.mapByKey[k] || verdictsOn(k).length).map(verdicts);
+    let done = 0;
+    while (done + SAMPLE_GOAL <= rows.length && rows.slice(done, done + SAMPLE_GOAL).every((vs) => vs.size)) done += SAMPLE_GOAL;
+    const goal = Math.min(done + SAMPLE_GOAL, rows.length);
+    const out = { done, goal, n: rows.slice(0, goal).filter((vs) => vs.size).length, correct: 0, wrong: 0, open: 0 };
+    rows.slice(0, done).forEach((vs) => {
       if (vs.size > 1 || vs.has("unsure") || vs.has("missing")) out.open++; else if (vs.has("wrong")) out.wrong++; else out.correct++;
     });
     return out;
@@ -2638,10 +2656,14 @@
   }
   function sampleHtml() {
     if (!D.sample.length) return "";
+    const inds = industries().map((x) => ({ x, n: industryLinks(x.id).length })).filter((o) => o.n || o.x.id === RV.ind);
+    if (!inds.some((o) => o.x.id === RV.ind)) RV.ind = "";
     const s = sampleStats(), judged = s.correct + s.wrong;
-    const result = s.n >= SAMPLE_GOAL && judged ? `<p><b>${esc(fmt(t("rvSampleResult"), Math.round(100 * s.wrong / judged), ...wilson(s.wrong, judged), s.wrong, judged))}</b>${s.open ? ` ${esc(fmt(t("rvSampleOpen"), s.open))}` : ""}</p>` : "";
+    const result = judged ? `<p><b>${esc(fmt(t("rvSampleResult"), Math.round(100 * s.wrong / judged), ...wilson(s.wrong, judged), s.wrong, judged))}</b>${s.open ? ` ${esc(fmt(t("rvSampleOpen"), s.open))}` : ""}</p>` : "";
     return `<section class="rv-box rv-sample"><h2>${esc(t("rvSampleH"))}</h2><p>${esc(t("rvSampleLead"))}</p>
-      ${meterHtml(fmt(t("rvSampleMeter"), s.n, SAMPLE_GOAL), s.n, SAMPLE_GOAL, "teal")}${result}
+      <div class="rv-field"><label for="rv-ind">${esc(t("rvSampleInd"))}</label>
+        <select id="rv-ind"><option value="">${esc(t("rvSampleAll"))}</option>${inds.map((o) => `<option value="${esc(o.x.id)}"${o.x.id === RV.ind ? " selected" : ""}>${esc(fmt(t("rvSampleIndOpt"), L(o.x, "label"), o.n))}</option>`).join("")}</select></div>
+      ${RV.ind ? `<p class="hint">${esc(t("rvSampleIndHint"))}</p>` : `${meterHtml(t("rvSampleMeter"), s.n, s.goal, "teal")}${result}`}
       ${sampleBatch(1).length ? `<p class="rv-actions"><button type="button" class="btn btn-primary" id="rv-sample">${esc(t("rvSampleStart"))}</button>
         <button type="button" class="btn" id="rv-sample-xlsx">${esc(t("rvXlsx"))}</button></p>` : `<p class="notice">${esc(t("rvSampleDone"))}</p>`}</section>`;
   }
@@ -2742,6 +2764,8 @@
       me.onchange = () => { const y = window.scrollY; rerender(); window.scrollTo(0, y); const f = app.querySelector("#rv-me"); if (f) f.focus({ preventScroll: true }); };
     }
     app.querySelectorAll("[data-area]").forEach((b) => { b.onclick = () => { RV.area = b.dataset.area; RV.act = ""; rerender(); }; });
+    const ind = app.querySelector("#rv-ind");
+    if (ind) ind.onchange = () => { RV.ind = ind.value; const y = window.scrollY; rerender(); window.scrollTo(0, y); const f = app.querySelector("#rv-ind"); if (f) f.focus({ preventScroll: true }); };
     const sel = app.querySelector("#rv-act");
     if (sel) sel.onchange = () => { RV.act = sel.value; rerender(); };
     app.querySelectorAll('input[name="rvfw"]').forEach((x) => { x.onchange = () => { RV.fw = x.value; rerender(); }; });
