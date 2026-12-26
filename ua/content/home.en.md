@@ -15,10 +15,10 @@
 
 </section>
 
-<p class="hf-note">You answer a few questions on the first step; the site fills in the rest for you, and you only need to look it over. It takes about a minute, and your answers are not sent anywhere. <span id="home-count"></span></p>
+<p class="hf-note">It takes about a minute. Your answers are not sent anywhere.</p>
 
 <ol class="hf-how hf-how-3" aria-label="Three steps">
-<li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Who you are</b><span>Six questions: what you do, what information you process, whether you run critical infrastructure, cloud and AI, the EU market, a role in cyber incident response.</span></a></li>
+<li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Who you are</b><span>A few questions: what you do, what information you process, whether you run critical infrastructure.</span></a></li>
 <li><a href="#/craft?step=isms"><span class="hf-how-n">2</span><b>Your ISMS</b><span>Sixteen topics, from leadership to backups: what to do, by when, which of it is mandatory, and who attacks your sector.</span></a></li>
 <li><a href="#/craft?step=take"><span class="hf-how-n">3</span><b>Take it away</b><span>A Statement of Applicability in Excel or CISO Assistant: the controls, the provisions of the acts they come from, and the scenarios they protect against.</span></a></li>
 </ol>
@@ -77,9 +77,4 @@
 <div id="home-review"></div>
 </div>
 
-</section>
-
-<section class="hf-card hf-updates" id="home-updates" aria-labelledby="hf-upd">
-<h2 id="hf-upd">Updates</h2>
-<div id="home-changes"></div>
 </section>

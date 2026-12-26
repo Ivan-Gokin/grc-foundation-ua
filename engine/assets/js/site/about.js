@@ -3,7 +3,7 @@ import { bindMap, mapHtml } from "./bodies.js";
 import { CFG, D, FILES, HELP_IC, I18N, L, S, esc, fmt, loadCsv, meterHtml, svgIcon, t } from "./core.js";
 import { methodAnchor } from "./guide.js";
 import { homeReview } from "./home.js";
-import { actFeedUrl, actHref, ghProfile, staticActUrl } from "./links.js";
+import { ghProfile } from "./links.js";
 import { milestoneStats, sourceRef, sourceTitle } from "./model.js";
 import { buildToc, docLayout, loadMd, mdInto, scrollToAnchor } from "./pages.js";
 import { shortTitle } from "./register.js";
@@ -33,7 +33,7 @@ async function thanksHtml() {
   }).join("")}</tbody></table>`;
 }
 // Where reviewers should start (issue #97): the acts whose errors spread furthest (data/review_priority.csv, built by
-// engine/scripts/review_priority.py; the formula is on the methodology page), with how much of each a person has checked
+// engine/scripts/review_priority.py; the formula is on the methodology page), each with how many links a person has checked
 async function priorityHtml(n = 10) {
   let rows;
   try { rows = await loadCsv("review_priority.csv"); } catch (e) { return ""; }
@@ -41,12 +41,7 @@ async function priorityHtml(n = 10) {
   if (!top.length) return "";
   const items = top.map((r) => {
     const s = D.sourceById[r.source_id], a = actReview(s.id);
-    const why = [["prioRows", r.cited_rows], ["prioDecisions", r.cited_decisions], ["prioChains", r.chain_steps], ["prioActs", r.relations_in],
-      ["prioLocks", r.locked_controls]].filter(([, v]) => +v).map(([k, v]) => fmt(t(k), v)).join(" · ");
-    return `<li class="prio-item"><p class="prio-head"><a href="${esc(actHref(s))}">${esc(sourceRef(s))}</a> <span class="muted small">${esc(shortTitle(sourceTitle(s) || "", 80))}</span></p>
-        ${meterHtml(t("prioShare"), a.done, a.n, "teal")}
-        <p class="small muted">${esc(why)}</p>
-        <p class="small prio-links"><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a> · <a href="${esc(staticActUrl(s.id))}">${esc(t("prioPage"))}</a> · <a href="${esc(actFeedUrl(s.id))}" type="application/atom+xml">${esc(t("actFeedShort"))}</a></p></li>`;
+    return `<li><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(sourceRef(s))}</a> <span class="muted small">${esc(shortTitle(sourceTitle(s) || "", 60))}</span><span class="prio-n">${a.done} / ${a.n}</span></li>`;
   }).join("");
   return `<h3 class="area-title" id="review-order">${esc(t("prioTitle"))}</h3>
       <p>${esc(t("prioLead"))} <a href="#/method#${methodAnchor("review")}">${esc(t("prioHow"))}</a></p>

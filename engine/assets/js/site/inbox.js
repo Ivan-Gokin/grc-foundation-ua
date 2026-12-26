@@ -77,6 +77,14 @@ export function renderInbox() {
     return `<section class="ib-state ib-${st}"><h2>${esc(t("ib_" + st))} <span class="muted">${group.length}</span></h2><p class="hint">${esc(t("ibHint_" + st))}</p>
         ${calm && !IB.state ? `<details><summary>${esc(fmt(t("ibShow"), group.length))}</summary>${body}</details>` : body}</section>`;
   }).join("");
+  if (!d.items.length) { // nothing open: no counters of zero, no filters over nothing
+    app.innerHTML = `<article class="page review inbox">
+      <p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
+      <h1>${esc(t("ibTitle"))}</h1><p class="lead">${esc(t("ibEmpty"))}</p>
+      ${d.closed ? `<p class="hint">${esc(fmt(t("ibClosed"), d.closed))}</p>` : ""}</article>`;
+    focusHeading();
+    return;
+  }
   app.innerHTML = `<article class="page review inbox">
       <p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
       <h1>${esc(t("ibTitle"))} <span class="mp-id">${esc(D.meta ? D.meta.version : "")}</span></h1>

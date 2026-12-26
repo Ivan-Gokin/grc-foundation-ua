@@ -15,10 +15,10 @@
 
 </section>
 
-<p class="hf-note">Ви відповідаєте лише на кілька запитань на першому кроці, решту сайт заповнить за вас: її досить переглянути. Це займає близько хвилини, відповіді нікуди не надсилаються. <span id="home-count"></span></p>
+<p class="hf-note">Це займає близько хвилини. Відповіді нікуди не надсилаються.</p>
 
 <ol class="hf-how hf-how-3" aria-label="Три кроки">
-<li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Хто ви</b><span>Шість запитань: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру, хмари й ШІ, ринок ЄС, роль у реагуванні на кіберінциденти.</span></a></li>
+<li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Хто ви</b><span>Кілька запитань: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру.</span></a></li>
 <li><a href="#/craft?step=isms"><span class="hf-how-n">2</span><b>Ваша СУІБ</b><span>Шістнадцять тем, від керівництва до резервних копій: що робити, у який строк, що з цього обов'язкове і хто атакує вашу галузь.</span></a></li>
 <li><a href="#/craft?step=take"><span class="hf-how-n">3</span><b>Забрати результат</b><span>Положення про застосовність в Excel або CISO Assistant: заходи, пункти актів, з яких вони випливають, і сценарії, від яких вони захищають.</span></a></li>
 </ol>
@@ -77,9 +77,4 @@
 <div id="home-review"></div>
 </div>
 
-</section>
-
-<section class="hf-card hf-updates" id="home-updates" aria-labelledby="hf-upd">
-<h2 id="hf-upd">Оновлення</h2>
-<div id="home-changes"></div>
 </section>

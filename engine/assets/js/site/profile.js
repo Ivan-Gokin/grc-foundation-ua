@@ -6,8 +6,8 @@ import {
 import { SC, scData } from "./scenarios.js";
 
 // ------------------------------------------------------------------ Craft your baseline
-// Six steps. Each has short guidance (content/craft/<step>.<lang>.md) and then the answer for this reader:
-// 1 the questionnaire, 2 the profile it gives, 3 who sets the rules, 4 the framework, 5 the acts, 6 the SoA.
+// Three steps. Each has short guidance (content/craft/<step>.<lang>.md) and then the answer for this reader:
+// who (the questionnaire), isms (the profile, the framework and the topics), take (the downloads).
 // Mandatory acts and the controls they require cannot be removed; recommended ones can be accepted and the reader
 // can add their own. Choices live only for this visit (nothing is stored) and end up in the download.
 // The questions of step 1 come from data/questionnaire.csv: each answer, the sectors it gives, whether it is

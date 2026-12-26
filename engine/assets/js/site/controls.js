@@ -116,8 +116,7 @@ export function drawControls() {
   head.innerHTML = `<div class="ctl-title"><div>
         ${S.view === "guide" ? "" : `<h1>${esc(t("navControls"))}</h1>`}
         <p class="ctl-summary">${esc(fmt(t(withLaw < withDrivers ? "ctlSummaryRec" : "ctlSummary"), withDrivers, leafCount, provSet.size, srcSet.size, withLaw))}</p>${unreviewed || shown.some((m) => groundsOf(m)) ? dataStatus(shown) : ""}</div>
-      <p class="ctl-build"><a class="btn btn-primary" href="#/craft?step=${S.sectors.length ? "isms" : "who"}${S.sectors.length ? `&s=${sParam()}` : ""}&fw=${encodeURIComponent(S.fw)}">${esc(t(S.fw === "csf-2.0" ? "ctlBuildProfile" : "ctlBuildSoa"))} →</a>
-        <span class="hint">${esc(t("ctlBuildHint"))}</span></p></div>`;
+      <p class="ctl-build"><a class="btn btn-primary" href="#/craft?step=${S.sectors.length ? "isms" : "who"}${S.sectors.length ? `&s=${sParam()}` : ""}&fw=${encodeURIComponent(S.fw)}">${esc(t(S.fw === "csf-2.0" ? "ctlBuildProfile" : "ctlBuildSoa"))} →</a></p></div>`;
 
   Object.keys(rowRender).forEach((k) => delete rowRender[k]);
   let body = "", jump = [];

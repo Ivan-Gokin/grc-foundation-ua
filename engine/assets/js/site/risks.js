@@ -87,7 +87,7 @@ function rkLandscape(box) {
       <ul class="rk-group-sc">${scs.map((s) => `<li><a href="${scHref({ id: s.id })}">${esc(s.id)}</a> ${esc(s["title_" + S.lang])}<br><span class="hint">${esc(t("rkSeenAgainst"))} ${esc(s["seen_" + S.lang])}</span></li>`).join("")}</ul>
       <div class="rk-group-src">${esc(t("rkLatest"))}<br><a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(latest.ref.split(" (")[0])}</a>${latest.ref.split(" (")[0].includes(scYear(latest)) ? "" : `, ${esc(latest.date)}`}</div></article>`;
   const section = (key, list) => list.length ? `<h3>${esc(t("rkGroups_" + key))}</h3>${key === "any" ? `<p class="hint">${esc(t("rkGroupsAnyHint"))}</p>` : ""}${list.map(card).join("")}` : "";
-  box.innerHTML = `<div class="craft-card craft-strip">${rkStatus()}</div>
+  box.innerHTML = `${rkStatus()}
       <h2>${esc(t("rkAimsH"))}</h2><div class="rk-aims">${aims}</div>
       <h2>${esc(t("rkGroupsH"))}</h2>
       ${prof && !groups.sector.length ? `<p class="hint">${esc(t("rkNoneInSector"))}</p>` : ""}
@@ -110,8 +110,7 @@ function rkScenarios(box) {
   const gaps = (s) => (soa ? rkIso(s).filter((c) => !soa.has(c)) : []);
   const count = () => fmt(t("levelPicked"), SC.reg.ids.length, all.length);
   const rec = all.filter((s) => scWhere(s, prof) !== "other").map((s) => s.id);
-  box.innerHTML = `<div class="craft-card craft-strip">${rkStatus()}
-        ${soa ? "" : `<p class="hint">${esc(t("rkSoaCsf"))}</p>`}</div>
+  box.innerHTML = `${rkStatus()}${soa ? "" : `<p class="hint">${esc(t("rkSoaCsf"))}</p>`}
       <div class="rk-rec" id="rk-rec"></div>
       <section class="craft-card level-pane level-org" aria-labelledby="rk-title">
         <h3 class="level-title" id="rk-title"><span class="level-tag">${esc(t("rkRegTag"))}</span><span class="level-name">${esc(t("rkRegName"))}</span><span class="level-count" id="rk-count">${esc(count())}</span></h3>

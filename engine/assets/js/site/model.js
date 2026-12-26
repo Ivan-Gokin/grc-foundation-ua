@@ -188,7 +188,7 @@ export function shortRef(src) {
   const acr = ref.match(/^([A-Z][A-Za-z0-9 .-]{1,24}) \(/); // «DORA (Regulation (EU) 2022/2554)» → «DORA»
   return acr ? acr[1] : niceRef(ref);
 }
-export const actsInline = (ids) => `<span class="ctl-acts" title="${esc(ids.map((id) => sourceRef(D.sourceById[id])).join("\n"))}">${esc(ids.map((id) => shortRef(D.sourceById[id])).join(" · "))}</span>`;
+export const actsInline = (ids) => `<span class="ctl-acts" title="${esc(ids.map((id) => sourceRef(D.sourceById[id])).join("\n"))}">${esc(ids.slice(0, 4).map((id) => shortRef(D.sourceById[id])).join(" · "))}${ids.length > 4 ? ` · +${ids.length - 4}` : ""}</span>`;
 export function topGroup(c) {
   const ctrls = D.controlById[S.fw];
   let cur = ctrls[c.parent];

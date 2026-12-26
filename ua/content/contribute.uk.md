@@ -21,6 +21,7 @@
 <li><a data-ic="report" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=scenario-source.yml" target="_blank" rel="noopener"><b>Знаєте свіжий звіт про атаку в Україні?</b><span>Надішліть посилання й одне речення, чому він важливий: з нього складуть сценарій ризику. Сценарії можна й рецензувати на їхніх сторінках</span></a></li>
 <li><a data-ic="idea" href="https://github.com/Ivan-Gokin/grc-foundation-ua/issues/new?template=idea.yml" target="_blank" rel="noopener"><b>Чогось бракує для вашої роботи?</b><span>Опишіть завдання й те, що заважає, у короткій формі</span></a></li>
 </ul>
+
 ## Подяки
 
 Люди й організації, на чию роботу спирається Кресленик: зіставлення регуляторів, дослідження і рецензії.

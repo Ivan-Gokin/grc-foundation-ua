@@ -112,7 +112,6 @@ export function drawSources(main) {
   const head = `
       <div class="results-head">
         <h1>${esc(t(S.scope === "core" ? "navSources" : "tabReference"))}</h1>
-        ${actsChartHtml(true)}
         ${sourceTabs()}
         ${S.scope === "reference" ? `<p class="notice">${esc(t("refNote"))}</p>` : ""}
       </div>`;
@@ -122,7 +121,9 @@ export function drawSources(main) {
         ${D.unverifiedAppl ? `<p class="data-status">${esc(t("srcUnverified"))}</p>` : ""}
         <div class="exports"><button type="button" class="btn btn-primary" id="s-csv">${esc(t("srcDownload"))}</button><button type="button" class="btn" id="s-xlsx">${esc(t("srcDownloadX"))}</button></div>
         ${sourcesTable(rows.slice(0, n))}${moreHtml("sources", n, rows.length)}</section>`;
-  main.innerHTML = head + chains + list;
+  main.innerHTML = head + chartFold() + chains + list;
+  const cf = main.querySelector("#acts-chart");
+  if (cf) cf.addEventListener("toggle", () => { CH.chart = cf.open; });
   bindMore(main, "sources", () => drawSources(main), "table.sources tbody tr");
   main.querySelectorAll("[data-chains-all]").forEach((b) => b.addEventListener("click", () => { CH.all = true; drawSources(main); }));
   const fold = main.querySelector("#key-chains");
@@ -190,7 +191,7 @@ function sourcesTable(rows) {
           ${title !== sourceRef(s) ? `<span class="src-title"${isFallback(s, "title") ? ' lang="uk"' : ""}>${esc(title)}</span>` : ""}</th>
         <td data-label="${esc(t("srcColStatus"))}">${sourceBadges(s)}${n ? `<p class="muted small">${esc(fmt(t("provisionsCount"), n))}</p>
           ${actReview(s.id).n ? `<p class="small src-share">${esc(actReviewLine(s.id))}</p>` : ""}
-          <p class="small src-review"><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}<br><a href="${esc(actFeedUrl(s.id))}" type="application/atom+xml">${esc(t("actFeedShort"))}</a></p>` : ""}</td>
+          <p class="small src-review"><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}</p>` : ""}</td>
         <td data-label="${esc(t("srcColDesc"))}"><p${isFallback(s, "description") ? ' lang="uk"' : ""}>${esc(L(s, "description"))}</p>
           ${sectors ? `<p class="tags">${sectors}</p>` : ""}
           ${more ? `<details class="more"><summary>${esc(t("provMore"))}</summary>${more}</details>` : ""}</td>
@@ -223,7 +224,8 @@ export const shortTitle = (s, n = 90) => (s.length <= n ? s : s.slice(0, s.lastI
 // Key chains on the register page: with a profile, those with a step that concerns the reader come first and the
 // rest wait behind a button; without a profile, all. Each chain folds to its title and first sentence; a link to
 // #chain-<id> opens it. The chain «Захист інформаційних систем» carries the baseline profiles by kind of information.
-const CH = { all: false, open: false }; // the key chains on the acts page: all of them shown, the fold open
+const CH = { all: false, open: false, chart: false }; // the acts page's folds: all key chains shown, the chains open, the chart open
+const chartFold = () => `<details class="chains-fold" id="acts-chart"${CH.chart ? " open" : ""}><summary><span class="cf-name">${esc(t("acFold"))}:</span> ${esc(t("acTitle"))}</summary>${actsChartHtml()}</details>`;
 function keyChainsHtml() {
   if (!D.chains.length) return "";
   const exp = expandedSectors();

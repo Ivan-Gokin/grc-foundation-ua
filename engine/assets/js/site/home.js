@@ -13,11 +13,9 @@ export async function renderHome() {
   if (!(await mdInto(el, "home"))) return;
   const fill = (id, html) => { const x = el.querySelector(`#${id}`); if (x) x.outerHTML = html; };
   const st = homeActStats();
-  fill("home-count", `<a href="#stan">${esc(fmt(t("homeCount"), st.done.length, st.open))}</a>`);
   fill("home-more", `<li class="hf-more">${esc(fmt(t("homeMore"), st.acts.length))}</li>`);
-  fill("home-acts", `<p class="ac-headline"><span>${esc(t("homeActsMapped"))}:</span> <b>${st.done.length}</b> <span class="muted">${esc(fmt(t("acOf"), st.open, st.closed.length))}</span></p>${actsChartHtml()}`);
+  fill("home-acts", `<p class="ac-headline"><span>${esc(t("homeActsMapped"))}:</span> <b>${st.done.length}</b> <span class="muted">${esc(fmt(t("acOf"), st.open, st.closed.length))}</span></p>`);
   fill("home-review", homeInvite(st));
-  fill("home-changes", `<div>${homeChanges()}</div>`);
   scrollToAnchor();
 }
 // The start page counts acts, not mappings: how many acts with requirements (reqStats) are done, how many of the
@@ -57,7 +55,7 @@ function acRow(label, n, cls = "") {
   const seg = (p) => (n[p] ? `<span class="ac-seg ac-${p}" data-grow="${n[p]}" title="${esc(`${label}. ${acSegWords(p, n)}`)}"><span>${n[p] / n.all < 0.06 ? "" : n[p]}</span></span>` : "");
   return `<div class="ac-row${cls}"><span class="ac-label">${esc(label)}</span><span class="ac-bar">${AC_PARTS.map(seg).join("")}</span><span class="ac-n">${n.all}</span></div>`;
 }
-export function actsChartHtml(compact) {
+export function actsChartHtml() {
   const { groups, ua, eu } = actsChartStats();
   const rows = [...groups.map((g) => [t("acGroup_" + g.id), g.n, ""]), [t("acTotalUa"), ua, " ac-total"], [t("acGroup_eu"), eu, " ac-eu"]];
   const legend = AC_PARTS.map((p) => `<li><i class="ac-key ac-${p}"></i>${esc(t("acPart_" + p))}</li>`).join("");
@@ -67,7 +65,7 @@ export function actsChartHtml(compact) {
   const table = `<div class="sr-only"><table><caption>${esc(t("acTitle"))}</caption><thead><tr><th scope="col">${esc(t("acColGroup"))}</th>
       ${cols.map((p) => `<th scope="col">${esc(t("acCol_" + p))}</th>`).join("")}<th scope="col">${esc(t("acColAll"))}</th></tr></thead>
       <tbody>${rows.map(([label, n]) => `<tr><th scope="row">${esc(label)}</th>${cols.map((p) => `<td>${n[p]}</td>`).join("")}<td>${n.all}</td></tr>`).join("")}</tbody></table></div>`;
-  return `<figure class="acts-chart${compact ? " ac-compact" : ""}"><figcaption class="ac-cap"><b>${esc(t("acTitle"))}</b> <span class="muted">${esc(t("acScale"))}</span></figcaption>
+  return `<figure class="acts-chart ac-compact"><figcaption class="ac-cap"><span class="muted">${esc(t("acScale"))}</span></figcaption>
       <ul class="ac-legend" aria-hidden="true">${legend}</ul>
       <div class="ac-rows" role="img" aria-label="${esc(aria)}">${rows.map(([label, n, cls]) => acRow(label, n, cls)).join("")}</div>${table}</figure>`;
 }
@@ -90,15 +88,6 @@ export function homeReview() {
   return `<div class="meter-box"><p class="meter-line">${esc(t("homeReviewedLabel"))}<span class="muted">${pct}%</span></p>
       ${meterHtml("", done, total, "teal")}<p class="dmeter-legend">${esc(t("meterLegend"))}${once > done ? " " + esc(fmt(t("homeCheckedOnce"), once)) : ""}</p>
       <p class="meter-cta"><a class="btn btn-primary" href="#/review?lang=${S.lang}&step=pick">${esc(t("rvCta"))}</a></p></div>`;
-}
-// The current data version and what it changed; the full history is the changelog
-function homeChanges() {
-  const repo = (CFG.repoUrl || "").replace(/\/$/, "");
-  const m = D.meta;
-  const note = m ? (S.lang === "uk" ? m.note_uk : m.note_en) : "";
-  const date = m && S.lang === "uk" ? String(m.date).split("-").reverse().join(".") : m && m.date;
-  return `${m ? `<p class="change-head"><b>${esc(date)}:</b> <span class="muted">${esc(note)}</span> <span class="change-v">${esc(m.version)}</span></p>` : ""}
-      ${repo ? `<p class="change-links"><a href="${esc(repo)}/blob/${esc(CFG.branch || "main")}/CHANGELOG.md" target="_blank" rel="noopener">${esc(t("homeAllChanges"))}</a><a href="${esc(repo)}" target="_blank" rel="noopener">${esc(t("homeWatch"))}</a></p>` : ""}`;
 }
 export function heroExample() {
   const ex = CFG.heroExample || {};

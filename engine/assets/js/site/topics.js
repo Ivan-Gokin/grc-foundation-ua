@@ -39,7 +39,7 @@ export function drawTopics(box) {
       ${byLaw ? "" : `<p class="craft-notice">${esc(fmt(t("soaNoLaw"), fwLabel(fw)))}${otherN ? ` <button type="button" class="link-btn" id="soa-switch">${esc(fmt(t("soaSwitch"), fwLabel(fwRow(otherFw)), otherN))}</button>` : ""}</p>`}
       <div class="soa-tools"><span class="soa-filter" role="group" aria-label="${esc(t("soaShow"))}"><span class="muted">${esc(t("soaShow"))}:</span>${TOPIC_FILTERS.filter((f) => f !== "risks" || (risks && risks.size)).map((f) =>
     `<button type="button" class="rv-pill" data-sf="${f}">${esc(t("soaF_" + f))} <span class="soa-fn" data-fn="${f}"></span></button>`).join("")}</span>
-        <span class="soa-fold"><button type="button" class="link-btn" id="tp-open">${esc(t("tpOpenAll"))}</button><button type="button" class="link-btn" id="tp-close">${esc(t("tpCloseAll"))}</button><button type="button" class="link-btn" id="pick-all">${esc(t("soaPickAll"))}</button><button type="button" class="link-btn" id="pick-none">${esc(t("soaPickNone"))}</button></span></div>
+        <span class="soa-fold"><button type="button" class="link-btn" id="tp-open"></button><button type="button" class="link-btn" id="pick-all">${esc(t("soaPickAll"))}</button><button type="button" class="link-btn" id="pick-none">${esc(t("soaPickNone"))}</button></span></div>
       ${risks && risks.size ? `<div class="soa-risk" id="soa-risk-line"></div>` : ""}
       <div class="topics" id="topics"></div>
       ${needsSystems() ? `<details class="topic topic-sys" id="isms-sys"${OPEN_T.has("sys") ? " open" : ""}><summary><span class="topic-name">${esc(t("tpSystems"))}</span><span class="topic-do">${esc(t("craftSysHint"))}</span><span class="topic-sum">NIST SP 800-53</span></summary><div class="topic-body" id="craft-sys"></div></details>` : ""}
@@ -88,7 +88,9 @@ export function drawTopics(box) {
     TOPIC_FILTERS.forEach((f) => {
       const el = box.querySelector(`[data-fn="${f}"]`), was = CR.soaFilter;
       if (!el) return;
-      CR.soaFilter = f; el.textContent = rows.filter(inFilter).length; CR.soaFilter = was;
+      CR.soaFilter = f; const n = rows.filter(inFilter).length; CR.soaFilter = was;
+      el.textContent = n;
+      el.closest("[data-sf]").hidden = !n && f !== was; // a filter with nothing in it is not offered
     });
     box.querySelectorAll("[data-sf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sf === CR.soaFilter)));
     list.querySelectorAll("[data-ts]").forEach((el) => { el.innerHTML = sum(topics.find((o) => o.x.id === el.dataset.ts)); });
@@ -125,8 +127,12 @@ export function drawTopics(box) {
   });
   box.querySelectorAll("[data-sf]").forEach((b) => { b.onclick = () => { CR.soaFilter = b.dataset.sf; draw(); }; });
   const foldAll = (on) => { if (CR.soaFilter === "all") topics.forEach((o) => (on ? OPEN_T.add(o.x.id) : OPEN_T.delete(o.x.id))); list.querySelectorAll("details.topic").forEach((d) => { d.open = on; }); };
-  box.querySelector("#tp-open").onclick = () => foldAll(true);
-  box.querySelector("#tp-close").onclick = () => foldAll(false);
+  // one button for both: it offers to close once any topic is open
+  const foldBtn = box.querySelector("#tp-open"), anyOpen = () => !!list.querySelector("details.topic[open]");
+  const nameFold = () => { foldBtn.textContent = t(anyOpen() ? "tpCloseAll" : "tpOpenAll"); };
+  foldBtn.onclick = () => foldAll(!anyOpen());
+  list.addEventListener("toggle", nameFold, true);
+  nameFold();
   const bulk = (on) => { rows.filter((r) => !isLocked(r)).forEach((r) => setPicked(r, on)); draw(); };
   box.querySelector("#pick-all").onclick = () => bulk(true);
   box.querySelector("#pick-none").onclick = () => bulk(false);
