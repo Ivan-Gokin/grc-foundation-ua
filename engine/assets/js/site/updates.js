@@ -109,7 +109,7 @@ function renderSubscribeNow() {
       <details class="sub-all"><summary>${esc(t("subAllFeeds"))}</summary><div class="sub-all-cols">
         <div><h3>${esc(t("subStream_laws"))}</h3><ul>${others("laws")}</ul></div><div><h3>${esc(t("subStream_scenarios"))}</h3><ul>${others("scenarios")}</ul></div></div></details>
       <p class="hint">${esc(t("subActFeeds"))} <a href="#/sources?lang=${S.lang}">${esc(t("navSources"))} →</a></p>
-      ${repo ? `<p>${esc(t("scSubGh"))} <a href="${esc(repo)}/pulls" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p>` : ""}</article>`;
+      ${repo ? `<p>${esc(t("scSubGh"))} <a href="${esc(repo)}/issues?q=is%3Aissue+label%3Ascenarios" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p>` : ""}</article>`;
   app.querySelectorAll("input[data-sub]").forEach((c) => { c.onchange = () => { SUB[c.dataset.sub] = c.checked; saveSUB(); renderSubscribeNow(); }; });
   const opml = app.querySelector("#sub-opml");
   if (opml) opml.onclick = () => {

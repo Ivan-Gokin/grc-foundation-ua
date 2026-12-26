@@ -16,11 +16,14 @@ import { SC, loadScenarios, scData, scRegPicked } from "./scenarios.js";
 import { craftRows, exportCraft, isPicked, needsSystems, noCategory, rkChosen } from "./soa.js";
 import { drawTopics } from "./topics.js";
 
-export async function renderCraft() {
-  // until the reader picks a framework, it follows the recommendation for the current profile
+// The path's profile and framework: until the reader picks a framework, it follows the recommendation for the profile
+export function followFw() {
   if (!CR.fwChosen && S.sectors.length) { S.fw = recFw()[0]; writeHash(); }
   W.sectors = S.sectors.slice();
   if (ORG_FWS.includes(S.fw)) W.fw = S.fw;
+}
+export async function renderCraft() {
+  followFw();
   const n = S.step, step = CRAFT_STEPS[n - 1];
   store.set(LAST_STEP_KEY, step);
   app.innerHTML = frameHtml(n, step);

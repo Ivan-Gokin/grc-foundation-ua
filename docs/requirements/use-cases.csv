@@ -5,9 +5,9 @@ An act that applies only possibly, or with low confidence, is marked so. A possi
 No answer leaves the browser.",
 UC-B2,Build,See the ISMS as a whole,"As someone new to this, I want to see the ISMS as a set of topics, so that I understand what I am building before I read any act.",yes,2026-12-22,end-to-end,149,"Every requirement that applies hangs on one topic or more, and none is left out.
 A topic opens with what to do. The sources are folded below it, with a small ""mandatory"" mark beside it.",
-UC-B3,Build,Know what to do in a topic,"As a security lead, I want each topic to give me the action, the number and the deadline that apply to me, so that I can act without reading the act.",yes,2026-12-22,end-to-end;parameters-extract;parameters-compare,163,"A value set by law stands next to the control it belongs to, with its source.
-Where two acts set different values, both are shown and the difference is explained.
-All of this is in the topic itself, and no separate page of deadlines is needed.",
+UC-B3,Build,Know what to do in a topic,"As a security lead, I want each topic to give me the action, the number and the deadline that apply to me, so that I can act without reading the act.",partly,2026-12-22,end-to-end;parameters-extract;parameters-compare,163,"A value set by law stands next to the control it belongs to, with its source.
+Where two acts set different values, both are shown.
+All of this is in the topic itself, and no separate page of deadlines is needed.","Where two acts set different values, the difference is explained."
 UC-B4,Build,Know what to do first,"As a small team, I want an order of work, so that I do not start with fifty things at once.",no,2026-12-22,,149,,"The order follows stated reasons: a legal deadline, a dependency, the attacks a measure stops.
 The reader can see the reason for each place in the order."
 UC-B5,Build,Write the documents and check a draft,"As a security lead, I want to know what a required document must contain and check my draft against it, so that nothing the law asks for is missing.",partly,2026-12-22,by hand,,"Each checklist item names the provision it comes from.

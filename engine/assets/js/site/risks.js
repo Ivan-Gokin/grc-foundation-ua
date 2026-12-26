@@ -3,7 +3,7 @@ import { D, L, S, app, esc, fmt, focusHeading, setTitle, t, uniq } from "./core.
 import { download, downloadWorkbook } from "./files.js";
 import { craftHref, scHref } from "./links.js";
 import { sParam, secLabel } from "./model.js";
-import { pageGuide, whyHtml } from "./path.js";
+import { followFw, pageGuide, whyHtml } from "./path.js";
 import { render } from "./render.js";
 import {
   SC, loadScenarios, rkIso, rkSoaSet, saveSC, scData, scList, scProfileSet, scRegPicked, scSourceLine, scState,
@@ -17,7 +17,7 @@ export function scProfileChips() {
   if (!S.sectors.length) {
     const items = D.sectors.filter((x) => x.selectable === "yes" && x.group === "industry");
     return `<div class="notice rk-pick"><p>${esc(t("noOrgTypeUpd"))} ${esc(t("rkPickHere"))}</p>
-        <div class="pills">${items.map((x) => `<a class="pill" href="#/${S.view}?lang=${S.lang}&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div>
+        <div class="pills">${items.map((x) => `<a class="pill" href="#/${S.view}?lang=${S.lang}&s=${encodeURIComponent(x.id)}${S.view === "risks" ? `&step=${S.rkStep || "landscape"}` : ""}">${esc(L(x, "label"))}</a>`).join("")}</div>
         <p class="hint"><a href="#/craft?step=who">${esc(t("rkAnswer"))}</a></p></div>`;
   }
   return `<p class="rk-profile"><span class="muted">${esc(t("rkFromAnswers"))}</span> ${S.sectors.map((id) => `<span class="rk-chip">${esc(secLabel(id))}</span>`).join("")}
@@ -32,6 +32,7 @@ function scBrief(s) {
 // ------------------------------------------------------------------ the page of threats: who attacks, and the scenarios to take
 // Reached from the topic of risks; the scenarios chosen here mark controls in the topics and go into the download
 export async function renderRisks() {
+  followFw();
   const step = S.rkStep || "landscape", s = S.sectors.length ? `&s=${sParam()}` : "";
   const tab = (k) => `<a href="#/risks?step=${k}${s}"${k === step ? ' aria-current="page"' : ""}>${esc(t("cs_" + k))}</a>`;
   app.innerHTML = `<article class="craft"><div class="craft-main"><p class="crumbs"><a href="${craftHref("isms")}&topic=risk">${esc(t("ps_isms"))}</a> › ${esc(t("rkCrumb"))}</p>

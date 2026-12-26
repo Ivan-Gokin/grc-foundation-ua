@@ -11,7 +11,7 @@ pace of change:
 | **Examples**: what a use case looks like with one country's acts | [`examples/`](examples/), a file per country | with that country's data |
 
 The reasoning behind the product (what a pack is, why a row is locked, what a baseline is) is in
-[`../CONCEPTS.md`](../CONCEPTS.md). Field-level formats are in [`../spec/`](../spec/).
+[`../CONCEPTS.md`](../CONCEPTS.md). Field-level formats are in [`engine/spec/`](../../engine/spec/).
 
 ## Editing
 

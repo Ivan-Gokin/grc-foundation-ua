@@ -10,7 +10,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | --- | --- | --- | --- |
 | [UC-B1](#uc-b1) | Find out which requirements apply | yes |  |
 | [UC-B2](#uc-b2) | See the ISMS as a whole | yes | [#149](../../../../issues/149) |
-| [UC-B3](#uc-b3) | Know what to do in a topic | yes | [#163](../../../../issues/163) |
+| [UC-B3](#uc-b3) | Know what to do in a topic | partly | [#163](../../../../issues/163) |
 | [UC-B4](#uc-b4) | Know what to do first | no | [#149](../../../../issues/149) |
 | [UC-B5](#uc-b5) | Write the documents and check a draft | partly |  |
 | [UC-B6](#uc-b6) | Choose risks and link them to measures | yes |  |
@@ -68,13 +68,14 @@ As someone new to this, I want to see the ISMS as a set of topics, so that I und
 
 ### UC-B3 Know what to do in a topic
 
-Built: yes · agreed 2026-12-22 · checks: end-to-end, parameters-extract, parameters-compare · issues: [#163](../../../../issues/163)
+Built: partly · agreed 2026-12-22 · checks: end-to-end, parameters-extract, parameters-compare · issues: [#163](../../../../issues/163)
 
 As a security lead, I want each topic to give me the action, the number and the deadline that apply to me, so that I can act without reading the act.
 
 - [x] A value set by law stands next to the control it belongs to, with its source.
-- [x] Where two acts set different values, both are shown and the difference is explained.
+- [x] Where two acts set different values, both are shown.
 - [x] All of this is in the topic itself, and no separate page of deadlines is needed.
+- [ ] Where two acts set different values, the difference is explained.
 
 <a id="uc-b4"></a>
 

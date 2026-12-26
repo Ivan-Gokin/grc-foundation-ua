@@ -27,7 +27,7 @@ What is counted:
              (data/decisions.csv) count; one written only into a caveat is not seen here
   freshness  acts whose checked edition (data/sources.csv) is the edition of the copy in corpus/
   owner      questions the reviews left to the owner (data/owner_questions.csv), open and decided
-  scenarios  the risk scenario library against its completeness rule (scenarios/README.md): an actor or a
+  scenarios  the risk scenario library against its completeness rule (ua/scenarios/README.md): an actor or a
              confirmed lack of attribution, victimology, the attack vector, the goal, and controls derived from
              them; scenarios from CERT-UA reports, from 2026, the sectors they were seen against
 """

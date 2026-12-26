@@ -2,7 +2,7 @@
 
 A scenario says who exploits which weakness, in which kind of system, to gain what, and which control objectives
 would have prevented or detected it. Likelihood, impact, applicability and priority are left to the reader.
-Format and rules: scenarios/README.md.
+Format and rules: ua/scenarios/README.md.
 
 Outputs (under <out>, normally _site/):
   data/risk-scenarios.json                     everything the site needs, statements composed in both languages

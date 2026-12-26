@@ -19,7 +19,7 @@ Step 2. Rule every MAJOR comment (and every MINOR that is trivial and unambiguou
 Legal-text claims (wrong paragraph, superseded edition, wrong value): rule VALID only if you or the reviewer verified it against an accessible primary text ([SOURCES_RULE]). If it is plausible but unverifiable, rule AUTHOR.
 
 Step 3. For every VALID and CLARIFY item, write the smallest set of edit operations that resolves it, following [OPSPEC] and the revision constraints in [CONTRACT]. Rules:
-- Codes, not labels (subset_of, intersects_with, full, partial, substantive, definitional...). Coverage follows the relationship (equal/subset_of -> full; superset_of/intersects_with -> partial); do not set it. An interpretation goes once in data/decisions.csv (add_decision is not an op: list new decisions in your report for the coordinator); rows cite its id in `decisions`.
+- Codes, not labels (subset_of, intersects_with, full, partial, substantive, definitional...). Coverage follows the relationship (equal/subset_of -> full; superset_of/intersects_with -> partial); do not set it. An interpretation goes once in ua/data/decisions.csv (add_decision is not an op: list new decisions in your report for the coordinator); rows cite its id in `decisions`.
 - Never change a provision id or code. A renumbered paragraph changes ref_uk only.
 - Parameters (`parameter_uk`) must come from the provision's own `Вимога` text or a text you fetched; put the source in `append_notes_uk` when it is not the summary. Never invent values.
 - When the fix depends on the text and you could not see it, write the op with notes_uk containing «[ПЕРЕВІРИТИ: ...]» instead of guessing.

@@ -14,8 +14,8 @@
       "format": "xlsx",
       "mediatype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "title": "Everything in one readable workbook",
-      "description": "For people: the register, the chains, the decision register and the mappings for each framework with act names, requirement texts and control names joined in. Generated at publication by scripts/build.py.",
-      "x-source": "scripts/build.py"
+      "description": "For people: the register, the chains, the decision register and the mappings for each framework with act names, requirement texts and control names joined in. Generated at publication by engine/scripts/build.py.",
+      "x-source": "engine/scripts/build.py"
     },
     {
       "name": "sources",
@@ -279,7 +279,7 @@
       "path": "source_kinds.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "Kinds of sources of requirements shared by all jurisdictions (docs/spec/pack-v0.md).",
+      "description": "Kinds of sources of requirements shared by all jurisdictions (engine/spec/pack-v0.md).",
       "schema": {
         "fields": [
           {
@@ -1474,8 +1474,8 @@
       "format": "csv",
       "encoding": "utf-8",
       "title": "Legal parameters as structured data",
-      "description": "Deadlines, frequencies, retention periods, minimums and maximums read out of «Параметр за законом» (mappings.parameter_uk), one row per distinct value of a provision (issue #101). The free text stays the primary source: each row keeps the fragment it was read from, verbatim, and scripts/validate.py warns when the parameter text no longer contains it. Scope so far: the SSSCIP baseline profiles (Orders 409, 419, 843) and incident and notification deadlines (CMU 1533 пп. 17, 18, 20; CMU 1471; SSSCIP Orders 410, 425; DORA Art. 19; NIS2 Art. 23; CRA Art. 14; NBU incident reporting). Written by tools/parameters/extract.py (regular expressions plus the hand-curated tools/parameters/overrides.yaml); edit the overrides and rerun it, not this file.",
-      "x-source": "tools/parameters/extract.py",
+      "description": "Deadlines, frequencies, retention periods, minimums and maximums read out of «Параметр за законом» (mappings.parameter_uk), one row per distinct value of a provision (issue #101). The free text stays the primary source: each row keeps the fragment it was read from, verbatim, and engine/scripts/validate.py warns when the parameter text no longer contains it. Scope so far: the SSSCIP baseline profiles (Orders 409, 419, 843) and incident and notification deadlines (CMU 1533 пп. 17, 18, 20; CMU 1471; SSSCIP Orders 410, 425; DORA Art. 19; NIS2 Art. 23; CRA Art. 14; NBU incident reporting). Written by ua/tools/parameters/extract.py (regular expressions plus the hand-curated ua/tools/parameters/overrides.yaml); edit the overrides and rerun it, not this file.",
+      "x-source": "ua/tools/parameters/extract.py",
       "schema": {
         "fields": [
           {
@@ -1663,7 +1663,7 @@
       "encoding": "utf-8",
       "title": "What a document must contain: checklists traced to provisions",
       "description": "One row per element a document must (or is recommended to) contain, traced to the provisions that require it (issue #98). Where acts overlap, one element names all of them; where they differ (deadlines, periods), the element stays one and its parameters (data/parameters.csv) show the values. The site filters the elements by the reader's profile with the same addressee logic as the rest of the site, exports them to Excel and Markdown, checks a draft against the keywords in the browser and builds a brief for AI. AI-drafted: every row is checked=AI until a person proofreads it.",
-      "x-source": "hand-written (scripts/validate.py check_checklists)",
+      "x-source": "hand-written (engine/scripts/validate.py check_checklists)",
       "schema": {
         "fields": [
           {
@@ -1773,7 +1773,7 @@
       "path": "reviews.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "Signed reviews of mappings: one row per reviewer's verdict on one link (provision, framework, control), from the files in reviews/. A mapping's status on the site (checked once, reviewed, under discussion) and its review history are computed from these rows. Generated at publication by scripts/build.py.",
+      "description": "Signed reviews of mappings: one row per reviewer's verdict on one link (provision, framework, control), from the files in reviews/. A mapping's status on the site (checked once, reviewed, under discussion) and its review history are computed from these rows. Generated at publication by engine/scripts/build.py.",
       "x-source": "reviews",
       "schema": {
         "fields": [
@@ -1844,7 +1844,7 @@
       "path": "review_sample.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "The random sample of mappings that people check to measure the share of errors (scripts/reviews.py sample): drawn once from acts in force whose text is in the library, in random order, and then frozen. A mapping corrected after its review stays in the list, so its id may no longer be in the mappings.",
+      "description": "The random sample of mappings that people check to measure the share of errors (engine/scripts/reviews.py sample): drawn once from acts in force whose text is in the library, in random order, and then frozen. A mapping corrected after its review stays in the list, so its id may no longer be in the mappings.",
       "schema": {
         "fields": [
           {
@@ -1877,7 +1877,7 @@
       "path": "review_priority.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "How much of each act a person has checked, and the order to review the acts in: one row per act with mappings, best first. Reviewed and checked once follow the site's review badge (review_status = reviewed, or signed confirmations in reviews.csv). score = cited_rows + locked_controls + 5 × (cited_decisions + chain_steps + relations_in). Generated at publication by scripts/build.py (scripts/review_priority.py).",
+      "description": "How much of each act a person has checked, and the order to review the acts in: one row per act with mappings, best first. Reviewed and checked once follow the site's review badge (review_status = reviewed, or signed confirmations in reviews.csv). score = cited_rows + locked_controls + 5 × (cited_decisions + chain_steps + relations_in). Generated at publication by engine/scripts/build.py (engine/scripts/review_priority.py).",
       "schema": {
         "fields": [
           {
@@ -2373,7 +2373,7 @@
       "path": "translations_sp800-53.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "The name of each NIST SP 800-53 Rev. 5 control and control enhancement in each edition (translation_editions.csv, framework sp800-53r5): the English original from the NIST OSCAL catalog (release 5.2.0), НД ТЗІ 3.6-006-24 and the project's machine translation. Names only, no control text. Written by tools/translations/extract_sp80053.py, except the machine translation.",
+      "description": "The name of each NIST SP 800-53 Rev. 5 control and control enhancement in each edition (translation_editions.csv, framework sp800-53r5): the English original from the NIST OSCAL catalog (release 5.2.0), НД ТЗІ 3.6-006-24 and the project's machine translation. Names only, no control text. Written by ua/tools/translations/extract_sp80053.py, except the machine translation.",
       "schema": {
         "fields": [
           {
@@ -2508,7 +2508,7 @@
       "path": "sp800-53/map_csf-2.0_sp800-53r5.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "NIST CSF 2.0 to NIST SP 800-53 Rev. 5: every pair of the NIST concept crosswalk for SP 800-53 release 5.2.0 (draft; data/sp800-53/nist/), including category-level rows (RS.MA) and whole families (PT). The crosswalk gives no relationship types, so relationship is empty. Written by tools/sp800-53/derive.py.",
+      "description": "NIST CSF 2.0 to NIST SP 800-53 Rev. 5: every pair of the NIST concept crosswalk for SP 800-53 release 5.2.0 (draft; data/sp800-53/nist/), including category-level rows (RS.MA) and whole families (PT). The crosswalk gives no relationship types, so relationship is empty. Written by engine/tools/sp800-53/derive.py.",
       "schema": {
         "fields": [
           {
@@ -2549,7 +2549,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "NIST OLIR mapping of SP 800-53 Rev. 5 to ISO/IEC 27001:2022 (2023-10-12, updated; data/sp800-53/nist/): pairs of identifiers only, no relationship types in the source. ISO clause sub-items (7.5.1) are cut to the project's ids (7.5). Used only to triangulate the derived links. Written by tools/sp800-53/derive.py.",
+      "description": "NIST OLIR mapping of SP 800-53 Rev. 5 to ISO/IEC 27001:2022 (2023-10-12, updated; data/sp800-53/nist/): pairs of identifiers only, no relationship types in the source. ISO clause sub-items (7.5.1) are cut to the project's ids (7.5). Used only to triangulate the derived links. Written by engine/tools/sp800-53/derive.py.",
       "schema": {
         "fields": [
           {
@@ -2586,7 +2586,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Derived, not mapped (NIST IR 8278r1 §2.3.2, Derived Relationship Mappings): provision to NIST SP 800-53 Rev. 5 through the provision's NIST CSF 2.0 links and the CSF to SP 800-53 bridge. relationship is always related_derived, since the bridge has no types. via_csf: the CSF ids that lead to the control; via_iso: the provision's ISO/IEC 27001 ids that NIST's SP 800-53 to ISO mapping also links to the control; triangulated=yes when both paths give the pair. Built from AI-drafted mappings («ШІ (не вичитано)»), not reviewed; does not enter the ISO or CSF Statement of Applicability. Written by tools/sp800-53/derive.py.",
+      "description": "Derived, not mapped (NIST IR 8278r1 §2.3.2, Derived Relationship Mappings): provision to NIST SP 800-53 Rev. 5 through the provision's NIST CSF 2.0 links and the CSF to SP 800-53 bridge. relationship is always related_derived, since the bridge has no types. via_csf: the CSF ids that lead to the control; via_iso: the provision's ISO/IEC 27001 ids that NIST's SP 800-53 to ISO mapping also links to the control; triangulated=yes when both paths give the pair. Built from AI-drafted mappings («ШІ (не вичитано)»), not reviewed; does not enter the ISO or CSF Statement of Applicability. Written by engine/tools/sp800-53/derive.py.",
       "schema": {
         "fields": [
           {
@@ -2635,7 +2635,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Where to start reviewing: mappings that NIST's crosswalks do not support. The CSF 2.0 to SP 800-53 and SP 800-53 to ISO/IEC 27001 files are joined and read in both directions, and each mapping of a provision is compared with the provision's mappings to the other framework; the rows here share no SP 800-53 control with any of them. Unsupported is not wrong: the NIST files are sparse and have no relationship types. Counts and method: docs/crosscheck.md. Written by tools/sp800-53/crosscheck.py.",
+      "description": "Where to start reviewing: mappings that NIST's crosswalks do not support. The CSF 2.0 to SP 800-53 and SP 800-53 to ISO/IEC 27001 files are joined and read in both directions, and each mapping of a provision is compared with the provision's mappings to the other framework; the rows here share no SP 800-53 control with any of them. Unsupported is not wrong: the NIST files are sparse and have no relationship types. Counts and method: docs/crosscheck.md. Written by engine/tools/sp800-53/crosscheck.py.",
       "schema": {
         "fields": [
           {
@@ -2704,7 +2704,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The reverse of crosscheck.csv: controls a provision may lack. NIST links the control to one the provision has (not only through a policy-and-procedures control), and at least 70% of the other provisions with that one have both. Mostly justified exceptions; a control is added only when the act's text requires it. Counts and method: docs/crosscheck.md. Written by tools/sp800-53/crosscheck.py.",
+      "description": "The reverse of crosscheck.csv: controls a provision may lack. NIST links the control to one the provision has (not only through a policy-and-procedures control), and at least 70% of the other provisions with that one have both. Mostly justified exceptions; a control is added only when the act's text requires it. Counts and method: docs/crosscheck.md. Written by engine/tools/sp800-53/crosscheck.py.",
       "schema": {
         "fields": [
           {
@@ -2825,7 +2825,7 @@
       "format": "jsonld",
       "mediatype": "application/ld+json",
       "title": "ELI metadata (JSON-LD)",
-      "description": "Generated at publication by scripts/build.py from sources.csv and source_relations.csv: every act as eli:LegalResource (drafts as eli:Work) with its ELI, type, dates, force and the regulatory chains as ELI ontology 1.5 / ELI-DL properties.",
+      "description": "Generated at publication by engine/scripts/build.py from sources.csv and source_relations.csv: every act as eli:LegalResource (drafts as eli:Work) with its ELI, type, dates, force and the regulatory chains as ELI ontology 1.5 / ELI-DL properties.",
       "x-source": "data/source_relations.csv"
     },
     {

@@ -426,7 +426,7 @@ def write_sums(out):
 
 def write_ca_index(folder):
     """data/ciso-assistant/index.json: every library with its urn, version, kind, dependencies and the note on what
-    changed in that version (mappings/ciso-assistant-versions.json), for engine/scripts/ciso_assistant_sync.py."""
+    changed in that version (ua/mappings/ciso-assistant-versions.json), for engine/scripts/ciso_assistant_sync.py."""
     state = json.loads((MAPPINGS / "ciso-assistant-versions.json").read_text(encoding="utf-8"))
     order = {"framework": 0, "risk": 1, "mapping": 2}
     libs = []
@@ -530,7 +530,7 @@ def main():
     readable_workbook(OUT / "data" / "grc-foundation-ua.xlsx", meta, sources, types, sectors, read_csv("applicability.csv"),
                       relations, provisions, mappings, frameworks, controls, read_csv("decisions.csv"))
 
-    # the source ledger (engine/scripts/corpus.py, corpus/README.md): official link, where the text came from, edition, hash
+    # the source ledger (engine/scripts/corpus.py, ua/corpus/README.md): official link, where the text came from, edition, hash
     ledger_rows = corpus.ledger(OUT / "data" / "sources-ledger.xlsx")
     shutil.copy2(corpus.INDEX, OUT / "data" / "corpus-index.csv")
     # the texts themselves, for the site's text page and the paragraph shown beside each mapping

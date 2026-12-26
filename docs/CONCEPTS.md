@@ -2,7 +2,7 @@
 
 For anyone who meets the project for the first time, in any country. No law is quoted here: the examples come from an
 invented country. How it is used: [`requirements/use-cases.md`](requirements/use-cases.md). How to build it for your
-country: [`REUSE.md`](REUSE.md). Formats: [`spec/`](spec/).
+country: [`REUSE.md`](REUSE.md). Formats: [`engine/spec/`](../engine/spec/).
 
 ## The problem
 

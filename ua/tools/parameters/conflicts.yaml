@@ -1,4 +1,4 @@
-# Verdicts on the pairs that tools/parameters/compare.py finds (docs/parameters-conflicts.md). Hand-written.
+# Verdicts on the pairs that ua/tools/parameters/compare.py finds (docs/parameters-conflicts.md). Hand-written.
 # A note covers a pair when the subjects match and the acts of one side are all among «a» and those of the other
 # among «b» (in either order); «values» narrows it to a pair of values («1 hour», «24 hour»).
 # verdict: conflict | tension | scope | same

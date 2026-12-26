@@ -1,10 +1,10 @@
 /* Kreslenyk: corpus refresh, run as a bookmarklet on zakon.rada.gov.ua or cip.gov.ua in the owner's own browser.
 
-   It takes the list of texts in corpus/ (data/corpus-refresh.json on the site, or the copy built into the
+   It takes the list of texts in ua/corpus/ (data/corpus-refresh.json on the site, or the copy built into the
    bookmarklet if the site cannot be reached from this page), fetches those served by the site it runs on, one at a
    time with a pause, and compares them with the ledger: zakon.rada print pages by the «Редакція від ...» line,
    cip.gov.ua files by sha256. It then saves a zip with the changed (or all) files and manifest.json, for
-   python3 scripts/corpus.py import ZIP.
+   python3 engine/scripts/corpus.py import ZIP.
 
    It only reads public pages the browser can already open; it stops at the first sign of a block or a check page
    and never tries to get past one. build.py turns this file into the bookmarklet (tools/corpus-refresh.html). */
@@ -162,7 +162,7 @@
     a.download = `kreslenyk-refresh-${host.split(".")[0]}-${manifest.created.slice(0, 10)}.zip`;
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-    status(`Збережено ${files.length - 1} файлів і manifest.json. Далі: python3 scripts/corpus.py import ${a.download}`);
+    status(`Збережено ${files.length - 1} файлів і manifest.json. Далі: python3 engine/scripts/corpus.py import ${a.download}`);
   }
 
   box.addEventListener("click", (e) => {

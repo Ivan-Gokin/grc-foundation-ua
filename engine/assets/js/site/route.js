@@ -39,18 +39,18 @@ export function readHash() {
   if (S.view === "scenarios" && ["landscape", "register", "ciso"].includes(rtab)) S.view = "risks";
   if (rtab === "propose") S.view = "contribute"; // a scenario is proposed by a link in an issue now
   S.topic = p.get("topic") || "";
+  S.topicNew = !!S.topic; // open it and go to it once, when the address is followed
   if (S.view === "risks") {
-    if (step === "1") old = "about";
+    if (step === "1") old = "profile";
     else S.rkStep = ["register", "ciso"].includes(rtab) || step === "3" || step === "scenarios" ? "scenarios" : "landscape";
   } else if (S.view === "craft" && step && !CRAFT_STEPS.includes(step)) old = step;
   if (old) {
     const o = oldStep(old);
     S.view = o.step === "risks" ? "risks" : "craft";
     if (o.step === "risks") S.rkStep = o.name; else S.step = stepNo(o.step === "isms" && old === "profile" && !p.has("s") && !(W.sectors && W.sectors.length) ? "who" : o.step);
-    S.topic = S.topic || o.topic;
+    if (o.topic && !S.topic) { S.topic = o.topic; S.topicNew = true; }
   } else if (S.view === "craft" && step) S.step = stepNo(step);
-  if (S.view === "risks" && !p.has("s") && W.sectors) S.sectors = W.sectors.slice();
-  if (S.view === "craft") {
+  if (S.view === "craft" || S.view === "risks") { // the threats belong to the path: the same profile and framework
     // a link with s= or fw= sets the wizard's answers; a plain link (the header) resumes them, whatever Explore did
     if (p.has("s")) W.sectors = S.sectors.slice(); else if (W.sectors) S.sectors = W.sectors.slice();
     if (ORG_FWS.includes(p.get("fw"))) W.fw = p.get("fw"); else if (W.fw) S.fw = W.fw;
@@ -100,12 +100,12 @@ export function writeHash() {
   if (S.view === "about" && S.actor) p.set("ac", S.actor);
   if (S.view === "articles" && S.article) p.set("a", S.article);
   if (S.view === "guide") p.set("c", S.chapter);
-  if (S.view === "craft") { p.set("step", CRAFT_STEPS[S.step - 1]); if (S.step > 1) { p.set("fw", S.fw); if (CR.fwChosen) p.set("fwc", "1"); } }
+  if (S.view === "craft") { p.set("step", CRAFT_STEPS[S.step - 1]); if (S.step > 1) { p.set("fw", S.fw); if (CR.fwChosen) p.set("fwc", "1"); } if (S.topic && CRAFT_STEPS[S.step - 1] === "isms") p.set("topic", S.topic); }
   if (S.view === "controls" && S.fw === SYSTEM_FW) { p.set("fw", S.fw); p.set("b", S.baseline); if (S.sprofile !== "none") p.set("gp", S.sprofile); ["sb", "sp", "sl", "drafts"].forEach((k) => p.set(k, S[k] ? "1" : "0")); }
   if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
   if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }
   if (S.view === "inbox") { p.delete("s"); }
-  if (S.view === "risks") p.set("step", S.rkStep || "landscape");
+  if (S.view === "risks") { p.set("step", S.rkStep || "landscape"); if (CR.fwChosen) { p.set("fw", S.fw); p.set("fwc", "1"); } }
   if (S.view === "scenarios") {
     p.delete("s");
     if (S.sid) p.set("id", S.sid);

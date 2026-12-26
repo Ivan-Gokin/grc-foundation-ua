@@ -28,7 +28,7 @@ export function drawTopics(box) {
   const redraw = () => { if (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "isms") render(); };
   if (!scData) loadScenarios().then(redraw).catch(() => {});
   const rows = craftRows(), risks = riskMap(), fw = fwRow(S.fw);
-  if (S.topic) { OPEN_T.add(S.topic); S.topic = ""; } // a link to one topic
+  if (S.topicNew) { OPEN_T.add(S.topic); S.anchor = S.anchor || `topic-${S.topic}`; S.topicNew = false; } // a link to one topic
   if (CR.soaFilter === "risks" && !(risks && risks.size)) CR.soaFilter = "all";
   const ds = rows.flatMap((r) => r.ds);
   const byLaw = rows.filter((r) => r.kind === "required").length;
@@ -247,13 +247,21 @@ function bindActs(b) {
     if (c.checked) set.add(c.value); else set.delete(c.value);
     markDirty();
     // an accepted act brings controls to every topic; the page is drawn again where the reader stands
-    if (c.dataset.set === "rec") { const y = window.scrollY; recOpen = true; render(); window.scrollTo(0, y); }
+    if (c.dataset.set === "rec") { recOpen = true; redrawAt(`input[data-set="rec"][value="${CSS.escape(c.value)}"]`); }
   }));
   const rec = b.querySelector(".tp-rec");
   if (rec && recOpen) rec.open = true;
   if (rec) rec.addEventListener("toggle", () => { recOpen = rec.open; });
 }
 let recOpen = false;
+// The page drawn again after a choice, with the reader where they were: same scroll, same control in focus
+function redrawAt(sel) {
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+  const el = document.querySelector(sel);
+  if (el) el.focus({ preventScroll: true });
+}
 
 // ------------------------------------------------------------------ the topic of risks: who attacks organisations like the reader's
 function threatsHtml() {
@@ -288,6 +296,6 @@ function drawFramework(box) {
   const d = box.querySelector(".fw-fold");
   d.addEventListener("toggle", (e) => { if (e.target === d) fwOpen = d.open; });
   box.querySelectorAll('input[name="craft-fw"]').forEach((r) => r.addEventListener("change", () => {
-    S.fw = r.value; W.fw = r.value; CR.fwChosen = true; markDirty(); render();
+    S.fw = r.value; W.fw = r.value; CR.fwChosen = true; markDirty(); redrawAt(`input[name="craft-fw"][value="${CSS.escape(r.value)}"]`);
   }));
 }

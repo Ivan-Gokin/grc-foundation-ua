@@ -22,13 +22,13 @@ Choices (owner's decisions of 2026-11-14):
 Versions (so CISO Assistant's "update library" works): CISO Assistant updates a loaded library when a file with
 the same URN and a higher `version` is uploaded; requirements are matched by URN, so node URNs are the permanent
 provision IDs. Each library has its own version, raised only when its content changes, as YYYYMMDD00 of the data
-date (or the previous version + 1 if that is not higher). The state is kept in mappings/ciso-assistant-versions.json
+date (or the previous version + 1 if that is not higher). The state is kept in ua/mappings/ciso-assistant-versions.json
 (written by build.py, committed like mappings/*.csv): per library its version, a content fingerprint, the data
 version and date it last changed, and a short "what changed" note that goes into the library's description.
 An unchanged library is written byte for byte as before, so it never shows "update available".
 
 usage: python3 engine/scripts/export_ciso_assistant.py [outdir=_site/data] [--state] [--ca-libraries DIR]
-       --state: read and update mappings/ciso-assistant-versions.json (build.py always does).
+       --state: read and update ua/mappings/ciso-assistant-versions.json (build.py always does).
        --ca-libraries: a checkout of ciso-assistant-community/backend/library/libraries, to check that every
        target requirement exists and is assessable. build.py calls export() without the check.
 """

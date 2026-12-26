@@ -67,7 +67,7 @@ The normalised tables [provisions.csv](data/provisions.csv) and [mappings.csv](d
 
 ## Data status
 
-How complete, checked and current the data of this release is; computed from the repository (`scripts/quality.py`), with no visitor data.
+How complete, checked and current the data of this release is; computed from the repository (`engine/scripts/quality.py`), with no visitor data.
 
 <div id="about-quality"></div>
 

@@ -2182,3 +2182,4 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .craft-answer.craft-answer > h2 { margin: 32px 0 10px; }
 .craft-answer.craft-answer > h3 { margin: 20px 0 8px; }
 .craft-answer.craft-answer > :is(h2, h3) + .hint { margin: 0 0 12px; }
+.topic { scroll-margin-top: 84px; }

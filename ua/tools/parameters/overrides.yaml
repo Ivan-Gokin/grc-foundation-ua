@@ -1,5 +1,5 @@
-# Hand-curated readings for tools/parameters/extract.py: what the regular expressions cannot know or get wrong.
-# Rerun the extractor after editing:  python3 tools/parameters/extract.py
+# Hand-curated readings for ua/tools/parameters/extract.py: what the regular expressions cannot know or get wrong.
+# Rerun the extractor after editing:  python3 ua/tools/parameters/extract.py
 #
 # scope     provision ids (or act ids) the extractor reads
 # measures  NIST SP 800-53 measure (as the extractor names it: «AC-2 h», «IR-6 a») -> subject, a short Ukrainian label of
@@ -13,7 +13,7 @@
 # add       rows the expressions miss, written out in full (source_fragment_uk must be verbatim from the parameter)
 #
 # Subjects of incident reporting are coarse on purpose, so that different acts line up for the conflicts check
-# (tools/parameters/compare.py): «перше повідомлення про інцидент» (early warning, preliminary notification),
+# (ua/tools/parameters/compare.py): «перше повідомлення про інцидент» (early warning, preliminary notification),
 # «проміжне повідомлення про інцидент» (incident notification, intermediate or current report), «остаточний звіт про
 # інцидент». Who reports to whom, and which incidents, goes into condition_uk.
 

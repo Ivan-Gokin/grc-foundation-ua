@@ -10,7 +10,7 @@
 
 ### Цілісність завантажень: що гарантовано, а що ні
 
-- **`data/SHA256SUMS`** містить sha256 кожного файлу даних сайту (`ua/data/`, `oscal/`, `packs/`) у форматі `sha256sum`. Сам по собі він виявляє пошкоджене чи частково підмінене завантаження, але не підробку: хто контролює сайт, той перепише й цей файл.
+- **`data/SHA256SUMS`** містить sha256 кожного файлу даних сайту (`data/`, `oscal/`, `packs/`) у форматі `sha256sum`. Сам по собі він виявляє пошкоджене чи частково підмінене завантаження, але не підробку: хто контролює сайт, той перепише й цей файл.
 - **`index.json` бібліотек CISO Assistant** містить sha256 кожної бібліотеки; `ciso_assistant_sync.py` не завантажує у ваш CISO Assistant файл, що з ним не збігається. Обмеження те саме: індекс лежить на тому самому сайті.
 - **Атестації походження збірки.** Робочий процес публікації (`.github/workflows/site.yml`, окреме завдання `attest`) атестує через `actions/attest-build-provenance` файл `data/SHA256SUMS`, бібліотеки CISO Assistant, їхній `index.json`, архів бібліотек і `ciso_assistant_sync.py`. Атестацію підписано через Sigstore і прив'язано до цього репозиторію, робочого процесу і коміту. `gh attestation verify` — це сильна перевірка: вона доводить, що файл зібрав робочий процес цього репозиторію на GitHub, а через `SHA256SUMS` — і будь-який інший файл даних.
 - **Чого атестації не гарантують:** що дані правильні (більшість зіставлень — неперевірені чернетки ШІ, і це не юридична консультація); захисту від шкідливої зміни, яку прийнято в `main`, чи від зламаного облікового запису супровідника; файли, опубліковані до грудня 2026 року, атестацій не мають. Атестації створюються лише для публічного репозиторію.
@@ -25,7 +25,7 @@ gh attestation verify data/SHA256SUMS --repo Ivan-Gokin/grc-foundation-ua   # ч
 sha256sum --check --ignore-missing data/SHA256SUMS                          # чи ваш файл з того самого переліку
 ```
 
-Шляхи в `SHA256SUMS` відлічуються від кореня сайту (`ua/data/…`, `oscal/…`, `packs/…`), тож зберігайте файли з тими самими шляхами. На macOS: `grep ' data/mappings.csv$' data/SHA256SUMS | shasum -a 256 -c`. Перелік оновлюється з кожною збіркою (щоночі): якщо файл не збігся, завантажте обидва ще раз. Бібліотеки CISO Assistant, їхній індекс і скрипт синхронізації можна перевіряти й напряму: `gh attestation verify ua-nbu-95-2017.yaml --repo Ivan-Gokin/grc-foundation-ua`. `gh` потребує входу (`gh auth login` або `GH_TOKEN`).
+Шляхи в `SHA256SUMS` відлічуються від кореня сайту (`data/…`, `oscal/…`, `packs/…`), тож зберігайте файли з тими самими шляхами. На macOS: `grep ' data/mappings.csv$' data/SHA256SUMS | shasum -a 256 -c`. Перелік оновлюється з кожною збіркою (щоночі): якщо файл не збігся, завантажте обидва ще раз. Бібліотеки CISO Assistant, їхній індекс і скрипт синхронізації можна перевіряти й напряму: `gh attestation verify ua-nbu-95-2017.yaml --repo Ivan-Gokin/grc-foundation-ua`. `gh` потребує входу (`gh auth login` або `GH_TOKEN`).
 
 ### Сайт у браузері
 
@@ -55,7 +55,7 @@ Please do not describe a vulnerability in a public issue. Use GitHub's private r
 
 ### Integrity of downloads: what is guaranteed and what is not
 
-- **`data/SHA256SUMS`** lists the sha256 of every data file of the site (`ua/data/`, `oscal/`, `packs/`) in `sha256sum` format. On its own it detects a damaged or partly replaced download, not a forgery: whoever controls the site can rewrite it too.
+- **`data/SHA256SUMS`** lists the sha256 of every data file of the site (`data/`, `oscal/`, `packs/`) in `sha256sum` format. On its own it detects a damaged or partly replaced download, not a forgery: whoever controls the site can rewrite it too.
 - **The CISO Assistant `index.json`** gives the sha256 of each library; `ciso_assistant_sync.py` never uploads a file that does not match it into your CISO Assistant. Same limit: the index sits on the same site.
 - **Build provenance attestations.** The release workflow (`.github/workflows/site.yml`, a job of its own, `attest`) attests `data/SHA256SUMS`, the CISO Assistant libraries, their `index.json`, the libraries zip and `ciso_assistant_sync.py` with `actions/attest-build-provenance`. The attestation is signed through Sigstore and bound to this repository, the workflow and the commit. `gh attestation verify` is the strong check: it proves a file was built by this repository's workflow on GitHub, and through `SHA256SUMS` so is any other data file.
 - **What attestations do not guarantee:** that the data is right (most mappings are unreviewed AI drafts, and none of it is legal advice); protection from a harmful change merged into `main` or from a compromised maintainer account; files published before December 2026 have no attestation. Attestations are made only while the repository is public.
@@ -70,7 +70,7 @@ gh attestation verify data/SHA256SUMS --repo Ivan-Gokin/grc-foundation-ua   # is
 sha256sum --check --ignore-missing data/SHA256SUMS                          # is your file the one it lists?
 ```
 
-Paths in `SHA256SUMS` start at the site's root (`ua/data/…`, `oscal/…`, `packs/…`), so keep the same paths. On macOS: `grep ' data/mappings.csv$' data/SHA256SUMS | shasum -a 256 -c`. The list changes with every build (nightly): if a file does not match, download both again. The CISO Assistant libraries, their index and the sync script can also be verified directly: `gh attestation verify ua-nbu-95-2017.yaml --repo Ivan-Gokin/grc-foundation-ua`. `gh` needs a login (`gh auth login` or `GH_TOKEN`).
+Paths in `SHA256SUMS` start at the site's root (`data/…`, `oscal/…`, `packs/…`), so keep the same paths. On macOS: `grep ' data/mappings.csv$' data/SHA256SUMS | shasum -a 256 -c`. The list changes with every build (nightly): if a file does not match, download both again. The CISO Assistant libraries, their index and the sync script can also be verified directly: `gh attestation verify ua-nbu-95-2017.yaml --repo Ivan-Gokin/grc-foundation-ua`. `gh` needs a login (`gh auth login` or `GH_TOKEN`).
 
 ### The site in the browser
 

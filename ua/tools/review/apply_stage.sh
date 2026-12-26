@@ -20,9 +20,9 @@ P
 fi
 cd "$REPO"
 python3 "$HERE/apply_ops.py" . "$W/$STAGE/ops_$SEG.jsonl" | tail -1 | tee /dev/stderr | grep -q "errors 0"
-python3 scripts/validate.py | tail -1 | tee /dev/stderr | grep -q "^0 errors"
+python3 engine/scripts/validate.py | tail -1 | tee /dev/stderr | grep -q "^0 errors"
 python3 "$HERE/ledger.py" "$W" "$STAGE" "$SEG"
-python3 scripts/build.py > /dev/null
+python3 engine/scripts/build.py > /dev/null
 git add -A
 git commit -q -m "$MSG"
 git push -q

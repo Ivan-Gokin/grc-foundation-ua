@@ -5,5 +5,5 @@
   "note_en": "107 of 208 acts in force with requirements are mapped. New: \"what the document must contain\" checklists (incident response, cyber protection and continuity plans) with a local draft check and a brief for AI; legal deadlines and frequencies as data with a conflicts check, including DORA reporting deadlines; roles in the cyber incident response system in the questionnaire; SSSCIP standards (СТД) in the register; a feed per act and a review order. All mappings are still AI drafts: no person has checked them yet.",
   "site_url": "https://ivan-gokin.github.io/grc-foundation-ua/",
   "indexing": "noindex",
-  "indexing_note": "Pre-release switch for search engines: \"noindex\" (now) or \"index\" (at launch). scripts/build.py applies it to every page, robots.txt, the sitemap line and the preview banner; see README, \"Preview mode\"."
+  "indexing_note": "Pre-release switch for search engines: \"noindex\" (now) or \"index\" (at launch). engine/scripts/build.py applies it to every page, robots.txt, the sitemap line and the preview banner; see README, \"Preview mode\"."
 }

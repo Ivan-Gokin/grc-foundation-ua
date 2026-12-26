@@ -10,7 +10,7 @@ unless a person has reviewed them: the suite proves that the result has not chan
 | `golden/soa.json` | per persona: the acts shown, and the controls required (and with recommended acts) for ISO/IEC 27001:2022 and NIST CSF 2.0 | `engine/scripts/test_soa.js` |
 | `parity/parity_cases.yaml` | 239 engine cases: sector expansion, the register under each switch, the acts that drive controls, the provisions shown, the controls with reviewed mappings only | `engine/scripts/test_parity.js` |
 | (the built `_site/`) | 5 smoke tests in Chromium: questionnaire → profile; SoA → CSV and XLSX; register; mapping review → file `engine/scripts/reviews.py check` accepts; every view in both languages with no script error and no request off the site | `engine/scripts/test_e2e.js` |
-| `ua/reviews/sample.csv` | a sample review file | `engine/scripts/test_reviews.py` |
+| `ua/tests/reviews/sample.csv` | a sample review file | `engine/scripts/test_reviews.py` |
 
 In v2 terms: the golden SoA and parity cases are Track B (live data); the e2e smoke tests are the five Playwright
 tests of Track A. The data-format and build checks (`engine/scripts/validate.py`, `engine/scripts/static_pages.py --check`,

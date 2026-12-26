@@ -16,7 +16,7 @@ The tables use the columns of the packs the build writes (`_site/packs/`). Seven
 
 ## Result
 
-`python3 scripts/check_pack_example.py docs/spec/examples/us` reports **102 of 102 checks fit v0.2**.
+`python3 engine/scripts/check_pack_example.py engine/spec/examples/us` reports **102 of 102 checks fit v0.2**.
 
 **Against v0.1** the same sources fit 88 of 94 checks. The six gaps, and how v0.2 closes them:
 

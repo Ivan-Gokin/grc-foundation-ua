@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The corpus: texts of the documents in the register, kept in corpus/ next to the data that cites them.
 
-What goes in (corpus/README.md has the rules):
+What goes in (ua/corpus/README.md has the rules):
   - only documents that are public AND may be republished, taken from their official source: Ukrainian
     official documents (laws, resolutions, orders, NBU acts, SSSCIP normative documents);
   - not standards (DSTU, ISO, ETSI): they are sold, even when a copy is found online;
@@ -11,7 +11,7 @@ What goes in (corpus/README.md has the rules):
     ДНДІ ТКЗІ (CMU Resolution No. 1424, Procedure item 4), so they are ledger-only like NATO documents;
   - never restricted documents (ДСК, ВСТ, classified).
 
-corpus/index.csv is the ledger: one row per copy we obtained (a document may have several files: the order
+ua/corpus/index.csv is the ledger: one row per copy we obtained (a document may have several files: the order
 and its annexes), with the official URL, where the copy actually came from, when, the edition, the sha256 of
 the original file and whether its text is published here. Each published text is corpus/<group>/<id>[.<part>].md:
 a YAML header with the same fields, then the plain text.
@@ -211,7 +211,7 @@ def yaml_str(v):
 def add(a):
     reg = register()
     if a.id not in reg:
-        sys.exit(f"{a.id}: not in data/sources.csv")
+        sys.exit(f"{a.id}: not in ua/data/sources.csv")
     src = reg[a.id]
     text_mode = a.text or ("metadata" if src["type"] in METADATA_ONLY_TYPES else "published")
     if not a.file and text_mode != "metadata":
@@ -269,7 +269,7 @@ def import_zip(a):
         label = it["source_id"] + (f"/{key[1]}" if key[1] else "")
         st = it.get("status", "error")
         if not row:
-            print(f"  ?  {label}: not in corpus/index.csv, skipped")
+            print(f"  ?  {label}: not in ua/corpus/index.csv, skipped")
             continue
         if st == "error":
             counts["error"] += 1
@@ -298,7 +298,7 @@ def import_zip(a):
     if not a.apply:
         if todo:
             print(f"run again with --apply to update {len(todo)} texts in corpus/; then re-check the mappings of the changed acts "
-                  "and their checked_edition in data/sources.csv")
+                  "and their checked_edition in ua/data/sources.csv")
         return 0
     for it, row, path in todo:
         add(argparse.Namespace(id=it["source_id"], file=str(path), url=row["url"], from_=row["retrieved_from"],
@@ -315,13 +315,13 @@ def check():
     seen = set()
     for i, r in enumerate(rows, start=2):
         key = (r["source_id"], r["part"])
-        where = f"corpus/index.csv:{i} {r['source_id']}"
+        where = f"ua/corpus/index.csv:{i} {r['source_id']}"
         if key in seen:
             errors.append(f"{where}: duplicate part {r['part']!r}")
         seen.add(key)
         src = reg.get(r["source_id"])
         if not src:
-            errors.append(f"{where}: not in data/sources.csv")
+            errors.append(f"{where}: not in ua/data/sources.csv")
             continue
         if r["text"] not in TEXT_VALUES:
             errors.append(f"{where}: text must be one of {sorted(TEXT_VALUES)}")
@@ -347,7 +347,7 @@ def check():
     for f in CORPUS.rglob("*.md"):
         rel = f.relative_to(CORPUS).as_posix()
         if rel != "README.md" and rel not in listed:
-            errors.append(f"corpus/{rel}: not in corpus/index.csv")
+            errors.append(f"ua/corpus/{rel}: not in ua/corpus/index.csv")
     for e in errors:
         print("ERROR:", e)
     print(f"corpus: {len(rows)} ledger rows, {len(listed)} texts, {len(errors)} errors")
@@ -404,14 +404,14 @@ def ledger(out):
     about = wb.active
     about.title = "Про облік"
     for line in ["Облік джерел Кресленика",
-                 f"Сформовано {dt.date.today().isoformat()} з data/sources.csv (реєстр) і corpus/index.csv (звідки взято тексти).",
+                 f"Сформовано {dt.date.today().isoformat()} з ua/data/sources.csv (реєстр) і ua/corpus/index.csv (звідки взято тексти).",
                  "«Офіційне посилання» — де документ опубліковано офіційно. «Звідки взято текст» — звідки саме отримано копію, з якої витягнуто текст "
                  "(для документів НАТО це сайти національних органів безпеки й командувань НАТО, бо nato.int публікує не все).",
                  "«SHA-256 оригіналу» — перші 16 знаків хешу файлу, з якого витягнуто текст: за ним можна перевірити, що копія та сама.",
                  "«Текст у проєкті» — шлях до тексту в репозиторії. У проєкті лише тексти, публічно й законно доступні з офіційних джерел. "
                  "Стандартів (ДСТУ, ISO, ВСТ) і документів з обмеженим доступом немає. Документи НАТО — лише облік, доки не перевірено умови їх повторного поширення.",
                  "Далі — аркуш з усіма джерелами й аркуші за групами документів (закони, КМУ, НБУ, Держспецзв'язку, НД ТЗІ, НАТО, ЄС, стандарти тощо).",
-                 "Правила й порядок додавання: corpus/README.md. Таблицю генерує engine/scripts/corpus.py ledger; редагуються data/sources.csv і corpus/index.csv."]:
+                 "Правила й порядок додавання: ua/corpus/README.md. Таблицю генерує engine/scripts/corpus.py ledger; редагуються ua/data/sources.csv і ua/corpus/index.csv."]:
         about.append([line])
     about["A1"].font = Font(bold=True, size=13)
     about.column_dimensions["A"].width = 140

@@ -12,7 +12,7 @@ Files are only ever added; the maintainer fills «outcome» when a round is proc
     python3 engine/scripts/reviews.py ops [--out ops.jsonl]       # turn accepted verdicts into edit ops for ua/tools/review/apply_ops.py
     python3 engine/scripts/reviews.py sample                      # draw data/review_sample.csv, the random sample the site offers
 
-Columns (reviews/README.md explains them):
+Columns (ua/reviews/README.md explains them):
     provision_id, framework, control, verdict, proposed_control, comment, reviewer, credit, data_version, outcome, note
 
 «credit» is the name the reviewer agreed to have published on the site; empty means do not list them.

@@ -6,7 +6,7 @@
 # Titles, statements and events name no group, malware or victim; groups appear only in profiles.
 # seen_against: questionnaire sector ids (data/sectors.csv) named in the advisory, or [any] when it names none or the
 # lure targets a role every organisation has; [] when the advisory names a sector the questionnaire does not have.
-# Format, lists and rules: scenarios/README.md. Checked by scripts/validate.py.
+# Format, lists and rules: ua/scenarios/README.md. Checked by engine/scripts/validate.py.
 
 meta:
   status: wip

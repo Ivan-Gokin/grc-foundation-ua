@@ -26,7 +26,7 @@ Round cap: 15.
 - **Audience and so-what.** CISOs / GRC practitioners of Ukrainian organisations (banks and NBU-supervised
   institutions, CI operators, public bodies, owners of systems with state information resources); their
   supervisors (SSSCIP, NBU) as the hostile check.
-- **Out of scope.** The register itself (`data/sources.csv`, applicability, chains), the site code, the
+- **Out of scope.** The register itself (`ua/data/sources.csv`, applicability, chains), the site code, the
   NIST SP 800-53 layer, and adding acts that have no workbook yet (listed as an open issue instead).
 
 ## Spine-vs-draft check (round 0)
@@ -77,13 +77,13 @@ Round cap: 15.
 - New or AI-edited rows: `Статус` = ШІ (не вичитано), `Хто зіставив` = «AI (Claude, hostile review 2026-11)»
   for new rows (existing rows keep their author and get a note), `Дата` = 2026-11-11.
 - Imported (human) rows are not edited without a ledger entry; edits to them are flagged for the author.
-- `python3 scripts/validate.py` must pass after every round.
+- `python3 engine/scripts/validate.py` must pass after every round.
 
 ## Data model and owner decisions (added 2026-11-13, binding from round 6)
 
-- `decisions` («Рішення») on provisions, mappings and applicability rows: ids from data/decisions.csv, the register of interpretations (kind assumption | regulator | practice; status decided | proposed). A row that cites a decided assumption rests on it by the owner's decision. Do not raise such a row as M1/M2 merely because the act text alone does not say it; raise it only with a verified text or published regulator position that contradicts the assumption.
+- `decisions` («Рішення») on provisions, mappings and applicability rows: ids from ua/data/decisions.csv, the register of interpretations (kind assumption | regulator | practice; status decided | proposed). A row that cites a decided assumption rests on it by the owner's decision. Do not raise such a row as M1/M2 merely because the act text alone does not say it; raise it only with a verified text or published regulator position that contradicts the assumption.
 - `applies_to`: ';' = any of, '+' = all of, '!' = not (e.g. ki+!finance). An exception for the whole act goes once in applicability.csv (except, unless), not on every provision. New codes: banks, state-bodies.
-- Act-level fields in data/sources.csv: checked_edition and act_condition_uk/en (shown in the segment header). Rows no longer repeat them; do not raise their absence on rows.
-- Retired provision codes are listed in data/retired_provisions.csv and are never reused.
+- Act-level fields in ua/data/sources.csv: checked_edition and act_condition_uk/en (shown in the segment header). Rows no longer repeat them; do not raise their absence on rows.
+- Retired provision codes are listed in ua/data/retired_provisions.csv and are never reused.
 - The owner's decisions are in author_decisions.md (AUTH-*). They are SETTLED for reviewers and chairs: do not re-raise them without a new verified text.
 - Incident reporting to regulators/CERT/ЦКЗ is mapped to incident-management controls (ISO A.5.24, A.5.26; CSF RS.CO-02, RS.MA-*) with recipient and deadline in the parameter (AUTH-06); other regulator reporting keeps «—»; never ISO 7.4 for regulator reporting.

@@ -218,7 +218,7 @@ Most real defects were found by reading the **current edition** of the act, and 
 
 ### 8.3 Running it
 
-See [`ua/tools/review/README.md`](../tools/review/README.md) for the commands. Per round:
+See [`ua/tools/review/README.md`](../ua/tools/review/README.md) for the commands. Per round:
 1. `segments.py` writes one view per segment (an act, or half of a long act).
 2. `mkprompts.py --kind review` writes the reviewer prompts; run them as sub-agents.
 3. `mkprompts.py --kind chair` writes the chair prompts; run one chair per segment.

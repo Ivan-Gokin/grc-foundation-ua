@@ -1,4 +1,4 @@
-/* The pages without JavaScript (laws/, en/laws/, scripts/static_pages.py): on top of site.css, with its tokens. */
+/* The pages without JavaScript (laws/, en/laws/, engine/scripts/static_pages.py): on top of site.css, with its tokens. */
 .static-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 24px;
   background: var(--surface); border-bottom: 1px solid var(--rule); font-family: var(--display); }
 .static-brand { color: var(--ink); font-weight: 600; font-size: 1.15rem; text-decoration: none; }

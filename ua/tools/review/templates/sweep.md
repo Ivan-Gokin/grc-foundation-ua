@@ -21,7 +21,7 @@ Method. For every provision in the segment, in order:
    - not widened (stating as general what the text limits to some subjects or systems);
    - the right paragraph cited.
    Conditions belong in the parameter (the control stays locked), and a «—» row carries the same condition as its locked neighbours. Check the Вимога (summary_uk/en) the same way.
-4. Check applies_to against the text's addressees and the act condition in data/sources.csv. Fix only clear errors. Do not add new sector codes unless the owner's decisions allow it.
+4. Check applies_to against the text's addressees and the act condition in ua/data/sources.csv. Fix only clear errors. Do not add new sector codes unless the owner's decisions allow it.
 5. Fix every defect you can tie to a quoted primary text.
 
 Scope limits:
@@ -37,7 +37,7 @@ Writing ops:
 - If you cannot see a text, write «[ПЕРЕВІРИТИ: ...]» in the notes. Do not guess.
 - Every op carries "id" ([PREFIX]-<nnn>, the finding id) and "why".
 - Combine all changes to one field of one row into one op, so ops do not overwrite each other.
-- Test on a throwaway copy: copy the repo to a scratch dir, run `python3 [OPSPEC] <copy> <ops>` and `python3 scripts/validate.py` in the copy. Both must show 0 errors. Then delete the copy. Never edit the live repo.
+- Test on a throwaway copy: copy the repo to a scratch dir, run `python3 [OPSPEC] <copy> <ops>` and `python3 engine/scripts/validate.py` in the copy. Both must show 0 errors. Then delete the copy. Never edit the live repo.
 
 Outputs:
 - [FINDINGS] as JSON Lines, one object per defect: {"rid":"[PREFIX]-<nnn>","sev":"MAJOR|MINOR","crit":"M1..M6|-","loc":"<provision id> [<fw> <control>]","quote":"<exact primary-text quote that the row misses or misstates>","source":"<text path or URL, paragraph>","problem":"...","action":"<what the ops do, or SOURCES:/FOLLOWUP <seg>:/NEXT-PHASE <act>: ...>"}.

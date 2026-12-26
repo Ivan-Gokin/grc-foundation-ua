@@ -3,7 +3,8 @@
 //   1 questionnaire  the step-1 answers of every persona that has them give exactly its profile (sectors)
 //   2 topics         every control stands in one topic with its lock, and so does every requirement without a control and every value
 //   3 soa-export     the last step's CSV holds the controls the golden SoA requires, and the XLSX is a workbook
-//   4 old-links      addresses of the former wizard and of the pages that are gone open the right place
+//   4 old-links      addresses of the former wizard and of the pages that are gone open the right place; what the reader chose
+//     keeps-choices  survives the threats pages, a reload and a redraw
 //   5 register       the register (#/sources) lists the acts the golden SoA names, for every persona
 //   6 review         a mapping review is marked, signed and downloaded, and the file passes engine/scripts/reviews.py check
 //   7 no-egress      every view, in Ukrainian and English, renders with no script error and no request off the site
@@ -157,7 +158,7 @@ const TESTS = {
       ["craft?step=1", "#/craft", "step=who"], ["craft?step=about", "#/craft", "step=who"], ["craft?step=2&s=general", "#/craft", "step=isms"],
       ["craft?step=profile", "#/craft", "step=who"], [`craft?step=6&${s}`, "#/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "#/craft", "fw=csf-2.0"],
       [`craft?step=acts&${s}`, "#/craft", "step=isms", "#topic-obligations[open]"], [`craft?step=landscape&${s}`, "#/risks", "step=landscape"],
-      [`craft?step=scenarios&${s}`, "#/risks", "step=scenarios"], [`risks?step=3&${s}`, "#/risks", "step=scenarios"], ["risks?step=1", "#/craft", "step=who"],
+      [`craft?step=scenarios&${s}`, "#/risks", "step=scenarios"], [`risks?step=3&${s}`, "#/risks", "step=scenarios"], ["risks?step=1", "#/craft", "step=who"], [`risks?step=1&${s}`, "#/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "#/risks", "fw=csf-2.0&fwc=1"],
       ["translations?std=csf-2.0", "#/method", ""], ["scenarios?tab=propose", "#/contribute", ""], ["inbox?tab=owner", "#/inbox", ""],
       ["guide?c=requirements", "#/craft", "step=isms"], ["scenarios?id=S1", "#/scenarios", "id=S1"], ["start", "#/craft", "step=who"],
     ];
@@ -171,6 +172,40 @@ const TESTS = {
       });
     }
     return `${cases.length} addresses`;
+  },
+
+  async "keeps-choices"(browser, base, fails) {
+    const bad = (x) => fails.push(`keeps-choices: ${x}`);
+    await withPage(browser, base, fails, "keeps-choices", async (page) => {
+      const focus = () => page.evaluate(() => document.activeElement.value || document.activeElement.tagName);
+      const hash = () => new URL(page.url()).hash;
+      // the standard the reader picked: the same through the threats, a reload and back; the focus stays on it
+      await page.goto(`${base}#/craft?lang=uk&s=banks&step=isms`);
+      await page.click(".fw-fold > summary");
+      await page.focus('input[name="craft-fw"]:checked');
+      await page.keyboard.press("ArrowDown");
+      await page.waitForFunction(() => location.hash.includes("fwc=1"));
+      const fw = await page.$eval('input[name="craft-fw"]:checked', (x) => x.value);
+      if ((await focus()) !== fw) bad(`focus after the standard is on ${await focus()}`);
+      await page.goto(`${base}#/risks?step=scenarios&s=banks`);
+      await page.waitForSelector("#rk-list");
+      await page.evaluate(() => { window.onbeforeunload = null; });
+      await page.reload();
+      await page.waitForSelector("#rk-list");
+      if (!hash().includes(`fw=${fw}`)) bad(`the threats forgot the standard: ${hash()}`);
+      await page.click(".pager-prev");
+      await page.waitForSelector("#topic-risk[open]");
+      if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`back from the threats: ${hash()}`);
+      if (!(await page.$eval("#topic-risk", (x) => { const y = x.getBoundingClientRect().top; return y >= 0 && y < window.innerHeight; }))) bad("the linked topic is off the screen");
+      // an accepted recommended act keeps the focus
+      await page.goto(`${base}#/craft?lang=uk&s=ki&step=acts`);
+      await page.click(".tp-rec > summary");
+      const rec = await page.$eval('input[data-set="rec"]', (x) => { x.focus(); return x.value; });
+      await page.keyboard.press("Space");
+      await page.waitForTimeout(300);
+      if ((await focus()) !== rec) bad(`focus after a recommended act is on ${await focus()}`);
+    });
+    return "the standard, the focus and the linked topic";
   },
 
   async "soa-export"(browser, base, fails) {

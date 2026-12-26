@@ -5,7 +5,7 @@ import {
 } from "./core.js";
 import { craftHref } from "./links.js";
 import { sParam } from "./model.js";
-import { CRAFT_STEPS, LAST_STEP_KEY, stepNo } from "./profile.js";
+import { CRAFT_STEPS, LAST_STEP_KEY, oldStep, stepNo } from "./profile.js";
 import { render } from "./render.js";
 import { actsMenuLine, bindHeaderSearch } from "./search.js";
 
@@ -40,8 +40,10 @@ export function renderShell() {
         ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
         ${repoUrl ? rich(repoUrl, false, "navGithub", t("navGithubD"), true) : ""}</ul>`;
   // the way into the path: «Почати»; once there is a profile, «Продовжити · N/3» to the step last seen
-  const onCraft = S.view === "craft", last = store.get(LAST_STEP_KEY);
-  const goStep = onCraft ? CRAFT_STEPS[S.step - 1] : S.sectors.length && CRAFT_STEPS.includes(last) ? last : "";
+  const onCraft = S.view === "craft", was = store.get(LAST_STEP_KEY);
+  // a step remembered before there were three of them
+  const now = was && !CRAFT_STEPS.includes(was) ? oldStep(was).step : was, last = now === "risks" ? "isms" : now;
+  const goStep = onCraft ? CRAFT_STEPS[S.step - 1] : S.sectors.length && last ? last : "";
   const goLabel = goStep ? fmt(t(onCraft ? "navStepShort" : "navContinue"), stepNo(goStep), CRAFT_STEPS.length) : t("navStart");
   const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=who"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goLabel)}</span></a>`;
   const dropdown = (id, icon, k, on, body, cls = "") => `<details class="nav-menu" id="${id}"><summary${cur(on)}>${icon}<span>${esc(t(k))}</span></summary><div class="menu menu-wide${cls}">${body}</div></details>`;
