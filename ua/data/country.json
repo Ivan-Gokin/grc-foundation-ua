@@ -207,6 +207,22 @@
    }
   ]
  },
+ "search_words": {
+  "_about": "Words people type that the requirements never use, and the words they use instead. Left: beginnings of words (|), right: what to look for. Only for words that find nothing by themselves.",
+  "list": [
+   ["фаєрвол|файрвол|файервол|брандмауер|firewall", "міжмережевий"],
+   ["бекап|бэкап", "резервні копії"],
+   ["флешк|usb", "знімні носії"],
+   ["двофактор|двоетап|2fa|mfa", "багатофакторна"],
+   ["витік|злив", "витоку"],
+   ["фішинг|phishing", "навчання персоналу"],
+   ["wi-fi|wifi|вайфай", "бездротовий"],
+   ["логін", "облікові записи"],
+   ["ноутбук|смартфон|телефон", "мобільні пристрої"],
+   ["вірус|шифрувальник|ransomware", "шкідливе"],
+   ["пентест|pentest", "тестування на проникнення"]
+  ]
+ },
  "incident_controls": ["RS.MA-01", "RS.CO-02", "RS.CO-03", "A.5.24", "A.5.25", "A.5.26"],
  "duty_controls": ["A.5.24", "A.5.26", "A.5.34"],
  "ai_modes": {

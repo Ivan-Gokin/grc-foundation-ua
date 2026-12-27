@@ -99,8 +99,12 @@ export async function loadAll() {
 // The mappings' texts (parameter set by law, notes) and the provisions' words and caveats: pages that show or export them wait
 // for them; the rest do not. fetchTexts() starts the download (at boot, for a page that needs them), ensureTexts()
 // puts them into the loaded data.
-let textsFetch = null, textsLoading = null;
-export const fetchTexts = () => (textsFetch = textsFetch || Promise.all([loadCsv("site/mapping_texts.csv"), loadCsv("site/provision_texts.csv")])
+let textsFetch = null, textsLoading = null, wordsLoading = null;
+// the provisions' words alone: the search in the header needs no more
+export const ensureWords = () => (wordsLoading = wordsLoading || loadCsv("site/provision_texts.csv")
+  .then((rows) => { rows.forEach((r) => { const pr = D.provById && D.provById[r.id]; if (pr) Object.assign(pr, r); }); return rows; })
+  .catch((e) => { wordsLoading = null; throw e; }));
+export const fetchTexts = () => (textsFetch = textsFetch || Promise.all([loadCsv("site/mapping_texts.csv"), ensureWords()])
   .catch((e) => { textsFetch = null; throw e; }));
 export function ensureTexts() {
   if (!textsLoading) textsLoading = fetchTexts().then(([maps, notes]) => {

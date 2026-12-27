@@ -1831,6 +1831,7 @@ b, strong { font-weight: 600; }
   .nav > a.nav-cta { margin: 0; box-shadow: none; }
 }
 .hs-row > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hs-row small { white-space: nowrap; }
 
 /* ============================================================ polish 2026-12-03: thin strip off the path, phone header and bar, compact acts */
 .aa-compact .aa-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

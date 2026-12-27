@@ -1,0 +1,28 @@
+# How to cite this project. GitHub shows it as "Cite this repository"; Zenodo reads it when a release is made.
+# The version and the date are left out on purpose: both take them from the release. Zenodo accepts one licence only,
+# so the licence here is that of the data. After the first release: add `doi:` with the DOI of all versions.
+cff-version: 1.2.0
+message: "If you use the data or the site, please cite the version you used."
+type: dataset
+title: "Compliant ISMS Kreslenyk: Ukrainian cybersecurity requirements mapped to ISO/IEC 27001 and NIST CSF"
+abstract: >-
+  An open reference of cybersecurity requirements in Ukrainian law: which acts apply to an organisation, what each
+  provision requires (in the project's own words), and which ISO/IEC 27001:2022 and NIST CSF 2.0 controls meet it.
+  Almost all mappings were drafted by AI and have not been reviewed by a person; the review_status column says so for
+  each of them. Data and texts are under CC BY 4.0, code under Apache-2.0; official and other third-party texts keep
+  their own terms, listed in README.md. A reference, not legal advice.
+authors:
+  - given-names: Ivan
+    family-names: Gokin
+    orcid: "https://orcid.org/0009-0005-1791-0179"
+repository-code: "https://github.com/isms-kreslenyk/isms-kreslenyk.github.io"
+url: "https://isms-kreslenyk.github.io/"
+license: CC-BY-4.0
+keywords:
+  - cybersecurity
+  - information security management
+  - ISO/IEC 27001
+  - NIST CSF
+  - NIST SP 800-53
+  - compliance
+  - Ukraine

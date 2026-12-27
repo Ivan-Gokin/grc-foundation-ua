@@ -962,7 +962,7 @@ window.GRC_I18N.uk = {
   navAboutWhatD: "Хто робить, навіщо і в якому стані дані", navMethodD: "Як акти зіставлено із заходами", navGithubD: "Код і дані відкриті",
   searchLabel: "Пошук", searchOpen: "Відкрити пошук", searchPh: "Знайти акт, захід або сценарій…",
   searchBrowse: "Переглянути довідник", searchTry: "Спробуйте",
-  searchGroup_acts: "Акти", searchGroup_iso: "Заходи ISO/IEC 27001", searchGroup_csf: "Заходи NIST CSF 2.0", searchGroup_sc: "Сценарії ризиків",
+  searchGroup_acts: "Акти", searchGroup_iso: "Заходи ISO/IEC 27001", searchGroup_csf: "Заходи NIST CSF 2.0", searchGroup_sc: "Сценарії ризиків", searchGroup_words: "Заходи за текстом вимог", searchWordsN: "· вимог: {0}",
   searchCount: "Знайдено {0} для «{1}» · ↑↓ щоб обрати, Enter щоб відкрити", searchNone: "Нічого не знайдено для «{0}».", searchAll: "Шукати «{0}» в усіх положеннях актів →",
   craftSubscribe: "Підпишіться на зміни",
   soaAfterText: "Файл завантажено. Акти змінюються, сценарії додаються: підпишіться, щоб не пропустити змін для вашого профілю.",

@@ -297,7 +297,7 @@ def check_checklists(prov_rows, sectors, src_rows):
         err("documents.csv", {"_line": "-"}, f"document '{d}' has no elements in {name}")
 
 
-def check_country(acts, codes):
+def check_country(acts, codes, provs):
     """country.json, what the site's code knows about the country: every act, act type, legal category, control, baseline
     and question it names exists, and every text key is in both languages."""
     c = json.loads((DATA / "country.json").read_text(encoding="utf-8"))
@@ -328,6 +328,12 @@ def check_country(acts, codes):
             bad("answer", f"{q}:{o}")
     if any(k in rules[-1] for k in ("is", "not", "ticked", "act")) or not areas[-1].get("rest"):
         errors.append("country.json: the last framework rule and the last milestone must fit everything")
+    words = " ".join(p[k].lower() for p in provs for k in ("summary_uk", "summary_en"))
+    for frm, to in c.get("search_words", {}).get("list", []):  # a replacement nobody uses would find nothing
+        re.compile(frm)
+        for w in to.lower().split():
+            if w[:max(4, len(w) - 3)] not in words:
+                errors.append(f"country.json: search_words '{frm}' leads to '{to}', but no requirement uses '{w}'")
     texts = [r["why"] for r in rules] + [o["text"] for o in c["offers"]] + [v["short"] for k, v in c["act_types"].items() if k != "_about"]
     for lang in ("uk", "en"):
         i18n = "".join(f.read_text(encoding="utf-8") for f in (ENGINE / "assets/js/i18n" / f"{lang}.js", COUNTRY / "site/i18n" / f"{lang}.js"))
@@ -1034,7 +1040,7 @@ def main():
             if not r["question_uk"].strip():
                 err("owner_questions.csv", r, "empty question_uk")
 
-    check_country(sources, sectors)
+    check_country(sources, sectors, prov_rows)
     check_topics()
 
     if stats:

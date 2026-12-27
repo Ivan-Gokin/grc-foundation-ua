@@ -10,6 +10,7 @@
 //     addresses      every page opens at its own address, the way between them loads nothing again, and no answer is sent
 //   5 register       the register (sources) lists the acts the golden SoA names, for every persona
 //   6 review         a mapping review is marked, signed and downloaded, and the file passes engine/scripts/reviews.py check
+//     search         everyday words lead to controls, and the name of a control or an act still comes first
 //   7 no-egress      every view, in Ukrainian and English, renders with no script error and no request off the site
 // Every test also fails on a request to another host or a script error (zero-egress: nothing leaves the browser).
 //   python3 engine/scripts/build.py && node ua/tests/test_e2e.js        run all (serves _site/ on a local port)
@@ -554,6 +555,26 @@ const TESTS = {
       summary += `; ${n} from the sample`;
     });
     return summary;
+  },
+
+  async search(browser, base, fails) {
+    const want = [["пароль", "A.5.17"], ["резервні копії", "A.8.13"], ["72 години", "A.5.24"], ["фаєрвол", "A.8.22"], ["backup", "A.8.13"], ["A.8.13", "A.8.13"]];
+    await withPage(browser, base, fails, "search", async (page) => {
+      const asked = [];
+      page.on("request", (r) => { if (/provision_texts\.csv/.test(r.url())) asked.push(r.url()); });
+      await page.goto(`${base}home#lang=uk`);
+      await page.waitForSelector("#hs-q");
+      if (asked.length) fails.push("search: the start page loads the texts of the requirements before anyone searches");
+      for (const [q, id] of want) {
+        await page.fill("#hs-q", q);
+        await page.waitForSelector("#hs-pop a.hs-row").catch(() => {});
+        const first = (await page.locator("#hs-pop a.hs-row .hs-id").allInnerTexts())[0];
+        if (first !== id) fails.push(`search: «${q}» gives ${first || "nothing"} first, not ${id}`);
+      }
+      await page.fill("#hs-q", "DORA");
+      if (await page.locator("#hs-pop .hs-row small").count()) fails.push("search: the name of an act is looked up as a word too");
+    });
+    return `${want.length} words`;
   },
 
   async "no-egress"(browser, base, fails) {
