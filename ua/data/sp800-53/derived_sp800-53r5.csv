@@ -17433,6 +17433,20 @@ ua-law-2801-xii:a24-2,SA-1,related_derived,GV.OC-03,,no
 ua-law-2801-xii:a24-2,SC-1,related_derived,GV.OC-03,,no
 ua-law-2801-xii:a24-2,SI-1,related_derived,GV.OC-03,,no
 ua-law-2801-xii:a24-2,SR-1,related_derived,GV.OC-03,,no
+ua-law-2801-xii:a24-2-p7,AU-16,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,CA-3,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SC-4,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SC-7,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SC-8,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SC-11,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SC-12,related_derived,PR.DS-02,A.8.24,yes
+ua-law-2801-xii:a24-2-p7,SC-13,related_derived,PR.DS-02,A.8.24,yes
+ua-law-2801-xii:a24-2-p7,SC-16,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SC-40,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SC-43,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SI-3,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SI-4,related_derived,PR.DS-02,,no
+ua-law-2801-xii:a24-2-p7,SI-7,related_derived,PR.DS-02,,no
 ua-law-2801-xii:a35-6,AU-16,related_derived,PR.DS-02,,no
 ua-law-2801-xii:a35-6,CA-3,related_derived,PR.DS-02,A.5.14,yes
 ua-law-2801-xii:a35-6,SC-4,related_derived,PR.DS-02,,no
@@ -28301,6 +28315,106 @@ ua-ndtzi-3.7-003-2023:r6-5,SR-6,related_derived,ID.RA-09,,no
 ua-ndtzi-3.7-003-2023:r6-5,SR-10,related_derived,ID.RA-09,,no
 ua-ndtzi-3.7-003-2023:r6-5,SR-11,related_derived,ID.RA-09,,no
 ua-ndtzi-3.7-003-2023:r6-5,SR-12,related_derived,ID.AM-08,,no
+ua-nerc-1388-2017:ci,AC-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,AT-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,CM-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,CP-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,IA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,MA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,MP-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,PE-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,PL-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,PM-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,PM-28,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,PT,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,PT-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,RA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,SA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:ci,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:conf,AU-16,related_derived,PR.DS-02,,no
+ua-nerc-1388-2017:conf,CA-3,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:conf,CP-9,related_derived,PR.DS-01,,no
+ua-nerc-1388-2017:conf,MP-8,related_derived,PR.DS-01,,no
+ua-nerc-1388-2017:conf,SC-4,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:conf,SC-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:conf,SC-8,related_derived,PR.DS-02,A.5.10,yes
+ua-nerc-1388-2017:conf,SC-11,related_derived,PR.DS-02,,no
+ua-nerc-1388-2017:conf,SC-12,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:conf,SC-13,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:conf,SC-16,related_derived,PR.DS-02,,no
+ua-nerc-1388-2017:conf,SC-28,related_derived,PR.DS-01,A.5.10,yes
+ua-nerc-1388-2017:conf,SC-32,related_derived,PR.DS-01,,no
+ua-nerc-1388-2017:conf,SC-39,related_derived,PR.DS-01,,no
+ua-nerc-1388-2017:conf,SC-40,related_derived,PR.DS-02,,no
+ua-nerc-1388-2017:conf,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:conf,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:conf,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:conf,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-1388-2017:cyber,AC-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,AT-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,CM-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,CP-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,IA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,MA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,MP-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,PE-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,PL-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,PM-1,related_derived,GV.OC-03,4.4,yes
+ua-nerc-1388-2017:cyber,PM-28,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,PT,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,PT-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,RA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,SA-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:isms,AC-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,AT-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,AU-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,CA-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,CA-2,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,CA-5,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,CA-7,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,CA-8,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,CM-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,CP-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,CP-2,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,IA-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,IR-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,IR-4,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,IR-8,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,MA-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,MP-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,PE-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,PL-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,PL-2,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,PM-1,related_derived,ID.IM-01,4.4,yes
+ua-nerc-1388-2017:isms,PS-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,PT-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,RA-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,RA-3,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,RA-5,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,RA-7,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SA-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SA-8,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SA-11,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SA-17(6),related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SC-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SI-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SI-2,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SI-4,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SR-1,related_derived,ID.IM-01,,no
+ua-nerc-1388-2017:isms,SR-5,related_derived,ID.IM-01,,no
 ua-nerc-1467-2017:ci,AC-1,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:ci,AT-1,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:ci,AU-1,related_derived,GV.OC-03,,no
@@ -28345,6 +28459,42 @@ ua-nerc-1467-2017:cyber,SA-1,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:cyber,SC-1,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:cyber,SI-1,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:cyber,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,AC-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,AT-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,AU-16,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,CA-3,related_derived,PR.DS-02,A.5.14,yes
+ua-nerc-1467-2017:info,CM-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,CP-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,IA-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,MA-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,MP-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,PE-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,PL-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,PM-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,PM-28,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,PT,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,PT-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,RA-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,SA-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,SC-4,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SC-7,related_derived,PR.DS-02,A.5.14,yes
+ua-nerc-1467-2017:info,SC-8,related_derived,PR.DS-02,A.5.14,yes
+ua-nerc-1467-2017:info,SC-11,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SC-12,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SC-13,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SC-16,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SC-40,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SC-43,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,SI-3,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SI-4,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SI-7,related_derived,PR.DS-02,,no
+ua-nerc-1467-2017:info,SR-1,related_derived,GV.OC-03,,no
 ua-nerc-1469-2017:cyber,AC-1,related_derived,GV.OC-03,,no
 ua-nerc-1469-2017:cyber,AT-1,related_derived,GV.OC-03,,no
 ua-nerc-1469-2017:cyber,AU-1,related_derived,GV.OC-03,,no
@@ -28466,6 +28616,207 @@ ua-nerc-1470-2017:cyber,SA-1,related_derived,GV.OC-03,,no
 ua-nerc-1470-2017:cyber,SC-1,related_derived,GV.OC-03,,no
 ua-nerc-1470-2017:cyber,SI-1,related_derived,GV.OC-03,,no
 ua-nerc-1470-2017:cyber,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,AC-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,AT-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,AU-16,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,CA-3,related_derived,PR.DS-02,A.5.14,yes
+ua-nerc-1470-2017:info,CM-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,CP-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,IA-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,MA-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,MP-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,PE-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,PL-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,PM-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,PM-28,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,PT,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,PT-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,RA-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,SA-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,SC-4,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SC-7,related_derived,PR.DS-02,A.5.14,yes
+ua-nerc-1470-2017:info,SC-8,related_derived,PR.DS-02,A.5.14,yes
+ua-nerc-1470-2017:info,SC-11,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SC-12,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SC-13,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SC-16,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SC-40,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SC-43,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,SI-3,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SI-4,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SI-7,related_derived,PR.DS-02,,no
+ua-nerc-1470-2017:info,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,AC-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,AT-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,CM-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,CP-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,IA-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,MA-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,MP-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,PE-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,PL-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,PM-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,PM-28,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,PT,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,PT-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,RA-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,SA-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:ci,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-201-2017:distribution-conf,AU-16,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,CA-3,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,CP-9,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:distribution-conf,MP-8,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:distribution-conf,SC-4,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SC-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SC-8,related_derived,PR.DS-02,A.5.10,yes
+ua-nerc-201-2017:distribution-conf,SC-11,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SC-12,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SC-13,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SC-16,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SC-28,related_derived,PR.DS-01,A.5.10,yes
+ua-nerc-201-2017:distribution-conf,SC-32,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:distribution-conf,SC-39,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:distribution-conf,SC-40,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:distribution-conf,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,AU-16,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,CA-3,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,CP-9,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:storage-conf,MP-8,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:storage-conf,SC-4,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SC-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SC-8,related_derived,PR.DS-02,A.5.10,yes
+ua-nerc-201-2017:storage-conf,SC-11,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SC-12,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SC-13,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SC-16,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SC-28,related_derived,PR.DS-01,A.5.10,yes
+ua-nerc-201-2017:storage-conf,SC-32,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:storage-conf,SC-39,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:storage-conf,SC-40,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-conf,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:storage-isms,AC-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,AT-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,AU-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,CA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,CA-2,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,CA-5,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,CA-7,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,CA-8,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,CM-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,CP-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,CP-2,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,IA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,IR-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,IR-4,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,IR-8,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,MA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,MP-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,PE-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,PL-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,PL-2,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,PM-1,related_derived,ID.IM-01,4.4,yes
+ua-nerc-201-2017:storage-isms,PS-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,PT-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,RA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,RA-3,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,RA-5,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,RA-7,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SA-8,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SA-11,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SA-17(6),related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SC-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SI-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SI-2,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SI-4,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SR-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-isms,SR-5,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:storage-pd,PM-2,related_derived,GV.RR-02,A.5.2,yes
+ua-nerc-201-2017:storage-pd,PM-13,related_derived,GV.RR-02,,no
+ua-nerc-201-2017:storage-pd,PM-19,related_derived,GV.RR-02,,no
+ua-nerc-201-2017:storage-pd,PM-23,related_derived,GV.RR-02,,no
+ua-nerc-201-2017:storage-pd,PM-24,related_derived,GV.RR-02,,no
+ua-nerc-201-2017:storage-pd,PM-29,related_derived,GV.RR-02,A.5.2,yes
+ua-nerc-201-2017:transport-conf,AU-16,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,CA-3,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,CP-9,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:transport-conf,MP-8,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:transport-conf,SC-4,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SC-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SC-8,related_derived,PR.DS-02,A.5.10,yes
+ua-nerc-201-2017:transport-conf,SC-11,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SC-12,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SC-13,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SC-16,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SC-28,related_derived,PR.DS-01,A.5.10,yes
+ua-nerc-201-2017:transport-conf,SC-32,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:transport-conf,SC-39,related_derived,PR.DS-01,,no
+ua-nerc-201-2017:transport-conf,SC-40,related_derived,PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-conf,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
+ua-nerc-201-2017:transport-isms,AC-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,AT-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,AU-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,CA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,CA-2,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,CA-5,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,CA-7,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,CA-8,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,CM-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,CP-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,CP-2,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,IA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,IR-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,IR-4,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,IR-8,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,MA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,MP-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,PE-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,PL-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,PL-2,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,PM-1,related_derived,ID.IM-01,4.4,yes
+ua-nerc-201-2017:transport-isms,PS-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,PT-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,RA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,RA-3,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,RA-5,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,RA-7,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SA-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SA-8,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SA-11,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SA-17(6),related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SC-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SI-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SI-2,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SI-4,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SR-1,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-isms,SR-5,related_derived,ID.IM-01,,no
+ua-nerc-201-2017:transport-pd,PM-2,related_derived,GV.RR-02,A.5.2,yes
+ua-nerc-201-2017:transport-pd,PM-13,related_derived,GV.RR-02,,no
+ua-nerc-201-2017:transport-pd,PM-19,related_derived,GV.RR-02,,no
+ua-nerc-201-2017:transport-pd,PM-23,related_derived,GV.RR-02,,no
+ua-nerc-201-2017:transport-pd,PM-24,related_derived,GV.RR-02,,no
+ua-nerc-201-2017:transport-pd,PM-29,related_derived,GV.RR-02,A.5.2,yes
 ua-nhsu-629-2026:1.2,AC-1,related_derived,PR.AA-05,A.5.15,yes
 ua-nhsu-629-2026:1.2,AC-2,related_derived,PR.AA-05,,no
 ua-nhsu-629-2026:1.2,AC-3,related_derived,PR.AA-05,A.5.15,yes

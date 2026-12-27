@@ -324,7 +324,7 @@ ua-snriu-223-2022,cites,ua-law-2163-viii,"Розд. I п. 2, 4: терміни; 
 ua-nerc-1467-2017,cites,ua-cmu-818-2023,"П. 2.4 пп. 8: паспорти безпеки — за Порядком, затвердженим постановою № 818",https://zakon.rada.gov.ua/rada/show/v1467874-17#Text,high,yes
 ua-nerc-1467-2017,related_to,ua-minenergo-403-2025,Ліцензійна вимога забезпечувати кібербезпеку (п. 2.3 пп. 4) без власного змісту; для операторів КІ зміст дає наказ № 403,https://zakon.rada.gov.ua/rada/show/v1467874-17#Text,medium,no
 ua-nerc-1470-2017,related_to,ua-minenergo-403-2025,Ліцензійна вимога забезпечувати кібербезпеку (п. 2.3 пп. 3) — «з урахуванням визначених законодавством вимог»; для операторів КІ це наказ № 403,https://zakon.rada.gov.ua/rada/show/v1470874-17#Text,medium,no
-ua-nerc-1469-2017,related_to,ua-minenergo-403-2025,Ліцензійна вимога забезпечувати кібербезпеку (п. 2.6 пп. 2) — «з урахуванням визначених законодавством вимог»; для операторів КІ це наказ № 403,https://zakon.rada.gov.ua/rada/show/v1469874-17#Text,medium,no
+ua-nerc-1469-2017,related_to,ua-minenergo-403-2025,Ліцензійна вимога забезпечувати кібербезпеку (п. 2.5 пп. 2) — «з урахуванням визначених законодавством вимог»; для операторів КІ це наказ № 403,https://zakon.rada.gov.ua/rada/show/v1469874-17#Text,medium,no
 ua-cmu-411-2018,based_on,ua-law-2801-xii,Преамбула: відповідно до ч. 1 ст. 24-2 Основ законодавства України про охорону здоров’я,https://zakon.rada.gov.ua/laws/show/411-2018-%D0%BF#Text,high,yes
 ua-cmu-411-2018,cites,ua-law-2297-vi,"Порядок, п. 10, 23: обробка — з дотриманням Закону «Про захист персональних даних»",https://zakon.rada.gov.ua/laws/show/411-2018-%D0%BF#Text,high,yes
 ua-cmu-411-2018,cites,ua-law-80-94-vr,"Порядок, п. 9: захист інформації — за законодавством про захист інформації в ІКС",https://zakon.rada.gov.ua/laws/show/411-2018-%D0%BF#Text,high,yes
@@ -332,3 +332,7 @@ ua-nhsu-629-2026,based_on,ua-cmu-411-2018,"Порядок, п. 52: техніч�
 ua-moh-29-2026,based_on,ua-law-2163-viii,Преамбула: п. 2 ч. 3 ст. 9 Закону,https://zakon.rada.gov.ua/laws/show/z0194-26#Text,high,yes
 ua-law-2801-xii,related_to,ua-law-2297-vi,Ст. 24-2 ч. 1: ЕСОЗ — з урахуванням вимог щодо захисту персональних даних,https://zakon.rada.gov.ua/laws/show/2801-12#Text,high,yes
 eu-reg-del-2024-1366,cites,eu-dir-2022-2555,"Arts. 2, 38, 41: NIS2 definitions, CSIRTs and crisis management",https://eur-lex.europa.eu/eli/reg_del/2024/1366/oj,high,yes
+ua-nerc-1388-2017,cites,ua-cmu-818-2023,"П. 2.5 пп. 6: паспорти безпеки — за Порядком, затвердженим постановою № 818",https://zakon.rada.gov.ua/rada/show/v1388874-17#Text,high,yes
+ua-nerc-1388-2017,related_to,ua-minenergo-403-2025,Ліцензійна вимога постійно дотримуватися кібербезпеки (п. 2.4 пп. 4) без власного змісту; для операторів КІ зміст дає наказ № 403,https://zakon.rada.gov.ua/rada/show/v1388874-17#Text,medium,no
+ua-nerc-1470-2017,cites,ua-cmu-818-2023,"П. 2.4 пп. 7: паспорти безпеки — за Порядком, затвердженим постановою № 818",https://zakon.rada.gov.ua/rada/show/v1470874-17#Text,high,yes
+ua-nerc-201-2017,cites,ua-cmu-818-2023,"Транспортування — п. 2.5 пп. 6, зберігання — п. 2.5 пп. 5, розподіл — п. 2.7 пп. 5: паспорти безпеки — за Порядком, затвердженим постановою № 818",https://zakon.rada.gov.ua/rada/show/v0201874-17#Text,high,yes

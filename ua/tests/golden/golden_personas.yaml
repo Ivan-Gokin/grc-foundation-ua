@@ -164,3 +164,7 @@ personas:
     about: The operator of a medical information system connected to the electronic healthcare system (NHSU Order 629)
     sectors: ["health-mis", "personal-data", "vendors"]
     answers: {"q1": ["vendors", "mis"], "q2": ["pd"], "q3": "no"}
+  - id: gas-transmission
+    about: The gas transmission system operator with a NEURC licence, critical infrastructure of category I-II (NEURC Resolution 201)
+    sectors: ["cii-1-2", "energy", "gas-licensees", "personal-data"]
+    answers: {"q1": ["energy", "gasLic"], "q2": ["pd"], "q3": "c12"}
