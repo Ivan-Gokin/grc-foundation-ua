@@ -29516,6 +29516,7 @@
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "A.5.15": [
+      "nato-ac-35-d-2000-rev9:p2-8",
       "nato-ac-35-d-2002-rev5:p43-62",
       "nato-ac-35-d-2003-rev5:ap5",
       "nato-ac-35-d-2004-rev4:r7-5-1-2",
@@ -29552,6 +29553,8 @@
       "ua-ssscip-75-2026:base:PR.AA-03"
      ],
      "A.5.18": [
+      "nato-ac-35-d-2000-rev9:p11-17",
+      "nato-ac-35-d-2000-rev9:p25-33",
       "nato-ac-35-d-2003-rev5:ap4",
       "nato-ac-35-d-2004-rev4:r7-5-1-2",
       "ua-cmu-1533-2025:np-23",
@@ -29802,6 +29805,7 @@
      ],
      "A.5.31": [
       "nato-ac-35-d-2003-rev5:p8-30",
+      "nato-act-dir-040-13:r3-1l",
       "nato-c-m-2002-49-rev1:a1-4-6",
       "nato-c-m-2002-49-rev1:eh-4-9",
       "nato-personal-data-protection-framework-policy:p12c-36",
@@ -29848,6 +29852,7 @@
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
      "A.5.34": [
+      "nato-act-dir-040-13:r3-1l",
       "nato-personal-data-protection-framework-policy:p12c-36",
       "ua-law-2297-vi:a10-p2",
       "ua-law-2297-vi:a10-p4",
@@ -29935,6 +29940,7 @@
       "ua-ssscip-93-2007:r3-p3"
      ],
      "A.5.4": [
+      "nato-ac-35-d-2000-rev9:p38-39",
       "ua-ssscip-75-2026:base:GV.OC-03",
       "ua-ssscip-75-2026:base:GV.RR-02"
      ],
@@ -30007,6 +30013,9 @@
       "ua-ssscip-75-2026:base:ID.AM-08"
      ],
      "A.6.1": [
+      "nato-ac-35-d-2000-rev9:p11-17",
+      "nato-ac-35-d-2000-rev9:p2-8",
+      "nato-ac-35-d-2000-rev9:p25-33",
       "nato-ac-35-d-2001-rev3:p16-32",
       "nato-ac-35-d-2002-rev5:p43-62",
       "nato-ac-35-d-2003-rev5:ap5",
@@ -30021,16 +30030,20 @@
       "ua-pres-505-1998:p12"
      ],
      "A.6.2": [
+      "nato-ac-35-d-2000-rev9:p2-8",
+      "nato-ac-35-d-2000-rev9:p34-37",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-c-m-2002-49-rev1:ec-2-14",
       "nato-c-m-2002-49-rev1:eh-17-24"
      ],
      "A.6.3": [
+      "nato-ac-35-d-2000-rev9:p34-37",
       "nato-ac-35-d-2003-rev5:ap4",
       "nato-ac-35-d-2003-rev5:p37-48",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-ac-35-d-2004-rev3:ap2-5-7",
       "nato-ac-35-d-2004-rev4:r6-4",
+      "nato-act-dir-040-13:r6-1",
       "nato-c-m-2002-49-rev1:eb-1",
       "nato-c-m-2002-49-rev1:ec-9-16",
       "ua-cmu-1533-2025:np-9-5",
@@ -30043,6 +30056,8 @@
       "ua-ssscip-75-2026:base:PR.AT-02"
      ],
      "A.6.5": [
+      "nato-ac-35-d-2000-rev9:p25-33",
+      "nato-ac-35-d-2000-rev9:p34-37",
       "nato-ac-35-d-2003-rev5:p49-75",
       "ua-law-2297-vi:a10-p3",
       "ua-ssscip-179-2026:p17"
@@ -30058,6 +30073,7 @@
       "ua-ssscip-75-2026:base:GV.OC-03"
      ],
      "A.6.8": [
+      "nato-ac-35-d-2000-rev9:p38-39",
       "nato-ac-35-d-2003-rev5:p37-48",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-c-m-2002-49-rev1:eb-1",
@@ -30725,6 +30741,7 @@
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "A.5.15": [
+      "nato-ac-35-d-2000-rev9:p2-8",
       "nato-ac-35-d-2002-rev5:p43-62",
       "nato-ac-35-d-2003-rev5:ap5",
       "nato-ac-35-d-2004-rev4:r7-5-1-2",
@@ -30761,6 +30778,8 @@
       "ua-ssscip-75-2026:base:PR.AA-03"
      ],
      "A.5.18": [
+      "nato-ac-35-d-2000-rev9:p11-17",
+      "nato-ac-35-d-2000-rev9:p25-33",
       "nato-ac-35-d-2003-rev5:ap4",
       "nato-ac-35-d-2004-rev4:r7-5-1-2",
       "ua-cmu-1533-2025:np-23",
@@ -31057,6 +31076,7 @@
      ],
      "A.5.31": [
       "nato-ac-35-d-2003-rev5:p8-30",
+      "nato-act-dir-040-13:r3-1l",
       "nato-c-m-2002-49-rev1:a1-4-6",
       "nato-c-m-2002-49-rev1:eh-4-9",
       "nato-personal-data-protection-framework-policy:p12c-36",
@@ -31107,6 +31127,7 @@
       "ua-ssscip-285-2026:rp-7"
      ],
      "A.5.34": [
+      "nato-act-dir-040-13:r3-1l",
       "nato-personal-data-protection-framework-policy:p12c-36",
       "ua-law-2297-vi:a10-p2",
       "ua-law-2297-vi:a10-p4",
@@ -31211,6 +31232,7 @@
       "ua-ssscip-93-2007:r3-p3"
      ],
      "A.5.4": [
+      "nato-ac-35-d-2000-rev9:p38-39",
       "ua-ssscip-75-2026:base:GV.OC-03",
       "ua-ssscip-75-2026:base:GV.RR-02"
      ],
@@ -31299,6 +31321,9 @@
       "ua-std-02-002-2026-v:r6-3"
      ],
      "A.6.1": [
+      "nato-ac-35-d-2000-rev9:p11-17",
+      "nato-ac-35-d-2000-rev9:p2-8",
+      "nato-ac-35-d-2000-rev9:p25-33",
       "nato-ac-35-d-2001-rev3:p16-32",
       "nato-ac-35-d-2002-rev5:p43-62",
       "nato-ac-35-d-2003-rev5:ap5",
@@ -31313,16 +31338,20 @@
       "ua-pres-505-1998:p12"
      ],
      "A.6.2": [
+      "nato-ac-35-d-2000-rev9:p2-8",
+      "nato-ac-35-d-2000-rev9:p34-37",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-c-m-2002-49-rev1:ec-2-14",
       "nato-c-m-2002-49-rev1:eh-17-24"
      ],
      "A.6.3": [
+      "nato-ac-35-d-2000-rev9:p34-37",
       "nato-ac-35-d-2003-rev5:ap4",
       "nato-ac-35-d-2003-rev5:p37-48",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-ac-35-d-2004-rev3:ap2-5-7",
       "nato-ac-35-d-2004-rev4:r6-4",
+      "nato-act-dir-040-13:r6-1",
       "nato-c-m-2002-49-rev1:eb-1",
       "nato-c-m-2002-49-rev1:ec-9-16",
       "ua-cmu-1533-2025:np-9-5",
@@ -31340,6 +31369,8 @@
       "ua-std-02-002-2026-v:r7-4"
      ],
      "A.6.5": [
+      "nato-ac-35-d-2000-rev9:p25-33",
+      "nato-ac-35-d-2000-rev9:p34-37",
       "nato-ac-35-d-2003-rev5:p49-75",
       "ua-law-2297-vi:a10-p3",
       "ua-ssscip-179-2026:p17"
@@ -31355,6 +31386,7 @@
       "ua-ssscip-75-2026:base:GV.OC-03"
      ],
      "A.6.8": [
+      "nato-ac-35-d-2000-rev9:p38-39",
       "nato-ac-35-d-2003-rev5:p37-48",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-c-m-2002-49-rev1:eb-1",
@@ -31716,6 +31748,7 @@
       "ua-ssscip-75-2026:base:DE.AE-02"
      ],
      "DE.AE-06": [
+      "nato-ac-35-d-2000-rev9:p38-39",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-c-m-2002-49-rev1:ec-9-16",
       "ua-ssscip-75-2026:base:DE.AE-06"
@@ -31772,6 +31805,7 @@
       "nato-ac-35-d-2004-rev3:ap2-1-4",
       "nato-ac-35-d-2004-rev3:ap2-5-7",
       "nato-ac-35-d-2004-rev4:r6-3",
+      "nato-act-dir-040-13:r3-1l",
       "nato-c-m-2002-49-rev1:a1-4-6",
       "nato-c-m-2002-49-rev1:ef-1-9",
       "nato-c-m-2002-49-rev1:eh-4-9",
@@ -31966,6 +32000,11 @@
       "ua-ssscip-75-2026:base:GV.RR-03"
      ],
      "GV.RR-04": [
+      "nato-ac-35-d-2000-rev9:p11-17",
+      "nato-ac-35-d-2000-rev9:p2-8",
+      "nato-ac-35-d-2000-rev9:p25-33",
+      "nato-ac-35-d-2000-rev9:p34-37",
+      "nato-ac-35-d-2000-rev9:p38-39",
       "nato-ac-35-d-2001-rev3:p16-32",
       "nato-ac-35-d-2002-rev5:p19-32",
       "nato-ac-35-d-2002-rev5:p43-62",
@@ -32288,6 +32327,9 @@
       "ua-ssscip-75-2026:base:PR.AA-03"
      ],
      "PR.AA-05": [
+      "nato-ac-35-d-2000-rev9:p11-17",
+      "nato-ac-35-d-2000-rev9:p2-8",
+      "nato-ac-35-d-2000-rev9:p25-33",
       "nato-ac-35-d-2002-rev5:p43-62",
       "nato-ac-35-d-2003-rev5:ap4",
       "nato-ac-35-d-2003-rev5:ap5",
@@ -32349,11 +32391,13 @@
       "ua-ssscip-75-2026:base:PR.AA-06"
      ],
      "PR.AT-01": [
+      "nato-ac-35-d-2000-rev9:p34-37",
       "nato-ac-35-d-2003-rev5:ap4",
       "nato-ac-35-d-2003-rev5:p37-48",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-ac-35-d-2004-rev3:ap2-5-7",
       "nato-ac-35-d-2004-rev4:r6-4",
+      "nato-act-dir-040-13:r6-1",
       "nato-c-m-2002-49-rev1:eb-1",
       "nato-c-m-2002-49-rev1:ec-9-16",
       "ua-cmu-1533-2025:np-9-5",
@@ -32659,6 +32703,7 @@
       "ua-ssscip-143-2026:mr-3-8"
      ],
      "DE.AE-06": [
+      "nato-ac-35-d-2000-rev9:p38-39",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-c-m-2002-49-rev1:ec-9-16",
       "ua-ssscip-75-2026:base:DE.AE-06"
@@ -32727,6 +32772,7 @@
       "nato-ac-35-d-2004-rev3:ap2-1-4",
       "nato-ac-35-d-2004-rev3:ap2-5-7",
       "nato-ac-35-d-2004-rev4:r6-3",
+      "nato-act-dir-040-13:r3-1l",
       "nato-c-m-2002-49-rev1:a1-4-6",
       "nato-c-m-2002-49-rev1:ef-1-9",
       "nato-c-m-2002-49-rev1:eh-4-9",
@@ -32971,6 +33017,11 @@
       "ua-std-02-002-2026-v:r6-4"
      ],
      "GV.RR-04": [
+      "nato-ac-35-d-2000-rev9:p11-17",
+      "nato-ac-35-d-2000-rev9:p2-8",
+      "nato-ac-35-d-2000-rev9:p25-33",
+      "nato-ac-35-d-2000-rev9:p34-37",
+      "nato-ac-35-d-2000-rev9:p38-39",
       "nato-ac-35-d-2001-rev3:p16-32",
       "nato-ac-35-d-2002-rev5:p19-32",
       "nato-ac-35-d-2002-rev5:p43-62",
@@ -33362,6 +33413,9 @@
       "ua-ssscip-75-2026:base:PR.AA-03"
      ],
      "PR.AA-05": [
+      "nato-ac-35-d-2000-rev9:p11-17",
+      "nato-ac-35-d-2000-rev9:p2-8",
+      "nato-ac-35-d-2000-rev9:p25-33",
       "nato-ac-35-d-2002-rev5:p43-62",
       "nato-ac-35-d-2003-rev5:ap4",
       "nato-ac-35-d-2003-rev5:ap5",
@@ -33425,11 +33479,13 @@
       "ua-ssscip-75-2026:base:PR.AA-06"
      ],
      "PR.AT-01": [
+      "nato-ac-35-d-2000-rev9:p34-37",
       "nato-ac-35-d-2003-rev5:ap4",
       "nato-ac-35-d-2003-rev5:p37-48",
       "nato-ac-35-d-2003-rev5:p49-75",
       "nato-ac-35-d-2004-rev3:ap2-5-7",
       "nato-ac-35-d-2004-rev4:r6-4",
+      "nato-act-dir-040-13:r6-1",
       "nato-c-m-2002-49-rev1:eb-1",
       "nato-c-m-2002-49-rev1:ec-9-16",
       "ua-cmu-1533-2025:np-9-5",
@@ -61575,10 +61631,8 @@
    "nato-ac-35-d-1029-rev1",
    "nato-ac-35-d-1035",
    "nato-ac-35-d-1043",
-   "nato-ac-35-d-2000-rev9",
    "nato-ac-35-d-2020",
    "nato-ac-35-n-2015-0022",
-   "nato-act-dir-040-13",
    "nato-adatp-5636",
    "nato-c-m-2008-0113",
    "nato-c-m-2012-0014",
@@ -113922,10 +113976,8 @@
    "nato-ac-35-d-1029-rev1",
    "nato-ac-35-d-1035",
    "nato-ac-35-d-1043",
-   "nato-ac-35-d-2000-rev9",
    "nato-ac-35-d-2020",
    "nato-ac-35-n-2015-0022",
-   "nato-act-dir-040-13",
    "nato-adatp-5636",
    "nato-c-m-2008-0113",
    "nato-c-m-2012-0014",
