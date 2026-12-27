@@ -1101,9 +1101,11 @@ a.card:hover { --ne: var(--accent); }
 .soa-bulk { margin-left: auto; display: flex; gap: 14px; }
 /* two levels, each with its own colour: the organisation (accent) and the information systems (teal) */
 .level-org { --lv: var(--accent); }
+.level-sys { --lv: var(--teal); }
 .level-tag { display: block; font: 600 var(--fs-xs) var(--display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .14em; color: var(--lv); }
 .level-name { display: block; font: 600 var(--fs-h3)/1.2 var(--display); font-stretch: 85%; color: var(--ink); margin-top: 2px; }
-.level-count { display: inline-block; margin-top: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--lv); }
+.level-sub { display: block; font: 400 var(--fs-ui)/1.4 var(--sans); color: var(--muted); }
+.level-count { display: block; margin-top: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--lv); }
 .level-title { margin: 0 0 14px; padding-left: 12px; border-left: 4px solid var(--lv); }
 .level-pane { border-top-color: var(--lv); }
 .craft .gaps { margin-top: 14px; }
@@ -2116,12 +2118,15 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 }
 
 /* ============================================================ your ISMS by topic: a row per topic, opened in place */
-.topics { display: grid; gap: 8px; }
-.topic { border: 1px solid var(--rule); background: var(--surface); }
-.topic > summary { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 14px 18px; cursor: pointer; list-style: none; }
+/* one panel of tinted bars, as the groups of a drawing's parts list; an open one turns white under its bar */
+.topics { border: 1px solid var(--rule); background: var(--surface); }
+.topic + .topic { border-top: 1px solid var(--rule); }
+.topics > .hint, .topics > .empty { padding: 10px 18px; margin: 0; }
+.topic > summary { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 12px 18px; cursor: pointer; list-style: none; background: var(--surface-2); }
 .topic > summary::-webkit-details-marker { display: none; }
 .topic > summary:hover { background: var(--accent-tint); }
-.topic[open] > summary { border-bottom: 1px solid var(--rule); box-shadow: inset 4px 0 0 var(--accent); }
+.topic[open] > summary { border-bottom: 1px solid var(--rule); box-shadow: inset 4px 0 0 var(--lv, var(--accent)); }
+.level-sys :is(.tp-must, .ctl-id), .level-sys .topic-name::before { color: var(--teal); }
 .topic-name { margin: 0; font: 600 var(--fs-h3)/1.2 var(--display); font-stretch: 85%; color: var(--ink); }
 .topic-name { position: relative; padding-left: 20px; }
 .topic-name::before { content: "▸"; color: var(--accent); position: absolute; left: 0; }
@@ -2190,3 +2195,24 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .sys-acts[open] { flex-basis: 100%; }
 #way-scenario { scroll-margin-top: 90px; }
 .aa-node .badge { white-space: normal; max-width: 100%; }
+/* translations: two editions side by side, the original under them */
+.tr-pair { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 10px; }
+.tr-pair label { max-width: 100%; }
+.tr-pair select { width: 18rem; max-width: 100%; }
+.tr-page mark { background: var(--warn-tint); color: inherit; border-bottom: 2px solid var(--warn); }
+.tr-row { display: grid; grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; padding: 12px 18px; border-top: 1px solid var(--rule); }
+.tr-row:first-child { border-top: 0; }
+.tr-row .hint { margin: 0; }
+.tr-head { background: var(--accent-tint); }
+.tr-who { display: block; font-size: var(--fs-sm); color: var(--muted); }
+.tr-row:not(:first-child) .tr-who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tr-en { grid-column: 2 / -1; margin: 0; font-size: var(--fs-ui); color: var(--muted); }
+.tr-eds dt { font-weight: 600; margin-top: 10px; }
+.tr-eds dd { margin: 2px 0 0; }
+@media (max-width: 760px) {
+  .tr-row { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
+  .tr-row > :first-child { display: flex; gap: 10px; align-items: baseline; }
+  .tr-row:not(:first-child) .tr-who { position: static; width: auto; height: auto; clip: auto; }
+  .tr-en { grid-column: auto; }
+  .tr-page .topic-sum { white-space: normal; }
+}

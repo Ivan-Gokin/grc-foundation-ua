@@ -224,7 +224,7 @@ export const shortTitle = (s, n = 90) => (s.length <= n ? s : s.slice(0, s.lastI
 // Key chains on the register page: with a profile, those with a step that concerns the reader come first and the
 // rest wait behind a button; without a profile, all. Each chain folds to its title and first sentence; a link to
 // #chain-<id> opens it. The chain «Захист інформаційних систем» carries the baseline profiles by kind of information.
-const CH = { all: false, open: false, chart: false }; // the acts page's folds: all key chains shown, the chains open, the chart open
+const CH = { all: false, open: false, chart: true }; // the acts page's folds: all key chains shown, the chains open, the chart open
 const chartFold = () => `<details class="chains-fold" id="acts-chart"${CH.chart ? " open" : ""}><summary><span class="cf-name">${esc(t("acFold"))}:</span> ${esc(t("acTitle"))}</summary>${actsChartHtml()}</details>`;
 function keyChainsHtml() {
   if (!D.chains.length) return "";

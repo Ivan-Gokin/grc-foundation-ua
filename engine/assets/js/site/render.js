@@ -19,6 +19,7 @@ import { writeHash } from "./route.js";
 import { renderScenarios } from "./scenarios.js";
 import { renderShell } from "./shell.js";
 import { renderText } from "./texts.js";
+import { renderTranslations } from "./translations.js";
 import { renderSubscribe } from "./updates.js";
 
 export const needsTexts = () => ["controls", "sources", "review", "mapping", "inbox", "text", "guide"].includes(S.view)
@@ -34,6 +35,6 @@ export function render() {
       .catch((e) => { app.innerHTML = `<p class="notice">${esc(fmt(t("loadError"), e.message))}</p>`; });
     return;
   }
-  ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, risks: renderRisks, parameters: renderParameters, checklist: renderChecklist, inbox: renderInbox, scenarios: renderScenarios, subscribe: renderSubscribe })[S.view]();
+  ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, risks: renderRisks, parameters: renderParameters, checklist: renderChecklist, inbox: renderInbox, scenarios: renderScenarios, translations: renderTranslations, subscribe: renderSubscribe })[S.view]();
   if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
 }

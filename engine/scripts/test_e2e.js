@@ -4,6 +4,7 @@
 //   2 topics         every control stands in one topic with its lock, and so does every requirement without a control and every value
 //   3 soa-export     the last step's CSV holds the controls the golden SoA requires, and the XLSX is a workbook
 //     systems        the step of the systems: its profile, the way to it past the ISMS, and the file without the ISMS
+//     translations   both frameworks: every row of the data is there, a changed word is marked, the choice stays in the address
 //   4 old-links      addresses of the former wizard and of the pages that are gone open the right place; what the reader chose
 //     keeps-choices  survives the threats pages, a reload and a redraw
 //   5 register       the register (#/sources) lists the acts the golden SoA names, for every persona
@@ -232,6 +233,34 @@ const TESTS = {
     return "the way past the ISMS, back to it, and a profile by choice";
   },
 
+  async translations(browser, base, fails) {
+    const bad = (x) => fails.push(`translations: ${x}`);
+    const t = (f) => parseCsv(fs.readFileSync(path.join(SITE, "data", f), "utf8"));
+    let n = 0;
+    await withPage(browser, base, fails, "translations", async (page) => {
+      for (const [std, file, orig] of [["csf-2.0", "translations_csf-2.0.csv", "ai-mt-2026-12"], ["sp800-53", "translations_sp800-53.csv", "nist-sp800-53r5"]]) {
+        await page.goto(`${base}#/translations?lang=uk&std=${std}`);
+        await page.waitForSelector("#tr-groups details");
+        await page.evaluate(() => document.querySelectorAll("#tr-groups details").forEach((d) => { d.open = true; }));
+        await page.waitForFunction(() => [...document.querySelectorAll("#tr-groups .tr-rows")].every((x) => x.innerHTML));
+        const ids = await page.$$eval(".tr-row .ctl-id", (xs) => xs.map((x) => x.textContent));
+        const want = t(file).filter((r) => r.edition === orig).map((r) => r.id), d = setDiff(want, ids);
+        if (d || want.length !== ids.length) bad(`${std}: ${ids.length} rows, ${want.length} in the data ${d}`);
+        n += ids.length;
+        // the marks say the truth: identical texts carry none, others do
+        const wrong = await page.$$eval(".tr-row", (rows) => rows.filter((r) => { const same = [...r.querySelectorAll(".tr-side > [lang]")].map((x) => x.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")); return !same.includes("") && (same[0] === same[1]) && r.querySelector("mark"); }).map((r) => r.querySelector(".ctl-id").textContent));
+        if (wrong.length) bad(`${std}: marks on identical texts: ${wrong.slice(0, 5).join(", ")}`);
+      }
+      await page.selectOption("#tr-a", "ai-mt-sp800-53-2026-12");
+      const h = new URL(page.url()).hash;
+      if (!h.includes("a=ai-mt-sp800-53-2026-12") || !h.includes("b=ua-ndtzi-3.6-006-24")) bad(`the editions picked are not in the address: ${h}`);
+      await page.fill("#q", "AC-2(5)");
+      await page.waitForFunction(() => document.querySelectorAll(".tr-row").length === 1);
+      if (!(await page.locator('#dir-menu a[href="#/translations"]').count())) bad("the page is not in the menu");
+    });
+    return `${n} rows in both frameworks`;
+  },
+
   async "old-links"(browser, base, fails) {
     const s = "s=banks,personal-data";
     const cases = [
@@ -239,7 +268,7 @@ const TESTS = {
       ["craft?step=profile", "#/craft", "step=who"], [`craft?step=6&${s}`, "#/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "#/craft", "fw=csf-2.0"],
       [`craft?step=acts&${s}`, "#/craft", "step=isms", "#topic-obligations[open]"], [`craft?step=landscape&${s}`, "#/risks", "step=landscape"],
       [`craft?step=scenarios&${s}`, "#/risks", "step=scenarios"], [`risks?step=3&${s}`, "#/risks", "step=scenarios"], ["risks?step=1", "#/craft", "step=who"], [`risks?step=1&${s}`, "#/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "#/risks", "fw=csf-2.0&fwc=1"],
-      ["translations?std=csf-2.0", "#/method", ""], ["scenarios?tab=propose", "#/contribute", ""], ["inbox?tab=owner", "#/inbox", ""],
+      ["translations?std=csf-2.0&fn=PR", "#/translations", "std=csf-2.0", "[data-g=PR][open] .tr-row"], ["scenarios?tab=propose", "#/contribute", ""], ["inbox?tab=owner", "#/inbox", ""],
       ["guide?c=requirements", "#/craft", "step=isms"], ["scenarios?id=S1", "#/scenarios", "id=S1"], ["start", "#/craft", "step=who"],
       ["craft?step=isms&s=public-sir,state-bodies#isms-sys", "#/craft", "step=systems", "#sys-list details.topic"],
     ];
@@ -447,7 +476,7 @@ const TESTS = {
   async "no-egress"(browser, base, fails) {
     const craft = ["who", "isms", "systems", "take"].map((s) => `craft?step=${s}&s=banks,personal-data`).concat(["landscape", "scenarios"].map((s) => `risks?step=${s}&s=banks,personal-data`));
     const views = ["home", ...craft, "controls?s=banks,personal-data", "sources", "method", "articles", "about", "contribute", "review",
-      "mapping", "inbox", "scenarios", "subscribe", "parameters", "checklist", "guide"];
+      "mapping", "inbox", "scenarios", "subscribe", "parameters", "checklist", "translations?std=csf-2.0", "translations?std=sp800-53", "guide"];
     let n = 0;
     for (const lang of ["uk", "en"]) {
       await withPage(browser, base, fails, `no-egress/${lang}`, async (page) => {

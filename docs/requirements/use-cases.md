@@ -32,6 +32,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | [UC-S5](#uc-s5) | Use and cite the data | partly | [#169](../../../../issues/169) |
 | [UC-S6](#uc-s6) | Read a foreign country's rules in terms I know | partly |  |
 | [UC-S7](#uc-s7) | Learn on a worked example | no |  |
+| [UC-S8](#uc-s8) | Compare translations of a standard | yes |  |
 | [UC-M1](#uc-m1) | Mark what I already have and see the gaps | no |  |
 | [UC-M2](#uc-m2) | Learn what changed and what it means for me | partly | [#167](../../../../issues/167) |
 | [UC-I1](#uc-i1) | Build automation on the requirements | yes |  |
@@ -331,6 +332,17 @@ As a student or teacher, I want an invented organisation with a task and a worke
 
 - [ ] The exercise runs on the public site, needs no account and fits one class.
 - [ ] The worked answer names the data version, and a check fails when new data changes it.
+
+<a id="uc-s8"></a>
+
+### UC-S8 Compare translations of a standard
+
+Built: yes · agreed 2026-12-27 · checks: end-to-end
+
+As a researcher or a translator, I want the published versions of a standard in my language side by side with the original, so that I see where the terms differ.
+
+- [x] Any two versions can be compared, and the words that differ are marked.
+- [x] Each version says what status it has and who holds the rights to it.
 
 ## Maintain
 

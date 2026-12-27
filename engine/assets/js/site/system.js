@@ -12,7 +12,7 @@ import { CR, markDirty } from "./profile.js";
 import { render } from "./render.js";
 import { writeHash } from "./route.js";
 import { SYS_STATE, systemsRule, withSystems } from "./soa.js";
-import { bindSearch, kpi, kpiAi, kpiUpdated, searchField } from "./ui.js";
+import { bindSearch, kpi, kpiAi, kpiUpdated, levelTitle, searchField } from "./ui.js";
 
 // ------------------------------------------------------------------ step 3: the reader's information systems
 // The security profile: the one picked by hand, else the one the answers point to
@@ -28,7 +28,7 @@ export function systemProfile(q = "") {
   return { base: baseList().find((p) => p.id === S.baseline) || null, rows: withS({ ...SYS_STATE, q }, () => systemRows(true)) };
 }
 // The 20 control families of NIST SP 800-53 Rev. 5: headings in the list, so the reader can find their way
-const FAMILIES_53 = {
+export const FAMILIES_53 = {
   AC: ["Access Control", "Керування доступом"], AT: ["Awareness and Training", "Обізнаність і навчання"], AU: ["Audit and Accountability", "Аудит і підзвітність"],
   CA: ["Assessment, Authorization, and Monitoring", "Оцінювання, авторизація і моніторинг"], CM: ["Configuration Management", "Керування конфігурацією"],
   CP: ["Contingency Planning", "Планування на випадок надзвичайних ситуацій"], IA: ["Identification and Authentication", "Ідентифікація та автентифікація"],
@@ -82,12 +82,12 @@ export function drawSystems(box) {
           <option value="none"${all.base ? "" : " selected"}>${esc(t("sysNone0"))}</option>
           ${baseList().map((p) => `<option value="${esc(p.id)}"${S.baseline === p.id ? " selected" : ""}>${esc(L(p, "label"))}</option>`).join("")}</select></label>
         <p class="hint">${esc(all.base ? sysBaseText(all.base) : t("sysPickOne"))}</p></div>
-      <p class="ctl-summary" id="sys-sum">${esc(fmt(t(all.base ? "sysStepSum" : "sysStepSumNone"), n, all.rows.length - n))}</p>
+      <div class="craft-card level-pane level-sys">${levelTitle(t("levelSys"), "NIST SP 800-53 Rev. 5", all.base ? L(all.base, "label") : t("levelProfile"), fmt(t(all.base ? "sysStepSum" : "sysStepSumNone"), n, all.rows.length - n))}
       <div class="ctl-tools">${searchField()}</div>
       <div class="topics" id="sys-list"></div>
       ${all.rows.some((c) => c._acts.length) ? `<p class="hint">${esc(t("sysActsOrgNote"))}</p>` : ""}
       <p class="hint">${esc(t("sysPreview"))} ${S.lang === "uk" ? esc(t("sysMachine")) : ""}</p>
-      <p class="aa-links"><a href="#/controls?fw=${SYSTEM_FW}&b=${esc(S.baseline)}&s=${sParam()}" id="sys-full">${esc(t("sideFull"))}</a></p>
+      <p class="aa-links"><a href="#/controls?fw=${SYSTEM_FW}&b=${esc(S.baseline)}&s=${sParam()}" id="sys-full">${esc(t("sideFull"))}</a></p></div>
       ${bar(fmt(t("sysBar"), n, all.rows.length - n))}`;
   const list = box.querySelector("#sys-list");
   const draw = () => {

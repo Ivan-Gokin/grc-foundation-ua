@@ -27,14 +27,15 @@ export function renderShell() {
   const repoUrl = (CFG.repoUrl || "").replace(/\/$/, "");
   const rich = (href, on, k, d, ext) => `<li><a href="${href}"${cur(on)}${ext ? ' target="_blank" rel="noopener"' : ""}><b>${esc(t(k))}</b><span>${esc(d)}</span></a></li>`;
   // two menus: «Довідник» (the reference: acts, controls, scenarios and the tools built on them) and «Про проєкт»
-  const dirOn = ["sources", "controls", "parameters", "checklist", "scenarios"].includes(S.view);
+  const dirOn = ["sources", "controls", "parameters", "checklist", "scenarios", "translations"].includes(S.view);
   const dirBody = `<ul class="menu-rich">
         ${rich("#/sources", S.view === "sources", "navSources", actsMenuLine())}
         ${rich("#/controls", S.view === "controls", "navControls", t("navControlsD"))}
         ${rich("#/scenarios", S.view === "scenarios", "navScenarios", t("navScenariosD"))}
         ${rich("#/about#about-ncs", false, "navMap", t("navMapD"))}
         ${rich("#/parameters", S.view === "parameters", "navParams", t("navParamsD"))}
-        ${rich(`#/checklist${S.sectors.length ? `?s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}</ul>`;
+        ${rich(`#/checklist${S.sectors.length ? `?s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}
+        ${rich("#/translations", S.view === "translations", "navTranslations", t("navTranslationsD"))}</ul>`;
   const aboutBody = `<ul class="menu-rich">
         ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
         ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}

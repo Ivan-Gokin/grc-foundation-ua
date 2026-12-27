@@ -3,6 +3,7 @@ import { ARTICLES, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SYSTEM_FW, VIEWS }
 import { CR, CRAFT_FROM, CRAFT_STEPS, W, oldStep, stepNo } from "./profile.js";
 import { RV } from "./reviews.js";
 import { TOPIC_FILTERS } from "./topics.js";
+import { trFromHash, trToHash } from "./translations.js";
 
 // ------------------------------------------------------------------ state <-> URL
 export function readHash() {
@@ -33,7 +34,7 @@ export function readHash() {
   let old = S.view === "guide" && CRAFT_FROM[ch] ? CRAFT_FROM[ch] : ""; // chapters that became steps
   // the tabs and steps the cyber risks had before; the library and a scenario's page are #/scenarios
   const rtab = p.get("tab"), step = p.get("step") || "";
-  if (view === "translations") S.view = "method"; // the comparison of translations is gone; its tables are listed there
+  if (S.view === "translations") S.tr = trFromHash(p);
   if (S.view === "risks" && rtab === "subscribe") S.view = "subscribe";
   if (S.view === "risks" && (p.get("id") || rtab === "library")) S.view = "scenarios";
   if (S.view === "scenarios" && ["landscape", "register", "ciso"].includes(rtab)) S.view = "risks";
@@ -115,6 +116,7 @@ export function writeHash() {
   if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
   if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }
   if (S.view === "inbox") { p.delete("s"); }
+  if (S.view === "translations" && S.tr) { p.delete("s"); trToHash(p); }
   if (S.view === "risks") { p.set("step", S.rkStep || "landscape"); if (CR.fwChosen) { p.set("fw", S.fw); p.set("fwc", "1"); } }
   if (S.view === "scenarios") {
     p.delete("s");
