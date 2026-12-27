@@ -681,6 +681,12 @@ def main():
     for r in b53_rows:
         if (r["withdrawn"] == "yes") != (r["id"] in s53_wd):
             err("sp800-53/baselines_ua.csv", r, f"withdrawn is '{r['withdrawn']}', but {name} says otherwise for the NIST catalog")
+    # name_uk_machine repeats the machine edition («control | enhancement»), so that a name reads the same everywhere
+    s53_mt = {r["id"]: r["name"] for r in s53_rows if eds.get(r["edition"], {}).get("kind") == "machine"}
+    for r in b53_rows:
+        want = " | ".join(s53_mt.get(i, "") for i in dict.fromkeys((r["id"].split("(")[0], r["id"])))
+        if s53_mt and r["name_uk_machine"] != want:
+            err("sp800-53/baselines_ua.csv", r, f"name_uk_machine is '{r['name_uk_machine']}', the machine translation in {name} says '{want}'")
     if s53_ids and b53_ids - s53_ids:
         errors.append(f"{name}: the NIST catalog lacks {len(b53_ids - s53_ids)} ids of sp800-53/baselines_ua.csv, e.g. {sorted(b53_ids - s53_ids)[0]}")
     for e in eds.values():
