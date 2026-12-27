@@ -1,6 +1,6 @@
 // The one path: who you are, your ISMS by topic, take it away. This file holds its frame and the first and last steps;
 // the middle one is in topics.js.
-import { D, L, NAV, ORG_FWS, S, app, esc, fmt, focusHeading, setTitle, store, t } from "./core.js";
+import { D, L, NAV, ORG_FWS, S, app, esc, fmt, focusHeading, mdCache, setTitle, store, t } from "./core.js";
 import { bindPanel, parentNoteHtml, sectorChips } from "./filters.js";
 import { craftHref, subHref } from "./links.js";
 import { E, MANDATORY, expandedSectors, fwLabel, fwRow, listedActs, presumed, sParam, secLabel, withS } from "./model.js";
@@ -60,7 +60,8 @@ export const whyHtml = () => `<details class="craft-why" id="craft-why" hidden${
 // The page's text (content/): the heading and the first paragraph on top, the rest behind «Why this», which stays open once
 // the reader opens it. Returns false if the reader has moved on meanwhile.
 export async function pageGuide(path, still) {
-  const md = await loadMd(path);
+  // a text already here goes in at once: a page drawn again must have its full height before the scroll is put back
+  const md = mdCache[path] === undefined ? await loadMd(path) : mdCache[path];
   const g = document.getElementById("craft-guide");
   if (!g || !still()) return false;
   const tmp = document.createElement("div");
