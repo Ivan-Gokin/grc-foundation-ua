@@ -686,3 +686,17 @@ ua-ssscip-847-2025,state-secrets,banks,гілка державної таємн�
 ua-cmu-1531-2025,state-secrets,banks,зміни до ПКМУ № 373 (банк),no,,,AUTH-67,low
 ua-ssscip-45-2007,state-companies,,п. 9: підприємства державної форми власності,no,,,AUTH-68,potential
 ua-cmu-798-2023,state-companies,,"Порядок, п. 1: підприємства державної форми власності",no,,,AUTH-68,potential
+ua-minenergo-403-2025,energy,ki,"Вимоги, п. 1",yes,,,,
+ua-minenergo-417-2022,energy,ki,назва акта; за текстом не звірено,no,,,,
+ua-minenergo-338-2024,energy,ki,"Порядок, п. 1, 12, 15–16",yes,,,,
+ua-snriu-223-2022,nuclear,,"розд. I п. 1, 6",yes,,,,
+ua-nerc-1467-2017,energy-licensees,,назва; п. 1.1 Ліцензійних умов,yes,,,,
+ua-nerc-1469-2017,energy-licensees,,назва; перша редакція,no,,,,
+ua-nerc-1470-2017,energy-licensees,,назва; ред. 10.05.2024,no,,,,
+ua-law-2801-xii,health,,"ст. 24-2, 35-6, 39-1, 40, 78",yes,,,,
+ua-law-2801-xii,health-mis,,"ст. 40: «інші особи, яким у зв’язку з виконанням професійних або службових обов’язків стало відомо»; ст. 24-2",yes,,,,
+ua-cmu-411-2018,health,,"Порядок, п. 2 пп. 7, п. 14, 23, 40–49, 62",yes,,,,
+ua-cmu-411-2018,health-mis,,"Порядок, п. 23 абз. 2, п. 52–64",yes,,,,
+ua-nhsu-629-2026,health-mis,,розд. 1–2; ПКМУ № 411 п. 52,yes,,,,
+ua-moh-29-2026,health,,суб’єкти взаємодії галузевої команди реагування,yes,,,,
+eu-reg-del-2024-1366,eu-established,energy,"Arts. 2(1), 24: electricity entities in the EU identified as high-impact or critical-impact",yes,,,,

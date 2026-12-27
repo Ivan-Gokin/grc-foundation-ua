@@ -36,6 +36,20 @@ scope:
     - ua-nbu-178-2022:el-014
     - ua-nbu-43-2021:el-006     # read: «невідкладно» only
     - ua-nbu-123-2024:p203
+    # sector acts of energy and healthcare (2026-12-27): their deadlines, frequencies and limits
+    - ua-minenergo-403-2025:p5-7
+    - ua-minenergo-338-2024:p15-16
+    - ua-snriu-223-2022:iii-1
+    - ua-snriu-223-2022:iv-1-access
+    - ua-snriu-223-2022:iv-2-3
+    - ua-snriu-223-2022:viii-2
+    - ua-nhsu-629-2026:2.10
+    - ua-nhsu-629-2026:2.12
+    - ua-cmu-411-2018:p52-61
+    - eu-reg-del-2024-1366:a26-27
+    - eu-reg-del-2024-1366:a32
+    - eu-reg-del-2024-1366:a38
+    - eu-reg-del-2024-1366:a41-43
 
 policy_families:
   AC: управління доступом
@@ -105,6 +119,8 @@ measures:
   SR-6: оцінювання постачальників
 
 drop:
+  # the window in which failed attempts are counted: the limit itself is under «add»
+  - {provision: "ua-nhsu-629-2026:2.10", value: 15, unit: minute}
   # Order 843 PS-4 row restates the 72 hours of AC-2(3) (action 2, bp-2) as a reading (REV-C23); bp-2 carries the value
   - {provision: "ua-ssscip-843-2025:bp-102", fragment: "з урахуванням AC-2(3)"}
   # DORA Art. 19 restates the time limits of RTS 2025/301 Art. 5 for the reader; the rows come from the RTS (eu-reg-del-2025-301:a5)
@@ -275,4 +291,68 @@ fix:
   - provision: "ua-nbu-123-2024:p203"
     set: {subject: перше повідомлення про інцидент, condition_uk: "операційний інцидент середнього (жовтого) рівня — НБУ, від дня фіксації; високого рівня і вище — негайно (п. 203)"}
 
-add: []
+  # ---- sector acts of energy and healthcare (2026-12-27)
+  - provision: "ua-minenergo-403-2025:p5-7"
+    set: {subject: перегляд пріоритетного плану дій з кібербезпеки, condition_uk: "Вимоги, п. 7"}
+  - provision: "ua-minenergo-338-2024:p15-16"
+    value: 15
+    set: {subject: план усунення недоліків після огляду Міненерго, condition_uk: "разом з поточним профілем, від дня отримання звіту, якщо огляд виявив порушення (п. 15)"}
+  - provision: "ua-minenergo-338-2024:p15-16"
+    value: 30
+    set: {subject: звіт про усунення недоліків після огляду Міненерго, condition_uk: "разом з цільовим профілем, від дня отримання звіту (п. 16)"}
+  - provision: "ua-snriu-223-2022:iii-1"
+    set: {subject: перегляд політики кіберзахисту, condition_uk: "інформаційні та керуючі системи атомних станцій (розд. III гл. 1 п. 4)"}
+  - provision: "ua-snriu-223-2022:iv-2-3"
+    unit: year
+    value: 1
+    set: {subject: перше переоцінювання кіберзахисту систем АС, condition_uk: "після впровадження нової системи або первинного оцінювання діючої (розд. IV гл. 3 п. 1)"}
+  - provision: "ua-snriu-223-2022:iv-2-3"
+    unit: year
+    value: 2
+    set: {kind: frequency, subject: переоцінювання кіберзахисту систем АС, condition_uk: "далі, після першого переоцінювання (розд. IV гл. 3 п. 1)"}
+  - provision: "ua-snriu-223-2022:viii-2"
+    set: {subject: перегляд програми кіберзахисту АС, condition_uk: "розд. VIII гл. 2 п. 11"}
+  - provision: "ua-nhsu-629-2026:2.10"
+    unit: minute
+    value: 5
+    set: {kind: minimum, operator: "=", subject: блокування облікового запису після невдалих спроб входу, condition_uk: "медичні інформаційні системи (п. 2.10.2)"}
+  - provision: "ua-cmu-411-2018:p52-61"
+    unit: day
+    set: {subject: тестування МІС технічним адміністратором ЕСОЗ, condition_uk: "з дня подання заявки оператором (п. 54)"}
+  - provision: "ua-cmu-411-2018:p52-61"
+    unit: month
+    set: {subject: приведення МІС у відповідність до нових технічних вимог, condition_uk: "після опублікування, якщо наказ НСЗУ не встановив іншого (п. 61)"}
+  - provision: "eu-reg-del-2024-1366:a26-27"
+    unit: month
+    set: {subject: звіт компетентному органу про оцінювання ризиків, condition_uk: "після повідомлення про віднесення, далі кожні три роки (ст. 27)"}
+  - provision: "eu-reg-del-2024-1366:a26-27"
+    unit: year
+    set: {subject: управління ризиками на рівні суб'єкта, condition_uk: "ст. 26 п. 1"}
+  - provision: "eu-reg-del-2024-1366:a32"
+    unit: month
+    set: {subject: створення системи управління кібербезпекою, condition_uk: "після повідомлення про віднесення (ст. 32 п. 1)"}
+  - provision: "eu-reg-del-2024-1366:a32"
+    unit: year
+    set: {subject: перегляд системи управління кібербезпекою, condition_uk: "ст. 32 п. 1"}
+  - provision: "eu-reg-del-2024-1366:a38"
+    set: {subject: перше повідомлення про інцидент, condition_uk: "кібератака, що підлягає повідомленню: CSIRT і компетентному органу, відколи про це стало відомо (ст. 38 п. 3)"}
+  - provision: "eu-reg-del-2024-1366:a41-43"
+    unit: month
+    set: {subject: план управління кібербезпековою кризою, condition_uk: "після повідомлення про віднесення (ст. 41 п. 6)"}
+  - provision: "eu-reg-del-2024-1366:a41-43"
+    unit: day
+    set: {subject: усунення недоліків плану безперервності, condition_uk: "календарні дні, після випробування (ст. 41 п. 15)"}
+  - provision: "eu-reg-del-2024-1366:a41-43"
+    fragment: "випробування планів"
+    set: {kind: frequency, subject: випробування планів безперервності, condition_uk: "або після суттєвих змін (ст. 41 п. 13)"}
+  - provision: "eu-reg-del-2024-1366:a41-43"
+    fragment: "оновлення"
+    set: {subject: оновлення плану управління кібербезпековою кризою, condition_uk: "ст. 41 п. 10"}
+  - provision: "eu-reg-del-2024-1366:a41-43"
+    fragment: "Навчання"
+    set: {subject: навчання з кібербезпеки, condition_uk: "суб'єкт з критичним впливом (ст. 43 п. 1)"}
+
+add:
+  - {provision_id: "ua-snriu-223-2022:iv-1-access", framework_id: iso27001-2022, control_id: A.8.5, measure: "", kind: maximum, subject: невдалі спроби входу до блокування облікового запису, operator: "=", value: 3, unit: attempt, condition_uk: "інформаційні та керуючі системи атомних станцій (розд. IV гл. 1 п. 3)", source_fragment_uk: "Блокування користувача після трьох невдалих спроб доступу з інформуванням персоналу"}
+  - {provision_id: "ua-nhsu-629-2026:2.10", framework_id: iso27001-2022, control_id: A.8.5, measure: "", kind: maximum, subject: невдалі спроби входу до блокування облікового запису, operator: "<=", value: 5, unit: attempt, condition_uk: "медичні інформаційні системи: протягом 15 хвилин (п. 2.10.1)", source_fragment_uk: "Не більше 5 невдалих спроб автентифікації протягом 15 хвилин для одного облікового запису"}
+  - {provision_id: "ua-nhsu-629-2026:2.12", framework_id: iso27001-2022, control_id: A.8.5, measure: "", kind: maximum, subject: бездіяльність до завершення сесії, operator: "=", value: 60, unit: minute, condition_uk: "медичні інформаційні системи (п. 2.13)", source_fragment_uk: "завершення сесії після 60 хвилин бездіяльності"}

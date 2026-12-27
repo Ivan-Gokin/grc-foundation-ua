@@ -110,7 +110,12 @@ personas:
     sectors: ["public-sector", "health", "personal-data", "cloud-users"]
   - id: energy-ci-3-4
     about: A private energy operator, CII category 3-4
-    sectors: ["ics", "cii-3-4", "personal-data"]
+    sectors: ["cii-3-4", "energy", "personal-data"]
+    answers: {"q1": ["energy"], "q2": ["pd"], "q3": "c34"}
+  - id: water-ci-3-4
+    about: A water utility, CII category 3-4
+    sectors: ["cii-3-4", "ics", "personal-data"]
+    answers: {"q1": ["infra"], "q2": ["pd"], "q3": "c34"}
   - id: payment-system-operator
     about: A payment service provider that operates an important payment system (NBU oversight)
     sectors: ["payment-providers", "nbu-oversight", "personal-data"]
@@ -143,3 +148,19 @@ personas:
     about: The Defence Forces through the questionnaire; the answers on information for official use and state information resources are ticked in advance (AUTH-60, AUTH-41)
     sectors: ["defence", "personal-data", "public-restricted", "public-sir"]
     answers: {"q1": ["defence"], "q2": ["pd"], "q3": "no"}
+  - id: energy-operator
+    about: A distribution system operator with a NEURC licence, critical infrastructure of category I-II (Ministry of Energy Orders 403 and 338)
+    sectors: ["cii-1-2", "energy", "energy-licensees", "personal-data"]
+    answers: {"q1": ["energy", "energyLic"], "q2": ["pd"], "q3": "c12"}
+  - id: energy-supplier
+    about: An electricity supplier with a NEURC licence that is not critical infrastructure (only the licence conditions reach it)
+    sectors: ["energy-licensees", "personal-data"]
+    answers: {"q1": ["energyLic"], "q2": ["pd"], "q3": "no"}
+  - id: nuclear-plant
+    about: The operating organisation of nuclear power plants, critical infrastructure of category I-II (SNRIU Order 223)
+    sectors: ["cii-1-2", "nuclear", "personal-data"]
+    answers: {"q1": ["nuclear"], "q2": ["pd"], "q3": "c12"}
+  - id: mis-operator
+    about: The operator of a medical information system connected to the electronic healthcare system (NHSU Order 629)
+    sectors: ["health-mis", "personal-data", "vendors"]
+    answers: {"q1": ["vendors", "mis"], "q2": ["pd"], "q3": "no"}

@@ -53,6 +53,7 @@ FIELDS = ["source_id", "part", "file", "title", "url", "retrieved_from", "retrie
 # register type -> folder; types that never get text
 GROUP = {"law": "ua/law", "presidential_decree": "ua/president", "cmu_resolution": "ua/cmu", "cmu_order": "ua/cmu",
          "nbu_resolution": "ua/nbu", "ssscip_order": "ua/ssscip", "nd_tzi": "ua/ndtzi", "sbu_order": "ua/other",
+         "energy_order": "ua/other", "nerc_resolution": "ua/other", "nuclear_order": "ua/other", "health_order": "ua/other",
          "moj_order": "ua/other", "other_order": "ua/other", "ombudsman_order": "ua/other", "nccc_decision": "ua/other",
          "guidance": "ua/other", "ua_bill": "ua/bills", "international_agreement": "intl",
          "nato_policy": "nato", "eu_act": "eu", "eu_proposal": "eu", "ssscip_std": "ua/std"}

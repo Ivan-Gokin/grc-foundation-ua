@@ -10,7 +10,9 @@ Scope (overrides.yaml, «scope»), for now:
     profile (graph 5 of Orders 409/419, graph 3 of Order 843) as the mappings carry it;
   - incident and notification deadlines: CMU 1533 пп. 17, 18, 20; CMU 1471; SSSCIP Orders 410 and 425; DORA Art. 19
     and its RTS on incident reporting (Delegated Regulation 2025/301, Art. 5); NIS2 Art. 23; CRA Art. 14; the NBU acts'
-    incident-reporting rows.
+    incident-reporting rows;
+  - the sector acts of energy and healthcare: deadlines, frequencies and limits (Ministry of Energy 403 and 338, SNRIU 223,
+    NHSU 629, CMU 411, Delegated Regulation 2024/1366).
 
 How it reads (rerunnable; the output is sorted and the ids are stable):
   1. every mapping link in scope (mappings/*.xlsx through engine/scripts/mapdata.py, the rows validate.py reads) has its
