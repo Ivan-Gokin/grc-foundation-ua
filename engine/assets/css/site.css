@@ -121,7 +121,7 @@ p { margin: 0 0 .75em; }
 .site-header {
   display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
   padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--rule);
-  position: sticky; top: 0; z-index: 5;
+  position: sticky; top: 0; z-index: 5; box-sizing: border-box; min-height: 65px; /* the header's place is kept until it is drawn */
 }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
@@ -188,7 +188,7 @@ input[type="search"]:focus, select:focus { border-color: var(--seal); }
 
 @media (max-width: 900px) {
   main { padding: 16px; }
-  .site-header { padding: 10px 16px; gap: 8px 16px; position: static; }
+  .site-header { padding: 10px 16px; gap: 8px 16px; position: static; min-height: 49px; }
   .brand-mark { width: 36px; height: 36px; }
   .nav { order: 3; flex-basis: 100%; flex-wrap: wrap; }
   .nav a { white-space: nowrap; }

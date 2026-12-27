@@ -1,6 +1,6 @@
 // About, contribute, data quality and the mapping roadmap.
 import { bindMap, mapHtml } from "./bodies.js";
-import { CFG, D, FILES, HELP_IC, I18N, L, S, esc, fmt, loadCsv, meterHtml, svgIcon, t } from "./core.js";
+import { CFG, D, HELP_IC, I18N, L, S, esc, fmt, loadCsv, meterHtml, svgIcon, t } from "./core.js";
 import { methodAnchor } from "./guide.js";
 import { homeReview } from "./home.js";
 import { ghProfile } from "./links.js";
@@ -134,7 +134,7 @@ export function fillMethod(el) {
   fill("method-links", `<p class="about-links"><a href="${esc(blob(S.lang === "uk" ? "docs/BLUEPRINT.uk.md" : "docs/BLUEPRINT.md"))}" target="_blank" rel="noopener">${esc(t("dataBlueprint"))}</a>
         <a href="${esc(repo)}" target="_blank" rel="noopener">${esc(t("aboutRepo"))}</a>
         <a href="${esc(blob("CHANGELOG.md"))}" target="_blank" rel="noopener">${esc(t("aboutChangelog"))}</a></p>`);
-  const res = ((D.pkg && D.pkg.resources) || FILES.map((f) => ({ path: f }))).filter((r) => r.name !== "readable");
+  const res = D.pkg.resources.filter((r) => r.name !== "readable");
   const rowsOf = (r) => (D.rowCounts[r.path] != null ? String(D.rowCounts[r.path]) : "—");
   const files = `<div class="table-wrap"><table class="files-table">
         <thead><tr><th scope="col">${esc(t("dataColFile"))}</th><th scope="col" class="num">${esc(t("dataColRows"))}</th><th scope="col">${esc(t("dataColDesc"))}</th></tr></thead>

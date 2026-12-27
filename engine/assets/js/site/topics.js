@@ -4,6 +4,7 @@
 import { drawApplicable } from "./chains.js";
 import { D, ICON_LOCK, L, ORG_FWS, S, esc, fmt, t, uniq } from "./core.js";
 import { driversBody, gapRows, gapsHtml } from "./controls.js";
+import { ensureTexts } from "./data.js";
 import { actHref, craftHref, mappingHref } from "./links.js";
 import {
   MANDATORY, WITH_REC, confBadge, confBadgeOf, confOf, controlName, driversFor, expandedSectors, fwLabel, fwRow,
@@ -27,6 +28,7 @@ const topicOf = (fw, id) => D.topicOf[`${fw}|${id}`];
 export function drawTopics(box) {
   const redraw = () => { if (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "isms") redrawHere(); };
   if (!scData) loadScenarios().then(redraw).catch(() => {});
+  if (!D.texts) ensureTexts().then(() => { if (list.isConnected && list.querySelector("details.topic[open]")) redraw(); }).catch(() => {}); // what is open is drawn again with its texts
   const rows = craftRows(), risks = riskMap(), fw = fwRow(S.fw);
   if (S.topicNew) { OPEN_T.add(S.topic); S.anchor = S.anchor || `topic-${S.topic}`; S.topicNew = false; CR.soaFilter = "all"; } // a link to one topic; no filter may hide it
   if (CR.soaFilter === "risks" && !(risks && risks.size)) CR.soaFilter = "all";
@@ -78,6 +80,12 @@ export function drawTopics(box) {
     b.innerHTML = body(o);
     if (whole() && o.x.id === TOPIC_ACTS) bindActs(b);
     bindTextFolds(b);
+    b.querySelectorAll("details.soa-detail[open]").forEach(fillControl);
+  };
+  const fillControl = (d) => {
+    d.dataset.drawn = "1";
+    const r = rows.find((x) => x.c.id === d.dataset.ctl);
+    if (r) d.querySelector(".ctl-body").innerHTML = driversBody(r.c.id, r.ds);
   };
   const draw = () => {
     const f = CR.soaFilter;
@@ -119,11 +127,7 @@ export function drawTopics(box) {
     if (d.matches("details.topic")) {
       if (d.open) fill(d);
       if (CR.soaFilter === "all") { if (d.open) OPEN_T.add(d.dataset.topic); else OPEN_T.delete(d.dataset.topic); }
-    } else if (d.matches("details.soa-detail") && d.open && !d.dataset.drawn) {
-      d.dataset.drawn = "1";
-      const r = rows.find((x) => x.c.id === d.dataset.ctl);
-      if (r) d.querySelector(".ctl-body").innerHTML = driversBody(r.c.id, r.ds);
-    }
+    } else if (d.matches("details.soa-detail") && d.open && !d.dataset.drawn) fillControl(d);
   }, true);
   list.addEventListener("change", (e) => {
     const c = e.target.closest("input[data-pick]");
@@ -158,7 +162,7 @@ function rowHtml(r, risks) {
   const note = r.kind === "standard" ? `<span class="ctl-acts soa-std">${esc(t("soaStandard"))}</span>` : "";
   const head = `<span class="ctl-id">${esc(r.c.id)}</span><span class="ctl-name">${esc(controlName(S.fw, r.c))}</span><span class="soa-mark">${note}${mark}</span>`;
   const main = r.ds.length
-    ? `<details class="soa-detail" data-ctl="${esc(r.c.id)}"><summary class="ctl-head">${head}<span class="chev" aria-hidden="true"></span></summary><div class="ctl-body"></div></details>`
+    ? `<details class="soa-detail" data-ctl="${esc(r.c.id)}"${OPEN_C.has(r.c.id) ? " open" : ""}><summary class="ctl-head">${head}<span class="chev" aria-hidden="true"></span></summary><div class="ctl-body"></div></details>`
     : `<div class="ctl-head soa-flat">${head}<span></span></div>`;
   return `<div class="soa-row soa-${r.kind}${on ? "" : " soa-off"}"><div class="soa-sel">${sel}</div>${main}</div>`;
 }
@@ -248,19 +252,22 @@ function bindActs(b) {
     if (c.dataset.set === "rec") redrawHere();
   }));
 }
-const OPEN_F = new Set(); // folds of the acts the reader has open, kept across a redraw
+const OPEN_F = new Set(), OPEN_C = new Set(); // folds of the acts and controls the reader has open, kept across a redraw
 // The page drawn again, after a choice or once the scenarios have loaded, with the reader where they were: the same
 // scroll, and the same control in focus
 function redrawHere() {
   const a = document.activeElement, y = window.scrollY, top = a ? a.getBoundingClientRect().top : 0;
   // read what is open now: the browser reports a fold's opening a moment later
   document.querySelectorAll("details[data-fold]").forEach((d) => { if (d.open) OPEN_F.add(d.dataset.fold); else OPEN_F.delete(d.dataset.fold); });
+  document.querySelectorAll("details.soa-detail[open]").forEach((d) => OPEN_C.add(d.dataset.ctl));
   const fwFold = document.getElementById("fw-fold");
   if (fwFold) fwOpen = fwFold.open;
   const at = (el) => ["name", "value", "data-set", "data-pick", "data-sf"].filter((k) => el.hasAttribute(k)).map((k) => `[${k}="${CSS.escape(el.getAttribute(k))}"]`).join("");
   const sel = !a || a === document.body ? "" : a.id ? `#${CSS.escape(a.id)}` : at(a) ? a.localName + at(a)
-    : a.localName === "summary" && a.parentElement.id ? `#${CSS.escape(a.parentElement.id)} > summary` : "";
+    : a.localName !== "summary" ? "" : a.parentElement.id ? `#${CSS.escape(a.parentElement.id)} > summary`
+      : a.parentElement.dataset.ctl ? `[data-ctl="${CSS.escape(a.parentElement.dataset.ctl)}"] > summary` : "";
   render();
+  OPEN_C.clear();
   window.scrollTo(0, y);
   const el = sel && document.querySelector(sel);
   if (el) { el.focus({ preventScroll: true }); window.scrollBy(0, el.getBoundingClientRect().top - top); }

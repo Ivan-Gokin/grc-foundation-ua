@@ -1,5 +1,6 @@
 // The controls page, and the acts behind one control.
 import { D, GLYPH, L, S, SYSTEM_FW, app, esc, fmt, isFallback, t, uniq } from "./core.js";
+import { ensureTexts } from "./data.js";
 import { bindPanel, parentNoteHtml, sectorChips, toggle } from "./filters.js";
 import { methodAnchor } from "./guide.js";
 import { actHref, copyBtn, mappingHref, reportLink, scHref } from "./links.js";
@@ -68,6 +69,7 @@ function bindProfile(root) {
     setTimeout(() => { copy.textContent = t("copyLink"); }, 1800);
   });
   bindPanel(root, (soft) => (soft ? (writeHash(), drawControls()) : render()));
+  if (!D.texts) ensureTexts().then(fillTexts).catch(() => {});
 }
 function ctlToolbar() {
   const opt = (f) => `<option value="${esc(f.id)}"${S.fw === f.id ? " selected" : ""}>${esc(fwLabel(f))}</option>`;
@@ -97,6 +99,19 @@ function controlRows() {
     rows.push({ c, ds });
   });
   return { rows, leafCount: leaf.length, drivers, exp };
+}
+// The texts of provisions come after the page: what is already open is drawn again once they are here
+export const textWait = () => (D.texts ? "" : `<p class="prov-text muted">${esc(t("loading"))}</p>`);
+function fillTexts() {
+  const list = document.getElementById("ctl-list");
+  if (!list) return;
+  if (S.q.trim()) { drawControls(); return; } // the search looks into the texts too
+  const at = document.activeElement, focus = at && at.dataset ? at.dataset.row : "";
+  list.querySelectorAll(".ctl-row.open [data-row]").forEach((b) => { if (rowRender[b.dataset.row]) b.closest(".ctl-row").outerHTML = rowRender[b.dataset.row](); });
+  const again = focus && list.querySelector(`[data-row="${CSS.escape(focus)}"]`);
+  if (again) again.focus({ preventScroll: true });
+  const gaps = document.getElementById("gaps");
+  if (gaps) { const open = gaps.open; gaps.outerHTML = gapsHtml(gapRows(), fwRow(S.fw)); document.getElementById("gaps").open = open; }
 }
 const rowRender = {}; // row key -> function that draws the row again (after it is opened or closed)
 export function drawControls() {
@@ -236,7 +251,7 @@ export function gapsHtml(gaps, fw) {
     const p = D.provById[m.provision_id]; const src = D.sourceById[p.source_id];
     const badge = statusBadge(m);
     return `<li><span class="driver-ref">${esc(sourceRef(src))}, ${esc(L(p, "ref"))}</span> ${badge}
-        <p${isFallback(p, "summary") ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}</p>${L(m, "parameter") ? `<p><b>${esc(t("colParam"))}:</b> <span${isFallback(m, "parameter") ? ' lang="uk"' : ""}>${esc(L(m, "parameter"))}</span></p>` : ""}${policyText(m) ? `<p class="muted"><b>${esc(t("driverPolicy"))}:</b> ${policyLinks(idsOfList(m.policies))}</p>` : ""}
+        ${textWait() || `<p${isFallback(p, "summary") ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}</p>`}${L(m, "parameter") ? `<p><b>${esc(t("colParam"))}:</b> <span${isFallback(m, "parameter") ? ' lang="uk"' : ""}>${esc(L(m, "parameter"))}</span></p>` : ""}${policyText(m) ? `<p class="muted"><b>${esc(t("driverPolicy"))}:</b> ${policyLinks(idsOfList(m.policies))}</p>` : ""}
         <p class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(m, "")}</p></li>`;
   }).join("");
   return `<details class="gaps" id="gaps"><summary><h2>${esc(fmt(t("gapsTitle"), fwLabel(fw), gaps.length))}</h2></summary>
@@ -330,7 +345,7 @@ function provLine(m, ctlId) {
       <div class="prov-line"><span class="prov-fit">${glyph(m.relationship)} ${esc(covLabel(m.coverage))}</span>
         <span class="prov-ref">${esc(L(p, "ref"))}${statusBadge(m)}${p.provision_type === "recommendation" ? ` <span class="badge">${esc(t("bRecommended"))}</span>` : ""}${groundsBadge(groundsOf(m))}${confBadge(src)}</span>
         <span class="prov-links"><a href="${mappingHref(m)}">${esc(t("rvDetails"))}</a>${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(m, ctlId)}</span></div>
-      ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
+      ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : textWait()}
       ${addrLine(p)}
       ${L(m, "notes") ? `<p class="prov-note"><b>${esc(t("driverNote"))}:</b> <span${isFallback(m, "notes") ? ' lang="uk"' : ""}>${esc(L(m, "notes"))}</span></p>` : ""}
       <details class="prov-more"><summary>${esc(t("provMore"))}</summary>${more}</details></div>`;
@@ -363,7 +378,7 @@ function actRow(sid, provMap) {
     return `<div class="prov">
         <div class="prov-line prov-line-act"><span class="prov-ref">${esc(L(p, "ref"))}</span>
           <span class="prov-links">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}${copyBtn(p)}${reportLink(list[0][1], "")}</span></div>
-        ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : ""}
+        ${L(p, "summary") ? `<p class="prov-text"${orig ? ' lang="uk"' : ""}>${esc(L(p, "summary"))}${orig ? ` <span class="prov-orig" lang="${esc(S.lang)}">${esc(t("originalUk"))}</span>` : ""}</p>` : textWait()}
         ${addrLine(p)}
         <ul class="prov-ctls">${list.map(([c, m]) => `<li>${glyph(m.relationship)} <a href="#ctl-${esc(c.id)}" data-goto="${esc(c.id)}"><b>${esc(c.id)}</b> ${esc(controlName(S.fw, c))}</a></li>`).join("")}</ul></div>`;
   }).join("")}</div>` : "";

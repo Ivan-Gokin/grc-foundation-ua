@@ -71,8 +71,6 @@ Checks before merging and the owner's rules are in `CLAUDE.md`. One convention i
   (2) merge the pull request that sets the version (`data-2026.12.27`) and wait until the site is published;
   (3) make a GitHub release with that version
   as its tag, on `main`; (4) put the DOI of all versions into `CITATION.cff`.
-- [ ] **SheetJS 0.18.5 → 0.20.3** (security item 4): allow `cdn.sheetjs.com` in the environment, or attach
-  `xlsx.mini.min.js` 0.20.3.
 - [ ] **First reviewers**: 3–5 trusted practitioners each check 10 mappings in their field by 28 December (§5).
 
 ## 5. Launch plan (LinkedIn), agreed 2026-12-11

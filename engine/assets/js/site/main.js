@@ -1,9 +1,9 @@
 // Starts the site: loads the data, then follows the address.
 import { D, I18N, NAV, ORG_FWS, S, app, esc, fmt, go, ownLang, siteBase, t, viewOf } from "./core.js";
-import { ensureTexts, fetchTexts, loadAll } from "./data.js";
+import { loadAll } from "./data.js";
 import { revealAnchor } from "./pages.js";
 import { CR, W, rememberedProfile } from "./profile.js";
-import { needsTexts, render } from "./render.js";
+import { askAhead, render } from "./render.js";
 import { readHash } from "./route.js";
 import { loadScenarios } from "./scenarios.js";
 
@@ -16,7 +16,7 @@ async function boot() {
   // or the address asks for more than the page itself
   const ready = app.dataset.ready === S.lang && !location.hash;
   if (ready) NAV.title = document.title; else app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
-  if (needsTexts()) fetchTexts().catch(() => {}); // the page will need them: download alongside the rest
+  askAhead();
   try {
     await loadAll();
   } catch (e) {
@@ -24,7 +24,6 @@ async function boot() {
     return;
   }
   loadScenarios().catch(() => {}); // control details list the scenarios that point to them
-  if (S.view === "craft") ensureTexts().catch(() => {}); // the next step will need them; other pages ask when they do, in render()
   // a remembered profile (the reader ticked «remember») fills in when the address carries none
   const rp = rememberedProfile();
   if (rp && !S.sectors.length && !/[?&#]s=/.test(location.hash)) {

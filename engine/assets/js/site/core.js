@@ -3,13 +3,6 @@
 export const CFG = window.GRC_CONFIG;
 export const I18N = window.GRC_I18N;
 export const GLYPH = { equal: "=", subset_of: "⊂", superset_of: "⊃", intersects_with: "∩", no_relationship: "∅" };
-export const FILES = [
-  "sources.csv", "source_types.csv", "sectors.csv", "sector_groups.csv", "applicability.csv", "source_relations.csv",
-  "site/provisions.csv", "site/mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
-  "sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/map_sp800-53r5_iso27001-2022.csv", "sp800-53/profiles.csv",
-  "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "decisions.csv", "policies.csv", "csf_policies.csv",
-  "questionnaire.csv", "approximation.csv", "topics.csv", "control_topics.csv",
-];
 // The emblem: three 60-degree rhombuses (governance, risk, compliance) turning around a triangle, inside a hexagon.
 // Decorative next to the site name, so it is hidden from screen readers.
 export const BRAND_MARK = `<svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="bm-frame" fill-rule="evenodd" d="M50 2.50L91.14 26.25L91.14 73.75L50 97.50L8.86 73.75L8.86 26.25ZM50 6.66L87.54 28.33L87.54 71.67L50 93.34L12.46 71.67L12.46 28.33Z"/><path class="bm-arms" d="M50 8.70L50 33.15L36.74 50.54L30.98 25.54ZM85.77 70.65L64.59 58.42L56.16 38.24L80.69 45.75ZM14.23 70.65L35.41 58.42L57.10 61.21L38.33 78.70Z"/><path class="bm-core" d="M50 36.09L62.05 56.96L37.95 56.96Z"/></svg>`;
