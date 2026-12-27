@@ -78,7 +78,8 @@ export function oldStep(v) {
 }
 export const CRAFT_FROM = { context: "profile", actors: "actors", standard: "framework", requirements: "acts", soa: "soa" }; // guide chapters that became steps
 export const CR = { recActs: new Set(), euActs: new Set(), picked: new Set(), unpicked: new Set(), fwChosen: false, dirty: false, soaFilter: "all",
-  noIsms: false, sysOwn: false, baseline: "" }; // the ISMS skipped; the systems chosen though no answer calls for them; the security profile picked by hand
+  noIsms: false, sysOwn: false, baseline: "", carry: "", sysAdd: new Set(), sysDrop: new Set() }; // the ISMS skipped; the systems chosen though no answer calls for them; the security profile picked by hand; what is carried
+// over from the ISMS into it («both» or «all»), and the controls added to it and taken out one by one
 export const W = { sectors: null, fw: null }; // the wizard's own profile and framework (Explore keeps its filters in S)
 // choices made after the questions; once there are any, leaving the page asks first
 export const markDirty = () => { CR.dirty = true; };
@@ -91,8 +92,8 @@ export const saveProfile = () => store.set(PROFILE_KEY, JSON.stringify({ sectors
 export function craftReset(to) {
   store.set(PROFILE_KEY, "");
   Object.assign(QA, JSON.parse(JSON.stringify(QA_START)));
-  ["recActs", "euActs", "picked", "unpicked"].forEach((k) => CR[k].clear());
-  Object.assign(CR, { fwChosen: false, dirty: false, soaFilter: "all", noIsms: false, sysOwn: false, baseline: "" });
+  ["recActs", "euActs", "picked", "unpicked", "sysAdd", "sysDrop"].forEach((k) => CR[k].clear());
+  Object.assign(CR, { fwChosen: false, dirty: false, soaFilter: "all", noIsms: false, sysOwn: false, baseline: "", carry: "" });
   Object.assign(W, { sectors: null, fw: null });
   S.sectors = [];
   if (scData) SC.reg = null;

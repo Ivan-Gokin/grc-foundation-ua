@@ -14,7 +14,7 @@ import { rkCaZip } from "./risks.js";
 import { writeHash } from "./route.js";
 import { SC, loadScenarios, scData, scRegPicked } from "./scenarios.js";
 import { craftRows, exportCraft, isPicked, needsSystems, noCategory, rkChosen, withSystems } from "./soa.js";
-import { drawSystems, guessBaseline, systemProfile } from "./system.js";
+import { drawSystems, guessBaseline, isIn, systemProfile } from "./system.js";
 import { drawTopics } from "./topics.js";
 import { alertBox } from "./ui.js";
 
@@ -239,8 +239,8 @@ function stepTake(box) {
   else scRegPicked();
   const risks = isms && rkChosen();
   const line = (label, value, href, go) => `<li><span class="tk-l">${esc(label)}</span><b>${esc(value)}</b>${href ? `<a href="${href}">${esc(go)}</a>` : ""}</li>`;
-  const inProfile = sys ? sys.rows.filter((c) => c._base).length : 0;
-  const sysText = !sys ? "" : sys.base ? fmt(t("tkSysPicked"), L(sys.base, "label"), inProfile, sys.rows.length - inProfile) : fmt(t("tkSysNone"), sys.rows.length);
+  const inProfile = sys ? sys.rows.filter(isIn).length : 0, own = sys ? sys.rows.filter((c) => c._carried).length : 0;
+  const sysText = !sys ? "" : sys.base ? fmt(t(own ? "tkSysPickedOwn" : "tkSysPicked"), L(sys.base, "label"), inProfile, sys.rows.length - inProfile, own) : fmt(t(own ? "tkSysOwn" : "tkSysNone"), sys.rows.length - inProfile, own);
   const docs = (D.ckDocs || []).slice().sort((a, b) => +a.sort - +b.sort);
   box.innerHTML = `<div class="craft-card"><ul class="tk-list">
         ${line(t("profileIs"), S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "), craftHref("who"), t("tkChange"))}

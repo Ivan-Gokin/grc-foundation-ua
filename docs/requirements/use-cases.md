@@ -162,6 +162,7 @@ As the owner of an information system or its supplier, I want the controls and v
 - [x] What the set requires stands apart from what other acts only suggest.
 - [x] The step can be reached without the ISMS, and the reader is told that the duties of the organisation stay.
 - [x] The result downloads on its own or together with the ISMS.
+- [x] Controls and requirements of the organisation can be carried over into the set, all or only those two crosswalks confirm, and each can be taken out or added.
 
 ## Baselines
 

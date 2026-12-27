@@ -11,7 +11,7 @@ import {
 import { CR, markDirty } from "./profile.js";
 import { render } from "./render.js";
 import { writeHash } from "./route.js";
-import { SYS_STATE, systemsRule, withSystems } from "./soa.js";
+import { SYS_STATE, craftRows, isPicked, systemsRule, withSystems } from "./soa.js";
 import { bindSearch, kpi, kpiAi, kpiUpdated, levelTitle, searchField } from "./ui.js";
 
 // ------------------------------------------------------------------ step 3: the reader's information systems
@@ -50,15 +50,35 @@ export function sysBaseText(prof) {
 }
 // an act on the craft system level: a recommended one is there only because the reader accepted it in the ISMS step
 export const sysActRef = (id) => sourceRef(D.sourceById[id]) + (D.sourceById[id].binding !== "mandatory" ? ` (${t("xActAccepted")})` : "");
+// What the ISMS brings to a control: the acts' provisions that lead to it through NIST CSF and through ISO/IEC 27001 alike
+// (c._both), and the controls of the reader's own ISMS that the NIST tables link to it (c._isms). A control is carried
+// over by the choice above the list or by its own button; what the security profile requires is in anyway.
+export const isIn = (c) => c._base || c._carried;
+const provMaps = (c) => { // provision -> its mappings behind the control; those that lead to the fewest controls, so are most about it, first
+  const by = new Map();
+  c._both.forEach((m) => { if (!by.has(m.provision_id)) by.set(m.provision_id, []); by.get(m.provision_id).push(m); });
+  // the value as it stands beside the reader's own framework; both frameworks usually repeat the same words
+  const own = (ms) => { const xs = ms.filter((m) => m.framework_id === S.fw && L(m, "parameter")); return xs.length ? xs : ms; };
+  return [...by].map(([id, ms]) => ({ p: D.provById[id], value: uniq(own(ms).map((m) => L(m, "parameter")).filter(Boolean)).join("; ") }))
+    .sort((a, b) => c._reach.get(a.p.id) - c._reach.get(b.p.id) || a.p.id.localeCompare(b.p.id));
+};
+// The requirements of the acts behind a control, one line each: the act, the place in it, the value or what it asks
+// (past the first «full» ones only the place: a cell of Excel has a limit)
+export const carriedLines = (c, full = Infinity) => (CR.carry || c._carried ? provMaps(c) : [])
+  .map(({ p, value }, i) => `${sysActRef(p.source_id)}, ${L(p, "ref")}${i < full ? `: ${value || L(p, "summary")}` : ""}`);
 const OPEN_FAM = new Set(); // families the reader opened, kept while the page is used
 const family = (id) => (FAMILIES_53[id] || [])[S.lang === "uk" ? 1 : 0] || id;
+const REQS_SHOWN = 5;
+const reqList = (xs) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 // One control: its name, the values the profile sets, and what else asks for it
 function sysRow(c) {
   const tag = (label) => `<span class="badge">${esc(label)}</span>`;
-  const val = c._base && c[`${S.baseline}_params_uk`];
+  const val = c._base && c[`${S.baseline}_params_uk`], reqs = carriedLines(c);
+  const btn = c._base ? "" : `<button type="button" class="link-btn sys-move" data-move="${esc(c.id)}" aria-label="${esc(t(c._carried ? "sysDrop" : "sysAdd"))}: ${esc(c.id)}">${esc(t(c._carried ? "sysDrop" : "sysAdd"))}</button>`;
   return `<li><span class="ctl-id">${esc(c.id)}</span><span class="sys-name">${esc(S.lang === "uk" && c.name_uk_machine ? c.name_uk_machine : c.name_en)}</span>
       ${val ? `<span class="sys-val"><b>${esc(t("sysColParams"))}:</b> <span lang="uk">${esc(val)}</span></span>` : ""}
-      <span class="sys-tags">${c._plan.length ? tag(t("sysColPlan")) : ""}${c._law.length ? (c._acts.length ? `<details class="sys-acts"><summary>${esc(t("sys53Acts"))}: ${c._acts.length}</summary>${esc(c._acts.map(sysActRef).join(" · "))}</details>` : tag(t("sysColLaw"))) : ""}${c._ai ? ` <span class="badge rv-ai_draft">${esc(t("aiDraft"))}</span>` : ""}</span></li>`;
+      ${reqs.length ? `<details class="sys-acts sys-reqs"><summary>${esc(t("sysReqs"))}: ${reqs.length}</summary>${reqList(reqs.slice(0, REQS_SHOWN))}${reqs.length > REQS_SHOWN ? `<details><summary>${esc(fmt(t("sysReqsMore"), reqs.length - REQS_SHOWN))}</summary>${reqList(reqs.slice(REQS_SHOWN))}</details>` : ""}</details>` : ""}
+      <span class="sys-tags">${c._isms.length && (!c._base || CR.carry) ? `<span class="badge sys-isms">${esc(fmt(t("sysFromIsms"), c._isms.join(", ")))}</span>` : ""}${c._plan.length ? tag(t("sysColPlan")) : ""}${c._law.length ? (c._acts.length ? `<details class="sys-acts"><summary>${esc(t("sys53Acts"))}: ${c._acts.length}</summary>${esc(c._acts.map(sysActRef).join(" · "))}</details>` : tag(t("sysColLaw"))) : ""}${c._ai ? ` <span class="badge rv-ai_draft">${esc(t("aiDraft"))}</span>` : ""}${btn}</span></li>`;
 }
 // The step: the security profile on top, then the control families as folds: what the profile requires first, the
 // candidates that other acts bring behind one more fold
@@ -76,28 +96,36 @@ export function drawSystems(box) {
     box.querySelector("#sys-anyway").onclick = () => { CR.sysOwn = true; markDirty(); render(); };
     return;
   }
-  const all = systemProfile(), n = all.rows.filter((c) => c._base).length;
+  const count = (rows) => ({ n: rows.filter(isIn).length, own: rows.filter((c) => c._carried).length, more: rows.filter((c) => !isIn(c)).length });
+  const all = systemProfile(), free = all.rows.filter((c) => !c._base);
+  const barText = ({ n, own, more }) => fmt(t(own ? "sysBarOwn" : "sysBar"), n, more, own);
+  const sum = ({ n, own, more }) => fmt(t(all.base || n ? (own ? "sysStepSumOwn" : "sysStepSum") : "sysStepSumNone"), n, more, own);
   box.innerHTML = `<div class="craft-card">${top}
         <label class="sys-pick"><b>${esc(t("sysBaseline"))}</b><select id="base-select">
           <option value="none"${all.base ? "" : " selected"}>${esc(t("sysNone0"))}</option>
           ${baseList().map((p) => `<option value="${esc(p.id)}"${S.baseline === p.id ? " selected" : ""}>${esc(L(p, "label"))}</option>`).join("")}</select></label>
-        <p class="hint">${esc(all.base ? sysBaseText(all.base) : t("sysPickOne"))}</p></div>
-      <div class="craft-card level-pane level-sys">${levelTitle(t("levelSys"), "NIST SP 800-53 Rev. 5", all.base ? L(all.base, "label") : t("levelProfile"), fmt(t(all.base ? "sysStepSum" : "sysStepSumNone"), n, all.rows.length - n))}
+        <p class="hint">${esc(all.base ? sysBaseText(all.base) : t("sysPickOne"))}</p>
+        <label class="sys-pick"><b>${esc(t("sysCarry"))}</b><select id="carry-select" aria-describedby="carry-hint">
+          ${[["", t("sysCarryNone")], ["both", fmt(t("sysCarryBoth"), free.filter((c) => c._both.length).length)], ["all", fmt(t("sysCarryAll"), free.length)]]
+            .map(([v, label]) => `<option value="${v}"${CR.carry === v ? " selected" : ""}>${esc(label)}</option>`).join("")}</select></label>
+        <p class="hint" id="carry-hint">${esc(t("sysCarryHint"))}</p></div>
+      <div class="craft-card level-pane level-sys">${levelTitle(t("levelSys"), "NIST SP 800-53 Rev. 5", all.base ? L(all.base, "label") : t("levelProfile"), sum(count(all.rows)))}
       <div class="ctl-tools">${searchField()}</div>
       <div class="topics" id="sys-list"></div>
       ${all.rows.some((c) => c._acts.length) ? `<p class="hint">${esc(t("sysActsOrgNote"))}</p>` : ""}
       <p class="hint">${esc(t("sysPreview"))} ${S.lang === "uk" ? esc(t("sysMachine")) : ""}</p>
       <p class="aa-links"><a href="#/controls?fw=${SYSTEM_FW}&b=${esc(S.baseline)}&s=${sParam()}" id="sys-full">${esc(t("sideFull"))}</a></p></div>
-      ${bar(fmt(t("sysBar"), n, all.rows.length - n))}`;
+      ${bar(barText(count(all.rows)))}`;
   const list = box.querySelector("#sys-list");
   const draw = () => {
     const { rows, base } = systemProfile(S.q), found = !!S.q.trim();
     list.innerHTML = Object.keys(FAMILIES_53).map((id) => {
-      const own = rows.filter((c) => c.family === id), must = own.filter((c) => c._base), more = own.filter((c) => !c._base);
+      const own = rows.filter((c) => c.family === id), more = own.filter((c) => !isIn(c));
+      const must = own.filter((c) => c._base).concat(own.filter((c) => c._carried));
       if (!own.length) return "";
       const ul = (xs) => (xs.length ? `<ul class="sys-list">${xs.map(sysRow).join("")}</ul>` : "");
       return `<details class="topic" data-family="${id}"${found || OPEN_FAM.has(id) ? " open" : ""}><summary><h2 class="topic-name">${esc(family(id))}</h2><span class="topic-do ctl-id">${id}</span>
-          <span class="topic-sum">${base ? `<span class="${must.length ? "tp-must" : "muted"}">${esc(fmt(t("sysInProfile"), must.length))}</span>` : ""}<span class="muted">${esc(fmt(t("sysExtra"), more.length))}</span></span></summary>
+          <span class="topic-sum">${base || must.length ? `<span class="${must.length ? "tp-must" : "muted"}">${esc(fmt(t("sysInProfile"), must.length))}</span>` : ""}<span class="muted">${esc(fmt(t("sysExtra"), more.length))}</span></span></summary>
         <div class="topic-body">${ul(must)}${more.length ? (must.length && !found ? `<details class="tp-src"><summary>${esc(fmt(t("sysMore"), more.length))}</summary>${ul(more)}</details>` : `<p class="hint">${esc(fmt(t("sysMore"), more.length))}</p>${ul(more)}`) : ""}</div></details>`;
     }).join("") || `<p class="empty">${esc(t("sysNone"))}</p>`;
   };
@@ -105,9 +133,26 @@ export function drawSystems(box) {
     const d = e.target;
     if (d.matches("details.topic") && !S.q.trim()) { if (d.open) OPEN_FAM.add(d.dataset.family); else OPEN_FAM.delete(d.dataset.family); }
   }, true);
-  box.querySelector("#base-select").addEventListener("change", (e) => {
-    CR.baseline = e.target.value; markDirty(); writeHash(); drawSystems(box);
-    box.querySelector("#base-select").focus();
+  const choose = (id, key) => box.querySelector(id).addEventListener("change", (e) => {
+    CR[key] = e.target.value; markDirty(); writeHash(); drawSystems(box);
+    box.querySelector(id).focus();
+  });
+  choose("#base-select", "baseline");
+  choose("#carry-select", "carry");
+  // one control in or out: the folds stay as they are and the focus stays on its button
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-move]");
+    if (!b) return;
+    const id = b.dataset.move, c = systemProfile().rows.find((x) => x.id === id), folds = new Set([...list.querySelectorAll("details.tp-src[open]")].map((d) => d.closest(".topic").dataset.family));
+    list.querySelectorAll("details.topic").forEach((d) => (d.open ? OPEN_FAM.add(d.dataset.family) : OPEN_FAM.delete(d.dataset.family))); // the browser reports a fold a moment later
+    if (c._carried) { CR.sysAdd.delete(id); CR.sysDrop.add(id); } else { CR.sysDrop.delete(id); CR.sysAdd.add(id); }
+    markDirty(); draw();
+    folds.forEach((f) => { const d = list.querySelector(`.topic[data-family="${f}"] details.tp-src`); if (d) d.open = true; });
+    const now = count(systemProfile().rows);
+    box.querySelector("#sys-count").textContent = barText(now);
+    box.querySelector(".level-sys .level-count").textContent = sum(now);
+    const again = list.querySelector(`[data-move="${CSS.escape(id)}"]`);
+    if (again) { const f = again.closest("details.tp-src"); if (f) f.open = true; again.focus({ preventScroll: true }); }
   });
   bindSearch(box, draw);
   draw();
@@ -129,21 +174,50 @@ export function renderSystem() {
   app.querySelectorAll('input[name="sprofile"]').forEach((el) => el.addEventListener("change", () => { S.sprofile = el.value; writeHash(); drawSystem(main); }));
   drawSystem(main);
 }
+// From the ISMS to the systems by the NIST tables (NIST CSF 2.0 -> SP 800-53, SP 800-53 -> ISO/IEC 27001). Clauses 4-10 of
+// ISO/IEC 27001 are about the management system, so they are carried over only where an act asks for them.
+function ismsLinks(byCsf, byIso) {
+  const follow = (drv, table) => { // control or family of SP 800-53 -> the mappings that lead to it
+    const out = {};
+    Object.entries(drv).forEach(([id, ms]) => (table[id] || []).forEach((x) => (out[x] = out[x] || []).push(...ms)));
+    return out;
+  };
+  const viaCsf = follow(byCsf, D.csfTo53), viaIso = follow(byIso, D.isoTo53), isms = {};
+  const table = S.fw === "csf-2.0" ? D.csfTo53 : D.isoTo53;
+  if (!CR.noIsms) craftRows().filter((r) => r.kind !== "standard" && isPicked(r)).forEach((r) => (table[r.c.id] || []).forEach((x) => (isms[x] = isms[x] || []).push(r.c.id)));
+  const provs = (map) => { // provision -> the controls and families it leads to
+    const out = new Map();
+    Object.entries(map).forEach(([x, ms]) => ms.forEach((m) => { if (!out.has(m.provision_id)) out.set(m.provision_id, new Set()); out.get(m.provision_id).add(x); }));
+    return out;
+  };
+  const pc = provs(viaCsf), pi = provs(viaIso), reach = new Map();
+  pi.forEach((xs, p) => { const ys = pc.get(p); if (ys) reach.set(p, [...xs].filter((x) => ys.has(x) || ys.has(x.split("-")[0])).length); });
+  return (c) => {
+    c._reach = reach;
+    const at = (map) => (map[c.id] || []).concat(map[c.family] || []);
+    const csf = at(viaCsf), iso = at(viaIso), inCsf = new Set(csf.map((m) => m.provision_id)), inIso = new Set(iso.map((m) => m.provision_id));
+    c._isms = uniq(at(isms));
+    c._both = uniq(csf.filter((m) => inIso.has(m.provision_id)).concat(iso.filter((m) => inCsf.has(m.provision_id))));
+    c._carried = !c._base && !CR.sysDrop.has(c.id) && (CR.sysAdd.has(c.id) || CR.carry === "all" || (CR.carry === "both" && c._both.length > 0));
+  };
+}
 // craft = true on the path: the reader's choice in the ISMS step, as craftRows (the mandatory drivers and those of the
 // recommended acts accepted there); the #/controls system view keeps its own «recommended documents» toggle
 function systemRows(craft) {
   const exp = expandedSectors();
   const planSrc = new Set(profilesOf("plan").map((p) => p.source_id));
   const plan = {}, law = {}; // CSF id -> mappings
-  let byCsf = driversFor("csf-2.0", exp, S.drafts);
-  if (craft) {
-    const req = withS({ rec: false }, () => driversFor("csf-2.0", exp, S.drafts));
-    byCsf = {};
-    Object.entries(withS({ rec: true }, () => driversFor("csf-2.0", exp, S.drafts))).forEach(([csf, ms]) => {
-      const keep = ms.filter((m) => (req[csf] || []).includes(m) || CR.recActs.has(D.provById[m.provision_id].source_id));
-      if (keep.length) byCsf[csf] = keep;
+  const drivers = (fw) => {
+    const all = driversFor(fw, exp, S.drafts);
+    if (!craft) return all;
+    const req = withS({ rec: false }, () => driversFor(fw, exp, S.drafts)), out = {};
+    Object.entries(withS({ rec: true }, () => driversFor(fw, exp, S.drafts))).forEach(([id, ms]) => {
+      const keep = ms.filter((m) => (req[id] || []).includes(m) || CR.recActs.has(D.provById[m.provision_id].source_id));
+      if (keep.length) out[id] = keep;
     });
-  }
+    return out;
+  };
+  const byCsf = drivers("csf-2.0"), lead = craft ? ismsLinks(byCsf, drivers("iso27001-2022")) : () => {};
   Object.entries(byCsf).forEach(([csf, ms]) => ms.forEach((m) => {
     const bucket = planSrc.has(D.provById[m.provision_id].source_id) ? plan : law;
     (bucket[csf] = bucket[csf] || []).push(m);
@@ -166,8 +240,9 @@ function systemRows(craft) {
     const lawMaps = c._law.flatMap((csf) => law[csf]);
     c._acts = [...new Set(lawMaps.map((m) => D.provById[m.provision_id].source_id))];
     c._ai = lawMaps.some((m) => m.review_status === "ai_draft") || c._plan.some((csf) => plan[csf].some((m) => m.review_status === "ai_draft"));
-    if (!((S.sb && (c._base || c._sector)) || (S.sp && c._plan.length) || (S.sl && c._law.length))) return false;
-    if (q && ![c.id, c.name_en, c.name_uk_machine, c[`${S.baseline}_params_uk`], ...c._plan, ...c._law].join(" ").toLowerCase().includes(q)) return false;
+    lead(c);
+    if (!((S.sb && (c._base || c._sector)) || (S.sp && c._plan.length) || (S.sl && c._law.length) || (craft && c._isms.length))) return false;
+    if (q && ![c.id, c.name_en, c.name_uk_machine, c[`${S.baseline}_params_uk`], ...c._plan, ...c._law, ...(c._isms || [])].join(" ").toLowerCase().includes(q)) return false;
     return true;
   });
 }

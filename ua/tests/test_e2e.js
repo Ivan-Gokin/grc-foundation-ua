@@ -229,7 +229,34 @@ const TESTS = {
       const n = +(await page.innerText("#sys-count")).match(/\d+/)[0];
       if (n !== profile("low").length) bad(`the low profile has ${n} controls on the page, ${profile("low").length} in the data`);
     });
-    return "the way past the ISMS, back to it, and a profile by choice";
+    // the ISMS carried over: what two NIST tables confirm, then one control more and one less, in the page and in the file
+    await withPage(browser, base, fails, "systems/carry", async (page) => {
+      await page.goto(`${base}#/craft?lang=uk&step=systems&s=state-bodies`);
+      await page.waitForSelector("#carry-select");
+      const nums = async () => (await page.innerText("#sys-count")).match(/\d+/g).map(Number);
+      const [n0, free] = await nums();
+      const offered = await page.$$eval("#carry-select option", (os) => os.slice(1).map((o) => +o.textContent.match(/\d+/)[0]));
+      if (offered[1] !== free || !(offered[0] > 0 && offered[0] < offered[1])) bad(`offers to carry over ${offered.join(" and ")} of ${free}`);
+      await page.selectOption("#carry-select", "both");
+      const [n1, own] = await nums();
+      if (own !== offered[0] || n1 !== n0 + own) bad(`carrying over ${offered[0]} made ${n1} of ${n0}, ${own} from the ISMS`);
+      if (!new URL(page.url()).hash.includes("carry=both")) bad("the choice is not in the address");
+      if (!(await page.locator("#sys-list .sys-reqs").count())) bad("the requirements of the acts did not come with the controls");
+      const move = async (sel) => page.$eval(sel, (b) => { b.closest(".topic").open = true; const f = b.closest(".tp-src"); if (f) f.open = true; b.focus(); b.click(); return b.dataset.move; });
+      const out = await move(".topic-body > .sys-list [data-move]"), added = await move(".topic[data-family=IR] .tp-src [data-move]");
+      const focus = await page.evaluate(() => document.activeElement.dataset.move);
+      if (focus !== added) bad(`the focus after ${added} is on ${focus}`);
+      if ((await nums())[0] !== n1) bad(`one control out and one in: ${(await nums())[0]}, not ${n1}`);
+      const shown = await inProfile(page);
+      if (shown.includes(out) || !shown.includes(added)) bad(`${out} stays or ${added} is missing`);
+      await page.click("#to-take");
+      await page.waitForSelector("#soa-csv");
+      await page.goto(`${base}#/craft?lang=uk&step=take&s=state-bodies&isms=0`);
+      await page.waitForSelector("#soa-csv");
+      const f = await byFile(page), missed = profile("dsk").filter((x) => !f.ids.includes(x));
+      if (missed.length || f.ids.includes(out) || !f.ids.includes(added)) bad(`the file: ${missed.length} controls of the profile missing, ${out} or ${added} wrong`);
+    });
+    return "the way past the ISMS, back to it, a profile by choice, and the ISMS carried over";
   },
 
   async translations(browser, base, fails) {

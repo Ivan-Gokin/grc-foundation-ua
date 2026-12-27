@@ -10,7 +10,7 @@ import {
 import { CR, markDirty } from "./profile.js";
 import { rkSheet } from "./risks.js";
 import { SC, scData, scRegKey } from "./scenarios.js";
-import { sysActRef, sysBaseDecIds, sysBaseText, systemProfile } from "./system.js";
+import { carriedLines, isIn, sysActRef, sysBaseDecIds, sysBaseText, systemProfile } from "./system.js";
 
 // 6. The SoA (or the CSF target profile) for the organisation, and the NIST SP 800-53 target profile for its
 // information systems when the information processed calls for it. Two clearly labelled levels, one tab each.
@@ -72,11 +72,13 @@ function fileDecisions(ds, sheets, sysBase) {
 }
 // The NIST SP 800-53 sheet for the reader's systems, the security profile it rests on and a line about it
 function systemsPart(yes) {
-  const { base, rows } = systemProfile();
+  const { base, rows } = systemProfile(), isms = !CR.noIsms;
+  const carry = !!CR.carry || rows.some((c) => c._carried); // the reader carried something over from the ISMS
   return { sysBase: base, sysNote: base ? `${L(base, "label")}. ${sysBaseText(base)}` : "",
-    sysSheet: { name: "NIST SP 800-53", header: [t("sysColId"), t("x53Name"), t("x53NameUk"), t("sysColBaseline"), t("sysColParams"), t("sysColPlan"), t("sysColLaw"), t("sys53Acts"), t("xApplicable"), t("xOrgValue"), t("xPolicy"), t("xStatus"), t("xEvidence")],
-      rows: rows.map((c) => [c.id, c.name_en, c.name_uk_machine, c._base ? yes : "", c._base ? c[`${S.baseline}_params_uk`] || "" : "", c._plan.join(", "), c._law.join(", "), c._acts.map(sysActRef).join("; "), c._base ? yes : "", "", "", "", ""]),
-      widths: [12, 40, 40, 12, 40, 30, 30, 40, 12, 24, 24, 16, 24], freeze: [1, 1] } };
+    sysSheet: { name: "NIST SP 800-53", header: [t("sysColId"), t("x53Name"), t("x53NameUk"), t("sysColBaseline"), t("sysColParams"), t("sysColPlan"), t("sysColLaw"), t("sys53Acts"), ...(isms ? [t("x53Isms")] : []), ...(carry ? [t("x53Carried"), t("sysReqs")] : []), t("xApplicable"), t("xOrgValue"), t("xPolicy"), t("xStatus"), t("xEvidence")],
+      rows: rows.map((c) => [c.id, c.name_en, c.name_uk_machine, c._base ? yes : "", c._base ? c[`${S.baseline}_params_uk`] || "" : "", c._plan.join(", "), c._law.join(", "), c._acts.map(sysActRef).join("; "), ...(isms ? [c._isms.join(", ")] : []), ...(carry ? [c._carried ? yes : "", carriedLines(c, 20).join("\n")] : []), isIn(c) ? yes : "", "", "", "", ""]),
+      widths: [12, 40, 40, 12, 40, 30, 30, 40, ...(isms ? [24] : []), ...(carry ? [14, 60] : []), 12, 24, 24, 16, 24], freeze: [1, 1] },
+    sysDs: carry ? uniq(rows.filter((c) => carriedLines(c).length).flatMap((c) => c._both)) : [], sysCarry: carry };
 }
 export function exportCraft(kind) {
   const isms = !CR.noIsms; // skipped: the file holds the systems, the acts and the bodies, and nothing of the ISMS
@@ -109,7 +111,7 @@ export function exportCraft(kind) {
   const soaRows = rows.filter((r) => r.c.level !== "requirement"), clauses = rows.filter((r) => r.c.level === "requirement");
   const soaName = S.fw === "csf-2.0" ? t("xSheetProfile") : "SoA";
   const fileBase = `${!isms ? "sp800-53" : S.fw === "csf-2.0" ? "target-profile" : "soa"}_${stamp()}`;
-  const { sysBase, sysSheet, sysNote } = withSystems() ? systemsPart(yes) : {};
+  const { sysBase, sysSheet, sysNote, sysDs = [], sysCarry } = withSystems() ? systemsPart(yes) : {};
   if (kind === "csv" && !isms) return downloadCsv(`${fileBase}.csv`, sysSheet.header, sysSheet.rows);
   if (kind === "csv") return downloadCsv(`${fileBase}.csv`, ctlHeader, soaRows.map(ctlRow));
   const sheets = [];
@@ -158,7 +160,7 @@ export function exportCraft(kind) {
     widths: [36, 10, 50, 30, 30, 24, 24, 20], freeze: [1, 1] });
   // the sheet of the systems: its cells are scanned for «Рішення» too, and it is placed after it
   // the interpretations the file rests on, each once, so a lawyer can check them in one place
-  const decIds = fileDecisions([...rows.flatMap((r) => r.ds), ...gaps], sheets.concat(sysSheet || []), sysBase);
+  const decIds = fileDecisions([...rows.flatMap((r) => r.ds), ...gaps, ...sysDs], sheets.concat(sysSheet || []), sysBase);
   if (decIds.length) sheets.push({ name: t("xSheetDecisions"), header: [t("xDecId"), t("colGrounds"), t("xDecStatus"), t("xDecDate"), t("xDecText")],
     rows: decIds.map((id) => { const d = D.decById[id]; return [id, groundsLabel(d.kind), d.status === "proposed" ? t("decProposed") : d.status ? t("decDecided") : "", d.date, L(d, "statement")]; }),
     widths: [14, 20, 22, 12, 100], freeze: [1, 1] });
@@ -188,7 +190,7 @@ export function exportCraft(kind) {
     [`${t("xSheetActs")}: ${t("actCondition")}`, t("xRmActCondition")],
     [`${t("xSheetActs")}: ${t("xReqCount")}`, t("xRmReqCount")],
     // the NIST SP 800-53 sheet: the acts that reach a system control through NIST CSF are organisation-level acts
-    ...(sysSheet ? [[`NIST SP 800-53: ${t("sys53Acts")}`, t("sysActsOrgNote")]] : []),
+    ...(sysSheet ? [[`NIST SP 800-53: ${t("sys53Acts")}`, t("sysActsOrgNote")], ...(isms ? [[`NIST SP 800-53: ${t("x53Isms")}`, t("xRm53Isms")]] : []), ...(sysCarry ? [[`NIST SP 800-53: ${t("x53Carried")}, ${t("sysReqs")}`, `${t("sysCarryHint")} ${t("xRm53Reqs")}`]] : [])] : []),
     // a CI profile without a category holds the measures of both category groups of Order 75
     ...(noCategory() ? [[t("appliesOnly"), t("xRmNoCategory")]] : []),
     [`${t("xOwner")}, ${t("xStatus")}, ${t("xEvidence")}`, t("xRmBlank")],

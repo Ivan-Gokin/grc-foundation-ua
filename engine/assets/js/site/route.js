@@ -57,6 +57,7 @@ export function readHash() {
     if (S.step === stepNo("isms")) CR.noIsms = false; else if (p.get("isms") === "0") CR.noIsms = true;
     if (p.get("sys") === "1") CR.sysOwn = true;
     if (p.has("b")) CR.baseline = p.get("b");
+    if (["both", "all"].includes(p.get("carry"))) CR.carry = p.get("carry");
   }
   if (S.view === "craft" || S.view === "risks") { // the threats belong to the path: the same profile and framework
     // a link with s= or fw= sets the wizard's answers; a plain link (the header) resumes them, whatever Explore did
@@ -111,7 +112,8 @@ export function writeHash() {
   if (S.view === "craft") { p.set("step", CRAFT_STEPS[S.step - 1]); if (S.step > 1) { p.set("fw", S.fw); if (CR.fwChosen) p.set("fwc", "1"); } if (S.topic && CRAFT_STEPS[S.step - 1] === "isms") p.set("topic", S.topic);
     if (CR.noIsms) p.set("isms", "0");
     if (CR.sysOwn) p.set("sys", "1");
-    if (CR.baseline) p.set("b", CR.baseline); }
+    if (CR.baseline) p.set("b", CR.baseline);
+    if (CR.carry) p.set("carry", CR.carry); }
   if (S.view === "controls" && S.fw === SYSTEM_FW) { p.set("fw", S.fw); p.set("b", S.baseline); if (S.sprofile !== "none") p.set("gp", S.sprofile); ["sb", "sp", "sl", "drafts"].forEach((k) => p.set(k, S[k] ? "1" : "0")); }
   if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
   if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }

@@ -15,7 +15,7 @@ export async function loadAll() {
     optional(json("meta.json"), null), optional(json("datapackage.json"), null), optional(loadCsv("parameters.csv"), []),
     optional(loadCsv("documents.csv"), []), optional(loadCsv("doc_checklists.csv"), []), optional(loadCsv("review_sample.csv"), []), json("country.json")]);
   const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
-  const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx, topics, ctlTopics] = tables;
+  const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, mIso, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx, topics, ctlTopics] = tables;
   // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (engine/assets/js/engine.js)
   // what the code has to know about the country: names, kinds of acts, notices (country.json)
   D.country = country;
@@ -76,6 +76,8 @@ export async function loadAll() {
   D.profileSources = new Set(profiles.filter((x) => x.kind === "baseline" || x.kind === "sector").map((x) => x.source_id));
   D.csfTo53 = {};
   m53.forEach((r) => (D.csfTo53[r.csf_id] = D.csfTo53[r.csf_id] || []).push(r.sp800_53_id));
+  D.isoTo53 = {};
+  mIso.forEach((r) => (D.isoTo53[r.iso_id] = D.isoTo53[r.iso_id] || []).push(r.sp800_53_id));
   D.meta = meta; D.pkg = pkg;
   D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f.replace(/^site\//, ""), tables[i].length]));
   // the reviews and the source ledger are optional, so a site built before they existed still opens

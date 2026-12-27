@@ -26,7 +26,8 @@ An opened profile says which data version it was made with and what has changed 
 UC-B10,Build,Build a control set for one system,"As the owner of an information system or its supplier, I want the controls and values that the system must have, so that I can protect it without building the whole ISMS first.",yes,2026-12-27,end-to-end,,"The path says whether the answers call for a separate control set for systems, and which one.
 What the set requires stands apart from what other acts only suggest.
 The step can be reached without the ISMS, and the reader is told that the duties of the organisation stay.
-The result downloads on its own or together with the ISMS.",
+The result downloads on its own or together with the ISMS.
+Controls and requirements of the organisation can be carried over into the set, all or only those two crosswalks confirm, and each can be taken out or added.",
 UC-L1,Baselines,Start from a baseline that fits my size,"As a small organisation, I want a short set of measures that is enough for me, so that I do not have to adapt a set made for a large one.",no,2026-12-23,,195,,"Every line says why it is there: required by law, stops a named threat, or good practice.
 What the law requires of this profile is always included, whatever the size.
 Everything above the legal minimum is called voluntary.

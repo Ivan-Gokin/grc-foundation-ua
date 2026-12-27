@@ -991,8 +991,8 @@ a.card:hover { --ne: var(--accent); }
 
 /* NIST SP 800-53 list in the last step of the baseline */
 .sys-list { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--rule); background: var(--surface); }
-.sys-list li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 2px 12px; padding: 8px 12px; border-top: 1px solid var(--rule); margin: 0; }
-.sys-list li:first-child { border-top: 0; }
+.sys-list > li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 2px 12px; padding: 8px 12px; border-top: 1px solid var(--rule); margin: 0; }
+.sys-list > li:first-child { border-top: 0; }
 .sys-list .ctl-id { color: var(--accent); }
 .sys-val { grid-column: 2; font-size: var(--fs-sm); white-space: pre-line; }
 .sys-tags:empty { display: none; }
@@ -2189,6 +2189,17 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .sys-acts { font-size: var(--fs-sm); color: var(--muted); }
 .sys-acts > summary { cursor: pointer; color: var(--ink); }
 .sys-acts[open] { flex-basis: 100%; }
+.sys-reqs { grid-column: 2; }
+.sys-reqs ul { margin: 4px 0 6px; padding-left: 18px; color: var(--ink); }
+.sys-reqs li { margin: 0 0 4px; }
+.sys-reqs details > summary { cursor: pointer; }
+.sys-isms { white-space: normal; }
+.sys-tags { align-items: center; }
+.tp-src .sys-list { display: block; columns: auto; }
+.tp-src .sys-list > li { padding: 8px 12px; }
+.tp-src .sys-list > li:first-child { border-top: 0; }
+.sys-move { margin-left: auto; }
+.sys-pick + .hint + .sys-pick { margin-top: 18px; }
 #way-scenario { scroll-margin-top: 90px; }
 .aa-node .badge { white-space: normal; max-width: 100%; }
 /* translations: two editions side by side, the original under them */
