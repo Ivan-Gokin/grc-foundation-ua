@@ -11,7 +11,7 @@
 <p class="home-cta"><a class="btn btn-primary btn-lg" href="craft#step=who">Start</a><a class="btn btn-lg" href="craft#step=isms&s=banks,personal-data">Example for a bank</a></p>
 <p class="home-alt">Only need the risk scenarios? <a href="risks#step=landscape">Who attacks your sector →</a></p>
 
-<figure class="hf-art"><img class="hf-art-light" src="assets/img/hero-machine.en.light.svg" alt="" width="460" height="300"><img class="hf-art-dark" src="assets/img/hero-machine.en.dark.svg" alt="" width="460" height="300"></figure>
+<figure class="hf-art"><picture><source media="(max-width: 600px)" srcset="assets/img/hero.en.small.svg" width="360" height="424"><img src="assets/img/hero.en.svg" alt="Requirements of different acts go into a mincer, and one list comes out: an ISMS of 16 topics" width="588" height="484"></picture></figure>
 
 </section>
 

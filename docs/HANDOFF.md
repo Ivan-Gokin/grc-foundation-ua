@@ -56,6 +56,7 @@ Checks before merging and the owner's rules are in `CLAUDE.md`. One convention i
 - **Home page** (#125, #126): calmer type (normal-case menu and headings, plain cards, graph paper only inside the
   hero), and a hero drawing — a machine that takes in ≈200 acts and puts out one SoA
   (`ua/site/img/hero-machine.{uk,en}.{light,dark}.svg`, switched by theme, hidden under 900 px).
+  Replaced on 2026-12-27: graph paper on every page and a new drawing (`ua/tools/hero.py`).
 
 ## 4. Waiting on the owner (not code)
 

@@ -11,7 +11,7 @@
 <p class="home-cta"><a class="btn btn-primary btn-lg" href="craft#step=who">Почати</a><a class="btn btn-lg" href="craft#step=isms&s=banks,personal-data">Приклад для банку</a></p>
 <p class="home-alt">Потрібні лише сценарії ризиків? <a href="risks#step=landscape">Хто атакує вашу галузь →</a></p>
 
-<figure class="hf-art"><img class="hf-art-light" src="assets/img/hero-machine.uk.light.svg" alt="" width="460" height="300"><img class="hf-art-dark" src="assets/img/hero-machine.uk.dark.svg" alt="" width="460" height="300"></figure>
+<figure class="hf-art"><picture><source media="(max-width: 600px)" srcset="assets/img/hero.uk.small.svg" width="360" height="424"><img src="assets/img/hero.uk.svg" alt="Вимоги різних актів потрапляють у м'ясорубку, з неї виходить один перелік: СУІБ із 16 тем" width="588" height="484"></picture></figure>
 
 </section>
 

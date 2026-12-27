@@ -57,7 +57,7 @@ export function renderChecklist() {
   app.innerHTML = `<article class="page ck-page"><h1>${esc(t("ckTitle"))}</h1>
       <p class="lead-sm ck-lede">${esc(t("ckLede"))}</p>
       <details class="ai-flag"><summary><span class="badge ai-flag-badge">${esc(t("ckAiBadge"))}</span></summary><p class="notice">${esc(t("ckAi"))}</p></details>
-      <nav class="ck-docs" aria-label="${esc(t("ckDocsLabel"))}">${docs.map((d) => `<a class="rv-pill" href="checklist#doc=${esc(d.id)}${sq}"${d.id === doc.id ? ' aria-current="page" aria-pressed="true"' : ' aria-pressed="false"'}>${esc(L(d, "name"))}</a>`).join("")}</nav>
+      <nav class="ck-docs" aria-label="${esc(t("ckDocsLabel"))}">${docs.map((d) => `<a class="rv-pill" href="checklist#doc=${esc(d.id)}${sq}"${d.id === doc.id ? ' aria-current="page"' : ""}>${esc(L(d, "name"))}</a>`).join("")}</nav>
       <label class="field ck-doc-pick"><span>${esc(t("ckDocsLabel"))}</span><select id="ck-doc">${docs.map((d) => `<option value="${esc(d.id)}"${d.id === doc.id ? " selected" : ""}>${esc(L(d, "name"))}</option>`).join("")}</select></label>
       <details class="ck-about"><summary>${esc(t("ckAbout"))}</summary><p class="ck-desc">${esc(L(doc, "description"))}</p></details>
       <div class="craft-card ck-profile" id="ck-profile"></div>
