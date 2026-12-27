@@ -1,5 +1,5 @@
 // The start page and its chart of acts.
-import { CFG, D, L, S, app, esc, fmt, meterHtml, t } from "./core.js";
+import { CFG, D, L, S, app, esc, fmt, meterHtml, setTitle, t } from "./core.js";
 import {
   controlName, fwLabel, fwRow, glyph, hasReqs, isDraft, isMapped, reqPart, reqStats, reviewLabel, sourceRef,
 } from "./model.js";
@@ -8,9 +8,11 @@ import { isChecked, isReviewed } from "./reviews.js";
 
 // ------------------------------------------------------------------ home
 export async function renderHome() {
-  app.innerHTML = `<article class="home" id="home-text"><p class="hint">${esc(t("loading"))}</p></article>`;
+  const ready = app.dataset.ready === S.lang && !!document.getElementById("home-text"); // the page came with its text: only the figures are missing
+  delete app.dataset.ready;
+  if (!ready) app.innerHTML = `<article class="home" id="home-text"><p class="hint">${esc(t("loading"))}</p></article>`;
   const el = document.getElementById("home-text");
-  if (!(await mdInto(el, "home"))) return;
+  if (ready) setTitle(""); else if (!(await mdInto(el, "home"))) return;
   const fill = (id, html) => { const x = el.querySelector(`#${id}`); if (x) x.outerHTML = html; };
   const st = homeActStats();
   fill("home-more", `<li class="hf-more">${esc(fmt(t("homeMore"), st.acts.length))}</li>`);

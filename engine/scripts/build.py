@@ -495,12 +495,12 @@ def main():
     write_csv(OUT / "data" / "provisions.csv", mapdata.PROVISION_FIELDS, provisions)
     write_csv(OUT / "data" / "mappings.csv", mapdata.MAPPING_FIELDS, mappings)
     # the site's own lighter copies (data/site/): provisions without the act-level fields copied to every row (the site
-    # reads them from sources.csv); the provisions' caveats and the mappings' texts in files of their own, which the site
-    # loads only on pages that show or export them
+    # reads them from sources.csv); the provisions' own words and caveats and the mappings' texts in files of their own,
+    # which the site loads only on pages that show or export them: they are most of the weight
     texts = ("parameter_uk", "notes_uk")
     write_csv(OUT / "data" / "site" / "provisions.csv",
-              [f for f in mapdata.PROVISION_FIELDS if f not in ("act_condition_uk", "act_condition_en", "checked_edition", "notes")], provisions)
-    write_csv(OUT / "data" / "site" / "provision_notes.csv", ["id", "notes"], [p for p in provisions if p.get("notes")])
+              [f for f in mapdata.PROVISION_FIELDS if f not in ("act_condition_uk", "act_condition_en", "checked_edition", "notes", "summary_uk", "summary_en")], provisions)
+    write_csv(OUT / "data" / "site" / "provision_texts.csv", ["id", "summary_uk", "summary_en", "notes"], provisions)
     write_csv(OUT / "data" / "site" / "mappings.csv", [f for f in mapdata.MAPPING_FIELDS if f not in texts], mappings)
     write_csv(OUT / "data" / "site" / "mapping_texts.csv", ["provision_id", "framework_id", "control_id", *texts],
               [m for m in mappings if any(m.get(f) for f in texts)])

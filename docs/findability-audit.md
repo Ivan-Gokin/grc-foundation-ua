@@ -2,13 +2,30 @@
 
 Audit of 2026-12-10, branch `feature/findability` (issues #94, #95, #96). It covers what a crawler, an AI agent or a script sees when it makes a plain HTTP request to the site, and what Google needs to index the site and list its data.
 
-**Коротко українською.** Сайт — односторінковий застосунок на JavaScript з хеш-маршрутами, тож без JavaScript ні пошуковик, ні ШІ-агент не бачили нічого, крім заглушки. У цій гілці додано статичні сторінки актів (`laws/`, `en/laws/`) з постійним якорем для кожного положення, `llms.txt`, `sitemap.xml`, `robots.txt`, посилання в `noscript`, Open Graph, канонічні адреси, schema.org (`Dataset` на головній, `Legislation` на сторінках актів) і посилання на стрічки Atom у `<head>`. Індексацію вмикає одне поле `"indexing"` у `ua/data/meta.json` (зараз `noindex`). Що лишилося зробити, зокрема на запуску, — у розділі «Що лишилося».
+**Коротко українською.** Сайт — односторінковий застосунок на JavaScript з хеш-маршрутами, тож без JavaScript ні пошуковик, ні ШІ-агент не бачили нічого, крім заглушки. У цій гілці додано статичні сторінки актів (`laws/`, `en/laws/`) з постійним якорем для кожного положення, `llms.txt`, `sitemap.xml`, `robots.txt`, посилання в `noscript`, Open Graph, канонічні адреси, schema.org (`Dataset` на головній, `Legislation` на сторінках актів) і посилання на стрічки Atom у `<head>`. Індексацію вмикає одне поле `"indexing"` у `ua/data/meta.json` (з 27.12.2026 `index`). Що лишилося зробити, зокрема на запуску, — у розділі «Що лишилося».
+
+## State on 2026-12-27: the site is open
+
+The owner opened the site to search engines on 27 December 2026. It now stands at the root of its host, so `robots.txt` and `llms.txt` are where crawlers look for them. The tables below describe the audit of 10 December; this section wins where they differ.
+
+| Area | Before | Now |
+|---|---|---|
+| Titles and descriptions | The 19 pages of the site shared one title and one description. | Each has its own (`ua/site/pages.json`); the build fails on a missing or repeated title. |
+| Text without JavaScript | "Loading data…" on every page but the act pages. | The start page, the guides and every other page carry their text in the HTML. The script replaces it once the data has loaded. |
+| Guides | Only inside the application. | Pages of their own: `read/<slug>/` and `en/read/<slug>/`, with `TechArticle` markup; an English start page at `en/`. |
+| robots.txt | At a project path, where no crawler looks. | At the host root; allows everyone, AI crawlers too, and names the sitemap and `llms.txt`. |
+| Pages empty without a choice | Indexed like the rest. | `mapping`, `text`, `review`, `inbox` carry `noindex` and are not in the sitemap. |
+| Shared links | No picture. | `og:image` 1200×630, Ukrainian and English. |
+| Page weight (start page, gzipped) | About 1.8 MB. | About 1.1 MB: the long texts of provisions and mappings load only on pages that show them. |
+| First text on a slow phone (1.6 Mbit/s, CPU ×4) | About 12 s. | 1.3 s; the application is ready in about 9 s. |
+
+**For the owner, by hand:** add `https://isms-kreslenyk.github.io/` as a URL-prefix property in Google Search Console and in Bing Webmaster Tools, submit `sitemap.xml` in both, and run the Rich Results Test on the start page and one act page. Recommendations 1, 4 and 5 below are done apart from that; 2, 6 and 7 are open.
 
 ## The indexing switch
 
 `ua/data/meta.json` → `"indexing"`:
 
-| | `noindex` (now, pre-release) | `index` (launch) |
+| | `noindex` | `index` (now, since 2026-12-27) |
 |---|---|---|
 | `<meta name="robots">` on `index.html` and every static page | `noindex, nofollow` | removed |
 | preview banner (`preview` in the published `ua/site/config.js`; static pages) | on | off |

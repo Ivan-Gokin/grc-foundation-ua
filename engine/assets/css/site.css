@@ -143,6 +143,7 @@ p { margin: 0 0 .75em; }
 .site-footer { padding: 24px; color: var(--muted); font-size: var(--fs-sm); margin-top: 48px; }
 .site-footer p { max-width: 80ch; margin: 0; }
 main { display: block; padding: 24px; max-width: 1480px; margin: 0 auto; }
+main[data-ready], main:has(> .loading) { min-height: 100vh; }
 main:focus { outline: none; }
 
 /* ------------------------------------------------------------ buttons and fields */
@@ -1302,6 +1303,7 @@ button.pill { font: inherit; font-size: var(--fs-ui); cursor: pointer; text-alig
 .hf-problem > p { margin: 14px 0 0; font-size: var(--fs-ui); }
 .hf-acts { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .hf-acts li { margin: 0; padding: 7px 10px; background: var(--surface); border: 1px solid var(--rule); font-size: var(--fs-sm); }
+.hf-acts li:empty { display: none; }
 .hf-acts li.d1 { margin-left: 28px; } .hf-acts li.d2 { margin-left: 56px; }
 .hf-acts li.d1::before, .hf-acts li.d2::before { content: "↳ "; color: var(--muted); }
 .hf-acts li.hf-more { background: transparent; border-style: dashed; color: var(--muted); }

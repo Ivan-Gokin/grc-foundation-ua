@@ -41,6 +41,7 @@ SQL: `SELECT p.source_id, p.ref_uk, p.summary_uk, m.framework_id, m.control_id, 
 
 ## Сторінки без JavaScript / Pages without JavaScript
 
+- [Посібники / Guides (uk)]({site}read/), [Guides (en)]({site}en/read/): how to build an ISMS on Ukrainian law, risk assessment, NIST SP 800-53 profiles, reviews, the method. English start page: {site}en/.
 - [Акти / Acts (uk)]({site}laws/), [Acts (en)]({site}en/laws/): every act, with its provisions and their controls, how many of its mappings a person has checked, and its feed of changes.
 - Permanent address of a provision: `{site}laws/<source_id>/#<code>`, where `<code>` is the part of the provision id after the first ":" (e.g. `{site}laws/ua-cmu-1533-2025/#np-15`). English: `{site}en/laws/<source_id>/#<code>`. Retired codes keep an anchor with a pointer ([retired_provisions.csv]({site}data/retired_provisions.csv)).
 - The interactive site ({site}) is a JavaScript application (`{site}sources#act=<source_id>`, `{site}mapping#id=<provision_id>&fw=<framework_id>&c=<control_id>`, `{site}text#id=<source_id>`); fetch the files above instead of rendering it.

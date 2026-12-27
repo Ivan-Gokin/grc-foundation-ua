@@ -1,0 +1,77 @@
+{
+  "_about": "What search engines and AI agents are told about each page of the site (engine/scripts/texts.py): its title and one sentence. «texts»: the guides and articles that also get a page of their own in read/, in this order; a text not named below takes its title and description from its own heading and first paragraph.",
+  "texts": {"guide": ["roles", "compliance", "risk", "grc", "ai", "scenario", "glossary"], "articles": ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"]},
+  "home": {
+    "uk": ["Кресленик СУІБ: вимоги законів України, ISO 27001, NIST CSF", "Дізнайтеся, які закони й нормативні акти з кібербезпеки поширюються на вашу організацію, і заберіть безкоштовну заготовку положення про застосовність за ISO/IEC 27001 чи NIST CSF 2.0."],
+    "en": ["Kreslenyk: Ukrainian cybersecurity law mapped to ISO 27001 and NIST CSF", "See which Ukrainian cybersecurity acts bind your organisation, mapped to ISO/IEC 27001:2022 and NIST CSF 2.0, and take away a free draft Statement of Applicability."]
+  },
+  "craft": {
+    "uk": ["Побудувати СУІБ за вимогами закону: чотири кроки", "Кілька запитань про організацію, і ви бачите свою СУІБ за темами: що робити, у який строк і в якому акті це записано. Результат — в Excel або CISO Assistant. Відповіді не надсилаються."]
+  },
+  "controls": {
+    "uk": ["Заходи ISO 27001, NIST CSF 2.0 і NIST SP 800-53 та акти, які їх вимагають", "Для кожного заходу ISO/IEC 27001:2022, NIST CSF 2.0 чи NIST SP 800-53 видно, які положення законів України, постанов НБУ, КМУ та наказів Держспецзв'язку його вимагають."]
+  },
+  "sources": {
+    "uk": ["Реєстр нормативних актів з кібербезпеки України", "Закони, постанови КМУ і НБУ, накази Держспецзв'язку, НД ТЗІ, а також довідково право ЄС і НАТО: кого стосується кожен акт, чи він чинний і чого вимагає."]
+  },
+  "parameters": {
+    "uk": ["Строки й періодичність за законом: кібербезпека", "За скільки годин повідомити про кіберінцидент, як часто переглядати ризики чи перевіряти резервні копії: строки й мінімуми з нормативних актів, із суперечностями між ними."]
+  },
+  "checklist": {
+    "uk": ["Що має містити план реагування, план кіберзахисту і план безперервності", "Переліки обов'язкового змісту документів з посиланнями на положення актів. Чернетку можна перевірити просто в браузері, вона нікуди не надсилається."]
+  },
+  "risks": {
+    "uk": ["Хто атакує вашу галузь: кіберзагрози для організацій України", "Угруповання та їхні цілі за публічними звітами, і сценарії ризиків із заходами, які переривають атаку."]
+  },
+  "scenarios": {
+    "uk": ["Сценарії кіберризиків з публічних звітів про атаки в Україні", "Готові сценарії для оцінки ризиків: хто атакує, як, на що впливає і які заходи ISO/IEC 27001 це переривають."]
+  },
+  "translations": {
+    "uk": ["Українські переклади NIST CSF 2.0 і NIST SP 800-53: порівняння", "Дві українські редакції стандарту поруч з англійським оригіналом, відмінні слова позначено. Для дослідників і перекладачів."]
+  },
+  "guide": {
+    "uk": ["Посібники з СУІБ, ризиків і GRC", "Ролі й повноваження, оцінка ризиків, GRC-інженерія, робота зі штучним інтелектом і глосарій: що потрібно до і після положення про застосовність."]
+  },
+  "articles": {
+    "uk": ["Статті: політики безпеки, GRC-системи, внутрішній контроль", "Розбір політик інформаційної безпеки відомих компаній, огляд GRC-систем і порівняння систем внутрішнього контролю з оцінюванням кіберризиків."]
+  },
+  "method": {
+    "uk": ["Методика: як акти зіставлено з ISO 27001 і NIST CSF", "Як читати зіставлення, хто їх перевіряв, як оновлюються дані і як узяти їх для аналізу чи імпорту в GRC-системи."],
+    "en": ["Method: how the acts are mapped to ISO 27001 and NIST CSF", "How to read the mappings, who checked them, how the data is updated, and how to use it for analysis or import it into GRC systems."]
+  },
+  "about": {
+    "uk": ["Про проєкт Кресленик і мапа органів кібербезпеки", "Для чого Кресленик, у якому стані дані, хто за що відповідає в національній системі кібербезпеки України і що буде далі."],
+    "en": ["About Kreslenyk and who is who in Ukrainian cybersecurity", "What Kreslenyk is for, the state of its data, which bodies do what in Ukraine's national cybersecurity system, and what comes next."]
+  },
+  "contribute": {
+    "uk": ["Як долучитися: вичитати зіставлення актів", "Рецензія десяти зіставлень займає 15–20 хвилин. Оберіть акт, який знаєте, або надішліть помилку, новий акт чи сценарій атаки."],
+    "en": ["How to help: review the mappings", "Checking ten mappings takes 15 to 20 minutes. Pick an act you know, or send an error, a new act or an attack scenario."]
+  },
+  "roles": {
+    "uk": ["Ролі та повноваження в СУІБ: хто вирішує, виконує й перевіряє", "Кого призначити відповідальним за інформаційну безпеку, які ролі потрібні СУІБ і що про них кажуть акти."],
+    "en": ["ISMS roles and authority: who decides, does and checks", "Whom to make responsible for information security, which roles an ISMS needs and what the acts say about them."]
+  },
+  "compliance": {
+    "uk": ["Від СУІБ до інформаційних систем: заходи NIST SP 800-53", "Положення про застосовність охоплює організацію, а кожна інформаційна система потребує власних заходів із заданими параметрами."],
+    "en": ["From the ISMS to information systems: NIST SP 800-53 controls", "A Statement of Applicability covers the organisation; each information system needs its own controls with set parameters."]
+  },
+  "risk": {
+    "uk": ["Оцінка ризиків інформаційної безпеки: з чого почати", "Як оцінити ризики за ISO/IEC 27001 і Методикою № 402 після того, як вимоги закону вже зібрано."],
+    "en": ["Information security risk assessment: where to start", "How to assess risks under ISO/IEC 27001 and Methodology No. 402 once the requirements of the law are gathered."]
+  },
+  "grc": {
+    "uk": ["GRC-інженерія: як автоматизувати перевірку заходів", "Як перетворити вимоги, заходи й докази на дані та код: безпечні конфігурації, автоматичні перевірки, безперервний моніторинг."],
+    "en": ["GRC engineering: how to automate control checks", "How to turn requirements, controls and evidence into data and code: secure configurations, automatic checks, continuous monitoring."]
+  },
+  "scenario": {
+    "uk": ["Як читати сценарій кіберризику", "З чого складається сценарій ризику в бібліотеці Кресленика і як узяти його для власної оцінки ризиків за ISO/IEC 27001."],
+    "en": ["How to read a cyber risk scenario", "What a risk scenario in Kreslenyk's library consists of and how to use it in your own ISO/IEC 27001 risk assessment."]
+  },
+  "glossary": {
+    "uk": ["Глосарій СУІБ і GRC українською", "Терміни інформаційної безпеки, ризиків і відповідності простими словами: СУІБ, положення про застосовність, захід, ризик, GRC."],
+    "en": ["ISMS and GRC glossary", "Terms of information security, risk and compliance in plain words: ISMS, Statement of Applicability, control, risk, GRC."]
+  },
+  "subscribe": {
+    "uk": ["Стрічки змін у законодавстві з кібербезпеки", "Підпишіться на зміни в актах вашої галузі або в окремому акті через Atom: без пошти й реєстрації."]
+  }
+}
