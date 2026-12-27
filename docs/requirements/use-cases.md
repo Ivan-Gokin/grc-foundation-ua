@@ -13,7 +13,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | [UC-B3](#uc-b3) | Know what to do in a topic | partly | [#163](../../../../issues/163) |
 | [UC-B4](#uc-b4) | Know what to do first | no | [#149](../../../../issues/149) |
 | [UC-B5](#uc-b5) | Write the documents and check a draft | partly |  |
-| [UC-B6](#uc-b6) | Choose risks and link them to measures | yes |  |
+| [UC-B6](#uc-b6) | Choose risks and link them to measures | partly |  |
 | [UC-B7](#uc-b7) | Take the result away | yes |  |
 | [UC-B8](#uc-b8) | Explain a requirement to an auditor | yes |  |
 | [UC-B9](#uc-b9) | Come back to a client's profile | partly | [#163](../../../../issues/163) |
@@ -107,12 +107,13 @@ As a security lead, I want to know what a required document must contain and che
 
 ### UC-B6 Choose risks and link them to measures
 
-Built: yes · agreed 2026-12-22 · checks: by hand
+Built: partly · agreed 2026-12-22 · checks: by hand
 
 As a security lead, I want ready risk scenarios with the measures that interrupt them, so that my choice of controls rests on threats as well as on law.
 
 - [x] Each scenario names the public reports it rests on.
 - [x] A measure that a scenario relies on and the reader has excluded is pointed out.
+- [ ] The scenarios are switched off on the site while they are work in progress.
 
 <a id="uc-b7"></a>
 

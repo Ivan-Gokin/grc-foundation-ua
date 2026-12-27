@@ -59,7 +59,7 @@ import scenarios
 import static_pages
 import updates
 
-from paths import CONTENT, CORPUS, COUNTRY, DATA, ENGINE, MAPPINGS, NAME, ROOT, SITE, fill, rules
+from paths import CONTENT, CORPUS, COUNTRY, DATA, ENGINE, MAPPINGS, NAME, ROOT, SITE, fill, rules, scenarios_on, trim
 OUT = SITE
 # what the site takes as it is; data/ is the country's tables and the engine's catalogues in one folder
 COPY = [(COUNTRY / "site" / "index.html", "index.html"), (COUNTRY / "site" / "404.html", "404.html"), (ENGINE / "assets", "assets"),
@@ -333,6 +333,13 @@ def join_country():
     shutil.rmtree(OUT / "data" / "additions", ignore_errors=True)
     for name in DATA.additions():
         shutil.copyfile(DATA / name, OUT / "data" / name)
+    cfg = OUT / "assets" / "js" / "config.js"
+    c = cfg.read_text(encoding="utf-8")
+    if not re.search(r"\bscenarios:\s*true", c):
+        raise SystemExit("<country>/site/config.js: no scenarios setting to follow the switch in data/meta.json")
+    cfg.write_text(re.sub(r"\bscenarios:\s*true", f"scenarios: {'true' if scenarios_on() else 'false'}", c, count=1), encoding="utf-8")
+    for f in [OUT / "index.html", *(OUT / "content").rglob("*.md"), *(OUT / "assets" / "js" / "i18n").glob("*.js")]:
+        f.write_text(trim(f.read_text(encoding="utf-8")), encoding="utf-8")
     for page in ("index.html", "404.html", "assets/js/config.js"):
         f = OUT / page
         f.write_text(fill(f.read_text(encoding="utf-8")), encoding="utf-8")
@@ -589,20 +596,27 @@ def main():
         raise SystemExit("data/risk-scenarios.yaml has errors, run engine/scripts/validate.py:\n" + "\n".join(sc_err[:20]))
     # publication dates of every update, carried from the live site: the feeds and the «Оновлення» page group by them
     pub = digest.Published(meta["site_url"], warn=lambda m: print("warning:", m), fetch=os.environ.get("GRC_FETCH_PUBLISHED", "1") != "0")
-    sc_files = scenarios.export(OUT, sc, meta["site_url"], pub)
+    # switched off, they are checked and keep their publication dates, and nothing of theirs is published
+    sc_events = scenarios.scenario_events(sc, pub)
+    if scenarios_on():
+        scenarios.export(OUT, sc, meta["site_url"], pub)
+    else:
+        for f in [OUT / "data" / "risk-scenarios.yaml", *(OUT / "content").glob("craft/scenarios.*.md"), *(OUT / "content").glob("craft/landscape.*.md"), *(OUT / "content").glob("guide/scenario.*.md")]:
+            f.unlink(missing_ok=True)
     # the manifest the CISO Assistant sync script reads (engine/scripts/ciso_assistant_sync.py, docs/CISO_ASSISTANT_SYNC.md)
     ca_index = write_ca_index(OUT / "data" / "ciso-assistant")
     sync = (ENGINE / "scripts" / "ciso_assistant_sync.py").read_text(encoding="utf-8")
     (OUT / "data" / "ciso-assistant" / "ciso_assistant_sync.py").write_text(fill(sync), encoding="utf-8")
     # what changed in the register and the mappings: data/updates.json and the laws feeds (git history: fetch-depth 0)
     up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m), pub=pub,
-                                         extra_events=scenarios.scenario_events(sc, pub))
+                                         extra_events=sc_events if scenarios_on() else [])
     up_files.append(pub.save(OUT))
     # one feed per act: new wordings, provisions and mappings added, changed and removed, parameters changed
     act_files, act_entries = act_feeds.export(OUT, meta["site_url"], sources, provisions, frameworks, up_events, pub.today,
                                               warn=lambda m: print("warning:", m))
-    with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
-        z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
+    if scenarios_on():
+        with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
+            z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
     # jurisdiction packs in the exchange format (engine/spec/pack-v0.md), checked to rebuild the working tables exactly
     pk = packs.emit(OUT / "data", OUT / "packs", meta.get("version", ""), meta["site_url"])
     pk_err = packs.check(OUT / "data", OUT / "packs")
@@ -633,7 +647,7 @@ def main():
                          "comment with '):\n" + "\n".join(formulas[:20]))
     n_sums = write_sums(OUT)
     print(f"data/SHA256SUMS: {n_sums} files")
-    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({len(sc_files)} files), {len(up_events)} register updates, {len(act_files)} act feeds ({act_entries} entries)")
+    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios {'published' if scenarios_on() else 'switched off'}, {len(up_events)} register updates, {len(act_files)} act feeds ({act_entries} entries)")
 
 
 if __name__ == "__main__":

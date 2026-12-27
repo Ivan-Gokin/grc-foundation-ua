@@ -1,6 +1,6 @@
 // The one path: who you are, your ISMS by topic, your systems, take it away. This file holds its frame and the first and
 // last steps; the ISMS is in topics.js, the systems in system.js.
-import { D, L, NAV, ORG_FWS, S, app, esc, fmt, focusHeading, go, mdCache, setTitle, store, t } from "./core.js";
+import { D, L, NAV, ORG_FWS, S, SCEN, app, esc, fmt, focusHeading, go, mdCache, setTitle, store, t } from "./core.js";
 import { bindPanel, parentNoteHtml, sectorChips } from "./filters.js";
 import { craftHref, subHref } from "./links.js";
 import { E, MANDATORY, expandedSectors, fwLabel, fwRow, listedActs, presumed, sParam, secLabel, withS } from "./model.js";
@@ -257,7 +257,7 @@ function stepTake(box) {
         ${isms ? "" : line(t("tkIsms"), t("csSkipped"), craftHref("isms"), t("tkIsmsAdd"))}
         ${isms ? line(t("framework"), fwLabel(fwRow(S.fw)), craftHref("isms"), t("tkChange")) : ""}
         ${isms ? line(t("tkControls"), fmt(t("tkPicked"), rows.filter(isPicked).length, rows.length, rows.filter((r) => r.kind === "required").length), craftHref("isms"), t("tkOpen")) : ""}
-        ${isms ? line(t("tkRisks"), risks ? String(SC.reg.ids.length) : t("tkNone"), `risks#step=scenarios&s=${sParam()}`, t(risks ? "tkOpen" : "tpThreatsPick")) : ""}
+        ${isms && SCEN ? line(t("tkRisks"), risks ? String(SC.reg.ids.length) : t("tkNone"), `risks#step=scenarios&s=${sParam()}`, t(risks ? "tkOpen" : "tpThreatsPick")) : ""}
         ${sys ? line(t("tkSystems"), sysText, craftHref("systems"), t("tkOpen")) : ""}</ul></div>
       <div class="craft-card"><h2 class="craft-sub">${esc(t("tkFile"))}</h2><p>${esc(t(!isms ? "tkFileSys" : risks ? "tkFileBoth" : S.fw === "csf-2.0" ? "tkFileCsf" : "tkFileIso"))}${isms && sys ? ` ${esc(t("tkFileSysToo"))}` : ""}</p>
         <p class="tk-buttons"><button type="button" class="btn btn-primary btn-lg" id="soa-xlsx">${esc(t("tkExcel"))}</button>

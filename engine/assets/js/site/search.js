@@ -1,5 +1,5 @@
 // The search field in the header.
-import { D, L, S, esc, fmt, go, t } from "./core.js";
+import { D, L, S, SCEN, esc, fmt, go, t } from "./core.js";
 import { ensureWords } from "./data.js";
 import { controlName, reqStats, shortRef } from "./model.js";
 import { scData } from "./scenarios.js";
@@ -97,7 +97,7 @@ export function bindHeaderSearch() {
       const card = (href, k, d) => `<a class="hs-card" href="${href}"><b>${esc(t(k))}</b><span>${esc(d)}</span></a>`;
       pop.innerHTML = `<p class="hs-head">${esc(t("searchBrowse"))}</p><div class="hs-cards">
             ${card("sources", "navSources", actsMenuLine())}${card("controls", "navControls", t("navControlsD"))}
-            ${card("scenarios", "navScenarios", t("navScenariosD"))}${card("about#about-ncs", "navMap", t("navMapD"))}</div>
+            ${SCEN ? card("scenarios", "navScenarios", t("navScenariosD")) : ""}${card("about#about-ncs", "navMap", t("navMapD"))}</div>
           <p class="hs-head">${esc(t("searchTry"))}</p><p class="hs-try">${t("searchExamples").split("|").map((x) => `<button type="button" class="link-btn" data-try="${esc(x)}">${esc(x)}</button>`).join(" · ")}</p>`;
       pop.querySelectorAll("[data-try]").forEach((b) => b.addEventListener("mousedown", (e) => { e.preventDefault(); q.value = b.dataset.try; draw(); }));
       open(true);

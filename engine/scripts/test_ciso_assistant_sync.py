@@ -119,8 +119,9 @@ def main():
     index = json.loads((site_dir / "data" / "ciso-assistant" / "index.json").read_text(encoding="utf-8"))
     mapping = next(lib for lib in index["libraries"] if lib["kind"] == "mapping")
     act = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib["urn"] in mapping["dependencies"])
-    risk = next(lib for lib in index["libraries"] if lib["kind"] == "risk")
     other = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act)
+    # the risk library; with the risk scenarios switched off (data/meta.json) there is none, and a third act stands in
+    risk = next((lib for lib in index["libraries"] if lib["kind"] == "risk"), None) or next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act and lib is not other)
 
     class Site(SimpleHTTPRequestHandler):
         def __init__(self, *a, **k):

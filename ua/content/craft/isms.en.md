@@ -6,7 +6,7 @@ The lock or the box to the left of a control says whether you apply it:
 
 - **a lock:** required by law (open the row to see which provision asks for it) or by ISO/IEC 27001 clauses 4–10, which every management system needs. It cannot be unticked;
 - **ticked:** recommended, because it comes from a recommended act you accepted in the topic “What you must comply with”. Untick it if it does not fit;
-- **unticked:** nothing asks for it. Tick it if your own risks call for it: controls against [the scenarios you picked](risks#step=scenarios) are marked “risks”.
+- **unticked:** nothing asks for it. Tick it if your own risks call for it{scen}: controls against [the scenarios you picked](risks#step=scenarios) are marked “risks”{/scen}.
 
 What to watch:
 

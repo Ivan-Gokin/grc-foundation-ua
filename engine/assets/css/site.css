@@ -20,11 +20,11 @@
   --teal: #13706a;
   --violet: #4a3c86;
   --grid: rgba(31, 92, 143, 0.11);
-  --frame: #0c0f22;
-  --frame-grid: rgba(150, 165, 225, 0.12);
-  --frame-ink: #e4ecf5;
-  --frame-muted: #a9a4c8;
-  --frame-label: #a79fd8;
+  --frame: #f8fafb;
+  --frame-grid: rgba(31, 92, 143, 0.11);
+  --frame-ink: var(--ink);
+  --frame-muted: #4a5868;
+  --frame-label: #4a3c86;
   --series-blue: #1f5c8f;
   --series-teal: #1e7f75;
   --series-lemon: #d6e04a;
@@ -42,7 +42,7 @@
   --full: var(--ok); --full-tint: var(--ok-tint); --partial: var(--warn); --partial-tint: var(--warn-tint);
   --bad: var(--danger); --bad-tint: var(--danger-tint);
   /* the frame follows the theme: drafting paper here, midnight indigo in the dark theme */
-  --frame-mark: #7cc4f0;
+  --frame-mark: #1f5c8f;
   /* the register chart: done (mapped or processed), with requirements not yet processed, with requirements but no
      text available (a violet hatch over a pale ground, so it reads apart from both the blue and the gray by texture,
      not by hue alone), without requirements in force */
@@ -67,6 +67,7 @@
     --grid: rgba(150, 165, 225, 0.12);
     --ac-done: #4a9ad6; --ac-done-ink: #07111d; --ac-todo: #28568a; --ac-todo-ink: #e4f1fc; --ac-none: #353a5c; --ac-none-ink: #d4d7e6;
     --ac-closed: #141932; --ac-closed-line: #8c7ecf; --ac-closed-ink: #e4ecf5;
+    --frame: #0c0f22; --frame-grid: rgba(150, 165, 225, 0.12); --frame-ink: #e4ecf5; --frame-muted: #a9a4c8; --frame-label: #a79fd8; --frame-mark: #7cc4f0;
     color-scheme: dark;
   }
 }
@@ -80,6 +81,7 @@
   --grid: rgba(150, 165, 225, 0.12);
     --ac-done: #4a9ad6; --ac-done-ink: #07111d; --ac-todo: #28568a; --ac-todo-ink: #e4f1fc; --ac-none: #353a5c; --ac-none-ink: #d4d7e6;
     --ac-closed: #141932; --ac-closed-line: #8c7ecf; --ac-closed-ink: #e4ecf5;
+  --frame: #0c0f22; --frame-grid: rgba(150, 165, 225, 0.12); --frame-ink: #e4ecf5; --frame-muted: #a9a4c8; --frame-label: #a79fd8; --frame-mark: #7cc4f0;
   color-scheme: dark;
 }
 
@@ -681,7 +683,7 @@ a.card:hover { --ne: var(--accent); }
 .key-chain:nth-of-type(2) { border-top-color: var(--series-teal); }
 .key-chain:nth-of-type(3) { border-top-color: var(--series-violet); }
 
-/* home: the top block is a frame, indigo with a lavender grid and four corner marks */
+/* home: the top block is a frame with a grid and four corner marks: drafting paper by day, indigo by night */
 .home-hero {
   position: relative; margin: 24px 0 8px; padding: 56px 56px 48px; color: var(--frame-ink);
   background:
@@ -2106,6 +2108,13 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .home-hero.hf-hero > :not(.hf-art) { grid-column: 1; }
 .hf-art { grid-column: 2; grid-row: 1 / span 6; align-self: center; justify-self: end; width: 100%; max-width: 588px; margin: 0; }
 .hf-art img { display: block; width: 100%; height: auto; }
+/* the picture is drawn for each theme; the hidden one is lazy, so it is not loaded */
+.on-night, :root[data-theme="dark"] .on-day { display: none; }
+:root[data-theme="dark"] .on-night { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .on-day { display: none; }
+  :root:not([data-theme="light"]) .on-night { display: block; }
+}
 .home > .hf-note { max-width: 72ch; margin: 12px 0 28px; font-size: var(--fs-ui); color: var(--muted); }
 @media (max-width: 900px) {
   .home-hero.hf-hero:has(.hf-art) { display: block; }

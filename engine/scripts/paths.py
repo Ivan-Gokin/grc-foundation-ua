@@ -17,6 +17,7 @@ import atexit
 import csv
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -109,3 +110,20 @@ def once(rel):
 
 if __name__ == "__main__":  # for shell scripts: python3 engine/scripts/paths.py -> the country's folder
     print(COUNTRY.name)
+
+
+def scenarios_on():
+    """The switch for the risk scenarios, a part that may be work in progress: "scenarios" in <country>/data/meta.json."""
+    v = json.loads((DATA / "meta.json").read_text(encoding="utf-8")).get("scenarios", "on")
+    if v not in ("on", "off"):
+        raise SystemExit(f'data/meta.json: "scenarios" must be "on" or "off", not {v!r}')
+    return v == "on"
+
+
+def trim(text, on=None):
+    """A text of the site with its marked parts settled: {scen}…{/scen} is for a site with the risk scenarios,
+    {noscen}…{/noscen} for one without. A line that held nothing else goes with its mark."""
+    keep, drop = ("scen", "noscen") if (scenarios_on() if on is None else on) else ("noscen", "scen")
+    text = re.sub(r"(?m)^\{%s\}[^\n]*\{/%s\}\n" % (drop, drop), "", text)
+    text = re.sub(r"\{%s\}.*?\{/%s\}" % (drop, drop), "", text, flags=re.S)
+    return re.sub(r"\{/?%s\}" % keep, "", text)

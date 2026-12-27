@@ -6,12 +6,12 @@
 
 <p class="hf-subline">Наступний крок — автоматизувати перевірку заходів (GRC-інженерія).</p>
 
-<p class="hf-lead">Одна СУІБ для всіх ваших актів, без дублювання вимог. Скажіть, хто ви, перегляньте свою СУІБ за темами — і заберіть Excel: які заходи ISO 27001 чи NIST CSF вам потрібні, в якому пункті акта це записано і від яких атак на вашу галузь вони захищають.</p>
+<p class="hf-lead">Одна СУІБ для всіх ваших актів, без дублювання вимог. Скажіть, хто ви, перегляньте свою СУІБ за темами — і заберіть Excel: які заходи ISO 27001 чи NIST CSF вам потрібні{scen},{/scen}{noscen} і{/noscen} в якому пункті акта це записано{scen} і від яких атак на вашу галузь вони захищають{/scen}.</p>
 
 <p class="home-cta"><a class="btn btn-primary btn-lg" href="craft#step=who">Почати</a><a class="btn btn-lg" href="craft#step=isms&s=banks,personal-data">Приклад для банку</a></p>
-<p class="home-alt">Потрібні лише сценарії ризиків? <a href="risks#step=landscape">Хто атакує вашу галузь →</a></p>
+{scen}<p class="home-alt">Потрібні лише сценарії ризиків? <a href="risks#step=landscape">Хто атакує вашу галузь →</a></p>{/scen}
 
-<figure class="hf-art"><picture><source media="(max-width: 600px)" srcset="assets/img/hero.uk.small.svg" width="360" height="424"><img src="assets/img/hero.uk.svg" alt="Вимоги різних актів потрапляють у м'ясорубку, з неї виходить один перелік: СУІБ із 16 тем" width="588" height="484"></picture></figure>
+<figure class="hf-art"><picture class="on-day"><source media="(max-width: 600px)" srcset="assets/img/hero.uk.small.day.svg" width="360" height="424"><img loading="lazy" src="assets/img/hero.uk.day.svg" alt="Вимоги різних актів потрапляють у м'ясорубку, з неї виходить один перелік: СУІБ із 16 тем" width="588" height="484"></picture><picture class="on-night"><source media="(max-width: 600px)" srcset="assets/img/hero.uk.small.night.svg" width="360" height="424"><img loading="lazy" src="assets/img/hero.uk.night.svg" alt="Вимоги різних актів потрапляють у м'ясорубку, з неї виходить один перелік: СУІБ із 16 тем" width="588" height="484"></picture></figure>
 
 </section>
 
@@ -19,16 +19,16 @@
 
 <ol class="hf-how hf-how-4" aria-label="Чотири кроки">
 <li><a href="craft#step=who"><span class="hf-how-n">1</span><b>Хто ви</b><span>Кілька запитань: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру.</span></a></li>
-<li><a href="craft#step=isms"><span class="hf-how-n">2</span><b>Ваша СУІБ</b><span>Шістнадцять тем, від керівництва до резервних копій: що робити, у який строк, що з цього обов'язкове і хто атакує вашу галузь.</span></a></li>
+<li><a href="craft#step=isms"><span class="hf-how-n">2</span><b>Ваша СУІБ</b><span>Шістнадцять тем, від керівництва до резервних копій: що робити, у який строк{scen}, що з цього обов'язкове і хто атакує вашу галузь{/scen}{noscen} і що з цього обов'язкове{/noscen}.</span></a></li>
 <li><a href="craft#step=systems&isms=0"><span class="hf-how-n">3</span><b>Ваші системи</b><span>NIST SP 800-53 для систем з державною, службовою чи натовською інформацією. Можна почати одразу звідси, без СУІБ.</span></a></li>
-<li><a href="craft#step=take"><span class="hf-how-n">4</span><b>Забрати результат</b><span>Положення про застосовність в Excel або CISO Assistant: заходи, пункти актів, з яких вони випливають, і сценарії, від яких вони захищають.</span></a></li>
+<li><a href="craft#step=take"><span class="hf-how-n">4</span><b>Забрати результат</b><span>Положення про застосовність в Excel або CISO Assistant: заходи{scen}, пункти актів, з яких вони випливають, і сценарії, від яких вони захищають{/scen}{noscen} і пункти актів, з яких вони випливають{/noscen}.</span></a></li>
 </ol>
 
 
 <div class="hf-pair">
 <section class="hf-card hf-problem" aria-labelledby="hf-problem-t">
 <h2 class="hf-kicker" id="hf-problem-t">Проблема</h2>
-<p><b>Сотні актів</b> посилаються один на одного й змінюються. Пропущена вимога — зауваження аудитора, зайва — витрачені гроші. А від яких атак захищатися насамперед, акти не кажуть.</p>
+<p><b>Сотні актів</b> посилаються один на одного й змінюються. Пропущена вимога — зауваження аудитора, зайва — витрачені гроші.{scen} А від яких атак захищатися насамперед, акти не кажуть.{/scen}</p>
 <ol class="hf-acts">
 <li>Закон № 2163-VIII про кібербезпеку</li>
 <li class="d1">Постанова КМУ № 518: вимоги до кіберзахисту критичної інфраструктури</li>
@@ -44,7 +44,7 @@
 <dl class="hf-row">
 <dt>Підстава</dt><dd><a href="sources#act=ua-nbu-95-2017">Постанова НБУ № 95</a>, п. 70, 72–74 розділу IV</dd>
 <dt>Вимога акта</dt><dd>працівник без прав адміністратора не встановлює ПЗ сам; лише офіційні версії з підтримкою виробника</dd>
-<dt>Від яких атак</dt><dd><a href="scenarios#id=S7">S7</a>: шкідливе ПЗ, встановлене як «засіб захисту» з листа від імені органу кібербезпеки</dd>
+{scen}<dt>Від яких атак</dt><dd><a href="scenarios#id=S7">S7</a>: шкідливе ПЗ, встановлене як «засіб захисту» з листа від імені органу кібербезпеки</dd>{/scen}
 <dt>Куди внести</dt><dd><a href="https://www.cisecurity.org/wp-content/uploads/2020/06/Configuration-Management-Policy.docx" target="_blank" rel="noopener">Політика управління конфігураціями</a> (шаблон CIS)</dd>
 </dl>
 </section>
@@ -60,7 +60,7 @@
 <div class="hf-lim hf-lim-ai"><h3>Ще не вичитано людиною</h3><p>Зіставлення підготував ШІ. Для старту якості досить, але те, на що спираєтеся перед аудитором, звірте з актом. А звіривши, <a href="review#step=pick">поділіться результатом</a>: одній людині вичитати все не під силу.</p></div>
 <div class="hf-lim"><h3>Не юридична консультація</h3><p>Кресленик підказує, де записано вимоги. Рішення — ваше.</p></div>
 <div class="hf-lim"><h3>Лише публічно доступні вимоги</h3><p>У проєкт потрапляють тільки вимоги з відкритих актів.</p></div>
-<div class="hf-lim"><h3>Сценаріїв поки небагато</h3><p>Лише з публічних звітів про атаки в Україні. Це відправна точка для оцінки ризиків, а не сама оцінка.</p></div>
+{scen}<div class="hf-lim"><h3>Сценаріїв поки небагато</h3><p>Лише з публічних звітів про атаки в Україні. Це відправна точка для оцінки ризиків, а не сама оцінка.</p></div>{/scen}
 </div>
 
 </section>

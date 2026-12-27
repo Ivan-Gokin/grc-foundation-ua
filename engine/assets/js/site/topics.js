@@ -2,7 +2,7 @@
 // controls with a lock on what is mandatory, and the sources folded at the end. Every control has one topic
 // (control_topics.csv); a requirement no control covers stands in the first topic about obligations.
 import { drawApplicable } from "./chains.js";
-import { D, ICON_LOCK, L, ORG_FWS, S, esc, fmt, t, uniq } from "./core.js";
+import { D, ICON_LOCK, L, ORG_FWS, S, SCEN, esc, fmt, t, uniq } from "./core.js";
 import { driversBody, gapRows, gapsHtml } from "./controls.js";
 import { ensureTexts } from "./data.js";
 import { actHref, craftHref, mappingHref } from "./links.js";
@@ -55,7 +55,7 @@ export function drawTopics(box) {
   const inFilter = (r) => { const f = CR.soaFilter; return f === "all" || (f === "off" ? !isPicked(r) : f === "risks" ? risks.has(r.c.id) : r.kind === f); };
   const values = topicValues();
   const topics = D.topics.map((x) => ({ x, rows: rows.filter((r) => topicOf(S.fw, r.c.id) === x.id) })).filter((o) => o.rows.length);
-  const extra = { [TOPIC_ACTS]: (o) => actsHtml(gaps, fw), [TOPIC_RISK]: () => threatsHtml() };
+  const extra = { [TOPIC_ACTS]: (o) => actsHtml(gaps, fw), [TOPIC_RISK]: () => (SCEN ? threatsHtml() : "") };
   const sum = (o) => {
     const law = o.rows.filter((r) => r.kind === "required").length, std = o.rows.filter((r) => r.kind === "standard").length;
     return `${law ? `<span class="tp-must">${ICON_LOCK} ${esc(fmt(t("tpMust"), law))}</span>` : std ? `<span class="tp-std">${esc(fmt(t("tpStd"), std))}</span>` : ""}

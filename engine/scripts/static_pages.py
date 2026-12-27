@@ -36,7 +36,7 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-from paths import CORPUS, COUNTRY, DATA, ENGINE, NAME, REPO_URL, SITE, fill, rules
+from paths import CORPUS, COUNTRY, DATA, ENGINE, NAME, REPO_URL, SITE, fill, rules, scenarios_on, trim
 OUT = SITE
 import csp  # noqa: E402
 import review_priority  # noqa: E402
@@ -619,7 +619,7 @@ def llms_txt(cx):
            "Дані ще перевіряються; сайт закрито від пошукових систем.\n")
     values = {"site": s, "pre": pre, "version": cx.meta.get("version", ""), "date": cx.meta.get("date", ""), "sources": len(cx.sources),
               "acts": sum(1 for sid in cx.provs), "provisions": cx.n_prov, "mappings": cx.n_map, "ai": cx.n_ai}
-    text = fill((COUNTRY / "site" / "llms.txt").read_text(encoding="utf-8"))
+    text = trim(fill((COUNTRY / "site" / "llms.txt").read_text(encoding="utf-8")))
     return re.sub(r"\{(" + "|".join(values) + r")\}", lambda m: str(values[m.group(1)]), text)
 
 
@@ -649,7 +649,7 @@ def views():
 
 
 # pages that show nothing without what stands after «#», and the page of the home address: not in the sitemap
-NOT_LISTED = {"home", "mapping", "text", "review", "inbox"}
+NOT_LISTED = {"home", "mapping", "text", "review", "inbox"} | (set() if scenarios_on() else set(texts.SCENARIO_VIEWS))  # an old address of a part switched off still opens the site
 
 
 def apply_switch(cx):

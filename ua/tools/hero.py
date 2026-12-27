@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """The picture on the start page: what the acts ask for goes through a mincer and comes out as one list, the ISMS.
 
-Flat and schematic, in the project's own colours, for the dark frame of the start page (the same in both themes). The
+Flat and schematic, in the project's own colours, once for the day theme and once for the night one. The
 requirements are real ones, shortened from ua/mappings; the list is the topics of engine/catalogs/topics.csv. The letters
 are outlines, because a picture cannot load the site's fonts.
 
-Usage:  python3 ua/tools/hero.py        writes ua/site/img/hero.{uk,en}.svg and hero.{uk,en}.small.svg (for a phone)
+Usage:  python3 ua/tools/hero.py        writes ua/site/img/hero.{uk,en}[.small].{day,night}.svg (small: for a phone)
 Run it by hand after a topic is renamed. Needs fonttools and brotli.
 """
 import csv
@@ -20,9 +20,13 @@ from fontTools.varLib import instancer
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine" / "scripts"))
 from paths import COUNTRY, ENGINE  # noqa: E402
 
-INK, MUTED, ACCENT, TILE, SURFACE, LINE = "#e4ecf5", "#a9a4c8", "#7cc4f0", "#1f2549", "#141932", "#59609a"
-DEEP, LABEL, LEMON = "#0c0f22", "#a79fd8", "#d6e04a"
-SERIES = ["#4a9ad6", "#3fb5a6", "#d6e04a", "#8c7ecf"]
+# colours by theme, from the tokens of engine/assets/css/site.css; TICK is the check mark on each colour of the series
+THEMES = {
+    "night": dict(INK="#e4ecf5", MUTED="#a9a4c8", ACCENT="#7cc4f0", TILE="#1f2549", SURFACE="#141932", LINE="#59609a", DEEP="#0c0f22", LABEL="#a79fd8",
+                  LEMON="#d6e04a", PLATE="#0c0f22", SERIES=["#4a9ad6", "#3fb5a6", "#d6e04a", "#8c7ecf"], TICK=["#0c0f22"] * 4),
+    "day": dict(INK="#121c2b", MUTED="#4a5868", ACCENT="#1f5c8f", TILE="#ffffff", SURFACE="#ffffff", LINE="#8fa3b8", DEEP="#121c2b", LABEL="#4a3c86",
+                LEMON="#d6e04a", PLATE="#dde8f2", SERIES=["#1f5c8f", "#1e7f75", "#aab41c", "#6a5bb0"], TICK=["#ffffff", "#ffffff", "#121c2b", "#ffffff"]),
+}
 SLIPS = {  # the act and the place in it, what it asks for
     "uk": [("GDPR, ст. 33", "повідомити за 72 години"), ("Закон 80/94, ст. 8", "резервні копії"), ("НБУ 64, п. 290-6", "оцінка ризику щороку"),
            ("КМУ 518, п. 9", "регулярне навчання"), ("Наказ 75, PR.DS-11", "тестувати резервні копії"), ("GDPR, ст. 32", "шифрування"),
@@ -68,7 +72,8 @@ class Face:
         return "".join(f'<path id="{i}" d="{d}"/>' for i, d in self.used.values())
 
 
-def draw(lang, small):
+def draw(lang, small, theme):
+    globals().update(THEMES[theme])
     sans, bold = Face("ibm-plex-sans*500*", "a"), Face("ibm-plex-sans*600*", "b")
     display = Face("tektur*standard*", "t", 600)
     topics = [t[f"name_{lang}"] for t in sorted(csv.DictReader(open(ENGINE / "catalogs" / "topics.csv", encoding="utf-8")), key=lambda t: int(t["sort"]))]
@@ -112,7 +117,7 @@ def draw(lang, small):
     # ring and plate
     px = ox + 208 * k
     out += f'<path d="M{X(166)} {Y(-60)}H{X(198)}V{Y(60)}H{X(166)}Z" fill="{LEMON}"/>' + "".join(f'<path d="M{X(166)} {Y(v)}H{X(198)}" stroke="{DEEP}" stroke-width="1.2" opacity=".5"/>' for v in range(-45, 46, 15))
-    out += f'<path d="M{X(198)} {Y(-52)}H{X(208)}V{Y(52)}H{X(198)}Z" fill="{DEEP}" stroke="{ACCENT}" stroke-width="2"/>'
+    out += f'<path d="M{X(198)} {Y(-52)}H{X(208)}V{Y(52)}H{X(198)}Z" fill="{PLATE}" stroke="{ACCENT}" stroke-width="2"/>'
     # one strand for each topic, laid like wires on a drawing: straight runs and cut corners, no two crossing
     n, mid = len(rows), (oy)
     step = 88 * k / (n - 1)
@@ -137,16 +142,17 @@ def draw(lang, small):
         if small and i == n - 1:
             marks += f'<g fill="{MUTED}">{sans.text(more.format(len(topics) - len(shown)), lx + 32, y + 4, size)}</g>'
             continue
-        color, dark = SERIES[i % 4], DEEP
+        color, dark = SERIES[i % 4], TICK[i % 4]
         marks += f'<path d="M{lx + 9} {n1(y - 7)}h14v14h-14Z" fill="{color}"/><path d="M{lx + 12.4} {n1(y)}l2.9 3 4.8-6" stroke="{dark}" stroke-width="2" fill="none"/><g fill="{INK}">{bold.text(shown[i], lx + 32, y + 4.2, size)}</g>'
     cut = out.index(f'<path d="M{n1(px)} {n1(ys[0])}H')  # the sheet lies under the ends of the strands
     out = out[:cut] + sheet + out[cut:] + marks
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><defs>{sans.defs()}{bold.defs()}{display.defs()}</defs>{out}</svg>\n'
-    (COUNTRY / "site" / "img" / f"hero.{lang}{'.small' if small else ''}.svg").write_text(svg, encoding="utf-8")
+    (COUNTRY / "site" / "img" / f"hero.{lang}{'.small' if small else ''}.{theme}.svg").write_text(svg, encoding="utf-8")
     return len(svg), max(bold.width(t, size) for t in shown) + 32 - lw, lh + ly - h
 
 
 if __name__ == "__main__":
     for lang in ("uk", "en"):
         for small in (False, True):
-            print(lang, "small" if small else "large", *draw(lang, small))
+            for theme in THEMES:
+                print(lang, "small" if small else "large", theme, *draw(lang, small, theme))
