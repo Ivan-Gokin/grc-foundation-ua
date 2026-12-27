@@ -998,6 +998,10 @@ a.card:hover { --ne: var(--accent); }
 .sys-list li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 2px 12px; padding: 8px 12px; border-top: 1px solid var(--rule); margin: 0; }
 .sys-list li:first-child { border-top: 0; }
 .sys-list .ctl-id { color: var(--accent); }
+.sys-val { grid-column: 2; font-size: var(--fs-sm); white-space: pre-line; }
+.sys-tags:empty { display: none; }
+.sys-pick { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 12px; }
+.sys-pick select { flex: 1 1 20rem; min-width: 0; max-width: 100%; }
 .sys-tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; }
 
 /* ============================================================ craft your baseline: a step rail, the guidance, then the answer */
@@ -1095,7 +1099,6 @@ a.card:hover { --ne: var(--accent); }
 .soa-std { font-style: italic; }
 .soa-off .ctl-name, .soa-off .ctl-id { color: var(--muted); font-weight: 400; }
 .soa-bulk { margin-left: auto; display: flex; gap: 14px; }
-.craft-sys .ctl-tools, #craft-sys .ctl-tools { margin-top: 8px; }
 /* two levels, each with its own colour: the organisation (accent) and the information systems (teal) */
 .level-org { --lv: var(--accent); }
 .level-tag { display: block; font: 600 var(--fs-xs) var(--display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .14em; color: var(--lv); }
@@ -1103,8 +1106,6 @@ a.card:hover { --ne: var(--accent); }
 .level-count { display: inline-block; margin-top: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--lv); }
 .level-title { margin: 0 0 14px; padding-left: 12px; border-left: 4px solid var(--lv); }
 .level-pane { border-top-color: var(--lv); }
-.sys-list li.sys-family { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; background: var(--surface-2); font: 500 var(--fs-sm) var(--display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .1em; }
-.sys-list li.sys-family .ctl-id { color: var(--teal); }
 .craft .gaps { margin-top: 14px; }
 @media (max-width: 900px) {
   .craft-note { margin-top: 8px; padding-top: 8px; }
@@ -1744,11 +1745,12 @@ b, strong { font-weight: 600; }
 .cs-of { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
 @media (min-width: 901px) { .cs-name { display: none; } }
 .cs-head .craft-reset { margin-left: auto; font-size: var(--fs-sm); padding: 4px 0; }
-.cs-bar { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cs-bar { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .cs-bar a { display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: var(--muted); font-size: var(--fs-sm); padding-bottom: 4px; }
 .cs-seg { height: 5px; background: var(--rule); }
 .cs-bar li.done .cs-seg, .cs-bar li.on .cs-seg { background: var(--accent); }
 .cs-bar li.on a { color: var(--ink); font-weight: 600; }
+.cs-mark { font-weight: 400; color: var(--muted); font-style: italic; }
 .cs-bar a:hover { color: var(--accent); }
 .cs-bar a:hover .cs-seg { background: var(--accent-strong, var(--accent)); }
 .cs-n { font-family: var(--display); font-stretch: 85%; font-weight: 600; margin-right: 2px; }
@@ -1885,12 +1887,13 @@ b, strong { font-weight: 600; }
 /* the header's way into the wizard («Почати», or «Продовжити · 2/4» once there is a profile) is its call to action (.nav-cta) */
 
 /* home: the four steps under the first screen */
-.hf-how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hf-how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .hf-how a { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
 .hf-how a:hover { border-color: var(--accent); }
 .hf-how .hf-how-n { font: 600 var(--fs-h3) var(--display); font-stretch: 85%; color: var(--accent); }
 .hf-how b { font-weight: 600; }
 .hf-how span:last-child { font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 1000px) { .hf-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .hf-how { grid-template-columns: minmax(0, 1fr); } }
 .badge-eu-direct { background: var(--accent-tint); }
 .badge-ua-approx { background: transparent; border: 1px dashed var(--border, currentColor); }
@@ -2131,7 +2134,6 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .topic-body > .craft-sub { margin: 20px 0 8px; }
 .topic-body > .craft-sub:first-child { margin-top: 0; }
 .topic-body > .soa-list { border-top: 1px solid var(--rule); }
-.topic-sys > summary { box-shadow: inset 4px 0 0 var(--teal); }
 /* a value set by law: what it is about, then each number with its act */
 .tp-values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 24px; }
 .tp-values li { padding: 8px 0; border-top: 1px solid var(--rule); margin: 0; }

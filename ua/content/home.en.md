@@ -17,10 +17,11 @@
 
 <p class="hf-note">It takes about a minute. Your answers are not sent anywhere.</p>
 
-<ol class="hf-how hf-how-3" aria-label="Three steps">
+<ol class="hf-how hf-how-4" aria-label="Four steps">
 <li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Who you are</b><span>A few questions: what you do, what information you process, whether you run critical infrastructure.</span></a></li>
 <li><a href="#/craft?step=isms"><span class="hf-how-n">2</span><b>Your ISMS</b><span>Sixteen topics, from leadership to backups: what to do, by when, which of it is mandatory, and who attacks your sector.</span></a></li>
-<li><a href="#/craft?step=take"><span class="hf-how-n">3</span><b>Take it away</b><span>A Statement of Applicability in Excel or CISO Assistant: the controls, the provisions of the acts they come from, and the scenarios they protect against.</span></a></li>
+<li><a href="#/craft?step=systems&isms=0"><span class="hf-how-n">3</span><b>Your systems</b><span>NIST SP 800-53 for systems with state, official-use or NATO information. You can start here, without the ISMS.</span></a></li>
+<li><a href="#/craft?step=take"><span class="hf-how-n">4</span><b>Take it away</b><span>A Statement of Applicability in Excel or CISO Assistant: the controls, the provisions of the acts they come from, and the scenarios they protect against.</span></a></li>
 </ol>
 
 

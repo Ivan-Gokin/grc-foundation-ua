@@ -3,23 +3,29 @@ import { fwPicker } from "./controls.js";
 import { D, L, S, SYSTEM_FW, app, esc, fmt, t, uniq } from "./core.js";
 import { downloadCsv } from "./files.js";
 import { bindPanel, sectorChips, toggle, workspace } from "./filters.js";
+import { craftHref } from "./links.js";
 import {
-  MANDATORY, controlName, decisionText, driversFor, expandedSectors, idsOf, listedActs, profilesOf, shortRef,
-  sourceRef, withS,
+  MANDATORY, controlName, decisionText, driversFor, expandedSectors, idsOf, listedActs, profilesOf, sParam,
+  shortRef, sourceRef, withS,
 } from "./model.js";
-import { CR } from "./profile.js";
+import { CR, markDirty } from "./profile.js";
 import { render } from "./render.js";
 import { writeHash } from "./route.js";
-import { SYS_STATE } from "./soa.js";
+import { SYS_STATE, systemsRule, withSystems } from "./soa.js";
 import { bindSearch, kpi, kpiAi, kpiUpdated, searchField } from "./ui.js";
 
-// ------------------------------------------------------------------ the NIST SP 800-53 target profile (craft step 6)
-// The baseline profile that the kind of information in the answers points to
+// ------------------------------------------------------------------ step 3: the reader's information systems
+// The security profile: the one picked by hand, else the one the answers point to
+const baseList = () => profilesOf("baseline");
 export function guessBaseline() {
-  if (CR.sysGuessed) return;
-  CR.sysGuessed = true;
-  const hit = D.country.system_baselines.first.find(([id]) => S.sectors.includes(id));
-  if (hit) S.baseline = hit[1];
+  const hit = systemsRule();
+  const id = CR.baseline || (hit ? hit[1] : "none");
+  return baseList().some((p) => p.id === id) ? id : "none";
+}
+// The profile and its controls, whatever is typed in the search field
+export function systemProfile(q = "") {
+  S.baseline = guessBaseline();
+  return { base: baseList().find((p) => p.id === S.baseline) || null, rows: withS({ ...SYS_STATE, q }, () => systemRows(true)) };
 }
 // The 20 control families of NIST SP 800-53 Rev. 5: headings in the list, so the reader can find their way
 const FAMILIES_53 = {
@@ -42,40 +48,68 @@ export function sysBaseText(prof) {
   return fmt(t(binds ? "sysBaseScope" : "sysBaseNotBinding"), L(prof, "applies"), shortRef(D.sourceById[prof.source_id]))
     + (decs.length ? " " + fmt(t("sysBaseDecs"), decs.join(", ")) : "");
 }
-// an act on the craft system level: a recommended one is there only because the reader accepted it at step 5
+// an act on the craft system level: a recommended one is there only because the reader accepted it in the ISMS step
 export const sysActRef = (id) => sourceRef(D.sourceById[id]) + (D.sourceById[id].binding !== "mandatory" ? ` (${t("xActAccepted")})` : "");
-// NIST SP 800-53 controls for the reader's systems, with where each one comes from
-export function drawSideSystem(body) {
-  guessBaseline();
-  const bases = profilesOf("baseline");
-  if (!bases.some((p) => p.id === S.baseline)) S.baseline = "none";
-  const s = encodeURIComponent(S.sectors.join(",")).replace(/%2C/g, ",");
-  body.innerHTML = `<div class="ctl-tools">
-        <label class="ctl-fw"><span class="sr-only">${esc(t("sysBaseline"))}</span><select id="base-select">
-          <option value="none"${S.baseline === "none" ? " selected" : ""}>${esc(t("sysBaseline"))}: ${esc(t("sysNone0"))}</option>
-          ${bases.map((p) => `<option value="${esc(p.id)}"${S.baseline === p.id ? " selected" : ""}>${esc(L(p, "label"))}</option>`).join("")}</select></label>
-        ${searchField()}</div>
-      <div id="sys-list"></div>
-      <p class="aa-links"><a href="#/controls?fw=${SYSTEM_FW}&b=${esc(S.baseline)}&s=${s}" id="sys-full">${esc(t("sideFull"))}</a></p>`;
-  const list = body.querySelector("#sys-list");
+const OPEN_FAM = new Set(); // families the reader opened, kept while the page is used
+const family = (id) => (FAMILIES_53[id] || [])[S.lang === "uk" ? 1 : 0] || id;
+// One control: its name, the values the profile sets, and what else asks for it
+function sysRow(c) {
+  const tag = (label) => `<span class="badge">${esc(label)}</span>`;
+  const val = c._base && c[`${S.baseline}_params_uk`];
+  return `<li><span class="ctl-id">${esc(c.id)}</span><span class="sys-name">${esc(S.lang === "uk" && c.name_uk_machine ? c.name_uk_machine : c.name_en)}</span>
+      ${val ? `<span class="sys-val"><b>${esc(t("sysColParams"))}:</b> <span lang="uk">${esc(val)}</span></span>` : ""}
+      <span class="sys-tags">${c._plan.length ? tag(t("sysColPlan")) : ""}${c._law.length ? (c._acts.length ? `<details class="sys-acts"><summary>${esc(t("sys53Acts"))}: ${c._acts.length}</summary>${esc(c._acts.map(sysActRef).join(" · "))}</details>` : tag(t("sysColLaw"))) : ""}${c._ai ? ` <span class="badge rv-ai_draft">${esc(t("aiDraft"))}</span>` : ""}</span></li>`;
+}
+// The step: the security profile on top, then the control families as folds: what the profile requires first, the
+// candidates that other acts bring behind one more fold
+export function drawSystems(box) {
+  const acts = withS(MANDATORY, () => listedActs("core")).length;
+  const who = S.sectors.filter((id) => D.sectorById[id]).map((id) => L(D.sectorById[id], "label")).join(" · ");
+  const top = `<p>${esc(t("profileIs"))}: <b>${esc(who)}</b>. <a href="${craftHref("who")}">${esc(t("tkChange"))}</a></p>
+      ${CR.noIsms ? `<p class="craft-notice" id="sys-skipped">${esc(fmt(t("sysSkipped"), acts))} <a href="${craftHref("isms")}">${esc(t("craftToIsms"))}</a></p>` : ""}`;
+  const bar = (text) => `<div class="soa-bar" role="region" aria-label="${esc(t("ps_take"))}"><span class="soa-bar-count" id="sys-count">${esc(text)}</span>
+      <a class="btn btn-primary" id="to-take" href="${craftHref("take")}">${esc(t("tpToTake"))}</a></div>`;
+  if (!withSystems()) {
+    box.innerHTML = `<div class="craft-card">${top}<p>${esc(t("sysNotAsked"))}</p>
+        <p class="tk-buttons"><a class="btn btn-primary" id="to-take" href="${craftHref("take")}">${esc(t("tpToTake"))}</a>
+          <button type="button" class="btn" id="sys-anyway">${esc(t("sysAnyway"))}</button></p></div>`;
+    box.querySelector("#sys-anyway").onclick = () => { CR.sysOwn = true; markDirty(); render(); };
+    return;
+  }
+  const all = systemProfile(), n = all.rows.filter((c) => c._base).length;
+  box.innerHTML = `<div class="craft-card">${top}
+        <label class="sys-pick"><b>${esc(t("sysBaseline"))}</b><select id="base-select">
+          <option value="none"${all.base ? "" : " selected"}>${esc(t("sysNone0"))}</option>
+          ${baseList().map((p) => `<option value="${esc(p.id)}"${S.baseline === p.id ? " selected" : ""}>${esc(L(p, "label"))}</option>`).join("")}</select></label>
+        <p class="hint">${esc(all.base ? sysBaseText(all.base) : t("sysPickOne"))}</p></div>
+      <p class="ctl-summary" id="sys-sum">${esc(fmt(t(all.base ? "sysStepSum" : "sysStepSumNone"), n, all.rows.length - n))}</p>
+      <div class="ctl-tools">${searchField()}</div>
+      <div class="topics" id="sys-list"></div>
+      ${all.rows.some((c) => c._acts.length) ? `<p class="hint">${esc(t("sysActsOrgNote"))}</p>` : ""}
+      <p class="hint">${esc(t("sysPreview"))} ${S.lang === "uk" ? esc(t("sysMachine")) : ""}</p>
+      <p class="aa-links"><a href="#/controls?fw=${SYSTEM_FW}&b=${esc(S.baseline)}&s=${sParam()}" id="sys-full">${esc(t("sideFull"))}</a></p>
+      ${bar(fmt(t("sysBar"), n, all.rows.length - n))}`;
+  const list = box.querySelector("#sys-list");
   const draw = () => {
-    const rows = withS(SYS_STATE, () => systemRows(true));
-    const n = (f) => rows.filter(f).length;
-    const tag = (label) => `<span class="badge">${esc(label)}</span>`;
-    const prof = bases.find((p) => p.id === S.baseline);
-    list.innerHTML = `<p class="ctl-summary">${esc(fmt(t("toolSysSum"), rows.length))}. ${esc(fmt(t("kpiSysSub"), n((c) => c._base || c._sector), n((c) => c._plan.length), n((c) => c._law.length)))}</p>
-        ${prof ? `<p class="hint">${esc(sysBaseText(prof))}</p>` : ""}
-        ${rows.some((c) => c._acts.length) ? `<p class="hint">${esc(t("sysActsOrgNote"))}</p>` : ""}
-        <ul class="sys-list">${rows.map((c, i) => `${i === 0 || rows[i - 1].family !== c.family ? `<li class="sys-family"><span class="ctl-id">${esc(c.family)}</span><span>${esc((FAMILIES_53[c.family] || [])[S.lang === "uk" ? 1 : 0] || "")}</span></li>` : ""}<li><span class="ctl-id">${esc(c.id)}</span>
-          <span class="sys-name">${esc(S.lang === "uk" && c.name_uk_machine ? c.name_uk_machine : c.name_en)}</span>
-          <span class="sys-tags">${c._base || c._sector ? tag(t("sysColBaseline")) : ""}${c._plan.length ? tag(t("sysColPlan")) : ""}${c._law.length ? (c._acts.length ? `<details class="sys-acts"><summary>${esc(t("sys53Acts"))}: ${c._acts.length}</summary>${esc(c._acts.map(sysActRef).join(" · "))}</details>` : tag(t("sysColLaw"))) : ""}${c._ai ? ` <span class="badge rv-ai_draft">${esc(t("aiDraft"))}</span>` : ""}</span></li>`).join("")}</ul>`;
+    const { rows, base } = systemProfile(S.q), found = !!S.q.trim();
+    list.innerHTML = Object.keys(FAMILIES_53).map((id) => {
+      const own = rows.filter((c) => c.family === id), must = own.filter((c) => c._base), more = own.filter((c) => !c._base);
+      if (!own.length) return "";
+      const ul = (xs) => (xs.length ? `<ul class="sys-list">${xs.map(sysRow).join("")}</ul>` : "");
+      return `<details class="topic" data-family="${id}"${found || OPEN_FAM.has(id) ? " open" : ""}><summary><h2 class="topic-name">${esc(family(id))}</h2><span class="topic-do ctl-id">${id}</span>
+          <span class="topic-sum">${base ? `<span class="${must.length ? "tp-must" : "muted"}">${esc(fmt(t("sysInProfile"), must.length))}</span>` : ""}<span class="muted">${esc(fmt(t("sysExtra"), more.length))}</span></span></summary>
+        <div class="topic-body">${ul(must)}${more.length ? (must.length && !found ? `<details class="tp-src"><summary>${esc(fmt(t("sysMore"), more.length))}</summary>${ul(more)}</details>` : `<p class="hint">${esc(fmt(t("sysMore"), more.length))}</p>${ul(more)}`) : ""}</div></details>`;
+    }).join("") || `<p class="empty">${esc(t("sysNone"))}</p>`;
   };
-  body.querySelector("#base-select").addEventListener("change", (e) => {
-    S.baseline = e.target.value;
-    body.querySelector("#sys-full").href = `#/controls?fw=${SYSTEM_FW}&b=${encodeURIComponent(S.baseline)}&s=${s}`;
-    draw();
+  list.addEventListener("toggle", (e) => {
+    const d = e.target;
+    if (d.matches("details.topic") && !S.q.trim()) { if (d.open) OPEN_FAM.add(d.dataset.family); else OPEN_FAM.delete(d.dataset.family); }
+  }, true);
+  box.querySelector("#base-select").addEventListener("change", (e) => {
+    CR.baseline = e.target.value; markDirty(); writeHash(); drawSystems(box);
+    box.querySelector("#base-select").focus();
   });
-  bindSearch(body, draw);
+  bindSearch(box, draw);
   draw();
 }
 export function renderSystem() {
@@ -95,9 +129,9 @@ export function renderSystem() {
   app.querySelectorAll('input[name="sprofile"]').forEach((el) => el.addEventListener("change", () => { S.sprofile = el.value; writeHash(); drawSystem(main); }));
   drawSystem(main);
 }
-// craft = true on craft step 6: the reader's step-5 choice, as craftRows (the mandatory drivers and those of the
+// craft = true on the path: the reader's choice in the ISMS step, as craftRows (the mandatory drivers and those of the
 // recommended acts accepted there); the #/controls system view keeps its own «recommended documents» toggle
-export function systemRows(craft) {
+function systemRows(craft) {
   const exp = expandedSectors();
   const planSrc = new Set(profilesOf("plan").map((p) => p.source_id));
   const plan = {}, law = {}; // CSF id -> mappings

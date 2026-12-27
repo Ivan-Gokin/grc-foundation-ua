@@ -17,10 +17,11 @@
 
 <p class="hf-note">Це займає близько хвилини. Відповіді нікуди не надсилаються.</p>
 
-<ol class="hf-how hf-how-3" aria-label="Три кроки">
+<ol class="hf-how hf-how-4" aria-label="Чотири кроки">
 <li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Хто ви</b><span>Кілька запитань: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру.</span></a></li>
 <li><a href="#/craft?step=isms"><span class="hf-how-n">2</span><b>Ваша СУІБ</b><span>Шістнадцять тем, від керівництва до резервних копій: що робити, у який строк, що з цього обов'язкове і хто атакує вашу галузь.</span></a></li>
-<li><a href="#/craft?step=take"><span class="hf-how-n">3</span><b>Забрати результат</b><span>Положення про застосовність в Excel або CISO Assistant: заходи, пункти актів, з яких вони випливають, і сценарії, від яких вони захищають.</span></a></li>
+<li><a href="#/craft?step=systems&isms=0"><span class="hf-how-n">3</span><b>Ваші системи</b><span>NIST SP 800-53 для систем з державною, службовою чи натовською інформацією. Можна почати одразу звідси, без СУІБ.</span></a></li>
+<li><a href="#/craft?step=take"><span class="hf-how-n">4</span><b>Забрати результат</b><span>Положення про застосовність в Excel або CISO Assistant: заходи, пункти актів, з яких вони випливають, і сценарії, від яких вони захищають.</span></a></li>
 </ol>
 
 

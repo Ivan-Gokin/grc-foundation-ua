@@ -16,8 +16,7 @@ import { CR, CRAFT_STEPS, W, lawCount, markDirty, recFw } from "./profile.js";
 import { render } from "./render.js";
 import { dataStatus } from "./reviews.js";
 import { SC, loadScenarios, rkIso, scData, scLegalActs, scRegPicked } from "./scenarios.js";
-import { craftRows, isLocked, isPicked, needsSystems, rkChosen, setPicked } from "./soa.js";
-import { drawSideSystem } from "./system.js";
+import { craftRows, isLocked, isPicked, rkChosen, setPicked, withSystems } from "./soa.js";
 
 const TOPIC_ACTS = "obligations", TOPIC_RISK = "risk"; // the topics that hold the acts and the threats
 export const TOPIC_FILTERS = ["all", "required", "recommended", "off", "risks"];
@@ -42,9 +41,8 @@ export function drawTopics(box) {
         <span class="soa-fold"><button type="button" class="link-btn" id="tp-open"></button><button type="button" class="link-btn" id="pick-all">${esc(t("soaPickAll"))}</button><button type="button" class="link-btn" id="pick-none">${esc(t("soaPickNone"))}</button></span></div>
       ${risks && risks.size ? `<div class="soa-risk" id="soa-risk-line"></div>` : ""}
       <div class="topics" id="topics"></div>
-      ${needsSystems() ? `<details class="topic topic-sys" id="isms-sys"${OPEN_T.has("sys") ? " open" : ""}><summary><span class="topic-name">${esc(t("tpSystems"))}</span><span class="topic-do">${esc(t("craftSysHint"))}</span><span class="topic-sum">NIST SP 800-53</span></summary><div class="topic-body" id="craft-sys"></div></details>` : ""}
-      <div class="soa-bar" role="region" aria-label="${esc(t("ps_take"))}"><span class="soa-bar-count"><span class="level-count" id="bar-count"></span></span>
-        <a class="btn btn-primary" id="to-take" href="${craftHref("take")}">${esc(t("tpToTake"))}</a></div>`;
+      <div class="soa-bar" role="region" aria-label="${esc(t(withSystems() ? "ps_systems" : "ps_take"))}"><span class="soa-bar-count"><span class="level-count" id="bar-count"></span></span>
+        <a class="btn btn-primary" id="to-next" href="${craftHref(withSystems() ? "systems" : "take")}">${esc(t(withSystems() ? "tpToSystems" : "tpToTake"))}</a></div>`;
   drawProfile(box.querySelector("#isms-profile"));
   drawFramework(box.querySelector("#isms-fw"));
   const sw = box.querySelector("#soa-switch");
@@ -140,13 +138,6 @@ export function drawTopics(box) {
   const bulk = (on) => { rows.filter((r) => !isLocked(r)).forEach((r) => setPicked(r, on)); draw(); };
   box.querySelector("#pick-all").onclick = () => bulk(true);
   box.querySelector("#pick-none").onclick = () => bulk(false);
-  const sys = box.querySelector("#isms-sys");
-  if (sys) {
-    const show = () => { if (sys.open && !sys.querySelector("#craft-sys").innerHTML) drawSideSystem(sys.querySelector("#craft-sys")); };
-    sys.addEventListener("toggle", () => { if (sys.open) OPEN_T.add("sys"); else OPEN_T.delete("sys"); show(); });
-    if (S.anchor === "isms-sys") sys.open = true;
-    show();
-  }
   draw();
   nameFold();
 }

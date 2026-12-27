@@ -155,7 +155,9 @@
   "first": [
    ["nato-info", "nato"],
    ["public-restricted", "dsk"],
-   ["public-sir", "open"]
+   ["public-sir", "open"],
+   ["state-suppliers-3", "dsk"],
+   ["state-suppliers-2", "open"]
   ],
   "related": {
    "open": ["state-ir", "public-sir", "public-sector", "state-bodies"],

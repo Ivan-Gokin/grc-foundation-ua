@@ -50,6 +50,13 @@ export function readHash() {
     if (o.step === "risks") S.rkStep = o.name; else S.step = stepNo(o.step === "isms" && old === "profile" && !p.has("s") && !(W.sectors && W.sectors.length) ? "who" : o.step);
     if (o.topic && !S.topic) { S.topic = o.topic; S.topicNew = true; }
   } else if (S.view === "craft" && step) S.step = stepNo(step);
+  if (S.view === "craft") {
+    if (S.anchor === "isms-sys") { S.step = stepNo("systems"); S.anchor = ""; } // the systems were a part of the ISMS step
+    // the ISMS is skipped by a link or a button and comes back once its step is opened
+    if (S.step === stepNo("isms")) CR.noIsms = false; else if (p.get("isms") === "0") CR.noIsms = true;
+    if (p.get("sys") === "1") CR.sysOwn = true;
+    if (p.has("b")) CR.baseline = p.get("b");
+  }
   if (S.view === "craft" || S.view === "risks") { // the threats belong to the path: the same profile and framework
     // a link with s= or fw= sets the wizard's answers; a plain link (the header) resumes them, whatever Explore did
     if (p.has("s")) W.sectors = S.sectors.slice(); else if (W.sectors) S.sectors = W.sectors.slice();
@@ -100,7 +107,10 @@ export function writeHash() {
   if (S.view === "about" && S.actor) p.set("ac", S.actor);
   if (S.view === "articles" && S.article) p.set("a", S.article);
   if (S.view === "guide") p.set("c", S.chapter);
-  if (S.view === "craft") { p.set("step", CRAFT_STEPS[S.step - 1]); if (S.step > 1) { p.set("fw", S.fw); if (CR.fwChosen) p.set("fwc", "1"); } if (S.topic && CRAFT_STEPS[S.step - 1] === "isms") p.set("topic", S.topic); }
+  if (S.view === "craft") { p.set("step", CRAFT_STEPS[S.step - 1]); if (S.step > 1) { p.set("fw", S.fw); if (CR.fwChosen) p.set("fwc", "1"); } if (S.topic && CRAFT_STEPS[S.step - 1] === "isms") p.set("topic", S.topic);
+    if (CR.noIsms) p.set("isms", "0");
+    if (CR.sysOwn) p.set("sys", "1");
+    if (CR.baseline) p.set("b", CR.baseline); }
   if (S.view === "controls" && S.fw === SYSTEM_FW) { p.set("fw", S.fw); p.set("b", S.baseline); if (S.sprofile !== "none") p.set("gp", S.sprofile); ["sb", "sp", "sl", "drafts"].forEach((k) => p.set(k, S[k] ? "1" : "0")); }
   if (S.q && (S.view === "controls" || S.view === "sources")) p.set("q", S.q);
   if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }

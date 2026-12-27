@@ -3,6 +3,7 @@
 //   1 questionnaire  the step-1 answers of every persona that has them give exactly its profile (sectors)
 //   2 topics         every control stands in one topic with its lock, and so does every requirement without a control and every value
 //   3 soa-export     the last step's CSV holds the controls the golden SoA requires, and the XLSX is a workbook
+//     systems        the step of the systems: its profile, the way to it past the ISMS, and the file without the ISMS
 //   4 old-links      addresses of the former wizard and of the pages that are gone open the right place; what the reader chose
 //     keeps-choices  survives the threats pages, a reload and a redraw
 //   5 register       the register (#/sources) lists the acts the golden SoA names, for every persona
@@ -159,6 +160,78 @@ const TESTS = {
     return `${n} requirements and ${nv} values of ${PERSONAS.length} personas in their topics`;
   },
 
+  async systems(browser, base, fails) {
+    const bad = (x) => fails.push(`systems: ${x}`);
+    const table = parseCsv(fs.readFileSync(path.join(SITE, "data/sp800-53/baselines_ua.csv"), "utf8"));
+    const profile = (id) => table.filter((r) => r[id] === "yes").map((r) => r.id);
+    const inProfile = (page) => page.$$eval("#sys-list details.topic", (ds) => ds.flatMap((d) => [...d.querySelectorAll(".topic-body > .sys-list > li > .ctl-id")].map((x) => x.textContent)));
+    const byFile = async (page) => {
+      const f = await download(page, "#soa-csv");
+      return { name: f.name, ids: parseCsv(fs.readFileSync(f.file, "utf8")).filter((r) => r["Застосовний (так/ні)"] === "так").map((r) => Object.values(r)[0]) };
+    };
+    // a supplier of state systems goes past the ISMS: only the systems on the page and in the file
+    await withPage(browser, base, fails, "systems/skip", async (page) => {
+      const hash = () => new URL(page.url()).hash;
+      await page.goto(`${base}#/craft?lang=uk&step=who`);
+      await page.waitForSelector("#q-go");
+      if (await page.isVisible("#q-sys")) bad("the systems are asked for before any answer");
+      await page.goto(`${base}#/craft?lang=uk&step=who&s=state-suppliers-3`);
+      await page.waitForSelector("#q-sys:not([hidden])");
+      await page.click("#q-sys-go");
+      await page.waitForSelector("#sys-skipped");
+      if (!hash().includes("step=systems") || !hash().includes("isms=0")) bad(`skipping the ISMS opened ${hash()}`);
+      const on = await inProfile(page);
+      const said = +(await page.innerText("#sys-count")).match(/\d+/)[0];
+      if (said !== profile("dsk").length) bad(`the page says ${said} controls in the profile, the data ${profile("dsk").length}`);
+      const missing = profile("dsk").filter((x) => !new Set(on).has(x));
+      if (missing.length) bad(`profile controls not on the page: ${missing.slice(0, 5).join(", ")}`);
+      await page.evaluate(() => { window.onbeforeunload = null; });
+      await page.reload();
+      await page.waitForSelector("#sys-skipped");
+      await page.click("#to-take");
+      await page.waitForSelector("#soa-csv");
+      const f = await byFile(page);
+      if (!f.name.startsWith("sp800-53_")) bad(`the file without the ISMS is called ${f.name}`);
+      const d = setDiff(profile("dsk"), f.ids);
+      if (d) bad(`the file without the ISMS: ${d}`);
+      const x = await download(page, "#soa-xlsx");
+      if (!x.name.startsWith("sp800-53_") || fs.readFileSync(x.file).subarray(0, 2).toString("latin1") !== "PK") bad(`${x.name} is not a workbook`);
+      // and back: the ISMS returns with its step
+      await page.click(`.tk-list a[href*="step=isms"]`);
+      await page.waitForSelector("#topics details.topic");
+      await page.click("#to-next");
+      await page.waitForSelector("#sys-list details.topic");
+      if (hash().includes("isms=0") || await page.locator("#sys-skipped").count()) bad("the ISMS stays skipped after its step was opened");
+      // another profile picked by hand survives the next step
+      await page.selectOption("#base-select", "high");
+      await page.click("#to-take");
+      await page.waitForSelector("#soa-csv");
+      if (!hash().includes("b=high")) bad(`the profile picked by hand is lost: ${hash()}`);
+      if ((await byFile(page)).name.startsWith("sp800-53_")) bad("the file with the ISMS is named as if it had none");
+    });
+    // a public body picked in one click: what the site presumes of it counts, as it does after the questions
+    await withPage(browser, base, fails, "systems/presumed", async (page) => {
+      for (const s of ["state-bodies", "defence"]) {
+        await page.goto(`${base}#/craft?lang=uk&step=systems&s=${s}`);
+        const got = await page.waitForSelector("#base-select", { timeout: 5000 }).then((x) => x.inputValue()).catch(() => "no step");
+        if (got !== "dsk") bad(`${s} alone gets ${got}, not the profile for information for official use`);
+      }
+    });
+    // a bank's answers call for no such profile: past the step, unless it chooses one
+    await withPage(browser, base, fails, "systems/optional", async (page) => {
+      await page.goto(`${base}#/craft?lang=uk&step=isms&s=banks`);
+      await page.click("#to-next");
+      await page.waitForSelector("#soa-csv");
+      await page.click('.cs-bar a[href*="step=systems"]');
+      await page.click("#sys-anyway");
+      await page.waitForSelector("#sys-list details.topic");
+      await page.selectOption("#base-select", "low");
+      const n = +(await page.innerText("#sys-count")).match(/\d+/)[0];
+      if (n !== profile("low").length) bad(`the low profile has ${n} controls on the page, ${profile("low").length} in the data`);
+    });
+    return "the way past the ISMS, back to it, and a profile by choice";
+  },
+
   async "old-links"(browser, base, fails) {
     const s = "s=banks,personal-data";
     const cases = [
@@ -168,6 +241,7 @@ const TESTS = {
       [`craft?step=scenarios&${s}`, "#/risks", "step=scenarios"], [`risks?step=3&${s}`, "#/risks", "step=scenarios"], ["risks?step=1", "#/craft", "step=who"], [`risks?step=1&${s}`, "#/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "#/risks", "fw=csf-2.0&fwc=1"],
       ["translations?std=csf-2.0", "#/method", ""], ["scenarios?tab=propose", "#/contribute", ""], ["inbox?tab=owner", "#/inbox", ""],
       ["guide?c=requirements", "#/craft", "step=isms"], ["scenarios?id=S1", "#/scenarios", "id=S1"], ["start", "#/craft", "step=who"],
+      ["craft?step=isms&s=public-sir,state-bodies#isms-sys", "#/craft", "step=systems", "#sys-list details.topic"],
     ];
     for (const [from, view, part, sel] of cases) {
       await withPage(browser, base, fails, `old-links/${from}`, async (page) => {
@@ -371,7 +445,7 @@ const TESTS = {
   },
 
   async "no-egress"(browser, base, fails) {
-    const craft = ["who", "isms", "take"].map((s) => `craft?step=${s}&s=banks,personal-data`).concat(["landscape", "scenarios"].map((s) => `risks?step=${s}&s=banks,personal-data`));
+    const craft = ["who", "isms", "systems", "take"].map((s) => `craft?step=${s}&s=banks,personal-data`).concat(["landscape", "scenarios"].map((s) => `risks?step=${s}&s=banks,personal-data`));
     const views = ["home", ...craft, "controls?s=banks,personal-data", "sources", "method", "articles", "about", "contribute", "review",
       "mapping", "inbox", "scenarios", "subscribe", "parameters", "checklist", "guide"];
     let n = 0;

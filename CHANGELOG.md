@@ -2,7 +2,12 @@
 
 ## Data (unreleased)
 
-- **The site is one path of three steps** (UC-B2, UC-B3; #149, #163): who you are, your ISMS, take it away.
+- **NIST SP 800-53 is a step of its own, after the ISMS** (UC-B10). The path has four steps: who you are, your ISMS, your systems, take it away. It used to be a block below the 16 topics.
+  - The step shows the security profile the answers point to, with its values beside each control, by control family. Controls that the cyber protection plan and other acts reach through NIST CSF are listed apart, as candidates.
+  - The ISMS can be skipped: a second button after the questions leads straight to the systems, and the Excel and CSV files then hold only NIST SP 800-53, the acts, the bodies and the decisions. The ISMS can be added back at any time.
+  - If the answers call for no such profile, the step is marked optional; a profile can still be built by choice.
+  - Suppliers at risk levels II and III now get the step and the sheet: Orders 409 and 419 bind them (AUTH-61, AUTH-64), but the site did not say so. A public body or the Defence Forces picked by a link or in one click get them too, with the profile for information for official use, as they already did after the questions. For the other test profiles the downloads are the same as before.
+- **The site is one path** (UC-B2, UC-B3; #149, #163): who you are, your ISMS, take it away.
   - *Your ISMS* is 16 topics, from leadership to backups. A topic opens with what to do, then the values and deadlines the law sets, the documents with a checklist, the controls, and the acts behind them, folded. Every ISO/IEC 27001 clause and control and every NIST CSF 2.0 subcategory stands in exactly one topic (`engine/catalogs/topics.csv`, `control_topics.csv`; AI drafts, not read by a person). A requirement no control covers stands in «What you must comply with». The threats are one of the topics and have a page of their own, `#/risks`.
   - Removed: the eight-screen wizard, the translation comparison page (its tables stay in the data), the owner's queue, the form for proposing a scenario with its file check (a report of an attack goes through the issue form). Every old address opens the matching place.
   - The downloads did not change: for the 37 test profiles, both frameworks, the Excel and CSV files are the same as before except the link back to the site.

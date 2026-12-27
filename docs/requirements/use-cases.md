@@ -17,6 +17,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | [UC-B7](#uc-b7) | Take the result away | yes |  |
 | [UC-B8](#uc-b8) | Explain a requirement to an auditor | yes |  |
 | [UC-B9](#uc-b9) | Come back to a client's profile | partly | [#163](../../../../issues/163) |
+| [UC-B10](#uc-b10) | Build a control set for one system | yes |  |
 | [UC-L1](#uc-l1) | Start from a baseline that fits my size | no | [#195](../../../../issues/195) |
 | [UC-L2](#uc-l2) | Validate a baseline | no |  |
 | [UC-R1](#uc-r1) | Pick an act I know | yes |  |
@@ -147,6 +148,19 @@ As an adviser with several clients, I want to save each client's answers and ope
 - [x] One profile can be remembered in the browser.
 - [ ] A profile can be saved to a file and opened on another computer, with nothing sent to a server.
 - [ ] An opened profile says which data version it was made with and what has changed since.
+
+<a id="uc-b10"></a>
+
+### UC-B10 Build a control set for one system
+
+Built: yes · agreed 2026-12-27 · checks: end-to-end
+
+As the owner of an information system or its supplier, I want the controls and values that the system must have, so that I can protect it without building the whole ISMS first.
+
+- [x] The path says whether the answers call for a separate control set for systems, and which one.
+- [x] What the set requires stands apart from what other acts only suggest.
+- [x] The step can be reached without the ISMS, and the reader is told that the duties of the organisation stay.
+- [x] The result downloads on its own or together with the ISMS.
 
 ## Baselines
 
