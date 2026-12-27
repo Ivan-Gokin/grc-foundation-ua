@@ -85,7 +85,7 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
    ```
 6. **Release.** Bump `ua/data/meta.json` (version, date), add a `CHANGELOG.md` entry, and tag the commit (`data-YYYY.MM`) so users can cite a version.
 
-A private repository works as well: the built site is attached to every Actions run (Artifacts → `site`) and opens locally.
+A private repository works as well: the built site is attached to every Actions run (Artifacts → `site`); unpack it and run `python3 -m http.server` in its folder to open it.
 
 ## 4. Standards and notations
 
@@ -93,7 +93,7 @@ A private repository works as well: the built site is attached to every Actions 
 |---|---|---|
 | **ISO/IEC 27001:2022** | organisation-level framework; draft SoA. Clauses 4–10 shown as their own block, Annex A controls as SoA rows | `engine/catalogs/controls_iso27001-2022.csv` (IDs and the project's own short labels only, never ISO text) |
 | **NIST CSF 2.0** | organisation-level framework; draft target profile; mapped at subcategory level only | `engine/catalogs/controls_csf-2.0.csv` (an official national translation is used where one exists) |
-| **NIST SP 800-53 Rev. 5** + the official CSF 2.0 → SP 800-53 mapping | system level; national baseline profiles | `ua/data/sp800-53/` |
+| **NIST SP 800-53 Rev. 5** + the official CSF 2.0 → SP 800-53 mapping | system level; national baseline profiles | `engine/catalogs/sp800-53/` (NIST), `ua/data/sp800-53/` (national baselines, derived links) |
 | **NIST IR 8477** (set-theory relationship mapping, the OLIR method) | every mapping row: `equal`, `subset_of`, `superset_of`, `intersects_with`, `no_relationship`; rationale `semantic`, `syntactic`, `functional`; strength 1–10. The provision is the focal element: "provision X is a *relationship* of control Y" | `ua/mappings/*.xlsx`, BLUEPRINT §3.5 |
 | **Coverage** (project extension) | does implementing the control satisfy the provision: `full`, `partial` or `none`. Defaults follow the relationship | same |
 | **ELI** (European Legislation Identifier), pillars I and II; ELI ontology 1.5, ELI-DL for bills | an identifier for every act; chains as ELI properties (`based_on`, `amends`, `repeals`, `transposes`, `applies`...) | `sources.csv` (`eli`), `source_relations.csv`, published as `data/eli.jsonld` |
@@ -129,7 +129,7 @@ Each of these rules came from a review defect that kept recurring. Keep them.
 
 | Item | File(s) | What to do |
 |---|---|---|
-| Country rules | `ua/data/country.json` | Names of acts, act types and groups, milestones, system baselines, closed lists, the incident controls. The code in `engine/` reads them and holds no country id; `validate.py` checks them. |
+| Country rules | `ua/data/country.json` | Names of acts, act types and groups, milestones, system baselines, closed lists, the incident controls. The site's modules (`engine/assets/js/site/`) read them and hold no act or category id; some interface texts and scripts still name this country's acts and bodies; `validate.py` checks them. |
 | Acts register | `ua/data/sources.csv`, `source_types.csv`, `source_relations.csv`, `chains.csv`, `chain_steps.csv` | Empty them and fill them for your jurisdiction. Keep the column set. |
 | ID prefixes and ELI paths | the same files | Change the `ua-` prefix to your ISO 3166 code (`pl-law-…`) and use the ELI jurisdiction segment (`eli/pl/sejm/law/…`). If your country publishes **official ELI**, use it; EU member states usually do. |
 | Who an act concerns | `sectors.csv`, `sector_groups.csv`, `applicability.csv` | Build your own entity taxonomy: critical-infrastructure categories, public sector, regulated sectors, kinds of protected information. Keep `general` and multi-parent types. Expect it to change during review, but add codes sparingly: each new code multiplies the `applies_to` combinations. |

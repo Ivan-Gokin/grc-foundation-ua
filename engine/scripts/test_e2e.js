@@ -145,6 +145,13 @@ const TESTS = {
             .map((r) => [topicOf[`${r.framework_id}|${r.control_id}`], r.measure, r.subject, r.kind, r.operator, r.value, r.unit, r.provision_id.split(":")[0], r.condition_uk].join("|"))).size;
           const valuesOn = await page.locator("details.topic[data-topic] .tpv-l").count();
           if (values !== valuesOn) fails.push(`${label}: ${valuesOn} values set by law on the page, ${values} in the data`);
+          // «required by law» must show all of that too
+          await page.click('[data-sf="required"]');
+          const law = await page.evaluate(() => ({ gaps: document.querySelectorAll("#topic-obligations .gap-list > li").length, values: document.querySelectorAll("details.topic[data-topic] .tpv-l").length,
+            acts: !!document.querySelector("#topic-obligations #craft-mandatory li"), ids: [...document.querySelectorAll(".soa-row .ctl-id")].map((x) => x.textContent) }));
+          if (law.gaps !== gaps || law.values !== values || !law.acts) fails.push(`${label}: the filter «required» shows ${law.gaps} of ${gaps} requirements without a control, ${law.values} of ${values} values, acts: ${law.acts}`);
+          const g = setDiff(want, law.ids);
+          if (g) fails.push(`${label}: controls under the filter «required»: ${g}`);
           n += want.length + gaps; nv += values;
         });
       }
@@ -200,13 +207,23 @@ const TESTS = {
       await page.click(".pager-prev");
       await page.waitForSelector("#topic-risk[open]");
       if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`back from the threats: ${hash()}`);
+      // a filter left on does not hide the topic a link leads to
+      await page.click('[data-sf="off"]');
+      await page.goto(`${base}#/risks?step=landscape&s=banks`);
+      await page.click(".pager-prev");
+      await page.waitForSelector("#topic-risk[open]");
+      await page.waitForTimeout(400);
       if (!(await page.$eval("#topic-risk", (x) => { const y = x.getBoundingClientRect().top; return y >= 0 && y < window.innerHeight; }))) bad("the linked topic is off the screen");
       // an accepted recommended act keeps the focus
       await page.goto(`${base}#/craft?lang=uk&s=ki&step=acts`);
-      await page.click(".tp-rec > summary");
+      await page.click("[data-fold=mandatory] > summary");
+      await page.click("[data-fold=rec] > summary");
       const rec = await page.$eval('input[data-set="rec"]', (x) => { x.focus(); return x.value; });
+      const at = () => page.evaluate(() => Math.round(document.activeElement.getBoundingClientRect().top));
+      const y = await at();
       await page.keyboard.press("Space");
       await page.waitForTimeout(1200);
+      if (Math.abs((await at()) - y) > 40) bad(`a recommended act moved from ${y} to ${await at()} px when ticked`);
       if ((await focus()) !== rec) bad(`focus after a recommended act is on ${await focus()}`);
     });
     await withPage(browser, base, fails, "keeps-choices/late", async (page) => {

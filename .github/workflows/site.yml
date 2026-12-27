@@ -90,7 +90,7 @@ jobs:
           fi
           echo "::error::run python3 engine/scripts/build.py and commit ua/mappings/*.csv and ua/mappings/ciso-assistant-versions.json"; exit 1
       # The built site is kept with every run (Actions -> the run -> Artifacts -> site), so it can be
-      # downloaded and opened locally even while the repository is private and Pages is off.
+      # downloaded and opened through a local web server even while the repository is private and Pages is off.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site

@@ -23,14 +23,17 @@ Every row carries its provenance and review status.
 ## 2. Repository layout
 
 ```
-index.html, 404.html       the site (single page; 404.html resolves /eli/... addresses)
+ua/site/index.html, 404.html  the site (single page; 404.html resolves /eli/... addresses)
 engine/assets/                    styles, scripts, fonts and vendored libraries
 ua/site/config.js        repository URL and other settings  <- edit before publishing
 ua/content/                   page texts in Markdown, uk and en: home, method, about, guide/ chapters, articles/
 ua/mappings/*.xlsx            provisions and their mappings to the frameworks: edited by hand
 ua/mappings/*.csv             readable copies of the workbooks, written by build.py (and by CI): do not edit
 ua/mappings/ciso-assistant-versions.json  versions of the CISO Assistant libraries, written by build.py (and by CI): do not edit
-ua/data/*.csv                 everything else: sources, chains, entity types, framework controls
+ua/data/*.csv                 everything else about the country: sources, chains, entity types, decisions
+ua/data/country.json          the country rules the code reads: names of acts, notices, system baselines (checked by validate.py)
+engine/catalogs/              what any country shares: frameworks and their controls, topics.csv and control_topics.csv (the parts of
+                           an ISMS and the one each control belongs to), policy templates, NIST's SP 800-53 crosswalks
 ua/data/sp800-53/             system-level data (phase 2)
 ua/corpus/                    texts of the register's acts and the source ledger ua/corpus/index.csv (ua/corpus/README.md)
 ua/data/datapackage.json      column descriptions of the published files (Frictionless Data Package)

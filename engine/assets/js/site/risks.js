@@ -1,6 +1,7 @@
 // The reader's threats and risk register.
 import { D, L, S, app, esc, fmt, focusHeading, setTitle, t, uniq } from "./core.js";
 import { download, downloadWorkbook } from "./files.js";
+import { bindSwap, parentNoteHtml } from "./filters.js";
 import { craftHref, scHref } from "./links.js";
 import { sParam, secLabel } from "./model.js";
 import { followFw, pageGuide, whyHtml } from "./path.js";
@@ -38,10 +39,11 @@ export async function renderRisks() {
   app.innerHTML = `<article class="craft"><div class="craft-main"><p class="crumbs"><a href="${craftHref("isms")}&topic=risk">${esc(t("ps_isms"))}</a> › ${esc(t("rkCrumb"))}</p>
       <p class="craft-tabs">${tab("landscape")}${tab("scenarios")}</p>
       <div class="prose craft-guide" id="craft-guide"><h1>${esc(t("cs_" + step))}</h1></div>${whyHtml()}
-      ${scProfileChips()}<section class="craft-answer" id="craft-answer"></section>
+      ${scProfileChips()}${parentNoteHtml()}<section class="craft-answer" id="craft-answer"></section>
       <nav class="pager craft-pager"><a class="pager-prev" href="${craftHref("isms")}&topic=risk"><span>${esc(t("chPrev"))}</span>${esc(t("ps_isms"))}</a>
         ${step === "landscape" ? `<a class="pager-next" href="#/risks?step=scenarios${s}"><span>${esc(t("chNext"))}</span>${esc(t("cs_scenarios"))}</a>` : ""}</nav></div></article>`;
   setTitle(t("cs_" + step));
+  bindSwap(app, () => render());
   const box = document.getElementById("craft-answer");
   if (S.sectors.length) ({ landscape: rkLandscape, scenarios: rkScenarios })[step](box);
   if (await pageGuide(`content/craft/${step}.${S.lang}.md`, () => S.view === "risks" && (S.rkStep || "landscape") === step)) focusHeading(document.getElementById("craft-guide"));

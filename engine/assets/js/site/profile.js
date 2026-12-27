@@ -89,7 +89,7 @@ export function craftReset(to) {
   store.set(PROFILE_KEY, "");
   Object.assign(QA, JSON.parse(JSON.stringify(QA_START)));
   ["recActs", "euActs", "picked", "unpicked"].forEach((k) => CR[k].clear());
-  Object.assign(CR, { fwChosen: false, dirty: false });
+  Object.assign(CR, { fwChosen: false, dirty: false, soaFilter: "all" });
   Object.assign(W, { sectors: null, fw: null });
   S.sectors = [];
   CR.sysGuessed = false;

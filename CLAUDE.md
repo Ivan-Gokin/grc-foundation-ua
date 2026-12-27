@@ -53,7 +53,7 @@ The owner pays per token. Read the issue first, then only what it needs.
 
 ## Checks before merging
 
-Run `engine/scripts/check.sh`. It builds the site and runs the same checks as CI (except who may edit `ua/reviews/`), printing output only for a check that fails; it takes about two minutes. "NOT RUN" means a
+Run `engine/scripts/check.sh`. It builds the site and runs the same checks as CI (except who may edit `ua/reviews/`), printing output only for a check that fails; it takes five to seven minutes. "NOT RUN" means a
 package is missing here: CI still runs that check, so say so in the PR.
 `validate.py` should give 0 errors; its warnings are known open items.
 

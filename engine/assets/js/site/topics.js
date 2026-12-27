@@ -28,7 +28,7 @@ export function drawTopics(box) {
   const redraw = () => { if (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "isms") redrawHere(); };
   if (!scData) loadScenarios().then(redraw).catch(() => {});
   const rows = craftRows(), risks = riskMap(), fw = fwRow(S.fw);
-  if (S.topicNew) { OPEN_T.add(S.topic); S.anchor = S.anchor || `topic-${S.topic}`; S.topicNew = false; } // a link to one topic
+  if (S.topicNew) { OPEN_T.add(S.topic); S.anchor = S.anchor || `topic-${S.topic}`; S.topicNew = false; CR.soaFilter = "all"; } // a link to one topic; no filter may hide it
   if (CR.soaFilter === "risks" && !(risks && risks.size)) CR.soaFilter = "all";
   const ds = rows.flatMap((r) => r.ds);
   const byLaw = rows.filter((r) => r.kind === "required").length;
@@ -59,8 +59,11 @@ export function drawTopics(box) {
     return `${law ? `<span class="tp-must">${ICON_LOCK} ${esc(fmt(t("tpMust"), law))}</span>` : std ? `<span class="tp-std">${esc(fmt(t("tpStd"), std))}</span>` : ""}
       <span class="muted">${esc(fmt(t("levelPicked"), o.rows.filter(isPicked).length, o.rows.length))}</span>`;
   };
+  // «Required by law» shows all the law asks for: the acts, the values and what no control covers, not only the controls
+  const whole = () => ["all", "required"].includes(CR.soaFilter);
+  const inTopic = (o) => o.rows.some(inFilter) || (CR.soaFilter === "required" && ((values.get(o.x.id) || []).length || (o.x.id === TOPIC_ACTS && gaps.length)));
   const body = (o) => {
-    const shown = o.rows.filter(inFilter), all = CR.soaFilter === "all", vs = values.get(o.x.id) || [];
+    const shown = o.rows.filter(inFilter), all = whole(), vs = values.get(o.x.id) || [];
     const acts = uniq(o.rows.flatMap((r) => r.ds.map((m) => D.provById[m.provision_id].source_id)).concat(vs.map(prmAct)));
     return `${all && extra[o.x.id] ? extra[o.x.id](o) : ""}
       ${all && vs.length ? `<h3 class="craft-sub">${esc(t("tpValues"))}</h3>${valuesHtml(vs)}` : ""}
@@ -73,15 +76,17 @@ export function drawTopics(box) {
     const o = topics.find((y) => y.x.id === d.dataset.topic), b = d.querySelector(".topic-body");
     if (b.innerHTML) return;
     b.innerHTML = body(o);
-    if (CR.soaFilter === "all" && o.x.id === TOPIC_ACTS) bindActs(b);
+    if (whole() && o.x.id === TOPIC_ACTS) bindActs(b);
     bindTextFolds(b);
   };
   const draw = () => {
     const f = CR.soaFilter;
-    const shown = f === "all" ? topics : topics.filter((o) => o.rows.some(inFilter));
-    list.innerHTML = shown.map((o) => `<details class="topic" id="topic-${esc(o.x.id)}" data-topic="${esc(o.x.id)}"${f !== "all" || OPEN_T.has(o.x.id) ? " open" : ""}><summary><h2 class="topic-name">${esc(L(o.x, "name"))}</h2>
+    const shown = f === "all" ? topics : topics.filter(inTopic);
+    list.innerHTML = (whole() ? "" : `<p class="hint">${esc(t("tpOnlyControls"))} <button type="button" class="link-btn" data-show-all>${esc(t("tpShowAll"))}</button></p>`) + shown.map((o) => `<details class="topic" id="topic-${esc(o.x.id)}" data-topic="${esc(o.x.id)}"${f !== "all" || OPEN_T.has(o.x.id) ? " open" : ""}><summary><h2 class="topic-name">${esc(L(o.x, "name"))}</h2>
         <span class="topic-do">${esc(L(o.x, "do"))}</span><span class="topic-sum" data-ts="${esc(o.x.id)}">${sum(o)}</span></summary><div class="topic-body"></div></details>`).join("") || `<p class="empty">${esc(t("soaFilterNone"))}</p>`;
     list.querySelectorAll("details.topic[open]").forEach(fill);
+    const back = list.querySelector("[data-show-all]");
+    if (back) back.onclick = () => { CR.soaFilter = "all"; draw(); };
     sums();
   };
   const sums = () => {
@@ -218,7 +223,7 @@ function actsHtml(gaps, fw) {
   const direct = new Set(mandatory.filter((x) => x.scope === "reference").map((x) => x.id));
   const eu = withS(WITH_REC, () => listedActs("reference")).filter((x) => !direct.has(x.id));
   const euOwn = [...direct].map((id) => D.sourceById[id]).filter((x) => !hasReq(x.id));
-  const fold = (cls, title, html, open) => `<details class="tp-acts ${cls}"${open ? " open" : ""}><summary>${esc(title)}</summary>${html}</details>`;
+  const fold = (id, title, html) => `<details class="tp-acts" data-fold="${id}"${OPEN_F.has(id) ? " open" : ""}><summary>${esc(title)}</summary>${html}</details>`;
   const euItem = (x) => `<li><a href="#/sources?scope=reference&act=${esc(x.id)}">${esc(sourceRef(x))}</a> <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>
       ${L(x, "act_condition") ? `<span class="aa-desc block">${esc(L(x, "act_condition"))}</span>` : ""}</li>`;
   const check = (set, x) => `<li><label class="craft-check"><input type="checkbox" data-set="${set}" value="${esc(x.id)}"${(set === "rec" ? CR.recActs : CR.euActs).has(x.id) ? " checked" : ""}>
@@ -233,11 +238,11 @@ function actsHtml(gaps, fw) {
         <a href="#/sources?scope=core&s=${sParam()}${types.length === 1 ? `&type=${esc(types[0])}` : ""}">${esc(t("craftSeeActs"))}</a></li>`;
   }).join("");
   const sect = (expandedSectors() || new Set()).has(D.country.critical.operator) ? `<p class="craft-notice">${esc(t("craftSectoralBody"))}</p>` : "";
-  return `${fold("tp-mandatory", fmt(t("tpActs"), mandatory.length), `<div id="craft-mandatory"></div>${textFold("acts", t("craftWhy"))}`)}
-      ${euOwn.length ? fold("", fmt(t("aaEuDirect"), euOwn.length), `<p class="hint">${esc(t("aaEuDirectHint"))}</p><ul class="aa-list">${euOwn.map(euItem).join("")}</ul>`) : ""}
-      ${bodies ? fold("", fmt(t("tpBodies"), by.size), `<ul class="actor-list">${bodies}</ul>${sect}${textFold("actors", t("craftWhy"))}`) : ""}
-      ${rec.length ? fold("tp-rec", fmt(t("craftRecActs"), rec.length), `<ul class="aa-list">${rec.map((x) => check("rec", x)).join("")}</ul>`) : ""}
-      ${eu.length ? fold("", fmt(t("aaEu"), eu.length), `<ul class="aa-list">${eu.map((x) => check("eu", x)).join("")}</ul>`) : ""}
+  return `${fold("mandatory", fmt(t("tpActs"), mandatory.length), `<div id="craft-mandatory"></div>${textFold("acts", t("craftWhy"))}`)}
+      ${euOwn.length ? fold("eu-direct", fmt(t("aaEuDirect"), euOwn.length), `<p class="hint">${esc(t("aaEuDirectHint"))}</p><ul class="aa-list">${euOwn.map(euItem).join("")}</ul>`) : ""}
+      ${bodies ? fold("bodies", fmt(t("tpBodies"), by.size), `<ul class="actor-list">${bodies}</ul>${sect}${textFold("actors", t("craftWhy"))}`) : ""}
+      ${rec.length ? fold("rec", fmt(t("craftRecActs"), rec.length), `<ul class="aa-list">${rec.map((x) => check("rec", x)).join("")}</ul>`) : ""}
+      ${eu.length ? fold("eu", fmt(t("aaEu"), eu.length), `<ul class="aa-list">${eu.map((x) => check("eu", x)).join("")}</ul>`) : ""}
       ${gapsHtml(gaps, fw)}`;
 }
 function bindActs(b) {
@@ -247,24 +252,25 @@ function bindActs(b) {
     if (c.checked) set.add(c.value); else set.delete(c.value);
     markDirty();
     // an accepted act brings controls to every topic; the page is drawn again where the reader stands
-    if (c.dataset.set === "rec") { recOpen = true; redrawHere(); }
+    if (c.dataset.set === "rec") redrawHere();
   }));
-  const rec = b.querySelector(".tp-rec");
-  if (rec && recOpen) rec.open = true;
-  if (rec) rec.addEventListener("toggle", () => { recOpen = rec.open; });
 }
-let recOpen = false;
+const OPEN_F = new Set(); // folds of the acts the reader has open, kept across a redraw
 // The page drawn again, after a choice or once the scenarios have loaded, with the reader where they were: the same
 // scroll, and the same control in focus
 function redrawHere() {
-  const a = document.activeElement, y = window.scrollY;
+  const a = document.activeElement, y = window.scrollY, top = a ? a.getBoundingClientRect().top : 0;
+  // read what is open now: the browser reports a fold's opening a moment later
+  document.querySelectorAll("details[data-fold]").forEach((d) => { if (d.open) OPEN_F.add(d.dataset.fold); else OPEN_F.delete(d.dataset.fold); });
+  const fwFold = document.getElementById("fw-fold");
+  if (fwFold) fwOpen = fwFold.open;
   const at = (el) => ["name", "value", "data-set", "data-pick", "data-sf"].filter((k) => el.hasAttribute(k)).map((k) => `[${k}="${CSS.escape(el.getAttribute(k))}"]`).join("");
   const sel = !a || a === document.body ? "" : a.id ? `#${CSS.escape(a.id)}` : at(a) ? a.localName + at(a)
     : a.localName === "summary" && a.parentElement.id ? `#${CSS.escape(a.parentElement.id)} > summary` : "";
   render();
   window.scrollTo(0, y);
   const el = sel && document.querySelector(sel);
-  if (el) el.focus({ preventScroll: true });
+  if (el) { el.focus({ preventScroll: true }); window.scrollBy(0, el.getBoundingClientRect().top - top); }
 }
 
 // ------------------------------------------------------------------ the topic of risks: who attacks organisations like the reader's
@@ -300,6 +306,6 @@ function drawFramework(box) {
   const d = box.querySelector(".fw-fold");
   d.addEventListener("toggle", (e) => { if (e.target === d) fwOpen = d.open; });
   box.querySelectorAll('input[name="craft-fw"]').forEach((r) => r.addEventListener("change", () => {
-    S.fw = r.value; W.fw = r.value; CR.fwChosen = true; fwOpen = true; markDirty(); redrawHere();
+    S.fw = r.value; W.fw = r.value; CR.fwChosen = true; markDirty(); redrawHere();
   }));
 }

@@ -1,5 +1,5 @@
 {
- "_about": "Everything the site's code needs to know about this country: names, act kinds, which framework to suggest, notices. The code (engine/) names no act, body or legal category; it reads them here. Keys such as \"fwWhyBank\" are texts in i18n/. Checked by engine/scripts/validate.py.",
+ "_about": "Everything the site's code needs to know about this country: names, act kinds, which framework to suggest, notices. The site's modules (engine/assets/js/site/) hold no act or category id; they read them here. Some interface texts and scripts still name this country's acts and bodies. Keys such as \"fwWhyBank\" are texts in i18n/. Checked by engine/scripts/validate.py.",
  "act_names": {
   "_about": "How an act's short reference is shortened in lists: [regular expression, replacement].",
   "uk": [

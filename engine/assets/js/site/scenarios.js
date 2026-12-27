@@ -211,7 +211,7 @@ function scReviewHtml(s) {
         <p class="rv-actions">${!problems.length && url ? `<a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("rvOpenPr"))}</a>` : `<button type="button" class="btn btn-primary" disabled>${esc(t("rvOpenPr"))}</button>`}
           <button type="button" class="btn" id="sc-csv"${problems.length ? " disabled" : ""}>${esc(t("rvCsv"))}</button></p>
         <p class="hint">${esc(t("rvPrNote"))}</p></section>
-        <section class="rv-box rv-file"><h3>${esc(t("rvPreview"))}</h3><p class="hint"><code>reviews/${esc(scFileName(s))}</code></p><pre class="rv-pre">${esc(csv)}</pre></section></div>
+        <section class="rv-box rv-file"><h3>${esc(t("rvPreview"))}</h3><p class="hint"><code>${esc(CFG.folder)}/reviews/${esc(scFileName(s))}</code></p><pre class="rv-pre">${esc(csv)}</pre></section></div>
     </details>`;
 }
 function bindScenarioReview(s) {

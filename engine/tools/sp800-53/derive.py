@@ -2,8 +2,8 @@
 """NIST SP 800-53 Rev. 5 links derived through NIST CSF 2.0 (issue #132; NIST IR 8278r1 §2.3.2, Derived Relationship
 Mappings).
 
-Inputs: two official NIST files, kept as downloaded in data/sp800-53/nist/, and the act → CSF / ISO mappings
-(mappings/*.xlsx through engine/scripts/mapdata.py).
+Inputs: two official NIST files, kept as downloaded in engine/catalogs/sp800-53/nist/, and the act → CSF / ISO mappings
+(ua/mappings/*.xlsx through engine/scripts/mapdata.py).
 
   CSF  = Cybersecurity_Framework_v2-0_Concept_Crosswalk_800-53_5_2_0_draft.xlsx   CSF 2.0 -> SP 800-53, release 5.2.0,
          DRAFT; a concept crosswalk: pairs only, no relationship types, strength and comments empty.
@@ -11,9 +11,9 @@ Inputs: two official NIST files, kept as downloaded in data/sp800-53/nist/, and 
          (OLIR); pairs only, no relationship column. Identifiers only are written out, no text.
 
 Outputs (sorted, rerunnable):
-  data/sp800-53/map_csf-2.0_sp800-53r5.csv        the CSF -> SP 800-53 bridge, every pair of CSF
-  data/sp800-53/map_sp800-53r5_iso27001-2022.csv  SP 800-53 -> ISO 27001 pairs, our ISO ids (7.5.1 -> 7.5)
-  data/sp800-53/derived_sp800-53r5.csv            provision -> SP 800-53, one row per pair:
+  engine/catalogs/sp800-53/map_csf-2.0_sp800-53r5.csv        the CSF -> SP 800-53 bridge, every pair of CSF
+  engine/catalogs/sp800-53/map_sp800-53r5_iso27001-2022.csv  SP 800-53 -> ISO 27001 pairs, our ISO ids (7.5.1 -> 7.5)
+  ua/data/sp800-53/derived_sp800-53r5.csv            provision -> SP 800-53, one row per pair:
       relationship  always «related_derived»: the CSF -> SP 800-53 link has no type, and by DRM a derived link takes
                     no type when one of its two links has none (so no subset/superset is inferred);
       via_csf       the CSF subcategories of the provision that lead to the control;

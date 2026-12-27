@@ -1243,7 +1243,7 @@
       "path": "provisions.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "Provisions (requirements) of acts. Generated at publication from the «Вимоги» sheets of mappings/*.xlsx; edit the workbooks, not this file.",
+      "description": "Provisions (requirements) of acts. Generated at publication from the «Вимоги» sheets of ua/mappings/*.xlsx; edit the workbooks, not this file.",
       "schema": {
         "fields": [
           {
@@ -1338,7 +1338,7 @@
       "path": "mappings.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "Provision-to-control mappings (NIST IR 8477; the provision is the focal element). Generated at publication from the framework sheets of mappings/*.xlsx; edit the workbooks, not this file. An empty control_id with no_relationship means no counterpart in the framework. Key: provision_id + framework_id + control_id; control_id is an empty string (not a missing value) in no_relationship rows, hence missingValues: [].",
+      "description": "Provision-to-control mappings (NIST IR 8477; the provision is the focal element). Generated at publication from the framework sheets of ua/mappings/*.xlsx; edit the workbooks, not this file. An empty control_id with no_relationship means no counterpart in the framework. Key: provision_id + framework_id + control_id; control_id is an empty string (not a missing value) in no_relationship rows, hence missingValues: [].",
       "schema": {
         "fields": [
           {
@@ -1773,7 +1773,7 @@
       "path": "reviews.csv",
       "format": "csv",
       "encoding": "utf-8",
-      "description": "Signed reviews of mappings: one row per reviewer's verdict on one link (provision, framework, control), from the files in reviews/. A mapping's status on the site (checked once, reviewed, under discussion) and its review history are computed from these rows. Generated at publication by engine/scripts/build.py.",
+      "description": "Signed reviews of mappings: one row per reviewer's verdict on one link (provision, framework, control), from the files in ua/reviews/. A mapping's status on the site (checked once, reviewed, under discussion) and its review history are computed from these rows. Generated at publication by engine/scripts/build.py.",
       "x-source": "reviews",
       "schema": {
         "fields": [

@@ -9,15 +9,14 @@ from playwright.sync_api import sync_playwright
 site, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
 WIDTHS = ((1280, "d"), (390, "m")) if len(sys.argv) < 4 else ((1280, "d"),)
 ROUTES = {
- "home": "#/home?lang=uk", "craft1": "#/craft?lang=uk&step=1", "craft-soa": "#/craft?lang=uk&s=banks,personal-data&step=soa&fw=iso27001-2022",
- "craft-scen": "#/craft?lang=uk&s=banks&step=scenarios", "controls": "#/controls?lang=uk&s=banks&fw=iso27001-2022",
+ "home": "#/home?lang=uk", "who": "#/craft?lang=uk&step=who", "isms": "#/craft?lang=uk&s=banks,personal-data&step=isms",
+ "take": "#/craft?lang=uk&s=banks,personal-data&step=take",
+ "risks-scen": "#/risks?lang=uk&s=banks&step=scenarios", "controls": "#/controls?lang=uk&s=banks&fw=iso27001-2022",
  "system": "#/controls?lang=uk&fw=sp800-53r5&b=moderate", "sources": "#/sources?lang=uk&s=state-bodies",
  "sources-eu": "#/sources?lang=uk&scope=reference&s=saas,eu-customers", "about": "#/about?lang=uk", "contribute": "#/contribute?lang=en",
  "guide": "#/guide?lang=uk&page=grc", "method": "#/method?lang=uk", "review": "#/review?lang=uk",
  "inbox": "#/inbox?lang=uk", "articles": "#/articles?lang=uk", "mapping": "#/mapping?lang=uk",
  "scenarios": "#/scenarios?lang=uk", "subscribe": "#/subscribe?lang=uk", "text": "#/text?lang=uk&id=ua-law-2163-viii", "risks": "#/risks?lang=uk",
- "translations": "#/translations?lang=uk", "translations-csf": "#/translations?lang=uk&std=csf-2.0&fn=GV",
- "translations-sp800-53": "#/translations?lang=uk&std=sp800-53&fn=AC",
 }
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

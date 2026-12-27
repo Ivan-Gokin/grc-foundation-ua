@@ -231,7 +231,10 @@ def check_checklists(prov_rows, sectors, src_rows):
         return
     docs = load("documents.csv")
     doc_ids = unique("documents.csv", docs)
+    topics = {r["id"] for r in load("topics.csv")}
     for r in docs:
+        if r["topic_id"] not in topics:
+            err("documents.csv", r, f"unknown topic_id '{r['topic_id']}' (engine/catalogs/topics.csv)")
         if r["policy_id"] and r["policy_id"] not in POLICIES:
             err("documents.csv", r, f"unknown policy_id '{r['policy_id']}' (data/policies.csv)")
         if not r["sort"].isdigit():

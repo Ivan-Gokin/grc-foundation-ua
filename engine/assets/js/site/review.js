@@ -383,7 +383,7 @@ function reviewSignHtml() {
         </section>
         <section class="rv-box rv-file">
           <h2>${esc(t("rvPreview"))}</h2>
-          <p class="hint"><code>reviews/${esc(reviewFileName())}</code></p>
+          <p class="hint"><code>${esc(CFG.folder)}/reviews/${esc(reviewFileName())}</code></p>
           <pre class="rv-pre">${esc(csv)}</pre>
           <p><button type="button" class="link-btn" id="rv-reset">${esc(t("rvStartOver"))}</button></p>
         </section>

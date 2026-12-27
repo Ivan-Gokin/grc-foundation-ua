@@ -15,7 +15,7 @@ export function parentNoteHtml() {
       ${esc(t("craftParentPick"))} ${kidsOf(id).map((k) => `<button type="button" class="link-btn" data-swap="${esc(id)}" data-to="${esc(k)}">${esc(secLabel(k))}</button>`).join(" · ")}</p>`).join("");
 }
 // the swap buttons of parentNoteHtml(): replace the bare code by the picked narrower one
-function bindSwap(root, rerender) {
+export function bindSwap(root, rerender) {
   root.querySelectorAll("button[data-swap]").forEach((b) => { b.onclick = () => { S.sectors = S.sectors.filter((x) => x !== b.dataset.swap).concat(b.dataset.to); rerender(); }; });
 }
 export function sectorChips(withSearch = true) {
