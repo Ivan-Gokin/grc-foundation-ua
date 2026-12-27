@@ -1,5 +1,5 @@
-// A reader for the small subset of YAML the test fixtures use (ua/tests/golden/golden_personas.yaml,
-// ua/tests/parity/parity_cases.yaml), so the Node tests need no dependency: block mappings and sequences by
+// A reader for the small subset of YAML the test fixtures use (<country>/tests/golden/golden_personas.yaml,
+// <country>/tests/parity/parity_cases.yaml), so the Node tests need no dependency: block mappings and sequences by
 // indentation, «# comments» on lines of their own, plain or quoted scalars, and flow values written as JSON ([...], {...}).
 // Anything else throws, so a fixture that strays from the subset fails loudly rather than reading wrong.
 // The files stay ordinary YAML: python3 -c "import yaml; yaml.safe_load(open(F))" reads them the same way.

@@ -1,0 +1,9 @@
+id,origin,name_en,name_uk,url
+ua-nbu-interaction,ua,Procedure for interaction with the NBU,Регламент взаємодії з НБУ,
+ua-official-records,ua,Instruction on records containing official information,Інструкція з діловодства зі службовою інформацією,
+ua-state-secrets,ua,State secrets protection procedure (security unit),Регламент захисту державної таємниці (режимно-секретний орган),
+ua-cyber-unit,ua,Regulation on the cyber protection unit,Положення про підрозділ з кіберзахисту,
+ua-target-profile,ua,System target security profile,Цільовий профіль безпеки системи,
+ua-security-authorization,ua,Security authorisation procedure,Регламент авторизації з безпеки,
+ua-payment-products,ua,Requirements for payment products and e-payment instruments (outside the ISMS),Вимоги до платіжних продуктів та ЕПЗ (поза СУІБ),
+ua-bank-governance,ua,Bank risk management and internal control documents (outside the ISMS),Документи системи управління ризиками та внутрішнього контролю банку (поза СУІБ),

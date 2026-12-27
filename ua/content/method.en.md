@@ -17,7 +17,7 @@ The main value is the data; the site only presents it. The rules it is built by 
 
 ## Base standards
 
-The basis is the standards Ukrainian regulators rely on: **ISO/IEC 27001:2022** and **NIST CSF 2.0** for the organisation's management system, and **NIST SP 800-53 Rev. 5** for information systems. How to choose between the first two: [“Your ISMS” → “Standard”](#/craft?step=isms).
+The basis is the standards Ukrainian regulators rely on: **ISO/IEC 27001:2022** and **NIST CSF 2.0** for the organisation's management system, and **NIST SP 800-53 Rev. 5** for information systems. How to choose between the first two: [“Your ISMS” → “Standard”](craft#step=isms).
 
 NIST standards are not one document but a family of different types. The most common mistake is confusing a management framework with a control catalogue:
 
@@ -29,7 +29,7 @@ NIST standards are not one document but a family of different types. The most co
 | **<span class="nw">NIST SP 800-53B</span>** | Control baselines | Baseline security profiles (SSSCIP Orders No. 409 dated 30 June 2025, No. 419 dated 2 July 2025, No. 843 dated 17 December 2025) |
 | **<span class="nw">NIST SP 800-61</span>** | Incident response methodology | First SSSCIP Order No. 570 dated 3 July 2023 (an adaptation of NIST SP 800-61 Rev. 2), now a national approach: CMU Resolution No. 1533 dated 26 November 2025 and SSSCIP Order No. 143 dated 18 February 2026 |
 
-The whole architecture resembles the US FISMA, which obliges federal agencies to build security on NIST standards. Security authorisation against profiles plays the role of the authority to operate (ATO), the procedure for assessing the state of cyber protection that of continuous monitoring, and the requirement to have a head of cyber protection in every public authority mirrors FISMA's CISO requirement. How these documents connect is shown by the [key chains](#/sources?scope=core#chain-isms-baseline); more on how NIST standards were adapted is in the author's article ["We have FISMA at home"](https://www.linkedin.com/pulse/%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%BD%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F-%D0%BA%D1%81%D0%B7%D1%96-%D1%87%D0%B8-%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%B8-nist-ivan-gokin-beh7f) (in Ukrainian).
+The whole architecture resembles the US FISMA, which obliges federal agencies to build security on NIST standards. Security authorisation against profiles plays the role of the authority to operate (ATO), the procedure for assessing the state of cyber protection that of continuous monitoring, and the requirement to have a head of cyber protection in every public authority mirrors FISMA's CISO requirement. How these documents connect is shown by the [key chains](sources#scope=core&at=chain-isms-baseline); more on how NIST standards were adapted is in the author's article ["We have FISMA at home"](https://www.linkedin.com/pulse/%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%BD%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F-%D0%BA%D1%81%D0%B7%D1%96-%D1%87%D0%B8-%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%B8-nist-ivan-gokin-beh7f) (in Ukrainian).
 
 These standards do not exclude others. Mappings are tied to specific provisions of acts, so they can be carried over to any other standard (ISO 22301, ISO/IEC 27701, CIS Controls) through published crosswalks between standards.
 
@@ -114,7 +114,7 @@ Ukrainian requirements sit on several levels: a law instructs the Cabinet of Min
 - **Changes show at once.** When an act is amended or repealed, the chain shows which acts and controls it affects. Repealed acts are hidden, not deleted, to keep the history.
 - **Every act has a permanent identifier.** For EU acts it is the official ELI. For Ukrainian acts it is an identifier following the ELI pattern (for example, `eli/ua/vru/law/2017/2163-viii`), because Ukraine has no official ELI yet. The chains are available to software as JSON-LD.
 
-The key chains in [Legal sources](#/sources?scope=core#chain-isms-baseline) show best how to read chains: how a law leads to the baseline ISMS measures, and how the requirements for information systems themselves are set. Each step there says what exactly it requires.
+The key chains in [Legal sources](sources#scope=core&at=chain-isms-baseline) show best how to read chains: how a law leads to the baseline ISMS measures, and how the requirements for information systems themselves are set. Each step there says what exactly it requires.
 
 ## How the data is updated and checked
 
@@ -123,8 +123,8 @@ The key chains in [Legal sources](#/sources?scope=core#chain-isms-baseline) show
 - **Automatic checks.** After every change a script checks the data: required fields, identifiers, links between acts, provisions and controls, allowed values. If there is an error, the site is not updated.
 - **Review status.** "Who it applies to" tags and mappings go from "AI, not read" to "draft" to "reviewed". "Reviewed" is set by a second person, not by the author of the mapping. Anything not reviewed is marked on the site and in every file.
 - **Grounds.** When a provision, its "who it applies to" or a mapping rests not directly on the act text but on an interpretation, the row is marked "author's assumption" (a working assumption until the regulator clarifies), "regulator's position" (a published clarification, with its source) or "established practice". The interpretation itself is written once in the decision register (`data/decisions.csv`), with an id and a date; the site shows it in the row's details and the download on a separate sheet. The mark shows next to the requirement, on the locked SoA or target-profile row and in the download; it is replaced once the regulator speaks.
-- **Versions.** Every data release has a version number and a date; what changed is in the [changelog](https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/CHANGELOG.md).
-- **Changes in legislation.** Amended and repealed acts are not deleted: their status is updated and the chains show what it affects. How to report errors and new acts is in [About](#/about).
+- **Versions.** Every data release has a version number and a date; what changed is in the [changelog](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/blob/main/CHANGELOG.md).
+- **Changes in legislation.** Amended and repealed acts are not deleted: their status is updated and the chains show what it affects. How to report errors and new acts is in [About](about).
 
 ### Review share and review order
 
@@ -138,7 +138,7 @@ The acts whose errors spread furthest should be reviewed first, so the acts are 
 - **Locks in an SoA:** distinct controls that the provisions of an act in force and mandatory (recommendations aside) make required in an SoA or a CSF target profile.
 - **A decision, a chain step or an act issued under this one** (`data/decisions.csv`, `data/chain_steps.csv`, `data/source_relations.csv`) weighs five rows: each repeats one wrong reading of the act in other places.
 
-The first acts of the list are on [How to contribute](#/contribute); the whole list is in `review_priority.csv`. To follow one act, subscribe to its Atom feed (linked from the act's page): each entry gives a new wording, provisions and mappings added, changed and removed, and changed parameters, with links to the provisions' permanent addresses.
+The first acts of the list are on [How to contribute](contribute); the whole list is in `review_priority.csv`. To follow one act, subscribe to its Atom feed (linked from the act's page): each entry gives a new wording, provisions and mappings added, changed and removed, and changed parameters, with links to the provisions' permanent addresses.
 
 ## Use of AI
 
@@ -206,6 +206,6 @@ The project's data can be loaded into a GRC system.
   - Where a row has a legal value («Параметр за законом»), the mapping into the act gives only partial coverage: an implemented control does not yet prove the legal value is met. The value is in the mapping's annotation.
   - "Applies only to" becomes implementation groups. Groups can only express "any of", so conditions with "and" or "not" are taken more widely, and the exact condition is in the requirement's annotation. A provision for everyone is in every group of its act.
   - Mappings generated by AI are marked «ШІ, не вичитано» (AI, not reviewed) in the annotations: CISO Assistant has no field for review status.
-- **OSCAL.** NIST's open format for control catalogues, profiles with parameters and implementation state. Various GRC tools read it; we will build it on request, so let us know (contacts in [About](#/about)).
+- **OSCAL.** NIST's open format for control catalogues, profiles with parameters and implementation state. Various GRC tools read it; we will build it on request, so let us know (contacts in [About](about)).
 
 What cannot be carried over: the Statement of Applicability itself, that is your decisions (applicable or not, justification, status, evidence). They are the result of your assessment, which is created in the GRC system; the imported libraries supply its requirements and legal basis.

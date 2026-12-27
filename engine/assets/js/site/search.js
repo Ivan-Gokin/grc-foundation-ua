@@ -1,5 +1,5 @@
 // The search field in the header.
-import { D, L, S, esc, fmt, t } from "./core.js";
+import { D, L, S, esc, fmt, go, t } from "./core.js";
 import { controlName, reqStats, shortRef } from "./model.js";
 import { scData } from "./scenarios.js";
 
@@ -17,10 +17,10 @@ function searchIndex() {
   // «Постанова … № 95»; both are searched
   const about = (x) => { const ti = L(x, "title") || "", de = (L(x, "description") || "").split(/(?<=\.)\s/)[0];
     return /№|No\./.test(ti) && de ? de.replace(/\.$/, "") : ti; };
-  const acts = D.sources.map((x) => ({ g: "acts", id: shortRef(x), name: about(x), extra: `${L(x, "title")} ${L(x, "description")}`, href: `#/sources?act=${encodeURIComponent(x.id)}` }));
+  const acts = D.sources.map((x) => ({ g: "acts", id: shortRef(x), name: about(x), extra: `${L(x, "title")} ${L(x, "description")}`, href: `sources#act=${encodeURIComponent(x.id)}` }));
   const ctl = (fw, g) => (D.controls[fw] || []).filter((c) => ["control", "subcategory", "requirement"].includes(c.level))
-    .map((c) => ({ g, id: c.id, name: controlName(fw, c), href: `#/controls?fw=${fw}&all=1&drafts=1&only=0&q=${encodeURIComponent(c.id)}` }));
-  const sc = scData ? scData.scenarios.map((x) => ({ g: "sc", id: x.id, name: x["title_" + S.lang] || x.title_uk, href: `#/scenarios?id=${encodeURIComponent(x.id)}` })) : [];
+    .map((c) => ({ g, id: c.id, name: controlName(fw, c), href: `controls#fw=${fw}&all=1&drafts=1&only=0&q=${encodeURIComponent(c.id)}` }));
+  const sc = scData ? scData.scenarios.map((x) => ({ g: "sc", id: x.id, name: x["title_" + S.lang] || x.title_uk, href: `scenarios#id=${encodeURIComponent(x.id)}` })) : [];
   const all = [...acts, ...ctl("iso27001-2022", "iso"), ...ctl("csf-2.0", "csf"), ...sc];
   all.forEach((r) => { r.key = normQ(`${r.id} ${r.name} ${r.extra || ""}`); r.idk = normQ(r.id); });
   searchIx = { all, sc: !!scData };
@@ -62,8 +62,8 @@ export function bindHeaderSearch() {
     if (!v) {
       const card = (href, k, d) => `<a class="hs-card" href="${href}"><b>${esc(t(k))}</b><span>${esc(d)}</span></a>`;
       pop.innerHTML = `<p class="hs-head">${esc(t("searchBrowse"))}</p><div class="hs-cards">
-            ${card("#/sources", "navSources", actsMenuLine())}${card("#/controls", "navControls", t("navControlsD"))}
-            ${card("#/scenarios", "navScenarios", t("navScenariosD"))}${card("#/about#about-ncs", "navMap", t("navMapD"))}</div>
+            ${card("sources", "navSources", actsMenuLine())}${card("controls", "navControls", t("navControlsD"))}
+            ${card("scenarios", "navScenarios", t("navScenariosD"))}${card("about#about-ncs", "navMap", t("navMapD"))}</div>
           <p class="hs-head">${esc(t("searchTry"))}</p><p class="hs-try">${t("searchExamples").split("|").map((x) => `<button type="button" class="link-btn" data-try="${esc(x)}">${esc(x)}</button>`).join(" · ")}</p>`;
       pop.querySelectorAll("[data-try]").forEach((b) => b.addEventListener("mousedown", (e) => { e.preventDefault(); q.value = b.dataset.try; draw(); }));
       open(true);
@@ -77,7 +77,7 @@ export function bindHeaderSearch() {
       return `<p class="hs-head">${esc(t("searchGroup_" + g))}</p>${rows.map((r) => `<a class="hs-row" role="option" id="hs-o${n++}" aria-selected="false" href="${r.href}"><span class="hs-id">${markHit(r.id, v)}</span><span>${markHit(r.name, v)}</span></a>`).join("")}`;
     }).join("");
     pop.innerHTML = `${hits.length ? `<p class="hs-count">${esc(fmt(t("searchCount"), hits.length, v))}</p>${groups}` : `<p class="hs-count">${esc(fmt(t("searchNone"), v))}</p>`}
-        <a class="hs-all" role="option" id="hs-o${n}" aria-selected="false" href="#/sources?q=${encodeURIComponent(v)}">${esc(fmt(t("searchAll"), v))}</a>`;
+        <a class="hs-all" role="option" id="hs-o${n}" aria-selected="false" href="sources#q=${encodeURIComponent(v)}">${esc(fmt(t("searchAll"), v))}</a>`;
     open(true);
   };
   q.addEventListener("focus", draw);
@@ -86,11 +86,11 @@ export function bindHeaderSearch() {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (pop.hidden) draw(); setActive(active + (e.key === "ArrowDown" ? 1 : -1)); }
     else if (e.key === "Enter") {
       const os = options(), o = os[active >= 0 ? active : 0];
-      if (o) { e.preventDefault(); location.hash = o.getAttribute("href"); open(false); q.blur(); }
+      if (o) { e.preventDefault(); go(o.getAttribute("href")); open(false); q.blur(); }
     } else if (e.key === "Escape") { open(false); q.blur(); }
   });
   // a click on a result navigates (mousedown keeps focus long enough for the link to work); leaving the box closes it
   pop.addEventListener("mousedown", (e) => { if (e.target.closest("a")) e.preventDefault(); });
-  pop.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { location.hash = a.getAttribute("href"); open(false); q.value = ""; } });
+  pop.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { open(false); q.value = ""; } });
   box.addEventListener("focusout", () => setTimeout(() => { if (!box.contains(document.activeElement)) open(false); }, 0));
 }

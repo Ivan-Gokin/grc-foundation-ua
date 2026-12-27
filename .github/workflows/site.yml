@@ -42,12 +42,13 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
-          OWNER: ${{ github.repository_owner }}
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           git fetch --no-tags origin "$BASE"  # no --depth: it would make the clone shallow and drop the history the laws feeds need
           edited=$(git diff --name-only --diff-filter=MDR "$BASE" HEAD -- 'ua/reviews/*.csv')
-          if [ -n "$edited" ] && [ "$AUTHOR" != "$OWNER" ]; then
+          # who maintains the project: "maintainers" in meta.json as it stands on main, not as this pull request has it
+          keep=$(git show "$BASE:ua/data/meta.json" | python3 -c 'import json, sys; print(" ".join(json.load(sys.stdin).get("maintainers", [])))')
+          if [ -n "$edited" ] && [[ " $keep " != *" $AUTHOR "* ]]; then
             echo "::error::only the maintainer changes existing review files: $edited"; exit 1
           fi
           added=$(git diff --name-only --diff-filter=A "$BASE" HEAD -- 'ua/reviews/*.csv')

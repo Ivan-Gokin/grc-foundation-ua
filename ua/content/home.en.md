@@ -8,19 +8,20 @@
 
 <p class="hf-lead">One ISMS for all your acts, with no duplicated requirements. Say who you are, look over your ISMS topic by topic, and take away an Excel file: which ISO 27001 or NIST CSF controls you need, which provision of which act says so, and which attacks on your sector they protect against.</p>
 
-<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=who">Start</a><a class="btn btn-lg" href="#/craft?step=isms&s=banks,personal-data">Example for a bank</a></p>
-<p class="home-alt">Only need the risk scenarios? <a href="#/risks?step=landscape">Who attacks your sector →</a></p>
+<p class="home-cta"><a class="btn btn-primary btn-lg" href="craft#step=who">Start</a><a class="btn btn-lg" href="craft#step=isms&s=banks,personal-data">Example for a bank</a></p>
+<p class="home-alt">Only need the risk scenarios? <a href="risks#step=landscape">Who attacks your sector →</a></p>
 
-<figure class="hf-art"><img class="hf-art-light" src="assets/img/hero-machine.en.light.svg" alt="" width="460" height="300"><img class="hf-art-dark" src="assets/img/hero-machine.en.dark.svg" alt="" width="460" height="300"></figure>
+<figure class="hf-art"><picture><source media="(max-width: 600px)" srcset="assets/img/hero.en.small.svg" width="360" height="424"><img src="assets/img/hero.en.svg" alt="Requirements of different acts go into a mincer, and one list comes out: an ISMS of 16 topics" width="588" height="484"></picture></figure>
 
 </section>
 
 <p class="hf-note">It takes about a minute. Your answers are not sent anywhere.</p>
 
-<ol class="hf-how hf-how-3" aria-label="Three steps">
-<li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Who you are</b><span>A few questions: what you do, what information you process, whether you run critical infrastructure.</span></a></li>
-<li><a href="#/craft?step=isms"><span class="hf-how-n">2</span><b>Your ISMS</b><span>Sixteen topics, from leadership to backups: what to do, by when, which of it is mandatory, and who attacks your sector.</span></a></li>
-<li><a href="#/craft?step=take"><span class="hf-how-n">3</span><b>Take it away</b><span>A Statement of Applicability in Excel or CISO Assistant: the controls, the provisions of the acts they come from, and the scenarios they protect against.</span></a></li>
+<ol class="hf-how hf-how-4" aria-label="Four steps">
+<li><a href="craft#step=who"><span class="hf-how-n">1</span><b>Who you are</b><span>A few questions: what you do, what information you process, whether you run critical infrastructure.</span></a></li>
+<li><a href="craft#step=isms"><span class="hf-how-n">2</span><b>Your ISMS</b><span>Sixteen topics, from leadership to backups: what to do, by when, which of it is mandatory, and who attacks your sector.</span></a></li>
+<li><a href="craft#step=systems&isms=0"><span class="hf-how-n">3</span><b>Your systems</b><span>NIST SP 800-53 for systems with state, official-use or NATO information. You can start here, without the ISMS.</span></a></li>
+<li><a href="craft#step=take"><span class="hf-how-n">4</span><b>Take it away</b><span>A Statement of Applicability in Excel or CISO Assistant: the controls, the provisions of the acts they come from, and the scenarios they protect against.</span></a></li>
 </ol>
 
 
@@ -41,15 +42,15 @@
 <p class="hf-ctl"><span class="hf-ctl-id">A.8.19</span> <span class="hf-ctl-name">Control software installation on operational systems</span></p>
 <p class="hf-tags"><span class="hf-tag hf-tag-yes">Applicable: yes</span><span class="hf-tag hf-tag-ai">AI, not yet checked</span></p>
 <dl class="hf-row">
-<dt>Legal basis</dt><dd><a href="#/sources?act=ua-nbu-95-2017">NBU Resolution No. 95</a>, paras 70, 72–74 of section IV</dd>
+<dt>Legal basis</dt><dd><a href="sources#act=ua-nbu-95-2017">NBU Resolution No. 95</a>, paras 70, 72–74 of section IV</dd>
 <dt>What the act requires</dt><dd>staff without administrator rights cannot install software themselves; only official versions supported by the vendor</dd>
-<dt>Which attacks</dt><dd><a href="#/scenarios?id=S7">S7</a>: malware installed as a "protection tool" from an e-mail posing as a cybersecurity authority</dd>
+<dt>Which attacks</dt><dd><a href="scenarios#id=S7">S7</a>: malware installed as a "protection tool" from an e-mail posing as a cybersecurity authority</dd>
 <dt>Where it goes</dt><dd><a href="https://www.cisecurity.org/wp-content/uploads/2020/06/Configuration-Management-Policy.docx" target="_blank" rel="noopener">Configuration Management Policy</a> (CIS template)</dd>
 </dl>
 </section>
 </div>
 
-<p class="hf-more-link">What to do with the draft next, and what stays with your own tool: <a href="#/about#workflow">from the draft to an ISMS →</a></p>
+<p class="hf-more-link">What to do with the draft next, and what stays with your own tool: <a href="about#workflow">from the draft to an ISMS →</a></p>
 
 <section class="hf-sec" aria-labelledby="hf-limits">
 
@@ -71,8 +72,8 @@
 <div class="hf-status">
 <div class="hf-card hf-acts-card">
 <div id="home-acts"></div>
-<p class="hf-small">Mappings rest only on official texts. Disputed interpretations are recorded in the <a href="#/method#how-the-data-is-updated-and-checked">decision register</a>.</p>
-<p class="hf-links"><a href="#/sources">All acts</a><a href="#/about#data-status">All quality figures</a><a href="#/method">Methodology</a></p>
+<p class="hf-small">Mappings rest only on official texts. Disputed interpretations are recorded in the <a href="method#how-the-data-is-updated-and-checked">decision register</a>.</p>
+<p class="hf-links"><a href="sources">All acts</a><a href="about#data-status">All quality figures</a><a href="method">Methodology</a></p>
 </div>
 <div id="home-review"></div>
 </div>

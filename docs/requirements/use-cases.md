@@ -17,6 +17,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | [UC-B7](#uc-b7) | Take the result away | yes |  |
 | [UC-B8](#uc-b8) | Explain a requirement to an auditor | yes |  |
 | [UC-B9](#uc-b9) | Come back to a client's profile | partly | [#163](../../../../issues/163) |
+| [UC-B10](#uc-b10) | Build a control set for one system | yes |  |
 | [UC-L1](#uc-l1) | Start from a baseline that fits my size | no | [#195](../../../../issues/195) |
 | [UC-L2](#uc-l2) | Validate a baseline | no |  |
 | [UC-R1](#uc-r1) | Pick an act I know | yes |  |
@@ -31,6 +32,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | [UC-S5](#uc-s5) | Use and cite the data | partly | [#169](../../../../issues/169) |
 | [UC-S6](#uc-s6) | Read a foreign country's rules in terms I know | partly |  |
 | [UC-S7](#uc-s7) | Learn on a worked example | no |  |
+| [UC-S8](#uc-s8) | Compare translations of a standard | yes |  |
 | [UC-M1](#uc-m1) | Mark what I already have and see the gaps | no |  |
 | [UC-M2](#uc-m2) | Learn what changed and what it means for me | partly | [#167](../../../../issues/167) |
 | [UC-I1](#uc-i1) | Build automation on the requirements | yes |  |
@@ -147,6 +149,20 @@ As an adviser with several clients, I want to save each client's answers and ope
 - [x] One profile can be remembered in the browser.
 - [ ] A profile can be saved to a file and opened on another computer, with nothing sent to a server.
 - [ ] An opened profile says which data version it was made with and what has changed since.
+
+<a id="uc-b10"></a>
+
+### UC-B10 Build a control set for one system
+
+Built: yes · agreed 2026-12-27 · checks: end-to-end
+
+As the owner of an information system or its supplier, I want the controls and values that the system must have, so that I can protect it without building the whole ISMS first.
+
+- [x] The path says whether the answers call for a separate control set for systems, and which one.
+- [x] What the set requires stands apart from what other acts only suggest.
+- [x] The step can be reached without the ISMS, and the reader is told that the duties of the organisation stay.
+- [x] The result downloads on its own or together with the ISMS.
+- [x] Controls and requirements of the organisation can be carried over into the set, all or only those two crosswalks confirm, and each can be taken out or added.
 
 ## Baselines
 
@@ -318,6 +334,17 @@ As a student or teacher, I want an invented organisation with a task and a worke
 - [ ] The exercise runs on the public site, needs no account and fits one class.
 - [ ] The worked answer names the data version, and a check fails when new data changes it.
 
+<a id="uc-s8"></a>
+
+### UC-S8 Compare translations of a standard
+
+Built: yes · agreed 2026-12-27 · checks: end-to-end
+
+As a researcher or a translator, I want the published versions of a standard in my language side by side with the original, so that I see where the terms differ.
+
+- [x] Any two versions can be compared, and the words that differ are marked.
+- [x] Each version says what status it has and who holds the rights to it.
+
 ## Maintain
 
 For an organisation that already has an ISMS.
@@ -363,10 +390,10 @@ As a GRC engineer, I want the requirements as clean, versioned data, so that I c
 
 ### UC-I2 Add another country
 
-Built: partly · agreed 2026-12-23 · checks: by hand · issues: [#158](../../../../issues/158)
+Built: partly · agreed 2026-12-23 · checks: engine-names-no-country, by hand · issues: [#158](../../../../issues/158)
 
 As a team in another country, I want to add my acts without touching the program, so that I maintain law and not code.
 
 - [x] A country's data is a pack in a published format.
-- [ ] The program holds no rule that belongs to one country.
+- [x] The program holds no rule that belongs to one country.
 - [ ] The site says what a pack does not cover.

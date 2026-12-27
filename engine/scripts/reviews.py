@@ -9,10 +9,10 @@ Files are only ever added; the maintainer fills «outcome» when a round is proc
     python3 engine/scripts/reviews.py check --author LOGIN FILE…  # CI: rows must name the PR author
     python3 engine/scripts/reviews.py inbox [--by act|control] [--out inbox.md] [--json inbox.json]
     python3 engine/scripts/reviews.py apply outcomes.csv          # a round: write the maintainer's outcomes into reviews/*.csv
-    python3 engine/scripts/reviews.py ops [--out ops.jsonl]       # turn accepted verdicts into edit ops for ua/tools/review/apply_ops.py
+    python3 engine/scripts/reviews.py ops [--out ops.jsonl]       # turn accepted verdicts into edit ops for <country>/tools/review/apply_ops.py
     python3 engine/scripts/reviews.py sample                      # draw data/review_sample.csv, the random sample the site offers
 
-Columns (ua/reviews/README.md explains them):
+Columns (<country>/reviews/README.md explains them):
     provision_id, framework, control, verdict, proposed_control, comment, reviewer, credit, data_version, outcome, note
 
 «credit» is the name the reviewer agreed to have published on the site; empty means do not list them.
@@ -377,7 +377,7 @@ def apply_outcomes(path, ds, directory=REVIEWS, dry_run=False):
 
 
 def human_ops(rows, ds):
-    """Edit operations (ua/tools/review/apply_ops.py) for what the maintainer accepted, over the whole log, so that a
+    """Edit operations (<country>/tools/review/apply_ops.py) for what the maintainer accepted, over the whole log, so that a
     person's review reaches the workbooks the same way an AI chair's rulings do. Returns (ops, by hand).
 
     - A link with an accepted «correct» and no accepted «wrong» or «missing»: review_status reviewed, reviewed_by the
@@ -476,7 +476,7 @@ def main():
     ap_.add_argument("outcomes", help="outcomes.csv")
     ap_.add_argument("--dir", help="review files are in this folder instead of reviews/")
     ap_.add_argument("--dry-run", action="store_true", help="report what would change, write nothing")
-    o = sub.add_parser("ops", help="edit ops (ua/tools/review/apply_ops.py) for every accepted verdict not yet in the workbooks")
+    o = sub.add_parser("ops", help="edit ops (<country>/tools/review/apply_ops.py) for every accepted verdict not yet in the workbooks")
     o.add_argument("--out", help="write the ops here as JSON Lines (default: print)")
     o.add_argument("--dir", help="read review files from this folder instead of reviews/")
     sub.add_parser("sample", help="draw data/review_sample.csv (only if it does not exist)")

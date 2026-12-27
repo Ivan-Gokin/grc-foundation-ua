@@ -30,14 +30,14 @@ Yet all three approaches rest on the same international models: COSO for interna
 
 | Group | Document | What it sets |
 |---|---|---|
-| Bank internal control | [Law No. 2121-III](#/sources?act=ua-law-2121-iii), Art. 44 | Internal control with risk management and internal audit; three levels of control |
-| | [NBU Regulation No. 88/2019](#/sources?act=ua-nbu-88-2019) | Five components of internal control, three lines of defence, control procedures |
-| | [NBU Regulation No. 64/2018](#/sources?act=ua-nbu-64-2018), Ch. 45-1 of Sec. VI | ICT and information security risk as part of operational risk |
-| | [NBU Regulation No. 95/2017](#/sources?act=ua-nbu-95-2017), items 8, 11, 12 | An ISMS under DSTU ISO/IEC 27001 covering all critical business processes |
-| Public sector | [CMU Resolution No. 1062/2018](#/sources?act=ua-cmu-1062-2018) (under Art. 26(3) of the Budget Code) | Five elements of internal control, steps of risk management |
-| Cyber risk | [CMU Resolution No. 518/2019](#/sources?act=ua-cmu-518-2019), item 6 | Duty to manage risk for CI operators |
-| | [CMU Resolution No. 373/2006](#/sources?act=ua-cmu-373-2006), items 25, 26, 28 | The same for owners of systems with state information resources or restricted information |
-| | [SSSCIP Order No. 402/2026](#/sources?act=ua-ssscip-402-2026) | Cybersecurity Risk Assessment Methodology |
+| Bank internal control | [Law No. 2121-III](sources#act=ua-law-2121-iii), Art. 44 | Internal control with risk management and internal audit; three levels of control |
+| | [NBU Regulation No. 88/2019](sources#act=ua-nbu-88-2019) | Five components of internal control, three lines of defence, control procedures |
+| | [NBU Regulation No. 64/2018](sources#act=ua-nbu-64-2018), Ch. 45-1 of Sec. VI | ICT and information security risk as part of operational risk |
+| | [NBU Regulation No. 95/2017](sources#act=ua-nbu-95-2017), items 8, 11, 12 | An ISMS under DSTU ISO/IEC 27001 covering all critical business processes |
+| Public sector | [CMU Resolution No. 1062/2018](sources#act=ua-cmu-1062-2018) (under Art. 26(3) of the Budget Code) | Five elements of internal control, steps of risk management |
+| Cyber risk | [CMU Resolution No. 518/2019](sources#act=ua-cmu-518-2019), item 6 | Duty to manage risk for CI operators |
+| | [CMU Resolution No. 373/2006](sources#act=ua-cmu-373-2006), items 25, 26, 28 | The same for owners of systems with state information resources or restricted information |
+| | [SSSCIP Order No. 402/2026](sources#act=ua-ssscip-402-2026) | Cybersecurity Risk Assessment Methodology |
 | International | COSO Internal Control — Integrated Framework (2013) | Five components and 17 principles of internal control |
 | | IIA Three Lines Model (2020) | Roles of the governing body, management (first and second lines) and internal audit |
 | | ISO 31000:2018 | Principles, framework and process for managing any kind of risk |
@@ -87,13 +87,13 @@ The real overlap of regimes is in the **public sector**. A budget fund manager r
 3. Keep one risk register with a "regime" field (internal control, cyber, ISMS), so that each report is a filter, not a separate piece of work.
 4. Assign roles to the three lines once and write down who among them is responsible for cyber risk.
 5. Put the deadlines, yearly assessment, policy review, management review, audit report, in one annual calendar.
-6. Map controls to ISO/IEC 27001 and CSF 2.0 so that one control covers the requirements of several acts; that is what [your Statement of Applicability](#/craft?step=who) does.
+6. Map controls to ISO/IEC 27001 and CSF 2.0 so that one control covers the requirements of several acts; that is what [your Statement of Applicability](craft#step=who) does.
 
 ## 8. What is already on the site
 
-- Two chains in the register: ["Cybersecurity risk assessment"](#/sources?scope=core#chain-risk-assessment) and ["Internal control"](#/sources?scope=core#chain-internal-control).
+- Two chains in the register: ["Cybersecurity risk assessment"](sources#scope=core&at=chain-risk-assessment) and ["Internal control"](sources#scope=core&at=chain-internal-control).
 - Mapped to ISO/IEC 27001 and CSF 2.0: Methodology No. 402 (Sections I–VII, 68 rows), NBU Regulations No. 88 and No. 64, Regulation No. 95, Basic Principles No. 1062, Law No. 2121-III, General Requirements No. 518 and Minimum requirements No. 373. All mappings were drafted by AI and have not yet been reviewed by a person.
-- How to assess risk beyond the legal minimum: the [Risk](#/guide?c=risk) chapter of the guide; how to integrate management systems: [GRC engineering](#/guide?c=grc).
+- How to assess risk beyond the legal minimum: the [Risk](guide#c=risk) chapter of the guide; how to integrate management systems: [GRC engineering](guide#c=grc).
 
 ## 9. Sources
 

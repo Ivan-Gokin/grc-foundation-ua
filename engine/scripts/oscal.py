@@ -11,7 +11,7 @@ The build writes into _site/oscal/:
                                            ISO/IEC 27001:2022 with identifiers and the project's own short labels only
   kreslenyk-<framework>.mapping.json       requirement -> control, one mapping per act, with the IR 8477 relationship
 
-OSCAL ids must start with a letter: a provision id loses its colons (ua-law-2163-viii:a5 -> ua-law-2163-viii_a5),
+OSCAL ids must start with a letter: a provision id loses its colons (act-1:a5 -> act-1_a5),
 an ISO clause gets a prefix (4.1 -> clause-4.1); the original id is kept as the prop "label". UUIDs are derived
 from the ids (uuid5), so they stay the same from build to build. engine/scripts/test_oscal.js validates the files
 against the official OSCAL JSON schemas (engine/tools/oscal/schemas/).
@@ -27,8 +27,10 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
+from paths import SITE_URL
+
 OSCAL_VERSION = "1.2.3"
-NS = "https://ivan-gokin.github.io/grc-foundation-ua/ns/oscal"
+NS = SITE_URL + "ns/oscal"
 UUID_NS = uuid.uuid5(uuid.NAMESPACE_URL, NS)
 TOKEN = re.compile(r"^[A-Za-z_][A-Za-z0-9._\-]*$")
 REL = {"equal": "equal-to", "subset_of": "subset-of", "superset_of": "superset-of",
@@ -59,7 +61,7 @@ def clean(s):
 
 def metadata(title, version, now, remarks=""):
     m = {"title": title, "last-modified": now, "version": version or "unversioned", "oscal-version": OSCAL_VERSION,
-         "links": [{"href": "https://ivan-gokin.github.io/grc-foundation-ua/", "rel": "homepage"}]}
+         "links": [{"href": SITE_URL, "rel": "homepage"}]}
     if remarks:
         m["remarks"] = remarks
     return m
@@ -98,7 +100,7 @@ def requirements_catalog(lang, sources, provisions, version, now):
         g = {"id": s["id"], "title": g_title, "props": [prop("jurisdiction", s["jurisdiction"]), prop("kind", s["kind"]),
                                                         prop("status", s["status"])],
              "controls": controls}
-        link = s["eli"] if s["eli"].startswith("http") else "https://ivan-gokin.github.io/grc-foundation-ua/" + s["eli"]
+        link = s["eli"] if s["eli"].startswith("http") else SITE_URL + s["eli"]
         g["links"] = [{"href": link, "rel": "reference"}] + ([{"href": s["url"], "rel": "alternate"}] if s.get("url") else [])
         groups.append(g)
     title = {"uk": "Кресленик відповідності СУІБ: вимоги актів", "en": "Compliant ISMS Kreslenyk: requirements of the acts"}[lang]

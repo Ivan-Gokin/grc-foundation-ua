@@ -1,0 +1,3 @@
+id,controls_file,text_note_uk,text_note_en
+csf-2.0,controls_csf-2.0.csv,Англійський текст — NIST (суспільне надбання); український — офіційний переклад Держспецзв’язку (Наказ Держспецзв’язку № 75 від 30.01.2026),English text: NIST (public domain); Ukrainian: SSSCIP official translation (SSSCIP Order No. 75 of 30.01.2026)
+sp800-53r5,sp800-53/baselines_ua.csv,Назви контролів українською — машинний переклад,Ukrainian control names are machine-translated

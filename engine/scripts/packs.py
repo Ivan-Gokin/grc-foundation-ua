@@ -26,11 +26,13 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from paths import rules
+
 SPEC = "0.2"
 LANG_COL = re.compile(r"^(.+)_(uk|en)$")
 # columns that look like a language column but are not one
 NOT_LANG = {"text_uk_source"}
-# working notes without a language tag: in the pack they are texts in Ukrainian, like every other text (spec v0.2)
+# working notes without a language tag: in the pack they are texts in the country's language, like every other text (spec v0.2)
 UNTAGGED = {"provisions": {"notes": "uk"}, "applicability": {"basis": "uk"}}
 # optional columns of spec v0.2 that the working files do not have yet: the pack writes them empty, so that every
 # pack of this version has the same columns
@@ -39,7 +41,7 @@ OPTIONAL = {"sources": ["binding_scope", "bound_to"], "provisions": ["valid_from
 
 # table -> (file in the site's data/, key columns, how to find its jurisdiction, name in the pack)
 # jurisdiction: "source:<col>" (the jurisdiction of the source in that column), "self" (its own column),
-# "ua" (Ukrainian legal categories, bodies and chains), "shared"
+# "own" (the country's legal categories, bodies and chains), "shared"
 TABLES = {
     "sources": ("sources.csv", ["id"], "self", "sources"),
     "source_types": ("source_types.csv", ["id"], "self_or_shared", "source_forms"),
@@ -49,14 +51,14 @@ TABLES = {
     "applicability": ("applicability.csv", ["source_id", "sector_id", "requires"], "source:source_id", "applicability"),
     "retired_provisions": ("retired_provisions.csv", ["id"], "provision:id", "retired_provisions"),
     "decisions": ("decisions.csv", ["id"], "self", "decisions"),
-    "sectors": ("sectors.csv", ["id"], "ua", "legal_categories"),
-    "sector_groups": ("sector_groups.csv", ["id"], "ua", "legal_category_groups"),
+    "sectors": ("sectors.csv", ["id"], "own", "legal_categories"),
+    "sector_groups": ("sector_groups.csv", ["id"], "own", "legal_category_groups"),
     "actors": ("actors.csv", ["id"], "self", "bodies"),
-    "actor_relations": ("actor_relations.csv", ["from", "relation", "to"], "ua", "body_relations"),
-    "actor_acts": ("actor_acts.csv", ["actor_id", "source_id", "relation"], "ua", "body_acts"),
-    "chains": ("chains.csv", ["id"], "ua", "chains"),
-    "chain_steps": ("chain_steps.csv", ["chain_id", "step"], "ua", "chain_steps"),
-    "approximation": ("approximation.csv", ["source_id"], "ua", "approximation"),
+    "actor_relations": ("actor_relations.csv", ["from", "relation", "to"], "own", "body_relations"),
+    "actor_acts": ("actor_acts.csv", ["actor_id", "source_id", "relation"], "own", "body_acts"),
+    "chains": ("chains.csv", ["id"], "own", "chains"),
+    "chain_steps": ("chain_steps.csv", ["chain_id", "step"], "own", "chain_steps"),
+    "approximation": ("approximation.csv", ["source_id"], "own", "approximation"),
     "jurisdictions": ("jurisdictions.csv", ["id"], "shared", "jurisdictions"),
     "features": ("features.csv", ["id"], "shared", "features"),
     "source_kinds": ("source_kinds.csv", ["id"], "shared", "source_kinds"),
@@ -93,7 +95,7 @@ def lang_of(col):
 
 def origin(table, field, lang, row, src_jur, jur_langs):
     """official: the text is the official one (the act's title in its own language, NIST's English text, the
-    SSSCIP translation of CSF 2.0); project: written or translated by this project."""
+    country's official translation of CSF 2.0); project: written or translated by this project."""
     if table == "sources" and field in ("title", "short_ref") and lang in jur_langs.get(row.get("jurisdiction"), ()):
         return "official"
     if table == "controls_csf-2.0" and field in ("name", "text"):
@@ -120,8 +122,8 @@ def emit(data_dir, out_dir, data_version="", base_url=""):
             return row["jurisdiction"]
         if how == "self_or_shared":
             return row.get("jurisdiction") or "shared"
-        if how == "ua":
-            return "UA"
+        if how == "own":
+            return rules().JURISDICTION
         if how == "shared":
             return "shared"
         if how == "relation":

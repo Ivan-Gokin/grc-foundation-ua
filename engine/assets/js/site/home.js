@@ -30,9 +30,9 @@ function homeActStats() {
 }
 // Acts in the register by kind of document: one bar per group, scaled to 100% of the group's acts and split into
 // done (mapped, or processed without a control counterpart), with requirements and a public text but not yet
-// processed, with requirements but no text available (restricted: ДСК, NATO, paid standards), and without
+// processed, with requirements but no text available (restricted documents, paid standards), and without
 // requirements in force (context, repealed, drafts, not yet in force). The groups are a small table over
-// source_types.csv; every type it does not name falls into «Інше». Ukrainian law (the core register, NATO and
+// source_types.csv; every type it does not name falls into «Інше». The country's law (the core register, NATO and
 // international acts included) first, its total, then EU law apart.
 const AC_PARTS = ["done", "todo", "closed", "none"];
 const actPart = (x) => (!hasReqs(x) ? "none" : reqPart(x));
@@ -57,7 +57,7 @@ function acRow(label, n, cls = "") {
 }
 export function actsChartHtml() {
   const { groups, ua, eu } = actsChartStats();
-  const rows = [...groups.map((g) => [t("acGroup_" + g.id), g.n, ""]), [t("acTotalUa"), ua, " ac-total"], [t("acGroup_eu"), eu, " ac-eu"]];
+  const rows = [...groups.map((g) => [t("acGroup_" + g.id), g.n, ""]), [t("acTotalOwn"), ua, " ac-total"], [t("acGroup_eu"), eu, " ac-eu"]];
   const legend = AC_PARTS.map((p) => `<li><i class="ac-key ac-${p}"></i>${esc(t("acPart_" + p))}</li>`).join("");
   const aria = fmt(t("acAria"), ua.done + ua.todo, ua.done, ua.mapped, ua.processed, ua.closed, ua.all, eu.all);
   // the table spells done out as its two parts, so the reader of a screen reader gets what the tooltip says
@@ -70,14 +70,14 @@ export function actsChartHtml() {
       <div class="ac-rows" role="img" aria-label="${esc(aria)}">${rows.map(([label, n, cls]) => acRow(label, n, cls)).join("")}</div>${table}</figure>`;
 }
 // The invitation to review on the start page: the honest state of the mappings, why a person's check matters, and the
-// way to the review order on #/contribute. Once a person has checked some, the tile counts them as progress.
+// way to the review order on /contribute. Once a person has checked some, the tile counts them as progress.
 function homeInvite(st = homeActStats()) {
   const total = D.mappings.length, done = D.mappings.filter(isReviewed).length, once = D.mappings.filter(isChecked).length;
   const status = done ? [fmt(t("inviteDone"), done, total), st.reviewed.length ? fmt(t("inviteActs"), st.reviewed.length) : "", once > done ? fmt(t("homeCheckedOnce"), once) : ""].filter(Boolean).join(" ")
     : once ? fmt(t("inviteOnce"), once, total) : t("inviteNone");
   return `<section class="hf-card hf-invite" aria-labelledby="hf-invite-t"><h3 class="hf-kicker" id="hf-invite-t">${esc(t("inviteKicker"))}</h3>
       <p class="hf-invite-status">${esc(status)}</p><p class="hf-invite-why">${esc(t("inviteWhy"))}</p>
-      <p class="hf-invite-cta"><a class="btn btn-primary" href="#/contribute#review-order">${esc(t("inviteCta"))}</a></p></section>`;
+      <p class="hf-invite-cta"><a class="btn btn-primary" href="contribute#review-order">${esc(t("inviteCta"))}</a></p></section>`;
 }
 // How many mappings a second person has checked, counted from the data
 export function homeReview() {
@@ -87,7 +87,7 @@ export function homeReview() {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return `<div class="meter-box"><p class="meter-line">${esc(t("homeReviewedLabel"))}<span class="muted">${pct}%</span></p>
       ${meterHtml("", done, total, "teal")}<p class="dmeter-legend">${esc(t("meterLegend"))}${once > done ? " " + esc(fmt(t("homeCheckedOnce"), once)) : ""}</p>
-      <p class="meter-cta"><a class="btn btn-primary" href="#/review?lang=${S.lang}&step=pick">${esc(t("rvCta"))}</a></p></div>`;
+      <p class="meter-cta"><a class="btn btn-primary" href="review#lang=${S.lang}&step=pick">${esc(t("rvCta"))}</a></p></div>`;
 }
 export function heroExample() {
   const ex = CFG.heroExample || {};

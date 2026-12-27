@@ -1,19 +1,19 @@
 // Golden SoA: the regression test for every change to the data model.
-// For the golden personas (ua/tests/golden/golden_personas.yaml) it computes what step 6 of the SoA shows (the controls the law requires, and with the
+// For the golden personas (<country>/tests/golden/golden_personas.yaml) it computes what step 6 of the SoA shows (the controls the law requires, and with the
 // recommended acts) and the acts the profile sees, with the same engine as the site (engine/assets/js/engine.js), and compares the
-// result with ua/tests/golden/soa.json. Any change of a control, a provision behind it or an act fails the test.
+// result with <country>/tests/golden/soa.json. Any change of a control, a provision behind it or an act fails the test.
 //   node engine/scripts/test_soa.js            compare (exit 1 on a difference); reads data/ via the built _site (run build.py first)
 //   node engine/scripts/test_soa.js --update   write the current result as the new golden file (only after a reviewed data change)
 //   node engine/scripts/test_soa.js --data DIR read the tables from DIR instead of _site/data
 const fs = require("fs");
 const path = require("path");
 const KrEngine = require("../assets/js/engine.js");
-const ROOT = path.join(__dirname, "../..");
-const GOLDEN = path.join(ROOT, "ua/tests/golden/soa.json");
+const { ROOT, COUNTRY } = require("./paths.js");
+const GOLDEN = path.join(COUNTRY, "tests/golden/soa.json");
 
-// The reader profiles: ua/tests/golden/golden_personas.yaml (the same personas engine/scripts/test_parity.js and
-// engine/scripts/test_e2e.js run on). A new persona there adds an entry here: run --update and review the diff.
-const PERSONAS = require("./mini_yaml.js").parse(fs.readFileSync(path.join(ROOT, "ua/tests/golden/golden_personas.yaml"), "utf8"), "golden_personas.yaml").personas;
+// The reader profiles: <country>/tests/golden/golden_personas.yaml (the same personas engine/scripts/test_parity.js and
+// <country>/tests/test_e2e.js run on). A new persona there adds an entry here: run --update and review the diff.
+const PERSONAS = require("./mini_yaml.js").parse(fs.readFileSync(path.join(COUNTRY, "tests/golden/golden_personas.yaml"), "utf8"), "golden_personas.yaml").personas;
 const PROFILES = Object.fromEntries(PERSONAS.map((x) => [x.id, x.sectors]));
 const FRAMEWORKS = ["iso27001-2022", "csf-2.0"];
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression test of `reviews.py ops` on a fixed review file (ua/tests/reviews/sample.csv): one link confirmed by two
+"""Regression test of `reviews.py ops` on a fixed review file (<country>/tests/reviews/sample.csv): one link confirmed by two
 reviewers, one called wrong with a proposed control, one «missing». Checks the ops it writes and that apply_ops
 accepts them (dry run). The three links are real rows of mappings/ (Law 2075-IX Art. 8): if they change, the
 verdicts become stale and the test says so; point the sample at other rows then."""

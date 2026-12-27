@@ -151,12 +151,15 @@
   ]
  },
  "system_baselines": {
-  "_about": "A reader who ticked one of these categories needs NIST SP 800-53 for the systems too, with this baseline (sp800-53/profiles.csv) chosen first; the first that fits. related: categories a baseline is marked for on the map of bodies. acts: the act that sets each baseline's values.",
+  "_about": "A reader who ticked one of these categories needs NIST SP 800-53 for the systems too, with this baseline (sp800-53/profiles.csv) chosen first; the first that fits. related: categories a baseline is marked for on the map of bodies. acts: the act that sets each baseline's values. chain: the key chain on the acts page that shows them side by side.",
   "first": [
    ["nato-info", "nato"],
    ["public-restricted", "dsk"],
-   ["public-sir", "open"]
+   ["public-sir", "open"],
+   ["state-suppliers-3", "dsk"],
+   ["state-suppliers-2", "open"]
   ],
+  "chain": "system-baseline",
   "related": {
    "open": ["state-ir", "public-sir", "public-sector", "state-bodies"],
    "dsk": ["public-restricted", "state-ir"],

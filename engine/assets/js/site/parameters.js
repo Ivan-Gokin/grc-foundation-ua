@@ -87,7 +87,7 @@ function drawPrmTable(rows) {
         <thead><tr><th scope="col">${esc(t("prmColSubject"))}</th><th scope="col">${esc(t("prmColValue"))}</th><th scope="col">${esc(t("prmColAct"))}</th><th scope="col">${esc(t("prmColCond"))}</th></tr></thead>
         <tbody>${list.slice(0, n).map((r) => `<tr><th scope="row"><span class="ctl-name">${esc(r.subject)}</span><span class="muted small block">${esc(t("prmKind_" + r.kind))}${r.measure ? ` · <code>${esc(r.measure)}</code>` : ""}</span></th>
           <td data-label="${esc(t("prmColValue"))}"><b class="prm-val">${esc(prmVal(r))}</b></td>
-          <td data-label="${esc(t("prmColAct"))}"><a href="#/mapping?lang=${S.lang}&id=${encodeURIComponent(r.provision_id)}&fw=${encodeURIComponent(r.framework_id)}&c=${encodeURIComponent(r.control_id)}">${esc(src(r) ? sourceRef(src(r)) : prmAct(r))}, ${esc(pref(r))}</a></td>
+          <td data-label="${esc(t("prmColAct"))}"><a href="mapping#lang=${S.lang}&id=${encodeURIComponent(r.provision_id)}&fw=${encodeURIComponent(r.framework_id)}&c=${encodeURIComponent(r.control_id)}">${esc(src(r) ? sourceRef(src(r)) : prmAct(r))}, ${esc(pref(r))}</a></td>
           <td data-label="${esc(t("prmColCond"))}">${esc(r.condition_uk)}<span class="muted small block" title="${esc(t("prmColFrag"))}">«${esc(r.source_fragment_uk)}»</span></td></tr>`).join("")}</tbody></table></div>${moreHtml("params", n, list.length)}` : `<p class="empty">${esc(t("prmNone"))}</p>`}`;
   bindMore(box, "params", () => drawPrmTable(rows), ".prm-table tbody tr");
   box.querySelector("#prm-act").onchange = (e) => { PS.act = e.target.value; drawPrmTable(rows); };

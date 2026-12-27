@@ -6,7 +6,7 @@
 
 ### Як повідомити про вразливість
 
-Не описуйте вразливість у публічному issue. Скористайтеся приватним повідомленням GitHub: вкладка **Security → Report a vulnerability** у [репозиторії](https://github.com/Ivan-Gokin/grc-foundation-ua/security). Якщо такої кнопки немає, створіть [issue](https://github.com/Ivan-Gokin/grc-foundation-ua/issues) лише з проханням про приватний контакт, без подробиць. Сюди належать сайт, файли даних, бібліотеки CISO Assistant, `ciso_assistant_sync.py` і робочий процес збирання; помилки в самих зіставленнях — звичайні issues.
+Не описуйте вразливість у публічному issue. Скористайтеся приватним повідомленням GitHub: вкладка **Security → Report a vulnerability** у [репозиторії](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/security). Якщо такої кнопки немає, створіть [issue](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues) лише з проханням про приватний контакт, без подробиць. Сюди належать сайт, файли даних, бібліотеки CISO Assistant, `ciso_assistant_sync.py` і робочий процес збирання; помилки в самих зіставленнях — звичайні issues.
 
 ### Цілісність завантажень: що гарантовано, а що ні
 
@@ -19,13 +19,13 @@
 
 ```sh
 mkdir kreslenyk && cd kreslenyk
-curl -fsSL --create-dirs -o data/SHA256SUMS  https://ivan-gokin.github.io/grc-foundation-ua/data/SHA256SUMS
-curl -fsSL --create-dirs -o data/mappings.csv https://ivan-gokin.github.io/grc-foundation-ua/data/mappings.csv
-gh attestation verify data/SHA256SUMS --repo Ivan-Gokin/grc-foundation-ua   # чи це файл нашої збірки
+curl -fsSL --create-dirs -o data/SHA256SUMS  https://isms-kreslenyk.github.io/data/SHA256SUMS
+curl -fsSL --create-dirs -o data/mappings.csv https://isms-kreslenyk.github.io/data/mappings.csv
+gh attestation verify data/SHA256SUMS --repo isms-kreslenyk/isms-kreslenyk.github.io   # чи це файл нашої збірки
 sha256sum --check --ignore-missing data/SHA256SUMS                          # чи ваш файл з того самого переліку
 ```
 
-Шляхи в `SHA256SUMS` відлічуються від кореня сайту (`data/…`, `oscal/…`, `packs/…`), тож зберігайте файли з тими самими шляхами. На macOS: `grep ' data/mappings.csv$' data/SHA256SUMS | shasum -a 256 -c`. Перелік оновлюється з кожною збіркою (щоночі): якщо файл не збігся, завантажте обидва ще раз. Бібліотеки CISO Assistant, їхній індекс і скрипт синхронізації можна перевіряти й напряму: `gh attestation verify ua-nbu-95-2017.yaml --repo Ivan-Gokin/grc-foundation-ua`. `gh` потребує входу (`gh auth login` або `GH_TOKEN`).
+Шляхи в `SHA256SUMS` відлічуються від кореня сайту (`data/…`, `oscal/…`, `packs/…`), тож зберігайте файли з тими самими шляхами. На macOS: `grep ' data/mappings.csv$' data/SHA256SUMS | shasum -a 256 -c`. Перелік оновлюється з кожною збіркою (щоночі): якщо файл не збігся, завантажте обидва ще раз. Бібліотеки CISO Assistant, їхній індекс і скрипт синхронізації можна перевіряти й напряму: `gh attestation verify ua-nbu-95-2017.yaml --repo isms-kreslenyk/isms-kreslenyk.github.io`. `gh` потребує входу (`gh auth login` або `GH_TOKEN`).
 
 ### Сайт у браузері
 
@@ -51,7 +51,7 @@ sha256sum --check --ignore-missing data/SHA256SUMS                          # ч
 
 ### Reporting a vulnerability
 
-Please do not describe a vulnerability in a public issue. Use GitHub's private reporting: **Security → Report a vulnerability** in the [repository](https://github.com/Ivan-Gokin/grc-foundation-ua/security). If that button is not there, open an [issue](https://github.com/Ivan-Gokin/grc-foundation-ua/issues) that only asks for a private contact, without details. In scope: the site, the data files, the CISO Assistant libraries, `ciso_assistant_sync.py` and the build workflow; errors in the mappings themselves are ordinary issues.
+Please do not describe a vulnerability in a public issue. Use GitHub's private reporting: **Security → Report a vulnerability** in the [repository](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/security). If that button is not there, open an [issue](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues) that only asks for a private contact, without details. In scope: the site, the data files, the CISO Assistant libraries, `ciso_assistant_sync.py` and the build workflow; errors in the mappings themselves are ordinary issues.
 
 ### Integrity of downloads: what is guaranteed and what is not
 
@@ -64,13 +64,13 @@ Please do not describe a vulnerability in a public issue. Use GitHub's private r
 
 ```sh
 mkdir kreslenyk && cd kreslenyk
-curl -fsSL --create-dirs -o data/SHA256SUMS  https://ivan-gokin.github.io/grc-foundation-ua/data/SHA256SUMS
-curl -fsSL --create-dirs -o data/mappings.csv https://ivan-gokin.github.io/grc-foundation-ua/data/mappings.csv
-gh attestation verify data/SHA256SUMS --repo Ivan-Gokin/grc-foundation-ua   # is it from our build?
+curl -fsSL --create-dirs -o data/SHA256SUMS  https://isms-kreslenyk.github.io/data/SHA256SUMS
+curl -fsSL --create-dirs -o data/mappings.csv https://isms-kreslenyk.github.io/data/mappings.csv
+gh attestation verify data/SHA256SUMS --repo isms-kreslenyk/isms-kreslenyk.github.io   # is it from our build?
 sha256sum --check --ignore-missing data/SHA256SUMS                          # is your file the one it lists?
 ```
 
-Paths in `SHA256SUMS` start at the site's root (`data/…`, `oscal/…`, `packs/…`), so keep the same paths. On macOS: `grep ' data/mappings.csv$' data/SHA256SUMS | shasum -a 256 -c`. The list changes with every build (nightly): if a file does not match, download both again. The CISO Assistant libraries, their index and the sync script can also be verified directly: `gh attestation verify ua-nbu-95-2017.yaml --repo Ivan-Gokin/grc-foundation-ua`. `gh` needs a login (`gh auth login` or `GH_TOKEN`).
+Paths in `SHA256SUMS` start at the site's root (`data/…`, `oscal/…`, `packs/…`), so keep the same paths. On macOS: `grep ' data/mappings.csv$' data/SHA256SUMS | shasum -a 256 -c`. The list changes with every build (nightly): if a file does not match, download both again. The CISO Assistant libraries, their index and the sync script can also be verified directly: `gh attestation verify ua-nbu-95-2017.yaml --repo isms-kreslenyk/isms-kreslenyk.github.io`. `gh` needs a login (`gh auth login` or `GH_TOKEN`).
 
 ### The site in the browser
 

@@ -15,7 +15,7 @@ What is counted:
              mapped to a control; or processed without a counterpart: every provision that could be mapped has a
              mapping row, «—» included, and the others only delegate or define, or the act's requirements are
              mapped in the rows of the acts named in its mapped_via), not done with a public text (the work left),
-             and not done with a restricted text (ДСК, ВСТ, NATO, paid standards), which cannot be mapped publicly
+             and not done with a restricted text (restricted documents, paid standards), which cannot be mapped publicly
              and stays out of the denominator; of the acts with a public text, how many have their text in corpus/
   review     mappings drafted by AI and those a person has checked (reviews attributed to their pull request author, or a maintainer's check);
              acts that went through an AI hostile review (data/ai_reviews.csv), and acts whose last review
@@ -27,9 +27,9 @@ What is counted:
              (data/decisions.csv) count; one written only into a caveat is not seen here
   freshness  acts whose checked edition (data/sources.csv) is the edition of the copy in corpus/
   owner      questions the reviews left to the owner (data/owner_questions.csv), open and decided
-  scenarios  the risk scenario library against its completeness rule (ua/scenarios/README.md): an actor or a
+  scenarios  the risk scenario library against its completeness rule (<country>/scenarios/README.md): an actor or a
              confirmed lack of attribution, victimology, the attack vector, the goal, and controls derived from
-             them; scenarios from CERT-UA reports, from 2026, the sectors they were seen against
+             them; scenarios from the national CSIRT's reports, from 2026, the sectors they were seen against
 """
 import csv
 import datetime as dt
@@ -38,7 +38,7 @@ import re
 import sys
 from pathlib import Path
 
-from paths import CORPUS, DATA, ROOT
+from paths import CORPUS, DATA, ROOT, rules
 import mapdata  # noqa: E402
 import scenarios as sclib  # noqa: E402
 
@@ -46,10 +46,7 @@ HISTORY = DATA / "quality_history.csv"
 HISTORY_FIELDS = ["version", "date", "beta_scope", "beta_done", "acts_in_scope", "acts_mapped", "acts_done", "acts_with_text", "mappings", "mappings_human",
                   "acts_ai_reviewed", "acts_converged", "rows_interpretation", "acts_edition_current", "owner_open", "scenarios",
                   "scenarios_complete", "scenarios_2026"]
-# Owner's decision of 2026-12-03: these kinds of acts are optional for the beta (НД ТЗІ: several transpose NIST
-# documents; NATO policies: nice to have; DSTU: transposed ISO standards). They stay in the register and may be
-# mapped, but the beta target counts the other acts.
-BETA_OPTIONAL_TYPES = {"nd_tzi", "nato_policy", "dstu"}
+BETA_OPTIONAL_TYPES = rules().BETA_OPTIONAL_TYPES  # kinds of acts the beta target does not count
 # provisions that get mapped (BLUEPRINT 3.4); delegating and definitional ones are not
 MAPPABLE_TYPES = {"substantive", "recommendation"}
 DATE_RE = re.compile(r"(\d\d)\.(\d\d)\.(\d{4})")
@@ -93,7 +90,7 @@ def edition_state(src, rows):
     dated = [DATE_RE.search(e) for e in eds if DATE_RE.search(e)]
     if not dated:
         # a copy with no edition line is an act never amended; so is a checked edition marked «первинна»
-        return "same" if "первинн" in checked and any(r.get("retrieved_from", "").startswith("https://zakon.rada") for r in rows) else "unknown"
+        return "same" if "первинн" in checked and any(rules().own_copy(r.get("retrieved_from", "")) for r in rows) else "unknown"
     if not m:
         return "unknown"
     return "same" if any(d.group(0) == m.group(0) for d in dated) else "differs"
@@ -162,7 +159,7 @@ def compute():
     for s in lib["scenarios"]:
         srcs = s.get("sources") or []
         items.append({"id": s["id"], "gaps": scenario_gaps(s, profiled),
-                      "cert_ua": any(str(x.get("ref", "")).startswith("CERT-UA") for x in srcs),
+                      "cert_ua": any(str(x.get("ref", "")).startswith(rules().CSIRT) for x in srcs),
                       "y2026": any(str(x.get("date", "")).startswith("2026") or "2026" in str(x.get("ref", "")) for x in srcs),
                       "seen": [x for x in s.get("seen_against") or []]})
     sc_reviews = [r for r in _csv(DATA / "reviews.csv") if r.get("framework") == "scenario"] if (DATA / "reviews.csv").exists() else []
@@ -225,14 +222,14 @@ def main():
           f"text not available (not in the count): {c['acts_restricted']}")
     print(f"  acts with text in corpus {pct(c['acts_with_text'], c['acts_in_scope'])}")
     print(f"  AI hostile review        {pct(r['acts_ai_reviewed'], r['acts_ai_reviewable'])} of mapped acts ({', '.join(r['ai_reviews'])})")
-    print(f"  beta target (НД ТЗІ, NATO, DSTU optional): {pct(r['beta_done'], r['beta_scope'])}; not mapped yet: {r['beta_todo']}")
+    print(f"  beta target ({', '.join(sorted(BETA_OPTIONAL_TYPES))} optional): {pct(r['beta_done'], r['beta_scope'])}; not mapped yet: {r['beta_todo']}")
     print(f"  all acts: mapped and reviewed by AI to no major comment  {pct(r['acts_converged'], c['acts_in_force'])}; "
           f"awaiting a confirmation round: {', '.join(r['acts_pending_confirmation']) or 'none'}")
     print(f"  checked by a person      {pct(r['mappings_human'], c['mappings'])} mappings")
     print(f"  on an interpretation     {pct(sum(v for k, v in q['grounds'].items() if k != 'text'), c['mappings'])} rows {q['grounds']}")
     print(f"  edition current          {pct(q['freshness']['same'], c['acts_mapped'])}; differs {q['freshness']['differs']}, unknown {q['freshness']['unknown']}")
     print(f"  owner questions          open {q['owner']['open']}, decided {q['owner']['decided']}")
-    print(f"  risk scenarios           {sc['total']}: complete {sc['complete']}, from CERT-UA {sc['cert_ua']}, from 2026 {sc['y2026']}, "
+    print(f"  risk scenarios           {sc['total']}: complete {sc['complete']}, from {rules().CSIRT} {sc['cert_ua']}, from 2026 {sc['y2026']}, "
           f"checked by a person {sc['human_reviewed']}")
     for i in sc["items"]:
         if i["gaps"]:

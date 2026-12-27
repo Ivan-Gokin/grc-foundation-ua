@@ -13,7 +13,7 @@ from pathlib import Path
 
 import validate
 
-from paths import DATA, SITE
+from paths import DATA, SITE, rules
 PACKS = SITE / "packs"
 
 
@@ -25,7 +25,7 @@ def read(p):
 
 def columns():
     out = {}
-    for pack in ("shared", "ua"):
+    for pack in ("shared", rules().CODE):
         dp = json.loads((PACKS / pack / "datapackage.json").read_text(encoding="utf-8"))
         for res in dp["resources"]:
             out.setdefault(res["path"].replace("translations/uk.csv", "translations/en.csv"), [f["name"] for f in res["schema"]["fields"]])

@@ -14,7 +14,7 @@ function fetchText(file) {
   if (!textCache[file]) textCache[file] = fetch(`corpus/${file}`).then((r) => { if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`); return r.text(); });
   return textCache[file];
 }
-// «ред. 13.11.2026, підстава — 1397-2026-п, взято 2026-12-02 з zakon.rada.gov.ua»
+// the edition, the act that brought it, when and from where the copy was taken
 function provenance(r) {
   const ed = r.edition ? `<span lang="uk">${esc(r.edition)}</span>` : esc(t("corpusNoEdition"));
   const from = r.retrieved_from ? `<a href="${esc(r.retrieved_from)}" target="_blank" rel="noopener">${esc(hostOf(r.retrieved_from))}</a>` : "";
@@ -66,14 +66,14 @@ function fillParas() {
 }
 new MutationObserver(() => fillParas()).observe(app, { childList: true, subtree: true });
 
-// #/text?id=…[&part=…][&ref=…]: the whole text, with the cited paragraph highlighted
+// /text?id=…[&part=…][&ref=…]: the whole text, with the cited paragraph highlighted
 export function renderText() {
   const q = S.text || {};
   const src = D.sourceById[q.id];
   const rows = corpusTexts(q.id);
   setTitle(src ? `${t("textTitle")}: ${sourceRef(src)}` : t("textTitle"));
   if (!src || !rows.length) {
-    app.innerHTML = `<article class="page"><h1>${esc(t("textTitle"))}</h1><p>${esc(t("textNone"))} <a href="#/sources?lang=${S.lang}">${esc(t("navSources"))}</a></p></article>`;
+    app.innerHTML = `<article class="page"><h1>${esc(t("textTitle"))}</h1><p>${esc(t("textNone"))} <a href="sources#lang=${S.lang}">${esc(t("navSources"))}</a></p></article>`;
     focusHeading();
     return;
   }

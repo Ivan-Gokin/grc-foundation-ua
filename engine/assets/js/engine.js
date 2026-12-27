@@ -75,7 +75,7 @@
       return out;
     }
     const rowRequires = (a) => listOf(a.requires);
-    // "except" rules: a row does not apply to a reader in an excepted sector (e.g. Order 75 for banks, which the NBU regulates),
+    // "except" rules: a row does not apply to a reader in an excepted sector (e.g. an order for everyone but banks, which have a regulator of their own),
     // unless the reader is also in an "unless" sector (a bank with state secrets). For a provision term, "unless" counts only
     // when the term names that sector, so a bank sees only the state-secret provisions.
     function rowApplies(a, exp, termPos) {
@@ -94,7 +94,7 @@
       const got = exp ? (D.applBySource[src.id] || []).filter((a) => rowApplies(a, exp)).map((a) => a.confidence || "") : [];
       return !got.length || got.includes("") ? "" : got.includes("low") ? "low" : "potential";
     }
-    // The link to the EU market (sector group «eu»): an EU act reaches a Ukrainian reader only through it, so its
+    // The link to the EU market (sector group «eu»): an EU act reaches a reader only through it, so its
     // applicability rows name an EU-market code (data/sectors.csv) as the sector or in «requires».
     const isEu = (id) => !!D.sectorById[id] && D.sectorById[id].group === "eu";
     // an EU act that binds the reader directly: one of its rows holds with the reader's EU-market codes
@@ -117,8 +117,8 @@
     }
     // st: the reader's switches { sectors, rec, scope, repealed, pending, context, records }.
     // forSources=false: the controls table (acts in force with scope "core" drive controls, and EU acts that bind the
-    // reader directly through a link to the EU market). In the register's Ukrainian list such EU acts stand with the
-    // Ukrainian ones; the EU tab lists every EU act that fits the reader, directly or for orientation.
+    // reader directly through a link to the EU market). In the register's list of the country's own acts such EU acts stand with the
+    // country's own; the EU tab lists every EU act that fits the reader, directly or for orientation.
     function sourceVisible(src, exp, forSources, st) {
       if (!src) return false;
       if (!forSources) {

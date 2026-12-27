@@ -2,7 +2,7 @@
 
 *Covers: ISO/IEC 27001:2022, clauses 6.1.2-6.1.3, 8.2-8.3 · NIST CSF 2.0, ID.RA*
 
-A risk scenario from the [library](#/scenarios) carries what is known about a real attack into a form a risk owner can work with. Each scenario is drafted from a public CERT-UA advisory. The scenarios and their explanations are AI drafts that no person has reviewed yet.
+A risk scenario from the [library](scenarios) carries what is known about a real attack into a form a risk owner can work with. Each scenario is drafted from a public CERT-UA advisory. The scenarios and their explanations are AI drafts that no person has reviewed yet.
 
 ## One sentence, five parts
 
@@ -29,6 +29,6 @@ The library deliberately leaves likelihood and impact to you: they depend on you
 2. **Likelihood.** Use the questions in the explanation. It rises when your sector is being attacked, when the system is reachable from the internet, when you lack the scenario's objectives, and when another scenario leads into this one (the attack paths in the library).
 3. **Impact.** What you would lose: services stopped, data leaked (personal data included), money, legal consequences. Rate it on your own scale, the same one for every risk.
 4. **Decide.** Compare the risk level with your risk appetite. If it must come down, start with the objectives you do not yet have; the explanation suggests which come first.
-5. **Record it.** Risk, assets, existing controls, rating, treatment, owner. Every explanation has an example; the [cyber risk register](#/risks?step=scenarios) exports to Excel and CISO Assistant.
+5. **Record it.** Risk, assets, existing controls, rating, treatment, owner. Every explanation has an example; the [cyber risk register](risks#step=scenarios) exports to Excel and CISO Assistant.
 
 Scenarios are inputs to a risk assessment, not its result: the same scenario can be a top risk for one organisation and negligible for another.

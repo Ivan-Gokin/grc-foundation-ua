@@ -9,8 +9,8 @@ history: everything a new session needs is here or in the files it points to.
 requirements to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 (plus SP 800-53 names), and builds a Statement of
 Applicability for an organisation profile.
 
-- Repo: https://github.com/Ivan-Gokin/grc-foundation-ua (owner's GitHub account; PRs are opened under it)
-- Site: https://ivan-gokin.github.io/grc-foundation-ua/ — a GitHub Pages SPA with hash routes
+- Repo: https://github.com/isms-kreslenyk/isms-kreslenyk.github.io (owner's GitHub account; PRs are opened under it)
+- Site: https://isms-kreslenyk.github.io/ — a GitHub Pages SPA with hash routes
 - State: **pre-release**. `ua/data/meta.json` has `"indexing": "noindex"` and the site shows the banner «Не поширюйте
   посилання». The owner flips `"indexing": "index"` at launch (planned **31 December 2026**, see §5).
 - Data version: `data-2026.12.10` (release not yet tagged, see §4).
@@ -55,7 +55,8 @@ Checks before merging and the owner's rules are in `CLAUDE.md`. One convention i
   warning, not an error (CI commits the copies after the merge); CONTRIBUTING and the PR template updated.
 - **Home page** (#125, #126): calmer type (normal-case menu and headings, plain cards, graph paper only inside the
   hero), and a hero drawing — a machine that takes in ≈200 acts and puts out one SoA
-  (`engine/assets/img/hero-machine.{uk,en}.{light,dark}.svg`, switched by theme, hidden under 900 px).
+  (`ua/site/img/hero-machine.{uk,en}.{light,dark}.svg`, switched by theme, hidden under 900 px).
+  Replaced on 2026-12-27: graph paper on every page and a new drawing (`ua/tools/hero.py`).
 
 ## 4. Waiting on the owner (not code)
 
@@ -151,4 +152,4 @@ These lived only in the old session's workspace or account:
 ## 9. Starting a new session
 
 The backlog is GitHub issues, grouped by milestone; `CLAUDE.md` holds the working rules and is read automatically.
-Suggested first message: *"Work on issue #N in Ivan-Gokin/grc-foundation-ua."*
+Suggested first message: *"Work on issue #N in isms-kreslenyk/isms-kreslenyk.github.io."*

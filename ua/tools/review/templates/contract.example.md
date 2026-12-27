@@ -1,7 +1,7 @@
 # Review contract: Кресленик відповідності СУІБ mappings (mappings/*.xlsx)
 
 Object under review: the provisions («Вимоги») and provision-to-control mappings in `mappings/*.xlsx` of
-https://github.com/ivan-gokin/grc-foundation-ua (data version at commit 5adf0ca, 2026-11-10).
+https://github.com/isms-kreslenyk/isms-kreslenyk.github.io (data version at commit 5adf0ca, 2026-11-10).
 Profile: REPORT, adapted to a mapping dataset. Personas (set by the author): CISO, GRC analyst, regulator.
 Round cap: 15.
 

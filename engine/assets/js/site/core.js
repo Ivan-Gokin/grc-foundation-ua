@@ -6,7 +6,7 @@ export const GLYPH = { equal: "=", subset_of: "⊂", superset_of: "⊃", interse
 export const FILES = [
   "sources.csv", "source_types.csv", "sectors.csv", "sector_groups.csv", "applicability.csv", "source_relations.csv",
   "site/provisions.csv", "site/mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
-  "sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/profiles.csv",
+  "sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/map_sp800-53r5_iso27001-2022.csv", "sp800-53/profiles.csv",
   "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "decisions.csv", "policies.csv", "csf_policies.csv",
   "questionnaire.csv", "approximation.csv", "topics.csv", "control_topics.csv",
 ];
@@ -52,7 +52,7 @@ export function themeButton() {
     };
   });
 }
-export const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "parameters", "checklist"];
+export const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "parameters", "checklist", "translations"];
 export const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
 export const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"];
 // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
@@ -91,7 +91,7 @@ export async function loadCsv(name) {
 }
 
 // The browser tab names the page; after the reader follows a link, focus moves to the new page's heading
-export const NAV = { focus: false };
+export const NAV = { focus: false, go: null }; // go: follows an address inside the site (main.js)
 export function setTitle(page) { document.title = page ? `${page} — ${t("siteName")}` : `${t("siteName")}: ${t("siteSub")}`; }
 export function focusHeading(root) {
   if (!NAV.focus) return;
@@ -120,4 +120,11 @@ export const uniq = (xs) => [...new Set(xs)];
 export const NONE_CTL = "—";
 export const linkKey = (pid, fw, ctl) => `${pid}|${fw}|${ctl || NONE_CTL}`;
 export const stamp = () => `${S.fw}${S.sectors.length ? "_" + S.sectors.join("-") : ""}_${new Date().toISOString().slice(0, 10)}`;
+// The language of a reader whose address names none: the one chosen before, else the browser's, else the site's own
+export const ownLang = () => store.get("grc-lang") || ((navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : CFG.defaultLang || "uk");
 export const siteBase = () => location.origin + location.pathname.replace(/[^/]*$/, "");
+// Every page has an address of its own, /<view>, a copy of the same shell (engine/scripts/static_pages.py). What the reader
+// chose stands after «#», which a browser never sends to a server: /craft#step=isms&s=banks. go() follows such an address
+// without loading the page again (main.js), so the choices made on the way stay.
+export const viewOf = (path) => { const v = path.split("/").pop().replace(/\.html$/, ""); return !v || v === "index" ? "home" : VIEWS.includes(v) ? v : ""; };
+export const go = (href) => NAV.go(href);

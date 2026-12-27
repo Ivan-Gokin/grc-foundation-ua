@@ -1,6 +1,6 @@
 # Roles and authorities
 
-<p class="chapter-lead">Settle this before you <a href="#/craft?step=who">build your Statement of Applicability</a>: every requirement and control on it needs someone who owns it. Start with people: who decides, who does the work, who checks.</p>
+<p class="chapter-lead">Settle this before you <a href="craft#step=who">build your Statement of Applicability</a>: every requirement and control on it needs someone who owns it. Start with people: who decides, who does the work, who checks.</p>
 
 ## Why it matters
 
@@ -42,7 +42,7 @@ Conflicting duties are split between different people (A.5.3). For example:
 
 ## What regulators require
 
-Some regulators prescribe the structure directly. For example, [NBU Board Resolution No. 95 dated 28 September 2017](#/sources?act=ua-nbu-95-2017) requires a bank to appoint a CISO with authority no lower than a deputy chair of the management board, and forbids the information security unit from administering the bank's information systems. To see which acts require this of you, open Controls: [GV.RR for NIST CSF 2.0](#/controls?fw=csf-2.0&q=GV.RR) or [A.5.2 for ISO/IEC 27001](#/controls?fw=iso27001-2022&q=A.5.2).
+Some regulators prescribe the structure directly. For example, [NBU Board Resolution No. 95 dated 28 September 2017](sources#act=ua-nbu-95-2017) requires a bank to appoint a CISO with authority no lower than a deputy chair of the management board, and forbids the information security unit from administering the bank's information systems. To see which acts require this of you, open Controls: [GV.RR for NIST CSF 2.0](controls#fw=csf-2.0&q=GV.RR) or [A.5.2 for ISO/IEC 27001](controls#fw=iso27001-2022&q=A.5.2).
 
 **Result.** A section of the policy or a separate regulation on roles; a responsibility (RACI) matrix for key processes; orders appointing the CISO and setting up the collective body; security duties in job descriptions.
 

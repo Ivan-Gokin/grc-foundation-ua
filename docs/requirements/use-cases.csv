@@ -23,6 +23,11 @@ Every provision has a permanent address.
 Whether a person has reviewed the mapping is always visible.",
 UC-B9,Build,Come back to a client's profile,"As an adviser with several clients, I want to save each client's answers and open them again, so that I do not start over for each one.",partly,2026-12-23,,163,One profile can be remembered in the browser.,"A profile can be saved to a file and opened on another computer, with nothing sent to a server.
 An opened profile says which data version it was made with and what has changed since."
+UC-B10,Build,Build a control set for one system,"As the owner of an information system or its supplier, I want the controls and values that the system must have, so that I can protect it without building the whole ISMS first.",yes,2026-12-27,end-to-end,,"The path says whether the answers call for a separate control set for systems, and which one.
+What the set requires stands apart from what other acts only suggest.
+The step can be reached without the ISMS, and the reader is told that the duties of the organisation stay.
+The result downloads on its own or together with the ISMS.
+Controls and requirements of the organisation can be carried over into the set, all or only those two crosswalks confirm, and each can be taken out or added.",
 UC-L1,Baselines,Start from a baseline that fits my size,"As a small organisation, I want a short set of measures that is enough for me, so that I do not have to adapt a set made for a large one.",no,2026-12-23,,195,,"Every line says why it is there: required by law, stops a named threat, or good practice.
 What the law requires of this profile is always included, whatever the size.
 Everything above the legal minimum is called voluntary.
@@ -47,10 +52,12 @@ UC-S6,Study,Read a foreign country's rules in terms I know,"As a foreign partner
 A foreign organisation can see which rules reach it through a contract and which bind it directly."
 UC-S7,Study,Learn on a worked example,"As a student or teacher, I want an invented organisation with a task and a worked answer, so that a class can practise scoping, risk and choice of controls without installing anything.",no,2026-12-23,,,,"The exercise runs on the public site, needs no account and fits one class.
 The worked answer names the data version, and a check fails when new data changes it."
+UC-S8,Study,Compare translations of a standard,"As a researcher or a translator, I want the published versions of a standard in my language side by side with the original, so that I see where the terms differ.",yes,2026-12-27,end-to-end,,"Any two versions can be compared, and the words that differ are marked.
+Each version says what status it has and who holds the rights to it.",
 UC-M1,Maintain,Mark what I already have and see the gaps,"As an organisation with an ISMS, I want to see what is missing. Kreslenyk does as little of this as it can: the state of an ISMS is better kept in a GRC tool, so the answer is the export (UC-B7).",no,2026-12-22,,,The exported workbook has columns for the current state and its evidence.,
 UC-M2,Maintain,Learn what changed and what it means for me,"As a security lead, I want to hear about a change and see whether it touches my profile, so that I do not review everything again.",partly,2026-12-22,,167,"Changes can be followed in a feed, by act.",For a given profile the reader sees which controls and values changed.
 UC-I1,Integrate,Build automation on the requirements,"As a GRC engineer, I want the requirements as clean, versioned data, so that I can write checks and policies as code without reading statutes.",yes,2026-12-23,data-package;oscal;checksums,,"The data comes in open formats, with a schema that is itself checked.
 An id is never renamed or given to something else.
 Uncertainty is a field, not a remark: review status, confidence, decision.",
-UC-I2,Integrate,Add another country,"As a team in another country, I want to add my acts without touching the program, so that I maintain law and not code.",partly,2026-12-23,by hand,158,A country's data is a pack in a published format.,"The program holds no rule that belongs to one country.
-The site says what a pack does not cover."
+UC-I2,Integrate,Add another country,"As a team in another country, I want to add my acts without touching the program, so that I maintain law and not code.",partly,2026-12-23,engine-names-no-country;by hand,158,"A country's data is a pack in a published format.
+The program holds no rule that belongs to one country.",The site says what a pack does not cover.

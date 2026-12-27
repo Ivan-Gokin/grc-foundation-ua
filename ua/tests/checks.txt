@@ -1,0 +1,11 @@
+# This country's own checks, run by engine/scripts/check.sh with the engine's. One per line:
+# name | what must be importable (py:module or node:package, comma-separated; - for nothing) | command
+# the user's paths through the built site in Chromium; first, because it takes longest
+end-to-end|node:playwright|node ua/tests/test_e2e.js
+# ua/data/parameters.csv and docs/parameters-conflicts.md follow «Параметр за законом» (issue #101); a restated value that
+# differs from the cited rows fails (issue #145)
+parameters-extract|-|python3 ua/tools/parameters/extract.py --check
+parameters-compare|-|python3 ua/tools/parameters/compare.py --check
+parameters-restated|-|python3 ua/tests/test_parameters.py
+# ua/corpus/: only public texts that may be republished, each with its source (ua/corpus/README.md)
+corpus|-|python3 ua/tools/corpus/corpus.py check

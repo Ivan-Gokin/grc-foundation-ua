@@ -41,10 +41,10 @@ async function priorityHtml(n = 10) {
   if (!top.length) return "";
   const items = top.map((r) => {
     const s = D.sourceById[r.source_id], a = actReview(s.id);
-    return `<li><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(sourceRef(s))}</a> <span class="muted small">${esc(shortTitle(sourceTitle(s) || "", 60))}</span><span class="prio-n">${a.done} / ${a.n}</span></li>`;
+    return `<li><a href="review#lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(sourceRef(s))}</a> <span class="muted small">${esc(shortTitle(sourceTitle(s) || "", 60))}</span><span class="prio-n">${a.done} / ${a.n}</span></li>`;
   }).join("");
   return `<h3 class="area-title" id="review-order">${esc(t("prioTitle"))}</h3>
-      <p>${esc(t("prioLead"))} <a href="#/method#${methodAnchor("review")}">${esc(t("prioHow"))}</a></p>
+      <p>${esc(t("prioLead"))} <a href="method#${methodAnchor("review")}">${esc(t("prioHow"))}</a></p>
       <ol class="prio-list">${items}</ol>
       <p class="small"><a href="data/review_priority.csv" download>${esc(t("prioAll"))}</a></p>`;
 }
@@ -109,7 +109,7 @@ function qualityHtml(q) {
 // How to contribute: mappings checked by a person, by area (the roadmap's milestones)
 function reviewByArea() {
   const rows = milestoneStats().map(({ id, ms, rev }) => ms.length
-    ? `<a class="area-link" href="#/review?lang=${S.lang}&step=pick&area=${encodeURIComponent(id)}" title="${esc(fmt(t("areaReviewIt"), t("ms_" + id)))}">${meterHtml(t("ms_" + id), rev, ms.length, "teal")}<span class="area-go" aria-hidden="true">→</span></a>`
+    ? `<a class="area-link" href="review#lang=${S.lang}&step=pick&area=${encodeURIComponent(id)}" title="${esc(fmt(t("areaReviewIt"), t("ms_" + id)))}">${meterHtml(t("ms_" + id), rev, ms.length, "teal")}<span class="area-go" aria-hidden="true">→</span></a>`
     : `<div class="dmeter"><span class="dmeter-label">${esc(t("ms_" + id))}</span><span class="dmeter-none">${esc(t("areaNotMapped"))}</span></div>`).join("");
   return `<h3 class="area-title">${esc(t("areaTitle"))}</h3><div class="area-meters">${rows}</div>`;
 }
@@ -141,7 +141,7 @@ export function fillMethod(el) {
         <tbody>${res.map((r) => `<tr><th scope="row"><a href="data/${esc(r.path)}" download>${esc(r.path)}</a></th><td class="num">${esc(rowsOf(r))}</td><td>${esc(r.description || "")}</td></tr>`).join("")}</tbody></table></div>`;
   fill("method-data", `<p>${esc(t("dataIntro"))}</p>
       <section class="readable"><h3>${esc(t("dataReadableTitle"))}</h3><p>${esc(t("dataReadable"))}</p>
-        <p><a class="btn btn-primary" href="data/grc-foundation-ua.xlsx" download>${esc(t("dataReadableBtn"))}</a></p></section>
+        <p><a class="btn btn-primary" href="data/${esc(CFG.name)}.xlsx" download>${esc(fmt(t("dataReadableBtn"), `${CFG.name}.xlsx`))}</a></p></section>
       <section class="readable"><h3>${esc(t("caTitle"))}</h3><p>${esc(t("caHint"))} ${esc(t("caHow"))}</p>
         <p><a class="btn btn-primary" href="data/ciso-assistant-libraries.zip" download>${esc(t("caBtn"))}</a>
           <a href="${esc(blob(S.lang === "uk" ? "docs/CISO_ASSISTANT_SYNC.uk.md" : "docs/CISO_ASSISTANT_SYNC.md"))}" target="_blank" rel="noopener">${esc(t("caSync"))}</a></p></section>

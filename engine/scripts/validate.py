@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 import mapdata
-from paths import DATA, ENGINE, LIBRARY
+from paths import COUNTRY, DATA, ENGINE, LIBRARY, rules
 import scenarios
 
 errors, warnings = [], []
@@ -59,7 +59,7 @@ ENUMS = {
 }
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*$")
 PROV_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]*:[A-Za-z0-9.:\-]+$")
-# Ukraine's approximation of an EU act, as a study or official review assessed it (BLUEPRINT 3.1)
+# the country's approximation of an EU act, as a study or official review assessed it (BLUEPRINT 3.1)
 UA_APPROX = {"implemented", "partial", "not_implemented", "in_progress", "not_subject"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # an atom of a feature expression: a boolean feature, or a feature compared with a value (pack spec v0.2)
@@ -169,7 +169,7 @@ MEASURE_RE = re.compile(r"^([A-Z]{2}-\d+(?:\(\d+\))?)(?: [a-z](?:\.\d+)?(?:, [a-
 
 
 def check_parameters(prov_rows, map_rows, sectors, b53):
-    """data/parameters.csv (ua/tools/parameters/extract.py): each row points to an existing mapping link and keeps the
+    """data/parameters.csv (<country>/tools/parameters/extract.py): each row points to an existing mapping link and keeps the
     fragment of that link's «Параметр за законом» it was read from. A fragment the text no longer contains is a warning:
     the parameter was edited after the reading, so the row may be stale (rerun the extractor and check it)."""
     name = "parameters.csv"
@@ -204,7 +204,7 @@ def check_parameters(prov_rows, map_rows, sectors, b53):
             stale += 1
             warnings.append(f"{name}:{r['_line']}: «{r['source_fragment_uk'][:60]}» is no longer in the parameter of "
                             f"{r['provision_id']} [{r['framework_id']} {r['control_id'] or '—'}]: the text changed, the row may be stale "
-                            "(rerun ua/tools/parameters/extract.py and check it)")
+                            f"(rerun {COUNTRY.name}/tools/parameters/extract.py and check it)")
         if r["measure"]:
             m = MEASURE_RE.match(r["measure"])
             if not m:
@@ -330,7 +330,7 @@ def check_country(acts, codes):
         errors.append("country.json: the last framework rule and the last milestone must fit everything")
     texts = [r["why"] for r in rules] + [o["text"] for o in c["offers"]] + [v["short"] for k, v in c["act_types"].items() if k != "_about"]
     for lang in ("uk", "en"):
-        i18n = (ENGINE / "assets" / "js" / "i18n" / f"{lang}.js").read_text(encoding="utf-8")
+        i18n = "".join(f.read_text(encoding="utf-8") for f in (ENGINE / "assets/js/i18n" / f"{lang}.js", COUNTRY / "site/i18n" / f"{lang}.js"))
         for k in sorted({k for k in texts if not re.search(rf"\b{re.escape(k)}:", i18n)}):
             bad(f"text ({lang})", k)
         for rx, _ in c["act_names"][lang]:
@@ -388,6 +388,8 @@ def main():
         errors.append(f'meta.json: "indexing" must be "noindex" (pre-release) or "index" (launch), not {meta.get("indexing")!r}')
     if not re.match(r"^https://[^\s]+/$", meta.get("site_url", "")):
         errors.append('meta.json: "site_url" must be the https address of the site, ending with "/"')
+    if not re.match(r"^https://github\.com/[\w.-]+/[\w.-]+$", meta.get("repo_url", "")) or not re.match(r"^[a-z0-9-]+$", meta.get("name", "")):
+        errors.append('meta.json: "repo_url" must be the repository on GitHub and "name" the project\'s name in file names and URNs')
     # jurisdictions and the shared kinds of sources (engine/spec/pack-v0.md)
     jur_rows = load("jurisdictions.csv")
     jurisdictions = unique("jurisdictions.csv", jur_rows, pattern=re.compile(r"^[A-Z]{2,4}(-[A-Z0-9]{1,3})?$"))
@@ -520,8 +522,8 @@ def main():
         if r["id"] in POLICIES or not re.match(r"^[a-z0-9][a-z0-9\-]*$", r["id"]):
             err("policies.csv", r, f"id '{r['id']}' is a duplicate or not like access-control")
         POLICIES[r["id"]] = r
-        if r["origin"] not in ("cis-2024", "ua"):
-            err("policies.csv", r, "origin must be cis-2024 or ua")
+        if r["origin"] not in ("cis-2024", rules().CODE):
+            err("policies.csv", r, f"origin must be cis-2024 or {rules().CODE}")
         if not r["name_uk"] or not r["name_en"]:
             err("policies.csv", r, "name_uk and name_en are required")
         if r.get("url") and not r["url"].startswith("https://www.cisecurity.org/"):
@@ -598,7 +600,7 @@ def main():
             err("source_relations.csv", r, "duplicate relation")
         rel_seen.add(k)
 
-    # approximation: how far Ukraine has implemented an EU act, as a study or official review assessed it (BLUEPRINT 3.1)
+    # approximation: how far the country has implemented an EU act, as a study or official review assessed it (BLUEPRINT 3.1)
     seen = set()
     for r in load("approximation.csv"):
         s = by_src.get(r["source_id"])
@@ -615,7 +617,7 @@ def main():
         if not (r["assessment_uk"] and r["assessment_en"]):
             err("approximation.csv", r, "assessment_uk and assessment_en name the assessment and its date")
 
-    # translations: Ukrainian editions of a framework's text, side by side
+    # translations: editions in the country's language of a framework's text, side by side
     eds = {}
     for r in load("translation_editions.csv"):
         if r["edition"] in eds:
@@ -637,7 +639,7 @@ def main():
         if r["edition"] not in eds:
             err("translations_csf-2.0.csv", r, f"unknown edition '{r['edition']}'")
         elif eds[r["edition"]]["framework"] != "csf-2.0" or eds[r["edition"]]["kind"] == "original":
-            err("translations_csf-2.0.csv", r, f"edition '{r['edition']}' is not a Ukrainian edition of CSF 2.0")
+            err("translations_csf-2.0.csv", r, f"edition '{r['edition']}' is not a translation of CSF 2.0")
         if r["id"] not in csf_ids:
             err("translations_csf-2.0.csv", r, f"unknown CSF 2.0 id '{r['id']}'")
         if (r["edition"], r["id"]) in tr_seen:
@@ -651,7 +653,7 @@ def main():
             if miss:
                 warnings.append(f"translations_csf-2.0.csv: edition '{e['edition']}' lacks {len(miss)} CSF 2.0 ids, e.g. {sorted(miss)[0]}")
     # SP 800-53: control and enhancement names only. The original edition (nist-sp800-53r5, from the OSCAL catalog) is
-    # the list of ids; every other edition may use only those ids (ua/tools/translations/extract_sp80053.py)
+    # the list of ids; every other edition may use only those ids (<country>/tools/translations/extract_sp80053.py)
     name = "translations_sp800-53.csv"
     s53_rows = load(name)
     s53_orig = {e["edition"] for e in eds.values() if e["framework"] == "sp800-53r5" and e["kind"] == "original"}
@@ -681,12 +683,18 @@ def main():
     for r in b53_rows:
         if (r["withdrawn"] == "yes") != (r["id"] in s53_wd):
             err("sp800-53/baselines_ua.csv", r, f"withdrawn is '{r['withdrawn']}', but {name} says otherwise for the NIST catalog")
+    # name_uk_machine repeats the machine edition («control | enhancement»), so that a name reads the same everywhere
+    s53_mt = {r["id"]: r["name"] for r in s53_rows if eds.get(r["edition"], {}).get("kind") == "machine"}
+    for r in b53_rows:
+        want = " | ".join(s53_mt.get(i, "") for i in dict.fromkeys((r["id"].split("(")[0], r["id"])))
+        if s53_mt and r["name_uk_machine"] != want:
+            err("sp800-53/baselines_ua.csv", r, f"name_uk_machine is '{r['name_uk_machine']}', the machine translation in {name} says '{want}'")
     if s53_ids and b53_ids - s53_ids:
         errors.append(f"{name}: the NIST catalog lacks {len(b53_ids - s53_ids)} ids of sp800-53/baselines_ua.csv, e.g. {sorted(b53_ids - s53_ids)[0]}")
     for e in eds.values():
         if e["framework"] == "sp800-53r5" and e["kind"] != "original":
             miss = s53_ids - {i for ed, i in s53_seen if ed == e["edition"]}
-            # an official edition older than the catalog release lacks the newer ids (НД ТЗІ 3.6-006-24: the seven
+            # an official edition older than the catalog release lacks the newer ids (the seven
             # of release 5.2.0); the page shows them as «—». The machine translation must cover every id.
             if miss and e["kind"] == "machine":
                 errors.append(f"{name}: the machine translation lacks {len(miss)} ids, e.g. {sorted(miss)[0]}")
@@ -1006,7 +1014,7 @@ def main():
                 warnings.append(f"mappings/{path.name} is out of date: run python3 engine/scripts/build.py and commit it "
                                 "(CI does this itself on branches of this repository)")
 
-    # data/owner_questions.csv: what the reviews left to the owner (ua/tools/review/owner_questions.py, inbox tab on the site)
+    # data/owner_questions.csv: what the reviews left to the owner (<country>/tools/review/owner_questions.py, inbox tab on the site)
     if (DATA / "owner_questions.csv").exists():
         oq = load("owner_questions.csv")
         seen = set()

@@ -5,7 +5,7 @@ What it adds to the files kept in the repository (nothing generated is stored in
   data/provisions.csv, data/mappings.csv   from the workbooks in mappings/*.xlsx
   data/eli.jsonld                          the register and chains as ELI metadata (JSON-LD):
                                            ELI ontology 1.5 and, for bills and EU proposals, ELI-DL
-  data/grc-foundation-ua.xlsx              one readable workbook for people: register, chains and
+  data/<name>.xlsx                          one readable workbook for people: register, chains and
                                            mappings with names and texts joined in
   data/sources-ledger.xlsx, corpus-index.csv  the source ledger: where each text in corpus/ came from
   oscal/                                   OSCAL 1.2.3 catalogs and mapping collections (engine/scripts/oscal.py) and a zip of them
@@ -23,11 +23,11 @@ as a formula stops the build (mapdata.formula_cells, SECURITY.md).
 
 ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:Work). Official ELIs
 (EU acts) are absolute; the project's ELI-pattern identifiers are written relative to the file
-("../eli/ua/..."), so they resolve against the published site. Links that start from a draft are
+("../eli/<country>/..."), so they resolve against the published site. Links that start from a draft are
 written as eli-dl:foresees_change_of, except eli-dl:adopts. Titles: eli:title on a LegalExpression in
 the official language; this project's translations go to rdfs:label only.
 
-Usage:  python3 engine/scripts/build.py            # then: python3 -m http.server 8000 -d _site
+Usage:  python3 engine/scripts/build.py            # then: python3 engine/scripts/serve.py
 """
 import csv
 import datetime as dt
@@ -47,7 +47,6 @@ import yaml
 from openpyxl.styles import Alignment, Font, PatternFill
 
 import act_feeds
-import corpus
 import export_ciso_assistant
 import digest
 import mapdata
@@ -60,11 +59,11 @@ import scenarios
 import static_pages
 import updates
 
-from paths import CONTENT, CORPUS, COUNTRY, DATA, ENGINE, MAPPINGS, ROOT, SITE
+from paths import CONTENT, CORPUS, COUNTRY, DATA, ENGINE, MAPPINGS, NAME, ROOT, SITE, fill, rules
 OUT = SITE
 # what the site takes as it is; data/ is the country's tables and the engine's catalogues in one folder
 COPY = [(COUNTRY / "site" / "index.html", "index.html"), (COUNTRY / "site" / "404.html", "404.html"), (ENGINE / "assets", "assets"),
-        (COUNTRY / "site" / "config.js", "assets/js/config.js"), (CONTENT, "content"), (DATA.catalogs, "data"), (DATA.country, "data")]
+        (COUNTRY / "site" / "config.js", "assets/js/config.js"), (COUNTRY / "site" / "img", "assets/img"), (CONTENT, "content"), (DATA.catalogs, "data"), (DATA.country, "data")]
 
 ELI_PROPS = {"based_on", "amends", "repeals", "transposes", "applies", "ensures_implementation_of",
              "commences", "cites", "related_to"}
@@ -72,10 +71,9 @@ DL_PROPS = {"adopts"}
 DCT_PROPS = {"replaces"}  # dct:replaces: took over the role of an act that was never formally repealed
 IN_FORCE = {"in_force": "eli:InForce-inForce", "repealed": "eli:InForce-notInForce",
             "not_yet_in_force": "eli:InForce-notInForce"}
-UKR = "http://publications.europa.eu/resource/authority/country/UKR"
+RULES = rules()
 LANG = {"uk": "http://publications.europa.eu/resource/authority/language/UKR",
         "en": "http://publications.europa.eu/resource/authority/language/ENG"}
-APPROX_DATE_TYPES = {"nd_tzi", "dstu", "vst", "nato_policy"}  # adoption date known only to the year
 
 CONTEXT = {
     "eli": "http://data.europa.eu/eli/ontology#",
@@ -128,8 +126,8 @@ def eli_document(meta, sources, types, relations):
         "dct:conformsTo": [{"@id": "http://data.europa.eu/eli/ontology"}, {"@id": "http://data.europa.eu/eli/eli-draft-legislation-ontology"}],
         "owl:versionInfo": meta.get("version", ""),
         "dct:modified": {"@value": meta.get("date", ""), "@type": "xsd:date"},
-        "rdfs:comment": [{"@value": "Ідентифікатори, що не починаються з http://data.europa.eu/eli/, - неофіційні: вони побудовані за шаблоном ELI цим проєктом, бо офіційного ELI в Україні поки немає.", "@language": "uk"},
-                         {"@value": "Identifiers that do not start with http://data.europa.eu/eli/ are unofficial: this project builds them on the ELI URI template because Ukraine has no official ELI yet.", "@language": "en"}],
+        "rdfs:comment": [{"@value": RULES.ELI_NOTE["uk"], "@language": "uk"},
+                         {"@value": RULES.ELI_NOTE["en"], "@language": "en"}],
     }]
     for t in sorted(types):
         graph.append({"@id": f"#type-{t}", "@type": "skos:Concept", "prefLabel": lang_values(types[t], "label")})
@@ -146,15 +144,15 @@ def eli_document(meta, sources, types, relations):
         }
         if s["number"]:
             node["number"] = s["number"]
-        if s["adopted"] and not (s["type"] in APPROX_DATE_TYPES and s["adopted"].endswith("-01-01")):
+        if s["adopted"] and not (s["type"] in RULES.APPROX_DATE_TYPES and s["adopted"].endswith("-01-01")):
             node["date_document"] = s["adopted"]
         if s["status"] in IN_FORCE:
             node["in_force"] = IN_FORCE[s["status"]]
-        if s["id"].startswith("ua-"):
-            node["jurisdiction"] = UKR
+        if s["id"].startswith(RULES.CODE + "-"):
+            node["jurisdiction"] = RULES.JURISDICTION_IRI
         if types.get(s["type"], {}).get("issuer_uk"):
             node["passed_by"] = f"#issuer-{s['type']}"
-        official = "en" if s["scope"] == "reference" or s["type"] == "nato_policy" else "uk"
+        official = "en" if s["scope"] == "reference" or s["type"] in RULES.ENGLISH_ORIGINALS else "uk"
         if not s["eli"].startswith("http"):  # EUR-Lex publishes the official expressions of EU acts itself
             title = s[f"title_{official}"] or s[f"short_ref_{official}"]
             expr = {"@id": f"{iri(s['eli'])}/{'ukr' if official == 'uk' else 'eng'}", "@type": "eli:LegalExpression",
@@ -250,7 +248,7 @@ def readable_workbook(path, meta, sources, types, sectors, appl, relations, prov
         ["Ланцюги - зв'язки між актами (властивості онтології ELI) з правовою підставою."],
     ] + [[f"{fw['name']} {fw['version']} - заходи стандарту і положення актів, що їх вимагають (NIST IR 8477); «—» - вимога без відповідника."] for fw in frameworks] + [
         [],
-        ["ELI, що не починаються з http://data.europa.eu/eli/, неофіційні: їх побудовано за шаблоном ELI в цьому проєкті, бо офіційного ELI в Україні поки немає. Вони відкривають акт у реєстрі на сайті."],
+        [RULES.ELI_NOTE_WORKBOOK],
         ["Ліцензія даних: CC BY 4.0. Тексти ISO/IEC 27001 не відтворено: лише ідентифікатори та власні короткі назви."],
         ["Машинні дані: CSV (UTF-8) і eli.jsonld у тій самій теці data/, опис стовпців у datapackage.json."],
     ]
@@ -262,7 +260,7 @@ def readable_workbook(path, meta, sources, types, sectors, appl, relations, prov
     _sheet(wb, "Реєстр",
            ["№", "Перелік", "Вид", "Акт", "Назва", "Дата ухвалення", "Статус", "Обов'язковість", "Опис", "Кого стосується",
             "Типи суб'єктів", "ELI", "Офіційний текст", "Перевірено", "Звірена редакція", "Умова для всього акта", "id"],
-           [[int(s["register_no"]), "Законодавство України" if s["scope"] == "core" else "Довідково: право ЄС", types[s["type"]]["label_uk"],
+           [[int(s["register_no"]), RULES.OWN_LAW if s["scope"] == "core" else "Довідково: право ЄС", types[s["type"]]["label_uk"],
              ref(s), s["title_uk"], s["adopted"], STATUS_UK.get(s["status"], s["status"]),
              "обов'язковий" if s["binding"] == "mandatory" else "рекомендаційний", s["description_uk"], s["concerns_uk"],
              "; ".join(tags.get(s["id"], [])), eli(s), s["url"], s["last_verified"], s.get("checked_edition", ""),
@@ -322,6 +320,22 @@ def write_csv(path, fields, rows):
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+
+
+def join_country():
+    """The country's part laid over the engine's in the copy that is published: its interface strings and styles at the
+    end of the engine's files, its additions in the shared tables, the project's addresses where a file asks for them."""
+    own = COUNTRY / "site"
+    for part, whole in [*((own / "i18n" / f"{l}.js", f"js/i18n/{l}.js") for l in ("uk", "en")), (own / "country.css", "css/site.css")]:
+        if part.exists():
+            with open(OUT / "assets" / whole, "a", encoding="utf-8") as fh:
+                fh.write(part.read_text(encoding="utf-8"))
+    shutil.rmtree(OUT / "data" / "additions", ignore_errors=True)
+    for name in DATA.additions():
+        shutil.copyfile(DATA / name, OUT / "data" / name)
+    for page in ("index.html", "404.html", "assets/js/config.js"):
+        f = OUT / page
+        f.write_text(fill(f.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 def bust_cache(page):
@@ -426,7 +440,7 @@ def write_sums(out):
 
 def write_ca_index(folder):
     """data/ciso-assistant/index.json: every library with its urn, version, kind, dependencies and the note on what
-    changed in that version (ua/mappings/ciso-assistant-versions.json), for engine/scripts/ciso_assistant_sync.py."""
+    changed in that version (<country>/mappings/ciso-assistant-versions.json), for engine/scripts/ciso_assistant_sync.py."""
     state = json.loads((MAPPINGS / "ciso-assistant-versions.json").read_text(encoding="utf-8"))
     order = {"framework": 0, "risk": 1, "mapping": 2}
     libs = []
@@ -443,36 +457,9 @@ def write_ca_index(folder):
                      "removals": st.get("removals", []),
                      "sha256": hashlib.sha256(f.read_bytes()).hexdigest()})
     libs.sort(key=lambda x: (order[x["kind"]], x["ref_id"]))
-    index = {"format": "grc-foundation-ua/ciso-assistant-index@1", "generated": dt.date.today().isoformat(), "libraries": libs}
+    index = {"format": f"{NAME}/ciso-assistant-index@1", "generated": dt.date.today().isoformat(), "libraries": libs}
     (folder / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return index
-
-
-def refresh_tool(out, site_url):
-    """data/corpus-refresh.json (the texts in corpus/ that zakon.rada or cip.gov.ua serve, with the edition and sha256
-    on record) and tools/corpus-refresh.html, the page that installs ua/tools/corpus/refresh.js as a bookmarklet."""
-    items = []
-    for r in csv.DictReader(open(corpus.INDEX, encoding="utf-8")):
-        u = r["retrieved_from"]
-        if r["text"] != "published":
-            continue
-        if re.match(r"https://zakon\.rada\.gov\.ua/(laws|rada)/show/", u):
-            u = u if u.rstrip("/").endswith("/print") else u.rstrip("/") + "/print"
-        elif not u.startswith("https://cip.gov.ua/services/cm/api/attachment/download"):
-            continue
-        items.append({"source_id": r["source_id"], "part": r["part"], "url": u, "edition": r["edition"], "sha256": r["sha256"],
-                      "format": r["format"], "retrieved": r["retrieved"]})
-    gen = max((i["retrieved"] for i in items), default="")
-    listing = {"generated": dt.date.today().isoformat(), "corpus_retrieved": gen, "items": items}
-    (out / "data" / "corpus-refresh.json").write_text(json.dumps(listing, ensure_ascii=False, indent=1), encoding="utf-8")
-    code = (COUNTRY / "tools" / "corpus" / "refresh.js").read_text(encoding="utf-8")
-    code = code.replace("__SITE__", site_url.rstrip("/") + "/").replace("__LIST__", json.dumps(listing, ensure_ascii=False, separators=(",", ":")))
-    code = re.sub(r"(?s)^/\*.*?\*/\s*", "", code)  # the header comment stays in the source only
-    href = "javascript:" + urllib.parse.quote(code, safe="")
-    page = (COUNTRY / "tools" / "corpus" / "install.html").read_text(encoding="utf-8")
-    page = page.replace("__HREF__", html.escape(href, quote=True)).replace("__N__", str(len(items))).replace("__DATE__", listing["generated"])
-    (out / "tools").mkdir(exist_ok=True)
-    (out / "tools" / "corpus-refresh.html").write_text(page, encoding="utf-8")
 
 
 def main():
@@ -485,6 +472,7 @@ def main():
         else:
             shutil.copy2(src, OUT / name)
 
+    join_country()
     bust_cache(OUT / "index.html")
     meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
     sources, relations = read_csv("sources.csv"), read_csv("source_relations.csv")
@@ -527,21 +515,19 @@ def main():
     doc = eli_document(meta, sources, types, relations)
     (OUT / "data" / "eli.jsonld").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    readable_workbook(OUT / "data" / "grc-foundation-ua.xlsx", meta, sources, types, sectors, read_csv("applicability.csv"),
+    readable_workbook(OUT / "data" / f"{NAME}.xlsx", meta, sources, types, sectors, read_csv("applicability.csv"),
                       relations, provisions, mappings, frameworks, controls, read_csv("decisions.csv"))
 
-    # the source ledger (engine/scripts/corpus.py, ua/corpus/README.md): official link, where the text came from, edition, hash
-    ledger_rows = corpus.ledger(OUT / "data" / "sources-ledger.xlsx")
-    shutil.copy2(corpus.INDEX, OUT / "data" / "corpus-index.csv")
+    # what only this country's site has: the source ledger, the tool that looks for new editions
+    ledger_rows = RULES.build(OUT, meta["site_url"])
     # the texts themselves, for the site's text page and the paragraph shown beside each mapping
     published = 0
-    for r in csv.DictReader(open(corpus.INDEX, encoding="utf-8")):
+    for r in csv.DictReader(open(CORPUS / "index.csv", encoding="utf-8")):
         if r["text"] == "published" and r["file"]:
             dst = OUT / "corpus" / r["file"]
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(CORPUS / r["file"], dst)
             published += 1
-    refresh_tool(OUT, meta["site_url"])
 
     # CISO Assistant libraries (YAML), one framework and one mapping library per act, plus a zip of all of them
     files = export_ciso_assistant.export(OUT / "data", meta, sources, types, sectors, provisions, mappings,
@@ -564,7 +550,8 @@ def main():
     sc_files = scenarios.export(OUT, sc, meta["site_url"], pub)
     # the manifest the CISO Assistant sync script reads (engine/scripts/ciso_assistant_sync.py, docs/CISO_ASSISTANT_SYNC.md)
     ca_index = write_ca_index(OUT / "data" / "ciso-assistant")
-    shutil.copy2(ENGINE / "scripts" / "ciso_assistant_sync.py", OUT / "data" / "ciso-assistant" / "ciso_assistant_sync.py")
+    sync = (ENGINE / "scripts" / "ciso_assistant_sync.py").read_text(encoding="utf-8")
+    (OUT / "data" / "ciso-assistant" / "ciso_assistant_sync.py").write_text(fill(sync), encoding="utf-8")
     # what changed in the register and the mappings: data/updates.json and the laws feeds (git history: fetch-depth 0)
     up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m), pub=pub,
                                          extra_events=scenarios.scenario_events(sc, pub))

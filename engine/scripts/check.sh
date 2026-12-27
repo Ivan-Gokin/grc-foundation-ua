@@ -8,7 +8,7 @@
 #
 # Needs Python 3.12+ (openpyxl, pyyaml; frictionless for the data package) and Node.js 18+ (playwright with Chromium for
 # the end-to-end tests; ajv and ajv-formats for OSCAL; found through NODE_PATH). Checks only that depend on the pull
-# request itself (who may edit ua/reviews/) stay in the workflow.
+# request itself (who may edit <country>/reviews/) stay in the workflow.
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
 
@@ -24,28 +24,20 @@ export LOGS
 trap 'rm -rf "$LOGS"' EXIT
 
 # name | what must be importable (py:module or node:package, comma-separated; - for nothing) | command
+COUNTRY=$(python3 engine/scripts/paths.py) || exit 1  # the country's folder; its own checks are in <country>/tests/checks.txt
 CHECKS=$(cat <<'LIST'
-# the user's paths through the built site in Chromium; first, because it takes longest
-end-to-end|node:playwright|node engine/scripts/test_e2e.js
 # the CISO Assistant sync script against a stand-in instance
 ciso-assistant-sync|-|python3 engine/scripts/test_ciso_assistant_sync.py
-# ua/data/*.csv and the mapping workbooks
+# <country>/data/*.csv and the mapping workbooks
 data|-|python3 engine/scripts/validate.py --stats
-# ua/data/parameters.csv and docs/parameters-conflicts.md follow «Параметр за законом» (issue #101); a restated value that
-# differs from the cited rows fails (issue #145)
-parameters-extract|-|python3 ua/tools/parameters/extract.py --check
-parameters-compare|-|python3 ua/tools/parameters/compare.py --check
-parameters-restated|-|python3 engine/scripts/test_parameters.py
-# ua/data/sp800-53/ follows the NIST files and the mappings (issue #132)
+# <country>/data/sp800-53/ follows the NIST files and the mappings (issue #132)
 sp800-53|-|python3 engine/tools/sp800-53/derive.py --check
 # the ISO and CSF mappings compared through the NIST crosswalks: only that the queue is up to date, never its size
 crosscheck|-|python3 engine/tools/sp800-53/crosscheck.py --check
 # docs/requirements/: use-cases.csv is complete, names no country, and use-cases.md is built from it
 requirements|-|python3 engine/scripts/use_cases.py --check
-# ua/reviews/*.csv: format
+# <country>/reviews/*.csv: format
 reviews|-|python3 engine/scripts/reviews.py check
-# ua/corpus/: only public texts that may be republished, each with its source (ua/corpus/README.md)
-corpus|-|python3 engine/scripts/corpus.py check
 # the static pages, and the Content-Security-Policy on every page
 static-pages|-|python3 engine/scripts/static_pages.py --check
 # types, allowed values, primary and foreign keys of every table in datapackage.json (issue #186)
@@ -62,8 +54,12 @@ oscal|node:ajv,node:ajv-formats|node engine/scripts/test_oscal.js
 export-guards|-|node engine/scripts/test_safe.js
 # data/SHA256SUMS covers what the build wrote
 checksums|-|cd _site && sha256sum --check --quiet --strict data/SHA256SUMS
+# the engine names no country, act, body or address of one (<country>/tools/country.py, WORDS)
+engine-names-no-country|-|python3 engine/scripts/country_free.py
 LIST
 )
+CHECKS="$(cat "$COUNTRY/tests/checks.txt")
+$CHECKS"
 
 run_check() {
   local name needs cmd dep missing="" log start status

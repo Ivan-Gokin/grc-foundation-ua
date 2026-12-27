@@ -56,6 +56,8 @@ export const searchBox = () => `<div class="find">
       <label class="search"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input id="q" type="search" value="${esc(S.q)}" placeholder="${esc(t("searchPh"))}" aria-label="${esc(t("search"))}" autocomplete="off"></label>
       <button type="button" class="btn btn-quiet" id="reset">${esc(t("reset"))}</button></div>`;
+// The level a set of controls works at (the organisation, its systems), above the set itself
+export const levelTitle = (tag, name, sub, count) => `<h2 class="level-title"><span class="level-tag">${esc(tag)}</span><span class="level-name">${esc(name)}</span><span class="level-sub">${esc(sub)}</span>${count ? `<span class="level-count">${esc(count)}</span>` : ""}</h2>`;
 export const searchField = () => `<label class="search ctl-search"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="q" type="search" value="${esc(S.q)}" placeholder="${esc(t("ctlSearchPh"))}" aria-label="${esc(t("search"))}" autocomplete="off"></label>`;
 export function bindSearch(body, redraw) {

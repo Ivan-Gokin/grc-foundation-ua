@@ -76,11 +76,11 @@ function relLinks(src) {
   return `<ul class="chain">${[...groups].map(([label, rs]) => `<li><span class="muted" title="${esc({ adopts: "eli-dl:", replaces: "dct:" }[rs[0].rel.relation] || "eli:")}${esc(rs[0].rel.relation)}">${esc(label)}:</span> ${rs.map(link).join("; ")}</li>`).join("")}</ul>`;
 }
 
-// Ukraine's approximation of an EU act: the status, then the assessment behind it and its date
+// The country's approximation of an EU act: the status, then the assessment behind it and its date
 function approxLine(a) {
   if (!a) return "";
-  const st = a.status ? `${esc(t("uaApproxBadge")[a.status] || a.status)}. ` : "";
-  return `<p><b>${esc(t("uaApprox"))}:</b> ${st}${esc(L(a, "assessment"))}</p>`;
+  const st = a.status ? `${esc(t("approxBadge")[a.status] || a.status)}. ` : "";
+  return `<p><b>${esc(t("approx"))}:</b> ${st}${esc(L(a, "assessment"))}</p>`;
 }
 function sourceBadges(s) {
   return [
@@ -90,7 +90,7 @@ function sourceBadges(s) {
     s.text_access === "restricted" ? `<span class="badge">${esc(t("restricted"))}</span>` : "",
     s.domain === "records" ? `<span class="badge">${esc(t("domainRecords"))}</span>` : "",
     s.scope === "reference" && E.euDirect(s, expandedSectors()) ? `<span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>` : "",
-    (D.approxById[s.id] || {}).status ? `<span class="badge badge-ua-approx">${esc(t("uaApproxBadge")[D.approxById[s.id].status] || D.approxById[s.id].status)}</span>` : "",
+    (D.approxById[s.id] || {}).status ? `<span class="badge badge-approx">${esc(t("approxBadge")[D.approxById[s.id].status] || D.approxById[s.id].status)}</span>` : "",
   ].join("");
 }
 function sourceTabs() {
@@ -191,7 +191,7 @@ function sourcesTable(rows) {
           ${title !== sourceRef(s) ? `<span class="src-title"${isFallback(s, "title") ? ' lang="uk"' : ""}>${esc(title)}</span>` : ""}</th>
         <td data-label="${esc(t("srcColStatus"))}">${sourceBadges(s)}${n ? `<p class="muted small">${esc(fmt(t("provisionsCount"), n))}</p>
           ${actReview(s.id).n ? `<p class="small src-share">${esc(actReviewLine(s.id))}</p>` : ""}
-          <p class="small src-review"><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}</p>` : ""}</td>
+          <p class="small src-review"><a href="review#lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}</p>` : ""}</td>
         <td data-label="${esc(t("srcColDesc"))}"><p${isFallback(s, "description") ? ' lang="uk"' : ""}>${esc(L(s, "description"))}</p>
           ${sectors ? `<p class="tags">${sectors}</p>` : ""}
           ${more ? `<details class="more"><summary>${esc(t("provMore"))}</summary>${more}</details>` : ""}</td>
@@ -224,7 +224,7 @@ export const shortTitle = (s, n = 90) => (s.length <= n ? s : s.slice(0, s.lastI
 // Key chains on the register page: with a profile, those with a step that concerns the reader come first and the
 // rest wait behind a button; without a profile, all. Each chain folds to its title and first sentence; a link to
 // #chain-<id> opens it. The chain «Захист інформаційних систем» carries the baseline profiles by kind of information.
-const CH = { all: false, open: false, chart: false }; // the acts page's folds: all key chains shown, the chains open, the chart open
+const CH = { all: false, open: false, chart: true }; // the acts page's folds: all key chains shown, the chains open, the chart open
 const chartFold = () => `<details class="chains-fold" id="acts-chart"${CH.chart ? " open" : ""}><summary><span class="cf-name">${esc(t("acFold"))}:</span> ${esc(t("acTitle"))}</summary>${actsChartHtml()}</details>`;
 function keyChainsHtml() {
   if (!D.chains.length) return "";
@@ -248,13 +248,13 @@ function keyChainsHtml() {
     const n = (D.chainSteps[c.id] || []).length;
     return `<details class="key-chain" id="chain-${esc(c.id)}"${open === c.id ? " open" : ""}><summary><span class="kc-head"><span class="kc-name">${esc(L(c, "title"))}</span>
           <span class="kc-count">${esc(fmt(t("chainSteps"), n))}</span></span><span class="kc-lead">${esc(lead)}</span></summary>
-        ${rest ? `<p class="kc-rest">${esc(rest)}</p>` : ""}<ol class="kc-steps">${steps}</ol>${c.id === "system-baseline" ? sysBand() : ""}</details>`;
+        ${rest ? `<p class="kc-rest">${esc(rest)}</p>` : ""}<ol class="kc-steps">${steps}</ol>${c.id === D.country.system_baselines.chain ? sysBand() : ""}</details>`;
   }).join("");
   const more = shown.length < D.chains.length
     ? `<button type="button" class="btn btn-quiet" data-chains-all>${esc(fmt(t("chainsMore"), D.chains.length - mine.length))}</button>` : "";
   const lead = exp ? fmt(t("chainsMine"), mine.length, D.chains.length) : t("chainsLead");
   return `<details class="key-chains chains-fold" id="key-chains"${CH.open ? " open" : ""}><summary><span class="cf-name">${esc(t("chainsKey"))}:</span> ${esc(t("chainsFold"))} <span class="muted">(${D.chains.length})</span></summary>
-      <p class="lead-sm">${esc(lead)} <a href="#/method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>${items}${more}</details>`;
+      <p class="lead-sm">${esc(lead)} <a href="method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>${items}${more}</details>`;
 }
 function exportSources(rows, kind) {
   const header = ["id", "ELI", "No.", t("xType"), t("xNumber"), t("xAdopted"), t("srcColRef"), t("xTitle"), t("xDescription"), t("concerns"), t("xStatusSrc"),

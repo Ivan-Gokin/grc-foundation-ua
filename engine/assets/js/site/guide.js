@@ -17,8 +17,8 @@ export function guideLinks(withCurrent, heads) {
   let html = "";
   groups.forEach(([stage, label]) => {
     const chs = CHAPTERS.filter((c) => c.stage === stage);
-    const items = chs.map((c) => item(`#/guide?c=${c.id}`, c.id, chapterTitle(c.id))).join("")
-      + (stage === "ref" ? ARTICLES.map((a) => item(`#/articles?a=${a}`, a, t("art_" + a))).join("") + item("#/method", "method", t("navMethod")) + item("#/about", "about", t("navAbout")) : "");
+    const items = chs.map((c) => item(`guide#c=${c.id}`, c.id, chapterTitle(c.id))).join("")
+      + (stage === "ref" ? ARTICLES.map((a) => item(`articles#a=${a}`, a, t("art_" + a))).join("") + item("method", "method", t("navMethod")) + item("about", "about", t("navAbout")) : "");
     html += `${label ? `<p class="menu-group">${esc(label)}</p>` : ""}<ul>${items}</ul>`;
   });
   return html;
@@ -35,8 +35,8 @@ export async function renderGuide() {
   if (aiBox) aiBox.outerHTML = aiProfileHtml();
   const prev = CHAPTERS[i - 1], next = CHAPTERS[i + 1];
   el.insertAdjacentHTML("beforeend", `<nav class="pager" aria-label="${esc(t("navHelp"))}">
-      ${prev ? `<a class="pager-prev" href="#/guide?c=${prev.id}"><span>${esc(t("chPrev"))}</span>${esc(chapterTitle(prev.id))}</a>` : "<span></span>"}
-      ${next ? `<a class="pager-next" href="#/guide?c=${next.id}"><span>${esc(t("chNext"))}</span>${esc(chapterTitle(next.id))}</a>` : ""}</nav>`);
+      ${prev ? `<a class="pager-prev" href="guide#c=${prev.id}"><span>${esc(t("chPrev"))}</span>${esc(chapterTitle(prev.id))}</a>` : "<span></span>"}
+      ${next ? `<a class="pager-next" href="guide#c=${next.id}"><span>${esc(t("chNext"))}</span>${esc(chapterTitle(next.id))}</a>` : ""}</nav>`);
   buildToc(document.getElementById("toc"), el, true);
   scrollToAnchor();
 }

@@ -44,7 +44,7 @@ export function drawApplicable(box, compact) {
     const x = D.sourceById[id];
     const am = amendedBy(id);
     const desc = L(x, "description");
-    return `<span class="aa-node${hasReq(id) ? "" : " aa-pale"}"><a href="#/sources?act=${esc(id)}">${esc(sourceRef(x))}</a> ${chainWeight(x)}${confBadge(x)}
+    return `<span class="aa-node${hasReq(id) ? "" : " aa-pale"}"><a href="sources#act=${esc(id)}">${esc(sourceRef(x))}</a> ${chainWeight(x)}${confBadge(x)}
         ${desc ? `<span class="aa-desc"${isFallback(x, "description") ? ' lang="uk"' : ""}>${esc(desc)}</span>` : ""}
         ${L(x, "act_condition") ? `<details class="aa-cond"><summary>${esc(t("actCondition"))}</summary><span${isFallback(x, "act_condition") ? ' lang="uk"' : ""}>${esc(L(x, "act_condition"))}</span></details>` : ""}
         ${am.length ? `<span class="act-amended">${esc(t("relIn_amends"))} ${esc(am.map((a) => shortRef(a, true)).join("; "))}</span>` : ""}</span>`;
@@ -65,7 +65,7 @@ export function drawApplicable(box, compact) {
         <ul class="aa-list aa-compact">${flat.map((id) => `<li>${node(id)}</li>`).join("")}</ul>
         ${chained.length ? `<details class="aa-more"><summary>${esc(fmt(t("aaChainsFold"), chained.length))}</summary><p class="hint">${esc(t("aaChainsHint"))}</p><div class="chains aa-chains">${chainsHtml}</div></details>` : ""}
         ${others.length ? `<details class="aa-more"><summary>${esc(fmt(t("aaOther"), others.length))}</summary><p class="hint">${esc(t("aaOtherHint"))}</p><ul class="aa-list">${others.map((id) => `<li>${node(id)}</li>`).join("")}</ul></details>` : ""}
-        <p class="aa-links"><a href="#/sources?scope=core&s=${sParam()}">${esc(t("aaOpenActs"))}</a></p></section>`;
+        <p class="aa-links"><a href="sources#scope=core&s=${sParam()}">${esc(t("aaOpenActs"))}</a></p></section>`;
     return;
   }
   box.innerHTML = `<section class="aa" id="aa">
@@ -74,7 +74,7 @@ export function drawApplicable(box, compact) {
       ${chained.length ? `<h4>${esc(t("aaChains"))}</h4><p class="hint">${esc(t(actsFull ? "aaChainsHintFull" : "aaChainsHint"))}</p><div class="chains aa-chains">${chainsHtml}</div>` : ""}
       ${alone.length ? `<h4>${esc(t(chained.length ? "aaAlone" : "aaDirect"))}</h4><ul class="aa-list">${alone.map((id) => `<li>${node(id)}</li>`).join("")}</ul>` : ""}
       ${others.length ? `<details class="aa-more"><summary>${esc(fmt(t("aaOther"), others.length))}</summary><p class="hint">${esc(t("aaOtherHint"))}</p><ul class="aa-list">${others.map((id) => `<li>${node(id)}</li>`).join("")}</ul></details>` : ""}
-      <p class="aa-links"><a href="#/sources?scope=core&s=${sParam()}">${esc(t("aaOpenActs"))}</a></p>
+      <p class="aa-links"><a href="sources#scope=core&s=${sParam()}">${esc(t("aaOpenActs"))}</a></p>
     </section>`;
   const btn = document.getElementById("aa-full");
   if (btn) btn.onclick = () => {

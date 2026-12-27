@@ -17,11 +17,11 @@ export function scProfileChips() {
   if (!S.sectors.length) {
     const items = D.sectors.filter((x) => x.selectable === "yes" && x.group === "industry");
     return `<div class="notice rk-pick"><p>${esc(t("noOrgTypeUpd"))} ${esc(t("rkPickHere"))}</p>
-        <div class="pills">${items.map((x) => `<a class="pill" href="#/${S.view}?lang=${S.lang}&s=${encodeURIComponent(x.id)}${S.view === "risks" ? `&step=${S.rkStep || "landscape"}` : ""}">${esc(L(x, "label"))}</a>`).join("")}</div>
-        <p class="hint"><a href="#/craft?step=who">${esc(t("rkAnswer"))}</a></p></div>`;
+        <div class="pills">${items.map((x) => `<a class="pill" href="${S.view}#lang=${S.lang}&s=${encodeURIComponent(x.id)}${S.view === "risks" ? `&step=${S.rkStep || "landscape"}` : ""}">${esc(L(x, "label"))}</a>`).join("")}</div>
+        <p class="hint"><a href="craft#step=who">${esc(t("rkAnswer"))}</a></p></div>`;
   }
   return `<p class="rk-profile"><span class="muted">${esc(t("rkFromAnswers"))}</span> ${S.sectors.map((id) => `<span class="rk-chip">${esc(secLabel(id))}</span>`).join("")}
-      <span class="rk-chip rk-chip-plain">${esc(t("rkUkraine"))}</span> <a href="${craftHref("who")}">${esc(t("rkChange"))}</a></p>`;
+      <span class="rk-chip rk-chip-plain">${esc(t("rkCountry"))}</span> <a href="${craftHref("who")}">${esc(t("rkChange"))}</a></p>`;
 }
 // one line under the title: the weakness and where, in the same order as the statement
 function scBrief(s) {
@@ -34,13 +34,13 @@ function scBrief(s) {
 export async function renderRisks() {
   followFw();
   const step = S.rkStep || "landscape", s = S.sectors.length ? `&s=${sParam()}` : "";
-  const tab = (k) => `<a href="#/risks?step=${k}${s}"${k === step ? ' aria-current="page"' : ""}>${esc(t("cs_" + k))}</a>`;
+  const tab = (k) => `<a href="risks#step=${k}${s}"${k === step ? ' aria-current="page"' : ""}>${esc(t("cs_" + k))}</a>`;
   app.innerHTML = `<article class="craft"><div class="craft-main"><p class="crumbs"><a href="${craftHref("isms")}&topic=risk">${esc(t("ps_isms"))}</a> › ${esc(t("rkCrumb"))}</p>
       <p class="craft-tabs">${tab("landscape")}${tab("scenarios")}</p>
       <div class="prose craft-guide" id="craft-guide"><h1>${esc(t("cs_" + step))}</h1></div>${whyHtml()}
       ${scProfileChips()}${parentNoteHtml()}<section class="craft-answer" id="craft-answer"></section>
       <nav class="pager craft-pager"><a class="pager-prev" href="${craftHref("isms")}&topic=risk"><span>${esc(t("chPrev"))}</span>${esc(t("ps_isms"))}</a>
-        ${step === "landscape" ? `<a class="pager-next" href="#/risks?step=scenarios${s}"><span>${esc(t("chNext"))}</span>${esc(t("cs_scenarios"))}</a>` : ""}</nav></div></article>`;
+        ${step === "landscape" ? `<a class="pager-next" href="risks#step=scenarios${s}"><span>${esc(t("chNext"))}</span>${esc(t("cs_scenarios"))}</a>` : ""}</nav></div></article>`;
   setTitle(t("cs_" + step));
   bindSwap(app, () => render());
   const box = document.getElementById("craft-answer");
@@ -57,7 +57,7 @@ function scWait(box) {
 // the scenarios' state in one line, as the acts' on the SoA steps: how many a person has checked, and that it may change
 export function rkStatus(noLink) {
   const all = scData.scenarios, rev = all.filter((s) => scState(s, "statement").state === "reviewed").length;
-  return `<p class="data-status">${esc(fmt(t("rkStatus"), rev, all.length))} · ${esc(t("rkStatusWip"))}${noLink ? "" : ` · <a href="#/scenarios?lang=${S.lang}">${esc(t("rkLibLink"))}</a>`}</p>`;
+  return `<p class="data-status">${esc(fmt(t("rkStatus"), rev, all.length))} · ${esc(t("rkStatusWip"))}${noLink ? "" : ` · <a href="scenarios#lang=${S.lang}">${esc(t("rkLibLink"))}</a>`}</p>`;
 }
 // Who attacks organisations like yours: the groups behind the scenarios, by where they were seen, with what they were after
 function rkLandscape(box) {
@@ -95,7 +95,7 @@ function rkLandscape(box) {
       ${prof && !groups.sector.length ? `<p class="hint">${esc(t("rkNoneInSector"))}</p>` : ""}
       ${section("sector", groups.sector)}${section("any", groups.any)}
       ${groups.other.length ? `<details class="rk-other"><summary>${esc(fmt(t("rkGroups_other"), groups.other.length))}</summary>${groups.other.map(card).join("")}</details>` : ""}
-      <p class="hint">${esc(fmt(t("rkBuiltFrom"), uniq(scData.scenarios.flatMap((s) => s.sources.map((x) => x.ref))).length))} <a href="#/subscribe">${esc(t("rkNextSub"))}</a></p>`;
+      <p class="hint">${esc(fmt(t("rkBuiltFrom"), uniq(scData.scenarios.flatMap((s) => s.sources.map((x) => x.ref))).length))} <a href="subscribe">${esc(t("rkNextSub"))}</a></p>`;
 }
 const RK_FILTERS = ["all", "on", "off", "gap"];
 let rkFilter = "all";
@@ -144,7 +144,7 @@ function rkScenarios(box) {
           <div class="ctl-body rk-body"><p>${esc(scBrief(s))}</p><p class="hint">${scSourceLine(s)}</p>
             <p class="craft-answer-label">${esc(t("rkColControls"))}</p>
             <ul class="rk-ctl">${s.objectives.map((o) => `<li>${o.iso.map(ctlId).join(" ")} ${esc(o[S.lang])}</li>`).join("")}</ul>
-            <p><a href="#/scenarios?lang=${S.lang}&id=${esc(s.id)}">${esc(t("rkOpen"))}</a></p></div></details></div>`;
+            <p><a href="scenarios#lang=${S.lang}&id=${esc(s.id)}">${esc(t("rkOpen"))}</a></p></div></details></div>`;
   };
   const groupSum = (xs) => fmt(t("levelPicked"), xs.filter(isOn).length, xs.length);
   const draw = () => {

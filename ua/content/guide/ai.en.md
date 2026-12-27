@@ -38,7 +38,7 @@ A free or personal account with a public service, with no contract with the orga
 
 ## Preparing a document with AI
 
-1. Open the [document's checklist](#/checklist?doc=ir-plan) with your profile: it holds only the elements that apply to you, with their sources and deadlines.
+1. Open the [document's checklist](checklist#doc=ir-plan) with your profile: it holds only the elements that apply to you, with their sources and deadlines.
 2. Download the brief for AI at the bottom of the page. For mode 3 take the brief with placeholders; for modes 1 and 2 you may put in the values in the form, which happens in the browser and stores nothing.
 3. Check the model's draft in «Check a draft» on the same page: it marks which elements are found by their keywords. The check also runs only in your browser.
 4. Check each element against the provision it cites before the document goes for approval. The model may have dropped a condition or invented a deadline.

@@ -1,6 +1,6 @@
 // Engine parity cases: what engine/assets/js/engine.js returns for the golden personas under every reader switch the site has.
 // Recorded on the current site before the rewrite (BLUEPRINT_V2 §9 item 2: the v2 engine must match the old engine.js
-// on ua/tests/parity/parity_cases.yaml). The golden SoA (engine/scripts/test_soa.js) covers the controls of the default view;
+// on <country>/tests/parity/parity_cases.yaml). The golden SoA (engine/scripts/test_soa.js) covers the controls of the default view;
 // these cases cover the rest: the sector expansion, the register with each of its switches, the acts that drive
 // controls, the provisions a reader sees, and the controls with reviewed mappings only.
 //   node engine/scripts/test_parity.js            compare (exit 1 on a difference); reads _site/data (run build.py first)
@@ -13,9 +13,9 @@ const path = require("path");
 const crypto = require("crypto");
 const KrEngine = require("../assets/js/engine.js");
 const yaml = require("./mini_yaml.js");
-const ROOT = path.join(__dirname, "../..");
-const CASES = path.join(ROOT, "ua/tests/parity/parity_cases.yaml");
-const PERSONAS = yaml.parse(fs.readFileSync(path.join(ROOT, "ua/tests/golden/golden_personas.yaml"), "utf8"), "golden_personas.yaml").personas;
+const { ROOT, COUNTRY } = require("./paths.js");
+const CASES = path.join(COUNTRY, "tests/parity/parity_cases.yaml");
+const PERSONAS = yaml.parse(fs.readFileSync(path.join(COUNTRY, "tests/golden/golden_personas.yaml"), "utf8"), "golden_personas.yaml").personas;
 
 // the same CSV reader and loader as engine/scripts/test_soa.js
 function csv(file) {
@@ -92,7 +92,7 @@ function compute(D) {
 function write(cases) {
   const head = `# Engine parity cases, recorded on the current site (v1, engine/assets/js/engine.js) with engine/scripts/test_parity.js --update.
 # The v2 engine must give the same result on each (BLUEPRINT_V2 §9 item 2). Do not edit by hand.
-#   id      persona (ua/tests/golden/golden_personas.yaml) / what is checked / variant
+#   id      persona (<country>/tests/golden/golden_personas.yaml) / what is checked / variant
 #   fn      the engine.js function (create(D).fn): expandedSectors, selectedDown, sourceVisible, provisionVisible, driversFor
 #   input   its arguments; «st» is the reader's switches; the data is _site/data of the commit that recorded the file
 #   expect  sorted ids; provisions as {count, sha256 of the sorted ids joined by "\\n"}

@@ -1,7 +1,8 @@
 // Site settings. Edit before publishing.
 window.GRC_CONFIG = {
   // Repository on GitHub: used for "View on GitHub" links in the Data view.
-  repoUrl: "https://github.com/Ivan-Gokin/grc-foundation-ua",
+  repoUrl: "__REPO__", // data/meta.json, filled in by engine/scripts/build.py
+  name: "__NAME__",
   branch: "main",
   // This country's folder in the repository: reviews are added there.
   folder: "ua",

@@ -5,7 +5,7 @@ For every act with provisions it writes two libraries into <out>/ciso-assistant/
   mapping-<act>.yaml    mapping sets between the act and ISO/IEC 27001:2022 and NIST CSF 2.0,
                         in both directions (CISO Assistant applies a mapping set in one direction only)
 The target frameworks are the ones CISO Assistant ships (urn:intuitem:risk:framework:iso27001-2022,
-urn:intuitem:risk:framework:nist-csf-2.0), so an ISO 27001 audit can pre-fill an audit of a Ukrainian act.
+urn:intuitem:risk:framework:nist-csf-2.0), so an ISO 27001 audit can pre-fill an audit of an act.
 
 Choices (owner's decisions of 2026-11-14):
 - A link whose row carries a legal value («Параметр за законом») is at most `intersect` when mapping INTO
@@ -22,13 +22,13 @@ Choices (owner's decisions of 2026-11-14):
 Versions (so CISO Assistant's "update library" works): CISO Assistant updates a loaded library when a file with
 the same URN and a higher `version` is uploaded; requirements are matched by URN, so node URNs are the permanent
 provision IDs. Each library has its own version, raised only when its content changes, as YYYYMMDD00 of the data
-date (or the previous version + 1 if that is not higher). The state is kept in ua/mappings/ciso-assistant-versions.json
+date (or the previous version + 1 if that is not higher). The state is kept in <country>/mappings/ciso-assistant-versions.json
 (written by build.py, committed like mappings/*.csv): per library its version, a content fingerprint, the data
 version and date it last changed, and a short "what changed" note that goes into the library's description.
 An unchanged library is written byte for byte as before, so it never shows "update available".
 
 usage: python3 engine/scripts/export_ciso_assistant.py [outdir=_site/data] [--state] [--ca-libraries DIR]
-       --state: read and update ua/mappings/ciso-assistant-versions.json (build.py always does).
+       --state: read and update <country>/mappings/ciso-assistant-versions.json (build.py always does).
        --ca-libraries: a checkout of ciso-assistant-community/backend/library/libraries, to check that every
        target requirement exists and is assessable. build.py calls export() without the check.
 """
@@ -37,11 +37,11 @@ from pathlib import Path
 
 import yaml
 
-from paths import DATA, MAPPINGS, SITE
+from paths import DATA, MAPPINGS, NAME, SITE, rules
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mapdata  # noqa: E402
 
-PACKAGER = "grc-foundation-ua"
+PACKAGER = NAME
 TARGETS = {  # our framework id -> CISO Assistant framework ref used in its URNs
     "iso27001-2022": ("iso27001-2022", "ISO/IEC 27001:2022"),
     "csf-2.0": ("nist-csf-2.0", "NIST CSF 2.0"),
@@ -301,11 +301,11 @@ def export(out_dir, meta, sources, types, sectors, provisions, mappings, appl=()
         framework["requirement_nodes"] = nodes
         provider = issuer.get("issuer_uk") or ""
         lib = {"urn": lib_urn, "locale": "uk", "ref_id": sid, "name": name_uk, "description": desc_uk,
-               "copyright": "Тексти офіційних документів України не є об'єктами авторського права. Структура, "
+               "copyright": rules().OFFICIAL_TEXTS["uk"] + " Структура, "
                             "короткі формулювання і зіставлення: Кресленик відповідності СУІБ, CC BY 4.0.",
                "version": 0, "publication_date": "", "provider": provider, "packager": PACKAGER,
                "translations": {"en": {"name": name_en, "description": desc_en,
-                                       "copyright": "Ukrainian official texts are not subject to copyright. Structure, "
+                                       "copyright": rules().OFFICIAL_TEXTS["en"] + " Structure, "
                                                     "short wording and mappings: Compliant ISMS Kreslenyk, CC BY 4.0."}},
                "objects": {"framework": framework}}
         code = {n["urn"]: n["urn"].rsplit(":", 1)[1] for n in nodes}

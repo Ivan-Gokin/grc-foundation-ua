@@ -31,7 +31,7 @@ const cases = [
   ["say \"hi\"", "\"say \"\"hi\"\"\""],
   ["x;y", "\"x;y\""],
   ["line\nbreak", "\"line\nbreak\""],
-  ["ПКМУ № 1533", "ПКМУ № 1533"],
+  ["Наказ № 1533", "Наказ № 1533"],
 ];
 const fails = [];
 for (const [v, want] of cases) {
@@ -45,7 +45,7 @@ for (const v of ["'quoted'", "'", "'-", "'3"]) if (csvPlain(v) !== v) fails.push
 const urls = [
   ["javascript:alert(1)", true], [" JaVaScRiPt:alert(1)", true], ["java\tscript:alert(1)", true], ["\u0001javascript:x", true],
   ["vbscript:x", true], ["data:text/html,<script>alert(1)</script>", true], ["data:image/svg+xml,<svg onload=x>", true],
-  ["data:image/png;base64,AAAA", false], ["https://example.org/", false], ["#/sources?lang=uk", false], ["laws/ua-cmu-518-2019/", false],
+  ["data:image/png;base64,AAAA", false], ["https://example.org/", false], ["#/sources?lang=uk", false], ["laws/act-518-2019/", false],
   ["mailto:a@b.c", false], ["", false],
 ];
 for (const [u, bad] of urls) if (unsafeUrl(u) !== bad) fails.push(`unsafeUrl(${JSON.stringify(u)}) = ${!bad}, want ${bad}`);

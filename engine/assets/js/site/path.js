@@ -1,6 +1,6 @@
-// The one path: who you are, your ISMS by topic, take it away. This file holds its frame and the first and last steps;
-// the middle one is in topics.js.
-import { D, L, NAV, ORG_FWS, S, app, esc, fmt, focusHeading, mdCache, setTitle, store, t } from "./core.js";
+// The one path: who you are, your ISMS by topic, your systems, take it away. This file holds its frame and the first and
+// last steps; the ISMS is in topics.js, the systems in system.js.
+import { D, L, NAV, ORG_FWS, S, app, esc, fmt, focusHeading, go, mdCache, setTitle, store, t } from "./core.js";
 import { bindPanel, parentNoteHtml, sectorChips } from "./filters.js";
 import { craftHref, subHref } from "./links.js";
 import { E, MANDATORY, expandedSectors, fwLabel, fwRow, listedActs, presumed, sParam, secLabel, withS } from "./model.js";
@@ -13,7 +13,8 @@ import { render } from "./render.js";
 import { rkCaZip } from "./risks.js";
 import { writeHash } from "./route.js";
 import { SC, loadScenarios, scData, scRegPicked } from "./scenarios.js";
-import { craftRows, exportCraft, isPicked, needsSystems, noCategory, rkChosen } from "./soa.js";
+import { craftRows, exportCraft, isPicked, needsSystems, noCategory, rkChosen, withSystems } from "./soa.js";
+import { drawSystems, guessBaseline, isIn, systemProfile } from "./system.js";
 import { drawTopics } from "./topics.js";
 import { alertBox } from "./ui.js";
 
@@ -29,18 +30,20 @@ export async function renderCraft() {
   store.set(LAST_STEP_KEY, step);
   app.innerHTML = frameHtml(n, step);
   setTitle(t("ps_" + step));
-  bindReset("#/craft?step=who");
+  bindReset("craft#step=who");
   const box = document.getElementById("craft-answer");
   if (step !== "who" && !S.sectors.length) box.innerHTML = noProfile();
-  else ({ who: stepWho, isms: drawTopics, take: stepTake })[step](box);
+  else ({ who: stepWho, isms: drawTopics, systems: drawSystems, take: stepTake })[step](box);
   if (!(await pageGuide(`content/craft/${step}.${S.lang}.md`, () => S.view === "craft" && S.step === n))) return;
   focusHeading(document.getElementById("craft-guide"));
   scrollToAnchor();
 }
-// Three steps as a bar on top, the step's heading and first paragraph, «Why this» folded, the step itself, back and forward
+// The steps as a bar on top (the ISMS may be skipped, the systems may be optional), the step's heading and first paragraph, «Why this» folded, the step itself, back and forward
 function frameHtml(n, step) {
-  const bar = `<ol class="cs-bar">${CRAFT_STEPS.map((k, i) => `<li class="${i === n - 1 ? "on" : i < n - 1 ? "done" : ""}"><a href="${craftHref(k)}"${i === n - 1 ? ' aria-current="step"' : ""}><span class="cs-seg" aria-hidden="true"></span>
-        <span class="cs-lab"><span class="cs-n">${i + 1}</span> ${esc(t("ps_" + k))}</span></a></li>`).join("")}</ol>`;
+  const mark = { isms: CR.noIsms ? t("csSkipped") : "", systems: S.sectors.length && !withSystems() ? t("csOptional") : "" };
+  const at = (d) => { let i = n - 1 + d; while (mark[CRAFT_STEPS[i]]) i += d; return CRAFT_STEPS[i]; }; // the step before, past a skipped one
+  const bar = `<ol class="cs-bar">${CRAFT_STEPS.map((k, i) => `<li class="${i === n - 1 ? "on" : i < n - 1 && !mark[k] ? "done" : ""}"><a href="${craftHref(k)}"${i === n - 1 ? ' aria-current="step"' : ""}><span class="cs-seg" aria-hidden="true"></span>
+        <span class="cs-lab"><span class="cs-n">${i + 1}</span> ${esc(t("ps_" + k))}${mark[k] ? ` <span class="cs-mark">${esc(mark[k])}</span>` : ""}</span></a></li>`).join("")}</ol>`;
   return `<article class="craft"><div class="craft-main">
         <nav class="craft-steps" aria-label="${esc(t("psLabel"))}">
           <div class="cs-head"><span class="cs-of">${esc(fmt(t("navStepOf"), n, CRAFT_STEPS.length))}<span class="cs-name"> · ${esc(t("ps_" + step))}</span></span>
@@ -50,9 +53,9 @@ function frameHtml(n, step) {
         ${whyHtml()}
         <section class="craft-answer" id="craft-answer"></section>
         <nav class="pager craft-pager" aria-label="${esc(t("psLabel"))} ${esc(t("craftPagerEnd"))}">
-          ${n > 1 ? `<a class="pager-prev" href="${craftHref(n - 1)}"><span>${esc(t("chPrev"))}</span>${esc(t("ps_" + CRAFT_STEPS[n - 2]))}</a>` : "<span></span>"}
-          ${n === 3 ? `<a class="pager-next" href="${subHref()}"><span>${esc(t("craftAfter"))}</span>${esc(t("craftSubscribe"))}</a>` : ""}</nav>
-        ${step === "isms" ? "" : `<p class="craft-note">${esc(t("craftNote"))}</p>`}
+          ${n > 1 ? `<a class="pager-prev" href="${craftHref(at(-1))}"><span>${esc(t("chPrev"))}</span>${esc(t("ps_" + at(-1)))}</a>` : "<span></span>"}
+          ${step === "take" ? `<a class="pager-next" href="${subHref()}"><span>${esc(t("craftAfter"))}</span>${esc(t("craftSubscribe"))}</a>` : ""}</nav>
+        ${["isms", "systems"].includes(step) ? "" : `<p class="craft-note">${esc(t("craftNote"))}</p>`}
       </div></article>`;
 }
 let whyOpen = false;
@@ -106,12 +109,12 @@ function noProfile() {
   const subIndustry = (x) => x.group === "industry" && D.parents[x.id].length && D.parents[x.id].every((p) => D.sectorById[p] && D.sectorById[p].group === "industry");
   const items = D.sectors.filter((x) => x.selectable === "yes" && (!D.parents[x.id].length || subIndustry(x)));
   return `<div class="craft-card side-pick"><p>${esc(t("craftPickText"))}</p>
-      <p><a class="btn btn-primary" href="#/craft?step=who">${esc(t("craftStart"))}</a></p>
+      <p><a class="btn btn-primary" href="craft#step=who">${esc(t("craftStart"))}</a></p>
       <p class="hint">${esc(t("sidePickOr"))}</p>
-      <div class="pills">${items.map((x) => `<a class="pill" href="#/craft?step=${CRAFT_STEPS[S.step - 1]}&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div></div>`;
+      <div class="pills">${items.map((x) => `<a class="pill" href="craft#step=${CRAFT_STEPS[S.step - 1]}&s=${encodeURIComponent(x.id)}">${esc(L(x, "label"))}</a>`).join("")}</div></div>`;
 }
 // the way past the questions
-const quizSkip = () => `<p class="q-skip-top">${esc(t("qSkipLead"))} <a href="#/craft?step=isms&s=general">${esc(t("qSkipAll"))}</a><span aria-hidden="true"> · </span><a href="#/sources?scope=core&s=">${esc(t("qSkipBrowse"))}</a></p>`;
+const quizSkip = () => `<p class="q-skip-top">${esc(t("qSkipLead"))} <a href="craft#step=isms&s=general">${esc(t("qSkipAll"))}</a><span aria-hidden="true"> · </span><a href="sources#scope=core&s=">${esc(t("qSkipBrowse"))}</a></p>`;
 
 // ------------------------------------------------------------------ 1. who you are
 function stepWho(box) {
@@ -126,14 +129,17 @@ function stepWho(box) {
       ${t(q + "Hint") !== q + "Hint" ? `<details class="q-help"><summary><span aria-hidden="true">?</span><span class="sr-only">${esc(t("qHelp"))}</span><span class="q-help-label">${esc(t("qHelp"))}</span></summary><p class="hint">${esc(t(q + "Hint"))}</p></details>` : ""}
       <div class="q-opts${QUIZ[q].opts.length > 6 ? " q-opts-wide" : ""}">${QUIZ[q].opts.map((o) => opt(q, o)).join("")}</div></fieldset>`;
   box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz">${quizQs().map((q, i) => question(q, i + 1)).join("")}
-      <div class="q-actions"><button type="submit" class="btn btn-primary btn-lg" id="q-go">${esc(t("craftToIsms"))}</button></div></form>`;
+      <p class="craft-notice" id="q-sys" aria-live="polite" hidden></p>
+      <div class="q-actions"><button type="submit" class="btn btn-primary btn-lg" id="q-go">${esc(t("craftToIsms"))}</button>
+        <button type="submit" class="btn btn-lg" id="q-sys-go" value="systems">${esc(t("craftToSystems"))}</button></div></form>`;
   const form = box.querySelector("#quiz");
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     S.sectors = quizSectors();
     if (!S.sectors.length) S.sectors = ["general"];
     if (!CR.fwChosen) S.fw = recFw()[0];
-    location.hash = craftHref("isms");
+    CR.noIsms = !!e.submitter && e.submitter.value === "systems";
+    go(craftHref(CR.noIsms ? "systems" : "isms"));
   });
   form.addEventListener("change", (e) => {
     const q = e.target.name;
@@ -146,7 +152,15 @@ function stepWho(box) {
       QA[q] = [...form.querySelectorAll(`input[name="${q}"]:checked`)].map((x) => x.value);
     } else QA[q] = e.target.value;
     presetQ2();
+    sysLine();
   });
+  // the answers call for a security profile of the systems: say so before the reader goes on
+  const sysLine = () => {
+    const [is, need, id] = withS({ sectors: quizSectors() }, () => [S.sectors.length, needsSystems(), guessBaseline()]);
+    const p = need && D.profiles.find((x) => x.id === id), el = form.querySelector("#q-sys");
+    el.textContent = is && p ? fmt(t("qNeedsSys"), L(p, "label")) : "";
+    el.hidden = !el.textContent;
+  };
   // answers to question 2 that question 1 presumes (data/sectors.csv, «implies»: a public body or the Defence Forces hold
   // information for official use) are ticked in advance and stay ticked, with a line that says why; a tick set this way
   // goes when the answer to question 1 that brought it goes
@@ -168,7 +182,7 @@ function stepWho(box) {
     note.textContent = names.length ? fmt(t("q2Preset"), names.join("; ")) : "";
     note.hidden = !names.length;
   };
-  if (QA.touched || S.sectors.length) presetQ2();
+  if (QA.touched || S.sectors.length) { presetQ2(); sysLine(); }
   // arriving from a link to one question
   const q = /^q-\d$/.test(S.anchor) && document.getElementById(S.anchor);
   if (q && NAV.focus) { NAV.focus = false; const first = q.querySelector("input"); if (first) first.focus({ preventScroll: true }); }
@@ -217,27 +231,30 @@ export function drawProfile(box) {
   if (rem.checked) saveProfile(); // the profile changed: keep the remembered one current
 }
 
-// ------------------------------------------------------------------ 3. take it away
+// ------------------------------------------------------------------ 4. take it away
 function stepTake(box) {
-  const rows = craftRows();
+  const isms = !CR.noIsms, rows = isms ? craftRows() : [], sys = withSystems() && systemProfile();
   const redraw = () => { if (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "take") stepTake(box); };
   if (!scData) loadScenarios().then(redraw).catch(() => {}); // the chosen scenarios go into the file
   else scRegPicked();
-  const risks = rkChosen();
+  const risks = isms && rkChosen();
   const line = (label, value, href, go) => `<li><span class="tk-l">${esc(label)}</span><b>${esc(value)}</b>${href ? `<a href="${href}">${esc(go)}</a>` : ""}</li>`;
+  const inProfile = sys ? sys.rows.filter(isIn).length : 0, own = sys ? sys.rows.filter((c) => c._carried).length : 0;
+  const sysText = !sys ? "" : sys.base ? fmt(t(own ? "tkSysPickedOwn" : "tkSysPicked"), L(sys.base, "label"), inProfile, sys.rows.length - inProfile, own) : fmt(t(own ? "tkSysOwn" : "tkSysNone"), sys.rows.length - inProfile, own);
   const docs = (D.ckDocs || []).slice().sort((a, b) => +a.sort - +b.sort);
   box.innerHTML = `<div class="craft-card"><ul class="tk-list">
         ${line(t("profileIs"), S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "), craftHref("who"), t("tkChange"))}
-        ${line(t("framework"), fwLabel(fwRow(S.fw)), craftHref("isms"), t("tkChange"))}
-        ${line(t("tkControls"), fmt(t("tkPicked"), rows.filter(isPicked).length, rows.length, rows.filter((r) => r.kind === "required").length), craftHref("isms"), t("tkOpen"))}
-        ${line(t("tkRisks"), risks ? String(SC.reg.ids.length) : t("tkNone"), `#/risks?step=scenarios&s=${sParam()}`, t(risks ? "tkOpen" : "tpThreatsPick"))}
-        ${needsSystems() ? line(t("levelSys"), "NIST SP 800-53", `${craftHref("isms")}#isms-sys`, t("tkOpen")) : ""}</ul></div>
-      <div class="craft-card"><h2 class="craft-sub">${esc(t("tkFile"))}</h2><p>${esc(t(risks ? "tkFileBoth" : S.fw === "csf-2.0" ? "tkFileCsf" : "tkFileIso"))}</p>
+        ${isms ? "" : line(t("tkIsms"), t("csSkipped"), craftHref("isms"), t("tkIsmsAdd"))}
+        ${isms ? line(t("framework"), fwLabel(fwRow(S.fw)), craftHref("isms"), t("tkChange")) : ""}
+        ${isms ? line(t("tkControls"), fmt(t("tkPicked"), rows.filter(isPicked).length, rows.length, rows.filter((r) => r.kind === "required").length), craftHref("isms"), t("tkOpen")) : ""}
+        ${isms ? line(t("tkRisks"), risks ? String(SC.reg.ids.length) : t("tkNone"), `risks#step=scenarios&s=${sParam()}`, t(risks ? "tkOpen" : "tpThreatsPick")) : ""}
+        ${sys ? line(t("tkSystems"), sysText, craftHref("systems"), t("tkOpen")) : ""}</ul></div>
+      <div class="craft-card"><h2 class="craft-sub">${esc(t("tkFile"))}</h2><p>${esc(t(!isms ? "tkFileSys" : risks ? "tkFileBoth" : S.fw === "csf-2.0" ? "tkFileCsf" : "tkFileIso"))}${isms && sys ? ` ${esc(t("tkFileSysToo"))}` : ""}</p>
         <p class="tk-buttons"><button type="button" class="btn btn-primary btn-lg" id="soa-xlsx">${esc(t("tkExcel"))}</button>
-          <button type="button" class="btn btn-lg" id="soa-csv" title="${esc(t("csvPartial"))}">CSV</button></p></div>
-      <div class="craft-card"><h2 class="craft-sub">CISO Assistant</h2><p>${esc(t(risks ? "caHintRisks" : "caHint"))}</p>
-        <p class="tk-buttons">${risks ? `<button type="button" class="btn" id="soa-ca">${esc(t("caBtn"))}</button>` : `<a class="btn" href="data/ciso-assistant-libraries.zip" download id="soa-ca-link">${esc(t("caBtn"))}</a>`}</p></div>
-      ${docs.length ? `<div class="craft-card"><h2 class="craft-sub">${esc(t("tkDocs"))}</h2><p>${esc(t("tkDocsHint"))}</p><ul class="tp-docs">${docs.map((d) => `<li><a href="#/checklist?doc=${esc(d.id)}&s=${sParam()}">${esc(L(d, "name"))}</a></li>`).join("")}</ul></div>` : ""}
+          <button type="button" class="btn btn-lg" id="soa-csv" title="${esc(t(isms ? "csvPartial" : "csvSys"))}">CSV</button></p></div>
+      ${isms ? `<div class="craft-card"><h2 class="craft-sub">CISO Assistant</h2><p>${esc(t(risks ? "caHintRisks" : "caHint"))}</p>
+        <p class="tk-buttons">${risks ? `<button type="button" class="btn" id="soa-ca">${esc(t("caBtn"))}</button>` : `<a class="btn" href="data/ciso-assistant-libraries.zip" download id="soa-ca-link">${esc(t("caBtn"))}</a>`}</p></div>` : ""}
+      ${isms && docs.length ? `<div class="craft-card"><h2 class="craft-sub">${esc(t("tkDocs"))}</h2><p>${esc(t("tkDocsHint"))}</p><ul class="tp-docs">${docs.map((d) => `<li><a href="checklist#doc=${esc(d.id)}&s=${sParam()}">${esc(L(d, "name"))}</a></li>`).join("")}</ul></div>` : ""}
       <div class="craft-card soa-after" id="soa-after" role="status" hidden><p>${esc(t("soaAfterText"))}</p><a class="btn btn-primary" href="${subHref()}">${esc(t("navSubscribe"))}</a></div>`;
   const done = () => { box.querySelector("#soa-after").hidden = false; };
   // «downloaded» only once there is a file; otherwise what went wrong, beside the button

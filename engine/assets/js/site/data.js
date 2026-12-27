@@ -15,7 +15,7 @@ export async function loadAll() {
     optional(json("meta.json"), null), optional(json("datapackage.json"), null), optional(loadCsv("parameters.csv"), []),
     optional(loadCsv("documents.csv"), []), optional(loadCsv("doc_checklists.csv"), []), optional(loadCsv("review_sample.csv"), []), json("country.json")]);
   const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
-  const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx, topics, ctlTopics] = tables;
+  const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, mIso, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx, topics, ctlTopics] = tables;
   // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (engine/assets/js/engine.js)
   // what the code has to know about the country: names, kinds of acts, notices (country.json)
   D.country = country;
@@ -28,7 +28,7 @@ export async function loadAll() {
   D.typeOrder = types.map((r) => r.id);
   D.groups = groups.sort((a, b) => +a.sort - +b.sort);
   D.decById = by(decs);
-  // Ukraine's approximation of EU acts (data/approximation.csv), shown on the act's row in the register
+  // The country's approximation of EU acts (data/approximation.csv), shown on the act's row in the register
   D.approxById = by(approx, "source_id");
   D.polById = by(pols);
   // the parts of an ISMS, and the one each control belongs to
@@ -76,6 +76,8 @@ export async function loadAll() {
   D.profileSources = new Set(profiles.filter((x) => x.kind === "baseline" || x.kind === "sector").map((x) => x.source_id));
   D.csfTo53 = {};
   m53.forEach((r) => (D.csfTo53[r.csf_id] = D.csfTo53[r.csf_id] || []).push(r.sp800_53_id));
+  D.isoTo53 = {};
+  mIso.forEach((r) => (D.isoTo53[r.iso_id] = D.isoTo53[r.iso_id] || []).push(r.sp800_53_id));
   D.meta = meta; D.pkg = pkg;
   D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f.replace(/^site\//, ""), tables[i].length]));
   // the reviews and the source ledger are optional, so a site built before they existed still opens
@@ -84,11 +86,11 @@ export async function loadAll() {
   // the random sample that measures the share of errors (data/review_sample.csv, engine/scripts/reviews.py sample), in its order
   D.sample = sample.map((r) => linkKey(r.provision_id, r.framework, r.control));
   D.rowCounts["review_sample.csv"] = sample.length;
-  // legal parameters read out of the mappings (data/parameters.csv, #/parameters); optional like the reviews
+  // legal parameters read out of the mappings (data/parameters.csv, /parameters); optional like the reviews
   D.params = params;
   D.paramById = by(params);
   D.rowCounts["parameters.csv"] = params.length;
-  // what a document must contain (data/documents.csv, data/doc_checklists.csv, #/checklist); optional like the reviews
+  // what a document must contain (data/documents.csv, data/doc_checklists.csv, /checklist); optional like the reviews
   D.ckDocs = ckDocs; D.ckItems = ckItems;
   D.rowCounts["documents.csv"] = ckDocs.length; D.rowCounts["doc_checklists.csv"] = ckItems.length;
   D.corpus = {};

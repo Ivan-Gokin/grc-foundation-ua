@@ -1,6 +1,6 @@
 // The review page: pick mappings, judge them, send the result; and the page of one mapping.
 import {
-  CFG, D, L, NONE_CTL, S, app, esc, fmt, focusHeading, isFallback, linkKey, meterHtml, setTitle, t, uniq,
+  CFG, D, L, NONE_CTL, S, app, esc, fmt, go, focusHeading, isFallback, linkKey, meterHtml, setTitle, t, uniq,
 } from "./core.js";
 import { csvCell, download, downloadWorkbook, loadXlsx } from "./files.js";
 import { actHref, discussLinks, ghProfile, mappingHref, permaLine, reportLink, textHref } from "./links.js";
@@ -135,8 +135,8 @@ export function renderReview() {
   if (step === "run") bindReviewRun(); else if (step === "sign") bindReviewSign(); else bindReviewPick();
   focusHeading();
 }
-const reviewCrumbs = (here) => `<p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${here ? `<a href="#/review?lang=${S.lang}&step=pick">${esc(t("rvTitle"))}</a> › ${esc(here)}` : esc(t("rvTitle"))}</p>`;
-const reviewStep = (step) => `#/review?lang=${S.lang}&step=${step}`;
+const reviewCrumbs = (here) => `<p class="crumbs"><a href="contribute#lang=${S.lang}">${esc(t("navContribute"))}</a> › ${here ? `<a href="review#lang=${S.lang}&step=pick">${esc(t("rvTitle"))}</a> › ${esc(here)}` : esc(t("rvTitle"))}</p>`;
+const reviewStep = (step) => `review#lang=${S.lang}&step=${step}`;
 function reviewPickHtml() {
   const areas = milestoneStats().filter((x) => x.ms.length);
   if (!areas.some((x) => x.id === RV.area)) RV.area = areas.length ? areas[0].id : "";
@@ -181,7 +181,7 @@ function reviewPickHtml() {
           <p><a href="https://github.com/signup" target="_blank" rel="noopener">${esc(t("rvAccountLink"))}</a></p>
           <h3>${esc(t("rvCheckH"))}</h3><ul>${(t("rvCheck") || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           <h3>${esc(t("rvNoAccountH"))}</h3><p>${esc(t("rvNoAccount"))}</p>
-          <p class="hint"><a href="#/inbox?lang=${S.lang}">${esc(t("ibForMaintainer"))}</a></p>
+          <p class="hint"><a href="inbox#lang=${S.lang}">${esc(t("ibForMaintainer"))}</a></p>
         </aside>
       </div>`;
 }
@@ -215,7 +215,7 @@ function bindReviewPick() {
   const bind = (id, batch) => {
     const take = () => { RV.keys = batch(); RV.ver = D.meta ? D.meta.version : ""; saveRV(); };
     const start = app.querySelector(id === "sample" ? "#rv-sample" : "#rv-start"), xlsx = app.querySelector(id === "sample" ? "#rv-sample-xlsx" : "#rv-xlsx");
-    if (start) start.onclick = () => { take(); location.hash = reviewStep("run"); };
+    if (start) start.onclick = () => { take(); go(reviewStep("run")); };
     if (xlsx) xlsx.onclick = () => { take(); reviewWorkbook(); };
   };
   bind("act", () => batchFor(RV.act, RV.fw, RV.n));
@@ -417,7 +417,7 @@ function bindReviewSign() {
   app.querySelector("#rv-reset").onclick = () => {
     Object.assign(RV, { keys: [], v: {}, unknown: [], fileMsg: "", ver: "" });
     saveRV();
-    location.hash = reviewStep("pick");
+    go(reviewStep("pick"));
   };
   const file = app.querySelector("#rv-file"), drop = app.querySelector("#rv-drop");
   const take = async (f) => {
@@ -502,7 +502,7 @@ export function renderMapping() {
   const info = reviewInfo(m);
   const nActs = uniq(D.mappings.filter((x) => x.framework_id === m.framework_id && x.control_id === m.control_id && D.provById[x.provision_id])
     .map((x) => D.provById[x.provision_id].source_id)).length;
-  const ctlLink = `#/controls?lang=${S.lang}&fw=${encodeURIComponent(m.framework_id)}&only=0&all=1#ctl-${encodeURIComponent(m.control_id)}`;
+  const ctlLink = `controls#lang=${S.lang}&fw=${encodeURIComponent(m.framework_id)}&only=0&all=1&at=ctl-${encodeURIComponent(m.control_id)}`;
   const hist = info.all.slice().sort((a, b) => (b.file || "").localeCompare(a.file || ""));
   const outcome = (o) => (o ? ` <span class="hint">(${esc(t("mpOutcome_" + o.split(":")[0]) || o)}${o.includes(":") ? " " + esc(o.split(":")[1]) : ""})</span>` : "");
   const repo = (CFG.repoUrl || "").replace(/\/$/, "");
@@ -513,7 +513,7 @@ export function renderMapping() {
       isms: `<p class="hint">${esc(fmt(t("mpReqBy"), nActs))}${policyText(m) ? ` ${esc(t("driverPolicy"))}: ${policyLinks(idsOfList(m.policies))}.` : ""}</p><p class="rv-links"><a href="${ctlLink}">${esc(t("mpOpenCtl"))}</a></p>`,
       ext: `<p class="hint">${esc(statusLabel(src.status))}${src.checked_edition ? ` · <span lang="uk">${esc(src.checked_edition)}</span>` : ""}</p><p class="rv-links"><a href="${actHref(src)}">${esc(t("mpOpenAct"))}</a></p>`,
     })}
-      <p class="mp-next">${esc(info.state === "reviewed" ? t("mpDone") : info.state === "disputed" ? t("mpDisputed") : t("mpNext"))} <a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(src.id)}&fw=${encodeURIComponent(m.framework_id)}">${esc(t("mpReviewIt"))}</a>${repo ? ` · ${reportLink(m, "")}` : ""}${info.state === "disputed" ? ` · <a href="#/inbox?lang=${S.lang}">${esc(t("ibOpenIn"))}</a>` : ""}${discussLinks(src, "<br>")}</p></section>
+      <p class="mp-next">${esc(info.state === "reviewed" ? t("mpDone") : info.state === "disputed" ? t("mpDisputed") : t("mpNext"))} <a href="review#lang=${S.lang}&step=pick&act=${encodeURIComponent(src.id)}&fw=${encodeURIComponent(m.framework_id)}">${esc(t("mpReviewIt"))}</a>${repo ? ` · ${reportLink(m, "")}` : ""}${info.state === "disputed" ? ` · <a href="inbox#lang=${S.lang}">${esc(t("ibOpenIn"))}</a>` : ""}${discussLinks(src, "<br>")}</p></section>
       <h2>${esc(t("mpHistory"))}</h2>
       ${hist.length ? `<div class="table-wrap"><table class="rv-table"><thead><tr><th>${esc(t("mpColWho"))}</th><th>${esc(t("mpColVerdict"))}</th><th>${esc(t("mpColNote"))}</th><th>${esc(t("mpColData"))}</th></tr></thead><tbody>${hist.map((r) =>
       `<tr><td><a href="${esc(ghProfile(r.reviewer))}" target="_blank" rel="noopener">${esc(r.credit || r.reviewer)}</a></td>

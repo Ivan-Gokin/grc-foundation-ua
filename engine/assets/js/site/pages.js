@@ -55,7 +55,7 @@ export function docLayout(panelTitle) {
 export async function renderArticles() {
   if (!S.article) {
     app.innerHTML = `<article class="page"><h1>${esc(t("navArticles"))}</h1><p class="lead-sm">${esc(t("articlesIntro"))}</p>
-        <ul class="files">${ARTICLES.map((a) => `<li class="file"><a class="file-name" href="#/articles?a=${a}">${esc(t("art_" + a))}</a><p>${esc(t("artd_" + a))}</p></li>`).join("")}</ul></article>`;
+        <ul class="files">${ARTICLES.map((a) => `<li class="file"><a class="file-name" href="articles#a=${a}">${esc(t("art_" + a))}</a><p>${esc(t("artd_" + a))}</p></li>`).join("")}</ul></article>`;
     return;
   }
   const el = docLayout(t("navHelp"));

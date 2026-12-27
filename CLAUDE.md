@@ -15,8 +15,10 @@ The owner pays per token. Read the issue first, then only what it needs.
 - Leave `docs/review-*/`, `ua/mappings/*.csv` and `ua/data/**/*.csv` out of repo-wide searches unless you need them: their
   lines are long, and one control id can return about 1 MB.
 - `engine/` holds what any country could use (site code, scripts, catalogues of frameworks and topics); `ua/` holds what is
-  Ukrainian (acts, mappings, texts, reviews, `ua/data/country.json` with the rules the code reads). No country id in
-  `engine/assets/js/`: a new rule goes into `country.json`.
+  Ukrainian. `engine/` names no country, act, body or address of the project, not even in comments
+  (`engine/scripts/country_free.py` checks). A new rule goes into `ua/data/country.json` or `ua/tools/country.py`, an
+  interface text that names a law or a body into `ua/site/i18n/`, a Ukrainian row of a shared table into
+  `ua/data/additions/`. The folder's name is in `country.txt`; the project's addresses are only in `ua/data/meta.json`.
 - The site's code is `engine/assets/js/site/*.js`, one module per page; `main.js` starts it, `path.js` and `topics.js` are the
   main path. Views are `render<Name>()`; list them with `grep -rn 'function render' engine/assets/js/site`.
 - Run a single check quietly, e.g. `python3 engine/scripts/validate.py 2>&1 | grep -v WARN | tail -20`.
