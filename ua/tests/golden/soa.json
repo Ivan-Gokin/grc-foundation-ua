@@ -123334,6 +123334,7 @@
    "ua-nerc-1467-2017",
    "ua-nerc-1469-2017",
    "ua-nerc-1470-2017",
+   "ua-nerc-309-2018",
    "ua-ombudsman-1-02-14-2014",
    "ua-ssscip-141-2026",
    "ua-ssscip-143-2026",
@@ -123378,6 +123379,7 @@
      "4.2": [
       "ua-minenergo-403-2025:GV.OC-02",
       "ua-minenergo-403-2025:GV.OC-04",
+      "ua-nerc-309-2018:x11-6",
       "ua-ssscip-75-2026:base:GV.OC-02"
      ],
      "4.3": [
@@ -123388,7 +123390,8 @@
       "ua-nerc-1388-2017:cyber",
       "ua-nerc-1467-2017:cyber",
       "ua-nerc-1469-2017:cyber",
-      "ua-nerc-1470-2017:cyber"
+      "ua-nerc-1470-2017:cyber",
+      "ua-nerc-309-2018:x11-standards"
      ],
      "5.1": [
       "ua-minenergo-403-2025:GV.RM-03",
@@ -123426,6 +123429,7 @@
       "ua-minenergo-403-2025:ID.RA-03",
       "ua-minenergo-403-2025:ID.RA-04",
       "ua-minenergo-403-2025:ID.RA-05",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:i-1-2",
@@ -123457,6 +123461,8 @@
       "ua-minenergo-403-2025:ID.RA-06",
       "ua-minenergo-403-2025:p5-7",
       "ua-minenergo-403-2025:p8",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:iv-3",
       "ua-ssscip-402-2026:v-1-2",
@@ -123559,6 +123565,8 @@
       "ua-minenergo-403-2025:PR.DS-02",
       "ua-nerc-1388-2017:conf",
       "ua-nerc-1470-2017:conf",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:x10-handling",
       "ua-ssscip-143-2026:tlp-5-2",
       "ua-ssscip-179-2026:p9",
       "ua-ssscip-410-2026:p13-4",
@@ -123585,12 +123593,14 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:ID.AM-05",
       "ua-minenergo-403-2025:ID.AM-07",
+      "ua-nerc-309-2018:x10-levels",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
      ],
      "A.5.13": [
       "ua-cmu-1533-2025:np-15",
       "ua-cmu-818-2023:p1",
+      "ua-nerc-309-2018:x10-levels",
       "ua-ssscip-143-2026:tlp-5-1"
      ],
      "A.5.14": [
@@ -123617,6 +123627,9 @@
       "ua-nerc-1467-2017:info",
       "ua-nerc-1469-2017:info",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ssscip-143-2026:tlp-5-1",
       "ua-ssscip-143-2026:tlp-5-2",
       "ua-ssscip-179-2026:p10",
@@ -123631,6 +123644,10 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:PR.AA-05",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-75-2026:base:PR.AA-05"
      ],
@@ -123645,6 +123662,7 @@
       "ua-law-2155-viii:a12",
       "ua-minenergo-403-2025:PR.AA-01",
       "ua-minenergo-403-2025:PR.AA-03",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p9",
       "ua-ssscip-75-2026:base:PR.AA-01",
@@ -123771,6 +123789,8 @@
       "ua-minenergo-403-2025:ID.IM-04",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-minenergo-403-2025:p14",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x11-4",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-143-2026:form",
@@ -123834,6 +123854,7 @@
       "ua-minenergo-403-2025:RS.MI-02",
       "ua-moj-1000-2015:r16",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-75-2026:base:GV.SC-08",
@@ -123920,6 +123941,7 @@
       "ua-moj-1000-2015:r3-p2",
       "ua-moj-1000-2015:r4-3",
       "ua-moj-1000-2015:r8",
+      "ua-nerc-309-2018:x7-voice",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
@@ -123977,6 +123999,7 @@
       "ua-cmu-518-2019:p5",
       "ua-law-2163-viii:a6-p2",
       "ua-minenergo-338-2024:p12",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-17-2025:md3"
      ],
      "A.5.36": [
@@ -123989,7 +124012,8 @@
       "ua-cmu-518-2019:p5",
       "ua-law-2163-viii:a6-p1",
       "ua-law-2163-viii:a6-p2",
-      "ua-minenergo-338-2024:p13"
+      "ua-minenergo-338-2024:p13",
+      "ua-nerc-309-2018:x11-4"
      ],
      "A.5.37": [
       "ua-law-851-iv:a9"
@@ -124020,6 +124044,7 @@
       "ua-law-2297-vi:a24-p3",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-minenergo-403-2025:p13",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:kr-5-10",
       "ua-ssscip-179-2026:p15",
@@ -124060,6 +124085,7 @@
       "ua-minenergo-403-2025:ID.AM-04",
       "ua-minenergo-403-2025:ID.AM-07",
       "ua-minenergo-403-2025:ID.AM-08",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-402-2026:ii-1-2",
       "ua-ssscip-402-2026:ii-3",
@@ -124083,6 +124109,7 @@
       "ua-law-1882-ix:a21-p2",
       "ua-minenergo-403-2025:PR.AT-01",
       "ua-minenergo-403-2025:PR.AT-02",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5",
       "ua-ssscip-75-2026:base:PR.AT-01",
       "ua-ssscip-75-2026:base:PR.AT-02"
@@ -124184,6 +124211,7 @@
      "A.8.14": [
       "ua-minenergo-338-2024:p13",
       "ua-minenergo-403-2025:PR.IR-03",
+      "ua-nerc-309-2018:x-channels",
       "ua-ssscip-75-2026:base:PR.IR-03"
      ],
      "A.8.15": [
@@ -124210,6 +124238,9 @@
       "ua-ssscip-75-2026:base:DE.CM-03",
       "ua-ssscip-75-2026:base:DE.CM-09"
      ],
+     "A.8.17": [
+      "ua-nerc-309-2018:x8-time"
+     ],
      "A.8.19": [
       "ua-law-2163-viii:a4-p4",
       "ua-minenergo-403-2025:ID.RA-09",
@@ -124225,6 +124256,7 @@
      "A.8.20": [
       "ua-minenergo-403-2025:ID.AM-03",
       "ua-minenergo-403-2025:PR.IR-01",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-75-2026:base:ID.AM-03",
       "ua-ssscip-75-2026:base:PR.IR-01"
      ],
@@ -124247,6 +124279,8 @@
       "ua-minenergo-403-2025:PR.DS-01",
       "ua-minenergo-403-2025:PR.DS-02",
       "ua-moj-1000-2015:r3-p2",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-410-2026:p7",
       "ua-ssscip-75-2026:base:PR.DS-01",
       "ua-ssscip-75-2026:base:PR.DS-02"
@@ -124265,6 +124299,7 @@
       "ua-law-2657-xii:a19-1",
       "ua-minenergo-403-2025:PR.DS-01",
       "ua-minenergo-403-2025:PR.DS-10",
+      "ua-nerc-309-2018:x1-systems",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-75-2026:base:PR.DS-01",
@@ -124285,6 +124320,8 @@
      "A.8.7": [
       "ua-minenergo-403-2025:DE.CM-09",
       "ua-minenergo-403-2025:PR.PS-05",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-75-2026:base:DE.CM-09",
       "ua-ssscip-75-2026:base:PR.PS-05"
      ],
@@ -124343,6 +124380,7 @@
       "ua-minenergo-403-2025:GV.OC-02",
       "ua-minenergo-403-2025:GV.OC-04",
       "ua-ndtzi-3.6-004-21:r8-1",
+      "ua-nerc-309-2018:x11-6",
       "ua-ssscip-75-2026:base:GV.OC-02"
      ],
      "4.3": [
@@ -124356,6 +124394,7 @@
       "ua-nerc-1467-2017:cyber",
       "ua-nerc-1469-2017:cyber",
       "ua-nerc-1470-2017:cyber",
+      "ua-nerc-309-2018:x11-standards",
       "ua-std-02-002-2026-v:r6-1"
      ],
      "5.1": [
@@ -124406,6 +124445,7 @@
       "ua-minenergo-403-2025:ID.RA-04",
       "ua-minenergo-403-2025:ID.RA-05",
       "ua-ndtzi-3.6-004-21:r8-1",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-143-2026:mr-2-4",
       "ua-ssscip-17-2025:kr-1-4",
@@ -124445,6 +124485,8 @@
       "ua-minenergo-403-2025:p8",
       "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-143-2026:mr-2-4",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-402-2026:iv-3",
@@ -124603,6 +124645,8 @@
       "ua-minenergo-403-2025:PR.DS-02",
       "ua-nerc-1388-2017:conf",
       "ua-nerc-1470-2017:conf",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:x10-handling",
       "ua-ssscip-143-2026:mr-2-8-1",
       "ua-ssscip-143-2026:tlp-5-2",
       "ua-ssscip-179-2026:p9",
@@ -124632,6 +124676,7 @@
       "ua-minenergo-403-2025:ID.AM-07",
       "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
+      "ua-nerc-309-2018:x10-levels",
       "ua-ssscip-285-2026:rp-10-12",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-463-2023:id-am",
@@ -124641,6 +124686,7 @@
      "A.5.13": [
       "ua-cmu-1533-2025:np-15",
       "ua-cmu-818-2023:p1",
+      "ua-nerc-309-2018:x10-levels",
       "ua-ssscip-143-2026:tlp-5-1"
      ],
      "A.5.14": [
@@ -124667,6 +124713,9 @@
       "ua-nerc-1467-2017:info",
       "ua-nerc-1469-2017:info",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ssscip-143-2026:tlp-5-1",
       "ua-ssscip-143-2026:tlp-5-2",
       "ua-ssscip-179-2026:p10",
@@ -124682,6 +124731,10 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:PR.AA-05",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-463-2023:pr-ac",
       "ua-ssscip-463-2023:pr-ra",
@@ -124699,6 +124752,7 @@
       "ua-law-2155-viii:a12",
       "ua-minenergo-403-2025:PR.AA-01",
       "ua-minenergo-403-2025:PR.AA-03",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p9",
       "ua-ssscip-463-2023:pr-pt",
@@ -124847,6 +124901,8 @@
       "ua-minenergo-403-2025:ID.IM-04",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-minenergo-403-2025:p14",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x11-4",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-143-2026:form",
@@ -124926,6 +124982,7 @@
       "ua-minenergo-403-2025:RS.MI-02",
       "ua-moj-1000-2015:r16",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-143-2026:mr-3-10-11",
       "ua-ssscip-143-2026:mr-3-6",
@@ -125043,6 +125100,7 @@
       "ua-moj-1000-2015:r4-3",
       "ua-moj-1000-2015:r8",
       "ua-ndtzi-3.6-004-21:r7",
+      "ua-nerc-309-2018:x7-voice",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9",
       "ua-ssscip-285-2026:rp-7"
@@ -125106,6 +125164,7 @@
       "ua-minenergo-338-2024:p12",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-nerc-1388-2017:isms",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-285-2026:ann1",
       "ua-ssscip-285-2026:ea-ann2",
@@ -125126,6 +125185,7 @@
       "ua-law-2163-viii:a6-p1",
       "ua-law-2163-viii:a6-p2",
       "ua-minenergo-338-2024:p13",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-285-2026:ann1",
       "ua-ssscip-285-2026:sa-ii-3-4",
       "ua-ssscip-463-2023:pr-ip-imp",
@@ -125163,6 +125223,7 @@
       "ua-law-2297-vi:a24-p3",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-minenergo-403-2025:p13",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-143-2026:mr-2-6-3",
       "ua-ssscip-143-2026:mr-2-9-1",
       "ua-ssscip-143-2026:mr-coord",
@@ -125217,6 +125278,7 @@
       "ua-minenergo-403-2025:ID.AM-07",
       "ua-minenergo-403-2025:ID.AM-08",
       "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-143-2026:mr-2-5",
       "ua-ssscip-402-2026:ii-1-2",
@@ -125244,6 +125306,7 @@
       "ua-law-1882-ix:a21-p2",
       "ua-minenergo-403-2025:PR.AT-01",
       "ua-minenergo-403-2025:PR.AT-02",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5",
       "ua-ssscip-143-2026:mr-2-8-1",
       "ua-ssscip-143-2026:mr-7-4",
@@ -125384,6 +125447,7 @@
      "A.8.14": [
       "ua-minenergo-338-2024:p13",
       "ua-minenergo-403-2025:PR.IR-03",
+      "ua-nerc-309-2018:x-channels",
       "ua-ssscip-463-2023:id-be",
       "ua-ssscip-463-2023:pr-pt",
       "ua-ssscip-75-2026:base:PR.IR-03"
@@ -125424,6 +125488,7 @@
       "ua-std-02-002-2026-v:r7-7"
      ],
      "A.8.17": [
+      "ua-nerc-309-2018:x8-time",
       "ua-ssscip-463-2023:pr-time"
      ],
      "A.8.19": [
@@ -125442,6 +125507,7 @@
      "A.8.20": [
       "ua-minenergo-403-2025:ID.AM-03",
       "ua-minenergo-403-2025:PR.IR-01",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-143-2026:mr-2-7-1",
       "ua-ssscip-463-2023:pr-pt",
       "ua-ssscip-463-2023:pr-ra",
@@ -125471,6 +125537,8 @@
       "ua-minenergo-403-2025:PR.DS-01",
       "ua-minenergo-403-2025:PR.DS-02",
       "ua-moj-1000-2015:r3-p2",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-410-2026:p7",
       "ua-ssscip-463-2023:pr-ds",
       "ua-ssscip-463-2023:pr-ra",
@@ -125504,6 +125572,7 @@
       "ua-law-2657-xii:a19-1",
       "ua-minenergo-403-2025:PR.DS-01",
       "ua-minenergo-403-2025:PR.DS-10",
+      "ua-nerc-309-2018:x1-systems",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-75-2026:base:PR.DS-01",
@@ -125536,6 +125605,8 @@
      "A.8.7": [
       "ua-minenergo-403-2025:DE.CM-09",
       "ua-minenergo-403-2025:PR.PS-05",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-463-2023:de-cm",
       "ua-ssscip-75-2026:base:DE.CM-09",
       "ua-ssscip-75-2026:base:PR.PS-05"
@@ -125623,6 +125694,8 @@
       "ua-cmu-1533-2025:np-10",
       "ua-cmu-1533-2025:np-14",
       "ua-minenergo-403-2025:DE.CM-09",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-75-2026:base:DE.CM-09"
      ],
      "GV.OC-01": [
@@ -125692,6 +125765,9 @@
       "ua-nerc-1470-2017:ci",
       "ua-nerc-1470-2017:cyber",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x11-4",
+      "ua-nerc-309-2018:x11-6",
+      "ua-nerc-309-2018:x11-standards",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -125786,6 +125862,7 @@
      "GV.RR-01": [
       "ua-law-2163-viii:a6-p1",
       "ua-minenergo-403-2025:GV.RR-01",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-75-2026:base:GV.RR-01"
      ],
      "GV.RR-02": [
@@ -125924,12 +126001,14 @@
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:ID.AM-05",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-75-2026:base:ID.AM-05"
      ],
      "ID.AM-07": [
       "ua-cmu-943-2020:p20",
       "ua-minenergo-403-2025:ID.AM-07",
+      "ua-nerc-309-2018:x10-levels",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-402-2026:ii-1-2"
      ],
@@ -125964,6 +126043,7 @@
       "ua-minenergo-338-2024:p15-16",
       "ua-minenergo-403-2025:ID.IM-01",
       "ua-minenergo-403-2025:p5-7",
+      "ua-nerc-309-2018:x11-4",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
@@ -125993,6 +126073,8 @@
       "ua-cmu-818-2023:p5",
       "ua-law-1882-ix:a21-p1-2",
       "ua-minenergo-403-2025:ID.IM-04",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-627-2024:r1",
@@ -126036,6 +126118,7 @@
       "ua-law-1882-ix:a21-p1-3",
       "ua-minenergo-403-2025:ID.RA-05",
       "ua-minenergo-403-2025:p8",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:i-6",
@@ -126053,6 +126136,7 @@
       "ua-law-1882-ix:a12-p1",
       "ua-minenergo-403-2025:ID.RA-06",
       "ua-minenergo-403-2025:p5-7",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:iv-3",
       "ua-ssscip-402-2026:v-1-2",
@@ -126086,6 +126170,7 @@
       "ua-law-2155-viii:a12",
       "ua-law-2155-viii:a19",
       "ua-minenergo-403-2025:PR.AA-01",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-179-2026:p15",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p7",
@@ -126117,6 +126202,12 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:PR.AA-05",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x10-levels",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -126139,6 +126230,7 @@
       "ua-cmu-518-2019:p9",
       "ua-law-80-94-vr:a6",
       "ua-minenergo-403-2025:PR.AT-01",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5",
       "ua-ssscip-75-2026:base:PR.AT-01"
      ],
@@ -126176,6 +126268,11 @@
       "ua-moj-1000-2015:r4-3",
       "ua-nerc-1388-2017:conf",
       "ua-nerc-1470-2017:conf",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-75-2026:base:PR.DS-01"
      ],
@@ -126200,6 +126297,10 @@
       "ua-nerc-1469-2017:info",
       "ua-nerc-1470-2017:conf",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "PR.DS-10": [
@@ -126218,6 +126319,7 @@
      ],
      "PR.IR-01": [
       "ua-minenergo-403-2025:PR.IR-01",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-75-2026:base:PR.IR-01"
      ],
      "PR.IR-02": [
@@ -126229,6 +126331,7 @@
      "PR.IR-03": [
       "ua-minenergo-338-2024:p13",
       "ua-minenergo-403-2025:PR.IR-03",
+      "ua-nerc-309-2018:x-channels",
       "ua-ssscip-75-2026:base:PR.IR-03"
      ],
      "PR.IR-04": [
@@ -126250,6 +126353,7 @@
      "PR.PS-04": [
       "ua-cmu-1533-2025:np-10",
       "ua-minenergo-403-2025:PR.PS-04",
+      "ua-nerc-309-2018:x8-time",
       "ua-ombudsman-1-02-14-2014:tp-3-11",
       "ua-ssscip-75-2026:base:PR.PS-04"
      ],
@@ -126332,6 +126436,7 @@
       "ua-law-80-94-vr:a7-p2",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-moj-1000-2015:r16",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-75-2026:base:RS.CO-02"
      ],
@@ -126462,6 +126567,8 @@
       "ua-cmu-1533-2025:np-10",
       "ua-cmu-1533-2025:np-14",
       "ua-minenergo-403-2025:DE.CM-09",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-143-2026:mr-2-7-1",
       "ua-ssscip-463-2023:de-cm",
       "ua-ssscip-75-2026:base:DE.CM-09",
@@ -126541,6 +126648,9 @@
       "ua-nerc-1470-2017:ci",
       "ua-nerc-1470-2017:cyber",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x11-4",
+      "ua-nerc-309-2018:x11-6",
+      "ua-nerc-309-2018:x11-standards",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -126678,6 +126788,7 @@
       "ua-law-2163-viii:a6-p1",
       "ua-minenergo-403-2025:GV.RR-01",
       "ua-ndtzi-3.6-004-21:r8-1",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-463-2023:id-gv",
       "ua-ssscip-75-2026:base:GV.RR-01",
       "ua-std-02-002-2026-v:r6-1"
@@ -126857,6 +126968,7 @@
       "ua-minenergo-403-2025:ID.AM-05",
       "ua-ndtzi-3.6-004-21:r5",
       "ua-ndtzi-3.6-004-21:r7",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-402-2026:ii-4",
       "ua-ssscip-463-2023:id-am",
       "ua-ssscip-75-2026:base:ID.AM-05",
@@ -126866,6 +126978,7 @@
       "ua-cmu-943-2020:p20",
       "ua-minenergo-403-2025:ID.AM-07",
       "ua-ndtzi-3.6-004-21:r6-3",
+      "ua-nerc-309-2018:x10-levels",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-143-2026:mr-2-5",
       "ua-ssscip-402-2026:ii-1-2"
@@ -126908,6 +127021,7 @@
       "ua-minenergo-403-2025:p5-7",
       "ua-ndtzi-3.6-004-21:r7",
       "ua-nerc-1388-2017:isms",
+      "ua-nerc-309-2018:x11-4",
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
@@ -126957,6 +127071,8 @@
       "ua-cmu-818-2023:p5",
       "ua-law-1882-ix:a21-p1-2",
       "ua-minenergo-403-2025:ID.IM-04",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-143-2026:mr-1-7-8",
       "ua-ssscip-143-2026:mr-2-1-3",
@@ -127023,6 +127139,7 @@
       "ua-minenergo-403-2025:ID.RA-05",
       "ua-minenergo-403-2025:p8",
       "ua-ndtzi-3.6-004-21:r8-1",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-143-2026:mr-2-4",
       "ua-ssscip-17-2025:kr-1-4",
       "ua-ssscip-17-2025:md3",
@@ -127045,6 +127162,7 @@
       "ua-minenergo-403-2025:ID.RA-06",
       "ua-minenergo-403-2025:p5-7",
       "ua-ndtzi-3.6-004-21:r7",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ssscip-143-2026:mr-2-4",
       "ua-ssscip-17-2025:md3",
       "ua-ssscip-402-2026:iv-3",
@@ -127092,6 +127210,7 @@
       "ua-law-2155-viii:a12",
       "ua-law-2155-viii:a19",
       "ua-minenergo-403-2025:PR.AA-01",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-179-2026:p15",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p7",
@@ -127127,6 +127246,12 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:PR.AA-05",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x10-levels",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -127154,6 +127279,7 @@
       "ua-cmu-518-2019:p9",
       "ua-law-80-94-vr:a6",
       "ua-minenergo-403-2025:PR.AT-01",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5",
       "ua-ssscip-143-2026:mr-2-8-1",
       "ua-ssscip-143-2026:mr-2-8-2",
@@ -127202,6 +127328,11 @@
       "ua-moj-1000-2015:r4-3",
       "ua-nerc-1388-2017:conf",
       "ua-nerc-1470-2017:conf",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-285-2026:rp-10-12",
       "ua-ssscip-463-2023:pr-ds",
@@ -127230,6 +127361,10 @@
       "ua-nerc-1469-2017:info",
       "ua-nerc-1470-2017:conf",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-285-2026:rp-10-12",
       "ua-ssscip-463-2023:pr-ds",
       "ua-ssscip-463-2023:pr-ra",
@@ -127256,6 +127391,7 @@
      ],
      "PR.IR-01": [
       "ua-minenergo-403-2025:PR.IR-01",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-143-2026:mr-2-12-1",
       "ua-ssscip-143-2026:mr-2-7-1",
       "ua-ssscip-463-2023:pr-ac",
@@ -127276,6 +127412,7 @@
      "PR.IR-03": [
       "ua-minenergo-338-2024:p13",
       "ua-minenergo-403-2025:PR.IR-03",
+      "ua-nerc-309-2018:x-channels",
       "ua-ssscip-463-2023:id-be",
       "ua-ssscip-463-2023:pr-pt",
       "ua-ssscip-75-2026:base:PR.IR-03"
@@ -127308,6 +127445,7 @@
      "PR.PS-04": [
       "ua-cmu-1533-2025:np-10",
       "ua-minenergo-403-2025:PR.PS-04",
+      "ua-nerc-309-2018:x8-time",
       "ua-ombudsman-1-02-14-2014:tp-3-11",
       "ua-ssscip-143-2026:mr-2-7-3",
       "ua-ssscip-463-2023:pr-pt",
@@ -127414,6 +127552,7 @@
       "ua-law-80-94-vr:a7-p2",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-moj-1000-2015:r16",
+      "ua-nerc-309-2018:x11-4",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-143-2026:mr-2-12-2",
       "ua-ssscip-143-2026:mr-3-6",
@@ -127520,6 +127659,7 @@
    "ua-nerc-1467-2017",
    "ua-nerc-1469-2017",
    "ua-nerc-1470-2017",
+   "ua-nerc-309-2018",
    "ua-ombudsman-1-02-14-2014",
    "ua-ssscip-463-2023"
   ],
@@ -127530,14 +127670,23 @@
       "ua-ombudsman-1-02-14-2014:pk-5-13",
       "ua-ombudsman-1-02-14-2014:tp-3-20"
      ],
+     "4.2": [
+      "ua-nerc-309-2018:x11-6"
+     ],
      "4.4": [
       "ua-nerc-1388-2017:cyber",
       "ua-nerc-1467-2017:cyber",
       "ua-nerc-1469-2017:cyber",
-      "ua-nerc-1470-2017:cyber"
+      "ua-nerc-1470-2017:cyber",
+      "ua-nerc-309-2018:x11-standards"
      ],
      "6.1.2": [
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-3-18"
+     ],
+     "6.1.3": [
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:v7-plan"
      ],
      "7.4": [
       "ua-law-80-94-vr:a5-p2"
@@ -127548,7 +127697,9 @@
      "A.5.10": [
       "ua-law-80-94-vr:a6",
       "ua-nerc-1388-2017:conf",
-      "ua-nerc-1470-2017:conf"
+      "ua-nerc-1470-2017:conf",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:x10-handling"
      ],
      "A.5.11": [
       "ua-ombudsman-1-02-14-2014:tp-3-9"
@@ -127557,7 +127708,11 @@
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-nerc-309-2018:x10-levels"
+     ],
+     "A.5.13": [
+      "ua-nerc-309-2018:x10-levels"
      ],
      "A.5.14": [
       "ua-law-2297-vi:a14-p3",
@@ -127572,17 +127727,25 @@
       "ua-moj-1000-2015:r3-p2",
       "ua-nerc-1467-2017:info",
       "ua-nerc-1469-2017:info",
-      "ua-nerc-1470-2017:info"
+      "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10"
      ],
      "A.5.15": [
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ombudsman-1-02-14-2014:tp-3-5"
      ],
      "A.5.17": [
       "ua-law-2155-viii:a11-1",
-      "ua-law-2155-viii:a12"
+      "ua-law-2155-viii:a12",
+      "ua-nerc-309-2018:x6-1-11"
      ],
      "A.5.18": [
       "ua-law-80-94-vr:a4-p1",
@@ -127608,6 +127771,7 @@
       "ua-law-2155-viii:a11-1",
       "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
@@ -127638,6 +127802,7 @@
       "ua-moj-1000-2015:r3-p2",
       "ua-moj-1000-2015:r4-3",
       "ua-moj-1000-2015:r8",
+      "ua-nerc-309-2018:x7-voice",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
@@ -127694,9 +127859,11 @@
       "ua-law-2297-vi:a24-p3"
      ],
      "A.5.9": [
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-2-1"
      ],
      "A.6.3": [
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
      ],
      "A.6.5": [
@@ -127733,8 +127900,17 @@
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3"
      ],
+     "A.8.14": [
+      "ua-nerc-309-2018:x-channels"
+     ],
      "A.8.15": [
       "ua-ombudsman-1-02-14-2014:tp-3-11"
+     ],
+     "A.8.17": [
+      "ua-nerc-309-2018:x8-time"
+     ],
+     "A.8.20": [
+      "ua-nerc-309-2018:x11-5"
      ],
      "A.8.24": [
       "ua-cmu-1298-2023:c3",
@@ -127746,17 +127922,24 @@
       "ua-law-851-iv:a12",
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
-      "ua-moj-1000-2015:r3-p2"
+      "ua-moj-1000-2015:r3-p2",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11"
      ],
      "A.8.3": [
       "ua-law-2297-vi:a10-p3",
       "ua-law-2297-vi:a10-p5",
       "ua-law-2297-vi:a24-p1",
+      "ua-nerc-309-2018:x1-systems",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14"
      ],
      "A.8.5": [
       "ua-ombudsman-1-02-14-2014:tp-3-14"
+     ],
+     "A.8.7": [
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x11-5"
      ],
      "A.8.8": [
       "ua-cmu-497-2023:p15",
@@ -127775,12 +127958,16 @@
      "4.1": [
       "ua-ssscip-463-2023:id-be"
      ],
+     "4.2": [
+      "ua-nerc-309-2018:x11-6"
+     ],
      "4.4": [
       "ua-nerc-1388-2017:cyber",
       "ua-nerc-1388-2017:isms",
       "ua-nerc-1467-2017:cyber",
       "ua-nerc-1469-2017:cyber",
-      "ua-nerc-1470-2017:cyber"
+      "ua-nerc-1470-2017:cyber",
+      "ua-nerc-309-2018:x11-standards"
      ],
      "5.1": [
       "ua-ssscip-463-2023:id-gv"
@@ -127793,12 +127980,15 @@
       "ua-ssscip-463-2023:id-rm"
      ],
      "6.1.2": [
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-3-18",
       "ua-ssscip-463-2023:id-ra",
       "ua-ssscip-463-2023:id-rm"
      ],
      "6.1.3": [
       "ua-ndtzi-3.6-004-21:r5",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-463-2023:id-ra",
       "ua-ssscip-463-2023:id-rm"
      ],
@@ -127829,7 +128019,9 @@
      "A.5.10": [
       "ua-law-80-94-vr:a6",
       "ua-nerc-1388-2017:conf",
-      "ua-nerc-1470-2017:conf"
+      "ua-nerc-1470-2017:conf",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:x10-handling"
      ],
      "A.5.11": [
       "ua-ombudsman-1-02-14-2014:tp-3-9"
@@ -127840,7 +128032,11 @@
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
       "ua-ndtzi-3.6-004-21:r5",
+      "ua-nerc-309-2018:x10-levels",
       "ua-ssscip-463-2023:id-am"
+     ],
+     "A.5.13": [
+      "ua-nerc-309-2018:x10-levels"
      ],
      "A.5.14": [
       "ua-law-2297-vi:a14-p3",
@@ -127855,12 +128051,19 @@
       "ua-moj-1000-2015:r3-p2",
       "ua-nerc-1467-2017:info",
       "ua-nerc-1469-2017:info",
-      "ua-nerc-1470-2017:info"
+      "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10"
      ],
      "A.5.15": [
       "ua-law-80-94-vr:a4-p1",
       "ua-law-851-iv:a15-p1",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-463-2023:pr-ac",
       "ua-ssscip-463-2023:pr-ra"
@@ -127871,6 +128074,7 @@
      "A.5.17": [
       "ua-law-2155-viii:a11-1",
       "ua-law-2155-viii:a12",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-463-2023:pr-pt"
      ],
      "A.5.18": [
@@ -127913,6 +128117,7 @@
       "ua-law-2155-viii:a11-1",
       "ua-law-2155-viii:a12",
       "ua-law-80-94-vr:a7-p2",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-463-2023:de-dp",
@@ -127965,6 +128170,7 @@
       "ua-moj-1000-2015:r3-p2",
       "ua-moj-1000-2015:r4-3",
       "ua-moj-1000-2015:r8",
+      "ua-nerc-309-2018:x7-voice",
       "ua-ombudsman-1-02-14-2014:tp-2-8",
       "ua-ombudsman-1-02-14-2014:tp-2-9"
      ],
@@ -128033,6 +128239,7 @@
       "ua-ssscip-463-2023:id-ra"
      ],
      "A.5.9": [
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ssscip-463-2023:id-am"
      ],
@@ -128040,6 +128247,7 @@
       "ua-ssscip-463-2023:pr-ps"
      ],
      "A.6.3": [
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5",
       "ua-ssscip-463-2023:pr-at",
       "ua-ssscip-463-2023:pr-ps"
@@ -128114,6 +128322,7 @@
       "ua-ssscip-463-2023:pr-ip-ops"
      ],
      "A.8.14": [
+      "ua-nerc-309-2018:x-channels",
       "ua-ssscip-463-2023:id-be",
       "ua-ssscip-463-2023:pr-pt"
      ],
@@ -128127,12 +128336,14 @@
       "ua-ssscip-463-2023:pr-ra"
      ],
      "A.8.17": [
+      "ua-nerc-309-2018:x8-time",
       "ua-ssscip-463-2023:pr-time"
      ],
      "A.8.2": [
       "ua-ssscip-463-2023:pr-pt"
      ],
      "A.8.20": [
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-463-2023:pr-pt",
       "ua-ssscip-463-2023:pr-ra",
       "ua-ssscip-463-2023:pr-wl"
@@ -128152,6 +128363,8 @@
       "ua-law-851-iv:a6",
       "ua-law-851-iv:a7",
       "ua-moj-1000-2015:r3-p2",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-463-2023:pr-ds",
       "ua-ssscip-463-2023:pr-ra",
       "ua-ssscip-463-2023:pr-wl"
@@ -128163,6 +128376,7 @@
       "ua-law-2297-vi:a10-p3",
       "ua-law-2297-vi:a10-p5",
       "ua-law-2297-vi:a24-p1",
+      "ua-nerc-309-2018:x1-systems",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14"
      ],
@@ -128186,6 +128400,8 @@
       "ua-ssscip-463-2023:pr-ds"
      ],
      "A.8.7": [
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-463-2023:de-cm"
      ],
      "A.8.8": [
@@ -128206,6 +128422,10 @@
     "required": {
      "DE.CM-02": [
       "ua-moj-1000-2015:r8"
+     ],
+     "DE.CM-09": [
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x11-5"
      ],
      "GV.OC-02": [
       "ua-law-80-94-vr:a5-p2"
@@ -128256,6 +128476,8 @@
       "ua-nerc-1469-2017:info",
       "ua-nerc-1470-2017:cyber",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x11-6",
+      "ua-nerc-309-2018:x11-standards",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -128301,9 +128523,11 @@
       "ua-law-2657-xii:a11-p2",
       "ua-law-2657-xii:a21-p2",
       "ua-law-2657-xii:a21-p4",
-      "ua-law-851-iv:a15-p1"
+      "ua-law-851-iv:a15-p1",
+      "ua-nerc-309-2018:v7-plan"
      ],
      "ID.AM-07": [
+      "ua-nerc-309-2018:x10-levels",
       "ua-ombudsman-1-02-14-2014:tp-2-1"
      ],
      "ID.AM-08": [
@@ -128319,10 +128543,18 @@
       "ua-ombudsman-1-02-14-2014:pk-5-13"
      ],
      "ID.IM-04": [
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4"
      ],
      "ID.RA-03": [
       "ua-ombudsman-1-02-14-2014:tp-3-18"
+     ],
+     "ID.RA-05": [
+      "ua-nerc-309-2018:v7-plan"
+     ],
+     "ID.RA-06": [
+      "ua-nerc-309-2018:v7-measures"
      ],
      "ID.RA-08": [
       "ua-cmu-497-2023:p15",
@@ -128332,7 +128564,8 @@
       "ua-cmu-1298-2023:c7",
       "ua-law-2155-viii:a11-1",
       "ua-law-2155-viii:a12",
-      "ua-law-2155-viii:a19"
+      "ua-law-2155-viii:a19",
+      "ua-nerc-309-2018:x6-1-11"
      ],
      "PR.AA-03": [
       "ua-ombudsman-1-02-14-2014:tp-3-14"
@@ -128344,6 +128577,12 @@
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x10-levels",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -128355,6 +128594,7 @@
      ],
      "PR.AT-01": [
       "ua-law-80-94-vr:a6",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5"
      ],
      "PR.DS-01": [
@@ -128375,6 +128615,11 @@
       "ua-moj-1000-2015:r4-3",
       "ua-nerc-1388-2017:conf",
       "ua-nerc-1470-2017:conf",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ombudsman-1-02-14-2014:tp-3-13"
      ],
      "PR.DS-02": [
@@ -128389,7 +128634,11 @@
       "ua-nerc-1467-2017:info",
       "ua-nerc-1469-2017:info",
       "ua-nerc-1470-2017:conf",
-      "ua-nerc-1470-2017:info"
+      "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11"
      ],
      "PR.DS-10": [
       "ua-moj-1000-2015:r3-p2"
@@ -128398,10 +128647,17 @@
       "ua-law-2297-vi:a24-p1",
       "ua-law-851-iv:a13-p3"
      ],
+     "PR.IR-01": [
+      "ua-nerc-309-2018:x11-5"
+     ],
      "PR.IR-02": [
       "ua-moj-1000-2015:r8"
      ],
+     "PR.IR-03": [
+      "ua-nerc-309-2018:x-channels"
+     ],
      "PR.PS-04": [
+      "ua-nerc-309-2018:x8-time",
       "ua-ombudsman-1-02-14-2014:tp-3-11"
      ],
      "RS.AN-03": [
@@ -128449,6 +128705,8 @@
       "ua-ssscip-463-2023:de-cm"
      ],
      "DE.CM-09": [
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-463-2023:de-cm"
      ],
      "GV.OC-01": [
@@ -128504,6 +128762,8 @@
       "ua-nerc-1469-2017:info",
       "ua-nerc-1470-2017:cyber",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x11-6",
+      "ua-nerc-309-2018:x11-standards",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -128607,9 +128867,11 @@
       "ua-law-2657-xii:a21-p4",
       "ua-law-851-iv:a15-p1",
       "ua-ndtzi-3.6-004-21:r5",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-463-2023:id-am"
      ],
      "ID.AM-07": [
+      "ua-nerc-309-2018:x10-levels",
       "ua-ombudsman-1-02-14-2014:tp-2-1"
      ],
      "ID.AM-08": [
@@ -128639,6 +128901,8 @@
       "ua-ssscip-463-2023:pr-ip-imp"
      ],
      "ID.IM-04": [
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:v7-plan",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-463-2023:im",
       "ua-ssscip-463-2023:pr-ip-imp",
@@ -128661,9 +128925,11 @@
       "ua-ssscip-463-2023:id-ra"
      ],
      "ID.RA-05": [
+      "ua-nerc-309-2018:v7-plan",
       "ua-ssscip-463-2023:id-ra"
      ],
      "ID.RA-06": [
+      "ua-nerc-309-2018:v7-measures",
       "ua-ssscip-463-2023:id-ra",
       "ua-ssscip-463-2023:rs-an"
      ],
@@ -128680,6 +128946,7 @@
       "ua-law-2155-viii:a11-1",
       "ua-law-2155-viii:a12",
       "ua-law-2155-viii:a19",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-463-2023:pr-ac",
       "ua-ssscip-463-2023:pr-pt"
      ],
@@ -128695,6 +128962,12 @@
       "ua-law-80-94-vr:a6",
       "ua-law-851-iv:a15-p1",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:v7-measures",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x10-levels",
+      "ua-nerc-309-2018:x6-1-10",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -128711,6 +128984,7 @@
      ],
      "PR.AT-01": [
       "ua-law-80-94-vr:a6",
+      "ua-nerc-309-2018:v7-measures",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a5",
       "ua-ssscip-463-2023:pr-at"
      ],
@@ -128736,6 +129010,11 @@
       "ua-moj-1000-2015:r4-3",
       "ua-nerc-1388-2017:conf",
       "ua-nerc-1470-2017:conf",
+      "ua-nerc-309-2018:conf-plans",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-463-2023:pr-ds",
       "ua-ssscip-463-2023:pr-pt"
@@ -128753,6 +129032,10 @@
       "ua-nerc-1469-2017:info",
       "ua-nerc-1470-2017:conf",
       "ua-nerc-1470-2017:info",
+      "ua-nerc-309-2018:x1-systems",
+      "ua-nerc-309-2018:x10-handling",
+      "ua-nerc-309-2018:x6-1-10",
+      "ua-nerc-309-2018:x6-1-11",
       "ua-ssscip-463-2023:pr-ds",
       "ua-ssscip-463-2023:pr-ra",
       "ua-ssscip-463-2023:pr-wl"
@@ -128766,6 +129049,7 @@
       "ua-ssscip-463-2023:pr-ip-ops"
      ],
      "PR.IR-01": [
+      "ua-nerc-309-2018:x11-5",
       "ua-ssscip-463-2023:pr-ac",
       "ua-ssscip-463-2023:pr-ds",
       "ua-ssscip-463-2023:pr-pt",
@@ -128778,6 +129062,7 @@
       "ua-ssscip-463-2023:pr-ip-ops"
      ],
      "PR.IR-03": [
+      "ua-nerc-309-2018:x-channels",
       "ua-ssscip-463-2023:id-be",
       "ua-ssscip-463-2023:pr-pt"
      ],
@@ -128796,6 +129081,7 @@
       "ua-ssscip-463-2023:pr-ma"
      ],
      "PR.PS-04": [
+      "ua-nerc-309-2018:x8-time",
       "ua-ombudsman-1-02-14-2014:tp-3-11",
       "ua-ssscip-463-2023:pr-pt",
       "ua-ssscip-463-2023:pr-time"
@@ -134358,6 +134644,7 @@
    "ua-moj-1000-2015",
    "ua-ndtzi-3.6-004-21",
    "ua-nerc-201-2017",
+   "ua-nerc-2493-2015",
    "ua-ombudsman-1-02-14-2014",
    "ua-ssscip-141-2026",
    "ua-ssscip-143-2026",
@@ -134580,6 +134867,7 @@
       "ua-nerc-201-2017:distribution-conf",
       "ua-nerc-201-2017:storage-conf",
       "ua-nerc-201-2017:transport-conf",
+      "ua-nerc-2493-2015:auction",
       "ua-ssscip-143-2026:tlp-5-2",
       "ua-ssscip-179-2026:p9",
       "ua-ssscip-410-2026:p13-4",
@@ -134649,12 +134937,14 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:PR.AA-05",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-2493-2015:platform-access",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-75-2026:base:PR.AA-05"
      ],
      "A.5.16": [
       "ua-minenergo-403-2025:PR.AA-01",
       "ua-minenergo-403-2025:PR.AA-02",
+      "ua-nerc-2493-2015:platform-access",
       "ua-ssscip-179-2026:p15",
       "ua-ssscip-75-2026:base:PR.AA-01"
      ],
@@ -134663,6 +134953,7 @@
       "ua-law-2155-viii:a12",
       "ua-minenergo-403-2025:PR.AA-01",
       "ua-minenergo-403-2025:PR.AA-03",
+      "ua-nerc-2493-2015:platform-keys",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p9",
       "ua-ssscip-75-2026:base:PR.AA-01",
@@ -134674,6 +134965,7 @@
       "ua-law-80-94-vr:a6",
       "ua-minenergo-403-2025:PR.AA-01",
       "ua-minenergo-403-2025:PR.AA-05",
+      "ua-nerc-2493-2015:platform-access",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
       "ua-ombudsman-1-02-14-2014:tp-3-9",
@@ -134791,6 +135083,7 @@
       "ua-minenergo-403-2025:ID.IM-04",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-minenergo-403-2025:p14",
+      "ua-nerc-2493-2015:platform-keys",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-143-2026:form",
@@ -134978,6 +135271,7 @@
       "ua-minenergo-403-2025:GV.OC-03",
       "ua-nerc-201-2017:storage-pd",
       "ua-nerc-201-2017:transport-pd",
+      "ua-nerc-2493-2015:pd",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -135207,6 +135501,7 @@
      "A.8.14": [
       "ua-minenergo-338-2024:p13",
       "ua-minenergo-403-2025:PR.IR-03",
+      "ua-nerc-2493-2015:platform-availability",
       "ua-ssscip-75-2026:base:PR.IR-03"
      ],
      "A.8.15": [
@@ -135214,6 +135509,7 @@
       "ua-minenergo-403-2025:DE.AE-03",
       "ua-minenergo-403-2025:DE.CM-03",
       "ua-minenergo-403-2025:PR.PS-04",
+      "ua-nerc-2493-2015:platform-trace",
       "ua-ombudsman-1-02-14-2014:tp-3-11",
       "ua-ssscip-75-2026:base:DE.CM-03",
       "ua-ssscip-75-2026:base:PR.PS-04"
@@ -135238,6 +135534,7 @@
       "ua-minenergo-403-2025:ID.RA-09",
       "ua-minenergo-403-2025:PR.PS-02",
       "ua-minenergo-403-2025:PR.PS-05",
+      "ua-nerc-2493-2015:metering",
       "ua-ssscip-75-2026:base:ID.RA-09",
       "ua-ssscip-75-2026:base:PR.PS-05"
      ],
@@ -135270,12 +135567,17 @@
       "ua-minenergo-403-2025:PR.DS-01",
       "ua-minenergo-403-2025:PR.DS-02",
       "ua-moj-1000-2015:r3-p2",
+      "ua-nerc-2493-2015:platform-keys",
+      "ua-nerc-2493-2015:platform-trace",
       "ua-ssscip-410-2026:p7",
       "ua-ssscip-75-2026:base:PR.DS-01",
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "A.8.25": [
       "ua-minenergo-403-2025:PR.PS-06"
+     ],
+     "A.8.26": [
+      "ua-nerc-2493-2015:platform-security"
      ],
      "A.8.28": [
       "ua-minenergo-403-2025:PR.PS-06"
@@ -135288,6 +135590,9 @@
       "ua-law-2657-xii:a19-1",
       "ua-minenergo-403-2025:PR.DS-01",
       "ua-minenergo-403-2025:PR.DS-10",
+      "ua-nerc-2493-2015:metering",
+      "ua-nerc-2493-2015:pd",
+      "ua-nerc-2493-2015:platform-security",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-75-2026:base:PR.DS-01",
@@ -135624,6 +135929,7 @@
       "ua-nerc-201-2017:distribution-conf",
       "ua-nerc-201-2017:storage-conf",
       "ua-nerc-201-2017:transport-conf",
+      "ua-nerc-2493-2015:auction",
       "ua-ssscip-143-2026:mr-2-8-1",
       "ua-ssscip-143-2026:tlp-5-2",
       "ua-ssscip-179-2026:p9",
@@ -135700,6 +136006,7 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:PR.AA-05",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-2493-2015:platform-access",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ssscip-463-2023:pr-ac",
       "ua-ssscip-463-2023:pr-ra",
@@ -135708,6 +136015,7 @@
      "A.5.16": [
       "ua-minenergo-403-2025:PR.AA-01",
       "ua-minenergo-403-2025:PR.AA-02",
+      "ua-nerc-2493-2015:platform-access",
       "ua-ssscip-179-2026:p15",
       "ua-ssscip-463-2023:pr-ac",
       "ua-ssscip-75-2026:base:PR.AA-01"
@@ -135717,6 +136025,7 @@
       "ua-law-2155-viii:a12",
       "ua-minenergo-403-2025:PR.AA-01",
       "ua-minenergo-403-2025:PR.AA-03",
+      "ua-nerc-2493-2015:platform-keys",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p9",
       "ua-ssscip-463-2023:pr-pt",
@@ -135729,6 +136038,7 @@
       "ua-law-80-94-vr:a6",
       "ua-minenergo-403-2025:PR.AA-01",
       "ua-minenergo-403-2025:PR.AA-05",
+      "ua-nerc-2493-2015:platform-access",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
       "ua-ombudsman-1-02-14-2014:tp-3-9",
@@ -135867,6 +136177,7 @@
       "ua-minenergo-403-2025:ID.IM-04",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-minenergo-403-2025:p14",
+      "ua-nerc-2493-2015:platform-keys",
       "ua-ombudsman-1-02-14-2014:tp-3-20",
       "ua-ombudsman-1-02-14-2014:tp-3-4-a4",
       "ua-ssscip-143-2026:form",
@@ -136104,6 +136415,7 @@
       "ua-ndtzi-3.6-004-21:r8-1",
       "ua-nerc-201-2017:storage-pd",
       "ua-nerc-201-2017:transport-pd",
+      "ua-nerc-2493-2015:pd",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -136408,6 +136720,7 @@
      "A.8.14": [
       "ua-minenergo-338-2024:p13",
       "ua-minenergo-403-2025:PR.IR-03",
+      "ua-nerc-2493-2015:platform-availability",
       "ua-ssscip-463-2023:id-be",
       "ua-ssscip-463-2023:pr-pt",
       "ua-ssscip-75-2026:base:PR.IR-03"
@@ -136417,6 +136730,7 @@
       "ua-minenergo-403-2025:DE.AE-03",
       "ua-minenergo-403-2025:DE.CM-03",
       "ua-minenergo-403-2025:PR.PS-04",
+      "ua-nerc-2493-2015:platform-trace",
       "ua-ombudsman-1-02-14-2014:tp-3-11",
       "ua-ssscip-143-2026:mr-2-7-3",
       "ua-ssscip-463-2023:pr-pt",
@@ -136455,6 +136769,7 @@
       "ua-minenergo-403-2025:ID.RA-09",
       "ua-minenergo-403-2025:PR.PS-02",
       "ua-minenergo-403-2025:PR.PS-05",
+      "ua-nerc-2493-2015:metering",
       "ua-ssscip-75-2026:base:ID.RA-09",
       "ua-ssscip-75-2026:base:PR.PS-05"
      ],
@@ -136495,6 +136810,8 @@
       "ua-minenergo-403-2025:PR.DS-01",
       "ua-minenergo-403-2025:PR.DS-02",
       "ua-moj-1000-2015:r3-p2",
+      "ua-nerc-2493-2015:platform-keys",
+      "ua-nerc-2493-2015:platform-trace",
       "ua-ssscip-410-2026:p7",
       "ua-ssscip-463-2023:pr-ds",
       "ua-ssscip-463-2023:pr-ra",
@@ -136509,7 +136826,8 @@
       "ua-std-02-002-2026-v:r8"
      ],
      "A.8.26": [
-      "ua-ndtzi-3.6-004-21:r7"
+      "ua-ndtzi-3.6-004-21:r7",
+      "ua-nerc-2493-2015:platform-security"
      ],
      "A.8.27": [
       "ua-ndtzi-3.6-004-21:r7"
@@ -136528,6 +136846,9 @@
       "ua-law-2657-xii:a19-1",
       "ua-minenergo-403-2025:PR.DS-01",
       "ua-minenergo-403-2025:PR.DS-10",
+      "ua-nerc-2493-2015:metering",
+      "ua-nerc-2493-2015:pd",
+      "ua-nerc-2493-2015:platform-security",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ssscip-75-2026:base:PR.DS-01",
@@ -136707,6 +137028,8 @@
       "ua-law-851-iv:a6",
       "ua-minenergo-403-2025:GV.OC-03",
       "ua-nerc-201-2017:ci",
+      "ua-nerc-2493-2015:pd",
+      "ua-nerc-2493-2015:platform-security",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -137103,6 +137426,8 @@
       "ua-law-2155-viii:a12",
       "ua-law-2155-viii:a19",
       "ua-minenergo-403-2025:PR.AA-01",
+      "ua-nerc-2493-2015:platform-access",
+      "ua-nerc-2493-2015:platform-keys",
       "ua-ssscip-179-2026:p15",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p7",
@@ -137134,6 +137459,9 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:PR.AA-05",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-2493-2015:pd",
+      "ua-nerc-2493-2015:platform-access",
+      "ua-nerc-2493-2015:platform-security",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -137194,6 +137522,10 @@
       "ua-nerc-201-2017:distribution-conf",
       "ua-nerc-201-2017:storage-conf",
       "ua-nerc-201-2017:transport-conf",
+      "ua-nerc-2493-2015:auction",
+      "ua-nerc-2493-2015:metering",
+      "ua-nerc-2493-2015:platform-keys",
+      "ua-nerc-2493-2015:platform-security",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-75-2026:base:PR.DS-01"
      ],
@@ -137216,6 +137548,9 @@
       "ua-nerc-201-2017:distribution-conf",
       "ua-nerc-201-2017:storage-conf",
       "ua-nerc-201-2017:transport-conf",
+      "ua-nerc-2493-2015:auction",
+      "ua-nerc-2493-2015:platform-security",
+      "ua-nerc-2493-2015:platform-trace",
       "ua-ssscip-75-2026:base:PR.DS-02"
      ],
      "PR.DS-10": [
@@ -137245,6 +137580,7 @@
      "PR.IR-03": [
       "ua-minenergo-338-2024:p13",
       "ua-minenergo-403-2025:PR.IR-03",
+      "ua-nerc-2493-2015:platform-availability",
       "ua-ssscip-75-2026:base:PR.IR-03"
      ],
      "PR.IR-04": [
@@ -137252,6 +137588,7 @@
      ],
      "PR.PS-01": [
       "ua-minenergo-403-2025:PR.PS-01",
+      "ua-nerc-2493-2015:metering",
       "ua-ssscip-75-2026:base:PR.PS-01"
      ],
      "PR.PS-02": [
@@ -137266,6 +137603,7 @@
      "PR.PS-04": [
       "ua-cmu-1533-2025:np-10",
       "ua-minenergo-403-2025:PR.PS-04",
+      "ua-nerc-2493-2015:platform-trace",
       "ua-ombudsman-1-02-14-2014:tp-3-11",
       "ua-ssscip-75-2026:base:PR.PS-04"
      ],
@@ -137348,6 +137686,7 @@
       "ua-law-80-94-vr:a7-p2",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-moj-1000-2015:r16",
+      "ua-nerc-2493-2015:platform-keys",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-75-2026:base:RS.CO-02"
      ],
@@ -137548,6 +137887,8 @@
       "ua-ndtzi-3.6-004-21:r6-3",
       "ua-ndtzi-3.6-004-21:r8-1",
       "ua-nerc-201-2017:ci",
+      "ua-nerc-2493-2015:pd",
+      "ua-nerc-2493-2015:platform-security",
       "ua-ombudsman-1-02-14-2014:tp-1-2",
       "ua-ombudsman-1-02-14-2014:tp-2-1",
       "ua-ombudsman-1-02-14-2014:tp-2-10",
@@ -138102,6 +138443,8 @@
       "ua-law-2155-viii:a12",
       "ua-law-2155-viii:a19",
       "ua-minenergo-403-2025:PR.AA-01",
+      "ua-nerc-2493-2015:platform-access",
+      "ua-nerc-2493-2015:platform-keys",
       "ua-ssscip-179-2026:p15",
       "ua-ssscip-179-2026:p16",
       "ua-ssscip-410-2026:p7",
@@ -138137,6 +138480,9 @@
       "ua-law-851-iv:a15-p1",
       "ua-minenergo-403-2025:PR.AA-05",
       "ua-moj-1000-2015:r4-3",
+      "ua-nerc-2493-2015:pd",
+      "ua-nerc-2493-2015:platform-access",
+      "ua-nerc-2493-2015:platform-security",
       "ua-ombudsman-1-02-14-2014:tp-3-14",
       "ua-ombudsman-1-02-14-2014:tp-3-5",
       "ua-ombudsman-1-02-14-2014:tp-3-7",
@@ -138213,6 +138559,10 @@
       "ua-nerc-201-2017:distribution-conf",
       "ua-nerc-201-2017:storage-conf",
       "ua-nerc-201-2017:transport-conf",
+      "ua-nerc-2493-2015:auction",
+      "ua-nerc-2493-2015:metering",
+      "ua-nerc-2493-2015:platform-keys",
+      "ua-nerc-2493-2015:platform-security",
       "ua-ombudsman-1-02-14-2014:tp-3-13",
       "ua-ssscip-285-2026:rp-10-12",
       "ua-ssscip-463-2023:pr-ds",
@@ -138239,6 +138589,9 @@
       "ua-nerc-201-2017:distribution-conf",
       "ua-nerc-201-2017:storage-conf",
       "ua-nerc-201-2017:transport-conf",
+      "ua-nerc-2493-2015:auction",
+      "ua-nerc-2493-2015:platform-security",
+      "ua-nerc-2493-2015:platform-trace",
       "ua-ssscip-285-2026:rp-10-12",
       "ua-ssscip-463-2023:pr-ds",
       "ua-ssscip-463-2023:pr-ra",
@@ -138285,6 +138638,7 @@
      "PR.IR-03": [
       "ua-minenergo-338-2024:p13",
       "ua-minenergo-403-2025:PR.IR-03",
+      "ua-nerc-2493-2015:platform-availability",
       "ua-ssscip-463-2023:id-be",
       "ua-ssscip-463-2023:pr-pt",
       "ua-ssscip-75-2026:base:PR.IR-03"
@@ -138297,6 +138651,7 @@
      "PR.PS-01": [
       "ua-minenergo-403-2025:PR.PS-01",
       "ua-ndtzi-3.6-004-21:r7",
+      "ua-nerc-2493-2015:metering",
       "ua-ssscip-463-2023:pr-ip-cfg",
       "ua-ssscip-75-2026:base:PR.PS-01",
       "ua-std-02-002-2026-v:r7-7"
@@ -138317,6 +138672,7 @@
      "PR.PS-04": [
       "ua-cmu-1533-2025:np-10",
       "ua-minenergo-403-2025:PR.PS-04",
+      "ua-nerc-2493-2015:platform-trace",
       "ua-ombudsman-1-02-14-2014:tp-3-11",
       "ua-ssscip-143-2026:mr-2-7-3",
       "ua-ssscip-463-2023:pr-pt",
@@ -138423,6 +138779,7 @@
       "ua-law-80-94-vr:a7-p2",
       "ua-minenergo-403-2025:RS.CO-02",
       "ua-moj-1000-2015:r16",
+      "ua-nerc-2493-2015:platform-keys",
       "ua-ssscip-143-2026:form",
       "ua-ssscip-143-2026:mr-2-12-2",
       "ua-ssscip-143-2026:mr-3-6",
