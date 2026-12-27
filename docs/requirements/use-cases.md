@@ -308,8 +308,8 @@ Built: partly · agreed 2026-12-22 · checks: data-package, checksums · issues:
 
 As a researcher, I want a fixed version I can cite, so that others can repeat my result.
 
-- [x] Every table has a published description, and every release can be verified by checksum.
-- [ ] A release has a permanent identifier (DOI) and a citation file.
+- [x] Every table has a published description, and every release can be verified by checksum. The repository says how to cite it.
+- [ ] A release has a permanent identifier (DOI).
 
 <a id="uc-s6"></a>
 

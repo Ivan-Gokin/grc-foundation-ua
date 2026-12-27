@@ -8,5 +8,5 @@
   "repo_url": "https://github.com/isms-kreslenyk/isms-kreslenyk.github.io",
   "site_url": "https://isms-kreslenyk.github.io/",
   "indexing": "index",
-  "indexing_note": "Pre-release switch for search engines: \"noindex\" (now) or \"index\" (at launch). engine/scripts/build.py applies it to every page, robots.txt, the sitemap line and the preview banner; see README, \"Preview mode\"."
+  "indexing_note": "Switch for search engines: \"index\" (now, since 2026-12-27) or \"noindex\" (closes the site and puts the banner back). engine/scripts/build.py applies it to every page, robots.txt, the sitemap line and the preview banner; see README."
 }

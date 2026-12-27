@@ -2,6 +2,7 @@
 
 ## Data (unreleased)
 
+- **How to cite the project**: `CITATION.cff` (#169, UC-S5). GitHub shows it as "Cite this repository", and Zenodo reads it when a release is made. The DOI comes with the first release.
 - **The site is open to search engines and AI agents.** The yellow banner is gone, `robots.txt` allows everyone and names the sitemap and `llms.txt`. Mappings stay marked «ШІ (не вичитано)» until a person checks them.
   - Every page has its own title, description and text in the HTML; before, a crawler saw one title and «Завантаження даних…» on all of them.
   - The guides have pages that need no JavaScript (`read/`, `en/read/`), and there is an English start page (`en/`). A shared link shows a picture.

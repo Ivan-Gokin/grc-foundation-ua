@@ -67,7 +67,10 @@ Checks before merging and the owner's rules are in `CLAUDE.md`. One convention i
 - [ ] **Branch protection** on `main` (Settings → Rules → Rulesets): require a PR (0 approvals), require the `build`
   check, block force pushes and deletions. Allow GitHub Actions to push to `main`, or the CSV copies won't be
   committed after fork merges.
-- [ ] **Tag the release**: `git tag data-2026.12.10 7d6baf3 && git push origin data-2026.12.10`
+- [ ] **Release**, in this order: (1) turn the repository on in Zenodo, because it archives only releases made after that;
+  (2) merge a pull request with the new version, date and note in `ua/data/meta.json` (`data-2026.12.10` no longer
+  describes the data on `main`) and the changelog section renamed after it; (3) make a GitHub release with that version
+  as its tag, on `main`; (4) put the DOI of all versions into `CITATION.cff`.
 - [ ] **SheetJS 0.18.5 → 0.20.3** (security item 4): allow `cdn.sheetjs.com` in the environment, or attach
   `xlsx.mini.min.js` 0.20.3.
 - [ ] **First reviewers**: 3–5 trusted practitioners each check 10 mappings in their field by 28 December (§5).
