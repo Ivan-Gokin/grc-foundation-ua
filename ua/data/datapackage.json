@@ -1,0 +1,2876 @@
+{
+  "name": "grc-foundation-ua",
+  "title": "Compliant ISMS Kreslenyk: Ukrainian legal sources and ISMS mappings",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "readable",
+      "path": "grc-foundation-ua.xlsx",
+      "format": "xlsx",
+      "mediatype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Everything in one readable workbook",
+      "description": "For people: the register, the chains, the decision register and the mappings for each framework with act names, requirement texts and control names joined in. Generated at publication by engine/scripts/build.py.",
+      "x-source": "engine/scripts/build.py"
+    },
+    {
+      "name": "sources",
+      "path": "sources.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Register of legal and normative sources (one row per act), Ukrainian law plus EU acts as a separate reference scope.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable ID, lowercase. Pattern: ua-<type>-<number>-<year>, ua-law-<number>-<convocation>, ua-ndtzi-<code>, nato-<code>. Never reuse or rename once published."
+          },
+          {
+            "name": "register_no",
+            "type": "string",
+            "description": "Register number shown on the site (No.). Unique, never reused; continues the numbering of the original register."
+          },
+          {
+            "name": "eli",
+            "type": "string",
+            "description": "European Legislation Identifier. EU acts: the official ELI (http://data.europa.eu/eli/...). Everything else: this project's unofficial ELI-pattern path relative to the site root, eli/<jurisdiction>/<agent>/<type>/<year>/<number>; Ukraine has no official ELI yet. Unique and permanent."
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Jurisdiction of the source, see jurisdictions.csv: UA, EU, INT (treaties), NATO. Must match the jurisdiction of its type and the second segment of a project ELI."
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "description": "core (Ukrainian legislation, international agreements, NATO) | reference (EU acts and proposals; never used in the controls table)."
+          },
+          {
+            "name": "domain",
+            "type": "string",
+            "description": "cybersecurity | records (records management requirements relevant to an integrated management system)."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Source type, see source_types.csv."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "Shared kind of the source across jurisdictions, see source_kinds.csv: treaty, statute, decree, regulation, court_decision, enforcement_action, contract_clause, standard, guidance, policy. type stays the jurisdiction's own form of the act (e.g. NBU Resolution); a bill or proposal is its kind with status draft."
+          },
+          {
+            "name": "number",
+            "type": "string",
+            "description": "Official number of the act."
+          },
+          {
+            "name": "adopted",
+            "type": "string",
+            "description": "Adoption date YYYY-MM-DD."
+          },
+          {
+            "name": "short_ref_uk",
+            "type": "string",
+            "description": "Short citation in Ukrainian."
+          },
+          {
+            "name": "short_ref_en",
+            "type": "string",
+            "description": "Short citation in English."
+          },
+          {
+            "name": "title_uk",
+            "type": "string",
+            "description": "Official title (Ukrainian)."
+          },
+          {
+            "name": "title_en",
+            "type": "string",
+            "description": "English title (translation)."
+          },
+          {
+            "name": "description_uk",
+            "type": "string",
+            "description": "What the act is about (one or two sentences)."
+          },
+          {
+            "name": "description_en",
+            "type": "string",
+            "description": "Same in English (informal translation)."
+          },
+          {
+            "name": "concerns_uk",
+            "type": "string",
+            "description": "Who the act concerns, in words."
+          },
+          {
+            "name": "concerns_en",
+            "type": "string",
+            "description": "Same in English."
+          },
+          {
+            "name": "comment_uk",
+            "type": "string",
+            "description": "Author's comment: status notes, changes, key dates (Ukrainian)."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "in_force | repealed | not_yet_in_force (e.g. treaty not ratified) | draft (bill or EU proposal) | unknown."
+          },
+          {
+            "name": "binding",
+            "type": "string",
+            "description": "mandatory | recommended."
+          },
+          {
+            "name": "role",
+            "type": "string",
+            "description": "requirements (contains obligations) | context (background, defines the system) | procedural | amending (only amends other acts)."
+          },
+          {
+            "name": "text_access",
+            "type": "string",
+            "description": "public | restricted (no public text, e.g. 'ДСК' or NATO INV)."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Link to the official text (zakon.rada.gov.ua preferred)."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the row was last checked against the official text."
+          },
+          {
+            "name": "checked_edition",
+            "type": "string",
+            "description": "The edition the provisions were last checked against: date and amending act (e.g. 'ред. 19.06.2026, постанова НБУ № 66/2026')."
+          },
+          {
+            "name": "act_condition_uk",
+            "type": "string",
+            "description": "A condition that applies to every provision of the act (e.g. who it binds and in what part). The build copies it to every provision row."
+          },
+          {
+            "name": "act_condition_en",
+            "type": "string",
+            "description": "Same in English."
+          },
+          {
+            "name": "mapping_scope_uk",
+            "type": "string",
+            "description": "What the mapping of this act covers and what it deliberately leaves out, said once for the whole act instead of on every provision."
+          },
+          {
+            "name": "mapping_scope_en",
+            "type": "string",
+            "description": "Same in English."
+          },
+          {
+            "name": "mapped_via",
+            "type": "string",
+            "description": "Ids of the acts (separated by ';') in whose provisions this act's requirements are mapped, for an act with requirements that has no provisions of its own. Such an act counts as processed without a counterpart of its own (decision ACT-7); say how in mapping_scope."
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "type",
+            "reference": {
+              "resource": "source-types",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "kind",
+            "reference": {
+              "resource": "source-kinds",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "jurisdiction",
+            "reference": {
+              "resource": "jurisdictions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "source-types",
+      "path": "source_types.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Types of sources and their issuers.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Jurisdiction this form of act belongs to (jurisdictions.csv); empty for forms used in any jurisdiction (guidance, other)."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "Shared kind (source_kinds.csv) of acts of this form; the default for sources.csv kind."
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "issuer_uk",
+            "type": "string"
+          },
+          {
+            "name": "issuer_en",
+            "type": "string"
+          },
+          {
+            "name": "actor",
+            "type": "string",
+            "description": "Id of the body in actors.csv that issues acts of this type"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "kind",
+            "reference": {
+              "resource": "source-kinds",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "jurisdiction",
+            "reference": {
+              "resource": "jurisdictions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "source-kinds",
+      "path": "source_kinds.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Kinds of sources of requirements shared by all jurisdictions (engine/spec/pack-v0.md).",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "description_uk",
+            "type": "string"
+          },
+          {
+            "name": "description_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "jurisdictions",
+      "path": "jurisdictions.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Jurisdictions the register covers: a state, a union, treaties, an international organisation; parent for nested ones (a US state under US).",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 or ISO 3166-2 code (UA, US, US-NY); EU (exceptionally reserved ISO code); INT for international treaties; NATO."
+          },
+          {
+            "name": "parent",
+            "type": "string",
+            "description": "The enclosing jurisdiction (US for US-NY); empty at the top."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "state | federation | subnational | union | international | international_organisation.",
+            "constraints": {
+              "enum": [
+                "state",
+                "federation",
+                "subnational",
+                "union",
+                "international",
+                "international_organisation"
+              ]
+            }
+          },
+          {
+            "name": "iso_code",
+            "type": "string",
+            "description": "ISO 3166 code where one exists."
+          },
+          {
+            "name": "eli_segment",
+            "type": "string",
+            "description": "Jurisdiction segment of the project's ELI-pattern identifiers (eli/<segment>/...)."
+          },
+          {
+            "name": "languages",
+            "type": "string",
+            "description": "Official languages, ISO 639-1, ';'-separated."
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "note_uk",
+            "type": "string"
+          },
+          {
+            "name": "note_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "parent",
+            "reference": {
+              "resource": "",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "features",
+      "path": "features.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Organisation features (pack spec v0.2): what an organisation is, does or has, in a vocabulary shared by every jurisdiction. Legal categories and applicability rules are written as expressions over them.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "activity",
+                "data",
+                "status",
+                "size",
+                "location"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "boolean",
+                "number",
+                "enum",
+                "set"
+              ]
+            },
+            "description": "boolean stands alone; number is compared (<, <=, =, >=, >); enum and set take '=' and a value (set: a jurisdiction id)"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "For a number: persons, currency (the currency of the act's jurisdiction) or another unit"
+          },
+          {
+            "name": "values",
+            "type": "string",
+            "description": "For an enum: its values joined by ';'; for a set: what it holds"
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "description_uk",
+            "type": "string"
+          },
+          {
+            "name": "description_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "sectors",
+      "path": "sectors.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Who requirements concern (entity types). 'parent' may list several parents separated by ';'; selecting a narrower type also includes its parents and 'general'.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "parent",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "name": "selectable",
+            "type": "string"
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "description_uk",
+            "type": "string"
+          },
+          {
+            "name": "description_en",
+            "type": "string"
+          },
+          {
+            "name": "implies",
+            "type": "string",
+            "description": "Sectors presumed for whoever is in this sector, ';'-separated (a public-sector body is presumed to hold official information)."
+          },
+          {
+            "name": "only_under",
+            "type": "string",
+            "description": "For a refinement: the sectors under which it holds, ';'-separated. A reader outside them gets «otherwise» instead."
+          },
+          {
+            "name": "otherwise",
+            "type": "string",
+            "description": "The sector a refinement turns into for a reader outside «only_under»."
+          },
+          {
+            "name": "features",
+            "type": "string",
+            "description": "The category as an expression over organisation features (features.csv; pack spec v0.2): terms joined by ';' (or), atoms by '+' (and), '!' negates, e.g. established_in=EU. Empty: not expressed yet."
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "group",
+            "reference": {
+              "resource": "sector-groups",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sector-groups",
+      "path": "sector_groups.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Groups of entity types for the filter.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "questionnaire",
+      "path": "questionnaire.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The six questions of step 1: each answer and the sectors it gives. The site builds the questionnaire from this file.",
+      "schema": {
+        "fields": [
+          {
+            "name": "question",
+            "type": "string",
+            "description": "q1 activity, q2 information, q3 critical infrastructure, q4 technologies, q5 link to the EU market, q6 role in the national cyber incident response system."
+          },
+          {
+            "name": "multi",
+            "type": "string",
+            "description": "yes: several answers; no: one."
+          },
+          {
+            "name": "sort",
+            "type": "integer",
+            "description": "Order of the answers."
+          },
+          {
+            "name": "option",
+            "type": "string",
+            "description": "Answer id, permanent (links keep it)."
+          },
+          {
+            "name": "sectors",
+            "type": "string",
+            "description": "Sectors the answer gives, ';'-separated; empty = none."
+          },
+          {
+            "name": "exclusive",
+            "type": "string",
+            "description": "yes: ticking it clears the other answers of the question."
+          },
+          {
+            "name": "default",
+            "type": "string",
+            "description": "yes: ticked before the reader answers."
+          },
+          {
+            "name": "label_uk",
+            "type": "string",
+            "description": "The answer as the reader sees it."
+          },
+          {
+            "name": "label_en",
+            "type": "string",
+            "description": "Same in English."
+          }
+        ],
+        "primaryKey": [
+          "question",
+          "option"
+        ]
+      }
+    },
+    {
+      "name": "applicability",
+      "path": "applicability.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Which sectors a source applies to (many-to-many).",
+      "schema": {
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "sector_id",
+            "type": "string"
+          },
+          {
+            "name": "requires",
+            "type": "string",
+            "description": "Optional: sector ids (separated by ;) that must also be in the profile for this row to apply, e.g. finance + cloud-users."
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "Why it applies / where the assignment came from."
+          },
+          {
+            "name": "verified",
+            "type": "string",
+            "description": "yes once checked by a maintainer."
+          },
+          {
+            "name": "except",
+            "type": "string",
+            "description": "Optional: sector ids (separated by ;) for which this row does not apply, e.g. banks for SSSCIP Order 75."
+          },
+          {
+            "name": "unless",
+            "type": "string",
+            "description": "Optional, with except: sector ids (separated by ;) that restore the row despite except. For a provision, it counts only if its applies_to term names that sector."
+          },
+          {
+            "name": "decisions",
+            "type": "string",
+            "description": "Optional: ids from decisions.csv (separated by ;) behind this row, e.g. why an exception applies."
+          },
+          {
+            "name": "confidence",
+            "type": "string",
+            "description": "Optional: how sure it is that the source reaches this sector. low: binding acts refer to it only in general terms or its force is not confirmed; it still drives controls, with a mark. potential: no binding act refers to it for this sector; it goes with the recommended acts and drives no required control. Empty: no reservation."
+          }
+        ],
+        "primaryKey": [
+          "source_id",
+          "sector_id",
+          "requires"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "sector_id",
+            "reference": {
+              "resource": "sectors",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "decisions",
+      "path": "decisions.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The register of interpretations: each one a row rests on instead of the act text, written once and cited by id from provisions, mappings and applicability rows.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "AUTH-… for the author's decisions (the ids of the review record), REV-… for reviewers' proposals, REG-… for regulators' positions."
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Jurisdiction whose law the decision interprets (jurisdictions.csv), or 'method' for a rule of the mapping method that holds in every jurisdiction."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "assumption (the author's working assumption) | regulator (a published regulator position, source cited) | practice (established practice)."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "For an assumption: decided (by the author) | proposed (by a reviewer, awaiting the author). Empty for the other kinds."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "When the interpretation was recorded."
+          },
+          {
+            "name": "statement_uk",
+            "type": "string"
+          },
+          {
+            "name": "statement_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "jurisdiction",
+            "reference": {
+              "resource": "jurisdictions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "policies",
+      "path": "policies.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The base list of documents for «Куди внести»: the 36 policy and standard names of the CIS / MS-ISAC, NIST Cybersecurity Framework Policy Template Guide (2024), plus documents Ukrainian law requires that the guide does not have (origin ua). Names only; the guide's templates are not reproduced, and they are not to be used for profit.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "origin",
+            "type": "string",
+            "description": "cis-2024 (a name from the CIS guide) or ua (required by Ukrainian law)."
+          },
+          {
+            "name": "name_en",
+            "type": "string",
+            "description": "For cis-2024: the guide's name, verbatim."
+          },
+          {
+            "name": "name_uk",
+            "type": "string",
+            "description": "The project's Ukrainian name."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Link to the CIS template of the document, where the CIS guide links one; empty otherwise."
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "csf_policies",
+      "path": "csf_policies.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The CIS / MS-ISAC, NIST Cybersecurity Framework Policy Template Guide (2024)'s correlation of NIST CSF 2.0 subcategories with its policy and standard templates, as published (ID.AM ids normalised to two digits). Reference only: the mappings choose documents row by row.",
+      "schema": {
+        "fields": [
+          {
+            "name": "csf_id",
+            "type": "string"
+          },
+          {
+            "name": "policy_id",
+            "type": "string",
+            "description": "Id in policies.csv."
+          }
+        ],
+        "primaryKey": [
+          "csf_id",
+          "policy_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "csf_id",
+            "reference": {
+              "resource": "controls-csf-2.0",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "policy_id",
+            "reference": {
+              "resource": "policies",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "source-relations",
+      "path": "source_relations.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Regulatory chains as ELI metadata: source_id <relation> related_id, where relation is an ELI ontology 1.5 property. based_on and the implementation properties (transposes, applies, ensures_implementation_of) build the hierarchy; amends, repeals and the rest are shown alongside.",
+      "schema": {
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "relation",
+            "type": "string",
+            "description": "ELI property: based_on (empowered by an enabling act) | amends | repeals | transposes (EU directive) | applies (conforms with, e.g. an EU regulation) | ensures_implementation_of (e.g. a treaty, a strategy) | commences | cites | related_to | adopts (ELI-DL: law adopted from a bill) | replaces (dct:replaces: took over the role of an act never formally repealed; the replaced act gets role context). Links from drafts are proposed changes."
+          },
+          {
+            "name": "related_id",
+            "type": "string"
+          },
+          {
+            "name": "basis_uk",
+            "type": "string",
+            "description": "Legal basis or evidence, e.g. the preamble wording"
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Where the link was established"
+          },
+          {
+            "name": "confidence",
+            "type": "string",
+            "description": "high (from the act itself) | medium (secondary sources)"
+          },
+          {
+            "name": "verified",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "source_id",
+          "relation",
+          "related_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "related_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "chains",
+      "path": "chains.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Key chains: narrated paths through the register (for example, how a law leads to the baseline cyber protection measures). Steps are in chain_steps.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "title_uk",
+            "type": "string"
+          },
+          {
+            "name": "title_en",
+            "type": "string"
+          },
+          {
+            "name": "summary_uk",
+            "type": "string"
+          },
+          {
+            "name": "summary_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "chain-steps",
+      "path": "chain_steps.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Steps of the key chains, in order: the act, the provision that matters and what it does in the chain.",
+      "schema": {
+        "fields": [
+          {
+            "name": "chain_id",
+            "type": "string",
+            "description": "chains.id"
+          },
+          {
+            "name": "step",
+            "type": "integer"
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "sources.id"
+          },
+          {
+            "name": "ref_uk",
+            "type": "string",
+            "description": "provision of the act that matters for this chain"
+          },
+          {
+            "name": "ref_en",
+            "type": "string"
+          },
+          {
+            "name": "role_uk",
+            "type": "string",
+            "description": "what the act does in the chain"
+          },
+          {
+            "name": "role_en",
+            "type": "string"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "chain_id",
+            "reference": {
+              "resource": "chains",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ],
+        "primaryKey": [
+          "chain_id",
+          "step"
+        ]
+      }
+    },
+    {
+      "name": "approximation",
+      "path": "approximation.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "How far Ukraine has implemented an EU act, as a study or official review assessed it. The acts listed with a status other than not_subject are Ukraine's EU-integration agenda in the digital field.",
+      "schema": {
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "implemented",
+                "partial",
+                "not_implemented",
+                "in_progress",
+                "not_subject"
+              ]
+            },
+            "description": "Blank when the act is not assessed on its own (a delegated or implementing act); the assessment then names its parent act."
+          },
+          {
+            "name": "assessment_uk",
+            "type": "string",
+            "description": "The assessment, its date and any later steps, in Ukrainian."
+          },
+          {
+            "name": "assessment_en",
+            "type": "string",
+            "description": "The same in English."
+          }
+        ],
+        "primaryKey": "source_id",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "actors",
+      "path": "actors.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Map of the national cybersecurity system: the bodies (actors), grouped in bands (coord: coordination and policy; main: the main bodies of the national cybersecurity system; other: other participants), with their role and legal basis. Draft: verified=no until checked against the acts.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Jurisdiction of the body (jurisdictions.csv)."
+          },
+          {
+            "name": "band",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "parent",
+            "type": "string"
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "short_uk",
+            "type": "string"
+          },
+          {
+            "name": "short_en",
+            "type": "string"
+          },
+          {
+            "name": "role_uk",
+            "type": "string"
+          },
+          {
+            "name": "role_en",
+            "type": "string"
+          },
+          {
+            "name": "basis_uk",
+            "type": "string"
+          },
+          {
+            "name": "basis_en",
+            "type": "string"
+          },
+          {
+            "name": "url",
+            "type": "string"
+          },
+          {
+            "name": "verified",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "actor-relations",
+      "path": "actor_relations.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Relations between the bodies on the map (coordinates, directs, cooperates, member_of, agrees_with), with the act (source_id) or document (basis_url) they come from.",
+      "schema": {
+        "fields": [
+          {
+            "name": "from",
+            "type": "string"
+          },
+          {
+            "name": "relation",
+            "type": "string"
+          },
+          {
+            "name": "to",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "ref_uk",
+            "type": "string"
+          },
+          {
+            "name": "ref_en",
+            "type": "string"
+          },
+          {
+            "name": "basis_url",
+            "type": "string"
+          },
+          {
+            "name": "verified",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "from",
+          "relation",
+          "to"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "from",
+            "reference": {
+              "resource": "actors",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "to",
+            "reference": {
+              "resource": "actors",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "actor-acts",
+      "path": "actor_acts.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Acts linked to a body on the map: establishes (sets up the body or its powers) or addressed (the act's duties fall on the body rather than on organisations). Acts a body issues come from source_types.csv (column actor).",
+      "schema": {
+        "fields": [
+          {
+            "name": "actor_id",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "relation",
+            "type": "string"
+          },
+          {
+            "name": "ref_uk",
+            "type": "string"
+          },
+          {
+            "name": "ref_en",
+            "type": "string"
+          },
+          {
+            "name": "verified",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "actor_id",
+          "source_id",
+          "relation"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "actor_id",
+            "reference": {
+              "resource": "actors",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "provisions",
+      "path": "provisions.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Provisions (requirements) of acts. Generated at publication from the «Вимоги» sheets of ua/mappings/*.xlsx; edit the workbooks, not this file.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "<source_id>:<local ref>, e.g. ua-cmu-373-2006:p7."
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "ref_uk",
+            "type": "string",
+            "description": "Paragraph reference as cited (п. 7, ст. 5 ч. 2)."
+          },
+          {
+            "name": "ref_en",
+            "type": "string"
+          },
+          {
+            "name": "summary_uk",
+            "type": "string"
+          },
+          {
+            "name": "summary_en",
+            "type": "string"
+          },
+          {
+            "name": "provision_type",
+            "type": "string",
+            "description": "substantive (an obligation; map it) | delegating (only delegates to another act; link the child act instead) | definitional (scope/terms; do not map).",
+            "constraints": {
+              "enum": [
+                "substantive",
+                "recommendation",
+                "delegating",
+                "definitional"
+              ]
+            }
+          },
+          {
+            "name": "applies_to",
+            "type": "string",
+            "description": "Optional ';'-separated sectors if narrower than the source's applicability."
+          },
+          {
+            "name": "notes",
+            "type": "string"
+          },
+          {
+            "name": "decisions",
+            "type": "string",
+            "description": "Optional: ids from decisions.csv (separated by ;), the interpretations this row rests on instead of the act text."
+          },
+          {
+            "name": "grounds",
+            "type": "string",
+            "description": "Derived from decisions: the weakest kind among the row's decisions (assumption, then practice, then regulator), else text (the act itself)."
+          },
+          {
+            "name": "act_condition_uk",
+            "type": "string",
+            "description": "Copied from sources.csv at build time."
+          },
+          {
+            "name": "act_condition_en",
+            "type": "string",
+            "description": "Copied from sources.csv at build time."
+          },
+          {
+            "name": "checked_edition",
+            "type": "string",
+            "description": "Copied from sources.csv at build time."
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
+      },
+      "x-source": "mappings"
+    },
+    {
+      "name": "mappings",
+      "path": "mappings.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Provision-to-control mappings (NIST IR 8477; the provision is the focal element). Generated at publication from the framework sheets of ua/mappings/*.xlsx; edit the workbooks, not this file. An empty control_id with no_relationship means no counterpart in the framework. Key: provision_id + framework_id + control_id; control_id is an empty string (not a missing value) in no_relationship rows, hence missingValues: [].",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework_id",
+            "type": "string"
+          },
+          {
+            "name": "control_id",
+            "type": "string",
+            "description": "Control id; empty only with relationship=no_relationship, meaning the provision was checked against the whole framework and has no counterpart (a requirement that needs its own policy clause)."
+          },
+          {
+            "name": "relationship",
+            "type": "string",
+            "description": "equal | subset_of (provision narrower than control) | superset_of (provision broader) | intersects_with | no_relationship.",
+            "constraints": {
+              "enum": [
+                "equal",
+                "subset_of",
+                "superset_of",
+                "intersects_with",
+                "no_relationship"
+              ]
+            }
+          },
+          {
+            "name": "rationale",
+            "type": "string",
+            "description": "semantic (the default) | syntactic | functional (NIST IR 8477).",
+            "constraints": {
+              "enum": [
+                "semantic",
+                "syntactic",
+                "functional"
+              ]
+            }
+          },
+          {
+            "name": "coverage",
+            "type": "string",
+            "description": "Does implementing the control fully satisfy the provision? Derived from the relationship: equal / subset_of = full, superset_of / intersects_with = partial, no_relationship = none.",
+            "constraints": {
+              "enum": [
+                "full",
+                "partial",
+                "none"
+              ]
+            }
+          },
+          {
+            "name": "parameter_uk",
+            "type": "string",
+            "description": "Value the law sets for an organisation-defined parameter (e.g. 'не рідше 1 разу на рік')."
+          },
+          {
+            "name": "notes_uk",
+            "type": "string"
+          },
+          {
+            "name": "policies",
+            "type": "string",
+            "description": "Optional: ids from policies.csv (separated by ;), the documents where the requirement belongs. A base list to start from, not templates."
+          },
+          {
+            "name": "mapped_by",
+            "type": "string",
+            "description": "Who made the mapping; AI-generated rows start with 'AI'."
+          },
+          {
+            "name": "reviewed_by",
+            "type": "string"
+          },
+          {
+            "name": "review_status",
+            "type": "string",
+            "description": "ai_draft (generated by AI, not yet read by a person) | draft (written by a person, not yet reviewed) | imported (from the legacy matrix) | reviewed (checked by a second person, see reviewed_by).",
+            "constraints": {
+              "enum": [
+                "ai_draft",
+                "draft",
+                "imported",
+                "reviewed"
+              ]
+            }
+          },
+          {
+            "name": "date",
+            "type": "string"
+          },
+          {
+            "name": "decisions",
+            "type": "string",
+            "description": "Optional: ids from decisions.csv (separated by ;), the interpretations this row rests on instead of the act text."
+          },
+          {
+            "name": "grounds",
+            "type": "string",
+            "description": "Derived from decisions: the weakest kind among the row's decisions (assumption, then practice, then regulator), else text (the act itself)."
+          }
+        ],
+        "primaryKey": [
+          "provision_id",
+          "framework_id",
+          "control_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "framework_id",
+            "reference": {
+              "resource": "frameworks",
+              "fields": "id"
+            }
+          }
+        ],
+        "missingValues": []
+      },
+      "x-source": "mappings"
+    },
+    {
+      "name": "parameters",
+      "path": "parameters.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "title": "Legal parameters as structured data",
+      "description": "Deadlines, frequencies, retention periods, minimums and maximums read out of «Параметр за законом» (mappings.parameter_uk), one row per distinct value of a provision (issue #101). The free text stays the primary source: each row keeps the fragment it was read from, verbatim, and engine/scripts/validate.py warns when the parameter text no longer contains it. Scope so far: the SSSCIP baseline profiles (Orders 409, 419, 843) and incident and notification deadlines (CMU 1533 пп. 17, 18, 20; CMU 1471; SSSCIP Orders 410, 425; DORA Art. 19; NIS2 Art. 23; CRA Art. 14; NBU incident reporting). Written by ua/tools/parameters/extract.py (regular expressions plus the hand-curated ua/tools/parameters/overrides.yaml); edit the overrides and rerun it, not this file.",
+      "x-source": "ua/tools/parameters/extract.py",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "prm-<10 hex>: a hash of provision, measure, kind, subject and condition, so it survives a corrected value."
+          },
+          {
+            "name": "provision_id",
+            "type": "string",
+            "description": "provisions.id"
+          },
+          {
+            "name": "framework_id",
+            "type": "string",
+            "description": "With control_id: the mapping link (mappings.csv) whose parameter_uk the value was read from. When several links of the provision carry the same value, the first (ISO/IEC 27001 before NIST CSF)."
+          },
+          {
+            "name": "control_id",
+            "type": "string",
+            "description": "Control of the link; empty for a link with no counterpart in the framework (no_relationship)."
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "description": "NIST SP 800-53 control and item the value belongs to (AC-2 h, IR-6 a, AC-1 c), for the baseline profiles and wherever the parameter names one; empty otherwise. The profile comparison lines up on it."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "deadline",
+                "frequency",
+                "retention",
+                "minimum",
+                "maximum"
+              ]
+            },
+            "description": "deadline: time allowed to do something after an event | frequency: the longest interval between two repetitions | retention: how long to keep | minimum: a lower bound (length, share, waiting period) | maximum: an upper bound (lifetime, inactivity period)."
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "description": "Short Ukrainian label of what is measured («перше повідомлення про інцидент», «перегляд облікових записів»). Rows of different acts with the same subject and kind are compared by the conflicts check (docs/parameters-conflicts.md)."
+          },
+          {
+            "name": "operator",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "<=",
+                ">=",
+                "="
+              ]
+            },
+            "description": "<= at most (a deadline, «щонайменше щороку» = an interval of at most a year) | >= at least (a minimum length, a retention period) | = the text gives the value without a bound."
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "description": "A positive number in unit."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "minute",
+                "hour",
+                "day",
+                "working_day",
+                "week",
+                "month",
+                "year",
+                "character",
+                "percent",
+                "attempt"
+              ]
+            }
+          },
+          {
+            "name": "addressee",
+            "type": "string",
+            "description": "Who the value binds, in the applies_to grammar over sectors.csv (';' any of, '+' all of, '!' except): the provision's applies_to, else the act's applicability rows, unless the parameter narrows it."
+          },
+          {
+            "name": "condition_uk",
+            "type": "string",
+            "description": "When the value applies and to whom it is reported (лише ДІР/СІ/ДТ; критичні оновлення; галузевій CSIRT)."
+          },
+          {
+            "name": "source_fragment_uk",
+            "type": "string",
+            "description": "The fragment of the link's parameter_uk the value was read from, verbatim."
+          },
+          {
+            "name": "checked",
+            "type": "string",
+            "description": "Who checked the reading: AI (machine reading, spot-checked, not proofread by a person) or the GitHub login of the person who did."
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "documents",
+      "path": "documents.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "title": "Documents with a content checklist",
+      "description": "Key documents an organisation has to write, for which data/doc_checklists.csv lists what the document must contain (issue #98): the incident response plan, the cyber protection plan, the business continuity and recovery plan. The site shows each at #/checklist?doc=<id>.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Document id, used in the address (#/checklist?doc=ir-plan) and in doc_checklists.doc_id."
+          },
+          {
+            "name": "sort",
+            "type": "integer",
+            "description": "Order on the site."
+          },
+          {
+            "name": "policy_id",
+            "type": "string",
+            "description": "policies.id of the matching document in «Куди внести»; empty if none."
+          },
+          {
+            "name": "topic_id",
+            "type": "string",
+            "description": "The topic of the ISMS the document belongs to (topics.csv)."
+          },
+          {
+            "name": "name_uk",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "description_uk",
+            "type": "string",
+            "description": "What the document is and which acts set its content."
+          },
+          {
+            "name": "description_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "policy_id",
+            "reference": {
+              "resource": "policies",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "topic_id",
+            "reference": {
+              "resource": "topics",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "doc-checklists",
+      "path": "doc_checklists.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "title": "What a document must contain: checklists traced to provisions",
+      "description": "One row per element a document must (or is recommended to) contain, traced to the provisions that require it (issue #98). Where acts overlap, one element names all of them; where they differ (deadlines, periods), the element stays one and its parameters (data/parameters.csv) show the values. The site filters the elements by the reader's profile with the same addressee logic as the rest of the site, exports them to Excel and Markdown, checks a draft against the keywords in the browser and builds a brief for AI. AI-drafted: every row is checked=AI until a person proofreads it.",
+      "x-source": "hand-written (engine/scripts/validate.py check_checklists)",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Element id: <document prefix>-NN (ir-01, cp-01, bc-01)."
+          },
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "documents.id"
+          },
+          {
+            "name": "sort",
+            "type": "integer",
+            "description": "Order within the document."
+          },
+          {
+            "name": "section_uk",
+            "type": "string",
+            "description": "Section of the document the element belongs to."
+          },
+          {
+            "name": "section_en",
+            "type": "string"
+          },
+          {
+            "name": "element_uk",
+            "type": "string",
+            "description": "What the document must contain, in the project's words (no act text is quoted)."
+          },
+          {
+            "name": "element_en",
+            "type": "string"
+          },
+          {
+            "name": "provision_ids",
+            "type": "string",
+            "description": "provisions.id of every provision the element rests on, separated by ';'. At least one."
+          },
+          {
+            "name": "other_refs_uk",
+            "type": "string",
+            "description": "Optional: the exact place in an act whose paragraph has no provision row yet (the Order 75 form of the cyber protection plan, an annex of the Order 143 recommendations)."
+          },
+          {
+            "name": "applies_to",
+            "type": "string",
+            "description": "Who the element applies to, in the applies_to grammar over sectors.csv (';' any of, '+' all of, '!' except), shown as «Стосується лише»; empty: everyone its provisions apply to."
+          },
+          {
+            "name": "parameter_ids",
+            "type": "string",
+            "description": "parameters.id of the legal values (deadlines, frequencies) for the element, separated by ';'. Each belongs to one of the element's provisions."
+          },
+          {
+            "name": "mandatory",
+            "type": "string",
+            "description": "yes: at least one provision binds; conditional: binds only the addressees in applies_to; recommended: only recommendations (e.g. the Order 143 methodological recommendations). The site works out the status for the reader's profile from the provisions that reach it.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "conditional",
+                "recommended"
+              ]
+            }
+          },
+          {
+            "name": "keywords_uk",
+            "type": "string",
+            "description": "For the local check of a draft: groups separated by ';', all of which should appear; inside a group, alternative word stems separated by '|', matched at the start of a word, case-insensitive."
+          },
+          {
+            "name": "keywords_en",
+            "type": "string",
+            "description": "The same for a document written in English."
+          },
+          {
+            "name": "note_uk",
+            "type": "string",
+            "description": "Where the acts differ or the element needs a comment."
+          },
+          {
+            "name": "note_en",
+            "type": "string"
+          },
+          {
+            "name": "checked",
+            "type": "string",
+            "description": "AI (drafted by AI, not proofread) or the GitHub login of the person who checked the row against the acts."
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "doc_id",
+            "reference": {
+              "resource": "documents",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "reviews",
+      "path": "reviews.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Signed reviews of mappings: one row per reviewer's verdict on one link (provision, framework, control), from the files in ua/reviews/. A mapping's status on the site (checked once, reviewed, under discussion) and its review history are computed from these rows. Generated at publication by engine/scripts/build.py.",
+      "x-source": "reviews",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework",
+            "type": "string"
+          },
+          {
+            "name": "control",
+            "type": "string",
+            "description": "«—» for «no matching control»"
+          },
+          {
+            "name": "verdict",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "correct",
+                "wrong",
+                "unsure"
+              ]
+            }
+          },
+          {
+            "name": "proposed_control",
+            "type": "string"
+          },
+          {
+            "name": "comment",
+            "type": "string"
+          },
+          {
+            "name": "reviewer",
+            "type": "string",
+            "description": "GitHub login of the reviewer, the author of the pull request that added the row"
+          },
+          {
+            "name": "credit",
+            "type": "string",
+            "description": "name the reviewer agreed to have published; empty: not listed"
+          },
+          {
+            "name": "data_version",
+            "type": "string"
+          },
+          {
+            "name": "outcome",
+            "type": "string",
+            "description": "set by the maintainer: accepted, rejected or superseded:<decision id>"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          },
+          {
+            "name": "file",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "review-sample",
+      "path": "review_sample.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The random sample of mappings that people check to measure the share of errors (engine/scripts/reviews.py sample): drawn once from acts in force whose text is in the library, in random order, and then frozen. A mapping corrected after its review stays in the list, so its id may no longer be in the mappings.",
+      "schema": {
+        "fields": [
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "place in the sample; the first 50 are checked first"
+          },
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework",
+            "type": "string",
+            "description": "iso27001-2022 or csf-2.0"
+          },
+          {
+            "name": "control",
+            "type": "string",
+            "description": "the mapped control when the sample was drawn; «—» for «no matching control»"
+          }
+        ],
+        "primaryKey": [
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "review-priority",
+      "path": "review_priority.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "How much of each act a person has checked, and the order to review the acts in: one row per act with mappings, best first. Reviewed and checked once follow the site's review badge (review_status = reviewed, or signed confirmations in reviews.csv). score = cited_rows + locked_controls + 5 × (cited_decisions + chain_steps + relations_in). Generated at publication by engine/scripts/build.py (engine/scripts/review_priority.py).",
+      "schema": {
+        "fields": [
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Place in the review order (1 = review first)."
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "The act (sources.csv id)."
+          },
+          {
+            "name": "short_ref_uk",
+            "type": "string"
+          },
+          {
+            "name": "short_ref_en",
+            "type": "string"
+          },
+          {
+            "name": "score",
+            "type": "integer",
+            "description": "cited_rows + locked_controls + 5 × (cited_decisions + chain_steps + relations_in)."
+          },
+          {
+            "name": "mappings",
+            "type": "integer",
+            "description": "Mappings of the act's provisions (rows of mappings.csv)."
+          },
+          {
+            "name": "reviewed",
+            "type": "integer",
+            "description": "Mappings checked by a person: review_status = reviewed, or two signed confirmations."
+          },
+          {
+            "name": "checked_once",
+            "type": "integer",
+            "description": "Mappings with one signed confirmation."
+          },
+          {
+            "name": "disputed",
+            "type": "integer",
+            "description": "Mappings with an open «wrong», «unsure» or «missing» verdict."
+          },
+          {
+            "name": "cited_rows",
+            "type": "integer",
+            "description": "Provisions and mappings of other acts whose caveat or note names this act by kind and number."
+          },
+          {
+            "name": "cited_decisions",
+            "type": "integer",
+            "description": "Decisions (decisions.csv) whose statement names this act."
+          },
+          {
+            "name": "chain_steps",
+            "type": "integer",
+            "description": "Steps of the key chains (chain_steps.csv) that are this act."
+          },
+          {
+            "name": "relations_in",
+            "type": "integer",
+            "description": "Acts that rest on this one (source_relations.csv: based_on, ensures_implementation_of, commences, applies, transposes, cites)."
+          },
+          {
+            "name": "locked_controls",
+            "type": "integer",
+            "description": "Distinct controls its provisions lock in an SoA or CSF profile (act in force and mandatory, provision not a recommendation, relationship not no_relationship)."
+          }
+        ],
+        "primaryKey": "source_id",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "frameworks",
+      "path": "frameworks.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Supported frameworks.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "name": "tier",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "control_catalog | attestation_criteria | maturity_model | baseline: what the framework is (a catalogue of controls or outcomes, criteria an auditor attests against, a maturity model, a baseline selected from a catalogue).",
+            "constraints": {
+              "enum": [
+                "control_catalog",
+                "attestation_criteria",
+                "maturity_model",
+                "baseline"
+              ]
+            }
+          },
+          {
+            "name": "license",
+            "type": "string",
+            "description": "full_text: the framework's text may be published (e.g. US government works); identifiers_only: only control identifiers and the project's own short labels (e.g. ISO, AICPA).",
+            "constraints": {
+              "enum": [
+                "full_text",
+                "identifiers_only"
+              ]
+            }
+          },
+          {
+            "name": "maintained_by",
+            "type": "string",
+            "description": "Who keeps this framework's catalogue and mappings current: project (ISO/IEC 27001 and NIST CSF are the project's own) or the contributor who added the package."
+          },
+          {
+            "name": "controls_file",
+            "type": "string"
+          },
+          {
+            "name": "text_note_uk",
+            "type": "string"
+          },
+          {
+            "name": "text_note_en",
+            "type": "string"
+          },
+          {
+            "name": "default",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "controls-iso27001-2022",
+      "path": "controls_iso27001-2022.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "ISO/IEC 27001:2022 clauses and Annex A controls. Labels are the project's own short wording; ISO text is not reproduced.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "level",
+            "type": "string"
+          },
+          {
+            "name": "parent",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "name_uk",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "parent",
+            "reference": {
+              "resource": "",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "controls-csf-2.0",
+      "path": "controls_csf-2.0.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "NIST CSF 2.0 functions, categories and subcategories (EN: NIST; UA: SSSCIP Order No. 75/2026).",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "level",
+            "type": "string"
+          },
+          {
+            "name": "parent",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "name_uk",
+            "type": "string"
+          },
+          {
+            "name": "text_en",
+            "type": "string"
+          },
+          {
+            "name": "text_uk",
+            "type": "string"
+          },
+          {
+            "name": "text_uk_source",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "parent",
+            "reference": {
+              "resource": "",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "topics",
+      "path": "topics.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The parts of an ISMS the site shows a reader: a name and one sentence on what to do. The project's own wording, drafted with AI and not reviewed.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "name_uk",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "do_uk",
+            "type": "string",
+            "description": "What to do, in one sentence, Ukrainian."
+          },
+          {
+            "name": "do_en",
+            "type": "string",
+            "description": "The same in English."
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "control-topics",
+      "path": "control_topics.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The topic each control, clause requirement and subcategory belongs to: exactly one. Acts reach a topic through their mappings to controls, so a new act needs no row here.",
+      "schema": {
+        "fields": [
+          {
+            "name": "framework_id",
+            "type": "string"
+          },
+          {
+            "name": "control_id",
+            "type": "string"
+          },
+          {
+            "name": "topic_id",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "framework_id",
+          "control_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "framework_id",
+            "reference": {
+              "resource": "frameworks",
+              "fields": "id"
+            }
+          },
+          {
+            "fields": "topic_id",
+            "reference": {
+              "resource": "topics",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "translation-editions",
+      "path": "translation_editions.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Editions of a framework's text (NIST CSF 2.0) or control names (NIST SP 800-53), for comparing translations: the original, official and standard Ukrainian adaptations, and the project's machine translation.",
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string"
+          },
+          {
+            "name": "framework",
+            "type": "string",
+            "description": "Framework id (frameworks.csv)."
+          },
+          {
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "original",
+                "official",
+                "standard",
+                "machine"
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "title_uk",
+            "type": "string"
+          },
+          {
+            "name": "title_en",
+            "type": "string"
+          },
+          {
+            "name": "issued",
+            "type": "string",
+            "description": "Date the edition was issued or made (YYYY-MM-DD)."
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "The act in the register, if the edition is one (sources.csv); blank otherwise."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Where the edition is published, when it is not a register act."
+          },
+          {
+            "name": "retrieved",
+            "type": "string",
+            "description": "Date the text was taken."
+          },
+          {
+            "name": "status_uk",
+            "type": "string"
+          },
+          {
+            "name": "status_en",
+            "type": "string"
+          },
+          {
+            "name": "rights_uk",
+            "type": "string"
+          },
+          {
+            "name": "rights_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "edition",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "translations-csf-2.0",
+      "path": "translations_csf-2.0.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The text of each NIST CSF 2.0 function, category and subcategory in each Ukrainian edition (translation_editions.csv). The English original is in controls_csf-2.0.csv. The rows of edition std-04-002-2026-v are not under the project's CC BY 4.0 licence: the rights belong to the state.",
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string",
+            "description": "Edition (translation_editions.csv)."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "description": "CSF 2.0 id (controls_csf-2.0.csv)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of a function or category as the edition gives it; blank for subcategories."
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "description": "The text as the edition gives it."
+          }
+        ],
+        "primaryKey": [
+          "edition",
+          "id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "edition",
+            "reference": {
+              "resource": "translation-editions",
+              "fields": "edition"
+            }
+          },
+          {
+            "fields": "id",
+            "reference": {
+              "resource": "controls-csf-2.0",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "translations-sp800-53",
+      "path": "translations_sp800-53.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "The name of each NIST SP 800-53 Rev. 5 control and control enhancement in each edition (translation_editions.csv, framework sp800-53r5): the English original from the NIST OSCAL catalog (release 5.2.0), НД ТЗІ 3.6-006-24 and the project's machine translation. Names only, no control text. Written by ua/tools/translations/extract_sp80053.py, except the machine translation.",
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string",
+            "description": "Edition (translation_editions.csv)."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Control or enhancement id as NIST writes it, e.g. AC-2 or AC-2(1). The ids of the original edition are the catalog; the other editions use only those."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "The name as the edition gives it. For an enhancement only its own name, without the base control's name before it."
+          },
+          {
+            "name": "withdrawn",
+            "type": "string",
+            "description": "yes if the edition marks the control as withdrawn; otherwise blank.",
+            "constraints": {
+              "enum": [
+                "",
+                "yes"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "edition",
+          "id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "edition",
+            "reference": {
+              "resource": "translation-editions",
+              "fields": "edition"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sp800-53-baselines-ua",
+      "path": "sp800-53/baselines_ua.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "NIST SP 800-53 Rev. 5 controls with Ukrainian baseline profiles: open = SSSCIP Order 409/2025, dsk = Order 419/2025, nato = Order 843/2025, low / moderate / high = ND TZI 3.6-006-24 Annex A; *_params_uk hold the parameter values.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "enhancement",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "name_uk_machine",
+            "type": "string"
+          },
+          {
+            "name": "withdrawn",
+            "type": "string",
+            "description": "yes if NIST SP 800-53 Rev. 5 withdrew the control, otherwise no; same marks as nist-sp800-53r5 in translations_sp800-53.csv."
+          },
+          {
+            "name": "open",
+            "type": "string"
+          },
+          {
+            "name": "open_params_uk",
+            "type": "string"
+          },
+          {
+            "name": "dsk",
+            "type": "string"
+          },
+          {
+            "name": "dsk_params_uk",
+            "type": "string"
+          },
+          {
+            "name": "nato",
+            "type": "string"
+          },
+          {
+            "name": "nato_params_uk",
+            "type": "string"
+          },
+          {
+            "name": "low",
+            "type": "string"
+          },
+          {
+            "name": "low_params_uk",
+            "type": "string"
+          },
+          {
+            "name": "moderate",
+            "type": "string"
+          },
+          {
+            "name": "moderate_params_uk",
+            "type": "string"
+          },
+          {
+            "name": "high",
+            "type": "string"
+          },
+          {
+            "name": "high_params_uk",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "sp800-53-map-csf-2.0-sp800-53r5",
+      "path": "sp800-53/map_csf-2.0_sp800-53r5.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "NIST CSF 2.0 to NIST SP 800-53 Rev. 5: every pair of the NIST concept crosswalk for SP 800-53 release 5.2.0 (draft; data/sp800-53/nist/), including category-level rows (RS.MA) and whole families (PT). The crosswalk gives no relationship types, so relationship is empty. Written by engine/tools/sp800-53/derive.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "csf_id",
+            "type": "string"
+          },
+          {
+            "name": "sp800_53_id",
+            "type": "string"
+          },
+          {
+            "name": "relationship",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "csf_id",
+          "sp800_53_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "csf_id",
+            "reference": {
+              "resource": "controls-csf-2.0",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sp800-53-map-sp800-53r5-iso27001-2022",
+      "path": "sp800-53/map_sp800-53r5_iso27001-2022.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "NIST OLIR mapping of SP 800-53 Rev. 5 to ISO/IEC 27001:2022 (2023-10-12, updated; data/sp800-53/nist/): pairs of identifiers only, no relationship types in the source. ISO clause sub-items (7.5.1) are cut to the project's ids (7.5). Used only to triangulate the derived links. Written by engine/tools/sp800-53/derive.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "sp800_53_id",
+            "type": "string"
+          },
+          {
+            "name": "iso_id",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "sp800_53_id",
+          "iso_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "iso_id",
+            "reference": {
+              "resource": "controls-iso27001-2022",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sp800-53-derived",
+      "path": "sp800-53/derived_sp800-53r5.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Derived, not mapped (NIST IR 8278r1 §2.3.2, Derived Relationship Mappings): provision to NIST SP 800-53 Rev. 5 through the provision's NIST CSF 2.0 links and the CSF to SP 800-53 bridge. relationship is always related_derived, since the bridge has no types. via_csf: the CSF ids that lead to the control; via_iso: the provision's ISO/IEC 27001 ids that NIST's SP 800-53 to ISO mapping also links to the control; triangulated=yes when both paths give the pair. Built from AI-drafted mappings («ШІ (не вичитано)»), not reviewed; does not enter the ISO or CSF Statement of Applicability. Written by engine/tools/sp800-53/derive.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "sp800_53_id",
+            "type": "string"
+          },
+          {
+            "name": "relationship",
+            "type": "string"
+          },
+          {
+            "name": "via_csf",
+            "type": "string"
+          },
+          {
+            "name": "via_iso",
+            "type": "string"
+          },
+          {
+            "name": "triangulated",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "provision_id",
+          "sp800_53_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sp800-53-crosscheck",
+      "path": "sp800-53/crosscheck.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Where to start reviewing: mappings that NIST's crosswalks do not support. The CSF 2.0 to SP 800-53 and SP 800-53 to ISO/IEC 27001 files are joined and read in both directions, and each mapping of a provision is compared with the provision's mappings to the other framework; the rows here share no SP 800-53 control with any of them. Unsupported is not wrong: the NIST files are sparse and have no relationship types. Counts and method: docs/crosscheck.md. Written by engine/tools/sp800-53/crosscheck.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework_id",
+            "type": "string"
+          },
+          {
+            "name": "control_id",
+            "type": "string"
+          },
+          {
+            "name": "usual_support",
+            "type": "number",
+            "description": "Share of this control's other rows that are supported; the file is sorted by it, highest first."
+          },
+          {
+            "name": "no_overlap",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            },
+            "description": "yes when none of the provision's mappings is supported."
+          },
+          {
+            "name": "has",
+            "type": "string",
+            "description": "The provision's controls in the other framework, separated by spaces."
+          },
+          {
+            "name": "nist_expects",
+            "type": "string",
+            "description": "The controls of the other framework that NIST links to this one, separated by spaces."
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "description": "REG-EU-01 when the link comes from ENISA's mapping table; these rows are last."
+          }
+        ],
+        "primaryKey": [
+          "provision_id",
+          "framework_id",
+          "control_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sp800-53-crosscheck-missing",
+      "path": "sp800-53/crosscheck_missing.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The reverse of crosscheck.csv: controls a provision may lack. NIST links the control to one the provision has (not only through a policy-and-procedures control), and at least 70% of the other provisions with that one have both. Mostly justified exceptions; a control is added only when the act's text requires it. Counts and method: docs/crosscheck.md. Written by engine/tools/sp800-53/crosscheck.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "provision_id",
+            "type": "string"
+          },
+          {
+            "name": "framework_id",
+            "type": "string"
+          },
+          {
+            "name": "control_id",
+            "type": "string",
+            "description": "The control the provision does not have."
+          },
+          {
+            "name": "usual_pair",
+            "type": "number",
+            "description": "Share of the other provisions with a control from via that also have this one."
+          },
+          {
+            "name": "via",
+            "type": "string",
+            "description": "The provision's controls that suggest it, separated by spaces."
+          },
+          {
+            "name": "act_has",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            },
+            "description": "yes when another provision of the same act has the control, so the reader lacks nothing; the no rows come first."
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "description": "REG-EU-01 when the provision's links come from ENISA's mapping table; these rows are last."
+          }
+        ],
+        "primaryKey": [
+          "provision_id",
+          "framework_id",
+          "control_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "provision_id",
+            "reference": {
+              "resource": "provisions",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sp800-53-profiles",
+      "path": "sp800-53/profiles.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Where system-level requirements come from. kind=baseline: an SSSCIP baseline security profile, whose controls and parameters are the column <id> and <id>_params_uk of baselines_ua.csv; kind=sector: a sector security profile (same columns; none approved yet); kind=plan: the act whose provisions are the mandatory measures of the cyber protection plan (their NIST CSF subcategories expand to NIST SP 800-53).",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "baseline | sector | plan"
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "The act that approves the profile (sources.csv)."
+          },
+          {
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "name": "label_uk",
+            "type": "string"
+          },
+          {
+            "name": "label_en",
+            "type": "string"
+          },
+          {
+            "name": "applies_uk",
+            "type": "string"
+          },
+          {
+            "name": "applies_en",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "source_id",
+            "reference": {
+              "resource": "sources",
+              "fields": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "eli",
+      "path": "eli.jsonld",
+      "format": "jsonld",
+      "mediatype": "application/ld+json",
+      "title": "ELI metadata (JSON-LD)",
+      "description": "Generated at publication by engine/scripts/build.py from sources.csv and source_relations.csv: every act as eli:LegalResource (drafts as eli:Work) with its ELI, type, dates, force and the regulatory chains as ELI ontology 1.5 / ELI-DL properties.",
+      "x-source": "data/source_relations.csv"
+    },
+    {
+      "name": "ciso-assistant",
+      "path": "ciso-assistant-libraries.zip",
+      "format": "zip",
+      "mediatype": "application/zip",
+      "description": "CISO Assistant libraries (YAML, library format v2): each act as a requirements framework, plus its mapping to ISO/IEC 27001:2022 and NIST CSF 2.0. Built from the workbooks; import one file at a time, the act before its mapping."
+    },
+    {
+      "name": "retired-provisions",
+      "path": "retired_provisions.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "description": "Provision codes that were deleted (duplicates merged into another row, or rows that were not obligations). A retired code is never reused; validate.py checks it.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "The retired provision id (<source_id>:<code>)."
+          },
+          {
+            "name": "retired",
+            "type": "string",
+            "description": "Date retired (YYYY-MM-DD)."
+          },
+          {
+            "name": "replaced_by",
+            "type": "string",
+            "description": "';'-separated provision ids that now carry its content, if any."
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "description": "Ruling or decision id in the review log."
+          },
+          {
+            "name": "note_uk",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    }
+  ],
+  "homepage": "https://ivan-gokin.github.io/grc-foundation-ua/"
+}

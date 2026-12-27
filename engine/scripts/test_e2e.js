@@ -1,0 +1,419 @@
+// End-to-end smoke tests of the built site in a real browser (Playwright, Chromium): the user's paths through it
+// (personas in ua/tests/golden/golden_personas.yaml).
+//   1 questionnaire  the step-1 answers of every persona that has them give exactly its profile (sectors)
+//   2 topics         every control stands in one topic with its lock, and so does every requirement without a control and every value
+//   3 soa-export     the last step's CSV holds the controls the golden SoA requires, and the XLSX is a workbook
+//   4 old-links      addresses of the former wizard and of the pages that are gone open the right place; what the reader chose
+//     keeps-choices  survives the threats pages, a reload and a redraw
+//   5 register       the register (#/sources) lists the acts the golden SoA names, for every persona
+//   6 review         a mapping review is marked, signed and downloaded, and the file passes engine/scripts/reviews.py check
+//   7 no-egress      every view, in Ukrainian and English, renders with no script error and no request off the site
+// Every test also fails on a request to another host or a script error (zero-egress: nothing leaves the browser).
+//   python3 engine/scripts/build.py && node engine/scripts/test_e2e.js        run all (serves _site/ on a local port)
+//   node engine/scripts/test_e2e.js --only register,review              run some
+// Needs the «playwright» package and its Chromium (CI: npm install playwright, npx playwright install chromium).
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const http = require("http");
+const { execFileSync } = require("child_process");
+const { chromium } = require("playwright");
+const yaml = require("./mini_yaml.js");
+
+const ROOT = path.join(__dirname, "../..");
+const SITE = path.join(ROOT, "_site");
+const PERSONAS = yaml.parse(fs.readFileSync(path.join(ROOT, "ua/tests/golden/golden_personas.yaml"), "utf8"), "golden_personas.yaml").personas;
+const GOLDEN = JSON.parse(fs.readFileSync(path.join(ROOT, "ua/tests/golden/soa.json"), "utf8"));
+const TIMEOUT = 30000;
+
+// --- a static server for _site/ (the site is plain files; no Python needed) -------------------------------------
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".csv": "text/csv", ".md": "text/markdown", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon",
+  ".xml": "application/xml", ".txt": "text/plain", ".woff2": "font/woff2", ".yaml": "text/yaml", ".zip": "application/zip" };
+function serve() {
+  const server = http.createServer((req, res) => {
+    let rel = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    if (rel.endsWith("/")) rel += "index.html";
+    const file = path.join(SITE, path.normalize(rel));
+    if (!file.startsWith(SITE) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { "Content-Type": (TYPES[path.extname(file)] || "application/octet-stream") + "; charset=utf-8" });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok(server)));
+}
+
+// --- helpers ------------------------------------------------------------------------------------------------------
+function parseCsv(s) {
+  s = s.replace(/^\ufeff/, "");
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const [h, ...b] = rows;
+  return b.filter((r) => r.length > 1).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i] || ""])));
+}
+const setDiff = (want, got) => {
+  const w = new Set(want), g = new Set(got);
+  const missing = [...w].filter((x) => !g.has(x)), extra = [...g].filter((x) => !w.has(x));
+  const short = (xs) => `${xs.slice(0, 6).join(", ")}${xs.length > 6 ? ` (+${xs.length - 6})` : ""}`;
+  return [missing.length ? `missing [${short(missing)}]` : "", extra.length ? `extra [${short(extra)}]` : ""].filter(Boolean).join(", ");
+};
+const sectorsOf = (url) => decodeURIComponent((url.match(/[?&]s=([^&]*)/) || [, ""])[1]).split(",").filter(Boolean);
+
+// A fresh browser context per check (nothing kept between personas: the site keeps choices for the visit),
+// watching every request and script error.
+async function withPage(browser, base, fails, label, fn) {
+  const ctx = await browser.newContext({ acceptDownloads: true, locale: "uk-UA", serviceWorkers: "block" });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(TIMEOUT);
+  const origin = new URL(base).origin;
+  page.on("request", (r) => {
+    const u = r.url();
+    if (!u.startsWith(origin) && !/^(data|blob|about):/.test(u)) fails.push(`${label}: request off the site: ${u.slice(0, 120)}`);
+  });
+  page.on("pageerror", (e) => fails.push(`${label}: script error: ${e.message.slice(0, 200)}`));
+  page.on("console", (m) => { if (m.type() === "error") fails.push(`${label}: console error: ${m.text().slice(0, 200)}`); });
+  try { await fn(page); } catch (e) { fails.push(`${label}: ${e.message.split("\n")[0]}`); }
+  await ctx.close();
+}
+async function download(page, selector) {
+  const [d] = await Promise.all([page.waitForEvent("download"), page.click(selector)]);
+  return { name: d.suggestedFilename(), file: await d.path() };
+}
+
+// --- the tests ----------------------------------------------------------------------------------------------------
+const TESTS = {
+  async questionnaire(browser, base, fails) {
+    const withAnswers = PERSONAS.filter((x) => x.answers);
+    for (const p of withAnswers) {
+      await withPage(browser, base, fails, `questionnaire/${p.id}`, async (page) => {
+        await page.goto(`${base}#/craft?step=who`);
+        await page.waitForSelector("#q-go");
+        for (const box of await page.$$("#app input[type=checkbox]:checked")) await box.uncheck(); // clear the defaults
+        for (const [q, val] of Object.entries(p.answers)) for (const v of [].concat(val)) await page.check(`input[name="${q}"][value="${v}"]`);
+        await page.click("#q-go");
+        await page.waitForURL(/step=isms/);
+        const d = setDiff(p.sectors, sectorsOf(page.url()));
+        if (d) fails.push(`questionnaire/${p.id}: the answers give another profile: ${d}`);
+      });
+    }
+    return `${withAnswers.length} personas answered`;
+  },
+
+  async topics(browser, base, fails) {
+    const KrEngine = require("../assets/js/engine.js");
+    const t = (f) => parseCsv(fs.readFileSync(path.join(SITE, "data", f), "utf8"));
+    const D = KrEngine.indexCore({}, { country: JSON.parse(fs.readFileSync(path.join(SITE, "data/country.json"), "utf8")),
+      sources: t("sources.csv"), sectors: t("sectors.csv"), appl: t("applicability.csv"), provs: t("provisions.csv"), maps: t("mappings.csv") });
+    const E = KrEngine.create(D), params = t("parameters.csv");
+    const table = parseCsv(fs.readFileSync(path.join(SITE, "data/control_topics.csv"), "utf8"));
+    let n = 0, nv = 0;
+    for (const p of PERSONAS) {
+      for (const fw of ["iso27001-2022", "csf-2.0"]) {
+        const label = `topics/${p.id}/${fw}`;
+        await withPage(browser, base, fails, label, async (page) => {
+          await page.goto(`${base}#/craft?lang=uk&s=${p.sectors.join(",")}&step=isms&fw=${fw}&fwc=1`);
+          await page.click("#tp-open");
+          const got = await page.$$eval("details.topic[data-topic]", (ts) => ts.flatMap((x) => [...x.querySelectorAll(".soa-row")].map((r) =>
+            ({ topic: x.dataset.topic, id: r.querySelector(".ctl-id").textContent, law: r.classList.contains("soa-required"), locked: !r.querySelector("input[data-pick]") }))));
+          const mine = table.filter((r) => r.framework_id === fw);
+          const key = (r) => `${r.topic}|${r.id}`;
+          if (new Set(got.map((r) => r.id)).size !== got.length) fails.push(`${label}: a control is shown twice`);
+          const d = setDiff(mine.map((r) => `${r.topic_id}|${r.control_id}`), got.map(key));
+          if (d) fails.push(`${label}: controls in the topics: ${d}`);
+          const want = Object.keys(GOLDEN[p.id].frameworks[fw].required);
+          const e = setDiff(want, got.filter((r) => r.law && r.locked).map((r) => r.id));
+          if (e) fails.push(`${label}: controls locked by law differ from the golden SoA: ${e}`);
+          // the count on the filter says the same
+          const pill = (await page.locator('[data-fn="required"]').innerText()).trim();
+          if (+pill !== want.length) fails.push(`${label}: the page says ${pill} required, the golden SoA ${want.length}`);
+          // counted here from the data: the requirements no control covers, and the values the law sets
+          const st = { sectors: p.sectors, scope: "core", rec: false }, exp = E.expandedSectors(p.sectors);
+          const gaps = D.mappings.filter((m) => m.framework_id === fw && !m.control_id && m.relationship === "no_relationship"
+            && D.provById[m.provision_id].provision_type !== "definitional" && E.provisionVisible(D.provById[m.provision_id], exp, st)).length;
+          const gapsOn = await page.locator("#topic-obligations .gap-list > li").count();
+          if (gaps !== gapsOn) fails.push(`${label}: ${gapsOn} requirements without a control on the page, ${gaps} in the data`);
+          const topicOf = Object.fromEntries(table.map((r) => [`${r.framework_id}|${r.control_id}`, r.topic_id]));
+          const values = new Set(params.filter((r) => E.provisionVisible(D.provById[r.provision_id], exp, st)
+            && (!r.addressee || E.termsFor(r.addressee, exp, E.selectedDown(p.sectors)).length))
+            .map((r) => [topicOf[`${r.framework_id}|${r.control_id}`], r.measure, r.subject, r.kind, r.operator, r.value, r.unit, r.provision_id.split(":")[0], r.condition_uk].join("|"))).size;
+          const valuesOn = await page.locator("details.topic[data-topic] .tpv-l").count();
+          if (values !== valuesOn) fails.push(`${label}: ${valuesOn} values set by law on the page, ${values} in the data`);
+          // «required by law» must show all of that too
+          await page.click('[data-sf="required"]');
+          const law = await page.evaluate(() => ({ gaps: document.querySelectorAll("#topic-obligations .gap-list > li").length, values: document.querySelectorAll("details.topic[data-topic] .tpv-l").length,
+            acts: !!document.querySelector("#topic-obligations #craft-mandatory li"), ids: [...document.querySelectorAll(".soa-row .ctl-id")].map((x) => x.textContent) }));
+          if (law.gaps !== gaps || law.values !== values || !law.acts) fails.push(`${label}: the filter «required» shows ${law.gaps} of ${gaps} requirements without a control, ${law.values} of ${values} values, acts: ${law.acts}`);
+          const g = setDiff(want, law.ids);
+          if (g) fails.push(`${label}: controls under the filter «required»: ${g}`);
+          n += want.length + gaps; nv += values;
+        });
+      }
+    }
+    return `${n} requirements and ${nv} values of ${PERSONAS.length} personas in their topics`;
+  },
+
+  async "old-links"(browser, base, fails) {
+    const s = "s=banks,personal-data";
+    const cases = [
+      ["craft?step=1", "#/craft", "step=who"], ["craft?step=about", "#/craft", "step=who"], ["craft?step=2&s=general", "#/craft", "step=isms"],
+      ["craft?step=profile", "#/craft", "step=who"], [`craft?step=6&${s}`, "#/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "#/craft", "fw=csf-2.0"],
+      [`craft?step=acts&${s}`, "#/craft", "step=isms", "#topic-obligations[open]"], [`craft?step=landscape&${s}`, "#/risks", "step=landscape"],
+      [`craft?step=scenarios&${s}`, "#/risks", "step=scenarios"], [`risks?step=3&${s}`, "#/risks", "step=scenarios"], ["risks?step=1", "#/craft", "step=who"], [`risks?step=1&${s}`, "#/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "#/risks", "fw=csf-2.0&fwc=1"],
+      ["translations?std=csf-2.0", "#/method", ""], ["scenarios?tab=propose", "#/contribute", ""], ["inbox?tab=owner", "#/inbox", ""],
+      ["guide?c=requirements", "#/craft", "step=isms"], ["scenarios?id=S1", "#/scenarios", "id=S1"], ["start", "#/craft", "step=who"],
+    ];
+    for (const [from, view, part, sel] of cases) {
+      await withPage(browser, base, fails, `old-links/${from}`, async (page) => {
+        await page.goto(`${base}#/${from}`);
+        await page.waitForSelector("#app h1");
+        if (sel) await page.waitForSelector(sel);
+        const hash = new URL(page.url()).hash;
+        if (!hash.startsWith(view) || !hash.includes(part)) fails.push(`old-links/${from}: opened ${hash}`);
+      });
+    }
+    return `${cases.length} addresses`;
+  },
+
+  async "keeps-choices"(browser, base, fails) {
+    const bad = (x) => fails.push(`keeps-choices: ${x}`);
+    await withPage(browser, base, fails, "keeps-choices", async (page) => {
+      const focus = () => page.evaluate(() => document.activeElement.value || document.activeElement.tagName);
+      const hash = () => new URL(page.url()).hash;
+      // the scenarios arrive late and draw the page again: that must not move the reader either
+      await page.route("**/risk-scenarios.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
+      // the standard the reader picked: the same through the threats, a reload and back; the focus stays on it
+      await page.goto(`${base}#/craft?lang=uk&s=banks&step=isms`);
+      await page.click(".fw-fold > summary");
+      await page.focus('input[name="craft-fw"]:checked');
+      await page.keyboard.press("ArrowDown");
+      await page.waitForFunction(() => location.hash.includes("fwc=1"));
+      const fw = await page.$eval('input[name="craft-fw"]:checked', (x) => x.value);
+      if ((await focus()) !== fw) bad(`focus after the standard is on ${await focus()}`);
+      await page.waitForTimeout(1200);
+      if ((await focus()) !== fw) bad(`focus once the scenarios have loaded is on ${await focus()}`);
+      await page.goto(`${base}#/risks?step=scenarios&s=banks`);
+      await page.waitForSelector("#rk-list");
+      await page.evaluate(() => { window.onbeforeunload = null; });
+      await page.reload();
+      await page.waitForSelector("#rk-list");
+      if (!hash().includes(`fw=${fw}`)) bad(`the threats forgot the standard: ${hash()}`);
+      await page.click(".pager-prev");
+      await page.waitForSelector("#topic-risk[open]");
+      if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`back from the threats: ${hash()}`);
+      // a filter left on does not hide the topic a link leads to
+      await page.click('[data-sf="off"]');
+      await page.goto(`${base}#/risks?step=landscape&s=banks`);
+      await page.click(".pager-prev");
+      await page.waitForSelector("#topic-risk[open]");
+      await page.waitForTimeout(400);
+      if (!(await page.$eval("#topic-risk", (x) => { const y = x.getBoundingClientRect().top; return y >= 0 && y < window.innerHeight; }))) bad("the linked topic is off the screen");
+      // an accepted recommended act keeps the focus
+      await page.goto(`${base}#/craft?lang=uk&s=ki&step=acts`);
+      await page.click("[data-fold=mandatory] > summary");
+      await page.click("[data-fold=rec] > summary");
+      const rec = await page.$eval('input[data-set="rec"]', (x) => { x.focus(); return x.value; });
+      const at = () => page.evaluate(() => Math.round(document.activeElement.getBoundingClientRect().top));
+      const y = await at();
+      await page.keyboard.press("Space");
+      await page.waitForTimeout(1200);
+      if (Math.abs((await at()) - y) > 40) bad(`a recommended act moved from ${y} to ${await at()} px when ticked`);
+      if ((await focus()) !== rec) bad(`focus after a recommended act is on ${await focus()}`);
+    });
+    await withPage(browser, base, fails, "keeps-choices/late", async (page) => {
+      await page.route("**/risk-scenarios.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
+      await page.goto(`${base}#/craft?lang=uk&s=banks&step=isms&topic=incidents`);
+      await page.waitForSelector("#topic-incidents[open]");
+      await page.waitForTimeout(1300);
+      const y = await page.$eval("#topic-incidents", (x) => x.getBoundingClientRect().top);
+      if (y < 0 || y > 300) bad(`a linked topic is at ${Math.round(y)} px once the scenarios have loaded`);
+    });
+    // a download that fails says so, and does not say «downloaded»
+    await withPage(browser, base, [], "keeps-choices/offline", async (page) => {
+      await page.goto(`${base}#/risks?lang=uk&step=scenarios&s=banks`);
+      await page.waitForSelector("#rk-list input[type=checkbox]");
+      await page.click("#rk-all");
+      await page.goto(`${base}#/craft?lang=uk&s=banks&step=take`);
+      await page.route(/ciso-assistant-libraries\.zip|xlsx/, (r) => r.abort());
+      for (const id of ["#soa-ca", "#soa-xlsx"]) {
+        await page.click(id);
+        await page.waitForSelector("#err-box", { timeout: 5000 }).catch(() => bad(`${id} failed without a word`));
+        if (await page.isVisible("#soa-after")) bad(`${id} failed and the page says it was downloaded`);
+      }
+    });
+    return "the standard, the focus, the linked topic and an honest error";
+  },
+
+  async "soa-export"(browser, base, fails) {
+    const runs = [["bank", "iso27001-2022"], ["saas-eu", "csf-2.0"], ["municipal-enterprise", "iso27001-2022"]];
+    for (const [id, fw] of runs) {
+      const p = PERSONAS.find((x) => x.id === id);
+      const label = `soa-export/${id}/${fw}`;
+      await withPage(browser, base, fails, label, async (page) => {
+        await page.goto(`${base}#/craft?lang=uk&s=${p.sectors.join(",")}&step=take&fw=${fw}&fwc=1`);
+        await page.waitForSelector("#soa-csv");
+        // CSV: the rows the law requires (applicable, «Закон») are the golden SoA's required controls among the rows
+        const csv = await download(page, "#soa-csv");
+        if (!csv.name.endsWith(".csv") || !csv.name.includes(fw)) fails.push(`${label}: CSV file name ${csv.name}`);
+        const rows = parseCsv(fs.readFileSync(csv.file, "utf8"));
+        const need = ["Ідентифікатор", "Чого вимагає", "Застосовний (так/ні)"];
+        if (!rows.length || need.some((k) => !(k in rows[0]))) { fails.push(`${label}: CSV has no rows or lacks ${need.join(", ")}`); return; }
+        const ids = new Set(rows.map((r) => r["Ідентифікатор"]));
+        const law = rows.filter((r) => r["Чого вимагає"] === "Закон" && r["Застосовний (так/ні)"] === "так").map((r) => r["Ідентифікатор"]);
+        const want = Object.keys(GOLDEN[id].frameworks[fw].required).filter((c) => ids.has(c));
+        const d = setDiff(want, law);
+        if (d) fails.push(`${label}: CSV rows required by law differ from the golden SoA: ${d}`);
+        // XLSX: a workbook (a ZIP file) under the expected name
+        const x = await download(page, "#soa-xlsx");
+        const head = fs.readFileSync(x.file).subarray(0, 2).toString("latin1");
+        if (!x.name.endsWith(".xlsx") || head !== "PK" || fs.statSync(x.file).size < 10000) fails.push(`${label}: XLSX ${x.name} is not a workbook`);
+      });
+    }
+    return `${runs.length} SoAs downloaded`;
+  },
+
+  async register(browser, base, fails) {
+    for (const p of PERSONAS) {
+      await withPage(browser, base, fails, `register/${p.id}`, async (page) => {
+        await page.goto(`${base}#/sources?lang=uk&scope=core&s=${p.sectors.join(",")}`);
+        await page.waitForSelector("#app tr[id^='src-']");
+        // a long list shows its first rows and a button for the rest
+        const all = page.locator('[data-more="sources"] button[data-more-by="all"]');
+        if (await all.count()) { await all.click(); await page.waitForSelector('[data-more="sources"]', { state: "detached" }); }
+        const ids = await page.$$eval("#app tr[id^='src-']", (trs) => trs.map((tr) => tr.id.slice(4)));
+        const d = setDiff(GOLDEN[p.id].acts, ids);
+        if (d) fails.push(`register/${p.id}: the register differs from the golden SoA's acts: ${d}`);
+      });
+    }
+    return `${PERSONAS.length} registers`;
+  },
+
+  async review(browser, base, fails) {
+    const login = "e2e-tester";
+    let summary = "";
+    await withPage(browser, base, fails, "review", async (page) => {
+      await page.goto(`${base}#/review?lang=uk&step=pick`);
+      await page.click("#rv-start");
+      await page.waitForURL(/step=run/);
+      await page.waitForSelector(".rv-card button[data-v]");
+      const cards = page.locator(".rv-card");
+      if (await cards.count() < 2) throw new Error("the review batch has fewer than 2 mappings");
+      await cards.nth(0).locator('button[data-v="correct"]').click();
+      await cards.nth(1).locator('button[data-v="wrong"]').click();
+      await cards.nth(1).locator('[data-f="c"]').fill("e2e: smoke test comment");
+      const bar = await page.locator("#rv-bar").innerText();
+      if (!/\b2\b/.test(bar)) fails.push(`review: the progress bar does not count 2 marked: ${bar.replace(/\s+/g, " ")}`);
+      await page.locator("#rv-bar a.btn-primary").click(); // «Звірити й надіслати»
+      await page.waitForURL(/step=sign/);
+      await page.waitForSelector("#rv-login");
+      await page.fill("#rv-login", login);
+      await page.press("#rv-login", "Tab"); // the form is drawn again when the field is left
+      await page.check("#rv-consent");
+      // the form is checked again as it is filled in; the button stays disabled while it names a problem
+      await page.waitForSelector("#rv-csv:not([disabled])", { timeout: 5000 }).catch(async () => {
+        const why = await page.locator("#rv-problems").allInnerTexts();
+        throw new Error(`the review cannot be downloaded: ${why.join(" ") || "the button stays disabled"}`);
+      });
+      const f = await download(page, "#rv-csv");
+      const rows = parseCsv(fs.readFileSync(f.file, "utf8"));
+      const verdicts = rows.map((r) => r.verdict).sort().join(",");
+      if (verdicts !== "correct,wrong" || rows.some((r) => r.reviewer !== login)) fails.push(`review: the file holds ${verdicts || "nothing"}`);
+      // the downloaded file is what a reviewer commits to reviews/: the repository's own check must accept it
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kr-e2e-"));
+      const copy = path.join(dir, f.name);
+      fs.copyFileSync(f.file, copy);
+      try {
+        execFileSync("python3", [path.join(ROOT, "engine/scripts/reviews.py"), "check", "--author", login, copy], { cwd: ROOT, stdio: "pipe" });
+      } catch (e) { fails.push(`review: engine/scripts/reviews.py check rejects the file: ${String(e.stdout || e.message).trim().slice(0, 300)}`); }
+      fs.rmSync(dir, { recursive: true, force: true });
+      summary = `${rows.length} verdicts in ${f.name}`;
+    });
+    // the random sample: rows of several acts and both frameworks in one batch, sent as one file
+    await withPage(browser, base, fails, "review sample", async (page) => {
+      await page.goto(`${base}#/review?lang=uk&step=pick`);
+      await page.click("#rv-sample");
+      await page.waitForURL(/step=run/);
+      await page.waitForSelector(".rv-card button[data-v]");
+      const n = await page.locator(".rv-card:not(.rv-gone)").count();
+      if (n !== 10) fails.push(`review sample: ${n} mappings in the batch, not 10`);
+      await page.locator(".rv-card").nth(0).locator('button[data-v="correct"]').click();
+      await page.locator("#rv-bar a.btn-primary").click();
+      await page.waitForSelector("#rv-login");
+      await page.fill("#rv-login", login);
+      await page.press("#rv-login", "Tab");
+      await page.waitForSelector("#rv-csv:not([disabled])", { timeout: 5000 });
+      const f = await download(page, "#rv-csv");
+      if (!/_sample_e2e-tester\.csv$/.test(f.name)) fails.push(`review sample: the file is called ${f.name}`);
+      await page.goto(`${base}#/review?lang=uk&step=pick`); // what was sent is not offered again
+      await page.waitForSelector("#rv-sample");
+      await page.click("#rv-sample");
+      await page.waitForSelector(".rv-card button[data-v]");
+      const first = parseCsv(fs.readFileSync(f.file, "utf8"))[0];
+      const keys = await page.locator(".rv-card").evaluateAll((xs) => xs.map((x) => x.dataset.card));
+      if (keys.includes([first.provision_id, first.framework, first.control].join("|"))) fails.push("review sample: a mapping already sent is offered again");
+      await page.goto(`${base}#/review?lang=uk&step=pick`); // the same for one industry: only its own acts
+      await page.selectOption("#rv-ind", "banks");
+      await page.click("#rv-sample");
+      await page.waitForSelector(".rv-card button[data-v]");
+      const bank = await page.locator(".rv-card").evaluateAll((xs) => xs.map((x) => x.dataset.card.split(":")[0]));
+      const appl = parseCsv(fs.readFileSync(path.join(SITE, "data/applicability.csv"), "utf8"));
+      const foreign = bank.filter((id) => !appl.some((r) => r.source_id === id && (r.sector_id !== "general" || r.requires)));
+      if (bank.length !== 10 || foreign.length) fails.push(`review sample: banks got ${bank.length} mappings, not from bank acts: ${foreign.join(", ")}`);
+      summary += `; ${n} from the sample`;
+    });
+    return summary;
+  },
+
+  async "no-egress"(browser, base, fails) {
+    const craft = ["who", "isms", "take"].map((s) => `craft?step=${s}&s=banks,personal-data`).concat(["landscape", "scenarios"].map((s) => `risks?step=${s}&s=banks,personal-data`));
+    const views = ["home", ...craft, "controls?s=banks,personal-data", "sources", "method", "articles", "about", "contribute", "review",
+      "mapping", "inbox", "scenarios", "subscribe", "parameters", "checklist", "guide"];
+    let n = 0;
+    for (const lang of ["uk", "en"]) {
+      await withPage(browser, base, fails, `no-egress/${lang}`, async (page) => {
+        for (const v of views) {
+          const url = `${base}#/${v}${v.includes("?") ? "&" : "?"}lang=${lang}`;
+          await page.goto(url);
+          await page.waitForFunction(() => document.querySelector("#app h1"), null, { timeout: TIMEOUT })
+            .catch(() => fails.push(`no-egress/${lang}: #/${v} shows no heading`));
+          await page.waitForLoadState("networkidle");
+          n++;
+        }
+      });
+    }
+    return `${n} views`;
+  },
+};
+
+// --- run ----------------------------------------------------------------------------------------------------------
+(async () => {
+  if (!fs.existsSync(path.join(SITE, "index.html"))) { console.error("no _site/: run python3 engine/scripts/build.py first"); process.exit(2); }
+  const args = process.argv.slice(2);
+  const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : Object.keys(TESTS);
+  const unknown = only.filter((x) => !TESTS[x]);
+  if (unknown.length) { console.error(`unknown test: ${unknown.join(", ")} (have ${Object.keys(TESTS).join(", ")})`); process.exit(2); }
+  const server = await serve();
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  let failed = 0;
+  for (const name of only) {
+    const fails = [];
+    const t0 = Date.now();
+    let note = "";
+    try { note = await TESTS[name](browser, base, fails); } catch (e) { fails.push(`${name}: ${e.message.split("\n")[0]}`); }
+    const secs = ((Date.now() - t0) / 1000).toFixed(1);
+    if (fails.length) {
+      failed++;
+      console.log(`FAIL ${name} (${secs}s)\n  ${[...new Set(fails)].slice(0, 30).join("\n  ")}`);
+    } else console.log(`ok   ${name} (${secs}s): ${note}`);
+  }
+  await browser.close();
+  server.close();
+  process.exit(failed ? 1 : 0);
+})();

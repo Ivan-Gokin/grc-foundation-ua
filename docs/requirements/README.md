@@ -11,11 +11,11 @@ pace of change:
 | **Examples**: what a use case looks like with one country's acts | [`examples/`](examples/), a file per country | with that country's data |
 
 The reasoning behind the product (what a pack is, why a row is locked, what a baseline is) is in
-[`../CONCEPTS.md`](../CONCEPTS.md). Field-level formats are in [`../spec/`](../spec/).
+[`../CONCEPTS.md`](../CONCEPTS.md). Field-level formats are in [`engine/spec/`](../../engine/spec/).
 
 ## Editing
 
-Edit `use-cases.csv` in Excel, LibreOffice or on GitHub, then run `python3 scripts/use_cases.py`. It checks the table and
+Edit `use-cases.csv` in Excel, LibreOffice or on GitHub, then run `python3 engine/scripts/use_cases.py`. It checks the table and
 writes `use-cases.md`. Do not edit `use-cases.md` by hand. In Excel, save as "CSV UTF-8".
 
 | Column | Holds |
@@ -25,7 +25,7 @@ writes `use-cases.md`. Do not edit `use-cases.md` by hand. In Excel, save as "CS
 | `title`, `story` | what the user gets done; "As a …, I want …, so that …" |
 | `built` | `yes`, `partly` or `no` |
 | `agreed` | the date the owner agreed it, or `proposed` |
-| `checks` | names from `scripts/check.sh`, or `by hand`, separated by `;` |
+| `checks` | names from `engine/scripts/check.sh`, or `by hand`, separated by `;` |
 | `issues` | issue numbers, separated by `;` |
 | `criteria_met`, `criteria_open` | what can be checked and holds, and what does not hold yet; one per line in the cell (Alt+Enter) |
 
@@ -38,7 +38,7 @@ writes `use-cases.md`. Do not edit `use-cases.md` by hand. In Excel, save as "CS
 3. **Criteria are things you can check**, not intentions. `built = yes` means none is open and at least one check is named.
 4. **A pull request that changes what a user can do changes the use case too**, in the same pull request.
 
-CI runs `python3 scripts/use_cases.py --check` through `scripts/check.sh`. It also fails when `use-cases.md` is out of
+CI runs `python3 engine/scripts/use_cases.py --check` through `engine/scripts/check.sh`. It also fails when `use-cases.md` is out of
 date. The table replaces the `user-stories.md` and `traceability.yaml` planned in `docs/BLUEPRINT_V2.md` §1.
 
 ## Later

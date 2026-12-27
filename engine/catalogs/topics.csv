@@ -1,0 +1,17 @@
+id,sort,name_uk,name_en,do_uk,do_en
+leadership,10,Керівництво і політики,Leadership and policies,"Призначте, хто відповідає за безпеку, затвердьте політику і виділіть людей та гроші.","Name who is responsible for security, approve the policy, and give people and money to it."
+obligations,20,Вимоги до вас,What you must comply with,"Складіть перелік законів, договорів і сторін, перед якими маєте зобов'язання, і визначте межі СУІБ.","List the laws, contracts and parties you owe something to, and set the boundaries of the ISMS."
+risk,30,Ризики,Risks,"Оцініть, що може статися і які будуть наслідки, та вирішіть, що робити з кожним ризиком.","Work out what can happen and what it would cost you, and decide what to do about each risk."
+assets,40,Активи та інформація,Assets and information,"Ведіть облік систем, пристроїв і даних. Визначте, що з них найважливіше і як з ними поводитися.","Keep track of systems, devices and data. Decide which matter most and how to handle them."
+people,50,Люди,People,"Перевіряйте тих, кого берете на роботу, навчайте всіх і забирайте доступ, коли людина йде.","Check people before you hire them, train everyone, and take access back when someone leaves."
+access,60,Доступ,Access,"Давайте доступ лише тим, кому він потрібен, захищайте вхід і регулярно переглядайте права.","Give access only to those who need it, protect sign-in, and review rights regularly."
+premises,70,Приміщення та обладнання,Premises and equipment,"Обмежте вхід до приміщень, захистіть обладнання від крадіжки, пожежі й відключення світла.","Limit who can enter, and protect equipment from theft, fire and power cuts."
+systems,80,Налаштування та оновлення,Configuration and updates,"Налаштовуйте системи безпечно, вчасно ставте оновлення і контролюйте кожну зміну.","Configure systems securely, install updates on time, and control every change."
+networks,90,Мережі,Networks,"Розділіть мережу на частини і контролюйте, що з чим з'єднується.",Split the network into parts and control what connects to what.
+data,100,Захист даних,Protecting data,"Шифруйте важливі дані, не давайте їм витікати і видаляйте те, що вже не потрібне.","Encrypt important data, keep it from leaking, and delete what you no longer need."
+development,110,Розробка,Development,Закладайте безпеку в проєкти й код і перевіряйте її до запуску.,"Build security into projects and code, and test it before release."
+suppliers,120,Постачальники,Suppliers,"Знайте своїх постачальників, записуйте вимоги безпеки в договори і перевіряйте їх виконання.","Know your suppliers, write security requirements into contracts, and check that they are met."
+monitoring,130,Журнали та моніторинг,Logs and monitoring,"Записуйте, що відбувається в системах, і стежте за підозрілим.",Record what happens in your systems and watch for anything suspicious.
+incidents,140,Інциденти,Incidents,"Підготуйте план реагування: хто що робить, кого і за який строк повідомити.","Prepare a response plan: who does what, whom to tell, and by when."
+continuity,150,Безперервність і відновлення,Continuity and recovery,"Робіть резервні копії, перевіряйте їх відновлення і плануйте роботу під час збою.","Make backups, test restoring them, and plan how to work during an outage."
+improvement,160,Перевірка й удосконалення,Checks and improvement,"Регулярно перевіряйте, чи СУІБ працює, і виправляйте знайдене.","Check regularly that the ISMS works, and fix what you find."

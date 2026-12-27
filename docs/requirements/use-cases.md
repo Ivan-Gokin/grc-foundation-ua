@@ -1,4 +1,4 @@
-<!-- Built from use-cases.csv by scripts/use_cases.py. Do not edit by hand. -->
+<!-- Built from use-cases.csv by engine/scripts/use_cases.py. Do not edit by hand. -->
 
 # Use cases
 
@@ -9,7 +9,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | | Use case | Built | Issues |
 | --- | --- | --- | --- |
 | [UC-B1](#uc-b1) | Find out which requirements apply | yes |  |
-| [UC-B2](#uc-b2) | See the ISMS as a whole | no | [#149](../../../../issues/149) |
+| [UC-B2](#uc-b2) | See the ISMS as a whole | yes | [#149](../../../../issues/149) |
 | [UC-B3](#uc-b3) | Know what to do in a topic | partly | [#163](../../../../issues/163) |
 | [UC-B4](#uc-b4) | Know what to do first | no | [#149](../../../../issues/149) |
 | [UC-B5](#uc-b5) | Write the documents and check a draft | partly |  |
@@ -17,7 +17,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | [UC-B7](#uc-b7) | Take the result away | yes |  |
 | [UC-B8](#uc-b8) | Explain a requirement to an auditor | yes |  |
 | [UC-B9](#uc-b9) | Come back to a client's profile | partly | [#163](../../../../issues/163) |
-| [UC-L1](#uc-l1) | Start from a baseline that fits my size | no |  |
+| [UC-L1](#uc-l1) | Start from a baseline that fits my size | no | [#195](../../../../issues/195) |
 | [UC-L2](#uc-l2) | Validate a baseline | no |  |
 | [UC-R1](#uc-r1) | Pick an act I know | yes |  |
 | [UC-R2](#uc-r2) | Check mappings and send the result | yes |  |
@@ -57,24 +57,25 @@ As a security lead, I want to describe my organisation in a few answers and see 
 
 ### UC-B2 See the ISMS as a whole
 
-Built: no · agreed 2026-12-22 · issues: [#149](../../../../issues/149)
+Built: yes · agreed 2026-12-22 · checks: end-to-end · issues: [#149](../../../../issues/149)
 
 As someone new to this, I want to see the ISMS as a set of topics, so that I understand what I am building before I read any act.
 
-- [ ] Every requirement that applies hangs on one topic or more, and none is left out.
-- [ ] A topic opens with what to do. The sources are folded below it, with a small "mandatory" mark beside it.
+- [x] Every requirement that applies hangs on one topic or more, and none is left out.
+- [x] A topic opens with what to do. The sources are folded below it, with a small "mandatory" mark beside it.
 
 <a id="uc-b3"></a>
 
 ### UC-B3 Know what to do in a topic
 
-Built: partly · agreed 2026-12-22 · checks: parameters-extract, parameters-compare · issues: [#163](../../../../issues/163)
+Built: partly · agreed 2026-12-22 · checks: end-to-end, parameters-extract, parameters-compare · issues: [#163](../../../../issues/163)
 
 As a security lead, I want each topic to give me the action, the number and the deadline that apply to me, so that I can act without reading the act.
 
 - [x] A value set by law stands next to the control it belongs to, with its source.
-- [x] Where two acts set different values, both are shown and the difference is explained.
-- [ ] All of this is in the topic itself, and no separate page of deadlines is needed.
+- [x] Where two acts set different values, both are shown.
+- [x] All of this is in the topic itself, and no separate page of deadlines is needed.
+- [ ] Where two acts set different values, the difference is explained.
 
 <a id="uc-b4"></a>
 
@@ -155,7 +156,7 @@ For a small organisation, or whoever offers it a ready set of measures.
 
 ### UC-L1 Start from a baseline that fits my size
 
-Built: no · agreed 2026-12-23
+Built: no · agreed 2026-12-23 · issues: [#195](../../../../issues/195)
 
 As a small organisation, I want a short set of measures that is enough for me, so that I do not have to adapt a set made for a large one.
 
