@@ -200,12 +200,12 @@ function valuesHtml(rows) {
   });
   const ul = (xs) => `<ul class="tp-values">${xs.join("")}</ul>`;
   return ul(items.slice(0, VALUES_SHOWN)) + (items.length > VALUES_SHOWN ? `<details class="tp-more"><summary>${esc(fmt(t("tpMoreValues"), items.length - VALUES_SHOWN))}</summary>${ul(items.slice(VALUES_SHOWN))}</details>` : "")
-    + `<p class="hint">${esc(t("tpValuesAi"))} <a href="#/parameters">${esc(t("tpAllValues"))}</a></p>`;
+    + `<p class="hint">${esc(t("tpValuesAi"))} <a href="parameters">${esc(t("tpAllValues"))}</a></p>`;
 }
 // the documents this topic asks for that have a checklist (documents.csv, «topic_id»)
 function docsHtml(topic) {
   const docs = (D.ckDocs || []).filter((d) => d.topic_id === topic);
-  return docs.length ? `<h3 class="craft-sub">${esc(t("tkDocs"))}</h3><ul class="tp-docs">${docs.map((d) => `<li><a href="#/checklist?doc=${esc(d.id)}&s=${sParam()}">${esc(L(d, "name"))}</a></li>`).join("")}</ul>` : "";
+  return docs.length ? `<h3 class="craft-sub">${esc(t("tkDocs"))}</h3><ul class="tp-docs">${docs.map((d) => `<li><a href="checklist#doc=${esc(d.id)}&s=${sParam()}">${esc(L(d, "name"))}</a></li>`).join("")}</ul>` : "";
 }
 
 // ------------------------------------------------------------------ the topic of obligations: the acts, who issues them, what no control covers
@@ -217,10 +217,10 @@ function actsHtml(gaps, fw) {
   const eu = withS(WITH_REC, () => listedActs("reference")).filter((x) => !direct.has(x.id));
   const euOwn = [...direct].map((id) => D.sourceById[id]).filter((x) => !hasReq(x.id));
   const fold = (id, title, html) => `<details class="tp-acts" data-fold="${id}"${OPEN_F.has(id) ? " open" : ""}><summary>${esc(title)}</summary>${html}</details>`;
-  const euItem = (x) => `<li><a href="#/sources?scope=reference&act=${esc(x.id)}">${esc(sourceRef(x))}</a> <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>
+  const euItem = (x) => `<li><a href="sources#scope=reference&act=${esc(x.id)}">${esc(sourceRef(x))}</a> <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>
       ${L(x, "act_condition") ? `<span class="aa-desc block">${esc(L(x, "act_condition"))}</span>` : ""}</li>`;
   const check = (set, x) => `<li><label class="craft-check"><input type="checkbox" data-set="${set}" value="${esc(x.id)}"${(set === "rec" ? CR.recActs : CR.euActs).has(x.id) ? " checked" : ""}>
-      <span><a href="#/sources?act=${esc(x.id)}">${esc(sourceRef(x))}</a>${set === "rec" ? confBadge(x) : ""}${L(x, "description") ? `<span class="aa-desc block">${esc(L(x, "description"))}</span>` : ""}</span></label></li>`;
+      <span><a href="sources#act=${esc(x.id)}">${esc(sourceRef(x))}</a>${set === "rec" ? confBadge(x) : ""}${L(x, "description") ? `<span class="aa-desc block">${esc(L(x, "description"))}</span>` : ""}</span></label></li>`;
   // who issued them; an operator of critical infrastructure also answers to a sectoral body whose acts are not in the register
   const by = new Map();
   mandatory.forEach((x) => { const who = issuerOf(x); if (!by.has(who)) by.set(who, []); by.get(who).push(x); });
@@ -228,7 +228,7 @@ function actsHtml(gaps, fw) {
     const types = uniq(xs.map((x) => x.type));
     return `<li><span class="actor-name">${esc(who)}</span><span class="actor-count">${esc(fmt(t(xs.length === 1 ? "craftActs1" : "craftActs"), xs.length))}</span>
         <span class="actor-acts">${esc(xs.slice(0, 4).map((x) => shortRef(x)).join("; "))}${xs.length > 4 ? "…" : ""}</span>
-        <a href="#/sources?scope=core&s=${sParam()}${types.length === 1 ? `&type=${esc(types[0])}` : ""}">${esc(t("craftSeeActs"))}</a></li>`;
+        <a href="sources#scope=core&s=${sParam()}${types.length === 1 ? `&type=${esc(types[0])}` : ""}">${esc(t("craftSeeActs"))}</a></li>`;
   }).join("");
   const sect = (expandedSectors() || new Set()).has(D.country.critical.operator) ? `<p class="craft-notice">${esc(t("craftSectoralBody"))}</p>` : "";
   return `${fold("mandatory", fmt(t("tpActs"), mandatory.length), `<div id="craft-mandatory"></div>${textFold("acts", t("craftWhy"))}`)}
@@ -270,9 +270,9 @@ function redrawHere() {
 function threatsHtml() {
   const n = rkChosen() ? SC.reg.ids.length : 0, legal = scData ? scLegalActs() : [];
   return `<div class="tp-threats"><p>${esc(n ? fmt(t("tpThreatsOn"), n) : t("tpThreats"))}</p>
-      <p class="tk-buttons"><a class="btn${n ? "" : " btn-primary"}" href="#/risks?step=scenarios&s=${sParam()}">${esc(t(n ? "tpThreatsChange" : "tpThreatsPick"))}</a>
-        <a class="btn" href="#/risks?step=landscape&s=${sParam()}">${esc(t("cs_landscape"))}</a></p>
-      ${legal.length ? `<p class="hint">${esc(t("rkLegalLine"))} ${legal.map((x) => `<a href="#/sources?act=${esc(x.id)}">${esc(shortRef(x))}</a>`).join(", ")}.</p>` : ""}</div>`;
+      <p class="tk-buttons"><a class="btn${n ? "" : " btn-primary"}" href="risks#step=scenarios&s=${sParam()}">${esc(t(n ? "tpThreatsChange" : "tpThreatsPick"))}</a>
+        <a class="btn" href="risks#step=landscape&s=${sParam()}">${esc(t("cs_landscape"))}</a></p>
+      ${legal.length ? `<p class="hint">${esc(t("rkLegalLine"))} ${legal.map((x) => `<a href="sources#act=${esc(x.id)}">${esc(shortRef(x))}</a>`).join(", ")}.</p>` : ""}</div>`;
 }
 
 // ------------------------------------------------------------------ the standard: the one that fits the profile, why, and the choice

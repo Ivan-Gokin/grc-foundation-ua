@@ -656,7 +656,7 @@ window.GRC_I18N.en = {
   sysBaseNotBinding: "{1} is not among the mandatory acts for your profile: its requirements apply to your systems as a condition set by the state owner of the information, or by your choice. The profile covers only these systems: {0}.",
   csvPartial: "The CSV holds only the controls sheet; duties without a counterpart, acts, bodies and decisions are in the Excel file.",
   footer: "A reference tool, not legal advice. Data: CC BY 4.0, code: Apache-2.0.",
-  // reviews attributed to the pull request author (#/review, #/mapping)
+  // reviews attributed to the pull request author (/review, /mapping)
   rvTitle: "Review mappings",
   rvCta: "Review 10 mappings",
   rvH1: "Review {0} mappings",
@@ -794,7 +794,7 @@ window.GRC_I18N.en = {
   mpDraft: "Mapped by {1} on {2}; status in the workbook: {0}.",
   homeCheckedOnce: "Checked by a person at least once: {0}.",
   thanksReviewed: "Mapping reviews: {0}",
-  // review inbox (#/inbox) and discussions
+  // review inbox (/inbox) and discussions
   ibTitle: "Review inbox",
   qlNone: "The figures have not been computed yet.",
   qlMetric: "Measure",
@@ -1083,7 +1083,7 @@ window.GRC_I18N.en = {
   updCount_reviewed: "acts reviewed",
   updCount_scenario: "new scenarios",
   updCount_scenario_v: "new scenario versions",
-  // legal parameters (#/parameters, data/parameters.csv)
+  // legal parameters (/parameters, data/parameters.csv)
   navParams: "Legal parameters",
   prmTitle: "Legal parameters",
   prmAi: "The values were read by machine (AI) and spot-checked; no person has proofread them yet. The source is the text of the parameter and of the act: every row links to its mapping.",
@@ -1121,7 +1121,7 @@ window.GRC_I18N.en = {
   prmU_character: "characters",
   prmU_percent: "%",
   prmU_attempt: "attempts",
-  // what a document must contain (#/checklist, data/doc_checklists.csv, #98) and the AI brief
+  // what a document must contain (/checklist, data/doc_checklists.csv, #98) and the AI brief
   navChecklist: "What a document must contain",
   navChecklistD: "Incident response plan, cyber protection plan, continuity plan: elements with their sources, export, draft check",
   navTranslations: "Translations",

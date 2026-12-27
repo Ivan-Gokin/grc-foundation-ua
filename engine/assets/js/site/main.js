@@ -1,5 +1,5 @@
 // Starts the site: loads the data, then follows the address.
-import { CFG, D, I18N, NAV, ORG_FWS, S, app, esc, fmt, store, t } from "./core.js";
+import { D, I18N, NAV, ORG_FWS, S, app, esc, fmt, go, ownLang, siteBase, t, viewOf } from "./core.js";
 import { ensureTexts, fetchTexts, loadAll } from "./data.js";
 import { revealAnchor } from "./pages.js";
 import { CR, W, rememberedProfile } from "./profile.js";
@@ -10,7 +10,7 @@ import { loadScenarios } from "./scenarios.js";
 // ------------------------------------------------------------------ boot
 async function boot() {
   readHash();
-  if (!S.lang) S.lang = store.get("grc-lang") || ((navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : CFG.defaultLang || "uk");
+  if (!S.lang) S.lang = ownLang();
   if (!I18N[S.lang]) S.lang = "uk";
   app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
   if (needsTexts()) fetchTexts().catch(() => {}); // the page will need them: download alongside the rest
@@ -24,12 +24,27 @@ async function boot() {
   ensureTexts().catch(() => {}); // in the background: most pages do not need them, the rest wait in render()
   // a remembered profile (the reader ticked «remember») fills in when the address carries none
   const rp = rememberedProfile();
-  if (rp && !S.sectors.length && !/[?&]s=/.test(location.hash)) {
+  if (rp && !S.sectors.length && !/[?&#]s=/.test(location.hash)) {
     S.sectors = rp.sectors.filter((id) => D.sectorById[id]);
     W.sectors = S.sectors.slice();
     if (rp.fw && ORG_FWS.includes(rp.fw)) { W.fw = rp.fw; CR.fwChosen = true; }
   }
-  window.addEventListener("hashchange", () => { if (readHash()) { NAV.focus = true; render(); window.scrollTo(0, 0); } else revealAnchor(location.hash.slice(1)); });
+  // Moving inside the site. A link to another page of the site, the back button and an address typed by hand all end here;
+  // the page itself is not loaded again, so what the reader chose on the way stays.
+  let seen = ""; // the address the back button has just brought and drawn: the browser reports it twice
+  const arrive = () => { if (readHash()) { NAV.focus = true; render(); window.scrollTo(0, 0); } else revealAnchor(location.hash.slice(1)); };
+  NAV.go = (href) => { const to = new URL(href, document.baseURI).href; if (to !== location.href) history.pushState(null, "", to); setTimeout(arrive); };
+  window.addEventListener("popstate", () => { if (viewOf(location.pathname) !== S.view) { seen = location.href; arrive(); } });
+  window.addEventListener("hashchange", (e) => { if (e.newURL !== seen) arrive(); seen = ""; });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute("download") || (a.target && a.target !== "_self")) return;
+    const to = new URL(a.getAttribute("href"), document.baseURI);
+    if (to.origin + to.pathname.replace(/[^/]*$/, "") !== siteBase() || !viewOf(to.pathname)) return; // an act's page, a file, another site
+    if (to.pathname === location.pathname && to.hash && !/[=/]/.test(to.hash)) return; // a place on this page
+    e.preventDefault();
+    go(to.href);
+  });
   // the header menus close on a click outside them or on Escape; opening one closes the other
   const menus = () => [...document.querySelectorAll(".nav-menu")];
   document.addEventListener("click", (e) => {

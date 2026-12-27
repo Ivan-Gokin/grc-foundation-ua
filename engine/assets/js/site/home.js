@@ -70,14 +70,14 @@ export function actsChartHtml() {
       <div class="ac-rows" role="img" aria-label="${esc(aria)}">${rows.map(([label, n, cls]) => acRow(label, n, cls)).join("")}</div>${table}</figure>`;
 }
 // The invitation to review on the start page: the honest state of the mappings, why a person's check matters, and the
-// way to the review order on #/contribute. Once a person has checked some, the tile counts them as progress.
+// way to the review order on /contribute. Once a person has checked some, the tile counts them as progress.
 function homeInvite(st = homeActStats()) {
   const total = D.mappings.length, done = D.mappings.filter(isReviewed).length, once = D.mappings.filter(isChecked).length;
   const status = done ? [fmt(t("inviteDone"), done, total), st.reviewed.length ? fmt(t("inviteActs"), st.reviewed.length) : "", once > done ? fmt(t("homeCheckedOnce"), once) : ""].filter(Boolean).join(" ")
     : once ? fmt(t("inviteOnce"), once, total) : t("inviteNone");
   return `<section class="hf-card hf-invite" aria-labelledby="hf-invite-t"><h3 class="hf-kicker" id="hf-invite-t">${esc(t("inviteKicker"))}</h3>
       <p class="hf-invite-status">${esc(status)}</p><p class="hf-invite-why">${esc(t("inviteWhy"))}</p>
-      <p class="hf-invite-cta"><a class="btn btn-primary" href="#/contribute#review-order">${esc(t("inviteCta"))}</a></p></section>`;
+      <p class="hf-invite-cta"><a class="btn btn-primary" href="contribute#review-order">${esc(t("inviteCta"))}</a></p></section>`;
 }
 // How many mappings a second person has checked, counted from the data
 export function homeReview() {
@@ -87,7 +87,7 @@ export function homeReview() {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return `<div class="meter-box"><p class="meter-line">${esc(t("homeReviewedLabel"))}<span class="muted">${pct}%</span></p>
       ${meterHtml("", done, total, "teal")}<p class="dmeter-legend">${esc(t("meterLegend"))}${once > done ? " " + esc(fmt(t("homeCheckedOnce"), once)) : ""}</p>
-      <p class="meter-cta"><a class="btn btn-primary" href="#/review?lang=${S.lang}&step=pick">${esc(t("rvCta"))}</a></p></div>`;
+      <p class="meter-cta"><a class="btn btn-primary" href="review#lang=${S.lang}&step=pick">${esc(t("rvCta"))}</a></p></div>`;
 }
 export function heroExample() {
   const ex = CFG.heroExample || {};

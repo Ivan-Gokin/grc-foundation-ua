@@ -7,7 +7,8 @@
 //     translations   both frameworks: every row of the data is there, a changed word is marked, the choice stays in the address
 //   4 old-links      addresses of the former wizard and of the pages that are gone open the right place; what the reader chose
 //     keeps-choices  survives the threats pages, a reload and a redraw
-//   5 register       the register (#/sources) lists the acts the golden SoA names, for every persona
+//     addresses      every page opens at its own address, the way between them loads nothing again, and no answer is sent
+//   5 register       the register (sources) lists the acts the golden SoA names, for every persona
 //   6 review         a mapping review is marked, signed and downloaded, and the file passes engine/scripts/reviews.py check
 //   7 no-egress      every view, in Ukrainian and English, renders with no script error and no request off the site
 // Every test also fails on a request to another host or a script error (zero-egress: nothing leaves the browser).
@@ -35,8 +36,9 @@ function serve() {
   const server = http.createServer((req, res) => {
     let rel = decodeURIComponent(new URL(req.url, "http://x").pathname);
     if (rel.endsWith("/")) rel += "index.html";
+    if (!path.extname(rel) && fs.existsSync(path.join(SITE, `${path.normalize(rel)}.html`))) rel += ".html"; // as GitHub Pages does
     const file = path.join(SITE, path.normalize(rel));
-    if (!file.startsWith(SITE) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
+    if (!file.startsWith(SITE) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" }); res.end(fs.readFileSync(path.join(SITE, "404.html"))); return; }
     res.writeHead(200, { "Content-Type": (TYPES[path.extname(file)] || "application/octet-stream") + "; charset=utf-8" });
     fs.createReadStream(file).pipe(res);
   });
@@ -65,7 +67,7 @@ const setDiff = (want, got) => {
   const short = (xs) => `${xs.slice(0, 6).join(", ")}${xs.length > 6 ? ` (+${xs.length - 6})` : ""}`;
   return [missing.length ? `missing [${short(missing)}]` : "", extra.length ? `extra [${short(extra)}]` : ""].filter(Boolean).join(", ");
 };
-const sectorsOf = (url) => decodeURIComponent((url.match(/[?&]s=([^&]*)/) || [, ""])[1]).split(",").filter(Boolean);
+const sectorsOf = (url) => decodeURIComponent((url.match(/[?&#]s=([^&]*)/) || [, ""])[1]).split(",").filter(Boolean);
 
 // A fresh browser context per check (nothing kept between personas: the site keeps choices for the visit),
 // watching every request and script error.
@@ -83,6 +85,8 @@ async function withPage(browser, base, fails, label, fn) {
   try { await fn(page); } catch (e) { fails.push(`${label}: ${e.message.split("\n")[0]}`); }
   await ctx.close();
 }
+// a link inside the site: the page is not loaded again, as when the reader clicks one
+const follow = (page, href) => page.evaluate((h) => { const a = document.body.appendChild(document.createElement("a")); a.href = h; a.click(); a.remove(); }, href);
 async function download(page, selector) {
   const [d] = await Promise.all([page.waitForEvent("download"), page.click(selector)]);
   return { name: d.suggestedFilename(), file: await d.path() };
@@ -94,7 +98,7 @@ const TESTS = {
     const withAnswers = PERSONAS.filter((x) => x.answers);
     for (const p of withAnswers) {
       await withPage(browser, base, fails, `questionnaire/${p.id}`, async (page) => {
-        await page.goto(`${base}#/craft?step=who`);
+        await page.goto(`${base}craft#step=who`);
         await page.waitForSelector("#q-go");
         for (const box of await page.$$("#app input[type=checkbox]:checked")) await box.uncheck(); // clear the defaults
         for (const [q, val] of Object.entries(p.answers)) for (const v of [].concat(val)) await page.check(`input[name="${q}"][value="${v}"]`);
@@ -119,7 +123,7 @@ const TESTS = {
       for (const fw of ["iso27001-2022", "csf-2.0"]) {
         const label = `topics/${p.id}/${fw}`;
         await withPage(browser, base, fails, label, async (page) => {
-          await page.goto(`${base}#/craft?lang=uk&s=${p.sectors.join(",")}&step=isms&fw=${fw}&fwc=1`);
+          await page.goto(`${base}craft#lang=uk&s=${p.sectors.join(",")}&step=isms&fw=${fw}&fwc=1`);
           await page.click("#tp-open");
           const got = await page.$$eval("details.topic[data-topic]", (ts) => ts.flatMap((x) => [...x.querySelectorAll(".soa-row")].map((r) =>
             ({ topic: x.dataset.topic, id: r.querySelector(".ctl-id").textContent, law: r.classList.contains("soa-required"), locked: !r.querySelector("input[data-pick]") }))));
@@ -172,10 +176,10 @@ const TESTS = {
     // a supplier of state systems goes past the ISMS: only the systems on the page and in the file
     await withPage(browser, base, fails, "systems/skip", async (page) => {
       const hash = () => new URL(page.url()).hash;
-      await page.goto(`${base}#/craft?lang=uk&step=who`);
+      await page.goto(`${base}craft#lang=uk&step=who`);
       await page.waitForSelector("#q-go");
       if (await page.isVisible("#q-sys")) bad("the systems are asked for before any answer");
-      await page.goto(`${base}#/craft?lang=uk&step=who&s=state-suppliers-3`);
+      await page.goto(`${base}craft#lang=uk&step=who&s=state-suppliers-3`);
       await page.waitForSelector("#q-sys:not([hidden])");
       await page.click("#q-sys-go");
       await page.waitForSelector("#sys-skipped");
@@ -212,14 +216,14 @@ const TESTS = {
     // a public body picked in one click: what the site presumes of it counts, as it does after the questions
     await withPage(browser, base, fails, "systems/presumed", async (page) => {
       for (const s of ["state-bodies", "defence"]) {
-        await page.goto(`${base}#/craft?lang=uk&step=systems&s=${s}`);
+        await page.goto(`${base}craft#lang=uk&step=systems&s=${s}`);
         const got = await page.waitForSelector("#base-select", { timeout: 5000 }).then((x) => x.inputValue()).catch(() => "no step");
         if (got !== "dsk") bad(`${s} alone gets ${got}, not the profile for information for official use`);
       }
     });
     // a bank's answers call for no such profile: past the step, unless it chooses one
     await withPage(browser, base, fails, "systems/optional", async (page) => {
-      await page.goto(`${base}#/craft?lang=uk&step=isms&s=banks`);
+      await page.goto(`${base}craft#lang=uk&step=isms&s=banks`);
       await page.click("#to-next");
       await page.waitForSelector("#soa-csv");
       await page.click('.cs-bar a[href*="step=systems"]');
@@ -231,7 +235,7 @@ const TESTS = {
     });
     // the ISMS carried over: what two NIST tables confirm, then one control more and one less, in the page and in the file
     await withPage(browser, base, fails, "systems/carry", async (page) => {
-      await page.goto(`${base}#/craft?lang=uk&step=systems&s=state-bodies`);
+      await page.goto(`${base}craft#lang=uk&step=systems&s=state-bodies`);
       await page.waitForSelector("#carry-select");
       const nums = async () => (await page.innerText("#sys-count")).match(/\d+/g).map(Number);
       const [n0, free] = await nums();
@@ -251,7 +255,7 @@ const TESTS = {
       if (shown.includes(out) || !shown.includes(added)) bad(`${out} stays or ${added} is missing`);
       await page.click("#to-take");
       await page.waitForSelector("#soa-csv");
-      await page.goto(`${base}#/craft?lang=uk&step=take&s=state-bodies&isms=0`);
+      await page.goto(`${base}craft#lang=uk&step=take&s=state-bodies&isms=0`);
       await page.waitForSelector("#soa-csv");
       const f = await byFile(page), missed = profile("dsk").filter((x) => !f.ids.includes(x));
       if (missed.length || f.ids.includes(out) || !f.ids.includes(added)) bad(`the file: ${missed.length} controls of the profile missing, ${out} or ${added} wrong`);
@@ -265,7 +269,7 @@ const TESTS = {
     let n = 0;
     await withPage(browser, base, fails, "translations", async (page) => {
       for (const [std, file, orig] of [["csf-2.0", "translations_csf-2.0.csv", "ai-mt-2026-12"], ["sp800-53", "translations_sp800-53.csv", "nist-sp800-53r5"]]) {
-        await page.goto(`${base}#/translations?lang=uk&std=${std}`);
+        await page.goto(`${base}translations#lang=uk&std=${std}`);
         await page.waitForSelector("#tr-groups details");
         await page.evaluate(() => document.querySelectorAll("#tr-groups details").forEach((d) => { d.open = true; }));
         await page.waitForFunction(() => [...document.querySelectorAll("#tr-groups .tr-rows")].every((x) => x.innerHTML));
@@ -282,7 +286,7 @@ const TESTS = {
       if (!h.includes("a=ai-mt-sp800-53-2026-12") || !h.includes("b=ua-ndtzi-3.6-006-24")) bad(`the editions picked are not in the address: ${h}`);
       await page.fill("#q", "AC-2(5)");
       await page.waitForFunction(() => document.querySelectorAll(".tr-row").length === 1);
-      if (!(await page.locator('#dir-menu a[href="#/translations"]').count())) bad("the page is not in the menu");
+      if (!(await page.locator('#dir-menu a[href="translations"]').count())) bad("the page is not in the menu");
     });
     return `${n} rows in both frameworks`;
   },
@@ -290,24 +294,77 @@ const TESTS = {
   async "old-links"(browser, base, fails) {
     const s = "s=banks,personal-data";
     const cases = [
-      ["craft?step=1", "#/craft", "step=who"], ["craft?step=about", "#/craft", "step=who"], ["craft?step=2&s=general", "#/craft", "step=isms"],
-      ["craft?step=profile", "#/craft", "step=who"], [`craft?step=6&${s}`, "#/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "#/craft", "fw=csf-2.0"],
-      [`craft?step=acts&${s}`, "#/craft", "step=isms", "#topic-obligations[open]"], [`craft?step=landscape&${s}`, "#/risks", "step=landscape"],
-      [`craft?step=scenarios&${s}`, "#/risks", "step=scenarios"], [`risks?step=3&${s}`, "#/risks", "step=scenarios"], ["risks?step=1", "#/craft", "step=who"], [`risks?step=1&${s}`, "#/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "#/risks", "fw=csf-2.0&fwc=1"],
-      ["translations?std=csf-2.0&fn=PR", "#/translations", "std=csf-2.0", "[data-g=PR][open] .tr-row"], ["scenarios?tab=propose", "#/contribute", ""], ["inbox?tab=owner", "#/inbox", ""],
-      ["guide?c=requirements", "#/craft", "step=isms"], ["scenarios?id=S1", "#/scenarios", "id=S1"], ["start", "#/craft", "step=who"],
-      ["craft?step=isms&s=public-sir,state-bodies#isms-sys", "#/craft", "step=systems", "#sys-list details.topic"],
+      ["craft?step=1", "/craft", "step=who"], ["craft?step=about", "/craft", "step=who"], ["craft?step=2&s=general", "/craft", "step=isms"],
+      ["craft?step=profile", "/craft", "step=who"], [`craft?step=6&${s}`, "/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "/craft", "fw=csf-2.0"],
+      [`craft?step=acts&${s}`, "/craft", "step=isms", "#topic-obligations[open]"], [`craft?step=landscape&${s}`, "/risks", "step=landscape"],
+      [`craft?step=scenarios&${s}`, "/risks", "step=scenarios"], [`risks?step=3&${s}`, "/risks", "step=scenarios"], ["risks?step=1", "/craft", "step=who"], [`risks?step=1&${s}`, "/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/risks", "fw=csf-2.0&fwc=1"],
+      ["translations?std=csf-2.0&fn=PR", "/translations", "std=csf-2.0", "[data-g=PR][open] .tr-row"], ["scenarios?tab=propose", "/contribute", ""], ["inbox?tab=owner", "/inbox", ""],
+      ["guide?c=requirements", "/craft", "step=isms"], ["scenarios?id=S1", "/scenarios", "id=S1"], ["start", "/craft", "step=who"],
+      ["craft?step=isms&s=public-sir,state-bodies#isms-sys", "/craft", "step=systems", "#sys-list details.topic"],
     ];
     for (const [from, view, part, sel] of cases) {
       await withPage(browser, base, fails, `old-links/${from}`, async (page) => {
         await page.goto(`${base}#/${from}`);
         await page.waitForSelector("#app h1");
         if (sel) await page.waitForSelector(sel);
-        const hash = new URL(page.url()).hash;
-        if (!hash.startsWith(view) || !hash.includes(part)) fails.push(`old-links/${from}: opened ${hash}`);
+        const { pathname, hash } = new URL(page.url());
+        if (pathname !== view || !hash.includes(part)) fails.push(`old-links/${from}: opened ${pathname}${hash}`);
       });
     }
     return `${cases.length} addresses`;
+  },
+
+  async addresses(browser, base, fails) {
+    const bad = (x) => fails.push(`addresses: ${x}`);
+    const at = (page) => { const u = new URL(page.url()); return u.pathname + u.hash; };
+    const views = fs.readdirSync(SITE).filter((f) => /^[a-z]+\.html$/.test(f) && f !== "index.html").map((f) => f.slice(0, -5));
+    if (views.length < 19) bad(`only ${views.length} pages of their own`);
+    await withPage(browser, base, fails, "addresses/open", async (page) => {
+      const sent = [];
+      page.on("request", (r) => sent.push(r.url()));
+      // the choices stay while the reader walks from page to page, and nothing after «#» leaves the browser
+      await page.goto(`${base}craft#step=isms&s=banks,personal-data`);
+      await page.waitForSelector("#topics details.topic");
+      await page.evaluate(() => { window.kept = true; });
+      await page.click("#to-next");
+      await page.waitForSelector("#soa-csv");
+      if (!at(page).startsWith("/craft#") || !at(page).includes("step=take")) bad(`the next step is at ${at(page)}`);
+      await page.click('.site-footer a[href="method"]');
+      await page.waitForSelector("#doc-text h1");
+      if (!at(page).startsWith("/method")) bad(`the method is at ${at(page)}`);
+      await page.click('a.brand-name');
+      await page.waitForSelector(".home-hero h1");
+      if (new URL(page.url()).pathname !== "/") bad(`home is at ${at(page)}`);
+      await page.goBack();
+      await page.waitForSelector("#doc-text h1");
+      if (!at(page).startsWith("/method")) bad(`back leads to ${at(page)}`);
+      await page.goBack();
+      await page.waitForSelector("#soa-csv");
+      if (!at(page).includes("step=take")) bad(`back twice leads to ${at(page)}`);
+      if (!(await page.evaluate(() => window.kept))) bad("a page was loaded again on the way");
+      await page.reload();
+      await page.waitForSelector("#soa-csv");
+      const leak = sent.find((u) => /banks|personal-data/.test(u.split("#")[0]));
+      if (leak) bad(`the answers were sent: ${leak}`);
+    });
+    for (const v of views) {
+      await withPage(browser, base, fails, `addresses/${v}`, async (page) => {
+        const r = await page.goto(base + v);
+        await page.waitForSelector("#app h1");
+        const want = v === "home" ? "/" : v === "mapping" ? "/controls" : `/${v}`; // a mapping without its key opens the list
+        if (r.status() !== 200 || new URL(page.url()).pathname !== want) bad(`/${v}: ${r.status()}, then ${at(page)}`);
+      });
+    }
+    // the page for unknown addresses: a slash too many, an act's ELI, and no way off the site
+    const page = await browser.newPage();
+    for (const [from, to] of [["craft/#step=who", "/craft#step=who"], ["eli/ua/vru/law/2017/2163-viii", "/sources#act=ua-law-2163-viii"], ["/example.org/", "//example.org/"], ["nothing", "/nothing"]]) {
+      await page.goto(base + from);
+      await page.waitForTimeout(1500);
+      const u = new URL(page.url());
+      if (u.origin !== new URL(base).origin || !(u.pathname + u.hash).startsWith(to.split("#")[0])) bad(`/${from} leads to ${page.url()}`);
+    }
+    await page.close();
+    return `${views.length} pages at their own addresses, back and forth without a reload, nothing sent`;
   },
 
   async "keeps-choices"(browser, base, fails) {
@@ -318,7 +375,7 @@ const TESTS = {
       // the scenarios arrive late and draw the page again: that must not move the reader either
       await page.route("**/risk-scenarios.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
       // the standard the reader picked: the same through the threats, a reload and back; the focus stays on it
-      await page.goto(`${base}#/craft?lang=uk&s=banks&step=isms`);
+      await page.goto(`${base}craft#lang=uk&s=banks&step=isms`);
       await page.click(".fw-fold > summary");
       await page.focus('input[name="craft-fw"]:checked');
       await page.keyboard.press("ArrowDown");
@@ -327,7 +384,7 @@ const TESTS = {
       if ((await focus()) !== fw) bad(`focus after the standard is on ${await focus()}`);
       await page.waitForTimeout(1200);
       if ((await focus()) !== fw) bad(`focus once the scenarios have loaded is on ${await focus()}`);
-      await page.goto(`${base}#/risks?step=scenarios&s=banks`);
+      await follow(page, `risks#step=scenarios&s=banks`);
       await page.waitForSelector("#rk-list");
       await page.evaluate(() => { window.onbeforeunload = null; });
       await page.reload();
@@ -338,13 +395,13 @@ const TESTS = {
       if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`back from the threats: ${hash()}`);
       // a filter left on does not hide the topic a link leads to
       await page.click('[data-sf="off"]');
-      await page.goto(`${base}#/risks?step=landscape&s=banks`);
+      await follow(page, `risks#step=landscape&s=banks`);
       await page.click(".pager-prev");
       await page.waitForSelector("#topic-risk[open]");
       await page.waitForTimeout(400);
       if (!(await page.$eval("#topic-risk", (x) => { const y = x.getBoundingClientRect().top; return y >= 0 && y < window.innerHeight; }))) bad("the linked topic is off the screen");
       // an accepted recommended act keeps the focus
-      await page.goto(`${base}#/craft?lang=uk&s=ki&step=acts`);
+      await page.goto(`${base}craft#lang=uk&s=ki&step=acts`);
       await page.click("[data-fold=mandatory] > summary");
       await page.click("[data-fold=rec] > summary");
       const rec = await page.$eval('input[data-set="rec"]', (x) => { x.focus(); return x.value; });
@@ -357,7 +414,7 @@ const TESTS = {
     });
     await withPage(browser, base, fails, "keeps-choices/late", async (page) => {
       await page.route("**/risk-scenarios.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
-      await page.goto(`${base}#/craft?lang=uk&s=banks&step=isms&topic=incidents`);
+      await page.goto(`${base}craft#lang=uk&s=banks&step=isms&topic=incidents`);
       await page.waitForSelector("#topic-incidents[open]");
       await page.waitForTimeout(1300);
       const y = await page.$eval("#topic-incidents", (x) => x.getBoundingClientRect().top);
@@ -365,10 +422,10 @@ const TESTS = {
     });
     // a download that fails says so, and does not say «downloaded»
     await withPage(browser, base, [], "keeps-choices/offline", async (page) => {
-      await page.goto(`${base}#/risks?lang=uk&step=scenarios&s=banks`);
+      await page.goto(`${base}risks#lang=uk&step=scenarios&s=banks`);
       await page.waitForSelector("#rk-list input[type=checkbox]");
       await page.click("#rk-all");
-      await page.goto(`${base}#/craft?lang=uk&s=banks&step=take`);
+      await page.goto(`${base}craft#lang=uk&s=banks&step=take`);
       await page.route(/ciso-assistant-libraries\.zip|xlsx/, (r) => r.abort());
       for (const id of ["#soa-ca", "#soa-xlsx"]) {
         await page.click(id);
@@ -385,7 +442,7 @@ const TESTS = {
       const p = PERSONAS.find((x) => x.id === id);
       const label = `soa-export/${id}/${fw}`;
       await withPage(browser, base, fails, label, async (page) => {
-        await page.goto(`${base}#/craft?lang=uk&s=${p.sectors.join(",")}&step=take&fw=${fw}&fwc=1`);
+        await page.goto(`${base}craft#lang=uk&s=${p.sectors.join(",")}&step=take&fw=${fw}&fwc=1`);
         await page.waitForSelector("#soa-csv");
         // CSV: the rows the law requires (applicable, «Закон») are the golden SoA's required controls among the rows
         const csv = await download(page, "#soa-csv");
@@ -410,7 +467,7 @@ const TESTS = {
   async register(browser, base, fails) {
     for (const p of PERSONAS) {
       await withPage(browser, base, fails, `register/${p.id}`, async (page) => {
-        await page.goto(`${base}#/sources?lang=uk&scope=core&s=${p.sectors.join(",")}`);
+        await page.goto(`${base}sources#lang=uk&scope=core&s=${p.sectors.join(",")}`);
         await page.waitForSelector("#app tr[id^='src-']");
         // a long list shows its first rows and a button for the rest
         const all = page.locator('[data-more="sources"] button[data-more-by="all"]');
@@ -427,7 +484,7 @@ const TESTS = {
     const login = "e2e-tester";
     let summary = "";
     await withPage(browser, base, fails, "review", async (page) => {
-      await page.goto(`${base}#/review?lang=uk&step=pick`);
+      await page.goto(`${base}review#lang=uk&step=pick`);
       await page.click("#rv-start");
       await page.waitForURL(/step=run/);
       await page.waitForSelector(".rv-card button[data-v]");
@@ -465,7 +522,7 @@ const TESTS = {
     });
     // the random sample: rows of several acts and both frameworks in one batch, sent as one file
     await withPage(browser, base, fails, "review sample", async (page) => {
-      await page.goto(`${base}#/review?lang=uk&step=pick`);
+      await page.goto(`${base}review#lang=uk&step=pick`);
       await page.click("#rv-sample");
       await page.waitForURL(/step=run/);
       await page.waitForSelector(".rv-card button[data-v]");
@@ -479,14 +536,14 @@ const TESTS = {
       await page.waitForSelector("#rv-csv:not([disabled])", { timeout: 5000 });
       const f = await download(page, "#rv-csv");
       if (!/_sample_e2e-tester\.csv$/.test(f.name)) fails.push(`review sample: the file is called ${f.name}`);
-      await page.goto(`${base}#/review?lang=uk&step=pick`); // what was sent is not offered again
+      await page.goto(`${base}review#lang=uk&step=pick`); // what was sent is not offered again
       await page.waitForSelector("#rv-sample");
       await page.click("#rv-sample");
       await page.waitForSelector(".rv-card button[data-v]");
       const first = parseCsv(fs.readFileSync(f.file, "utf8"))[0];
       const keys = await page.locator(".rv-card").evaluateAll((xs) => xs.map((x) => x.dataset.card));
       if (keys.includes([first.provision_id, first.framework, first.control].join("|"))) fails.push("review sample: a mapping already sent is offered again");
-      await page.goto(`${base}#/review?lang=uk&step=pick`); // the same for one industry: only its own acts
+      await page.goto(`${base}review#lang=uk&step=pick`); // the same for one industry: only its own acts
       await page.selectOption("#rv-ind", "banks");
       await page.click("#rv-sample");
       await page.waitForSelector(".rv-card button[data-v]");
@@ -507,10 +564,10 @@ const TESTS = {
     for (const lang of ["uk", "en"]) {
       await withPage(browser, base, fails, `no-egress/${lang}`, async (page) => {
         for (const v of views) {
-          const url = `${base}#/${v}${v.includes("?") ? "&" : "?"}lang=${lang}`;
+          const url = `${base}${v.replace("?", "#")}${v.includes("?") ? "&" : "#"}lang=${lang}`;
           await page.goto(url);
           await page.waitForFunction(() => document.querySelector("#app h1"), null, { timeout: TIMEOUT })
-            .catch(() => fails.push(`no-egress/${lang}: #/${v} shows no heading`));
+            .catch(() => fails.push(`no-egress/${lang}: /${v} shows no heading`));
           await page.waitForLoadState("networkidle");
           n++;
         }

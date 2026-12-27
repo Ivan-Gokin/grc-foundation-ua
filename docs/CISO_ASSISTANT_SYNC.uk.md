@@ -19,7 +19,7 @@
 
 Так виявляється пошкоджений або частково підмінений файл. Але це не доводить, що файли наші: хто зміг змінити сайт, той змінить і індекс. Є дві сильніші перевірки:
 
-- **`--verify-attestation`** — головна. Якщо встановлено [GitHub CLI](https://cli.github.com/) і ви в ньому увійшли (`gh auth login` або `GH_TOKEN` у CI), скрипт перед використанням запускає `gh attestation verify <файл> --repo Ivan-Gokin/grc-foundation-ua` для індексу і кожної бібліотеки. GitHub підтверджує, що файл зібрав робочий процес саме цього репозиторію (походження збірки, підписане через Sigstore), тож файл, підкинутий на сайт чи підмінений дорогою, буде відкинуто. Без `gh` скрипт попереджає і лишає тільки перевірку sha256; щоб він натомість зупинявся, додайте `--strict`.
+- **`--verify-attestation`** — головна. Якщо встановлено [GitHub CLI](https://cli.github.com/) і ви в ньому увійшли (`gh auth login` або `GH_TOKEN` у CI), скрипт перед використанням запускає `gh attestation verify <файл> --repo isms-kreslenyk/isms-kreslenyk.github.io` для індексу і кожної бібліотеки. GitHub підтверджує, що файл зібрав робочий процес саме цього репозиторію (походження збірки, підписане через Sigstore), тож файл, підкинутий на сайт чи підмінений дорогою, буде відкинуто. Без `gh` скрипт попереджає і лишає тільки перевірку sha256; щоб він натомість зупинявся, додайте `--strict`.
 - **`--expect-index-sha256 HEX`** (або `CA_INDEX_SHA256`) зупиняє запуск, якщо індекс не той самий, який ви переглянули. Звіт друкує sha256 індексу: перегляньте пробний запуск, а тоді застосуйте саме цей випуск із цим значенням.
 
 `--strict` також відкидає бібліотеку, для якої індекс не дає sha256 (індекс, зібраний до грудня 2026 року); без нього скрипт попереджає і завантажує її. Файли, опубліковані до появи атестацій (грудень 2026 року), атестацій не мають, тож `--verify-attestation` їх відкине.
@@ -27,15 +27,15 @@
 Так само перевірте і сам скрипт, перш ніж ставити його за розкладом:
 
 ```sh
-curl -fsSLO https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py
-gh attestation verify ciso_assistant_sync.py --repo Ivan-Gokin/grc-foundation-ua
+curl -fsSLO https://isms-kreslenyk.github.io/data/ciso-assistant/ciso_assistant_sync.py
+gh attestation verify ciso_assistant_sync.py --repo isms-kreslenyk/isms-kreslenyk.github.io
 ```
 
 Що ці перевірки гарантують, а чого ні: [SECURITY.md](../SECURITY.md).
 
 ## Налаштування
 
-1. **Завантажте скрипт.** [`ciso_assistant_sync.py`](https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py) потребує Python 3.9 або новішого, додаткові пакети не потрібні. Перевірте його через `gh attestation verify` (див. вище).
+1. **Завантажте скрипт.** [`ciso_assistant_sync.py`](https://isms-kreslenyk.github.io/data/ciso-assistant/ciso_assistant_sync.py) потребує Python 3.9 або новішого, додаткові пакети не потрібні. Перевірте його через `gh attestation verify` (див. вище).
 2. **Створіть токен.** У CISO Assistant: **My Profile → Settings → Personal access tokens**, створіть токен. Користувач повинен мати право додавати бібліотеки (типово це адміністратор). Задайте токену строк дії і зберігайте його у сховищі секретів, а не в скрипті.
 3. **Перевірте.**
 
@@ -53,7 +53,7 @@ gh attestation verify ciso_assistant_sync.py --repo Ivan-Gokin/grc-foundation-ua
    python3 ciso_assistant_sync.py --add all                             # усі бібліотеки Кресленика
    ```
 
-   Ідентифікатори ті самі, що в реєстрі (`ua-nbu-95-2017`), їх перелічено в [`index.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/index.json).
+   Ідентифікатори ті самі, що в реєстрі (`ua-nbu-95-2017`), їх перелічено в [`index.json`](https://isms-kreslenyk.github.io/data/ciso-assistant/index.json).
 
 У звіті є кожна змінена бібліотека, її стара й нова версії та що в ній змінилося (додайте `--lang uk`, щоб примітки були українською):
 
@@ -87,8 +87,8 @@ jobs:
     runs-on: self-hosted        # раннер у вашій мережі
     steps:
       - run: |
-          curl -fsSLO https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py
-          gh attestation verify ciso_assistant_sync.py --repo Ivan-Gokin/grc-foundation-ua
+          curl -fsSLO https://isms-kreslenyk.github.io/data/ciso-assistant/ciso_assistant_sync.py
+          gh attestation verify ciso_assistant_sync.py --repo isms-kreslenyk/isms-kreslenyk.github.io
         env:
           GH_TOKEN: ${{ github.token }}   # з ним gh читає публічні атестації
       - run: python3 ciso_assistant_sync.py --lang uk --verify-attestation --strict
@@ -114,4 +114,4 @@ jobs:
 
 Під час збирання сайт публікує `data/ciso-assistant/index.json`: кожну бібліотеку з файлом, URN, версією, типом, залежностями, приміткою про зміни і sha256; робочий процес публікації атестує індекс, бібліотеки і цей скрипт (`.github/workflows/site.yml`). Скрипт читає індекс, отримує перелік завантажених бібліотек через `GET /api/loaded-libraries/`, надсилає кожен новіший файл на `POST /api/stored-libraries/upload/` і застосовує його через `GET /api/loaded-libraries/<urn>/update/`. Спершу йдуть акти, потім сценарії ризиків, потім зіставлення, бо бібліотека зіставлень залежить від свого акта (і від власних бібліотек ISO/IEC 27001 і CSF 2.0, що постачаються з CISO Assistant). У CI `engine/scripts/test_ciso_assistant_sync.py` запускає скрипт на імітації екземпляра.
 
-Скрипт звірено з вихідним кодом CISO Assistant, але ще не з живим екземпляром: якщо якийсь виклик у вас не спрацює, [створіть issue](https://github.com/Ivan-Gokin/grc-foundation-ua/issues) і додайте звіт.
+Скрипт звірено з вихідним кодом CISO Assistant, але ще не з живим екземпляром: якщо якийсь виклик у вас не спрацює, [створіть issue](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues) і додайте звіт.

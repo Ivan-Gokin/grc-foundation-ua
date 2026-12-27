@@ -91,7 +91,7 @@ export async function loadCsv(name) {
 }
 
 // The browser tab names the page; after the reader follows a link, focus moves to the new page's heading
-export const NAV = { focus: false };
+export const NAV = { focus: false, go: null }; // go: follows an address inside the site (main.js)
 export function setTitle(page) { document.title = page ? `${page} — ${t("siteName")}` : `${t("siteName")}: ${t("siteSub")}`; }
 export function focusHeading(root) {
   if (!NAV.focus) return;
@@ -120,4 +120,11 @@ export const uniq = (xs) => [...new Set(xs)];
 export const NONE_CTL = "—";
 export const linkKey = (pid, fw, ctl) => `${pid}|${fw}|${ctl || NONE_CTL}`;
 export const stamp = () => `${S.fw}${S.sectors.length ? "_" + S.sectors.join("-") : ""}_${new Date().toISOString().slice(0, 10)}`;
+// The language of a reader whose address names none: the one chosen before, else the browser's, else the site's own
+export const ownLang = () => store.get("grc-lang") || ((navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : CFG.defaultLang || "uk");
 export const siteBase = () => location.origin + location.pathname.replace(/[^/]*$/, "");
+// Every page has an address of its own, /<view>, a copy of the same shell (engine/scripts/static_pages.py). What the reader
+// chose stands after «#», which a browser never sends to a server: /craft#step=isms&s=banks. go() follows such an address
+// without loading the page again (main.js), so the choices made on the way stay.
+export const viewOf = (path) => { const v = path.split("/").pop().replace(/\.html$/, ""); return !v || v === "index" ? "home" : VIEWS.includes(v) ? v : ""; };
+export const go = (href) => NAV.go(href);

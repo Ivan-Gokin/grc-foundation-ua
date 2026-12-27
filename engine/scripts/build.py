@@ -27,7 +27,7 @@ ELI notes: every source is an eli:LegalResource (bills and EU proposals are eli:
 written as eli-dl:foresees_change_of, except eli-dl:adopts. Titles: eli:title on a LegalExpression in
 the official language; this project's translations go to rdfs:label only.
 
-Usage:  python3 engine/scripts/build.py            # then: python3 -m http.server 8000 -d _site
+Usage:  python3 engine/scripts/build.py            # then: python3 engine/scripts/serve.py
 """
 import csv
 import datetime as dt
@@ -333,7 +333,7 @@ def join_country():
     shutil.rmtree(OUT / "data" / "additions", ignore_errors=True)
     for name in DATA.additions():
         shutil.copyfile(DATA / name, OUT / "data" / name)
-    for page in ("index.html", "assets/js/config.js"):
+    for page in ("index.html", "404.html", "assets/js/config.js"):
         f = OUT / page
         f.write_text(fill(f.read_text(encoding="utf-8")), encoding="utf-8")
 

@@ -44,7 +44,7 @@ About → Data status.
 |---|---|
 | The library (source) | `ua/data/risk-scenarios.yaml` |
 | Checks and exports | `engine/scripts/scenarios.py` (validate.py and build.py call it) |
-| Site | `#/risks` (Cyber risks): who attacks and your scenarios; `#/scenarios`: the library and scenario pages; `#/subscribe` |
+| Site | `/risks` (Cyber risks): who attacks and your scenarios; `/scenarios`: the library and scenario pages; `/subscribe` |
 | Atom feeds | `feeds/scenarios/<uk\|en>/all.xml` and one per questionnaire sector; the laws feeds are `feeds/laws/<uk\|en>/…` (`engine/scripts/updates.py`) |
 | CISO Assistant library | `data/ciso-assistant/risk-scenarios.yaml`, also in `ciso-assistant-libraries.zip` and in the register's zip |
 | Reviews | `ua/reviews/*.csv`, the same log as mapping reviews, attributed to the pull request author |

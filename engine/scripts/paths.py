@@ -21,6 +21,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ENGINE = Path(__file__).resolve().parent.parent
 ROOT = ENGINE.parent  # the repository
@@ -85,9 +86,9 @@ NAME, SITE_URL, REPO_URL = META["name"], META["site_url"], META["repo_url"]
 
 def fill(text):
     """The project's addresses in a file that is published: __SITE__, __REPO__ (the address on GitHub), __OWNER_REPO__
-    and __NAME__."""
+    __NAME__ and __BASE__ (the path of the site on its host, "/" or "/name/")."""
     for mark, value in (("__SITE__", SITE_URL), ("__REPO__", REPO_URL), ("__OWNER_REPO__", REPO_URL.split("github.com/")[-1]),
-                        ("__NAME__", NAME)):
+                        ("__NAME__", NAME), ("__BASE__", urlsplit(SITE_URL).path or "/")):
         text = text.replace(mark, value)
     return text
 

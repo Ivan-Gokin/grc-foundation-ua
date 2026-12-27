@@ -1596,13 +1596,13 @@
       "format": "csv",
       "encoding": "utf-8",
       "title": "Documents with a content checklist",
-      "description": "Key documents an organisation has to write, for which data/doc_checklists.csv lists what the document must contain (issue #98): the incident response plan, the cyber protection plan, the business continuity and recovery plan. The site shows each at #/checklist?doc=<id>.",
+      "description": "Key documents an organisation has to write, for which data/doc_checklists.csv lists what the document must contain (issue #98): the incident response plan, the cyber protection plan, the business continuity and recovery plan. The site shows each at /checklist#doc=<id>.",
       "schema": {
         "fields": [
           {
             "name": "id",
             "type": "string",
-            "description": "Document id, used in the address (#/checklist?doc=ir-plan) and in doc_checklists.doc_id."
+            "description": "Document id, used in the address (/checklist#doc=ir-plan) and in doc_checklists.doc_id."
           },
           {
             "name": "sort",
@@ -2872,5 +2872,5 @@
       }
     }
   ],
-  "homepage": "https://ivan-gokin.github.io/grc-foundation-ua/"
+  "homepage": "https://isms-kreslenyk.github.io/"
 }

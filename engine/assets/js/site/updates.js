@@ -53,7 +53,7 @@ function subRecent() {
     const src = D.sourceById[e.source_id];
     if (!SUB.laws || !src || (exp && !sourceApplies(src, exp))) return;
     const extra = e.kind === "mapped" ? fmt(t("subMappedN"), e.count) : e.kind === "edition" ? e.note || "" : e.kind === "reviewed" ? e.reviewer || "" : "";
-    items.push({ day, k: e.kind, key: src.id, kind: t("upd_" + e.kind), cls: "laws", html: `<a href="#/sources?act=${esc(src.id)}">${esc(shortRef(src))}</a>${extra ? ` <span class="muted">${esc(extra)}</span>` : ""}` });
+    items.push({ day, k: e.kind, key: src.id, kind: t("upd_" + e.kind), cls: "laws", html: `<a href="sources#act=${esc(src.id)}">${esc(shortRef(src))}</a>${extra ? ` <span class="muted">${esc(extra)}</span>` : ""}` });
   });
   const days = {};
   items.forEach((it) => (days[it.day] = days[it.day] || []).push(it));
@@ -108,7 +108,7 @@ function renderSubscribeNow() {
       <h2>${esc(t("subOtherH"))}</h2>
       <details class="sub-all"><summary>${esc(t("subAllFeeds"))}</summary><div class="sub-all-cols">
         <div><h3>${esc(t("subStream_laws"))}</h3><ul>${others("laws")}</ul></div><div><h3>${esc(t("subStream_scenarios"))}</h3><ul>${others("scenarios")}</ul></div></div></details>
-      <p class="hint">${esc(t("subActFeeds"))} <a href="#/sources?lang=${S.lang}">${esc(t("navSources"))} →</a></p>
+      <p class="hint">${esc(t("subActFeeds"))} <a href="sources#lang=${S.lang}">${esc(t("navSources"))} →</a></p>
       ${repo ? `<p>${esc(t("scSubGh"))} <a href="${esc(repo)}/issues?q=is%3Aissue+label%3Ascenarios" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p>` : ""}</article>`;
   app.querySelectorAll("input[data-sub]").forEach((c) => { c.onchange = () => { SUB[c.dataset.sub] = c.checked; saveSUB(); renderSubscribeNow(); }; });
   const opml = app.querySelector("#sub-opml");

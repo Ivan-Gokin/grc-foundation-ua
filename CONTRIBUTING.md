@@ -29,7 +29,7 @@ If you have no write access, GitHub makes your copy of the repository (a fork) a
 ```
 pip install openpyxl pyyaml
 python3 engine/scripts/validate.py --stats
-python3 engine/scripts/build.py && python3 -m http.server 8000 -d _site   # http://localhost:8000
+python3 engine/scripts/build.py && python3 engine/scripts/serve.py   # http://localhost:8000
 node engine/scripts/test_soa.js
 ```
 

@@ -15,10 +15,10 @@ if (DARK && DARK.addEventListener) DARK.addEventListener("change", themeButton);
 export function renderShell() {
   document.documentElement.lang = S.lang === "uk" ? "uk" : "en";
   document.title = `${t("siteName")}: ${t("siteSub")}`;
-  const link = ([v, k]) => `<a href="#/${v}" data-view="${v}" ${S.view === v ? 'aria-current="page"' : ""}>${esc(t(k))}</a>`;
+  const link = ([v, k]) => `<a href="${v}" data-view="${v}" ${S.view === v ? 'aria-current="page"' : ""}>${esc(t(k))}</a>`;
   const cur = (on) => (on ? ' aria-current="page"' : "");
   const menu = (id, label, on, body) => `<details class="nav-menu" id="${id}"><summary${cur(on)}>${esc(label)}</summary><div class="menu">${body}</div></details>`;
-  const sub = ([v, k]) => `<li><a href="#/${v}"${cur(S.view === v)}>${esc(t(k))}</a></li>`;
+  const sub = ([v, k]) => `<li><a href="${v}"${cur(S.view === v)}>${esc(t(k))}</a></li>`;
   // The path, the register to explore freely, and the help chapters; Methodology is also in the footer
   // the reader's path: the SoA, then the risks that go with it, then the register to explore freely
   // the path (who you are … where to start) is the strip under the header; the header holds the rest
@@ -29,16 +29,16 @@ export function renderShell() {
   // two menus: «Довідник» (the reference: acts, controls, scenarios and the tools built on them) and «Про проєкт»
   const dirOn = ["sources", "controls", "parameters", "checklist", "scenarios", "translations"].includes(S.view);
   const dirBody = `<ul class="menu-rich">
-        ${rich("#/sources", S.view === "sources", "navSources", actsMenuLine())}
-        ${rich("#/controls", S.view === "controls", "navControls", t("navControlsD"))}
-        ${rich("#/scenarios", S.view === "scenarios", "navScenarios", t("navScenariosD"))}
-        ${rich("#/about#about-ncs", false, "navMap", t("navMapD"))}
-        ${rich("#/parameters", S.view === "parameters", "navParams", t("navParamsD"))}
-        ${rich(`#/checklist${S.sectors.length ? `?s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}
-        ${rich("#/translations", S.view === "translations", "navTranslations", t("navTranslationsD"))}</ul>`;
+        ${rich("sources", S.view === "sources", "navSources", actsMenuLine())}
+        ${rich("controls", S.view === "controls", "navControls", t("navControlsD"))}
+        ${rich("scenarios", S.view === "scenarios", "navScenarios", t("navScenariosD"))}
+        ${rich("about#about-ncs", false, "navMap", t("navMapD"))}
+        ${rich("parameters", S.view === "parameters", "navParams", t("navParamsD"))}
+        ${rich(`checklist${S.sectors.length ? `#s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}
+        ${rich("translations", S.view === "translations", "navTranslations", t("navTranslationsD"))}</ul>`;
   const aboutBody = `<ul class="menu-rich">
-        ${rich("#/about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
-        ${rich("#/method", S.view === "method", "navMethod", t("navMethodD"))}
+        ${rich("about", S.view === "about", "navAboutWhat", t("navAboutWhatD"))}
+        ${rich("method", S.view === "method", "navMethod", t("navMethodD"))}
         ${repoUrl ? rich(repoUrl, false, "navGithub", t("navGithubD"), true) : ""}</ul>`;
   // the way into the path: «Почати»; once there is a profile, «Продовжити · N/3» to the step last seen
   const onCraft = S.view === "craft", was = store.get(LAST_STEP_KEY);
@@ -46,15 +46,15 @@ export function renderShell() {
   const now = was && !CRAFT_STEPS.includes(was) ? oldStep(was).step : was, last = now === "risks" ? "isms" : now;
   const goStep = onCraft ? CRAFT_STEPS[S.step - 1] : S.sectors.length && last ? last : "";
   const goLabel = goStep ? fmt(t(onCraft ? "navStepShort" : "navContinue"), stepNo(goStep), CRAFT_STEPS.length) : t("navStart");
-  const go = `<a href="${goStep ? craftHref(goStep) : "#/craft?step=who"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goLabel)}</span></a>`;
+  const go = `<a href="${goStep ? craftHref(goStep) : "craft#step=who"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goLabel)}</span></a>`;
   const dropdown = (id, icon, k, on, body, cls = "") => `<details class="nav-menu" id="${id}"><summary${cur(on)}>${icon}<span>${esc(t(k))}</span></summary><div class="menu menu-wide${cls}">${body}</div></details>`;
   const nav = go + dropdown("dir-menu", ICON_BOOK, "navDirectory", dirOn, dirBody)
-    + `<a href="#/subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
-    + `<a href="#/contribute" data-view="contribute"${cur(S.view === "contribute")}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
+    + `<a href="subscribe" data-view="subscribe"${cur(S.view === "subscribe")}>${ICON_BELL}<span>${esc(t("navUpdates"))}</span></a>`
+    + `<a href="contribute" data-view="contribute"${cur(S.view === "contribute")}>${ICON_HAND}<span>${esc(t("navContributeShort"))}</span></a>`
     + dropdown("about-menu", ICON_INFO, "navAbout", ["about", "method", "guide", "articles"].includes(S.view), aboutBody, " menu-narrow");
   const repo = (CFG.repoUrl || "").replace(/\/$/, "");
   document.getElementById("header").innerHTML = `
-      <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="#/home" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag" role="img" aria-label="${esc(t("flagLabel"))}"></span></a></div></div>
+      <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="./" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag" role="img" aria-label="${esc(t("flagLabel"))}"></span></a></div></div>
       <div class="hsearch" id="hsearch" role="search">
         <label class="hsearch-box">${ICON_SEARCH}<span class="sr-only">${esc(t("searchLabel"))}</span><input id="hs-q" type="search" autocomplete="off" spellcheck="false"
           placeholder="${esc(t("searchPh"))}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-pop"><kbd aria-hidden="true">/</kbd></label>
@@ -80,7 +80,7 @@ export function renderShell() {
   const meta = D.meta ? fmt(t("dataVersion"), D.meta.version, D.meta.date) : "";
   const report = repo ? `<a id="report" href="${esc(repo)}/issues/new?template=report.yml" target="_blank" rel="noopener" title="${esc(t("reportHint"))}">${ICON_FLAG} ${esc(t("footerReport"))}</a>` : "";
   document.getElementById("footer").innerHTML = `<p>${esc(t("footer"))} ${esc(meta)}</p>
-      <p class="footer-links"><a href="#/about">${esc(t("navAbout"))}</a><a href="#/guide">${esc(t("navHelp"))}</a><a href="#/method">${esc(t("navMethod"))}</a>${report}${repo ? `<a href="${esc(repo)}" target="_blank" rel="noopener">GitHub</a>` : ""}</p>`;
+      <p class="footer-links"><a href="about">${esc(t("navAbout"))}</a><a href="guide">${esc(t("navHelp"))}</a><a href="method">${esc(t("navMethod"))}</a>${report}${repo ? `<a href="${esc(repo)}" target="_blank" rel="noopener">GitHub</a>` : ""}</p>`;
   // the issue form gets the address of the page as it is at the moment of the click
   const rep = document.getElementById("report");
   if (rep) rep.addEventListener("click", () => { rep.href = `${repo}/issues/new?template=report.yml&page=${encodeURIComponent(location.href)}`; });

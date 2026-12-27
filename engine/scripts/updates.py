@@ -256,7 +256,7 @@ def export(out, site, warn=print, pub=None, extra_events=()):
             feeds.append((r["id"], f"{head}: {label}", [e for e in events if acts.get(e["source_id"], set()) & want]))
         for name, feed_title, items in feeds:
             path = (base / f"{name}.xml").as_posix()
-            xml = digest.atom(site=site, lang=lang, title=feed_title, feed_path=path, alternate=site.rstrip("/") + "/#/subscribe",
+            xml = digest.atom(site=site, lang=lang, title=feed_title, feed_path=path, alternate=site.rstrip("/") + "/subscribe",
                               packager=PACKAGER, stream="laws", days=digest.completed_days(items, pub.today),
                               entry_title=lambda d, its, lang=lang: day_title(d, its, lang),
                               entry_html=lambda d, its, lang=lang: day_html(d, its, lang, site, ds["sources"]))

@@ -66,14 +66,14 @@ function fillParas() {
 }
 new MutationObserver(() => fillParas()).observe(app, { childList: true, subtree: true });
 
-// #/text?id=…[&part=…][&ref=…]: the whole text, with the cited paragraph highlighted
+// /text?id=…[&part=…][&ref=…]: the whole text, with the cited paragraph highlighted
 export function renderText() {
   const q = S.text || {};
   const src = D.sourceById[q.id];
   const rows = corpusTexts(q.id);
   setTitle(src ? `${t("textTitle")}: ${sourceRef(src)}` : t("textTitle"));
   if (!src || !rows.length) {
-    app.innerHTML = `<article class="page"><h1>${esc(t("textTitle"))}</h1><p>${esc(t("textNone"))} <a href="#/sources?lang=${S.lang}">${esc(t("navSources"))}</a></p></article>`;
+    app.innerHTML = `<article class="page"><h1>${esc(t("textTitle"))}</h1><p>${esc(t("textNone"))} <a href="sources#lang=${S.lang}">${esc(t("navSources"))}</a></p></article>`;
     focusHeading();
     return;
   }

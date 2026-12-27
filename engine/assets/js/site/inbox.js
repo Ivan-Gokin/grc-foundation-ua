@@ -79,14 +79,14 @@ export function renderInbox() {
   }).join("");
   if (!d.items.length) { // nothing open: no counters of zero, no filters over nothing
     app.innerHTML = `<article class="page review inbox">
-      <p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
+      <p class="crumbs"><a href="contribute#lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
       <h1>${esc(t("ibTitle"))}</h1><p class="lead">${esc(t("ibEmpty"))}</p>
       ${d.closed ? `<p class="hint">${esc(fmt(t("ibClosed"), d.closed))}</p>` : ""}</article>`;
     focusHeading();
     return;
   }
   app.innerHTML = `<article class="page review inbox">
-      <p class="crumbs"><a href="#/contribute?lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
+      <p class="crumbs"><a href="contribute#lang=${S.lang}">${esc(t("navContribute"))}</a> › ${esc(t("ibTitle"))}</p>
       <h1>${esc(t("ibTitle"))} <span class="mp-id">${esc(D.meta ? D.meta.version : "")}</span></h1>
       <p class="lead">${esc(t("ibLead"))}</p>
       <div class="rv-tiles">${tile(openVerdicts, fmt(t("ibTileOpen"), d.reviewers), "muted")}${tile(d.items.length, fmt(t("ibTileLinks"), D.mappings.length.toLocaleString(S.lang === "uk" ? "uk-UA" : "en-GB")), "muted")}${tile(ruling, t("ibTileRuling"), "bad")}${tile(d.multi ? Math.round((d.agree / d.multi) * 100) + "%" : "—", fmt(t("ibTileAgree"), d.multi), "ok")}</div>

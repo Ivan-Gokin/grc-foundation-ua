@@ -8,8 +8,8 @@
 
 <p class="hf-lead">Одна СУІБ для всіх ваших актів, без дублювання вимог. Скажіть, хто ви, перегляньте свою СУІБ за темами — і заберіть Excel: які заходи ISO 27001 чи NIST CSF вам потрібні, в якому пункті акта це записано і від яких атак на вашу галузь вони захищають.</p>
 
-<p class="home-cta"><a class="btn btn-primary btn-lg" href="#/craft?step=who">Почати</a><a class="btn btn-lg" href="#/craft?step=isms&s=banks,personal-data">Приклад для банку</a></p>
-<p class="home-alt">Потрібні лише сценарії ризиків? <a href="#/risks?step=landscape">Хто атакує вашу галузь →</a></p>
+<p class="home-cta"><a class="btn btn-primary btn-lg" href="craft#step=who">Почати</a><a class="btn btn-lg" href="craft#step=isms&s=banks,personal-data">Приклад для банку</a></p>
+<p class="home-alt">Потрібні лише сценарії ризиків? <a href="risks#step=landscape">Хто атакує вашу галузь →</a></p>
 
 <figure class="hf-art"><img class="hf-art-light" src="assets/img/hero-machine.uk.light.svg" alt="" width="460" height="300"><img class="hf-art-dark" src="assets/img/hero-machine.uk.dark.svg" alt="" width="460" height="300"></figure>
 
@@ -18,10 +18,10 @@
 <p class="hf-note">Це займає близько хвилини. Відповіді нікуди не надсилаються.</p>
 
 <ol class="hf-how hf-how-4" aria-label="Чотири кроки">
-<li><a href="#/craft?step=who"><span class="hf-how-n">1</span><b>Хто ви</b><span>Кілька запитань: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру.</span></a></li>
-<li><a href="#/craft?step=isms"><span class="hf-how-n">2</span><b>Ваша СУІБ</b><span>Шістнадцять тем, від керівництва до резервних копій: що робити, у який строк, що з цього обов'язкове і хто атакує вашу галузь.</span></a></li>
-<li><a href="#/craft?step=systems&isms=0"><span class="hf-how-n">3</span><b>Ваші системи</b><span>NIST SP 800-53 для систем з державною, службовою чи натовською інформацією. Можна почати одразу звідси, без СУІБ.</span></a></li>
-<li><a href="#/craft?step=take"><span class="hf-how-n">4</span><b>Забрати результат</b><span>Положення про застосовність в Excel або CISO Assistant: заходи, пункти актів, з яких вони випливають, і сценарії, від яких вони захищають.</span></a></li>
+<li><a href="craft#step=who"><span class="hf-how-n">1</span><b>Хто ви</b><span>Кілька запитань: чим займаєтеся, яку інформацію обробляєте, чи маєте критичну інфраструктуру.</span></a></li>
+<li><a href="craft#step=isms"><span class="hf-how-n">2</span><b>Ваша СУІБ</b><span>Шістнадцять тем, від керівництва до резервних копій: що робити, у який строк, що з цього обов'язкове і хто атакує вашу галузь.</span></a></li>
+<li><a href="craft#step=systems&isms=0"><span class="hf-how-n">3</span><b>Ваші системи</b><span>NIST SP 800-53 для систем з державною, службовою чи натовською інформацією. Можна почати одразу звідси, без СУІБ.</span></a></li>
+<li><a href="craft#step=take"><span class="hf-how-n">4</span><b>Забрати результат</b><span>Положення про застосовність в Excel або CISO Assistant: заходи, пункти актів, з яких вони випливають, і сценарії, від яких вони захищають.</span></a></li>
 </ol>
 
 
@@ -42,15 +42,15 @@
 <p class="hf-ctl"><span class="hf-ctl-id">A.8.19</span> <span class="hf-ctl-name">Контролювати встановлення ПЗ в робочих системах</span></p>
 <p class="hf-tags"><span class="hf-tag hf-tag-yes">Застосовний: так</span><span class="hf-tag hf-tag-ai">ШІ, не вичитано</span></p>
 <dl class="hf-row">
-<dt>Підстава</dt><dd><a href="#/sources?act=ua-nbu-95-2017">Постанова НБУ № 95</a>, п. 70, 72–74 розділу IV</dd>
+<dt>Підстава</dt><dd><a href="sources#act=ua-nbu-95-2017">Постанова НБУ № 95</a>, п. 70, 72–74 розділу IV</dd>
 <dt>Вимога акта</dt><dd>працівник без прав адміністратора не встановлює ПЗ сам; лише офіційні версії з підтримкою виробника</dd>
-<dt>Від яких атак</dt><dd><a href="#/scenarios?id=S7">S7</a>: шкідливе ПЗ, встановлене як «засіб захисту» з листа від імені органу кібербезпеки</dd>
+<dt>Від яких атак</dt><dd><a href="scenarios#id=S7">S7</a>: шкідливе ПЗ, встановлене як «засіб захисту» з листа від імені органу кібербезпеки</dd>
 <dt>Куди внести</dt><dd><a href="https://www.cisecurity.org/wp-content/uploads/2020/06/Configuration-Management-Policy.docx" target="_blank" rel="noopener">Політика управління конфігураціями</a> (шаблон CIS)</dd>
 </dl>
 </section>
 </div>
 
-<p class="hf-more-link">Що робити із заготовкою далі і що лишається за вашим інструментом: <a href="#/about#workflow">від заготовки до СУІБ →</a></p>
+<p class="hf-more-link">Що робити із заготовкою далі і що лишається за вашим інструментом: <a href="about#workflow">від заготовки до СУІБ →</a></p>
 
 <section class="hf-sec" aria-labelledby="hf-limits">
 
@@ -72,8 +72,8 @@
 <div class="hf-status">
 <div class="hf-card hf-acts-card">
 <div id="home-acts"></div>
-<p class="hf-small">Зіставлення спираються лише на офіційні тексти. Спірні тлумачення записано в <a href="#/method#як-оновлюються-і-перевіряються-дані">реєстрі рішень</a>.</p>
-<p class="hf-links"><a href="#/sources">Усі акти</a><a href="#/about#стан-даних">Усі показники якості</a><a href="#/method">Методика</a></p>
+<p class="hf-small">Зіставлення спираються лише на офіційні тексти. Спірні тлумачення записано в <a href="method#як-оновлюються-і-перевіряються-дані">реєстрі рішень</a>.</p>
+<p class="hf-links"><a href="sources">Усі акти</a><a href="about#стан-даних">Усі показники якості</a><a href="method">Методика</a></p>
 </div>
 <div id="home-review"></div>
 </div>

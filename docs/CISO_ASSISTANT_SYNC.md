@@ -19,7 +19,7 @@ The script runs on your side, on a schedule. The site never reaches your instanc
 
 That catches a damaged or half-replaced download. It does not prove the files are ours: whoever could change the site could change the index too. Two stronger checks:
 
-- **`--verify-attestation`** is the strong one. With the [GitHub CLI](https://cli.github.com/) installed and logged in (`gh auth login`, or `GH_TOKEN` in CI), the script runs `gh attestation verify <file> --repo Ivan-Gokin/grc-foundation-ua` on the index and on each library before it uses them. GitHub then confirms that this repository's own workflow built the file (build provenance signed through Sigstore), so a file planted on the site or swapped on the way is refused. Without `gh` the script warns and keeps only the sha256 check; add `--strict` to stop instead.
+- **`--verify-attestation`** is the strong one. With the [GitHub CLI](https://cli.github.com/) installed and logged in (`gh auth login`, or `GH_TOKEN` in CI), the script runs `gh attestation verify <file> --repo isms-kreslenyk/isms-kreslenyk.github.io` on the index and on each library before it uses them. GitHub then confirms that this repository's own workflow built the file (build provenance signed through Sigstore), so a file planted on the site or swapped on the way is refused. Without `gh` the script warns and keeps only the sha256 check; add `--strict` to stop instead.
 - **`--expect-index-sha256 HEX`** (or `CA_INDEX_SHA256`) stops the run unless the index is exactly the one you reviewed. The report prints the index's sha256: review a dry run, then apply that very release with the pin.
 
 `--strict` also refuses a library the index gives no sha256 for (an index built before December 2026); without it the script warns and uploads it. Files published before attestations started (December 2026) have none, so `--verify-attestation` refuses them.
@@ -27,15 +27,15 @@ That catches a damaged or half-replaced download. It does not prove the files ar
 Check the script itself the same way before you schedule it:
 
 ```sh
-curl -fsSLO https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py
-gh attestation verify ciso_assistant_sync.py --repo Ivan-Gokin/grc-foundation-ua
+curl -fsSLO https://isms-kreslenyk.github.io/data/ciso-assistant/ciso_assistant_sync.py
+gh attestation verify ciso_assistant_sync.py --repo isms-kreslenyk/isms-kreslenyk.github.io
 ```
 
 What these checks guarantee and what they do not: [SECURITY.md](../SECURITY.md).
 
 ## Set up
 
-1. **Get the script.** Download [`ciso_assistant_sync.py`](https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py) (Python 3.9 or later, no packages to install) and check it with `gh attestation verify` (above).
+1. **Get the script.** Download [`ciso_assistant_sync.py`](https://isms-kreslenyk.github.io/data/ciso-assistant/ciso_assistant_sync.py) (Python 3.9 or later, no packages to install) and check it with `gh attestation verify` (above).
 2. **Create a token.** In CISO Assistant: **My Profile → Settings → Personal access tokens**, generate a token. The user must be allowed to add libraries (an administrator by default). Give it an expiry date and keep it in a secret store, not in the script.
 3. **Try it.**
 
@@ -53,7 +53,7 @@ What these checks guarantee and what they do not: [SECURITY.md](../SECURITY.md).
    python3 ciso_assistant_sync.py --add all                             # every Kreslenyk library
    ```
 
-   The ids are those of the register (`ua-nbu-95-2017`), as listed in [`index.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/index.json).
+   The ids are those of the register (`ua-nbu-95-2017`), as listed in [`index.json`](https://isms-kreslenyk.github.io/data/ciso-assistant/index.json).
 
 The report lists each library that changed, its old and new version, and what changed in it:
 
@@ -87,8 +87,8 @@ jobs:
     runs-on: self-hosted        # a runner inside your network
     steps:
       - run: |
-          curl -fsSLO https://ivan-gokin.github.io/grc-foundation-ua/data/ciso-assistant/ciso_assistant_sync.py
-          gh attestation verify ciso_assistant_sync.py --repo Ivan-Gokin/grc-foundation-ua
+          curl -fsSLO https://isms-kreslenyk.github.io/data/ciso-assistant/ciso_assistant_sync.py
+          gh attestation verify ciso_assistant_sync.py --repo isms-kreslenyk/isms-kreslenyk.github.io
         env:
           GH_TOKEN: ${{ github.token }}   # gh reads the public attestations with it
       - run: python3 ciso_assistant_sync.py --verify-attestation --strict
@@ -114,4 +114,4 @@ To review changes before they land, run with `--dry-run` on the schedule and app
 
 The build publishes `data/ciso-assistant/index.json`: every library with its file, URN, version, kind, dependencies, change note and sha256; the release workflow attests the index, the libraries and this script (`.github/workflows/site.yml`). The script reads the index, lists the loaded libraries from `GET /api/loaded-libraries/`, uploads each newer file to `POST /api/stored-libraries/upload/` and applies it with `GET /api/loaded-libraries/<urn>/update/`. Acts go first, then the risk scenarios, then the mappings, because a mapping library depends on its act (and on CISO Assistant's own ISO/IEC 27001 and CSF 2.0 libraries, which ship with it). `engine/scripts/test_ciso_assistant_sync.py` runs it against a stand-in instance in CI.
 
-It has been checked against CISO Assistant's source, not yet against a live instance: if a call fails on yours, [open an issue](https://github.com/Ivan-Gokin/grc-foundation-ua/issues) with the report.
+It has been checked against CISO Assistant's source, not yet against a live instance: if a call fails on yours, [open an issue](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues) with the report.

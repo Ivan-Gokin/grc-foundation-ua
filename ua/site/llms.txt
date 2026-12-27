@@ -43,7 +43,7 @@ SQL: `SELECT p.source_id, p.ref_uk, p.summary_uk, m.framework_id, m.control_id, 
 
 - [Акти / Acts (uk)]({site}laws/), [Acts (en)]({site}en/laws/): every act, with its provisions and their controls, how many of its mappings a person has checked, and its feed of changes.
 - Permanent address of a provision: `{site}laws/<source_id>/#<code>`, where `<code>` is the part of the provision id after the first ":" (e.g. `{site}laws/ua-cmu-1533-2025/#np-15`). English: `{site}en/laws/<source_id>/#<code>`. Retired codes keep an anchor with a pointer ([retired_provisions.csv]({site}data/retired_provisions.csv)).
-- The interactive site ({site}) is a JavaScript application with hash routes (`#/sources?act=<source_id>`, `#/mapping?id=<provision_id>&fw=<framework_id>&c=<control_id>`, `#/text?id=<source_id>`); fetch the files above instead of rendering it.
+- The interactive site ({site}) is a JavaScript application (`{site}sources#act=<source_id>`, `{site}mapping#id=<provision_id>&fw=<framework_id>&c=<control_id>`, `{site}text#id=<source_id>`); fetch the files above instead of rendering it.
 
 ## Інші формати / Other formats
 
@@ -57,6 +57,6 @@ SQL: `SELECT p.source_id, p.ref_uk, p.summary_uk, m.framework_id, m.control_id, 
 
 ## Optional
 
-- [Methodology / Методика]({site}#/method) (JavaScript), source: __REPO__/blob/main/ua/content/method.en.md
+- [Methodology / Методика]({site}method) (JavaScript), source: __REPO__/blob/main/ua/content/method.en.md
 - [Repository](__REPO__), [CHANGELOG](__REPO__/blob/main/CHANGELOG.md), [data model](__REPO__/blob/main/docs/BLUEPRINT.md)
 - Licences of third-party material: Ukrainian official texts are not subject to copyright; ISO/IEC 27001 is not reproduced; the СТД-04-002-2026-В translation of CSF 2.0 is not under CC BY 4.0 and is not covered by this file.

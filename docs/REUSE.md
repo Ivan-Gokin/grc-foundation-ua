@@ -81,7 +81,7 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
    ```bash
    pip install openpyxl==3.1.5
    python3 engine/scripts/validate.py --stats
-   python3 engine/scripts/build.py && python3 -m http.server 8000 -d _site
+   python3 engine/scripts/build.py && python3 engine/scripts/serve.py
    ```
 6. **Release.** Bump `ua/data/meta.json` (version, date), add a `CHANGELOG.md` entry, and tag the commit (`data-YYYY.MM`) so users can cite a version.
 

@@ -116,7 +116,7 @@ export function drawControls() {
   head.innerHTML = `<div class="ctl-title"><div>
         ${S.view === "guide" ? "" : `<h1>${esc(t("navControls"))}</h1>`}
         <p class="ctl-summary">${esc(fmt(t(withLaw < withDrivers ? "ctlSummaryRec" : "ctlSummary"), withDrivers, leafCount, provSet.size, srcSet.size, withLaw))}</p>${unreviewed || shown.some((m) => groundsOf(m)) ? dataStatus(shown) : ""}</div>
-      <p class="ctl-build"><a class="btn btn-primary" href="#/craft?step=${S.sectors.length ? "isms" : "who"}${S.sectors.length ? `&s=${sParam()}` : ""}&fw=${encodeURIComponent(S.fw)}">${esc(t(S.fw === "csf-2.0" ? "ctlBuildProfile" : "ctlBuildSoa"))} →</a></p></div>`;
+      <p class="ctl-build"><a class="btn btn-primary" href="craft#step=${S.sectors.length ? "isms" : "who"}${S.sectors.length ? `&s=${sParam()}` : ""}&fw=${encodeURIComponent(S.fw)}">${esc(t(S.fw === "csf-2.0" ? "ctlBuildProfile" : "ctlBuildSoa"))} →</a></p></div>`;
 
   Object.keys(rowRender).forEach((k) => delete rowRender[k]);
   let body = "", jump = [];
@@ -163,7 +163,7 @@ export function drawControls() {
         </div></div>
       ${rows.length ? `<div class="ctl-list">${body}</div>${moreHtml(winKey, shownN, total)}` : `<p class="empty">${esc(t("noControls"))}</p>${otherFwHint()}`}
       ${gapsHtml(gaps, fw)}
-      <p class="ctl-legend">${rels.map((r) => `${glyph(r)} ${esc(relWords(r))}`).join(" · ")}${S.chains && S.by === "control" ? ` · <span class="chain-arrow">↳</span> ${esc(t("rel_based_on"))}` : ""} · <a href="#/method#${methodAnchor("mapping")}">${esc(t("legendMore"))}</a><br>${esc(L(fw, "text_note"))}</p>`;
+      <p class="ctl-legend">${rels.map((r) => `${glyph(r)} ${esc(relWords(r))}`).join(" · ")}${S.chains && S.by === "control" ? ` · <span class="chain-arrow">↳</span> ${esc(t("rel_based_on"))}` : ""} · <a href="method#${methodAnchor("mapping")}">${esc(t("legendMore"))}</a><br>${esc(L(fw, "text_note"))}</p>`;
 
   bindMore(list, winKey, drawControls, ".ctl-list > .ctl-row");
   const sw = list.querySelector("#switch-fw");

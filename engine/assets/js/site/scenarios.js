@@ -12,7 +12,7 @@ import { craftRows, isPicked } from "./soa.js";
 // ------------------------------------------------------------------ risk scenarios (work in progress)
 // data/risk-scenarios.json (built from data/risk-scenarios.yaml): who exploits which weakness, in which kind of
 // system, to gain what, and the control objectives that would have prevented or detected it. Likelihood, impact and
-// applicability stay with the reader. Loaded on the first visit to #/scenarios only.
+// applicability stay with the reader. Loaded on the first visit to /scenarios only.
 export const SC_FW = "scenario"; // reviews/*.csv: provision_id scenario:S1, framework scenario, control statement or CO1...
 export const SC = (() => { try { return JSON.parse(store.get("grc-scenarios") || "{}") || {}; } catch (e) { return {}; } })();
 SC.v = SC.v || {};
@@ -99,7 +99,7 @@ function scLibraryHtml() {
       <p class="hint" role="status">${esc(fmt(t("scShown"), list.length, scData.scenarios.length))}</p>
       <ul class="sc-list">${list.map(scCard).join("") || `<li class="empty">${esc(t("scNone"))}</li>`}</ul>
       ${paths ? `<h2>${esc(t("scPathsH"))}</h2><p class="hint">${esc(t("scPathsHint"))}</p><ul class="sc-paths">${paths}</ul>` : ""}
-      <p class="hint">${esc(t("scLibToWizard"))} <a href="#/risks?step=landscape${S.sectors.length ? `&s=${sParam()}` : ""}">${esc(t("cs_landscape"))}</a> · <a href="#/contribute">${esc(t("navContribute"))}</a></p>`;
+      <p class="hint">${esc(t("scLibToWizard"))} <a href="risks#step=landscape${S.sectors.length ? `&s=${sParam()}` : ""}">${esc(t("cs_landscape"))}</a> · <a href="contribute">${esc(t("navContribute"))}</a></p>`;
 }
 const scLinkIds = (text) => esc(text).replace(/\bS(\d+)\b/g, (m) => (scData.byId[m] ? `<a href="${scHref({ id: m })}">${m}</a>` : m));
 function bindScLibrary() {
@@ -116,7 +116,7 @@ function scenarioHtml(s) {
   const lang = S.lang, iso = D.controlById ? D.controlById["iso27001-2022"] || {} : {};
   const parts = [["scWho", scList("actors", s.actor)], ["scExploits", s["exploits_" + lang]], ["scWhere", s["in_" + lang]],
     ["scToGain", `${s["gain_" + lang]} (${scList("gains", s.gain)})`], ["scAffects", s.affects.map((a) => scList("affects", a)).join(", ")]];
-  const isoCell = (ids) => ids.map((c) => `<span class="sc-iso" title="${esc(iso[c] ? L(iso[c], "name") : "")}"><a href="#/controls?lang=${lang}&fw=iso27001-2022&q=${encodeURIComponent(c)}">${esc(c)}</a>${iso[c] ? ` <span class="muted">${esc(L(iso[c], "name"))}</span>` : ""}</span>`).join("<br>");
+  const isoCell = (ids) => ids.map((c) => `<span class="sc-iso" title="${esc(iso[c] ? L(iso[c], "name") : "")}"><a href="controls#lang=${lang}&fw=iso27001-2022&q=${encodeURIComponent(c)}">${esc(c)}</a>${iso[c] ? ` <span class="muted">${esc(L(iso[c], "name"))}</span>` : ""}</span>`).join("<br>");
   const objRows = s.objectives.map((o) => `<tr><th scope="row">${esc(o.id)}</th><td><b>${esc(o[lang])}</b><br><span class="hint">${esc(t("scGapPrefix"))} ${esc(o["gap_" + lang])}</span></td>
       <td>${isoCell(o.iso)}</td><td>${esc((o.nist || []).join(", ") || "—")}</td><td>${esc((o.cis || []).join(", ") || "—")}</td>
       <td>${esc(t("scCsf_" + o.csf))}</td><td>${scBadge(scState(s, o.id).state)}</td></tr>`).join("");
@@ -155,7 +155,7 @@ function scExplainHtml(s) {
   if (!ex) return "";
   const li = (xs) => (xs || []).map((x) => `<li>${scLinkIds(x)}</li>`).join("");
   return `<details class="sc-explain"><summary>${esc(t("scExplainH"))} <span class="badge">${esc(t("scExplainAi"))}</span></summary>
-      <p class="hint">${esc(t("scExplainHint"))} <a href="#/guide?c=scenario">${esc(t("ch_scenario"))}</a></p>
+      <p class="hint">${esc(t("scExplainHint"))} <a href="guide#c=scenario">${esc(t("ch_scenario"))}</a></p>
       <h3>${esc(t("scExSteps"))}</h3><ol>${li(ex["steps_" + lang])}</ol>
       <h3>${esc(t("scExWhy"))}</h3><p>${scLinkIds(ex["why_" + lang])}</p>
       <ul>${s.objectives.map((o) => `<li><b>${esc(o.id)}</b> ${esc(o[lang])}. <span class="hint">${esc(t("scExWithout"))} ${esc(o["gap_" + lang])}.</span></li>`).join("")}</ul>

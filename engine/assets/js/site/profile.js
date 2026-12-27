@@ -1,5 +1,5 @@
 // The reader's profile: the questionnaire, what is remembered, the framework to suggest.
-import { D, S, store } from "./core.js";
+import { D, S, go, store } from "./core.js";
 import {
   MANDATORY, ancestorsOf, driversFor, expandedSectors, fwLabel, fwRow, listOf, presumed, sourceApplies, withS,
 } from "./model.js";
@@ -97,7 +97,7 @@ export function craftReset(to) {
   Object.assign(W, { sectors: null, fw: null });
   S.sectors = [];
   if (scData) SC.reg = null;
-  location.hash = to || "#/craft?step=who";
+  go(to || "craft#step=who");
 }
 // How many controls of a framework have legal drivers for this profile (mandatory acts only)
 export const lawCount = (fw) => withS(MANDATORY, () => Object.keys(driversFor(fw, expandedSectors(), true)).length);

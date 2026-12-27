@@ -1,6 +1,6 @@
 # ISMS Policy Examples and Templates - Reference Guide
 
-*Translated from the [Ukrainian original](#/articles?a=isms-policy-case-studies&lang=uk).*
+*Translated from the [Ukrainian original](articles#a=isms-policy-case-studies&lang=uk).*
 
 > A selection of publicly available documents, templates and frameworks for information security management systems (ISMS). Useful as reference material when developing, auditing or improving your own set of policies.
 

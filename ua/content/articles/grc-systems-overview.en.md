@@ -1,6 +1,6 @@
 # GRC systems overview: why you need one, what is inside and where to start
 
-*Translated from the [Ukrainian original](#/articles?a=grc-systems-overview&lang=uk).*
+*Translated from the [Ukrainian original](articles#a=grc-systems-overview&lang=uk).*
 
 > A practical overview of the governance, risk & compliance (GRC) tool market: where the value lies, which functionality is critical, what the analysts say and which systems you can try on your own. Status as of July 2026.
 

@@ -8,14 +8,14 @@
 
 Відкритий довідник вимог кібербезпеки для організацій, що працюють в Україні: які акти до вас застосовні, що саме вони вимагають і якими заходами ISO/IEC 27001, NIST CSF 2.0 чи NIST SP 800-53 це виконати.
 
-**Сайт:** https://ivan-gokin.github.io/grc-foundation-ua/. Що він дає і для кого — на головній сторінці; як побудовано дані — у розділі «Методика»; завантаження даних (Excel, CSV, JSON-LD) і плани — у розділі «Про проєкт».
+**Сайт:** https://isms-kreslenyk.github.io/. Що він дає і для кого — на головній сторінці; як побудовано дані — у розділі «Методика»; завантаження даних (Excel, CSV, JSON-LD) і плани — у розділі «Про проєкт».
 
 **Дані для аналізу** (pandas, SQL, Power Query, імпорт у GRC-системи) — дві нормалізовані таблиці, а не людські `ua/mappings/*.csv`/`.xlsx`, де текст вимоги стоїть лише в першому рядку положення:
 
-- [`data/provisions.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/provisions.csv) — одне положення — один рядок (`id`, `source_id`, `ref_uk`, `summary_uk`, `provision_type`, `applies_to`, `act_condition_uk`);
-- [`data/mappings.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/mappings.csv) — одне зіставлення — один рядок (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
+- [`data/provisions.csv`](https://isms-kreslenyk.github.io/data/provisions.csv) — одне положення — один рядок (`id`, `source_id`, `ref_uk`, `summary_uk`, `provision_type`, `applies_to`, `act_condition_uk`);
+- [`data/mappings.csv`](https://isms-kreslenyk.github.io/data/mappings.csv) — одне зіставлення — один рядок (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
 
-З'єднання: `mappings.provision_id = provisions.id`, наприклад `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Опис полів — [`ua/data/datapackage.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/datapackage.json); обидва файли збирає `engine/scripts/build.py`, у git їх немає. Без JavaScript: [сторінки актів](https://ivan-gokin.github.io/grc-foundation-ua/laws/) з постійним посиланням на кожне положення (`laws/<акт>/#<код>`) і [`llms.txt`](https://ivan-gokin.github.io/grc-foundation-ua/llms.txt) для ШІ-агентів.
+З'єднання: `mappings.provision_id = provisions.id`, наприклад `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Опис полів — [`ua/data/datapackage.json`](https://isms-kreslenyk.github.io/data/datapackage.json); обидва файли збирає `engine/scripts/build.py`, у git їх немає. Без JavaScript: [сторінки актів](https://isms-kreslenyk.github.io/laws/) з постійним посиланням на кожне положення (`laws/<акт>/#<код>`) і [`llms.txt`](https://isms-kreslenyk.github.io/llms.txt) для ШІ-агентів.
 
 Цей файл далі — для тих, хто супроводжує репозиторій.
 
@@ -36,7 +36,7 @@
 Дві ліцензії, обидві дозволяють використовувати, змінювати і поширювати проєкт, зокрема комерційно:
 
 - **код** — [Apache-2.0](LICENSE): `engine/scripts/`, `engine/tools/`, `ua/tools/`, `engine/assets/js/`, `engine/assets/css/`, `ua/site/`, `.github/`;
-- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, якщо вказати джерело: «Кресленик відповідності СУІБ, версія даних <версія>, https://ivan-gokin.github.io/grc-foundation-ua/».
+- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, якщо вказати джерело: «Кресленик відповідності СУІБ, версія даних <версія>, https://isms-kreslenyk.github.io/».
 
 Код до 2026-12-03 поширювався під CC BY 4.0; ті версії лишаються доступними на тих умовах.
 
@@ -55,20 +55,20 @@
 
 ### Контакти
 
-Іван Гокін: [LinkedIn](https://www.linkedin.com/in/ivan-gokin-2ba0a4136/), [GitHub](https://github.com/Ivan-Gokin). Помилки й нові акти: [Issues](https://github.com/Ivan-Gokin/grc-foundation-ua/issues).
+Іван Гокін: [LinkedIn](https://www.linkedin.com/in/ivan-gokin-2ba0a4136/), [GitHub](https://github.com/Ivan-Gokin). Помилки й нові акти: [Issues](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues).
 
 ## English
 
 An open reference of cybersecurity requirements for organisations operating in Ukraine: which acts apply to you, what exactly they require, and which ISO/IEC 27001, NIST CSF 2.0 or NIST SP 800-53 controls meet them.
 
-**Site:** https://ivan-gokin.github.io/grc-foundation-ua/. What it offers and for whom is on the home page; how the data is built is in "Methodology"; data downloads (Excel, CSV, JSON-LD) and plans are in "About".
+**Site:** https://isms-kreslenyk.github.io/. What it offers and for whom is on the home page; how the data is built is in "Methodology"; data downloads (Excel, CSV, JSON-LD) and plans are in "About".
 
 **Data for analysis** (pandas, SQL, Power Query, import into GRC systems): two normalised tables, not the human `ua/mappings/*.csv`/`.xlsx`, where the requirement text is only on the first row of each provision:
 
-- [`data/provisions.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/provisions.csv), one row per provision (`id`, `source_id`, `ref_uk`/`ref_en`, `summary_uk`/`summary_en`, `provision_type`, `applies_to`, `act_condition_en`);
-- [`data/mappings.csv`](https://ivan-gokin.github.io/grc-foundation-ua/data/mappings.csv), one row per mapping (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
+- [`data/provisions.csv`](https://isms-kreslenyk.github.io/data/provisions.csv), one row per provision (`id`, `source_id`, `ref_uk`/`ref_en`, `summary_uk`/`summary_en`, `provision_type`, `applies_to`, `act_condition_en`);
+- [`data/mappings.csv`](https://isms-kreslenyk.github.io/data/mappings.csv), one row per mapping (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
 
-Join: `mappings.provision_id = provisions.id`, e.g. `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Fields: [`ua/data/datapackage.json`](https://ivan-gokin.github.io/grc-foundation-ua/data/datapackage.json); `engine/scripts/build.py` writes both files, they are not in git. Without JavaScript: [the acts' pages](https://ivan-gokin.github.io/grc-foundation-ua/en/laws/) with a permanent link to each provision (`laws/<act>/#<code>`) and [`llms.txt`](https://ivan-gokin.github.io/grc-foundation-ua/llms.txt) for AI agents.
+Join: `mappings.provision_id = provisions.id`, e.g. `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Fields: [`ua/data/datapackage.json`](https://isms-kreslenyk.github.io/data/datapackage.json); `engine/scripts/build.py` writes both files, they are not in git. Without JavaScript: [the acts' pages](https://isms-kreslenyk.github.io/en/laws/) with a permanent link to each provision (`laws/<act>/#<code>`) and [`llms.txt`](https://isms-kreslenyk.github.io/llms.txt) for AI agents.
 
 The rest of this file is for those who maintain the repository.
 
@@ -89,7 +89,7 @@ The rest of this file is for those who maintain the repository.
 Two licences, both of which let you use, change and share the project, including commercially:
 
 - **code**: [Apache-2.0](LICENSE): `engine/scripts/`, `engine/tools/`, `ua/tools/`, `engine/assets/js/`, `engine/assets/css/`, `ua/site/`, `.github/`;
-- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, as long as you credit the source: "Compliant ISMS Kreslenyk, data version <version>, https://ivan-gokin.github.io/grc-foundation-ua/".
+- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, as long as you credit the source: "Compliant ISMS Kreslenyk, data version <version>, https://isms-kreslenyk.github.io/".
 
 Until 2026-12-03 the code was distributed under CC BY 4.0; those versions remain available on those terms.
 
@@ -108,4 +108,4 @@ This is a reference tool, not legal advice.
 
 ### Contact
 
-Ivan Gokin: [LinkedIn](https://www.linkedin.com/in/ivan-gokin-2ba0a4136/), [GitHub](https://github.com/Ivan-Gokin). Errors and new acts: [Issues](https://github.com/Ivan-Gokin/grc-foundation-ua/issues).
+Ivan Gokin: [LinkedIn](https://www.linkedin.com/in/ivan-gokin-2ba0a4136/), [GitHub](https://github.com/Ivan-Gokin). Errors and new acts: [Issues](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues).

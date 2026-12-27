@@ -39,7 +39,7 @@ function actorCard(a) {
 function actorPanel(id) {
   const a = D.actorById[id];
   if (!a) return "";
-  const actLink = (sid) => { const s = D.sourceById[sid]; return s ? `<a href="#/sources?act=${encodeURIComponent(s.id)}">${esc(sourceRef(s))}</a>` : esc(sid); };
+  const actLink = (sid) => { const s = D.sourceById[sid]; return s ? `<a href="sources#act=${encodeURIComponent(s.id)}">${esc(sourceRef(s))}</a>` : esc(sid); };
   const relWord = (r, out) => t((out ? "mapRel_" : "mapRelIn_") + r.relation) || r.relation;
   const rels = D.actorRels.filter((r) => r.from === id || r.to === id).map((r) => {
     const out = r.from === id;
@@ -51,7 +51,7 @@ function actorPanel(id) {
   const links = (rel) => (D.actorActs[id] || []).filter((r) => r.relation === rel).map((r) => `<li>${actLink(r.source_id)}${L(r, "ref") ? `, ${esc(L(r, "ref"))}` : ""} <span class="muted">${esc(sourceTitle(D.sourceById[r.source_id]) || "")}</span></li>`);
   const issued = actsIssuedBy(id);
   const types = (D.typesByActor[id] || []).filter((ty) => issued.some((s) => s.type === ty));
-  const issuedLine = types.map((ty) => `<a href="#/sources?scope=core&type=${encodeURIComponent(ty)}">${esc(typeLabel(ty))}: ${issued.filter((s) => s.type === ty).length}</a>`).join(" · ");
+  const issuedLine = types.map((ty) => `<a href="sources#scope=core&type=${encodeURIComponent(ty)}">${esc(typeLabel(ty))}: ${issued.filter((s) => s.type === ty).length}</a>`).join(" · ");
   const mine = forYou(issued);
   const sec = (title, items) => (items.length ? `<h4>${esc(title)}</h4><ul>${items.join("")}</ul>` : "");
   return `<div class="actor-panel" id="actor-panel" role="region" aria-label="${esc(actorName(a))}">
@@ -71,8 +71,8 @@ export function sysBand() {
     const src = D.sourceById[p.source_id];
     const hit = S.sectors.some((s) => (want[p.id] || []).includes(s));
     return `<li class="sys-row${hit ? " is-on" : ""}"><span class="sys-info">${esc(L(p, "label"))}</span><span class="sys-arrow" aria-hidden="true">→</span>
-        <span class="sys-prof">${src ? `<a href="#/sources?act=${encodeURIComponent(src.id)}">${esc(sourceRef(src))}</a>` : ""}</span><span class="sys-arrow" aria-hidden="true">→</span>
-        <a class="sys-ctl" href="#/controls?fw=${SYSTEM_FW}&b=${encodeURIComponent(p.id)}">${esc(fmt(t("mapSysControls"), n))}</a></li>`;
+        <span class="sys-prof">${src ? `<a href="sources#act=${encodeURIComponent(src.id)}">${esc(sourceRef(src))}</a>` : ""}</span><span class="sys-arrow" aria-hidden="true">→</span>
+        <a class="sys-ctl" href="controls#fw=${SYSTEM_FW}&b=${encodeURIComponent(p.id)}">${esc(fmt(t("mapSysControls"), n))}</a></li>`;
   }).join("");
   return `<section class="band band-sys" aria-labelledby="band-sys"><h3 class="kc-sub" id="band-sys">${esc(t("mapBandSys"))}</h3>
       <p class="muted small">${esc(t("mapSysLead"))}</p><ul class="sys-rows">${rows}
@@ -90,7 +90,7 @@ export function mapHtml() {
   const draft = D.actors.some((a) => a.verified !== "yes") ? `<p class="notice small">${esc(t("mapDraft"))}</p>` : "";
   return `${draft}<p class="hint">${esc(t("mapPick"))}</p><div class="ncs-map" id="ncs-map">
       ${band("coord")}${link("mapLinkCoord")}${band("main")}${band("other")}${link("mapLinkReg")}
-      <p class="band band-you"><b>${esc(t("mapBandOrg"))}</b> <a href="#/sources?scope=core">${esc(t("mapOrgList"))} →</a></p></div>`;
+      <p class="band band-you"><b>${esc(t("mapBandOrg"))}</b> <a href="sources#scope=core">${esc(t("mapOrgList"))} →</a></p></div>`;
 }
 export function bindMap(main, redraw) {
   // the selected body's links: related bodies get a tag with the relation, the rest step back

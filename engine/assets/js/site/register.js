@@ -191,7 +191,7 @@ function sourcesTable(rows) {
           ${title !== sourceRef(s) ? `<span class="src-title"${isFallback(s, "title") ? ' lang="uk"' : ""}>${esc(title)}</span>` : ""}</th>
         <td data-label="${esc(t("srcColStatus"))}">${sourceBadges(s)}${n ? `<p class="muted small">${esc(fmt(t("provisionsCount"), n))}</p>
           ${actReview(s.id).n ? `<p class="small src-share">${esc(actReviewLine(s.id))}</p>` : ""}
-          <p class="small src-review"><a href="#/review?lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}</p>` : ""}</td>
+          <p class="small src-review"><a href="review#lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}</p>` : ""}</td>
         <td data-label="${esc(t("srcColDesc"))}"><p${isFallback(s, "description") ? ' lang="uk"' : ""}>${esc(L(s, "description"))}</p>
           ${sectors ? `<p class="tags">${sectors}</p>` : ""}
           ${more ? `<details class="more"><summary>${esc(t("provMore"))}</summary>${more}</details>` : ""}</td>
@@ -254,7 +254,7 @@ function keyChainsHtml() {
     ? `<button type="button" class="btn btn-quiet" data-chains-all>${esc(fmt(t("chainsMore"), D.chains.length - mine.length))}</button>` : "";
   const lead = exp ? fmt(t("chainsMine"), mine.length, D.chains.length) : t("chainsLead");
   return `<details class="key-chains chains-fold" id="key-chains"${CH.open ? " open" : ""}><summary><span class="cf-name">${esc(t("chainsKey"))}:</span> ${esc(t("chainsFold"))} <span class="muted">(${D.chains.length})</span></summary>
-      <p class="lead-sm">${esc(lead)} <a href="#/method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>${items}${more}</details>`;
+      <p class="lead-sm">${esc(lead)} <a href="method#${methodAnchor("chains")}">${esc(t("navMethod"))} →</a></p>${items}${more}</details>`;
 }
 function exportSources(rows, kind) {
   const header = ["id", "ELI", "No.", t("xType"), t("xNumber"), t("xAdopted"), t("srcColRef"), t("xTitle"), t("xDescription"), t("concerns"), t("xStatusSrc"),

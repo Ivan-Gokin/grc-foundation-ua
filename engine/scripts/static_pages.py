@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-from paths import CORPUS, COUNTRY, DATA, NAME, REPO_URL, SITE, fill, rules
+from paths import CORPUS, COUNTRY, DATA, ENGINE, NAME, REPO_URL, SITE, fill, rules
 OUT = SITE
 import csp  # noqa: E402
 import review_priority  # noqa: E402
@@ -273,7 +273,7 @@ class Ctx:
 
     def spa(self, root, route, lang, **q):
         qs = "&".join(f"{k}={frag_q(v)}" for k, v in q.items())
-        return f"{root}#/{route}?lang={lang}" + (f"&{qs}" if qs else "")
+        return f"{root}{route}#lang={lang}" + (f"&{qs}" if qs else "")
 
     def last_change(self, sid):
         dates = [m["date"] for p in self.provs.get(sid, []) for m in self.maps.get(p["id"], []) if m.get("date")]
@@ -638,6 +638,15 @@ def robots(cx):
 
 
 # ---------------------------------------------------------------- the switch on the SPA
+def views():
+    """The pages of the site: VIEWS in engine/assets/js/site/core.js."""
+    return re.findall(r'"([a-z]+)"', re.search(r"export const VIEWS = \[([^\]]*)\]", (ENGINE / "assets/js/site/core.js").read_text(encoding="utf-8")).group(1))
+
+
+# pages that show nothing without what stands after «#», and the page of the home address: not in the sitemap
+NOT_LISTED = {"home", "mapping", "text", "review", "inbox"}
+
+
 def apply_switch(cx):
     """index.html: canonical, og:url and the Dataset JSON-LD at the marker; the robots meta tag removed when indexing is on.
     config.js: preview follows the switch."""
@@ -653,6 +662,12 @@ def apply_switch(cx):
         text = re.sub(r'\s*<!--[^>]*robots[^>]*-->', "", text)
         text = re.sub(r'\s*<meta name="robots"[^>]*>', "", text)
     page.write_text(text, encoding="utf-8")
+    # every page of the site at an address of its own, /<view>: the same shell, so a link or a reload opens it at once;
+    # what the reader chose stays after «#» (engine/assets/js/site/route.js)
+    text = text.replace(f'\n  <script type="application/ld+json">{ld}</script>', "")
+    for v in views():
+        own = text if v == "home" else text.replace(f'"canonical" href="{esc(cx.site)}"', f'"canonical" href="{esc(cx.site + v)}"').replace(f'"og:url" content="{esc(cx.site)}"', f'"og:url" content="{esc(cx.site + v)}"')
+        (cx.out / f"{v}.html").write_text(own, encoding="utf-8")
     cfg = cx.out / "assets" / "js" / "config.js"
     c = cfg.read_text(encoding="utf-8")
     c2 = re.sub(r"\bpreview:\s*(true|false)", f"preview: {'false' if cx.index else 'true'}", c, count=1)
@@ -675,6 +690,7 @@ def write_all(out, meta, provisions, mappings, share=None):
             (out / path).mkdir(parents=True, exist_ok=True)
             (out / path / "index.html").write_text(text, encoding="utf-8")
     entries = [("", meta.get("date", ""), {})]
+    entries += [(v, meta.get("date", ""), {}) for v in views() if v not in NOT_LISTED]
     entries.append((cx.idx_path("uk"), meta.get("date", ""), {"uk": cx.idx_path("uk"), "en": cx.idx_path("en")}))
     entries.append((cx.idx_path("en"), meta.get("date", ""), {"uk": cx.idx_path("uk"), "en": cx.idx_path("en")}))
     for s in cx.sources:
@@ -738,7 +754,10 @@ def check(out=OUT):
         for pre in ("", "en/"):
             if f"{site}{pre}laws/{s['id']}/" not in locs:
                 errors.append(f"sitemap.xml: no entry for {pre}laws/{s['id']}/")
-    for p in (f"{site}laws/", f"{site}en/laws/", site):
+    for v in views():
+        if not (out / f"{v}.html").exists():
+            errors.append(f"{v}.html: missing")
+    for p in (f"{site}laws/", f"{site}en/laws/", site, *(f"{site}{v}" for v in views() if v not in NOT_LISTED)):
         if p not in locs:
             errors.append(f"sitemap.xml: no entry for {p}")
     rb = (out / "robots.txt").read_text(encoding="utf-8") if (out / "robots.txt").exists() else ""
@@ -746,7 +765,7 @@ def check(out=OUT):
         errors.append("robots.txt: indexing is on, but it does not allow crawling with a Sitemap line")
     if not index and not re.search(r"(?m)^Disallow: /\s*$", rb):
         errors.append("robots.txt: indexing is off, but it does not disallow crawling")
-    for f in [out / "index.html", out / "laws" / "index.html", out / "en" / "laws" / "index.html"]:
+    for f in [out / "index.html", *(out / f"{v}.html" for v in views()), out / "laws" / "index.html", out / "en" / "laws" / "index.html"]:
         has = 'name="robots"' in f.read_text(encoding="utf-8")
         if has == index:
             errors.append(f"{f.relative_to(out)}: robots meta tag {'present' if has else 'missing'} with indexing {'on' if index else 'off'}")

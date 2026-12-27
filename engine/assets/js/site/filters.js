@@ -6,7 +6,7 @@ import { searchBox } from "./ui.js";
 
 // ------------------------------------------------------------------ filter panel (shared)
 // a ticked industry code whose narrower industry codes are all unticked (bare «Фінансовий сектор»): acts addressed only
-// to a sub-group are not in the profile; offer the sub-groups in its place. Shown on craft steps 2-6, in #/controls
+// to a sub-group are not in the profile; offer the sub-groups in its place. Shown on craft steps 2-6, in /controls
 // and in the Explore filter panel, so a reader who skips step 2 (a side-pick pill, a shared link) still sees it
 const kidsOf = (id) => (D.children[id] || []).filter((k) => D.sectorById[k] && D.sectorById[k].selectable === "yes" && D.sectorById[k].group === "industry");
 export function parentNoteHtml() {
@@ -26,7 +26,7 @@ export function sectorChips(withSearch = true) {
     return `<details class="chip-group"${open ? " open" : ""}><summary>${esc(L(g, "label"))}</summary>${items.map(chip).join("")}</details>`;
   }).join("");
   return `<fieldset class="chips"><legend>${esc(t("orgType"))}</legend>
-      <p class="hint">${esc(t("orgTypeHint"))} <a href="#/craft?step=who">${esc(t("orgTypeQuiz"))}</a></p>
+      <p class="hint">${esc(t("orgTypeHint"))} <a href="craft#step=who">${esc(t("orgTypeQuiz"))}</a></p>
       ${withSearch ? searchBox() : ""}
       ${!S.sectors.length ? (withSearch ? `<p class="none-note">${esc(t("noOrgType"))}</p>` : "") : S.sectors.every((id) => id === "general") ? `<p class="none-note">${esc(t("orgTypeGeneral"))}</p>` : ""}
       ${withSearch ? parentNoteHtml() : ""}

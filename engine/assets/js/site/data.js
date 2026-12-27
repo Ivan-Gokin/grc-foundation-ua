@@ -86,11 +86,11 @@ export async function loadAll() {
   // the random sample that measures the share of errors (data/review_sample.csv, engine/scripts/reviews.py sample), in its order
   D.sample = sample.map((r) => linkKey(r.provision_id, r.framework, r.control));
   D.rowCounts["review_sample.csv"] = sample.length;
-  // legal parameters read out of the mappings (data/parameters.csv, #/parameters); optional like the reviews
+  // legal parameters read out of the mappings (data/parameters.csv, /parameters); optional like the reviews
   D.params = params;
   D.paramById = by(params);
   D.rowCounts["parameters.csv"] = params.length;
-  // what a document must contain (data/documents.csv, data/doc_checklists.csv, #/checklist); optional like the reviews
+  // what a document must contain (data/documents.csv, data/doc_checklists.csv, /checklist); optional like the reviews
   D.ckDocs = ckDocs; D.ckItems = ckItems;
   D.rowCounts["documents.csv"] = ckDocs.length; D.rowCounts["doc_checklists.csv"] = ckItems.length;
   D.corpus = {};

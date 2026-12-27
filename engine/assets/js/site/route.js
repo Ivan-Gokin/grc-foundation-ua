@@ -1,15 +1,19 @@
-// The address: state from #/view?params and back.
-import { ARTICLES, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SYSTEM_FW, VIEWS } from "./core.js";
+// The address: state from /view#params and back. Addresses from before, #/view?params#anchor, still open the same place.
+import { ARTICLES, CFG, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SYSTEM_FW, VIEWS, ownLang, siteBase, viewOf } from "./core.js";
 import { CR, CRAFT_FROM, CRAFT_STEPS, W, oldStep, stepNo } from "./profile.js";
 import { RV } from "./reviews.js";
 import { TOPIC_FILTERS } from "./topics.js";
 import { trFromHash, trToHash } from "./translations.js";
 
 // ------------------------------------------------------------------ state <-> URL
+let started = false; // the first address has been read
 export function readHash() {
-  if (location.hash && !location.hash.startsWith("#/")) return false; // in-page anchor
-  const [route, anchor] = location.hash.replace(/^#\/?/, "").split("#");
+  const f = location.hash.slice(1), old = f.startsWith("/"), here = viewOf(location.pathname);
+  if (started && f && !old && !f.includes("=") && here === S.view) return false; // in-page anchor
+  started = true;
+  const [route, was] = old ? f.slice(1).split("#") : [`${here}?${f.includes("=") ? f : ""}`, f.includes("=") ? "" : f];
   const [view, query] = route.split("?");
+  const anchor = was || new URLSearchParams(query || "").get("at") || "";
   S.view = VIEWS.includes(view) ? view : "home";
   if (view === "start") { S.view = "craft"; S.step = 1; } // the old questionnaire
   if (view === "system") { S.view = "controls"; S.fw = SYSTEM_FW; } // old links
@@ -31,7 +35,7 @@ export function readHash() {
   S.article = ARTICLES.includes(p.get("a")) ? p.get("a") : "";
   const ch = CHAPTER_MOVED[p.get("c")] || p.get("c");
   S.chapter = CHAPTERS.some((c) => c.id === ch) ? ch : CHAPTERS[0].id;
-  let old = S.view === "guide" && CRAFT_FROM[ch] ? CRAFT_FROM[ch] : ""; // chapters that became steps
+  let moved = S.view === "guide" && CRAFT_FROM[ch] ? CRAFT_FROM[ch] : ""; // chapters that became steps
   // the tabs and steps the cyber risks had before; the library and a scenario's page are #/scenarios
   const rtab = p.get("tab"), step = p.get("step") || "";
   if (S.view === "translations") S.tr = trFromHash(p);
@@ -42,13 +46,13 @@ export function readHash() {
   S.topic = p.get("topic") || "";
   S.topicNew = !!S.topic; // open it and go to it once, when the address is followed
   if (S.view === "risks") {
-    if (step === "1") old = "profile";
+    if (step === "1") moved = "profile";
     else S.rkStep = ["register", "ciso"].includes(rtab) || step === "3" || step === "scenarios" ? "scenarios" : "landscape";
-  } else if (S.view === "craft" && step && !CRAFT_STEPS.includes(step)) old = step;
-  if (old) {
-    const o = oldStep(old);
+  } else if (S.view === "craft" && step && !CRAFT_STEPS.includes(step)) moved = step;
+  if (moved) {
+    const o = oldStep(moved);
     S.view = o.step === "risks" ? "risks" : "craft";
-    if (o.step === "risks") S.rkStep = o.name; else S.step = stepNo(o.step === "isms" && old === "profile" && !p.has("s") && !(W.sectors && W.sectors.length) ? "who" : o.step);
+    if (o.step === "risks") S.rkStep = o.name; else S.step = stepNo(o.step === "isms" && moved === "profile" && !p.has("s") && !(W.sectors && W.sectors.length) ? "who" : o.step);
     if (o.topic && !S.topic) { S.topic = o.topic; S.topicNew = true; }
   } else if (S.view === "craft" && step) S.step = stepNo(step);
   if (S.view === "craft") {
@@ -80,7 +84,7 @@ export function readHash() {
   if (S.view === "checklist") S.doc = p.get("doc") || "";
   if (S.view === "mapping") S.mid = { id: p.get("id") || "", fw: p.get("fw") || "", c: p.get("c") || "" };
   // a mapping address without its key (a cut link, or typed by hand) opens the list of controls, where every mapping is
-  if (S.view === "mapping" && !S.mid.id) { S.view = "controls"; S.mid = null; history.replaceState(null, "", "#/controls" + (p.has("fw") ? `?fw=${encodeURIComponent(p.get("fw"))}` : "")); }
+  if (S.view === "mapping" && !S.mid.id) { S.view = "controls"; S.mid = null; history.replaceState(null, "", siteBase() + "controls" + (p.has("fw") ? `#fw=${encodeURIComponent(p.get("fw"))}` : "")); }
   if (S.view === "scenarios") {
     S.sid = p.get("id") || "";
     S.scClass = p.get("cls") || "";
@@ -91,7 +95,7 @@ export function readHash() {
 }
 export function writeHash() {
   const p = new URLSearchParams();
-  p.set("lang", S.lang);
+  if (S.lang !== CFG.defaultLang || S.lang !== ownLang()) p.set("lang", S.lang); // the usual language needs no word in the address
   if (S.sectors.length) p.set("s", S.sectors.join(","));
   if (S.view === "controls" && S.fw !== SYSTEM_FW) {
     p.set("fw", S.fw); p.set("only", S.only ? "1" : "0");
@@ -131,6 +135,7 @@ export function writeHash() {
   if (S.view === "checklist" && S.doc) p.set("doc", S.doc);
   if (S.view === "text" && S.text) { p.delete("s"); p.set("id", S.text.id); if (S.text.part) p.set("part", S.text.part); if (S.text.ref) p.set("ref", S.text.ref); }
   if (S.view === "mapping" && S.mid) { p.delete("s"); p.set("id", S.mid.id); p.set("fw", S.mid.fw); p.set("c", S.mid.c); }
-  const next = `#/${S.view}?${p.toString().replace(/%2C/g, ",")}`; // plain commas: s=finance,personal-data
-  if (location.hash !== next) history.replaceState(null, "", next);
+  const q = p.toString().replace(/%2C/g, ","); // plain commas: s=finance,personal-data
+  const next = `${siteBase()}${S.view === "home" ? "" : S.view}${q ? `#${q}` : ""}`;
+  if (location.href !== next) history.replaceState(null, "", next);
 }

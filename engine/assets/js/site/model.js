@@ -217,7 +217,7 @@ export const industries = () => D.sectors.filter((x) => x.selectable === "yes" &
 // CSF subcategories expand to SP 800-53 through the NIST mapping (map_csf-2.0_sp800-53r5.csv).
 export const profilesOf = (kind) => D.profiles.filter((p) => p.kind === kind).sort((a, b) => +a.sort - +b.sort);
 
-// ------------------------------------------------------------------ legal parameters (#/parameters)
+// ------------------------------------------------------------------ legal parameters (/parameters)
 // data/parameters.csv (the country's tools/parameters/extract.py): deadlines, frequencies and minimums read out of «Параметр за
 // законом». Two views: the baseline profiles side by side per SP 800-53 measure, and every value in a
 // table with filters. The free text of the parameter stays the source; every row links to its mapping.

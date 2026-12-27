@@ -6,7 +6,7 @@ import { groundsOf, mKey, verDate } from "./model.js";
 export function dataStatus(ms) {
   const checked = ms.filter((m) => m.review_status === "reviewed").length;
   const interp = ms.filter((m) => groundsOf(m)).length;
-  return `<p class="data-status">${esc(fmt(t("dsLine"), checked, ms.length))}${interp ? ` · ${esc(fmt(t("dsInterp"), interp))}` : ""} · <a href="#/about#${esc(t("dsAnchor"))}">${esc(t("dsWhat"))}</a></p>`;
+  return `<p class="data-status">${esc(fmt(t("dsLine"), checked, ms.length))}${interp ? ` · ${esc(fmt(t("dsInterp"), interp))}` : ""} · <a href="about#${esc(t("dsAnchor"))}">${esc(t("dsWhat"))}</a></p>`;
 }
 export const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 export const REVIEW_HEAD = ["provision_id", "framework", "control", "verdict", "proposed_control", "comment", "reviewer", "credit", "data_version", "outcome", "note"];

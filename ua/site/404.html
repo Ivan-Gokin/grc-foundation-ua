@@ -16,18 +16,18 @@
   p { color: var(--muted); }
 </style>
 <script>
-  // Resolves this project's ELI identifiers (…/grc-foundation-ua/eli/ua/vru/law/2017/2163-viii) to the act
+  // Resolves this project's ELI identifiers (…/isms-kreslenyk.github.io/eli/ua/vru/law/2017/2163-viii) to the act
   // in the register. GitHub Pages serves this file for any path that has no file of its own.
   (function () {
     var path = decodeURIComponent(location.pathname);
     var i = path.indexOf("/eli/");
-    var base = i >= 0 ? path.slice(0, i + 1)
-      : (/\.github\.io$/.test(location.hostname) ? "/" + (path.split("/")[1] || "") + "/" : "/");
+    var base = "__BASE__"; // the site's own path, never one read from the address
     if (i >= 0) {
       var eli = path.slice(i + 1).replace(/\/(ukr|eng)\/?$/, "").replace(/\/$/, "");
-      location.replace(base + "#/sources?act=" + encodeURIComponent(eli));
+      location.replace(base + "sources#act=" + encodeURIComponent(eli));
       return;
     }
+    if (/^\/[^/\\].*[^/]\/$/.test(path) && path !== base) { location.replace(path.slice(0, -1) + location.hash); return; } // /craft/ -> /craft
     window.__home = base;
   })();
 </script>

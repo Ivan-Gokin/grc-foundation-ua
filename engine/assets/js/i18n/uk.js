@@ -658,7 +658,7 @@ window.GRC_I18N.uk = {
   sysBaseNotBinding: "{1} не входить до обов'язкових для вашого профілю актів: для ваших систем його вимоги діють як умова, яку встановлює державний власник інформації, або за вашим рішенням. Профіль стосується лише таких систем: {0}.",
   csvPartial: "CSV містить лише аркуш заходів; обов'язки без відповідника, акти, органи й рішення — у файлі Excel.",
   footer: "Довідковий інструмент, не юридична консультація. Дані — CC BY 4.0, код — Apache-2.0.",
-  // reviews attributed to the pull request author (#/review, #/mapping)
+  // reviews attributed to the pull request author (/review, /mapping)
   rvTitle: "Рецензувати зіставлення",
   rvCta: "Перевірити 10 зіставлень",
   rvH1: "Перевірте {0} зіставлень",
@@ -796,7 +796,7 @@ window.GRC_I18N.uk = {
   mpDraft: "Зіставив {1}, {2}; статус у робочій книзі: {0}.",
   homeCheckedOnce: "Хоча б раз перевірено людиною: {0}.",
   thanksReviewed: "Рецензії зіставлень: {0}",
-  // review inbox (#/inbox) and discussions
+  // review inbox (/inbox) and discussions
   ibTitle: "Скринька рецензій",
   qlNone: "Показники ще не пораховано.",
   qlMetric: "Показник",
@@ -1085,7 +1085,7 @@ window.GRC_I18N.uk = {
   updCount_reviewed: "перевірено актів",
   updCount_scenario: "нові сценарії",
   updCount_scenario_v: "нові версії сценаріїв",
-  // legal parameters (#/parameters, data/parameters.csv)
+  // legal parameters (/parameters, data/parameters.csv)
   navParams: "Параметри за законом",
   prmTitle: "Параметри за законом",
   prmAi: "Значення прочитано машинно (ШІ) і перевірено вибірково, людина їх ще не вичитала. Першоджерело — текст параметра й акта: кожен рядок веде до свого зіставлення.",
@@ -1123,7 +1123,7 @@ window.GRC_I18N.uk = {
   prmU_character: "символів",
   prmU_percent: "%",
   prmU_attempt: "спроб",
-  // what a document must contain (#/checklist, data/doc_checklists.csv, #98) and the AI brief
+  // what a document must contain (/checklist, data/doc_checklists.csv, #98) and the AI brief
   navChecklist: "Що має містити документ",
   navChecklistD: "План реагування, план кіберзахисту, план безперервності: елементи з джерелами, експорт, перевірка чернетки",
   navTranslations: "Переклади",

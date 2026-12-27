@@ -1,5 +1,5 @@
 // What a document must contain, and the check of a draft.
-import { D, L, S, app, esc, fmt, focusHeading, setTitle, siteBase, t } from "./core.js";
+import { D, L, S, app, esc, fmt, focusHeading, go, setTitle, siteBase, t } from "./core.js";
 import { download, downloadWorkbook, loadXlsx } from "./files.js";
 import { craftHref, provUrl } from "./links.js";
 import { isNarrow } from "./lists.js";
@@ -10,7 +10,7 @@ import { scrollToAnchor } from "./pages.js";
 import { prmAct, prmVal } from "./parameters.js";
 import { writeHash } from "./route.js";
 
-// ------------------------------------------------------------------ what a document must contain (#/checklist, #98)
+// ------------------------------------------------------------------ what a document must contain (/checklist, #98)
 // data/documents.csv and data/doc_checklists.csv: every element of a key document traced to the provisions that ask
 // for it, filtered by the reader's profile with the engine's addressee logic (the same as the SoA), with the legal
 // values of data/parameters.csv. Exports to Excel and Markdown, a keyword check of a draft that runs in this browser
@@ -57,14 +57,14 @@ export function renderChecklist() {
   app.innerHTML = `<article class="page ck-page"><h1>${esc(t("ckTitle"))}</h1>
       <p class="lead-sm ck-lede">${esc(t("ckLede"))}</p>
       <details class="ai-flag"><summary><span class="badge ai-flag-badge">${esc(t("ckAiBadge"))}</span></summary><p class="notice">${esc(t("ckAi"))}</p></details>
-      <nav class="ck-docs" aria-label="${esc(t("ckDocsLabel"))}">${docs.map((d) => `<a class="rv-pill" href="#/checklist?doc=${esc(d.id)}${sq}"${d.id === doc.id ? ' aria-current="page" aria-pressed="true"' : ' aria-pressed="false"'}>${esc(L(d, "name"))}</a>`).join("")}</nav>
+      <nav class="ck-docs" aria-label="${esc(t("ckDocsLabel"))}">${docs.map((d) => `<a class="rv-pill" href="checklist#doc=${esc(d.id)}${sq}"${d.id === doc.id ? ' aria-current="page" aria-pressed="true"' : ' aria-pressed="false"'}>${esc(L(d, "name"))}</a>`).join("")}</nav>
       <label class="field ck-doc-pick"><span>${esc(t("ckDocsLabel"))}</span><select id="ck-doc">${docs.map((d) => `<option value="${esc(d.id)}"${d.id === doc.id ? " selected" : ""}>${esc(L(d, "name"))}</option>`).join("")}</select></label>
       <details class="ck-about"><summary>${esc(t("ckAbout"))}</summary><p class="ck-desc">${esc(L(doc, "description"))}</p></details>
       <div class="craft-card ck-profile" id="ck-profile"></div>
       <div id="ck-list" aria-live="polite"></div>
       <section class="craft-card ck-check" id="ck-check" aria-labelledby="ck-check-h"></section>
       <section class="craft-card ck-brief" id="ck-brief" aria-labelledby="ck-brief-h"></section></article>`;
-  app.querySelector("#ck-doc").onchange = (e) => { location.hash = `#/checklist?doc=${encodeURIComponent(e.target.value)}${sq}`; };
+  app.querySelector("#ck-doc").onchange = (e) => { go(`checklist#doc=${encodeURIComponent(e.target.value)}${sq}`); };
   drawCkList(doc);
   drawCkCheck(doc);
   drawCkBrief(doc);
@@ -78,7 +78,7 @@ function drawCkList(doc) {
   prof.innerHTML = S.sectors.length
     ? `<p class="hint">${esc(t("cs_profile"))}: ${esc(ckProfileText())} · <a href="${craftHref("isms")}">${esc(t("craftAdjust"))}</a></p>
         ${off ? `<label class="toggle"><input type="checkbox" id="ck-all"${CK.all ? " checked" : ""}><span>${esc(fmt(t("ckAll"), off))}</span></label>` : ""}`
-    : `<p>${esc(t("noOrgType"))} <a href="#/craft?step=who">${esc(t("noOrgTypeLink"))}</a></p>`;
+    : `<p>${esc(t("noOrgType"))} <a href="craft#step=who">${esc(t("noOrgTypeLink"))}</a></p>`;
   const all = prof.querySelector("#ck-all");
   if (all) all.onchange = () => { CK.all = all.checked; drawCkList(doc); drawCkCheck(doc); };
   const req = shown.filter((x) => x.s.status === "required").length;
@@ -129,7 +129,7 @@ function ckItemHtml({ it, s }) {
 }
 const ckFile = (doc) => `${doc.id}${S.sectors.length ? "_" + S.sectors.join("-") : ""}_${new Date().toISOString().slice(0, 10)}`;
 const ckDataLine = () => (D.meta ? fmt(t("dataVersion"), D.meta.version, D.meta.date) : "");
-const ckHref = (doc) => `${siteBase()}#/checklist?doc=${doc.id}&lang=${S.lang}${S.sectors.length ? `&s=${sParam()}` : ""}`;
+const ckHref = (doc) => `${siteBase()}checklist#doc=${doc.id}&lang=${S.lang}${S.sectors.length ? `&s=${sParam()}` : ""}`;
 
 // Excel: README, then the elements with their status for this profile, sources, legal values and blank columns for
 // the organisation's own work. The result of the local check, if any, goes in its own column.
@@ -261,7 +261,7 @@ function aiModeKey() {
 }
 export function aiProfileHtml() {
   const k = aiModeKey();
-  if (!k) return `<div class="craft-card ai-profile"><p>${esc(t("aiProfileNone"))} <a href="#/craft?step=who">${esc(t("noOrgTypeLink"))}</a></p></div>`;
+  if (!k) return `<div class="craft-card ai-profile"><p>${esc(t("aiProfileNone"))} <a href="craft#step=who">${esc(t("noOrgTypeLink"))}</a></p></div>`;
   const rows = [1, 2, 3].map((m) => `<tr><th scope="row">${esc(t("aiMode" + m))}</th><td><span class="badge ai-v ai-v-${esc(t(`aiV_${k}_${m}`))}">${esc(t("aiVerdict_" + t(`aiV_${k}_${m}`)))}</span> ${esc(t(`aiW_${k}_${m}`))}</td></tr>`).join("");
   return `<div class="craft-card ai-profile"><p class="hint">${esc(t("cs_profile"))}: ${esc(ckProfileText())} · <a href="${craftHref("isms")}">${esc(t("craftAdjust"))}</a></p>
       <div class="table-wrap"><table class="system ai-modes"><thead><tr><th scope="col">${esc(t("aiColMode"))}</th><th scope="col">${esc(t("aiColYou"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -304,7 +304,7 @@ function drawCkBrief(doc) {
   const k = aiModeKey();
   box.innerHTML = `<h2 id="ck-brief-h">${esc(t("ckBriefH"))}</h2>
       <p>${esc(t("ckBriefLede"))}</p>
-      <p class="${k === "secret" || k === "official" ? "craft-notice" : "hint"}">${esc(k ? t("ckBriefMode_" + k) : t("aiProfileNone"))} <a href="#/guide?c=ai">${esc(t("ckBriefGuide"))}</a></p>
+      <p class="${k === "secret" || k === "official" ? "craft-notice" : "hint"}">${esc(k ? t("ckBriefMode_" + k) : t("aiProfileNone"))} <a href="guide#c=ai">${esc(t("ckBriefGuide"))}</a></p>
       <div class="ck-fields">${ckPh(doc.id).map((p) => `<label class="field"><span>${esc(t("ckPh_" + p))} <code>{{${p}}}</code></span>
         <input type="text" data-ph="${p}" autocomplete="off" value="${esc(CK.ph[p] || "")}"${p === "SECTOR" && S.sectors.length ? ` placeholder="${esc(ckProfileText())}"` : ""}></label>`).join("")}</div>
       <p class="hint">${esc(t("ckBriefLocal"))}</p>

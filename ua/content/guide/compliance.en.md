@@ -6,7 +6,7 @@ Your Statement of Applicability covers the organisation. Each information system
 
 The management system says what the organisation commits to. Each information system then needs specific technical and organisational controls with their parameters set. Ukrainian system-level requirements are built on NIST SP 800-53 (Security and Privacy Controls for Information Systems and Organizations).
 
-If the information you process calls for them, the section “Your information systems” at the bottom of [“Your ISMS”](#/craft?step=isms) lists the NIST SP 800-53 controls for your profile; the full view is in [Controls → Information system](#/controls?fw=sp800-53r5). Pick the baseline profile for the kind of information in the system. Each control shows where the requirement comes from: the baseline profile, the cyber protection plan or legislation. Start with the controls that are not in the baseline profile: they are the ones most often missed.
+If the information you process calls for them, the section “Your information systems” at the bottom of [“Your ISMS”](craft#step=isms) lists the NIST SP 800-53 controls for your profile; the full view is in [Controls → Information system](controls#fw=sp800-53r5). Pick the baseline profile for the kind of information in the system. Each control shows where the requirement comes from: the baseline profile, the cyber protection plan or legislation. Start with the controls that are not in the baseline profile: they are the ones most often missed.
 
 ## A starting map for a public authority or a CI operator
 
@@ -19,6 +19,6 @@ If you are starting work in a public authority or at a critical infrastructure o
 5. **Design incident response** with mandatory reporting to CERT-UA from the start: classification by severity and deadlines.
 6. **Find the overlaps early.** If you are implementing an ISMS, decide which controls the systems inherit from the ISMS level, so you do not run two parallel projects or repeat the same thing system by system.
 
-How the documents behind this map connect is shown by the [key chains](#/sources?scope=core#chain-system-baseline).
+How the documents behind this map connect is shown by the [key chains](sources#scope=core&at=chain-system-baseline).
 
-When the requirements for the organisation and for each system exist as data, they can be checked automatically: [GRC engineering](#/guide?c=grc).
+When the requirements for the organisation and for each system exist as data, they can be checked automatically: [GRC engineering](guide#c=grc).

@@ -1,6 +1,6 @@
 # GRC engineering
 
-<p class="chapter-lead">What you build when you <a href="#/craft?step=who">build your Statement of Applicability</a> is the foundation for automating controls: a minimal, integrated set of requirements for each asset.</p>
+<p class="chapter-lead">What you build when you <a href="craft#step=who">build your Statement of Applicability</a> is the foundation for automating controls: a minimal, integrated set of requirements for each asset.</p>
 
 *Covers: ISO/IEC 27001:2022, clauses 5-10 · harmonised structure of ISO management system standards · NIST CSF 2.0, GOVERN function*
 
@@ -28,7 +28,7 @@ ISO management system standards share the same clauses 4-10, so they can be run 
 | Element | ISO clause | What to integrate |
 |---|---|---|
 | Context and scope | 4 | One context description for all systems (your profile) |
-| Leadership and policy | 5 | One top-level policy, [roles and authorities](#/guide?c=roles) |
+| Leadership and policy | 5 | One top-level policy, [roles and authorities](guide#c=roles) |
 | Risks and opportunities | 6 | One risk assessment method with different impact categories |
 | Documented information | 7.5 | One set of rules for creating, approving and reviewing documents |
 | Competence and awareness | 7.2-7.3 | One training programme |
@@ -36,9 +36,9 @@ ISO management system standards share the same clauses 4-10, so they can be run 
 | Management review | 9.3 | One meeting, one record |
 | Nonconformity and improvement | 10 | One corrective action log |
 
-**Where to start.** With the document pyramid: policies, standards, procedures, instructions and records. How to build it and write policies that are followed: [ISMS policy examples and templates](#/articles?a=isms-policy-case-studies). Every requirement in the register and every control needs an owner.
+**Where to start.** With the document pyramid: policies, standards, procedures, instructions and records. How to build it and write policies that are followed: [ISMS policy examples and templates](articles#a=isms-policy-case-studies). Every requirement in the register and every control needs an owner.
 
-**Records management.** Ukrainian records management requirements (including DSTU 4163:2020) are in the [Acts](#/sources?scope=core&records=1) once you turn on "records management requirements". For public authorities and state-owned enterprises they are the basis of document control (clause 7.5).
+**Records management.** Ukrainian records management requirements (including DSTU 4163:2020) are in the [Acts](sources#scope=core&records=1) once you turn on "records management requirements". For public authorities and state-owned enterprises they are the basis of document control (clause 7.5).
 
 ## Tools and machine-readable data
 
@@ -48,9 +48,9 @@ The tables from this project are fine for getting started. It is time for a GRC 
 - preparing for an audit takes weeks;
 - you cannot tell which requirements are affected if a control stops working.
 
-How to choose: [GRC systems overview](#/articles?a=grc-systems-overview).
+How to choose: [GRC systems overview](articles#a=grc-systems-overview).
 
-Once the register and the mappings exist as data, legal changes become data changes, and each SoA row can be linked to an evidence source (logs, scanner reports, ticket records) and checked automatically. How to bring this project's data into a GRC system: [Methodology](#/method#import-into-grc-systems). Downloads: [Methodology, open data](#/method#open-data).
+Once the register and the mappings exist as data, legal changes become data changes, and each SoA row can be linked to an evidence source (logs, scanner reports, ticket records) and checked automatically. How to bring this project's data into a GRC system: [Methodology](method#import-into-grc-systems). Downloads: [Methodology, open data](method#open-data).
 
 **Result.** Policies and procedures linked to the Statement of Applicability or target profile; a responsibility matrix; an internal audit plan and a management review schedule.
 

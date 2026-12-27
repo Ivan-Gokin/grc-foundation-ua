@@ -247,7 +247,7 @@ def site_data(d):
 # ---------- Atom feeds ----------
 
 def page_url(site, sid=None):
-    return site.rstrip("/") + (f"/#/scenarios?id={sid}" if sid else "/#/risks")
+    return site.rstrip("/") + (f"/scenarios#id={sid}" if sid else "/risks")
 
 
 def entry_html(s, lists, lang):

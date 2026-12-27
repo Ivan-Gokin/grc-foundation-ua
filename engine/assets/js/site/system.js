@@ -114,7 +114,7 @@ export function drawSystems(box) {
       <div class="topics" id="sys-list"></div>
       ${all.rows.some((c) => c._acts.length) ? `<p class="hint">${esc(t("sysActsOrgNote"))}</p>` : ""}
       <p class="hint">${esc(t("sysPreview"))} ${S.lang === "uk" ? esc(t("sysMachine")) : ""}</p>
-      <p class="aa-links"><a href="#/controls?fw=${SYSTEM_FW}&b=${esc(S.baseline)}&s=${sParam()}" id="sys-full">${esc(t("sideFull"))}</a></p></div>
+      <p class="aa-links"><a href="controls#fw=${SYSTEM_FW}&b=${esc(S.baseline)}&s=${sParam()}" id="sys-full">${esc(t("sideFull"))}</a></p></div>
       ${bar(barText(count(all.rows)))}`;
   const list = box.querySelector("#sys-list");
   const draw = () => {
@@ -202,7 +202,7 @@ function ismsLinks(byCsf, byIso) {
   };
 }
 // craft = true on the path: the reader's choice in the ISMS step, as craftRows (the mandatory drivers and those of the
-// recommended acts accepted there); the #/controls system view keeps its own «recommended documents» toggle
+// recommended acts accepted there); the /controls system view keeps its own «recommended documents» toggle
 function systemRows(craft) {
   const exp = expandedSectors();
   const planSrc = new Set(profilesOf("plan").map((p) => p.source_id));
