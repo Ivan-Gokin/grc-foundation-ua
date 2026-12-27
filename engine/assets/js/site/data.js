@@ -1,64 +1,60 @@
-// Loading: every table the site reads, and the indexes built from them.
-import { D, FILES, linkKey, loadCsv } from "./core.js";
-import { E, mKey } from "./model.js";
+// Loading: the site's data in four files, and the indexes built from them.
+import { D, linkKey } from "./core.js";
+import { E } from "./model.js";
 import { initQuiz } from "./profile.js";
 import { indexReviews } from "./reviews.js";
 
 // ------------------------------------------------------------------ data
-// Everything the pages need, fetched at once. provisions and mappings come from the site's lighter copies (data/site/,
-// engine/scripts/build.py); the mappings' texts (parameter set by law, notes) load separately, see ensureTexts().
-const optional = (p, empty) => p.catch(() => empty);
+// The public tables packed by engine/scripts/build.py (site_bundles) into four files, by when a page needs them:
+// start.json for every page, rest.json for the register, the systems and the pages off the path, words.json (what each
+// provision says) and notes.json (what the act sets for a control, the author's notes). The page names the first one with its version.
+const asked = {}; // a file asked for ahead of its use (prefetch) is not fetched twice
+const load = (name) => {
+  const tag = document.getElementById("site-data");
+  const p = asked[name] || fetch(tag ? tag.href.replace("/start.json", `/${name}.json`) : `data/site/${name}.json`)
+    .then((r) => { if (!r.ok) throw new Error(`${name}.json: HTTP ${r.status}`); return r.json(); });
+  delete asked[name];
+  return p;
+};
+export const prefetch = (names) => names.forEach((n) => { asked[n] = load(n); asked[n].catch(() => {}); });
+const rowsOf = ({ cols, rows }) => rows.map((r) => { const o = {}; for (let i = 0; i < cols.length; i++) o[cols[i]] = r[i]; return o; });
+const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
+const bySort = (rows) => rows.sort((a, b) => +a.sort - +b.sort);
+const group = (rows, key) => { const out = {}; rows.forEach((r) => (out[r[key]] = out[r[key]] || []).push(r)); return out; };
+const tablesOf = (file) => {
+  const out = {};
+  Object.entries(file.tables).forEach(([name, table]) => { out[name.replace(/\.csv$/, "")] = rowsOf(table); D.rowCounts[name] = table.rows.length; });
+  return out;
+};
 export async function loadAll() {
-  const json = (f) => fetch(`data/${f}`).then((r) => r.json());
-  const [tables, revs, cix, meta, pkg, params, ckDocs, ckItems, sample, country] = await Promise.all([Promise.all(FILES.map(loadCsv)),
-    optional(loadCsv("reviews.csv"), []), optional(loadCsv("corpus-index.csv"), []),
-    optional(json("meta.json"), null), optional(json("datapackage.json"), null), optional(loadCsv("parameters.csv"), []),
-    optional(loadCsv("documents.csv"), []), optional(loadCsv("doc_checklists.csv"), []), optional(loadCsv("review_sample.csv"), []), json("country.json")]);
-  const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
-  const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, mIso, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx, topics, ctlTopics] = tables;
+  const file = await load("start");
+  D.rowCounts = {};
+  const T = tablesOf(file), { sources, sectors, provisions: provs, mappings: maps, policies: pols, source_relations: rels } = T;
+  const country = file.country, types = T.source_types, profiles = T["sp800-53/profiles"], appl = T.applicability;
+  const iso = T["controls_iso27001-2022"], csf = T["controls_csf-2.0"];
   // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (engine/assets/js/engine.js)
   // what the code has to know about the country: names, kinds of acts, notices (country.json)
   D.country = country;
   D.actNames = Object.fromEntries(["uk", "en"].map((l) => [l, country.act_names[l].map(([re, to]) => [new RegExp(re), to])]));
   KrEngine.indexCore(D, { sources, sectors, appl, provs, maps, country });
   Object.assign(E, KrEngine.create(D));
-  initQuiz(quiz);
+  initQuiz(T.questionnaire);
   D.sourceByEli = by(sources, "eli");
   D.types = by(types);
   D.typeOrder = types.map((r) => r.id);
-  D.groups = groups.sort((a, b) => +a.sort - +b.sort);
-  D.decById = by(decs);
-  // The country's approximation of EU acts (data/approximation.csv), shown on the act's row in the register
-  D.approxById = by(approx, "source_id");
+  D.groups = bySort(T.sector_groups);
   D.polById = by(pols);
   // the parts of an ISMS, and the one each control belongs to
-  D.topics = topics.sort((a, b) => +a.sort - +b.sort);
-  D.topicOf = Object.fromEntries(ctlTopics.map((r) => [`${r.framework_id}|${r.control_id}`, r.topic_id]));
+  D.topics = bySort(T.topics);
+  D.topicOf = Object.fromEntries(T.control_topics.map((r) => [`${r.framework_id}|${r.control_id}`, r.topic_id]));
   D.cisBySub = {};
-  csfPols.forEach((r) => (D.cisBySub[r.csf_id] = D.cisBySub[r.csf_id] || []).push(r.policy_id));
-  D.relsOut = {}; D.relsIn = {};
-  rels.forEach((r) => {
-    (D.relsOut[r.source_id] = D.relsOut[r.source_id] || []).push(r);
-    (D.relsIn[r.related_id] = D.relsIn[r.related_id] || []).push(r);
-  });
-  D.frameworks = fws.sort((a, b) => +a.sort - +b.sort);
+  T.csf_policies.forEach((r) => (D.cisBySub[r.csf_id] = D.cisBySub[r.csf_id] || []).push(r.policy_id));
+  D.relsOut = group(rels, "source_id"); D.relsIn = group(rels, "related_id");
+  D.frameworks = bySort(T.frameworks);
   D.orgFrameworks = D.frameworks.filter((f) => f.tier === "organisation");
-  D.controls = { "iso27001-2022": iso.sort((a, b) => +a.sort - +b.sort), "csf-2.0": csf.sort((a, b) => +a.sort - +b.sort) };
+  D.controls = { "iso27001-2022": bySort(iso), "csf-2.0": bySort(csf) };
   D.controlById = { "iso27001-2022": by(iso), "csf-2.0": by(csf) };
-  D.b53 = b53;
   D.profiles = profiles;
-  D.chains = chains.sort((a, b) => +a.sort - +b.sort);
-  // the map of the national cybersecurity system
-  D.actors = actors.sort((a, b) => +a.sort - +b.sort);
-  D.actorById = by(actors);
-  D.actorRels = actorRels;
-  D.actorActs = {};
-  actorActs.forEach((r) => (D.actorActs[r.actor_id] = D.actorActs[r.actor_id] || []).push(r));
-  D.typesByActor = {};
-  types.forEach((r) => { if (r.actor) (D.typesByActor[r.actor] = D.typesByActor[r.actor] || []).push(r.id); });
-  D.chainSteps = {};
-  steps.forEach((r) => (D.chainSteps[r.chain_id] = D.chainSteps[r.chain_id] || []).push(r));
-  Object.values(D.chainSteps).forEach((list) => list.sort((a, b) => +a.step - +b.step));
   // provisions of each act that appear in a mapping: "where the requirements live" in the chains
   D.mappedProvs = {};
   const linked = new Set(); // provisions with any mapping row, «—» (no counterpart) included
@@ -74,43 +70,51 @@ export async function loadAll() {
   D.checkedActs = new Set(Object.entries(D.provsBySource).filter(([, ps]) => ps.length
     && ps.every((p) => !["substantive", "recommendation"].includes(p.provision_type) || linked.has(p.id))).map(([id]) => id));
   D.profileSources = new Set(profiles.filter((x) => x.kind === "baseline" || x.kind === "sector").map((x) => x.source_id));
-  D.csfTo53 = {};
-  m53.forEach((r) => (D.csfTo53[r.csf_id] = D.csfTo53[r.csf_id] || []).push(r.sp800_53_id));
-  D.isoTo53 = {};
-  mIso.forEach((r) => (D.isoTo53[r.iso_id] = D.isoTo53[r.iso_id] || []).push(r.sp800_53_id));
-  D.meta = meta; D.pkg = pkg;
-  D.rowCounts = Object.fromEntries(FILES.map((f, i) => [f.replace(/^site\//, ""), tables[i].length]));
-  // the reviews and the source ledger are optional, so a site built before they existed still opens
-  indexReviews(revs);
-  D.rowCounts["reviews.csv"] = revs.length;
+  D.meta = file.meta;
+  // reviews.csv: one reviewer's verdict on one link
+  indexReviews(T.reviews);
+  // legal parameters read out of the mappings (data/parameters.csv, /parameters)
+  D.params = T.parameters;
+  D.paramById = by(T.parameters);
+  D.ckDocs = T.documents; // the documents that have a checklist
+  D.decById = by(T.decisions);
+}
+// ------------------------------------------------------------------ the rest, when a page needs it (render.js) or in the background
+const join = (table, to) => rowsOf(table).forEach((r) => { if (to[r.id]) Object.assign(to[r.id], r); });
+const once = (run) => { let p = null; return () => (p = p || run().catch((e) => { p = null; throw e; })); };
+export const ensureRest = once(async () => {
+  const file = await load("rest"), T = tablesOf(file);
+  join(file.long["sources.csv"], D.sourceById);
+  join(file.long["decisions.csv"], D.decById);
+  D.pkg = file.package;
+  // The country's approximation of EU acts (data/approximation.csv), shown on the act's row in the register
+  D.approxById = by(T.approximation, "source_id");
+  D.b53 = T["sp800-53/baselines_ua"];
+  const pairs = (rows, key) => Object.fromEntries(Object.entries(group(rows, key)).map(([k, rs]) => [k, rs.map((r) => r.sp800_53_id)]));
+  D.csfTo53 = pairs(T["sp800-53/map_csf-2.0_sp800-53r5"], "csf_id");
+  D.isoTo53 = pairs(T["sp800-53/map_sp800-53r5_iso27001-2022"], "iso_id");
+  D.chains = bySort(T.chains);
+  D.chainSteps = group(T.chain_steps.sort((a, b) => +a.step - +b.step), "chain_id");
+  // the map of the national cybersecurity system
+  D.actors = bySort(T.actors);
+  D.actorById = by(T.actors);
+  D.actorRels = T.actor_relations;
+  D.actorActs = group(T.actor_acts, "actor_id");
+  D.typesByActor = {};
+  Object.values(D.types).forEach((r) => { if (r.actor) (D.typesByActor[r.actor] = D.typesByActor[r.actor] || []).push(r.id); });
   // the random sample that measures the share of errors (data/review_sample.csv, engine/scripts/reviews.py sample), in its order
-  D.sample = sample.map((r) => linkKey(r.provision_id, r.framework, r.control));
-  D.rowCounts["review_sample.csv"] = sample.length;
-  // legal parameters read out of the mappings (data/parameters.csv, /parameters); optional like the reviews
-  D.params = params;
-  D.paramById = by(params);
-  D.rowCounts["parameters.csv"] = params.length;
-  // what a document must contain (data/documents.csv, data/doc_checklists.csv, /checklist); optional like the reviews
-  D.ckDocs = ckDocs; D.ckItems = ckItems;
-  D.rowCounts["documents.csv"] = ckDocs.length; D.rowCounts["doc_checklists.csv"] = ckItems.length;
-  D.corpus = {};
-  cix.forEach((r) => (D.corpus[r.source_id] = D.corpus[r.source_id] || []).push(r));
-}
-// The mappings' texts (parameter set by law, notes) and the provisions' words and caveats: pages that show or export them wait
-// for them; the rest do not. fetchTexts() starts the download (at boot, for a page that needs them), ensureTexts()
-// puts them into the loaded data.
-let textsFetch = null, textsLoading = null, wordsLoading = null;
+  D.sample = T.review_sample.map((r) => linkKey(r.provision_id, r.framework, r.control));
+  D.ckItems = T.doc_checklists; // what a document must contain (/checklist)
+  D.corpus = group(T["corpus-index"], "source_id");
+  D.rest = true;
+});
 // the provisions' words alone: the search in the header needs no more
-export const ensureWords = () => (wordsLoading = wordsLoading || loadCsv("site/provision_texts.csv")
-  .then((rows) => { rows.forEach((r) => { const pr = D.provById && D.provById[r.id]; if (pr) Object.assign(pr, r); }); return rows; })
-  .catch((e) => { wordsLoading = null; throw e; }));
-export const fetchTexts = () => (textsFetch = textsFetch || Promise.all([loadCsv("site/mapping_texts.csv"), ensureWords()])
-  .catch((e) => { textsFetch = null; throw e; }));
-export function ensureTexts() {
-  if (!textsLoading) textsLoading = fetchTexts().then(([maps, notes]) => {
-    maps.forEach((r) => { const m = D.mapByKey[mKey(r)]; if (m) { m.parameter_uk = r.parameter_uk; m.notes_uk = r.notes_uk; } });
-    notes.forEach((r) => { const pr = D.provById[r.id]; if (pr) Object.assign(pr, r); });
-    D.texts = true;
-  }).catch((e) => { textsLoading = null; throw e; });
-  return textsLoading;
-}
+export const ensureWords = once(async () => {
+  join(await load("words"), D.provById);
+});
+export const ensureTexts = once(async () => {
+  const [notes] = await Promise.all([load("notes"), ensureWords(), ensureRest()]);
+  notes.rows.forEach(([key, param, note]) => { const m = D.mapByKey[key]; if (m) { m.parameter_uk = notes.texts[param]; m.notes_uk = notes.texts[note]; } });
+  D.texts = true;
+});
+ensureRest.files = ["rest"]; ensureTexts.files = ["rest", "words", "notes"];

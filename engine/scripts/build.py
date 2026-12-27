@@ -359,6 +359,58 @@ def bust_cache(page):
     page.write_text(text.replace("</head>", preload + "</head>", 1), encoding="utf-8")
 
 
+# What the site loads (data/site/*.json): the public tables as they are, packed into four files by when a page needs them.
+# start: every page; rest: the register, the systems and the other tables off the main path; words: the provisions' own
+# words; notes: the mappings' texts, each distinct text once. The words and notes are most of the weight.
+SITE_START = ["sources.csv", "source_types.csv", "sectors.csv", "sector_groups.csv", "applicability.csv", "source_relations.csv",
+              "provisions.csv", "mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
+              "sp800-53/profiles.csv", "policies.csv", "csf_policies.csv", "questionnaire.csv", "topics.csv", "control_topics.csv",
+              "decisions.csv", "parameters.csv", "documents.csv", "reviews.csv"]
+SITE_REST = ["sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/map_sp800-53r5_iso27001-2022.csv",
+             "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "approximation.csv",
+             "corpus-index.csv", "review_sample.csv", "doc_checklists.csv"]
+# long columns of the start tables: they come with the rest and are joined to their rows by id
+SITE_LONG = {"sources.csv": ["comment_uk", "checked_edition", "concerns_uk", "concerns_en", "act_condition_uk", "act_condition_en",
+                             "mapping_scope_uk", "mapping_scope_en"],
+             "decisions.csv": ["statement_uk", "statement_en"]}
+WORDS = ["summary_uk", "summary_en", "notes"]
+MAP_TEXTS = ["parameter_uk", "notes_uk"]
+
+
+def site_bundles(meta):
+    """Write data/site/*.json and name the first one in the page, so the browser fetches it together with the scripts.
+    One version, the hash of all four, goes into their addresses: a page never mixes the data of two releases."""
+    data = OUT / "data"
+
+    def table(name, drop=(), keep=None):
+        with open(data / name, encoding="utf-8-sig", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        cols = [c for c in (keep or (rows[0] if rows else [])) if c not in drop]
+        return {"cols": cols, "rows": [[r[c] for c in cols] for r in rows]}
+    drop = {**SITE_LONG, "mappings.csv": MAP_TEXTS,
+            "provisions.csv": [*WORDS, "act_condition_uk", "act_condition_en", "checked_edition"]}  # act-level fields: from sources.csv
+    texts, notes = {"": 0}, []
+    for pid, fw, ctl, *own in table("mappings.csv", keep=["provision_id", "framework_id", "control_id", *MAP_TEXTS])["rows"]:
+        if any(own):  # the key is the site's linkKey (core.js)
+            notes.append([f"{pid}|{fw}|{ctl or '—'}", *(texts.setdefault(x, len(texts)) for x in own)])
+    bundles = {
+        "start": {"tables": {n: table(n, drop.get(n, ())) for n in SITE_START}, "meta": meta,
+                  "country": json.loads((data / "country.json").read_text(encoding="utf-8"))},
+        "rest": {"tables": {n: table(n) for n in SITE_REST}, "long": {n: table(n, keep=["id", *cols]) for n, cols in SITE_LONG.items()},
+                 "package": json.loads((data / "datapackage.json").read_text(encoding="utf-8"))},
+        "words": table("provisions.csv", keep=["id", *WORDS]),
+        "notes": {"texts": list(texts), "rows": notes},
+    }
+    (data / "site").mkdir(exist_ok=True)
+    blobs = {n: json.dumps(b, ensure_ascii=False, separators=(",", ":")).encode("utf-8") for n, b in bundles.items()}
+    for n, blob in blobs.items():
+        (data / "site" / f"{n}.json").write_bytes(blob)
+    v = hashlib.sha256(b"".join(blobs.values())).hexdigest()[:10]
+    page = OUT / "index.html"
+    tag = f'  <link rel="preload" as="fetch" crossorigin id="site-data" href="data/site/start.json?v={v}">\n'
+    page.write_text(page.read_text(encoding="utf-8").replace("</head>", tag + "</head>", 1), encoding="utf-8")
+
+
 _POLICIES = {}
 
 
@@ -494,16 +546,6 @@ def main():
     write_readable(sources, sectors, provisions, mappings, frameworks, controls)
     write_csv(OUT / "data" / "provisions.csv", mapdata.PROVISION_FIELDS, provisions)
     write_csv(OUT / "data" / "mappings.csv", mapdata.MAPPING_FIELDS, mappings)
-    # the site's own lighter copies (data/site/): provisions without the act-level fields copied to every row (the site
-    # reads them from sources.csv); the provisions' own words and caveats and the mappings' texts in files of their own,
-    # which the site loads only on pages that show or export them: they are most of the weight
-    texts = ("parameter_uk", "notes_uk")
-    write_csv(OUT / "data" / "site" / "provisions.csv",
-              [f for f in mapdata.PROVISION_FIELDS if f not in ("act_condition_uk", "act_condition_en", "checked_edition", "notes", "summary_uk", "summary_en")], provisions)
-    write_csv(OUT / "data" / "site" / "provision_texts.csv", ["id", "summary_uk", "summary_en", "notes"], provisions)
-    write_csv(OUT / "data" / "site" / "mappings.csv", [f for f in mapdata.MAPPING_FIELDS if f not in texts], mappings)
-    write_csv(OUT / "data" / "site" / "mapping_texts.csv", ["provision_id", "framework_id", "control_id", *texts],
-              [m for m in mappings if any(m.get(f) for f in texts)])
     # reviews attributed to the pull request author (reviews/*.csv), one file for the site: each mapping's status, history and the reviewers it credits
     review_log = reviews.read_log()
     write_csv(OUT / "data" / "reviews.csv", reviews.FIELDS + ["file"], review_log)
@@ -576,6 +618,7 @@ def main():
     with zipfile.ZipFile(OUT / "oscal" / "kreslenyk-oscal.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in oscal_files:
             z.write(OUT / "oscal" / f, f)
+    site_bundles(meta)
     # the site without JavaScript: a page per act with an anchor per provision, llms.txt, sitemap.xml, robots.txt, and the
     # indexing switch ("indexing" in data/meta.json) applied to every page (engine/scripts/static_pages.py)
     n_pages = static_pages.write_all(OUT, meta, provisions, mappings, share=share)

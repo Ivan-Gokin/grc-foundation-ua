@@ -24,17 +24,23 @@ export function followFw() {
   W.sectors = S.sectors.slice();
   if (ORG_FWS.includes(S.fw)) W.fw = S.fw;
 }
+export const guideOf = (step) => `content/craft/${step}.${S.lang}.md`;
 export async function renderCraft() {
   followFw();
-  const n = S.step, step = CRAFT_STEPS[n - 1];
+  const n = S.step, step = CRAFT_STEPS[n - 1], text = guideOf(step);
   store.set(LAST_STEP_KEY, step);
+  // the step's text first: drawn after the step, it would push down what the reader has begun to read
+  if (mdCache[text] === undefined) {
+    await loadMd(text);
+    if (S.view !== "craft" || S.step !== n || text !== guideOf(step)) return;
+  }
   app.innerHTML = frameHtml(n, step);
   setTitle(t("ps_" + step));
   bindReset("craft#step=who");
   const box = document.getElementById("craft-answer");
   if (step !== "who" && !S.sectors.length) box.innerHTML = noProfile();
   else ({ who: stepWho, isms: drawTopics, systems: drawSystems, take: stepTake })[step](box);
-  if (!(await pageGuide(`content/craft/${step}.${S.lang}.md`, () => S.view === "craft" && S.step === n))) return;
+  if (!(await pageGuide(text, () => S.view === "craft" && S.step === n))) return;
   focusHeading(document.getElementById("craft-guide"));
   scrollToAnchor();
 }

@@ -38,7 +38,7 @@
       return q;
     }
     // «розд. II п. 6 ...», «розд. II гл. 8 п. 11»: the section first, then the point
-    if ((m = first.match(new RegExp(`^розд\\.\\s*(${ROMAN})\\s+(?:гл\\.\\s*\\d+\\s+)?(?=пп?\\.)`)))) { q.section = m[1]; first = first.slice(m[0].length); }
+    if ((m = first.match(new RegExp(`^розд\\.\\s*(${ROMAN})\\s+(?:гл\\.\\s*(\\d+)(?:\\s+(?=пп?\\.)|(?=\\s*(?:[,;–]|$)))|(?=пп?\\.))`)))) { q.section = m[1]; if (m[2]) q.chapter = m[2]; first = first.slice(m[0].length); }
     // «додаток 2 до Методичних рекомендацій ...»: an annex
     if ((m = first.match(/^додат(?:ок|ки)\s+(\d+)(?:\s*[–—-]\s*\d+)?(?:\s*\([^)]*\))?(?:\s+до\s+([А-ЯІЇЄҐ][^(;]*))?/))) {
       q.annex = m[1];
@@ -85,6 +85,15 @@
       if (a >= 0) return [a, i];
     }
     return a >= 0 ? [a, to] : null;
+  }
+
+  // «гл. 2» of a section: from its heading («2. Назва» without a full stop) to the next chapter's; null when the act has no such lines
+  function chapterRange(L, from, to, n) {
+    const head = (k, a) => { for (let i = a; i < to; i++) { const l = L[i].trim(); if (POINT(String(k)).test(l) && headingLike(l)) return i; } return -1; };
+    const a = head(n, from + 1);
+    if (a < 0) return null;
+    const b = head(+n + 1, a + 1);
+    return [a, b < 0 ? to : b];
   }
 
   // where the approved document starts: the ЗАТВЕРДЖЕНО whose title matches the document named in the reference, or the first
@@ -170,7 +179,7 @@
       return null;
     }
     if (q.code) {
-      const i = L.findIndex((l) => l.includes(q.code));
+      const i = L.findIndex((l) => l.replace(/\b([A-Z]{2})\. (?=[A-Z]{2}-\d)/g, "$1.").includes(q.code)); // «GV. RM-02»: a space some editions put into the code
       if (i >= 0) return { start: i, end: blockFrom(L, i, end, (l) => /\b[A-Z]{2}\.[A-Z]{2}-\d{2}\b/.test(l))[1], how: "code", matched: true };
     }
     if (q.art) {
@@ -188,11 +197,16 @@
       }
       return { start: a, end: b, how: "article", matched: true };
     }
+    if (q.chapter && !q.point) {
+      const r = sectionRange(L, 0, end, q.section), c = r && chapterRange(L, r[0], r[1], q.chapter);
+      return c ? { start: c[0], end: Math.min(c[1], c[0] + 60), how: "chapter", matched: true } : null;
+    }
     if (q.point) {
       const ds = docStart(L, q.doc);
       let from = ds.at, to = end;
       if (q.own) { from = 0; to = ds.at > 0 ? ds.at : end; }
       if (q.section) { const r = sectionRange(L, from, to, q.section) || sectionRange(L, 0, end, q.section); if (r) [from, to] = r; }
+      if (q.chapter) { const c = chapterRange(L, from, to, q.chapter); if (c) [from, to] = [c[0] + 1, c[1]]; }
       let a = findPoint(L, from, to, q.point);
       if (a < 0 && (from > 0 || to < end)) a = findPoint(L, 0, end, q.point);
       if (a < 0) return null;

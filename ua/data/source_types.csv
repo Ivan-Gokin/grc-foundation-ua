@@ -21,3 +21,7 @@ eu_act,19,EU,statute,Акт ЄС,EU act,Європейський Союз,Europe
 eu_proposal,20,EU,statute,Проєкт акта ЄС,EU proposal,Європейська комісія,European Commission,
 other,21,,,Інше,Other,,,
 ssscip_std,15.5,UA,standard,СТД (стандарт Держспецзв’язку),СТД (SSSCIP standard),ДНДІ ТКЗІ — орган стандартизації Держспецзв’язку,"ДНДІ ТКЗІ, the SSSCIP standardisation body",ssscip
+energy_order,11.1,UA,regulation,Наказ Міненерго,Ministry of Energy order,Міністерство енергетики України,Ministry of Energy of Ukraine,sector-reg
+nerc_resolution,11.2,UA,regulation,Постанова НКРЕКП,NEURC resolution,"Національна комісія, що здійснює державне регулювання у сферах енергетики та комунальних послуг",National Energy and Utilities Regulatory Commission,sector-reg
+nuclear_order,11.3,UA,regulation,Наказ Держатомрегулювання,SNRIU order,Державна інспекція ядерного регулювання України,State Nuclear Regulatory Inspectorate of Ukraine,sector-reg
+health_order,11.4,UA,regulation,Наказ МОЗ або НСЗУ,Ministry of Health or NHSU order,"Міністерство охорони здоров’я України, Національна служба здоров’я України","Ministry of Health of Ukraine, National Health Service of Ukraine",sector-reg

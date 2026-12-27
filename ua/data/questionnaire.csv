@@ -9,13 +9,13 @@ q1,yes,7,insurer,insurers,,,Страховик,Insurer
 q1,yes,8,nonbank,nonbank-fi,,,"Кредитна спілка, фінансова компанія або ломбард","Credit union, finance company or pawnshop"
 q1,yes,9,finance,finance,,,"Оператор платіжної системи, технологічний оператор чи інший учасник фінансового ринку","Payment system operator, technology operator or other financial-market participant"
 q1,yes,10,telecom,telecom,,,"Електронні комунікації: зв'язок, інтернет","Electronic communications: telecom, internet"
-q1,yes,11,infra,ics,,,"Енергетика, транспорт, водопостачання, промисловість","Energy, transport, water supply, industry"
-q1,yes,12,health,health,,,Охорона здоров'я,Healthcare
-q1,yes,13,platforms,platforms,,,Цифрові платформи,Digital platforms
-q1,yes,14,trust,trust,,,"Довірчі послуги, електронна ідентифікація","Trust services, electronic identification"
-q1,yes,15,vendors,vendors,,,Розробка програмного забезпечення чи обладнання,Software or hardware development
-q1,yes,16,suppliers,ict-suppliers;security-services,,,ІТ-послуги або послуги кібербезпеки для інших організацій,IT or cybersecurity services for other organisations
-q1,yes,17,other,,yes,,"Інше: торгівля, послуги, освіта тощо","Other: retail, services, education and so on"
+q1,yes,15,infra,ics,,,"Транспорт, водопостачання, промисловість","Transport, water supply, industry"
+q1,yes,16,health,health,,,Охорона здоров'я,Healthcare
+q1,yes,18,platforms,platforms,,,Цифрові платформи,Digital platforms
+q1,yes,19,trust,trust,,,"Довірчі послуги, електронна ідентифікація","Trust services, electronic identification"
+q1,yes,20,vendors,vendors,,,Розробка програмного забезпечення чи обладнання,Software or hardware development
+q1,yes,21,suppliers,ict-suppliers;security-services,,,ІТ-послуги або послуги кібербезпеки для інших організацій,IT or cybersecurity services for other organisations
+q1,yes,22,other,,yes,,"Інше: торгівля, послуги, освіта тощо","Other: retail, services, education and so on"
 q2,yes,17,pd,personal-data,,yes,Персональні дані клієнтів або працівників,Personal data of customers or employees
 q2,yes,18,sir,public-sir,,,Державні інформаційні ресурси,State information resources
 q2,yes,19,restricted,public-restricted,,,"Службова інформація (гриф «Для службового користування», ДСК)","Official information (marked “For official use”, DSK)"
@@ -48,3 +48,8 @@ q7,yes,44,supply2,state-suppliers-2,,,"Постачаємо для систем 
 q7,yes,45,supply3,state-suppliers-3,,,"Постачаємо для систем держави чи ОКІІ, наша система обробляє службову інформацію (III рівень)",We supply state systems or CII; our own system processes information for official use (level III)
 q7,yes,46,supply4,state-suppliers-4,,,"Постачаємо для систем держави чи ОКІІ, наша система обробляє державну таємницю (IV рівень)",We supply state systems or CII; our own system processes state secrets (level IV)
 q1,yes,2,stateCo,state-companies,,,"Акціонерне чи інше товариство, що належить державі (крім банків)",Joint-stock or other company owned by the state (except banks)
+q1,yes,11,energy,energy,,,"Енергетика: електроенергія, газ, нафта, вугілля","Energy: electricity, gas, oil, coal"
+q1,yes,12,energyLic,energy-licensees,,,"Маємо ліцензію НКРЕКП на електроенергію: виробництво, передача, розподіл або постачання","We hold a NEURC licence for electricity generation, transmission, distribution or supply"
+q1,yes,14,nuclear,nuclear,,,Атомна електростанція або системи керування для неї,Nuclear power plant or control systems for one
+q1,yes,17,mis,health-mis,,,"Медична інформаційна система (МІС), підключена до ЕСОЗ: ми її оператор або розробник",Medical information system (MIS) connected to the EHS: we operate or develop it
+q1,yes,13,gasLic,gas-licensees,,,"Маємо ліцензію НКРЕКП на природний газ: транспортування, зберігання або розподіл","We hold a NEURC licence for natural gas transmission, storage or distribution"

@@ -557,11 +557,32 @@ const TESTS = {
     return summary;
   },
 
+  // the path and the controls open before the long texts have come; what the reader has opened by then is filled in place
+  async "early-pages"(browser, base, fails) {
+    await withPage(browser, base, fails, "early pages", async (page) => {
+      let free; const held = new Promise((r) => { free = r; });
+      await page.route(/site\/(notes|words)\.json/, async (route) => { await held; await route.continue(); });
+      await page.goto(`${base}craft#lang=uk&step=isms&s=banks`);
+      await page.locator("details.topic > summary").nth(3).click();
+      const row = page.locator("details.topic[open] details.soa-detail").first();
+      await row.locator("> summary").click();
+      await row.locator(".prov-text.muted").first().waitFor({ timeout: 5000 })
+        .catch(() => fails.push("early pages: an open control does not say that its texts are on the way"));
+      const top = (await row.boundingBox()).y;
+      free();
+      await page.waitForFunction(() => { const d = document.querySelector("details.soa-detail[open]"); return d && d.querySelector(".prov-text") && !d.querySelector(".prov-text.muted"); }, null, { timeout: 15000 })
+        .catch(() => fails.push("early pages: the texts did not come into the open control"));
+      const now = await page.locator("details.topic[open] details.soa-detail").first().boundingBox();
+      if (!now || Math.abs(now.y - top) > 2) fails.push(`early pages: the open control moved by ${now ? Math.round(now.y - top) : "?"} px when the texts came`);
+    });
+    return "the texts come into what is open";
+  },
+
   async search(browser, base, fails) {
     const want = [["пароль", "A.5.17"], ["резервні копії", "A.8.13"], ["72 години", "A.5.24"], ["фаєрвол", "A.8.22"], ["backup", "A.8.13"], ["A.8.13", "A.8.13"]];
     await withPage(browser, base, fails, "search", async (page) => {
       const asked = [];
-      page.on("request", (r) => { if (/provision_texts\.csv/.test(r.url())) asked.push(r.url()); });
+      page.on("request", (r) => { if (/site\/words\.json/.test(r.url())) asked.push(r.url()); });
       await page.goto(`${base}home#lang=uk`);
       await page.waitForSelector("#hs-q");
       if (asked.length) fails.push("search: the start page loads the texts of the requirements before anyone searches");
