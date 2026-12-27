@@ -960,7 +960,7 @@ window.GRC_I18N.en = {
   navAboutWhatD: "Who makes it, why, and the state of the data", navMethodD: "How the acts are mapped to the controls", navGithubD: "The code and the data are open",
   searchLabel: "Search", searchOpen: "Open search", searchPh: "Find an act, a control or a scenario…",
   searchBrowse: "Browse the reference", searchTry: "Try",
-  searchGroup_acts: "Acts", searchGroup_iso: "ISO/IEC 27001 controls", searchGroup_csf: "NIST CSF 2.0 controls", searchGroup_sc: "Risk scenarios",
+  searchGroup_acts: "Acts", searchGroup_iso: "ISO/IEC 27001 controls", searchGroup_csf: "NIST CSF 2.0 controls", searchGroup_sc: "Risk scenarios", searchGroup_words: "Controls behind requirements with these words", searchWordsN: "· requirements: {0}",
   searchCount: "{0} found for “{1}” · ↑↓ to choose, Enter to open", searchNone: "Nothing found for “{0}”.", searchAll: "Search every provision of every act for “{0}” →",
   craftSubscribe: "Subscribe to changes",
   soaAfterText: "Downloaded. Acts change and scenarios are added: subscribe so you do not miss changes for your profile.",

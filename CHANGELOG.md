@@ -1,6 +1,12 @@
 # Changelog
 
-## Data (unreleased)
+## Release data-2026.12.27 (2026-12-27)
+
+- 141 of 144 acts in force with requirements and an available text are processed: 130 mapped to controls, 11 with no counterpart; the text of 55 more is not available. 2,546 provisions, 10,047 mappings, 350 register entries. All mappings are AI drafts; no person has reviewed them yet.
+
+### Data and site
+
+- **Search in everyday words.** «Пароль», «резервні копії» or «72 години» now lead to controls: the words are looked up in the requirements, and the controls these are linked to most often are offered. A list of 11 replacements (`search_words` in `ua/data/country.json`) covers words the requirements never use, such as «фаєрвол». The texts load only when someone starts typing.
 
 - **How to cite the project**: `CITATION.cff` (#169, UC-S5). GitHub shows it as "Cite this repository", and Zenodo reads it when a release is made. The DOI comes with the first release.
 - **The site is open to search engines and AI agents.** The yellow banner is gone, `robots.txt` allows everyone and names the sitemap and `llms.txt`. Mappings stay marked «ШІ (не вичитано)» until a person checks them.
@@ -144,7 +150,7 @@
   - SoA (`scripts/test_soa.js`): no control and no provision behind a control changes; the acts set to context or amending leave the profiles' lists of acts (the «context» switch is off there), so the golden file differs in `acts` only and awaits the owner's confirmation of ACT-1 to ACT-6 before `--update`.
   - `quality.py`: coverage now gives `acts_done`, `acts_processed`, `acts_open` and the list `acts_todo`; restricted acts not yet processed are left out of the denominator. `quality_history.csv` gains `acts_done` at the next `--record`.
 
-## Site (unreleased)
+### Site before the rebuild
 
 - **New Reference article «Ризики і внутрішній контроль» / «Risk and internal control»** (`content/articles/risk-internal-control.{uk,en}.md`): the internal control systems of banks (NBU 88, 64, 95) and the public sector (CMU 1062), Methodology 402/2026 and international counterparts compared in one table (subject, roles and lines, cycle, criteria and appetite, treatment, documents and frequency, quantitative assessment, ISO 27001 and CSF 2.0), with what can run as one process and where they differ. It notes that CMU 518 excludes banks (item 1 para 2), so the real overlap is in the public sector. AI-drafted, not reviewed.
 
@@ -168,8 +174,6 @@
   - Workflow: every action pinned to a full commit SHA; default permissions read-only, `contents: write` only for the build job (it commits `mappings/*.csv`), `id-token` and `attestations` only for `attest`.
 
 - Phone menu: «Довідник» and «Про проєкт» list the names only, without the one-line descriptions, so the whole menu fits on the screen; wide screens keep the descriptions.
-
-## Model and formats (unreleased)
 
 ## Release data-2026.12.10 (2026-12-10)
 

@@ -1,8 +1,8 @@
 {
-  "version": "data-2026.12.10",
-  "date": "2026-12-10",
-  "note_uk": "Зіставлено 107 з 208 чинних актів з вимогами. Нове: чеклісти «Що має містити документ» (план реагування, план кіберзахисту, план безперервності) з локальною перевіркою чернетки і брифом для ШІ; строки й періодичності за законом як дані з пошуком суперечностей, зокрема строки звітування за DORA; ролі в системі реагування на кіберінциденти у запитаннях; стандарти Держспецзв'язку (СТД) у реєстрі; стрічка оновлень для кожного акта і порядок вичитки. Усі зіставлення досі чернетка ШІ: людиною їх ще не вичитано.",
-  "note_en": "107 of 208 acts in force with requirements are mapped. New: \"what the document must contain\" checklists (incident response, cyber protection and continuity plans) with a local draft check and a brief for AI; legal deadlines and frequencies as data with a conflicts check, including DORA reporting deadlines; roles in the cyber incident response system in the questionnaire; SSSCIP standards (СТД) in the register; a feed per act and a review order. All mappings are still AI drafts: no person has checked them yet.",
+  "version": "data-2026.12.27",
+  "date": "2026-12-27",
+  "note_uk": "Опрацьовано 141 зі 144 чинних актів з вимогами, текст яких доступний. Нове: СУІБ за 16 темами одним шляхом; окремий крок для систем за NIST SP 800-53 і перенесення вимог із СУІБ; публічні документи НАТО; порівняння українських перекладів; пошук заходів звичайними словами; сайт відкрито для пошукових систем. Усі зіставлення досі чернетка ШІ: людиною їх ще не вичитано.",
+  "note_en": "141 of 144 acts in force with requirements and an available text are processed. New: the ISMS as 16 topics on one path; a step of its own for systems under NIST SP 800-53, with requirements carried over from the ISMS; public NATO documents; a comparison of Ukrainian translations; search for controls in everyday words; the site is open to search engines. All mappings are still AI drafts: no person has checked them yet.",
   "name": "grc-foundation-ua",
   "maintainers": ["Ivan-Gokin"],
   "repo_url": "https://github.com/isms-kreslenyk/isms-kreslenyk.github.io",
