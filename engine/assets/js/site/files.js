@@ -23,7 +23,7 @@ export function loadXlsx() {
   if (!xlsxLoading) xlsxLoading = new Promise((ok, fail) => {
     const s = document.createElement("script");
     s.src = "assets/vendor/xlsx.mini.min.js";
-    s.onload = ok; s.onerror = () => fail(new Error("xlsx"));
+    s.onload = ok; s.onerror = () => { xlsxLoading = null; s.remove(); fail(new Error("")); }; // the next click tries again
     document.head.appendChild(s);
   });
   return xlsxLoading;

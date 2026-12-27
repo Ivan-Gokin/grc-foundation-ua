@@ -15,6 +15,7 @@ import { writeHash } from "./route.js";
 import { SC, loadScenarios, scData, scRegPicked } from "./scenarios.js";
 import { craftRows, exportCraft, isPicked, needsSystems, noCategory, rkChosen } from "./soa.js";
 import { drawTopics } from "./topics.js";
+import { alertBox } from "./ui.js";
 
 // The path's profile and framework: until the reader picks a framework, it follows the recommendation for the profile
 export function followFw() {
@@ -238,9 +239,16 @@ function stepTake(box) {
       ${docs.length ? `<div class="craft-card"><h2 class="craft-sub">${esc(t("tkDocs"))}</h2><p>${esc(t("tkDocsHint"))}</p><ul class="tp-docs">${docs.map((d) => `<li><a href="#/checklist?doc=${esc(d.id)}&s=${sParam()}">${esc(L(d, "name"))}</a></li>`).join("")}</ul></div>` : ""}
       <div class="craft-card soa-after" id="soa-after" role="status" hidden><p>${esc(t("soaAfterText"))}</p><a class="btn btn-primary" href="${subHref()}">${esc(t("navSubscribe"))}</a></div>`;
   const done = () => { box.querySelector("#soa-after").hidden = false; };
-  box.querySelector("#soa-xlsx").onclick = () => { exportCraft("xlsx"); done(); };
-  box.querySelector("#soa-csv").onclick = () => { exportCraft("csv"); done(); };
+  // «downloaded» only once there is a file; otherwise what went wrong, beside the button
+  const run = (btn, make) => { btn.onclick = async () => {
+    const line = btn.closest(".tk-buttons");
+    alertBox(line);
+    box.querySelector("#soa-after").hidden = true;
+    try { await make(); done(); } catch (e) { alertBox(line, fmt(t("rkZipErr"), e.message || t("errNetwork"))); }
+  }; };
+  run(box.querySelector("#soa-xlsx"), () => exportCraft("xlsx"));
+  run(box.querySelector("#soa-csv"), () => exportCraft("csv"));
   const ca = box.querySelector("#soa-ca"), link = box.querySelector("#soa-ca-link");
-  if (ca) ca.onclick = () => { rkCaZip(ca); done(); };
+  if (ca) run(ca, () => rkCaZip(ca));
   if (link) link.addEventListener("click", done);
 }

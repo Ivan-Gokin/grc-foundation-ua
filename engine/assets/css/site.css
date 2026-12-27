@@ -979,7 +979,7 @@ a.card:hover { --ne: var(--accent); }
 .aa ul { padding-left: 0; }
 .aa li { margin: 0; }
 .aa-chain li { padding: 6px 0; }
-.aa-node { display: inline-flex; flex-direction: column; gap: 2px; }
+.aa-node { display: inline-flex; flex-direction: column; gap: 2px; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
 .aa-node > a { font-weight: 600; }
 .aa-node .badge { align-self: flex-start; }
 .aa-desc { color: var(--muted); font-size: var(--fs-ui); }
@@ -2183,3 +2183,8 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
 .craft-answer.craft-answer > h3 { margin: 20px 0 8px; }
 .craft-answer.craft-answer > :is(h2, h3) + .hint { margin: 0 0 12px; }
 .topic { scroll-margin-top: 84px; }
+.sys-acts { font-size: var(--fs-sm); color: var(--muted); }
+.sys-acts > summary { cursor: pointer; color: var(--ink); }
+.sys-acts[open] { flex-basis: 100%; }
+#way-scenario { scroll-margin-top: 90px; }
+.aa-node .badge { white-space: normal; max-width: 100%; }

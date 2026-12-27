@@ -1072,6 +1072,7 @@ window.GRC_I18N.en = {
   rkApplies: "{0} applies to us",
   rkColControls: "Controls to consider",
   rkLeftOut: "Left out because only you can fill them: assets, existing controls, severity, probability, risk level, risk appetite, treatment and owner. Your selection stays in this browser.",
+  errNetwork: "no connection to the site",
   rkZipErr: "Could not build the file: {0}",
   rkZipReadme: "Risk scenarios for CISO Assistant (work in progress: AI drafts not yet reviewed)\n\n1. Load 1-library-risk-scenarios.yaml (Catalog > Libraries > Upload library), then load the library.\n2. Import 2-risk-assessment.xlsx into a risk assessment (data import wizard, or the CLI on Community). Each row links to its threat by ref_id; the import links threats, it does not create them.\n3. Link your assets to each risk.\n4. Rate severity and probability on your risk matrix and check the risk level against your risk appetite.\n5. Consider the proposed controls: create applied controls from the reference controls S1-CO1, S1-CO2, ...",
   rxId: "Ref ID",

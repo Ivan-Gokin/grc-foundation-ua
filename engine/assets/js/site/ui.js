@@ -79,11 +79,13 @@ export function kpiAi(ai, total) {
     ? kpi(t("kpiAi"), fmt(t("kpiOf"), ai, total), t("kpiAiSub"), "kpi-warn")
     : kpi(t("kpiAi"), "0", t("kpiAiNone"));
 }
-export function alertBox(msg) {
-  const bar = app.querySelector(".soa-bar");
-  if (!bar) return;
-  let p = app.querySelector("#rk-err");
-  if (!p) { p = document.createElement("p"); p.id = "rk-err"; p.className = "notice"; p.setAttribute("role", "alert"); bar.after(p); }
+// an error in words after an element; no message takes it away
+export function alertBox(after, msg) {
+  let p = app.querySelector("#err-box");
+  if (p) p.remove();
+  if (!msg) return;
+  p = document.createElement("p"); p.id = "err-box"; p.className = "notice"; p.setAttribute("role", "alert");
+  after.after(p);
   p.textContent = msg;
 }
 // «copy link» beside a provision: its permanent address (provUrl)

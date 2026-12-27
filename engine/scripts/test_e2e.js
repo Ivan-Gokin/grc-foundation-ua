@@ -234,7 +234,20 @@ const TESTS = {
       const y = await page.$eval("#topic-incidents", (x) => x.getBoundingClientRect().top);
       if (y < 0 || y > 300) bad(`a linked topic is at ${Math.round(y)} px once the scenarios have loaded`);
     });
-    return "the standard, the focus and the linked topic";
+    // a download that fails says so, and does not say «downloaded»
+    await withPage(browser, base, [], "keeps-choices/offline", async (page) => {
+      await page.goto(`${base}#/risks?lang=uk&step=scenarios&s=banks`);
+      await page.waitForSelector("#rk-list input[type=checkbox]");
+      await page.click("#rk-all");
+      await page.goto(`${base}#/craft?lang=uk&s=banks&step=take`);
+      await page.route(/ciso-assistant-libraries\.zip|xlsx/, (r) => r.abort());
+      for (const id of ["#soa-ca", "#soa-xlsx"]) {
+        await page.click(id);
+        await page.waitForSelector("#err-box", { timeout: 5000 }).catch(() => bad(`${id} failed without a word`));
+        if (await page.isVisible("#soa-after")) bad(`${id} failed and the page says it was downloaded`);
+      }
+    });
+    return "the standard, the focus, the linked topic and an honest error";
   },
 
   async "soa-export"(browser, base, fails) {

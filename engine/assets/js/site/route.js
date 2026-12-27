@@ -37,7 +37,7 @@ export function readHash() {
   if (S.view === "risks" && rtab === "subscribe") S.view = "subscribe";
   if (S.view === "risks" && (p.get("id") || rtab === "library")) S.view = "scenarios";
   if (S.view === "scenarios" && ["landscape", "register", "ciso"].includes(rtab)) S.view = "risks";
-  if (rtab === "propose") S.view = "contribute"; // a scenario is proposed by a link in an issue now
+  if (rtab === "propose") { S.view = "contribute"; S.anchor = "way-scenario"; } // a scenario is proposed by a link in an issue now
   S.topic = p.get("topic") || "";
   S.topicNew = !!S.topic; // open it and go to it once, when the address is followed
   if (S.view === "risks") {

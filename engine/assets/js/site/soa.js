@@ -96,7 +96,7 @@ export function exportCraft(kind) {
   const soaRows = rows.filter((r) => r.c.level !== "requirement"), clauses = rows.filter((r) => r.c.level === "requirement");
   const soaName = S.fw === "csf-2.0" ? t("xSheetProfile") : "SoA";
   const fileBase = `${S.fw === "csf-2.0" ? "target-profile" : "soa"}_${stamp()}`;
-  if (kind === "csv") { downloadCsv(`${fileBase}.csv`, ctlHeader, soaRows.map(ctlRow)); return; }
+  if (kind === "csv") return downloadCsv(`${fileBase}.csv`, ctlHeader, soaRows.map(ctlRow));
   const sheets = [];
   sheets.push({ name: soaName, header: ctlHeader, rows: soaRows.map(ctlRow), widths: ctlWidths, freeze: [1, 1] });
   if (clauses.length) sheets.push({ name: t("xSheetClauses"), header: ctlHeader, rows: clauses.map(ctlRow), widths: ctlWidths, freeze: [1, 1] });
@@ -194,6 +194,6 @@ export function exportCraft(kind) {
     ...["equal", "subset_of", "superset_of", "intersects_with"].map((r) => [GLYPH[r], relWords(r)]),
   ];
   sheets.unshift({ name: "README", header: [t("xRmItem"), t("xRmWhat")], rows: readme, widths: [34, 110], freeze: [0, 1], noFilter: true });
-  downloadWorkbook(`${fileBase}.xlsx`, sheets, { noAbout: true });
+  return downloadWorkbook(`${fileBase}.xlsx`, sheets, { noAbout: true });
   CR.dirty = false; // the choices are in the file now
 }

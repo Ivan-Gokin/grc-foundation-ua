@@ -10,7 +10,6 @@ import {
   SC, loadScenarios, rkIso, rkSoaSet, saveSC, scData, scList, scProfileSet, scRegPicked, scSourceLine, scState,
   scWhere, scYear,
 } from "./scenarios.js";
-import { alertBox } from "./ui.js";
 
 const SC_WHERE = ["sector", "any", "other"];
 export function scProfileChips() {
@@ -228,6 +227,5 @@ export async function rkCaZip(btn) {
     try { XLSX.CFB.utils.cfb_del(z, "\u0001Sh33tJ5"); } catch (e) { /* not there */ }
     const out = XLSX.CFB.write(z, { fileType: "zip", type: "array" });
     download(`ciso-assistant_soa-and-risks_${date}.zip`, new Blob([new Uint8Array(out)], { type: "application/zip" }));
-  } catch (e) { alertBox(fmt(t("rkZipErr"), e.message)); }
-  finally { btn.disabled = false; }
+  } finally { btn.disabled = false; } // a failure goes to the caller, which tells the reader
 }
