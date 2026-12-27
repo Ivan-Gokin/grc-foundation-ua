@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-from paths import DOCS, ENGINE, ROOT
+from paths import COUNTRY, DOCS, ENGINE, ROOT
 DIR = DOCS / "requirements"
 TABLE, PAGE, CONCEPTS = DIR / "use-cases.csv", DIR / "use-cases.md", DOCS / "CONCEPTS.md"
 COLUMNS = ["id", "group", "title", "story", "built", "agreed", "checks", "issues", "criteria_met", "criteria_open"]
@@ -30,7 +30,7 @@ NATIONAL = re.compile(
 
 def known_checks():
     text = (ENGINE / "scripts/check.sh").read_text(encoding="utf-8")
-    block = text.split("<<'LIST'\n", 1)[1].split("\nLIST\n", 1)[0]
+    block = text.split("<<'LIST'\n", 1)[1].split("\nLIST\n", 1)[0] + "\n" + (COUNTRY / "tests" / "checks.txt").read_text(encoding="utf-8")
     return {line.split("|", 1)[0] for line in block.splitlines() if line and not line.startswith("#")} | {"by hand"}
 
 
@@ -62,7 +62,7 @@ def check(rows):
             err("agreed is a date such as 2026-12-22, or proposed")
         for c in items(r["checks"]):
             if c not in checks:
-                err(f"«{c}» is not a check in engine/scripts/check.sh")
+                err(f"«{c}» is not a check in engine/scripts/check.sh or the country's tests/checks.txt")
         if not all(i.isdigit() for i in items(r["issues"])):
             err("issues are numbers separated by ;")
         met, still_open = lines(r["criteria_met"]), lines(r["criteria_open"])

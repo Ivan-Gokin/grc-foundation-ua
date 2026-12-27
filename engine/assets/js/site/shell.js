@@ -54,7 +54,7 @@ export function renderShell() {
     + dropdown("about-menu", ICON_INFO, "navAbout", ["about", "method", "guide", "articles"].includes(S.view), aboutBody, " menu-narrow");
   const repo = (CFG.repoUrl || "").replace(/\/$/, "");
   document.getElementById("header").innerHTML = `
-      <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="#/home" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag-ua" role="img" aria-label="${esc(t("flagUa"))}"></span></a></div></div>
+      <div class="brand">${BRAND_MARK}<div class="brand-text"><a href="#/home" class="brand-name"${S.view === "home" ? ' aria-current="page"' : ""}>${esc(t("siteName"))}<span class="flag" role="img" aria-label="${esc(t("flagLabel"))}"></span></a></div></div>
       <div class="hsearch" id="hsearch" role="search">
         <label class="hsearch-box">${ICON_SEARCH}<span class="sr-only">${esc(t("searchLabel"))}</span><input id="hs-q" type="search" autocomplete="off" spellcheck="false"
           placeholder="${esc(t("searchPh"))}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-pop"><kbd aria-hidden="true">/</kbd></label>

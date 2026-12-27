@@ -1,5 +1,5 @@
 // The maintainer's inbox of reviews.
-import { D, L, S, app, esc, fmt, focusHeading, setTitle, store, t, uniq } from "./core.js";
+import { CFG, D, L, S, app, esc, fmt, focusHeading, setTitle, store, t, uniq } from "./core.js";
 import { csvCell, download } from "./files.js";
 import { actHref, discussLinks, ghProfile, mappingHref } from "./links.js";
 import { controlName, fwLabel, fwRow, sourceRef, verDate } from "./model.js";
@@ -182,7 +182,7 @@ function roundHtml() {
       <p class="hint">${esc(t("ibRoundHow"))}</p><pre class="rv-pre">python3 engine/scripts/reviews.py apply outcomes.csv --dry-run
 python3 engine/scripts/reviews.py apply outcomes.csv
 python3 engine/scripts/reviews.py ops --out ops.jsonl
-REVIEW_BY="human review" python3 ua/tools/review/apply_ops.py . ops.jsonl</pre>`;
+REVIEW_BY="human review" python3 ${esc(CFG.folder)}/tools/review/apply_ops.py . ops.jsonl</pre>`;
 }
 function bindInbox() {
   // redraw after the event has finished (a change fires on blur), keeping the scroll position

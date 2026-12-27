@@ -37,8 +37,6 @@
   --danger: #a3352b;
   --danger-tint: #f6e3e1;
   --focus: #1f5c8f;
-  --flag-blue: #0057b7;
-  --flag-yellow: #ffd700;
   /* the site's own names, kept as aliases so every rule takes its colour from a token */
   --seal: var(--accent); --seal-strong: var(--accent-strong); --seal-tint: var(--accent-tint); --on-seal: var(--on-accent);
   --full: var(--ok); --full-tint: var(--ok-tint); --partial: var(--warn); --partial-tint: var(--warn-tint);
@@ -617,9 +615,7 @@ a.card h3 { color: var(--seal); }
 .kc-badges:empty { display: none; }
 .weight-req { color: var(--teal); border-color: var(--teal); background: transparent; }
 
-/* the flag of Ukraine next to the site name (official colours, kept as they are in both themes) */
 .brand-name { display: inline-flex; align-items: center; gap: 10px; }
-.flag-ua { display: inline-block; flex: none; width: 21px; height: 14px; background: linear-gradient(var(--flag-blue) 0 50%, var(--flag-yellow) 50% 100%); box-shadow: 0 0 0 1px var(--rule); }
 
 /* ============================================================ design system v2 */
 
@@ -1898,7 +1894,7 @@ b, strong { font-weight: 600; }
 @media (max-width: 1000px) { .hf-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .hf-how { grid-template-columns: minmax(0, 1fr); } }
 .badge-eu-direct { background: var(--accent-tint); }
-.badge-ua-approx { background: transparent; border: 1px dashed var(--border, currentColor); }
+.badge-approx { background: transparent; border: 1px dashed var(--border, currentColor); }
 
 /* ------------------------------------------------------------ register page: key chains fold, then the list */
 details.key-chain { padding: 0; }

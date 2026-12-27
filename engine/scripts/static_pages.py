@@ -22,7 +22,7 @@ sitemap. sitemap.xml is written either way.
 
 Licences: the pages show only what the interactive site already publishes under CC BY 4.0: the register, the
 project's own wording of each provision, control identifiers with the project's own ISO/IEC 27001 labels and the NIST
-CSF 2.0 names and texts (the Ukrainian ones from SSSCIP Order No. 75 only). No act texts and no other translations.
+CSF 2.0 names and texts (in the country's language, its official wording only). No act texts and no other translations.
 
   python3 engine/scripts/static_pages.py --check     # checks an existing _site/ (build.py runs the same check)
 """
@@ -35,14 +35,13 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-from paths import CORPUS, DATA, SITE
+from paths import CORPUS, COUNTRY, DATA, NAME, REPO_URL, SITE, fill, rules
 OUT = SITE
 import csp  # noqa: E402
 import review_priority  # noqa: E402
 import reviews  # noqa: E402
 SWITCH_VALUES = ("noindex", "index")
 NONE_CTL = "—"
-APPROX_DATE_TYPES = {"nd_tzi", "dstu", "vst", "nato_policy"}  # adoption date known only to the year, as in build.py
 FW_LABEL = {"iso27001-2022": "ISO/IEC 27001:2022", "csf-2.0": "NIST CSF 2.0"}
 LEGAL_FORCE = {"in_force": "https://schema.org/InForce", "repealed": "https://schema.org/NotInForce",
                "not_yet_in_force": "https://schema.org/NotInForce"}
@@ -94,7 +93,6 @@ T = {
         "desc_act0": "{ref} у реєстрі Кресленика відповідності СУІБ.",
         "title_act": "{ref}: положення і заходи ISO/IEC 27001, NIST CSF 2.0 — Кресленик",
         "title_idx": "Акти і їхні положення — Кресленик відповідності СУІБ",
-        "desc_idx": "Нормативні джерела з кібербезпеки для організацій в Україні (усього {n}) і їхні положення (зіставлено із заходами ISO/IEC 27001:2022 і NIST CSF 2.0: {p}).",
         "locale": "uk_UA",
     },
     "en": {
@@ -143,7 +141,6 @@ T = {
         "desc_act0": "{ref} in the register of Compliant ISMS Kreslenyk.",
         "title_act": "{ref}: provisions and ISO/IEC 27001, NIST CSF 2.0 controls — Kreslenyk",
         "title_idx": "Acts and their provisions — Compliant ISMS Kreslenyk",
-        "desc_idx": "{n} cybersecurity legal sources for organisations in Ukraine; {p} provisions mapped to ISO/IEC 27001:2022 and NIST CSF 2.0 controls.",
         "locale": "en_GB",
     },
 }
@@ -154,7 +151,7 @@ FRAG_RE = re.compile(r"[^A-Za-z0-9._:~\-]")
 
 
 def local_id(pid):
-    """The anchor of a provision on its act's page: its id after the first ':' (ua-cmu-1533-2025:np-15 -> np-15)."""
+    """The anchor of a provision on its act's page: its id after the first ':' (act-1:np-15 -> np-15)."""
     return pid.split(":", 1)[1] if ":" in pid else pid
 
 
@@ -350,13 +347,13 @@ def frame(cx, lang, root, other_href, crumbs, body):
 def act_ld(cx, s, lang, path):
     canon = cx.site + path
     t = T[lang]
-    official = "en" if s["scope"] == "reference" or s["type"] == "nato_policy" else "uk"
+    official = "en" if s["scope"] == "reference" or s["type"] in rules().ENGLISH_ORIGINALS else "uk"
     leg = {"@type": "Legislation", "@id": canon + "#x-act", "name": s.get(f"title_{official}") or s.get("title_uk") or cx.ref(s, official),
            "alternateName": cx.ref(s, lang), "inLanguage": official,
            "legislationType": cx.types.get(s["type"], {}).get(f"label_{lang}", s["type"])}
     if s["number"]:
         leg["legislationIdentifier"] = s["number"]
-    if s["adopted"] and not (s["type"] in APPROX_DATE_TYPES and s["adopted"].endswith("-01-01")):
+    if s["adopted"] and not (s["type"] in rules().APPROX_DATE_TYPES and s["adopted"].endswith("-01-01")):
         leg["legislationDate"] = s["adopted"]
     if s["status"] in LEGAL_FORCE:
         leg["legislationLegalForce"] = LEGAL_FORCE[s["status"]]
@@ -429,7 +426,7 @@ def act_page(cx, s, lang):
     fact = lambda k, v: facts.append(f"<dt>{esc(t[k])}</dt><dd>{v}</dd>") if v else None
     fact("type", esc(cx.types.get(s["type"], {}).get(f"label_{lang}", s["type"])))
     fact("number", esc(s["number"]))
-    fact("adopted", esc(s["adopted"]) if not (s["type"] in APPROX_DATE_TYPES and s["adopted"].endswith("-01-01")) else esc(s["adopted"][:4]))
+    fact("adopted", esc(s["adopted"]) if not (s["type"] in rules().APPROX_DATE_TYPES and s["adopted"].endswith("-01-01")) else esc(s["adopted"][:4]))
     fact("status", esc(t["status_words"].get(s["status"], s["status"])))
     fact("binding", esc(t.get(s["binding"], s["binding"])))
     fact("concerns", cx.Lh(s, "concerns", lang))
@@ -558,7 +555,7 @@ def index_page(cx, lang):
             f'<p class="static-actions"><a class="btn btn-primary" href="{esc(cx.spa(root, "sources", lang))}">{esc(t["interactive"])}</a></p>'
             + "".join(groups))
     canon = cx.site + path
-    desc = t["desc_idx"].format(n=len(cx.sources), p=cx.n_prov)
+    desc = rules().REGISTER_LINE[lang].format(n=len(cx.sources), p=cx.n_prov)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": canon, "url": canon, "name": t["title_idx"], "description": desc, "inLanguage": lang,
          "isPartOf": {"@type": "WebSite", "@id": cx.site + "#website", "name": t["site"], "url": cx.site},
@@ -579,7 +576,7 @@ DOWNLOADS = [
     ("data/sources.csv", "text/csv", "sources.csv: the register of legal sources"),
     ("data/applicability.csv", "text/csv", "applicability.csv: which entity types each act concerns"),
     ("data/datapackage.json", "application/json", "Frictionless Data Package: the schema of every table"),
-    ("data/grc-foundation-ua.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "One readable workbook: register, chains and mappings"),
+    ("data/" + NAME + ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "One readable workbook: register, chains and mappings"),
     ("data/eli.jsonld", "application/ld+json", "The register as ELI metadata (JSON-LD)"),
     ("oscal/kreslenyk-oscal.zip", "application/zip", "OSCAL 1.2.3 catalogs and mapping collections"),
     ("packs/kreslenyk-packs.zip", "application/zip", "Jurisdiction packs (exchange format, engine/spec/pack-v0.md)"),
@@ -588,28 +585,20 @@ DOWNLOADS = [
 
 
 def dataset_ld(cx):
+    own = json.loads((COUNTRY / "site" / "dataset.json").read_text(encoding="utf-8"))
+    figures = {"sources": len(cx.sources), "provisions": cx.n_prov, "mappings": cx.n_map}
     return {
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebSite", "@id": cx.site + "#website", "url": cx.site, "name": T["uk"]["site"], "alternateName": T["en"]["site"],
              "inLanguage": ["uk", "en"]},
             {"@type": "Dataset", "@id": cx.site + "#dataset", "url": cx.site,
-             "name": "Кресленик відповідності СУІБ / Compliant ISMS Kreslenyk: Ukrainian cybersecurity legal requirements mapped to ISO/IEC 27001:2022 and NIST CSF 2.0",
-             "alternateName": ["Кресленик відповідності СУІБ", "Compliant ISMS Kreslenyk"],
-             "description": (f"An open register of {len(cx.sources)} cybersecurity legal sources that concern organisations in Ukraine "
-                             f"(Ukrainian law, with EU and NATO acts for reference), {cx.n_prov} provisions written in the project's own words, "
-                             f"and {cx.n_map} links from those provisions to ISO/IEC 27001:2022 and NIST CSF 2.0 controls (NIST IR 8477 relationships), "
-                             "with the entity types each act and provision applies to. Most links were drafted by AI and are not yet reviewed by a person "
-                             "(status ai_draft). Відкритий реєстр нормативних вимог з кібербезпеки для організацій в Україні, зіставлених із заходами "
-                             "ISO/IEC 27001:2022 і NIST CSF 2.0."),
+             "name": own["name"], "alternateName": [T["uk"]["site"], T["en"]["site"]],
+             "description": re.sub(r"\{(\w+)\}", lambda m: str(figures[m.group(1)]), own["description"]),
              "version": cx.meta.get("version", ""), "dateModified": cx.meta.get("date", ""),
              "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
-             "inLanguage": ["uk", "en"], "spatialCoverage": {"@type": "Place", "name": "Ukraine"},
-             "keywords": ["cybersecurity", "compliance", "Ukraine", "ISO/IEC 27001", "NIST CSF 2.0", "regulatory mapping", "ISMS",
-                          "кібербезпека", "законодавство України", "СУІБ"],
-             "creator": {"@type": "Person", "name": "Ivan Gokin", "url": "https://github.com/Ivan-Gokin"},
-             "sameAs": "https://github.com/Ivan-Gokin/grc-foundation-ua",
-             "isBasedOn": "https://github.com/Ivan-Gokin/grc-foundation-ua",
+             "inLanguage": ["uk", "en"], "spatialCoverage": {"@type": "Place", "name": own["place"]},
+             "keywords": own["keywords"], "creator": own["creator"], "sameAs": REPO_URL, "isBasedOn": REPO_URL,
              "subjectOf": [{"@type": "WebPage", "url": cx.site + "laws/"}, {"@type": "DigitalDocument", "url": cx.site + "llms.txt"}],
              "distribution": [{"@type": "DataDownload", "contentUrl": cx.site + p, "encodingFormat": f, "name": n} for p, f, n in DOWNLOADS]},
         ],
@@ -618,74 +607,15 @@ def dataset_ld(cx):
 
 # ---------------------------------------------------------------- llms.txt
 def llms_txt(cx):
+    """The data explained for AI agents: the country's text (site/llms.txt) with the figures of this build."""
     s = cx.site
-    acts_with = sum(1 for sid in cx.provs)
     pre = ("" if cx.index else
            "\n**Pre-release / попередня версія.** The data is still being reviewed; the site is closed to search engines. "
            "Дані ще перевіряються; сайт закрито від пошукових систем.\n")
-    return f"""# Кресленик відповідності СУІБ / Compliant ISMS Kreslenyk
-
-> Open reference of cybersecurity legal requirements for organisations in Ukraine: which acts apply to an organisation, what each provision requires (in the project's own words), and which ISO/IEC 27001:2022 and NIST CSF 2.0 controls meet it. Відкритий довідник вимог кібербезпеки для організацій в Україні: які акти застосовні, що вимагає кожне положення, якими заходами ISO/IEC 27001:2022 і NIST CSF 2.0 це виконати.
-{pre}
-Data version {cx.meta.get('version', '')} ({cx.meta.get('date', '')}): {len(cx.sources)} legal sources, {acts_with} of them with provisions; {cx.n_prov} provisions; {cx.n_map} provision-to-control mappings. Data licence: CC BY 4.0, credit "Compliant ISMS Kreslenyk, data version {cx.meta.get('version', '')}, {s}". Code: Apache-2.0. A reference, not legal advice.
-
-**Status / статус.** {cx.n_ai} of the {cx.n_map} mappings were drafted by AI and have not been reviewed by a person: `review_status = ai_draft`, shown on the site as «ШІ (не вичитано)» (AI, not reviewed). Cite them as drafts and check against the act's official text. `imported` and `reviewed` rows come from people.
-
-**Review share and order / частка вичитаного.** [review_priority.csv]({s}data/review_priority.csv): one row per act with mappings: `mappings`, `reviewed` (checked by a person: `review_status = reviewed`, or two confirmations, each attributed to its pull request author, in [reviews.csv]({s}data/reviews.csv)), `checked_once`, `disputed`, and the act's place in the review order (`rank`, `score` = rows of other acts that cite it + controls it locks in an SoA + 5 × (decisions that name it + key-chain steps + acts that rest on it)). The same share is on every act page.
-
-## Дані для аналізу / Data for analysis
-
-Use the two normalised tables below; do not parse the human workbooks in `mappings/` (there the requirement text is only on the first row of each provision).
-
-- [provisions.csv]({s}data/provisions.csv): one row per provision. Key fields: `id` (permanent, `<source_id>:<code>`), `source_id` (→ sources.csv `id`), `ref_uk`/`ref_en` (paragraph as cited), `summary_uk`/`summary_en` (what it requires, the project's own words), `provision_type` (substantive, recommendation, delegating, definitional), `applies_to` (entity-type expression, see below), `grounds`, `act_condition_uk`/`_en`, `checked_edition`.
-- [mappings.csv]({s}data/mappings.csv): one row per link. Key fields: `provision_id` (→ provisions.csv `id`), `framework_id` (`iso27001-2022` or `csf-2.0`), `control_id` (empty = checked, no counterpart), `relationship` (NIST IR 8477: equal, subset_of, superset_of, intersects_with, no_relationship; read "provision [relationship] control"), `coverage`, `parameter_uk` (the value the law sets for the control, e.g. "at least once a year"), `review_status`, `mapped_by`, `date`, `grounds`.
-- [sources.csv]({s}data/sources.csv): the register (acts): `id`, `short_ref_uk/en`, `title_uk/en`, `type`, `status` (in_force, repealed, not_yet_in_force, draft), `binding`, `scope` (core = Ukrainian law; reference = EU and other), `eli`, `url` (official text).
-- [datapackage.json]({s}data/datapackage.json): Frictionless Data Package describing every table and column.
-- [controls_iso27001-2022.csv]({s}data/controls_iso27001-2022.csv), [controls_csf-2.0.csv]({s}data/controls_csf-2.0.csv): control ids and names (ISO/IEC 27001 text is never reproduced: ids and the project's own short labels only).
-
-Join / з'єднання (pandas):
-
-```python
-import pandas as pd
-base = "{s}data/"
-p = pd.read_csv(base + "provisions.csv")
-m = pd.read_csv(base + "mappings.csv")
-rows = m.merge(p, left_on="provision_id", right_on="id", how="left")
-rows[rows.framework_id == "iso27001-2022"][["source_id", "ref_uk", "summary_uk", "control_id", "relationship", "parameter_uk", "review_status"]]
-```
-
-SQL: `SELECT p.source_id, p.ref_uk, p.summary_uk, m.framework_id, m.control_id, m.relationship, m.parameter_uk, m.review_status FROM mappings m JOIN provisions p ON p.id = m.provision_id;`
-
-## Застосовність / How applicability works
-
-- Entity types are in [sectors.csv]({s}data/sectors.csv) (e.g. `ki` critical infrastructure operators, `banks`, `public-sector`, `state-secrets`, `cloud`), grouped in [sector_groups.csv]({s}data/sector_groups.csv). `general` = every organisation.
-- [applicability.csv]({s}data/applicability.csv): which types each act concerns, one row per type: `source_id`, `sector_id`, `requires` (other types that must also hold, ";"-separated), `except` (types for which the row does not count), `unless` (types that restore it).
-- `applies_to` on a provision narrows it within its act: `;` = or, `+` = and, `!` = not (e.g. `public-sector;public-sector+state-secrets`, `ki+!finance`). Empty = the whole scope of the act.
-- `act_condition_uk/_en` (on the act and copied to its provisions) says in words when the act reaches an organisation (e.g. an EU act reaches a Ukrainian organisation only through an EU link).
-- Choosing a type also includes its parents and `general` (see `parent` in sectors.csv). Full rules: https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/docs/BLUEPRINT.md#33-entity-types-and-applicability
-
-## Сторінки без JavaScript / Pages without JavaScript
-
-- [Акти / Acts (uk)]({s}laws/), [Acts (en)]({s}en/laws/): every act, with its provisions and their controls, how many of its mappings a person has checked, and its feed of changes.
-- Permanent address of a provision: `{s}laws/<source_id>/#<code>`, where `<code>` is the part of the provision id after the first ":" (e.g. `{s}laws/ua-cmu-1533-2025/#np-15`). English: `{s}en/laws/<source_id>/#<code>`. Retired codes keep an anchor with a pointer ([retired_provisions.csv]({s}data/retired_provisions.csv)).
-- The interactive site ({s}) is a JavaScript application with hash routes (`#/sources?act=<source_id>`, `#/mapping?id=<provision_id>&fw=<framework_id>&c=<control_id>`, `#/text?id=<source_id>`); fetch the files above instead of rendering it.
-
-## Інші формати / Other formats
-
-- [grc-foundation-ua.xlsx]({s}data/grc-foundation-ua.xlsx): one readable workbook (register, chains, mappings with names joined in).
-- [eli.jsonld]({s}data/eli.jsonld): the register as ELI metadata (JSON-LD); chains between acts are in [source_relations.csv]({s}data/source_relations.csv).
-- [OSCAL 1.2.3]({s}oscal/kreslenyk-oscal.zip): catalogs and mapping collections ([requirements catalog, uk]({s}oscal/kreslenyk-requirements.catalog.uk.json)).
-- [Jurisdiction packs]({s}packs/index.json) ([zip]({s}packs/kreslenyk-packs.zip)): the exchange format, spec at https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/engine/spec/pack-v0.md
-- [CISO Assistant libraries]({s}data/ciso-assistant-libraries.zip) (YAML).
-- Atom feeds of changes: [laws, uk]({s}feeds/laws/uk/all.xml), [laws, en]({s}feeds/laws/en/all.xml), one per entity type under `feeds/laws/<lang>/<sector_id>.xml`; risk scenarios under `feeds/scenarios/<lang>/`.
-- One Atom feed per act: `{s}feeds/acts/<lang>/<source_id>.xml` (e.g. [ПКМУ № 1533, uk]({s}feeds/acts/uk/ua-cmu-1533-2025.xml)), one entry per day with what changed in that act: a new wording checked, provisions added, changed (which fields) and retired, mappings added, changed and removed, legal parameters changed (old → new), each linked to the provision's permanent anchor. Each act page names its feed in `<link rel="alternate" type="application/atom+xml">`.
-
-## Optional
-
-- [Methodology / Методика]({s}#/method) (JavaScript), source: https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/ua/content/method.en.md
-- [Repository](https://github.com/Ivan-Gokin/grc-foundation-ua), [CHANGELOG](https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/CHANGELOG.md), [data model](https://github.com/Ivan-Gokin/grc-foundation-ua/blob/main/docs/BLUEPRINT.md)
-- Licences of third-party material: Ukrainian official texts are not subject to copyright; ISO/IEC 27001 is not reproduced; the СТД-04-002-2026-В translation of CSF 2.0 is not under CC BY 4.0 and is not covered by this file.
-"""
+    values = {"site": s, "pre": pre, "version": cx.meta.get("version", ""), "date": cx.meta.get("date", ""), "sources": len(cx.sources),
+              "acts": sum(1 for sid in cx.provs), "provisions": cx.n_prov, "mappings": cx.n_map, "ai": cx.n_ai}
+    text = fill((COUNTRY / "site" / "llms.txt").read_text(encoding="utf-8"))
+    return re.sub(r"\{(" + "|".join(values) + r")\}", lambda m: str(values[m.group(1)]), text)
 
 
 # ---------------------------------------------------------------- sitemap and robots

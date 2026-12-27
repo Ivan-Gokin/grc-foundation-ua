@@ -72,7 +72,7 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
 1. **Fork or copy** the repository. Keep the history if you want to cite this project as the origin; that satisfies the CC BY 4.0 licence condition.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.** The workflow needs no secrets.
 3. **Edit `ua/site/config.js`:**
-   - `repoUrl` and `branch`;
+   - `branch` and `folder` (the repository's address comes from `ua/data/meta.json`);
    - `defaultLang`;
    - `heroExample`: the provision, framework and control shown on the home page;
    - `preview` (the published copy follows the indexing switch, next item).
@@ -92,7 +92,7 @@ A private repository works as well: the built site is attached to every Actions 
 | Standard or notation | Used for | Where |
 |---|---|---|
 | **ISO/IEC 27001:2022** | organisation-level framework; draft SoA. Clauses 4–10 shown as their own block, Annex A controls as SoA rows | `engine/catalogs/controls_iso27001-2022.csv` (IDs and the project's own short labels only, never ISO text) |
-| **NIST CSF 2.0** | organisation-level framework; draft target profile; mapped at subcategory level only | `engine/catalogs/controls_csf-2.0.csv` (an official national translation is used where one exists) |
+| **NIST CSF 2.0** | organisation-level framework; draft target profile; mapped at subcategory level only | `engine/catalogs/controls_csf-2.0.csv` (an official national translation, where one exists, is in the country's `data/additions/`) |
 | **NIST SP 800-53 Rev. 5** + the official CSF 2.0 → SP 800-53 mapping | system level; national baseline profiles | `engine/catalogs/sp800-53/` (NIST), `ua/data/sp800-53/` (national baselines, derived links) |
 | **NIST IR 8477** (set-theory relationship mapping, the OLIR method) | every mapping row: `equal`, `subset_of`, `superset_of`, `intersects_with`, `no_relationship`; rationale `semantic`, `syntactic`, `functional`; strength 1–10. The provision is the focal element: "provision X is a *relationship* of control Y" | `ua/mappings/*.xlsx`, BLUEPRINT §3.5 |
 | **Coverage** (project extension) | does implementing the control satisfy the provision: `full`, `partial` or `none`. Defaults follow the relationship | same |
@@ -123,21 +123,26 @@ Each of these rules came from a review defect that kept recurring. Keep them.
 
 ## 6. Adapting it to your country
 
-**What is generic (keep as is):** the site code, build, validation, the NIST IR 8477 mapping model, the ISO and CSF control lists, SP 800-53 and its official CSF mapping, the export logic, the review tooling and the templates.
+**What is generic (keep as is):** everything in `engine/`: the site code, build, validation, the NIST IR 8477 mapping model, the ISO and CSF control lists, SP 800-53 and its official CSF mapping, the topics of an ISMS, the export logic. The engine names no country, act or body: `engine/scripts/country_free.py` fails if it does.
 
-**What is national (replace):**
+**What is national (replace):** everything in the country's folder. Make a folder beside `ua/` (say `pl/`), write its name in `country.txt` at the top of the repository, and fill it. `KRESLENYK_COUNTRY=pl` builds another country for one run.
 
 | Item | File(s) | What to do |
 |---|---|---|
-| Country rules | `ua/data/country.json` | Names of acts, act types and groups, milestones, system baselines, closed lists, the incident controls. The site's modules (`engine/assets/js/site/`) read them and hold no act or category id; some interface texts and scripts still name this country's acts and bodies; `validate.py` checks them. |
+| Name and addresses of the project | `ua/data/meta.json` (`name`, `repo_url`, `site_url`) | The only place that says them; the build fills them in everywhere else. `name` goes into file names and URNs: do not change it later. |
+| Country rules as data | `ua/data/country.json` | Names of acts, act types and groups, milestones, system baselines, closed lists, the incident controls. The site's modules read them; `validate.py` checks them. |
+| Country rules as code | `ua/tools/country.py` | How texts name an act, kinds of acts with special treatment, sentences for the published files, the files only this country's site has. Define every name it holds. |
+| Country's interface strings, styles, pictures | `ua/site/i18n/<lang>.js`, `country.css`, `img/`, `llms.txt`, `dataset.json`, `index.html`, `404.html` | The strings are laid over the engine's: any text that names a law or a body goes here, not into the engine. |
+| Additions to the shared catalogues | `ua/data/additions/*.csv` | An official translation of NIST CSF 2.0, documents your law requires, your jurisdiction: new rows, or more columns of rows the engine has. |
+| Country's own checks | `ua/tests/checks.txt`, `ua/tests/` | Run by `engine/scripts/check.sh` with the engine's. |
 | Acts register | `ua/data/sources.csv`, `source_types.csv`, `source_relations.csv`, `chains.csv`, `chain_steps.csv` | Empty them and fill them for your jurisdiction. Keep the column set. |
 | ID prefixes and ELI paths | the same files | Change the `ua-` prefix to your ISO 3166 code (`pl-law-…`) and use the ELI jurisdiction segment (`eli/pl/sejm/law/…`). If your country publishes **official ELI**, use it; EU member states usually do. |
 | Who an act concerns | `sectors.csv`, `sector_groups.csv`, `applicability.csv` | Build your own entity taxonomy: critical-infrastructure categories, public sector, regulated sectors, kinds of protected information. Keep `general` and multi-parent types. Expect it to change during review, but add codes sparingly: each new code multiplies the `applies_to` combinations. |
-| Text corpus and source ledger | `ua/corpus/` (`index.csv`, texts per document type); `GROUP`, `METADATA_ONLY_TYPES`, `NO_TEXT_TYPES` in `engine/scripts/corpus.py` | Empty it and add your acts' texts with `engine/scripts/corpus.py add`. Check first which documents are free of copyright in your country, and keep standards and restricted documents out. |
+| Text corpus and source ledger | `ua/corpus/` (`index.csv`, texts per document type); `GROUP`, `METADATA_ONLY_TYPES`, `NO_TEXT_TYPES` in `ua/tools/corpus/corpus.py` | Empty it and add your acts' texts with `ua/tools/corpus/corpus.py add`. Check first which documents are free of copyright in your country, and keep standards and restricted documents out. |
 | Mapping workbooks | `ua/mappings/*.xlsx` | Start one workbook per group of acts. Copy an existing workbook, clear its rows, and keep the sheets and headers. |
 | Workbook headers and labels | `engine/scripts/mapdata.py` (`PROV_SHEET`, `PROV_COLS`, `LINK_COLS`, value labels) | They are in Ukrainian. Translate the header texts and help notes; keep the field names. |
 | Languages | `*_uk` / `*_en` columns; `engine/assets/js/i18n/<lang>.js` (one file per language); `ua/content/*.uk.md`, `*.en.md`; `config.js` `defaultLang` | The code assumes two languages: a primary one in the `_uk` columns and English in the `_en` columns. **Easiest path:** keep the column names and treat `_uk` as "primary language". **Clean path:** rename the suffix in `mapdata.py`, `build.py`, `validate.py`, the site modules and `datapackage.json` (about 60 places) and rename the i18n block and content files. |
-| National framework translation | `controls_csf-2.0.csv` (`text_uk`), `frameworks.csv` notes | Use an official translation if your regulator published one, and credit it. |
+| National framework translation | `ua/data/additions/controls_csf-2.0.csv` (`text_uk`), `ua/data/additions/frameworks.csv` (notes) | Use an official translation if your regulator published one, and credit it. |
 | System-level baselines | `ua/data/sp800-53/profiles.csv`, `baselines_ua.csv` | Add your national baseline profiles if any exist. Otherwise keep only the CSF expansion. |
 | Page texts | `ua/content/` | Rewrite the home, method, about and guide pages for your audience. The methodology chapter is mostly reusable. |
 | Review contract and personas | `ua/tools/review/templates/contract.example.md`, `personas.example.json`, `project.example.json` | Name your regulators, your audience and your primary-source rule (§8). |

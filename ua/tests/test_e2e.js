@@ -11,8 +11,8 @@
 //   6 review         a mapping review is marked, signed and downloaded, and the file passes engine/scripts/reviews.py check
 //   7 no-egress      every view, in Ukrainian and English, renders with no script error and no request off the site
 // Every test also fails on a request to another host or a script error (zero-egress: nothing leaves the browser).
-//   python3 engine/scripts/build.py && node engine/scripts/test_e2e.js        run all (serves _site/ on a local port)
-//   node engine/scripts/test_e2e.js --only register,review              run some
+//   python3 engine/scripts/build.py && node ua/tests/test_e2e.js        run all (serves _site/ on a local port)
+//   node ua/tests/test_e2e.js --only register,review              run some
 // Needs the «playwright» package and its Chromium (CI: npm install playwright, npx playwright install chromium).
 const fs = require("fs");
 const os = require("os");
@@ -20,12 +20,11 @@ const path = require("path");
 const http = require("http");
 const { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
-const yaml = require("./mini_yaml.js");
+const yaml = require("../../engine/scripts/mini_yaml.js");
 
-const ROOT = path.join(__dirname, "../..");
-const SITE = path.join(ROOT, "_site");
-const PERSONAS = yaml.parse(fs.readFileSync(path.join(ROOT, "ua/tests/golden/golden_personas.yaml"), "utf8"), "golden_personas.yaml").personas;
-const GOLDEN = JSON.parse(fs.readFileSync(path.join(ROOT, "ua/tests/golden/soa.json"), "utf8"));
+const { ROOT, COUNTRY, SITE } = require("../../engine/scripts/paths.js");
+const PERSONAS = yaml.parse(fs.readFileSync(path.join(COUNTRY, "tests/golden/golden_personas.yaml"), "utf8"), "golden_personas.yaml").personas;
+const GOLDEN = JSON.parse(fs.readFileSync(path.join(COUNTRY, "tests/golden/soa.json"), "utf8"));
 const TIMEOUT = 30000;
 
 // --- a static server for _site/ (the site is plain files; no Python needed) -------------------------------------
@@ -109,7 +108,7 @@ const TESTS = {
   },
 
   async topics(browser, base, fails) {
-    const KrEngine = require("../assets/js/engine.js");
+    const KrEngine = require("../../engine/assets/js/engine.js");
     const t = (f) => parseCsv(fs.readFileSync(path.join(SITE, "data", f), "utf8"));
     const D = KrEngine.indexCore({}, { country: JSON.parse(fs.readFileSync(path.join(SITE, "data/country.json"), "utf8")),
       sources: t("sources.csv"), sectors: t("sectors.csv"), appl: t("applicability.csv"), provs: t("provisions.csv"), maps: t("mappings.csv") });

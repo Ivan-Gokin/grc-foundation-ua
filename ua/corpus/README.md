@@ -9,7 +9,7 @@
 - `index.csv` — облік: один рядок на кожну отриману копію (документ може мати кілька файлів: наказ і додатки до нього).
 - `ua/<група>/<id>[.<частина>].md` — тексти українських актів: заголовок YAML з тими самими полями, далі текст.
   Групи: `law` (закони), `president` (укази), `cmu` (постанови й розпорядження КМУ), `nbu` (НБУ), `ssscip` (накази Держспецзв'язку), `ndtzi` (НД ТЗІ), `other` (інші органи), `bills` (законопроєкти).
-- `ua/<група>/<id>.docx` — робочі копії у Word для НД ТЗІ 3.6-006-24 і наказів № 409/2025, № 419/2025 та № 843/2025 (базові профілі). Таблиці, стовпці яких загубилися під час витягування з PDF, у них відновлено, а в НД ТЗІ є й рисунки. НД ТЗІ та накази № 409 і № 419 звірено з оригінальними PDF, sha256 яких записано в обліку; № 843 — лише з витягнутим текстом. Явні описки в шифрах заходів НД ТЗІ виправлено (наприклад, «CM 10» → «CM-10»). Це не офіційне видання: для цитування беріть оригінал за посиланням в обліку. `engine/scripts/corpus.py` їх не створює і не перевіряє, тож після нової редакції документа їх треба оновити окремо.
+- `ua/<група>/<id>.docx` — робочі копії у Word для НД ТЗІ 3.6-006-24 і наказів № 409/2025, № 419/2025 та № 843/2025 (базові профілі). Таблиці, стовпці яких загубилися під час витягування з PDF, у них відновлено, а в НД ТЗІ є й рисунки. НД ТЗІ та накази № 409 і № 419 звірено з оригінальними PDF, sha256 яких записано в обліку; № 843 — лише з витягнутим текстом. Явні описки в шифрах заходів НД ТЗІ виправлено (наприклад, «CM 10» → «CM-10»). Це не офіційне видання: для цитування беріть оригінал за посиланням в обліку. `ua/tools/corpus/corpus.py` їх не створює і не перевіряє, тож після нової редакції документа їх треба оновити окремо.
 - `intl/` — міжнародні договори України в офіційному українському тексті з zakon.rada.gov.ua.
 - `eu/` — акти ЄС і пропозиції Комісії англійською з EUR-Lex: текст, опублікований в Офіційному віснику (`.oj`, або без частини), а для актів зі змінами — ще й поточна зведена редакція (`.consolidated`). Автентичний лише текст Офіційного вісника; зведена редакція — довідкова.
 - Таблиця обліку для людей (`sources-ledger.xlsx`, у формі переліку власника) і `corpus-index.csv` генеруються під час збирання сайту і лежать у `_site/data/`. Редагуються лише `ua/data/sources.csv` і `ua/corpus/index.csv`.
@@ -28,7 +28,7 @@
 | Стандарти: ДСТУ, ISO/IEC, ВСТ | **ні** | тексти стандартів продаються, навіть якщо копію можна знайти в мережі; ВСТ мають обмежений доступ |
 | Документи «ДСК», таємні, з обмеженим доступом (`text_access` ≠ `public`) | **ні** | — |
 
-`engine/scripts/corpus.py check` (запускається в CI) не пропустить текст стандарту, документа НАТО чи документа з обмеженим доступом, файл без рядка в обліку і рядок без хешу, дати чи адреси.
+`ua/tools/corpus/corpus.py check` (запускається в CI) не пропустить текст стандарту, документа НАТО чи документа з обмеженим доступом, файл без рядка в обліку і рядок без хешу, дати чи адреси.
 
 ## Поля обліку (`index.csv`)
 
@@ -51,16 +51,16 @@
 
 ```bash
 # сторінка друку з zakon.rada.gov.ua, збережена браузером
-python3 engine/scripts/corpus.py add ua-cmu-943-2020 943-2020-п.html \
+python3 ua/tools/corpus/corpus.py add ua-cmu-943-2020 943-2020-п.html \
     --url https://zakon.rada.gov.ua/laws/show/943-2020-п \
     --from https://zakon.rada.gov.ua/laws/show/943-2020-п/print
 # вкладення наказу на cip.gov.ua (кілька файлів — з --part)
-python3 engine/scripts/corpus.py add ua-ssscip-627-2024 77017-dodatok.docx --part 77017 \
+python3 ua/tools/corpus/corpus.py add ua-ssscip-627-2024 77017-dodatok.docx --part 77017 \
     --url https://cip.gov.ua/ua/news/... --from "https://cip.gov.ua/services/cm/api/attachment/download?id=77017"
 # документ НАТО: лише облік
-python3 engine/scripts/corpus.py add nato-c-m-2002-49-rev1 C-M2002-49.pdf --text metadata \
+python3 ua/tools/corpus/corpus.py add nato-c-m-2002-49-rev1 C-M2002-49.pdf --text metadata \
     --url https://... --from https://www.nbf.hu/docs/C-M(2002)49-REV1.pdf
-python3 engine/scripts/corpus.py check
+python3 ua/tools/corpus/corpus.py check
 ```
 
 `add` витягує текст (сторінка друку zakon.rada — від назви органу до «Постійна адреса»; сторінка EUR-Lex; docx; pdf через `pdftotext`, а скан — з `--ocr` через tesseract з українською моделлю, і такий текст позначається в обліку як розпізнаний; doc через LibreOffice), сам знаходить редакцію на сторінці zakon.rada, рахує хеш і перезаписує рядок цього документа (і частини) в обліку. Нова редакція — новий коміт: історія git показує, що змінилося в тексті. Документ має бути в реєстрі до того, як його текст потрапить сюди.
@@ -72,15 +72,15 @@ python3 engine/scripts/corpus.py check
 Закладка «Кресленик: оновити корпус» (встановлюється зі сторінки `<сайт>/tools/corpus-refresh.html`, код — `ua/tools/corpus/refresh.js`) працює у вашому браузері на zakon.rada.gov.ua або cip.gov.ua: бере перелік текстів (`data/corpus-refresh.json` на сайті, або вбудований у закладку), по одному з паузою 5–9 с завантажує ті, що віддає цей сайт, і порівнює з обліком: сторінки друку zakon.rada — за рядком «Редакція від…», файли cip.gov.ua — за хешем. Змінені (або всі) файли разом із `manifest.json` вона зберігає в zip. На сторінці перевірки чи блокування закладка зупиняється й нічого не обходить.
 
 ```bash
-python3 engine/scripts/corpus.py import kreslenyk-refresh-zakon-2026-12-20.zip           # що змінилося і скільки положень на цьому стоїть
-python3 engine/scripts/corpus.py import kreslenyk-refresh-zakon-2026-12-20.zip --apply   # оновити тексти в ua/corpus/
+python3 ua/tools/corpus/corpus.py import kreslenyk-refresh-zakon-2026-12-20.zip           # що змінилося і скільки положень на цьому стоїть
+python3 ua/tools/corpus/corpus.py import kreslenyk-refresh-zakon-2026-12-20.zip --apply   # оновити тексти в ua/corpus/
 ```
 
 Після `--apply` перегляньте `git diff ua/corpus/`, звірте зіставлення змінених актів з новою редакцією і оновіть їх `checked_edition` у `ua/data/sources.csv`.
 
 ## Інша країна
 
-Проєкт для іншої юрисдикції замінює `ua/data/` (реєстр), `ua/mappings/` і `ua/corpus/`; `engine/scripts/` і сайт працюють як є. Групи тек — у `GROUP` в `engine/scripts/corpus.py` (тип документа з `source_types.csv` → тека), правила «лише облік» і «без тексту» — у `METADATA_ONLY_TYPES` і `NO_TEXT_TYPES`. Перевірте, які документи у вашій країні не охороняються авторським правом, і запишіть це в таблицю вище.
+Проєкт для іншої юрисдикції замінює `ua/data/` (реєстр), `ua/mappings/` і `ua/corpus/`; `engine/scripts/` і сайт працюють як є. Групи тек — у `GROUP` в `ua/tools/corpus/corpus.py` (тип документа з `source_types.csv` → тека), правила «лише облік» і «без тексту» — у `METADATA_ONLY_TYPES` і `NO_TEXT_TYPES`. Перевірте, які документи у вашій країні не охороняються авторським правом, і запишіть це в таблицю вище.
 
 ---
 
@@ -90,13 +90,13 @@ The texts of the register's documents that the mappings were made from, and a le
 
 - `index.csv` is the ledger: one row per copy obtained (an order and its annexes are several rows).
 - `ua/<group>/<id>[.<part>].md` holds the Ukrainian texts, with a YAML header carrying the ledger fields; `intl/` holds the official Ukrainian texts of international agreements.
-- `ua/<group>/<id>.docx` holds working copies in Word of NDTZI 3.6-006-24 and Orders No. 409/2025, 419/2025 and 843/2025 (the baseline profiles), with the table columns that were lost in the PDF extraction restored and, for the NDTZI, the figures. The NDTZI and Orders 409 and 419 were checked against the original PDFs whose sha256 is in the ledger; Order 843 only against the extracted text. Obvious typos in the NDTZI's control codes are corrected (for example "CM 10" → "CM-10"). They are not an official edition: quote the original linked in the ledger. `engine/scripts/corpus.py` neither makes nor checks them, so a new edition of a document means updating them separately.
+- `ua/<group>/<id>.docx` holds working copies in Word of NDTZI 3.6-006-24 and Orders No. 409/2025, 419/2025 and 843/2025 (the baseline profiles), with the table columns that were lost in the PDF extraction restored and, for the NDTZI, the figures. The NDTZI and Orders 409 and 419 were checked against the original PDFs whose sha256 is in the ledger; Order 843 only against the extracted text. Obvious typos in the NDTZI's control codes are corrected (for example "CM 10" → "CM-10"). They are not an official edition: quote the original linked in the ledger. `ua/tools/corpus/corpus.py` neither makes nor checks them, so a new edition of a document means updating them separately.
 - The build writes a human-readable ledger, `_site/data/sources-ledger.xlsx` (laid out like the owner's list of acts, one sheet per document group), and `_site/data/corpus-index.csv`. Only `ua/data/sources.csv` and `ua/corpus/index.csv` are edited.
 
-**What may go in:** only texts that are public and may lawfully be republished, from official sources. Ukrainian laws, decrees, resolutions, NBU acts, orders, NDTZI and official translations of treaties are official documents and are not subject to copyright (Civil Code of Ukraine, Art. 434). EU acts and Commission proposals (in English, from EUR-Lex: the Official Journal text and, for amended acts, the current consolidated version) may be reused with acknowledgement (Commission Decision 2011/833/EU); only the Official Journal text is authentic. **NATO documents are ledger-only** (`text=metadata`): no reuse terms were found, and copies often come from national security authorities' sites rather than nato.int; the ledger records which. **SSSCIP standards (СТД) are ledger-only too:** they are free on csi.cip.gov.ua, but the state owns them through ДНДІ ТКЗІ (CMU Resolution No. 1424, Procedure item 4). **Standards (DSTU, ISO/IEC, VST) and restricted documents never go in.** Bills are ledger-only too, pointing to their card on itd.rada.gov.ua without a copy: a bill is not yet an act of a state body. `engine/scripts/corpus.py check` enforces this in CI.
+**What may go in:** only texts that are public and may lawfully be republished, from official sources. Ukrainian laws, decrees, resolutions, NBU acts, orders, NDTZI and official translations of treaties are official documents and are not subject to copyright (Civil Code of Ukraine, Art. 434). EU acts and Commission proposals (in English, from EUR-Lex: the Official Journal text and, for amended acts, the current consolidated version) may be reused with acknowledgement (Commission Decision 2011/833/EU); only the Official Journal text is authentic. **NATO documents are ledger-only** (`text=metadata`): no reuse terms were found, and copies often come from national security authorities' sites rather than nato.int; the ledger records which. **SSSCIP standards (СТД) are ledger-only too:** they are free on csi.cip.gov.ua, but the state owns them through ДНДІ ТКЗІ (CMU Resolution No. 1424, Procedure item 4). **Standards (DSTU, ISO/IEC, VST) and restricted documents never go in.** Bills are ledger-only too, pointing to their card on itd.rada.gov.ua without a copy: a bill is not yet an act of a state body. `ua/tools/corpus/corpus.py check` enforces this in CI.
 
-**Adding a text:** `python3 engine/scripts/corpus.py add <source_id> <file> --url <official URL> [--from <where the file came from>] [--part <part>] [--text metadata] [--ocr]` (`--ocr` for a scanned PDF: tesseract with the Ukrainian model; the ledger marks the text as OCR), then `check`. It extracts the text (zakon.rada print page, docx, pdf, doc), reads the edition from the zakon.rada page, hashes the original and replaces that document's row. A new edition is a new commit. The original files are not kept; their sha256 is.
+**Adding a text:** `python3 ua/tools/corpus/corpus.py add <source_id> <file> --url <official URL> [--from <where the file came from>] [--part <part>] [--text metadata] [--ocr]` (`--ocr` for a scanned PDF: tesseract with the Ukrainian model; the ledger marks the text as OCR), then `check`. It extracts the text (zakon.rada print page, docx, pdf, doc), reads the edition from the zakon.rada page, hashes the original and replaces that document's row. A new edition is a new commit. The original files are not kept; their sha256 is.
 
-**Another country** replaces `ua/data/`, `ua/mappings/` and `ua/corpus/` and keeps `engine/scripts/` and the site. The folder per document type, and which types are ledger-only or never get text, are set in `GROUP`, `METADATA_ONLY_TYPES` and `NO_TEXT_TYPES` in `engine/scripts/corpus.py`.
+**Another country** replaces `ua/data/`, `ua/mappings/` and `ua/corpus/` and keeps `engine/scripts/` and the site. The folder per document type, and which types are ledger-only or never get text, are set in `GROUP`, `METADATA_ONLY_TYPES` and `NO_TEXT_TYPES` in `ua/tools/corpus/corpus.py`.
 
-**Checking whether texts have changed:** the "Кресленик: оновити корпус" bookmarklet (installed from `<site>/tools/corpus-refresh.html`; code in `ua/tools/corpus/refresh.js`) runs in your own browser on zakon.rada.gov.ua or cip.gov.ua. It fetches the texts that site serves, one at a time with a 5–9 s pause, compares print pages by their «Редакція від…» line and cip.gov.ua files by hash, and saves the changed (or all) files with `manifest.json` in a zip; on a check or block page it stops. `python3 engine/scripts/corpus.py import ZIP` reports what changed and how many provisions rest on it; `--apply` updates `ua/corpus/`. Then check the mappings of the changed acts and their `checked_edition` in `ua/data/sources.csv`.
+**Checking whether texts have changed:** the "Кресленик: оновити корпус" bookmarklet (installed from `<site>/tools/corpus-refresh.html`; code in `ua/tools/corpus/refresh.js`) runs in your own browser on zakon.rada.gov.ua or cip.gov.ua. It fetches the texts that site serves, one at a time with a 5–9 s pause, compares print pages by their «Редакція від…» line and cip.gov.ua files by hash, and saves the changed (or all) files with `manifest.json` in a zip; on a check or block page it stops. `python3 ua/tools/corpus/corpus.py import ZIP` reports what changed and how many provisions rest on it; `--apply` updates `ua/corpus/`. Then check the mappings of the changed acts and their `checked_edition` in `ua/data/sources.csv`.

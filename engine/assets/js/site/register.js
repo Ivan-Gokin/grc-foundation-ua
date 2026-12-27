@@ -76,11 +76,11 @@ function relLinks(src) {
   return `<ul class="chain">${[...groups].map(([label, rs]) => `<li><span class="muted" title="${esc({ adopts: "eli-dl:", replaces: "dct:" }[rs[0].rel.relation] || "eli:")}${esc(rs[0].rel.relation)}">${esc(label)}:</span> ${rs.map(link).join("; ")}</li>`).join("")}</ul>`;
 }
 
-// Ukraine's approximation of an EU act: the status, then the assessment behind it and its date
+// The country's approximation of an EU act: the status, then the assessment behind it and its date
 function approxLine(a) {
   if (!a) return "";
-  const st = a.status ? `${esc(t("uaApproxBadge")[a.status] || a.status)}. ` : "";
-  return `<p><b>${esc(t("uaApprox"))}:</b> ${st}${esc(L(a, "assessment"))}</p>`;
+  const st = a.status ? `${esc(t("approxBadge")[a.status] || a.status)}. ` : "";
+  return `<p><b>${esc(t("approx"))}:</b> ${st}${esc(L(a, "assessment"))}</p>`;
 }
 function sourceBadges(s) {
   return [
@@ -90,7 +90,7 @@ function sourceBadges(s) {
     s.text_access === "restricted" ? `<span class="badge">${esc(t("restricted"))}</span>` : "",
     s.domain === "records" ? `<span class="badge">${esc(t("domainRecords"))}</span>` : "",
     s.scope === "reference" && E.euDirect(s, expandedSectors()) ? `<span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>` : "",
-    (D.approxById[s.id] || {}).status ? `<span class="badge badge-ua-approx">${esc(t("uaApproxBadge")[D.approxById[s.id].status] || D.approxById[s.id].status)}</span>` : "",
+    (D.approxById[s.id] || {}).status ? `<span class="badge badge-approx">${esc(t("approxBadge")[D.approxById[s.id].status] || D.approxById[s.id].status)}</span>` : "",
   ].join("");
 }
 function sourceTabs() {
@@ -248,7 +248,7 @@ function keyChainsHtml() {
     const n = (D.chainSteps[c.id] || []).length;
     return `<details class="key-chain" id="chain-${esc(c.id)}"${open === c.id ? " open" : ""}><summary><span class="kc-head"><span class="kc-name">${esc(L(c, "title"))}</span>
           <span class="kc-count">${esc(fmt(t("chainSteps"), n))}</span></span><span class="kc-lead">${esc(lead)}</span></summary>
-        ${rest ? `<p class="kc-rest">${esc(rest)}</p>` : ""}<ol class="kc-steps">${steps}</ol>${c.id === "system-baseline" ? sysBand() : ""}</details>`;
+        ${rest ? `<p class="kc-rest">${esc(rest)}</p>` : ""}<ol class="kc-steps">${steps}</ol>${c.id === D.country.system_baselines.chain ? sysBand() : ""}</details>`;
   }).join("");
   const more = shown.length < D.chains.length
     ? `<button type="button" class="btn btn-quiet" data-chains-all>${esc(fmt(t("chainsMore"), D.chains.length - mine.length))}</button>` : "";

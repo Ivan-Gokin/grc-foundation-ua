@@ -23,13 +23,13 @@ workflow. --expect-index-sha256 (env CA_INDEX_SHA256) pins the exact index you r
   export CA_TOKEN=...                             # a personal access token: My Profile > Settings
   python3 ciso_assistant_sync.py --dry-run        # what would change
   python3 ciso_assistant_sync.py                  # update the libraries you have loaded
-  python3 ciso_assistant_sync.py --add ua-nbu-95-2017 risk-scenarios   # also load these (an act brings its mapping)
+  python3 ciso_assistant_sync.py --add <act id> risk-scenarios   # also load these (an act brings its mapping)
   python3 ciso_assistant_sync.py --add all        # load every Kreslenyk library
   python3 ciso_assistant_sync.py --verify-attestation --strict   # only files GitHub attests this repository built
 
 Exit codes: 0 done (or nothing to do), 1 at least one library failed (a sha256 mismatch included) or was held,
 2 bad arguments, the site or instance unreachable, or the index failed its pin or its attestation.
-Guide: docs/CISO_ASSISTANT_SYNC.md in https://github.com/Ivan-Gokin/grc-foundation-ua
+Guide: docs/CISO_ASSISTANT_SYNC.md in __REPO__
 """
 import argparse
 import hashlib
@@ -45,9 +45,9 @@ import urllib.parse
 import urllib.request
 import uuid
 
-SITE = "https://ivan-gokin.github.io/grc-foundation-ua/"
-REPO = "Ivan-Gokin/grc-foundation-ua"  # the repository whose workflow builds and attests the files
-INDEX_FORMAT = "grc-foundation-ua/ciso-assistant-index@1"
+SITE = "__SITE__"  # build.py fills these three in; take the script from the site, not from the repository
+REPO = "__OWNER_REPO__"  # the repository whose workflow builds and attests the files
+INDEX_FORMAT = "__NAME__/ciso-assistant-index@1"
 # CISO Assistant's answers to an upload that is not news (library/views.py, StoredLibrary.store_library_content)
 NOT_NEWER = ("libraryAlreadyLoadedError", "libraryOutdatedError")
 
@@ -179,7 +179,7 @@ def main(argv=None):
     ap.add_argument("--url", default=os.getenv("CA_URL", ""), help="your CISO Assistant (env CA_URL); /api is added if missing")
     ap.add_argument("--token", default=os.getenv("CA_TOKEN", ""), help="a personal access token (env CA_TOKEN); prefer the env variable")
     ap.add_argument("--site", default=os.getenv("KRESLENYK_SITE", SITE), help=f"where the libraries are published (default {SITE})")
-    ap.add_argument("--add", nargs="*", default=[], metavar="LIB", help="also load these libraries: an act id (ua-nbu-95-2017), risk-scenarios, a urn, or all")
+    ap.add_argument("--add", nargs="*", default=[], metavar="LIB", help="also load these libraries: an act id (from the index), risk-scenarios, a urn, or all")
     ap.add_argument("--allow-removals", action="store_true",
                     help="apply updates that remove requirements, threats or controls (held by default: CISO Assistant deletes their assessments)")
     ap.add_argument("--dry-run", action="store_true", help="show what would change, after downloading and checking those files; write nothing")

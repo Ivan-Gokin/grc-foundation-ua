@@ -58,5 +58,5 @@ UC-M2,Maintain,Learn what changed and what it means for me,"As a security lead, 
 UC-I1,Integrate,Build automation on the requirements,"As a GRC engineer, I want the requirements as clean, versioned data, so that I can write checks and policies as code without reading statutes.",yes,2026-12-23,data-package;oscal;checksums,,"The data comes in open formats, with a schema that is itself checked.
 An id is never renamed or given to something else.
 Uncertainty is a field, not a remark: review status, confidence, decision.",
-UC-I2,Integrate,Add another country,"As a team in another country, I want to add my acts without touching the program, so that I maintain law and not code.",partly,2026-12-23,by hand,158,A country's data is a pack in a published format.,"The program holds no rule that belongs to one country.
-The site says what a pack does not cover."
+UC-I2,Integrate,Add another country,"As a team in another country, I want to add my acts without touching the program, so that I maintain law and not code.",partly,2026-12-23,engine-names-no-country;by hand,158,"A country's data is a pack in a published format.
+The program holds no rule that belongs to one country.",The site says what a pack does not cover.

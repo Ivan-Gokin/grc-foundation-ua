@@ -7,8 +7,7 @@ naming the 178/2022 rows or saying «72 годин», point the test at another 
 import sys
 from pathlib import Path
 
-from paths import COUNTRY
-sys.path.insert(0, str(COUNTRY / "tools" / "parameters"))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "tools" / "parameters"), str(Path(__file__).resolve().parents[2] / "engine" / "scripts")]
 import extract  # noqa: E402
 
 rows, prov, maps = extract.extract()

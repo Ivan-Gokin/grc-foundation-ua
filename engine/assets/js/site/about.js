@@ -141,7 +141,7 @@ export function fillMethod(el) {
         <tbody>${res.map((r) => `<tr><th scope="row"><a href="data/${esc(r.path)}" download>${esc(r.path)}</a></th><td class="num">${esc(rowsOf(r))}</td><td>${esc(r.description || "")}</td></tr>`).join("")}</tbody></table></div>`;
   fill("method-data", `<p>${esc(t("dataIntro"))}</p>
       <section class="readable"><h3>${esc(t("dataReadableTitle"))}</h3><p>${esc(t("dataReadable"))}</p>
-        <p><a class="btn btn-primary" href="data/grc-foundation-ua.xlsx" download>${esc(t("dataReadableBtn"))}</a></p></section>
+        <p><a class="btn btn-primary" href="data/${esc(CFG.name)}.xlsx" download>${esc(fmt(t("dataReadableBtn"), `${CFG.name}.xlsx`))}</a></p></section>
       <section class="readable"><h3>${esc(t("caTitle"))}</h3><p>${esc(t("caHint"))} ${esc(t("caHow"))}</p>
         <p><a class="btn btn-primary" href="data/ciso-assistant-libraries.zip" download>${esc(t("caBtn"))}</a>
           <a href="${esc(blob(S.lang === "uk" ? "docs/CISO_ASSISTANT_SYNC.uk.md" : "docs/CISO_ASSISTANT_SYNC.md"))}" target="_blank" rel="noopener">${esc(t("caSync"))}</a></p></section>

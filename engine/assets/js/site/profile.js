@@ -38,7 +38,7 @@ export const quizSectors = () => {
     const sel = [].concat(QA[q]);
     return QUIZ[q].opts.filter(([id]) => sel.includes(id)).flatMap(([, ids]) => ids);
   }));
-  // refinements (data/sectors.csv, «only_under» and «otherwise»): the SSSCIP refinements of ДІР / ДСК hold for public-sector
+  // refinements (data/sectors.csv, «only_under» and «otherwise»): refinements of a kind of information hold for public-sector
   // bodies and the Defence Forces; any other holder is «state-ir», whatever the form of ownership (REV-C1)
   const REFINED = D.sectors.filter((x) => x.only_under).map((x) => x.id);
   const under = (anc) => [...ids].some((id) => !REFINED.includes(id) && ancestorsOf(id).has(anc));
@@ -59,7 +59,7 @@ export function quizFromSectors() {
   // a public authority (state-bodies) reads back as the first answer only; bare public-sector as the enterprise answer
   const back = D.country.questionnaire;
   back.instead.forEach((r) => { QA[r.q] = QA[r.q].filter((x) => x !== (S.sectors.includes(r.sector) ? r.then : r.else)); });
-  // a private holder of ДСК or ДІР: state-ir without public-sector (quizSectors)
+  // a private holder of such information: state-ir without public-sector (quizSectors)
   back.holder.forEach((r) => { if (S.sectors.includes(r.sector) && !S.sectors.includes(r.not) && !QA[r.q].some((x) => r.unless.includes(x))) QA[r.q].push(r.answer); });
   const c =QUIZ.q3.opts.find(([, ids]) => ids.length && ids.some((id) => S.sectors.includes(id)));
   QA.q3 = c ? c[0] : "no";

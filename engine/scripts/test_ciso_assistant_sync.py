@@ -23,6 +23,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer, SimpleHTTPRequestHan
 from pathlib import Path
 
 from paths import SITE
+sys.dont_write_bytecode = True  # nothing of ours may stay in the built site
+sys.path.insert(0, str(SITE / "data" / "ciso-assistant"))  # the published copy, with the addresses filled in
 import ciso_assistant_sync as sync  # noqa: E402
 
 TOKEN = "t0ken"
@@ -115,11 +117,10 @@ def run(args):
 def main():
     site_dir = SITE
     index = json.loads((site_dir / "data" / "ciso-assistant" / "index.json").read_text(encoding="utf-8"))
-    libs = {lib["ref_id"]: lib for lib in index["libraries"]}
-    act = libs["ua-nbu-95-2017"]
-    mapping = next(lib for lib in index["libraries"] if lib["kind"] == "mapping" and act["urn"] in lib["dependencies"])
+    mapping = next(lib for lib in index["libraries"] if lib["kind"] == "mapping")
+    act = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib["urn"] in mapping["dependencies"])
     risk = next(lib for lib in index["libraries"] if lib["kind"] == "risk")
-    other = libs["ua-cmu-518-2019"]
+    other = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act)
 
     class Site(SimpleHTTPRequestHandler):
         def __init__(self, *a, **k):
@@ -158,7 +159,7 @@ def main():
     check(code == 0 and "0 to change" in out, f"second run should change nothing: {out}")
 
     ca.calls.clear()
-    code, out = run(base + ["--add", "ua-nbu-95-2017", "--json"])  # already loaded act: brings its mapping
+    code, out = run(base + ["--add", act["ref_id"], "--json"])  # already loaded act: brings its mapping
     rep = json.loads(out)
     check(code == 0 and any(r["urn"] == mapping["urn"] and r["result"] == "loaded" for r in rep["libraries"]), f"--add: {out}")
     order = [u for k, u in ca.calls if k == "upload"]

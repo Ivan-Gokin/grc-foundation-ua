@@ -130,7 +130,7 @@ export function exportCraft(kind) {
   gaps.forEach((m) => { const p = D.provById[m.provision_id]; idsOfList(m.policies).forEach((id) => useDoc(id, `${shortRef(D.sourceById[p.source_id], true)}, ${L(p, "ref")}`)); });
   const docRows = [...docUse].sort((x, y) => y[1].size - x[1].size).map(([id, refs]) => {
     const r = D.polById[id];
-    return [L(r, "name"), r.origin === "cis-2024" ? t("xDocCis") : t("xDocUa"), r.url || (r.origin === "cis-2024" ? t("xNoTemplate") : ""), refs.size, [...refs].join("\n"), "", "", ""];
+    return [L(r, "name"), r.origin === "cis-2024" ? t("xDocCis") : t("xDocOwn"), r.url || (r.origin === "cis-2024" ? t("xNoTemplate") : ""), refs.size, [...refs].join("\n"), "", "", ""];
   });
   if (docRows.length) sheets.push({ name: t("xSheetDocs"), header: [t("xDocument"), t("xDocOrigin"), t("xTemplate"), t("xDocUses"), t("xDocUsedBy"), t("xPolicy"), t("xOwner"), t("xStatus")],
     rows: docRows, widths: [50, 30, 60, 10, 40, 30, 20, 20], freeze: [1, 1], links: [2] });
@@ -147,7 +147,7 @@ export function exportCraft(kind) {
   const byIssuer = new Map();
   mandatory.forEach((x) => { const who = issuerOf(x); if (!byIssuer.has(who)) byIssuer.set(who, []); byIssuer.get(who).push(x); });
   const ki = (expandedSectors() || new Set()).has(D.country.critical.operator);
-  // the bodies the reader reports incidents to (CSIRT, CERT-UA, НКЦК, СБУ) mostly issue none of its acts: point to the
+  // the bodies the reader reports incidents to (a CSIRT, a security service) mostly issue none of its acts: point to the
   // legal parameters of the incident controls the law requires, where they and the deadlines are named
   const incCtls = rows.filter((r) => r.kind === "required" && D.country.incident_controls.includes(r.c.id) && r.ds.some((m) => L(m, "parameter"))).map((r) => r.c.id);
   sheets.push({ name: t("xSheetRegulators"), header: [t("xBody"), t("xActsCount"), t("xActsList"), t("xRoleYou"), t("xContact"), t("xChannel"), t("xDeadline"), t("xOwner")],

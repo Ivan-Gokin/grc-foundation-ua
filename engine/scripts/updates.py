@@ -36,12 +36,12 @@ from collections import defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from paths import DATA, ROOT, SITE, once
+from paths import DATA, NAME, ROOT, SITE, once
 import digest  # noqa: E402
 import reviews  # noqa: E402
 
 BASELINE = 30  # a commit adding more acts than this is an import, not news
-PACKAGER = "grc-foundation-ua"
+PACKAGER = NAME
 LANGS = ("uk", "en")
 # how a day's digest counts each kind (its title); the counted thing is the act
 COUNT = {

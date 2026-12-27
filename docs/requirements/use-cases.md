@@ -389,10 +389,10 @@ As a GRC engineer, I want the requirements as clean, versioned data, so that I c
 
 ### UC-I2 Add another country
 
-Built: partly · agreed 2026-12-23 · checks: by hand · issues: [#158](../../../../issues/158)
+Built: partly · agreed 2026-12-23 · checks: engine-names-no-country, by hand · issues: [#158](../../../../issues/158)
 
 As a team in another country, I want to add my acts without touching the program, so that I maintain law and not code.
 
 - [x] A country's data is a pack in a published format.
-- [ ] The program holds no rule that belongs to one country.
+- [x] The program holds no rule that belongs to one country.
 - [ ] The site says what a pack does not cover.

@@ -1,0 +1,4 @@
+id,parent,kind,iso_code,eli_segment,languages,label_uk,label_en,note_uk,note_en
+UA,,state,UA,ua,uk,Україна,Ukraine,,
+INT,,,,,,,,"Міжнародні договори; де вони діють для України, видно з регуляторних ланцюгів (ratifies, ensures_implementation_of)",International treaties; where they apply to Ukraine is shown by the regulatory chains
+NATO,,,,,,,,Політики й директиви НАТО; для України діють через національні акти (регуляторні ланцюги),NATO policies and directives; they apply in Ukraine through national acts (regulatory chains)

@@ -35,10 +35,10 @@ from collections import defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from paths import DATA, ROOT, SITE, once
+from paths import DATA, NAME, ROOT, SITE, once
 import digest  # noqa: E402
 
-PACKAGER = "grc-foundation-ua"
+PACKAGER = NAME
 LANGS = ("uk", "en")
 NONE = "—"
 MAX_ITEMS = 40  # per kind of change in one entry; the rest is counted

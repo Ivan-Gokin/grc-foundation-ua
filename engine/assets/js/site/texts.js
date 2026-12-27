@@ -14,7 +14,7 @@ function fetchText(file) {
   if (!textCache[file]) textCache[file] = fetch(`corpus/${file}`).then((r) => { if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`); return r.text(); });
   return textCache[file];
 }
-// «ред. 13.11.2026, підстава — 1397-2026-п, взято 2026-12-02 з zakon.rada.gov.ua»
+// the edition, the act that brought it, when and from where the copy was taken
 function provenance(r) {
   const ed = r.edition ? `<span lang="uk">${esc(r.edition)}</span>` : esc(t("corpusNoEdition"));
   const from = r.retrieved_from ? `<a href="${esc(r.retrieved_from)}" target="_blank" rel="noopener">${esc(hostOf(r.retrieved_from))}</a>` : "";

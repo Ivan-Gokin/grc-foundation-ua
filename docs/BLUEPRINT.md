@@ -32,6 +32,8 @@ ua/mappings/*.csv             readable copies of the workbooks, written by build
 ua/mappings/ciso-assistant-versions.json  versions of the CISO Assistant libraries, written by build.py (and by CI): do not edit
 ua/data/*.csv                 everything else about the country: sources, chains, entity types, decisions
 ua/data/country.json          the country rules the code reads: names of acts, notices, system baselines (checked by validate.py)
+ua/data/additions/*.csv       what this country adds to the engine's shared tables: rows and columns, joined by the build
+ua/tools/country.py           the country rules in code; country.txt at the top names the folder
 engine/catalogs/              what any country shares: frameworks and their controls, topics.csv and control_topics.csv (the parts of
                            an ISMS and the one each control belongs to), policy templates, NIST's SP 800-53 crosswalks
 ua/data/sp800-53/             system-level data (phase 2)
@@ -41,7 +43,7 @@ ua/data/meta.json             data version and date shown on the site
 engine/scripts/validate.py        data checks
 engine/scripts/build.py           builds the site into _site/ (adds the generated files, see below)
 engine/scripts/mapdata.py         reads and writes the mapping workbooks
-engine/scripts/corpus.py          adds texts to ua/corpus/, checks the ledger, writes the source ledger workbook
+ua/tools/corpus/corpus.py          adds texts to ua/corpus/, checks the ledger, writes the source ledger workbook
 docs/                      this blueprint, the reuse guide (REUSE.md), review records (review-YYYY-MM/)
 ua/tools/review/              AI review tooling: segment views, prompt templates, edit operations, ledger
 ua/data/retired_provisions.csv  provision codes deleted during review: never reused (validate.py enforces it)
@@ -309,7 +311,7 @@ Ukrainian is the primary language of the data. English titles, descriptions and 
 - NIST publications are US government works in the public domain.
 - **ISO text is copyrighted.** Only control identifiers and the project's own short labels are published. Never paste ISO wording into the data.
 - NATO documents: list only what is publicly available. Restricted documents are listed by reference only.
-- The text corpus (`ua/corpus/`) holds only texts that are public and may be republished: Ukrainian official documents yes; NATO documents and SSSCIP standards (СТД: the state owns them through ДНДІ ТКЗІ) ledger-only; standards (DSTU, ISO, VST) and restricted documents never. `engine/scripts/corpus.py check` enforces it in CI; rules in `ua/corpus/README.md`.
+- The text corpus (`ua/corpus/`) holds only texts that are public and may be republished: Ukrainian official documents yes; NATO documents and SSSCIP standards (СТД: the state owns them through ДНДІ ТКЗІ) ledger-only; standards (DSTU, ISO, VST) and restricted documents never. `ua/tools/corpus/corpus.py check` enforces it in CI; rules in `ua/corpus/README.md`.
 
 ## 5. How the site works
 

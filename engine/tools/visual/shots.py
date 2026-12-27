@@ -4,10 +4,12 @@ Usage:  python3 engine/tools/visual/shots.py <built site dir> <out dir> [desktop
 Takes every route in ROUTES in the light and dark theme, at 1280 px and 390 px wide (only 1280 with «desktop»),
 full page, animations off, served from a fixed local port so that absolute URLs on the page do not change.
 Needs Playwright for Python and Google Chrome (CHROME=<path> to use another binary)."""
-import sys, os, threading, http.server, socketserver, functools, time
+import csv, sys, os, threading, http.server, socketserver, functools, time
 from playwright.sync_api import sync_playwright
 site, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
 WIDTHS = ((1280, "d"), (390, "m")) if len(sys.argv) < 4 else ((1280, "d"),)
+with open(os.path.join(site, "data", "corpus-index.csv"), encoding="utf-8") as fh:
+    ACT = next(r["source_id"] for r in csv.DictReader(fh) if r["text"] == "published")  # any act with a text
 ROUTES = {
  "home": "#/home?lang=uk", "who": "#/craft?lang=uk&step=who", "isms": "#/craft?lang=uk&s=banks,personal-data&step=isms",
  "take": "#/craft?lang=uk&s=banks,personal-data&step=take",
@@ -16,7 +18,7 @@ ROUTES = {
  "sources-eu": "#/sources?lang=uk&scope=reference&s=saas,eu-customers", "about": "#/about?lang=uk", "contribute": "#/contribute?lang=en",
  "guide": "#/guide?lang=uk&page=grc", "method": "#/method?lang=uk", "review": "#/review?lang=uk",
  "inbox": "#/inbox?lang=uk", "articles": "#/articles?lang=uk", "mapping": "#/mapping?lang=uk",
- "scenarios": "#/scenarios?lang=uk", "subscribe": "#/subscribe?lang=uk", "text": "#/text?lang=uk&id=ua-law-2163-viii", "risks": "#/risks?lang=uk",
+ "scenarios": "#/scenarios?lang=uk", "subscribe": "#/subscribe?lang=uk", "text": "#/text?lang=uk&id=" + ACT, "risks": "#/risks?lang=uk",
 }
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

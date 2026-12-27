@@ -42,7 +42,7 @@ export const confBadgeOf = (c) => (c ? ` <span class="badge conf-${c}" title="${
 export const confBadge = (src) => confBadgeOf(confOf(src));
 export const confText = (src) => { const c = confOf(src); return c ? t("conf_" + c) : ""; };
 export const ancestorsOf = (id) => E.ancestorsOf(id);
-// forSources=false: the controls table (only Ukrainian acts in force drive controls)
+// forSources=false: the controls table (only the country's own acts in force drive controls)
 export const sourceVisible = (src, exp, forSources) => E.sourceVisible(src, exp, forSources, engineState());
 export const provisionVisible = (p, exp) => E.provisionVisible(p, exp, engineState());
 export const driversFor = (fw, exp, includeDrafts) => E.driversFor(fw, exp, includeDrafts, engineState());
@@ -52,7 +52,7 @@ export const typeLabel = (id) => L(D.types[id], "label") || id;
 // The body that issued an act: its type's issuer; treaties together; any other act of a type without one, «other bodies»
 export const issuerOf = (x) => L(D.types[x.type], "issuer") || t(D.country.treaty_types.includes(x.type) ? "craftIntl" : "craftOtherBodies");
 // Acts are named by the issuer, the number and the date in words, so the date reads at a glance:
-// "CMU No. 373 dated 20 August 2022", "КМУ № 373 від 20 серпня 2022 р."
+// the short name of an act with its number and date, in the reader's language
 const MONTHS = {
   uk: ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -134,7 +134,7 @@ export function glyph(rel, big) {
 // «mapped» once at least one of its provisions is mapped to a control; «processed» (done without a control
 // counterpart) when its provisions are all accounted for with no control link (D.checkedActs) or its requirements
 // are mapped in the rows of other acts (sources.csv mapped_via). Done = mapped or processed. Of the rest, an act whose
-// text is restricted (ДСК, NATO, paid standards) cannot be mapped publicly and is counted apart from the work left.
+// text is restricted (restricted documents, paid standards) cannot be mapped publicly and is counted apart from the work left.
 // engine/scripts/quality.py counts the same way.
 export const hasReqs = (x) => IN_EFFECT(x.status) && x.role === "requirements";
 const isReqAct = (x) => x.scope === "core" && hasReqs(x);
@@ -175,7 +175,7 @@ export const appliesText = (a) => a.split(";").filter(Boolean).map((term) => ter
 // the addressee under a provision's text: «Стосується лише» in words, when the provision is narrower than its act
 // (roles in the response system, #100, among them); a provision without it binds every addressee of the act
 export const addrLine = (p, cls = "prov-addr") => (p && p.applies_to ? `<p class="${cls}"><b>${esc(t("appliesOnly"))}:</b> ${esc(appliesText(p.applies_to))}</p>` : "");
-// A list names an act by kind and number («НБУ 95/2017», «Закон 2297-VI»); the full name and date are in the
+// A list names an act by kind and number (an order 95/2017); the full name and date are in the
 // tooltip and on the act's own card. Kinds without a number (standards, EU acts, agreements) keep their short name.
 export function shortRef(src) {
   if (!src) return "";
@@ -218,8 +218,8 @@ export const industries = () => D.sectors.filter((x) => x.selectable === "yes" &
 export const profilesOf = (kind) => D.profiles.filter((p) => p.kind === kind).sort((a, b) => +a.sort - +b.sort);
 
 // ------------------------------------------------------------------ legal parameters (#/parameters)
-// data/parameters.csv (ua/tools/parameters/extract.py): deadlines, frequencies and minimums read out of «Параметр за
-// законом». Two views: the three SSSCIP baseline profiles side by side per SP 800-53 measure, and every value in a
+// data/parameters.csv (the country's tools/parameters/extract.py): deadlines, frequencies and minimums read out of «Параметр за
+// законом». Two views: the baseline profiles side by side per SP 800-53 measure, and every value in a
 // table with filters. The free text of the parameter stays the source; every row links to its mapping.
 export const prmProfs = () => D.country.system_baselines.acts;
 // Mapping roadmap: laws first, then regulations sector by sector. Each act in force that sets requirements goes to

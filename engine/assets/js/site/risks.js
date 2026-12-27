@@ -21,7 +21,7 @@ export function scProfileChips() {
         <p class="hint"><a href="#/craft?step=who">${esc(t("rkAnswer"))}</a></p></div>`;
   }
   return `<p class="rk-profile"><span class="muted">${esc(t("rkFromAnswers"))}</span> ${S.sectors.map((id) => `<span class="rk-chip">${esc(secLabel(id))}</span>`).join("")}
-      <span class="rk-chip rk-chip-plain">${esc(t("rkUkraine"))}</span> <a href="${craftHref("who")}">${esc(t("rkChange"))}</a></p>`;
+      <span class="rk-chip rk-chip-plain">${esc(t("rkCountry"))}</span> <a href="${craftHref("who")}">${esc(t("rkChange"))}</a></p>`;
 }
 // one line under the title: the weakness and where, in the same order as the statement
 function scBrief(s) {

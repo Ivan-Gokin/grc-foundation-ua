@@ -1,6 +1,6 @@
 """Read and write the mapping workbooks in mappings/*.xlsx.
 
-Each workbook holds a group of acts (for example all NBU resolutions):
+Each workbook holds a group of acts (for example all resolutions of one regulator):
   - sheet "Вимоги": one row per provision (requirement) of an act;
   - one sheet per framework, named by its id in data/frameworks.csv ("iso27001-2022", "csf-2.0"):
     one row per link between a provision and a control, NIST IR 8477 style.
@@ -20,7 +20,7 @@ from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from paths import MAPPINGS
+from paths import MAPPINGS, NAME
 PROV_SHEET = "Вимоги"
 NONE_CONTROL = {"—", "–", "-", "немає", "none"}
 
@@ -39,7 +39,7 @@ DEFAULT_COVERAGE = {"equal": "full", "subset_of": "full", "superset_of": "partia
 
 # (field, header, width, help)
 PROV_COLS = [
-    ("source_id", "Акт", 20, "Ідентифікатор акта з data/sources.csv, наприклад ua-nbu-95-2017."),
+    ("source_id", "Акт", 20, "Ідентифікатор акта з data/sources.csv, як у стовпці id."),
     ("code", "Код", 14, "Короткий постійний код положення в межах акта (p40, a8-p2). Не змінюйте його після публікації. Якщо не заповнити, його буде утворено з пункту."),
     ("ref_uk", "Пункт", 32, "Посилання на пункт так, як його цитують: п. 40 розділу IV; ст. 8 ч. 2. Унікальне в межах акта."),
     ("summary_uk", "Вимога", 70, "Що вимагає положення, своїми словами."),
@@ -57,7 +57,7 @@ LINK_COLS = [
     ("relationship", "Відношення", 15, "NIST IR 8477, читається «положення [відношення] захід»: subset of - положення вужче за захід; superset of - ширше; intersects with - перетинаються; equal - збігаються."),
     ("rationale", "Обґрунтування", 13, "Необов\'язково: порожньо = semantic (зміст). syntactic - формулювання; functional - результат."),
     ("parameter_uk", "Параметр за законом", 24, "Значення, яке закон встановлює для параметра заходу: «не рідше 1 разу на рік»."),
-    ("policies", "Куди внести", 30, "Необов'язково: ідентифікатори документів з data/policies.csv через «;» (access-control). Це базовий перелік (назви з CIS/MS-ISAC NIST CSF Policy Template Guide 2024 і документи, яких вимагає законодавство України), а не шаблони: власні документи організації відрізнятимуться. Уточнення пишіть у Примітці."),
+    ("policies", "Куди внести", 30, "Необов'язково: ідентифікатори документів з data/policies.csv через «;» (access-control). Це базовий перелік (назви з CIS/MS-ISAC NIST CSF Policy Template Guide 2024 і документи, яких вимагає законодавство), а не шаблони: власні документи організації відрізнятимуться. Уточнення пишіть у Примітці."),
     ("notes_uk", "Примітка", 50, "Пояснення зв'язку."),
     ("decisions", "Рішення", 16, "Необов'язково: ідентифікатори з data/decisions.csv через «;» (REG-01), якщо зв'язок чи параметр спирається на тлумачення або позицію регулятора, а не на текст акта. Текст рішення пишуть один раз у decisions.csv."),
     ("review_status", "Статус", 17, "ШІ (не вичитано) / чернетка / імпорт / перевірено. «перевірено» ставить друга людина і вписує себе в «Хто перевірив»."),
@@ -240,7 +240,7 @@ def _sheet(ws, cols, rows):
         cell.font, cell.fill = Font(bold=True), HEAD_FILL
         cell.alignment = Alignment(wrap_text=True, vertical="top")
         if help_:
-            cell.comment = Comment(help_, "grc-foundation-ua", width=300, height=110)
+            cell.comment = Comment(help_, NAME, width=300, height=110)
         ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width = w
     for r in rows:
         ws.append([LISTS.get(f, {}).get(r.get(f, ""), r.get(f, "")) if f in LISTS else r.get(f, "") for f, _, _, _ in cols])

@@ -16,18 +16,18 @@ and its annexes), with the official URL, where the copy actually came from, when
 the original file and whether its text is published here. Each published text is corpus/<group>/<id>[.<part>].md:
 a YAML header with the same fields, then the plain text.
 
-  python3 engine/scripts/corpus.py add ID FILE --url URL [--from URL] [--retrieved YYYY-MM-DD] [--edition ...]
+  python3 ua/tools/corpus/corpus.py add ID FILE --url URL [--from URL] [--retrieved YYYY-MM-DD] [--edition ...]
                                         [--part NAME] [--title ...] [--text metadata] [--note ...]
       extract the text of FILE (rada print .html, .docx, .pdf with pdftotext, .doc with LibreOffice, .txt)
       and record it; with --text metadata only the ledger row is written
-  python3 engine/scripts/corpus.py import ZIP [--apply] [--all]
+  python3 ua/tools/corpus/corpus.py import ZIP [--apply] [--all]
       read the zip saved by the refresh bookmarklet (ua/tools/corpus/refresh.js, installed from
       <site>/tools/corpus-refresh.html): report which texts changed edition (zakon.rada) or file (cip.gov.ua) and
       which provisions rest on them; --apply re-adds the changed texts (with --all, every text in the zip)
-  python3 engine/scripts/corpus.py check       ledger, files and register agree; nothing that must stay out is in
-  python3 engine/scripts/corpus.py ledger OUT  the source ledger workbook (build.py calls this)
+  python3 ua/tools/corpus/corpus.py check       ledger, files and register agree; nothing that must stay out is in
+  python3 ua/tools/corpus/corpus.py ledger OUT  the source ledger workbook (build.py calls this)
 
-A fork for another country replaces data/ and corpus/; the scripts stay.
+It is this country's own tool: which kinds of documents may be published, and how its official sites lay out a page.
 """
 import argparse
 import csv
@@ -45,7 +45,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from paths import CORPUS, DATA, MAPPINGS
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "engine" / "scripts"))
+from paths import CORPUS, DATA, MAPPINGS  # noqa: E402
 INDEX = CORPUS / "index.csv"
 FIELDS = ["source_id", "part", "file", "title", "url", "retrieved_from", "retrieved", "edition", "sha256", "format",
           "text", "note"]
@@ -411,7 +412,7 @@ def ledger(out):
                  "«Текст у проєкті» — шлях до тексту в репозиторії. У проєкті лише тексти, публічно й законно доступні з офіційних джерел. "
                  "Стандартів (ДСТУ, ISO, ВСТ) і документів з обмеженим доступом немає. Документи НАТО — лише облік, доки не перевірено умови їх повторного поширення.",
                  "Далі — аркуш з усіма джерелами й аркуші за групами документів (закони, КМУ, НБУ, Держспецзв'язку, НД ТЗІ, НАТО, ЄС, стандарти тощо).",
-                 "Правила й порядок додавання: ua/corpus/README.md. Таблицю генерує engine/scripts/corpus.py ledger; редагуються ua/data/sources.csv і ua/corpus/index.csv."]:
+                 "Правила й порядок додавання: ua/corpus/README.md. Таблицю генерує ua/tools/corpus/corpus.py ledger; редагуються ua/data/sources.csv і ua/corpus/index.csv."]:
         about.append([line])
     about["A1"].font = Font(bold=True, size=13)
     about.column_dimensions["A"].width = 140

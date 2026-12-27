@@ -28,7 +28,7 @@ export async function loadAll() {
   D.typeOrder = types.map((r) => r.id);
   D.groups = groups.sort((a, b) => +a.sort - +b.sort);
   D.decById = by(decs);
-  // Ukraine's approximation of EU acts (data/approximation.csv), shown on the act's row in the register
+  // The country's approximation of EU acts (data/approximation.csv), shown on the act's row in the register
   D.approxById = by(approx, "source_id");
   D.polById = by(pols);
   // the parts of an ISMS, and the one each control belongs to

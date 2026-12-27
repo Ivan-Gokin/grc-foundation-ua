@@ -1,5 +1,5 @@
-// Translations: two Ukrainian editions of a framework beside each other and the English original, for researchers.
-// Each framework in TR_STDS has its editions in translation_editions.csv (one original, then the Ukrainian ones) and its
+// Translations: two editions of a framework in the country's language beside each other and the English original, for researchers.
+// Each framework in TR_STDS has its editions in translation_editions.csv (one original, then the translations) and its
 // rows in its own CSV, loaded when the page is opened. NIST CSF 2.0 is compared by its wording; of NIST SP 800-53 only
 // the names of controls are in the data. The rows fold by function or family; a word diff marks what differs.
 import { D, L, S, app, esc, fmt, focusHeading, loadCsv, setTitle, t } from "./core.js";
@@ -11,18 +11,18 @@ import { bindSearch, searchField } from "./ui.js";
 
 const CSF = "csf-2.0", SP = "sp800-53";
 const TR_STDS = {
-  [CSF]: { fw: "csf-2.0", name: "NIST CSF 2.0", file: "translations_csf-2.0.csv", pair: ["ua-ssscip-75-2026", "std-04-002-2026-v"] },
-  [SP]: { fw: "sp800-53r5", name: "NIST SP 800-53", file: "translations_sp800-53.csv", pair: ["ua-ndtzi-3.6-006-24", "ai-mt-sp800-53-2026-12"] },
+  [CSF]: { fw: "csf-2.0", name: "NIST CSF 2.0", file: "translations_csf-2.0.csv" },
+  [SP]: { fw: "sp800-53r5", name: "NIST SP 800-53", file: "translations_sp800-53.csv" },
 };
 // the page's state from its address: the framework, the two editions, «only what differs», the group to open
 export function trFromHash(p) {
-  const std = TR_STDS[p.get("std")] ? p.get("std") : CSF, [a, b] = TR_STDS[std].pair;
-  return { std, a: p.get("a") || a, b: p.get("b") || b, only: p.get("only") === "1", fn: p.get("fn") || "" };
+  const std = TR_STDS[p.get("std")] ? p.get("std") : CSF;
+  return { std, a: p.get("a") || "", b: p.get("b") || "", only: p.get("only") === "1", fn: p.get("fn") || "" };
 }
 export function trToHash(p) {
-  const q = S.tr, [a, b] = TR_STDS[q.std].pair;
+  const q = S.tr;
   p.set("std", q.std);
-  if (q.a !== a || q.b !== b) { p.set("a", q.a); p.set("b", q.b); }
+  if (q.a && q.b && !q.usual) { p.set("a", q.a); p.set("b", q.b); }
   if (q.only) p.set("only", "1");
   if (q.fn) p.set("fn", q.fn);
 }
@@ -77,8 +77,9 @@ export function renderTranslations() {
 }
 function draw(tr) {
   const q = S.tr, uk = tr.eds.filter((e) => e.kind !== "original"), has = (id) => uk.some((e) => e.edition === id);
-  if (!has(q.a)) q.a = uk[0].edition;
+  if (!has(q.a)) q.a = uk[0].edition; // the table's order: the first two are the ones to compare first
   if (!has(q.b) || q.b === q.a) q.b = uk.find((e) => e.edition !== q.a).edition;
+  q.usual = q.a === uk[0].edition && q.b === uk[1].edition;
   const ed = (id) => uk.find((e) => e.edition === id), box = document.getElementById("tr-body");
   const joined = (r, part) => part.map((k) => r[k]).filter(Boolean).join(". ");
   const rowOf = (m) => {
@@ -123,7 +124,7 @@ function draw(tr) {
       if (!f) { if (d.open) q.fn = d.dataset.g; else if (q.fn === d.dataset.g) q.fn = ""; writeHash(); }
     }));
   };
-  const change = (id, set) => { box.querySelector(id).onchange = (e) => { set(e.target); writeHash(); draw(tr); document.querySelector(id).focus(); }; };
+  const change = (id, set) => { box.querySelector(id).onchange = (e) => { set(e.target); draw(tr); writeHash(); document.querySelector(id).focus(); }; };
   change("#tr-a", (x) => { const was = q.a; q.a = x.value; if (q.a === q.b) q.b = was; });
   change("#tr-b", (x) => { const was = q.b; q.b = x.value; if (q.a === q.b) q.a = was; });
   change("#tr-only", (x) => { q.only = x.checked; });

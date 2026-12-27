@@ -2,7 +2,7 @@
 
 A scenario says who exploits which weakness, in which kind of system, to gain what, and which control objectives
 would have prevented or detected it. Likelihood, impact, applicability and priority are left to the reader.
-Format and rules: ua/scenarios/README.md.
+Format and rules: <country>/scenarios/README.md.
 
 Outputs (under <out>, normally _site/):
   data/risk-scenarios.json                     everything the site needs, statements composed in both languages
@@ -31,9 +31,9 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import digest  # noqa: E402
 
-from paths import DATA, SITE
+from paths import DATA, NAME, SITE
 SOURCE = DATA / "risk-scenarios.yaml"
-PACKAGER = "grc-foundation-ua"
+PACKAGER = NAME
 LIB_URN = f"urn:{PACKAGER}:risk:library:risk-scenarios"
 CATEGORIES = {"technical", "process", "policy", "procedure", "physical"}  # CISO Assistant reference_control.category
 CSF = {"govern", "identify", "protect", "detect", "respond", "recover"}  # CISO Assistant csf_function
@@ -196,7 +196,7 @@ def check(d, iso=None):
             if not str(src.get("url", "")).startswith("https://"):
                 E(w, f"source '{src.get('ref')}': url must start with https://")
             if not src.get("ref"):
-                E(w, "every source needs ref (the advisory it reports, e.g. CERT-UA#10356)")
+                E(w, "every source needs ref (the advisory it reports, with its number)")
             if not re.fullmatch(r"\d{4}-\d{2}", str(src.get("date", ""))):
                 E(w, f"source '{src.get('ref')}': date must be YYYY-MM")
     for p in d.get("profiles") or []:
@@ -370,7 +370,7 @@ def ca_library(d, site):
                                         "annotation": f"{cross}. Scenario {s['id']}: {s['title_en']}."}}})
     return {
         "convert_library_version": "v2",
-        "urn": LIB_URN, "locale": "uk", "ref_id": "grc-foundation-ua-risk-scenarios",
+        "urn": LIB_URN, "locale": "uk", "ref_id": f"{NAME}-risk-scenarios",
         "name": "Сценарії ризиків (робота триває)",
         "description": "Робота триває. " + meta["note_uk"] + " Кожен сценарій - загроза (ref_id S1, S2, ...), кожна ціль контролю - "
                        "референтний контроль (S1-CO1, ...). Імовірність і вплив оцінює сама організація.",

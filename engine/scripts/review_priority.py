@@ -8,7 +8,7 @@ reviews/*.csv decide: two confirmations («correct») make it reviewed, one make
 the maintainer rejected or replaced by a decision.
 
 Review priority: acts whose errors spread furthest come first. For each act with mappings:
-  cited_rows       provisions and mappings of OTHER acts whose caveat or note names the act («ПКМУ № 1533», «наказ № 75/2026»)
+  cited_rows       provisions and mappings of OTHER acts whose caveat or note names the act by kind and number
   cited_decisions  decisions (data/decisions.csv) whose statement names the act
   chain_steps      steps of the key chains (data/chain_steps.csv) that are this act
   relations_in     other acts that rest on it (data/source_relations.csv: based_on, ensures_implementation_of, commences,
@@ -30,7 +30,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from paths import DATA
+from paths import DATA, rules
 import reviews  # noqa: E402
 
 NONE = "—"
@@ -93,21 +93,7 @@ def act_review(provisions, mappings, states=None):
 # ---------------------------------------------------------------- which act a text names
 # Cyrillic letters that look like Latin ones, so «2163-VIII» and «2163-VІІІ», «80/94-ВР» and «80/94-BP» compare equal
 LOOKALIKE = str.maketrans("АВЕІКМНОРСТХаеіорсхУу", "ABEIKMHOPCTXaeiopcxYy")
-# (words before «№», family of the act types it can name); the families are matched against data/sources.csv «type»
-KEYWORDS = [
-    (r"закон\w*(?:\s+України)?|кодекс\w*(?:\s+України)?", ("law",)),
-    (r"ПКМУ|постанов\w*\s+(?:КМУ|Кабінету\s+Міністрів(?:\s+України)?|Уряду)", ("cmu",)),
-    (r"РКМУ|розпорядж\w*\s+(?:КМУ|Кабінету\s+Міністрів(?:\s+України)?)", ("cmu_order",)),
-    (r"постанов\w*\s+(?:Правління\s+)?(?:НБУ|Національного\s+банку(?:\s+України)?)", ("nbu",)),
-    (r"наказ\w*(?:\s+(?:Адміністрації\s+)?Держспецзв\S*|\s+СБУ|\s+Мін\w+)?", ("order",)),
-    (r"указ\w*(?:\s+Президента(?:\s+України)?)?", ("decree",)),
-    (r"постанов\w*", ("cmu", "nbu")),
-]
-FAMILY = {"law": "law", "cmu_resolution": "cmu", "cmu_order": "cmu_order", "nbu_resolution": "nbu", "ssscip_order": "order",
-          "sbu_order": "order", "moj_order": "order", "ombudsman_order": "order", "other_order": "order",
-          "presidential_decree": "decree"}
-MENTION = re.compile(r"(?i)(?<![\w-])(" + "|".join(f"(?P<k{i}>{k})" for i, (k, _) in enumerate(KEYWORDS))
-                     + r")(?:\s+від\s+\d{1,2}\.\d{2}\.\d{4}(?:\s*р\.)?)?\s*№\s*(?P<num>[0-9][0-9A-Za-zА-Яа-яІіЇїЄєҐґ./\-–]*)")
+RULES = rules()  # the words by which this country's texts name an act: KEYWORDS, FAMILY, MENTION in its country.py
 
 
 def _norm(n):
@@ -115,12 +101,12 @@ def _norm(n):
 
 
 class Mentions:
-    """Finds the acts of the register that a text names by kind and number («ПКМУ № 1533», «наказ № 75/2026»)."""
+    """Finds the acts of the register that a text names by kind and number."""
 
     def __init__(self, sources):
         self.idx = defaultdict(list)
         for s in sources:
-            fam = FAMILY.get(s["type"])
+            fam = RULES.FAMILY.get(s["type"])
             if fam and s.get("number"):
                 self.idx[(fam, _norm(s["number"]))].append(s)
 
@@ -139,8 +125,8 @@ class Mentions:
 
     def __call__(self, text):
         out = set()
-        for m in MENTION.finditer(text or ""):
-            fams = next(f for i, (_, f) in enumerate(KEYWORDS) if m.group(f"k{i}"))
+        for m in RULES.MENTION.finditer(text or ""):
+            fams = next(f for i, (_, f) in enumerate(RULES.KEYWORDS) if m.group(f"k{i}"))
             out.update(s["id"] for s in self._find(fams, m.group("num").rstrip(".-–/")))
         return out
 
