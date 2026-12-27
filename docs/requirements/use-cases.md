@@ -23,7 +23,7 @@ To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](R
 | [UC-R2](#uc-r2) | Check mappings and send the result | yes |  |
 | [UC-R3](#uc-r3) | Dispute an interpretation | partly |  |
 | [UC-R4](#uc-r4) | See my contribution | yes |  |
-| [UC-R5](#uc-r5) | Measure how accurate the mappings are | no | [#185](../../../../issues/185) |
+| [UC-R5](#uc-r5) | Measure how accurate the mappings are | partly | [#185](../../../../issues/185) |
 | [UC-S1](#uc-s1) | Compare acts on one subject | partly |  |
 | [UC-S2](#uc-s2) | Find what the law requires and a standard does not | partly |  |
 | [UC-S3](#uc-s3) | Check that a higher rule reached the lower act | partly |  |
@@ -228,11 +228,11 @@ As a reviewer, I want to see what I have checked and how much is left, so that t
 
 ### UC-R5 Measure how accurate the mappings are
 
-Built: no · agreed 2026-12-22 · issues: [#185](../../../../issues/185)
+Built: partly · agreed 2026-12-22 · checks: end-to-end, reviews · issues: [#185](../../../../issues/185)
 
 As the maintainer, I want two people to judge the same sample without seeing each other's answers, so that I can publish an error rate instead of an assurance.
 
-- [ ] The sample is drawn at random by a method written down beforehand.
+- [x] The sample is drawn at random by a method written down beforehand.
 - [ ] The published figure comes with its margin of error and the level of agreement between the two.
 
 ## Study

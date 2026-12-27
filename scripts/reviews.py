@@ -10,6 +10,7 @@ Files are only ever added; the maintainer fills «outcome» when a round is proc
     python3 scripts/reviews.py inbox [--by act|control] [--out inbox.md] [--json inbox.json]
     python3 scripts/reviews.py apply outcomes.csv          # a round: write the maintainer's outcomes into reviews/*.csv
     python3 scripts/reviews.py ops [--out ops.jsonl]       # turn accepted verdicts into edit ops for tools/review/apply_ops.py
+    python3 scripts/reviews.py sample                      # draw data/review_sample.csv, the random sample the site offers
 
 Columns (reviews/README.md explains them):
     provision_id, framework, control, verdict, proposed_control, comment, reviewer, credit, data_version, outcome, note
@@ -19,6 +20,7 @@ Columns (reviews/README.md explains them):
 import argparse
 import csv
 import json
+import random
 import re
 import sys
 from collections import Counter, defaultdict
@@ -440,6 +442,21 @@ def human_ops(rows, ds):
     return ops, manual
 
 
+SAMPLE = DATA / "review_sample.csv"
+SAMPLE_FIELDS = ["n", "provision_id", "framework", "control"]
+SAMPLE_SIZE, SAMPLE_SEED = 300, 20261224
+
+
+def draw_sample(ds):
+    """A simple random sample of the links in acts in force whose text is in corpus/, so a reviewer can check them.
+    Drawn once and then frozen: a link corrected after its review must stay in the sample, or the errors found would
+    drop out of the count. The order is random too, so the first 50 rows are a sample by themselves."""
+    texts = {r["source_id"] for r in read_csv(ROOT / "corpus" / "index.csv") if r["text"] == "published" and r["file"]}
+    pool = sorted(k for k in ds["links"] if k[1] != SCENARIO
+                  and (s := ds["provisions"][k[0]]["source_id"]) in texts and ds["sources"][s]["status"] == "in_force")
+    return len(pool), random.Random(SAMPLE_SEED).sample(pool, SAMPLE_SIZE)
+
+
 def review_files(paths):
     if paths:
         return [Path(p) for p in paths if Path(p).suffix == ".csv"]
@@ -464,9 +481,20 @@ def main():
     o = sub.add_parser("ops", help="edit ops (tools/review/apply_ops.py) for every accepted verdict not yet in the workbooks")
     o.add_argument("--out", help="write the ops here as JSON Lines (default: print)")
     o.add_argument("--dir", help="read review files from this folder instead of reviews/")
+    sub.add_parser("sample", help="draw data/review_sample.csv (only if it does not exist)")
     a = ap.parse_args()
 
     ds = load_dataset()
+    if a.cmd == "sample":
+        if SAMPLE.exists():
+            sys.exit(f"{SAMPLE.relative_to(ROOT)} exists. It is frozen: delete it only to start a new measurement.")
+        size, rows = draw_sample(ds)
+        with open(SAMPLE, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(SAMPLE_FIELDS)
+            w.writerows((n, *k) for n, k in enumerate(rows, start=1))
+        print(f"{SAMPLE.relative_to(ROOT)}: {len(rows)} of {size} links")
+        return
     if a.cmd == "check":
         files = review_files(a.files)
         rows, errors = load_reviews(files, ds, author=a.author)

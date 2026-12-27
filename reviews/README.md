@@ -20,6 +20,11 @@ The site normally writes the file (How to contribute → Review mappings). Name:
 | `outcome` | Заповнює супровідник / Filled in by the maintainer: `accepted`, `rejected`, `superseded:<id рішення / decision id>` |
 | `note` | Примітка супровідника / Maintainer's note |
 
+**Випадкова вибірка / Random sample.** Сторінка рецензії дає по 10 випадкових неперевірених зіставлень: з усіх актів або лише з актів однієї галузі / The review page offers 10 random unchecked mappings at a time, from all acts or from one industry's own acts.
+
+- **Усі акти / All acts.** Рядки беруться з `data/review_sample.csv`: 300 зіставлень, відібраних навмання один раз (`python3 scripts/reviews.py sample`) з чинних актів, текст яких є в `corpus/`. Коли перші 50 перевірено, сторінка показує частку помилок із довірчим інтервалом, далі — після кожних наступних 50. Список заморожено: виправлене зіставлення лишається у вибірці, інакше знайдені помилки зникали б із підрахунку / Rows come from `data/review_sample.csv`: 300 mappings drawn at random once from acts in force whose text is in `corpus/`. Once the first 50 are checked the page shows the share of errors with a confidence interval, and again after every further 50. The list is frozen: a corrected mapping stays in it, or the errors found would drop out of the count.
+- **Галузь / An industry.** Щоразу нова випадкова десятка; у частку помилок не входить / A new random ten each time; it does not count towards the share of errors.
+
 Перевірка / Check: `python3 scripts/reviews.py check`. Скринька супровідника / Maintainer's inbox: `python3 scripts/reviews.py inbox --out inbox.md` (`--by control` - за заходом / by control), або сторінка `#/inbox` на сайті / or the site's `#/inbox` page.
 
 Раунд / A round: у скриньці на сайті позначте результати й завантажте `outcomes.csv`, потім / in the site's inbox record outcomes and download `outcomes.csv`, then `python3 scripts/reviews.py apply outcomes.csv` (спершу / first `--dry-run`). Скрипт заповнює `outcome` і `note` у цих файлах або, якщо є помилка, не змінює нічого, і перелічує прийняті виправлення для робочих книг / The script fills `outcome` and `note` in these files, or changes nothing if any row has a problem, and lists the accepted fixes to make in the workbooks.

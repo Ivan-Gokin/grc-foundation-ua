@@ -102,10 +102,10 @@
   const optional = (p, empty) => p.catch(() => empty);
   async function loadAll() {
     const json = (f) => fetch(`data/${f}`).then((r) => r.json());
-    const [tables, revs, cix, meta, pkg, params, ckDocs, ckItems] = await Promise.all([Promise.all(FILES.map(loadCsv)),
+    const [tables, revs, cix, meta, pkg, params, ckDocs, ckItems, sample] = await Promise.all([Promise.all(FILES.map(loadCsv)),
       optional(loadCsv("reviews.csv"), []), optional(loadCsv("corpus-index.csv"), []),
       optional(json("meta.json"), null), optional(json("datapackage.json"), null), optional(loadCsv("parameters.csv"), []),
-      optional(loadCsv("documents.csv"), []), optional(loadCsv("doc_checklists.csv"), [])]);
+      optional(loadCsv("documents.csv"), []), optional(loadCsv("doc_checklists.csv"), []), optional(loadCsv("review_sample.csv"), [])]);
     const by = (rows, key = "id") => Object.fromEntries(rows.map((r) => [r[key], r]));
     const [sources, types, sectors, groups, appl, rels, provs, maps, fws, iso, csf, b53, m53, profiles, chains, steps, actors, actorRels, actorActs, decs, pols, csfPols, quiz, approx] = tables;
     // sources, sectors, applicability, provisions and mappings: indexed as the engine needs them (assets/js/engine.js)
@@ -167,6 +167,9 @@
     // the reviews and the source ledger are optional, so a site built before they existed still opens
     indexReviews(revs);
     D.rowCounts["reviews.csv"] = revs.length;
+    // the random sample that measures the share of errors (data/review_sample.csv, scripts/reviews.py sample), in its order
+    D.sample = sample.map((r) => linkKey(r.provision_id, r.framework, r.control));
+    D.rowCounts["review_sample.csv"] = sample.length;
     // legal parameters read out of the mappings (data/parameters.csv, #/parameters); optional like the reviews
     D.params = params;
     D.paramById = by(params);
@@ -2577,8 +2580,7 @@
     if (!ks.length) return;
     const keys = {};
     ks.forEach((k) => { keys[k] = RV.v[k].v; });
-    const f = reviewFileName(), first = D.mapByKey[ks[0]];
-    const act = first && D.provById[first.provision_id] ? D.provById[first.provision_id].source_id : "";
+    const f = reviewFileName(), act = batchScope().act || "";
     RV.sent = RV.sent.filter((s) => s.f !== f).concat([{ f, d: new Date().toISOString().slice(0, 10), act, keys }]).slice(-50);
     saveRV();
   }
@@ -2606,6 +2608,72 @@
       .slice(0, n)
       .map((x) => mKey(x.m));
   }
+
+  // The random sample: the only batch that says how many mappings are wrong overall. Rows no one has checked come
+  // first, in the frozen order; when none are left, those with one verdict get a second opinion. A verdict counts even
+  // if the row was corrected later (the list is frozen), unless the maintainer rejected it.
+  const SAMPLE_GOAL = 50;
+  const verdictsOn = (k) => Object.values((D.revByLink || {})[k] || {});
+  function sampleBatch(n) {
+    if (RV.ind) return industryLinks(RV.ind).map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+    const mine = myVerdicts();
+    return D.sample.map((k, i) => ({ k, i, seen: verdictsOn(k).length }))
+      .filter((x) => D.mapByKey[x.k] && !mine[x.k] && x.seen < 2)
+      .sort((a, b) => a.seen - b.seen || a.i - b.i)
+      .slice(0, n).map((x) => x.k);
+  }
+  // Unchecked links of the acts written for an industry: a row of the act names it (or a narrower code), not everyone.
+  // Same acts as in the sample: in force, with the text on the site. These verdicts do not make an error rate.
+  const industries = () => D.sectors.filter((x) => x.selectable === "yes" && (x.group === "industry" || (["status", "critical"].includes(x.group) && !D.parents[x.id].length)));
+  function industryLinks(id) {
+    const ids = [id]; ids.forEach((x) => (D.children[x] || []).forEach((c) => { if (!ids.includes(c)) ids.push(c); }));
+    const exps = ids.map((x) => E.expandedSectors([x]));
+    const own = new Set(D.sources.filter((src) => src.status === "in_force" && corpusTexts(src.id).length
+      && (D.applBySource[src.id] || []).some((a) => (a.sector_id !== "general" || a.requires) && exps.some((exp) => E.rowApplies(a, exp)))).map((src) => src.id));
+    const mine = myVerdicts(), orgFw = new Set(D.orgFrameworks.map((f) => f.id));
+    return D.mappings.filter((m) => orgFw.has(m.framework_id) && D.provById[m.provision_id] && own.has(D.provById[m.provision_id].source_id) && !isReviewed(m))
+      .map(mKey).filter((k) => !mine[k] && !verdictsOn(k).length);
+  }
+  // The rate is read off whole blocks of SAMPLE_GOAL rows from the top of the list: rows further down that someone
+  // checked in another batch would over-represent the acts people like to check.
+  function sampleStats() {
+    const verdicts = (k) => new Set(verdictsOn(k).filter((r) => !/^(rejected|superseded)/.test(r.outcome || "")).map((r) => r.verdict));
+    // rows that left the data before anyone judged them cannot be checked: the next ones take their place
+    const rows = D.sample.filter((k) => D.mapByKey[k] || verdictsOn(k).length).map(verdicts);
+    let done = 0;
+    while (done + SAMPLE_GOAL <= rows.length && rows.slice(done, done + SAMPLE_GOAL).every((vs) => vs.size)) done += SAMPLE_GOAL;
+    const goal = Math.min(done + SAMPLE_GOAL, rows.length);
+    const out = { done, goal, n: rows.slice(0, goal).filter((vs) => vs.size).length, correct: 0, wrong: 0, open: 0 };
+    rows.slice(0, done).forEach((vs) => {
+      if (vs.size > 1 || vs.has("unsure") || vs.has("missing")) out.open++; else if (vs.has("wrong")) out.wrong++; else out.correct++;
+    });
+    return out;
+  }
+  // Wilson score interval, 95%: [low, high] in percent
+  function wilson(x, n) {
+    const z = 1.96, p = x / n, d = 1 + z * z / n, c = p + z * z / (2 * n), w = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
+    return [Math.max(0, (c - w) / d), Math.min(1, (c + w) / d)].map((v) => Math.round(v * 100));
+  }
+  function sampleHtml() {
+    if (!D.sample.length) return "";
+    const inds = industries().map((x) => ({ x, n: industryLinks(x.id).length })).filter((o) => o.n || o.x.id === RV.ind);
+    if (!inds.some((o) => o.x.id === RV.ind)) RV.ind = "";
+    const s = sampleStats(), judged = s.correct + s.wrong;
+    const result = judged ? `<p><b>${esc(fmt(t("rvSampleResult"), Math.round(100 * s.wrong / judged), ...wilson(s.wrong, judged), s.wrong, judged))}</b>${s.open ? ` ${esc(fmt(t("rvSampleOpen"), s.open))}` : ""}</p>` : "";
+    return `<section class="rv-box rv-sample"><h2>${esc(t("rvSampleH"))}</h2><p>${esc(t("rvSampleLead"))}</p>
+      <div class="rv-field"><label for="rv-ind">${esc(t("rvSampleInd"))}</label>
+        <select id="rv-ind"><option value="">${esc(t("rvSampleAll"))}</option>${inds.map((o) => `<option value="${esc(o.x.id)}"${o.x.id === RV.ind ? " selected" : ""}>${esc(fmt(t("rvSampleIndOpt"), L(o.x, "label"), o.n))}</option>`).join("")}</select></div>
+      ${RV.ind ? `<p class="hint">${esc(t("rvSampleIndHint"))}</p>` : `${meterHtml(t("rvSampleMeter"), s.n, s.goal, "teal")}${result}`}
+      ${sampleBatch(1).length ? `<p class="rv-actions"><button type="button" class="btn btn-primary" id="rv-sample">${esc(t("rvSampleStart"))}</button>
+        <button type="button" class="btn" id="rv-sample-xlsx">${esc(t("rvXlsx"))}</button></p>` : `<p class="notice">${esc(t("rvSampleDone"))}</p>`}</section>`;
+  }
+  // What a batch is about: its act and its framework, or null for either when the rows are mixed (the random sample)
+  function batchScope() {
+    const ms = RV.keys.map((k) => D.mapByKey[k]).filter((m) => m && D.provById[m.provision_id]);
+    const one = (f) => { const x = new Set(ms.map(f)); return x.size === 1 ? [...x][0] : null; };
+    return { act: one((m) => D.provById[m.provision_id].source_id), fw: one((m) => m.framework_id) };
+  }
+  const batchName = () => (RV.keys.length ? (batchScope().act || "sample").replace(/^ua-/, "") : "review");
 
   function renderReview() {
     setTitle(t("rvTitle"));
@@ -2643,6 +2711,8 @@
       <h1>${esc(fmt(t("rvH1"), RV.n))}</h1>
       <p class="lead">${esc(t("rvLead"))}</p>
       ${inProgress ? `<p class="notice rv-resume">${esc(fmt(t("rvResume"), inProgress, RV.keys.length))} <a href="${reviewStep("run")}">${esc(t("rvContinue"))}</a></p>` : ""}
+      ${sampleHtml()}
+      ${D.sample.length ? `<h2>${esc(t("rvByActH"))}</h2>` : ""}
       <div class="rv-layout">
         <section class="rv-box">
           <fieldset class="rv-field"><legend>${esc(t("rvArea"))}</legend><div class="rv-pills">${areas.map((x) =>
@@ -2694,15 +2764,20 @@
       me.onchange = () => { const y = window.scrollY; rerender(); window.scrollTo(0, y); const f = app.querySelector("#rv-me"); if (f) f.focus({ preventScroll: true }); };
     }
     app.querySelectorAll("[data-area]").forEach((b) => { b.onclick = () => { RV.area = b.dataset.area; RV.act = ""; rerender(); }; });
+    const ind = app.querySelector("#rv-ind");
+    if (ind) ind.onchange = () => { RV.ind = ind.value; const y = window.scrollY; rerender(); window.scrollTo(0, y); const f = app.querySelector("#rv-ind"); if (f) f.focus({ preventScroll: true }); };
     const sel = app.querySelector("#rv-act");
     if (sel) sel.onchange = () => { RV.act = sel.value; rerender(); };
     app.querySelectorAll('input[name="rvfw"]').forEach((x) => { x.onchange = () => { RV.fw = x.value; rerender(); }; });
     app.querySelectorAll('input[name="rvn"]').forEach((x) => { x.onchange = () => { RV.n = +x.value; rerender(); }; });
-    const take = () => { RV.keys = batchFor(RV.act, RV.fw, RV.n); RV.ver = D.meta ? D.meta.version : ""; saveRV(); };
-    const start = app.querySelector("#rv-start");
-    if (start) start.onclick = () => { take(); location.hash = reviewStep("run"); };
-    const xlsx = app.querySelector("#rv-xlsx");
-    if (xlsx) xlsx.onclick = () => { take(); reviewWorkbook(); };
+    const bind = (id, batch) => {
+      const take = () => { RV.keys = batch(); RV.ver = D.meta ? D.meta.version : ""; saveRV(); };
+      const start = app.querySelector(id === "sample" ? "#rv-sample" : "#rv-start"), xlsx = app.querySelector(id === "sample" ? "#rv-sample-xlsx" : "#rv-xlsx");
+      if (start) start.onclick = () => { take(); location.hash = reviewStep("run"); };
+      if (xlsx) xlsx.onclick = () => { take(); reviewWorkbook(); };
+    };
+    bind("act", () => batchFor(RV.act, RV.fw, RV.n));
+    bind("sample", () => sampleBatch(10));
   }
 
   // One link as two sides: the ISMS requirement (the control) and the external requirement (the act and its paragraph)
@@ -2744,19 +2819,19 @@
   }
   function reviewRunHtml() {
     if (!RV.keys.length) return `${reviewCrumbs(t("rvRunCrumb"))}<h1>${esc(t("rvTitle"))}</h1><p class="notice">${esc(t("rvEmpty"))} <a href="${reviewStep("pick")}">${esc(t("rvBack"))}</a></p>`;
-    const first = D.mapByKey[RV.keys[0]];
-    const src = first && D.provById[first.provision_id] ? D.sourceById[D.provById[first.provision_id].source_id] : null;
-    const fw = first ? first.framework_id : RV.fw;
-    const ctls = (D.controls[fw] || []).filter((c) => fw !== "csf-2.0" || c.level === "subcategory").filter((c) => fw !== "iso27001-2022" || /^(A\.|\d+\.\d)/.test(c.id));
+    const scope = batchScope(), src = scope.act ? D.sourceById[scope.act] : null;
+    const fws = scope.fw ? [scope.fw] : D.orgFrameworks.map((f) => f.id);
+    const ctls = fws.flatMap((fw) => (D.controls[fw] || []).filter((c) => fw !== "csf-2.0" || c.level === "subcategory")
+      .filter((c) => fw !== "iso27001-2022" || /^(A\.|\d+\.\d)/.test(c.id)).map((c) => ({ id: c.id, name: controlName(fw, c) })));
     return `${reviewCrumbs(t("rvRunCrumb"))}
-      <h1>${esc(fmt(t("rvRunH"), src ? sourceRef(src) : "", fwLabel(fwRow(fw))))}</h1>
+      <h1>${esc(src && scope.fw ? fmt(t("rvRunH"), sourceRef(src), fwLabel(fwRow(scope.fw))) : t(src ? "rvTitle" : "rvSampleRunH"))}</h1>
       <p class="lead">${esc(t("rvRunHint"))}</p>
       ${src ? `<section class="rv-box rv-read"><h2>${esc(t("rvReadH"))}</h2><p>${esc(t("rvReadLead"))}</p>
         <p class="rv-links">${corpusTexts(src.id).length ? `<a href="${textHref(src.id)}" target="_blank" rel="noopener">${esc(t("corpusOpen"))}</a>` : ""}${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(t("openText"))} ↗</a>` : ""}</p>
         <ul>${(t("rvReadList") || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
       ${src && CFG.discussions ? `<p class="hint">${discussLinks(src)}</p>` : ""}
       <div class="rv-bar" id="rv-bar">${rvProgress()}</div>
-      <datalist id="rv-ctls">${ctls.map((c) => `<option value="${esc(c.id)}">${esc(controlName(fw, c))}</option>`).join("")}</datalist>
+      <datalist id="rv-ctls">${ctls.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</datalist>
       <div class="rv-cards">${RV.keys.map(reviewCard).join("")}</div>
       <p class="rv-actions"><a class="btn btn-primary" href="${reviewStep("sign")}">${esc(t("rvFinish"))}</a> <a class="btn" href="${reviewStep("pick")}">${esc(t("rvBack"))}</a></p>
       <p class="hint">${esc(t("rvNoAccount"))}</p>`;
@@ -2819,9 +2894,7 @@
     return [REVIEW_HEAD, ...rows].map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
   }
   function reviewFileName() {
-    const first = D.mapByKey[markedKeys()[0] || RV.keys[0]];
-    const act = first && D.provById[first.provision_id] ? D.provById[first.provision_id].source_id.replace(/^ua-/, "") : "review";
-    return `${new Date().toISOString().slice(0, 10)}_${act}_${(RV.login || "reviewer").trim()}.csv`;
+    return `${new Date().toISOString().slice(0, 10)}_${batchName()}_${(RV.login || "reviewer").trim()}.csv`;
   }
   function reviewSignHtml() {
     const ver = RV.ver || (D.meta && D.meta.version) || "";
@@ -2844,7 +2917,7 @@
       const p = D.provById[m.provision_id];
       const what = changed.includes(k) && !(v.v === "wrong" || v.v === "unsure") ? t("rvChangedNote")
         : [v.v === "wrong" && v.p ? `→ ${v.p}` : "", v.c || ""].filter(Boolean).join(" · ");
-      return `<tr><td><b>${esc(m.control_id)}</b></td><td>${esc(sourceRef(D.sourceById[p.source_id]))}, ${esc(L(p, "ref"))}</td>
+      return `<tr><td><b>${esc(m.control_id || NONE_CTL)}</b></td><td>${esc(sourceRef(D.sourceById[p.source_id]))}, ${esc(L(p, "ref"))}</td>
         <td>${v.v ? `<span class="badge rv-b-${esc(v.v)}">${esc(t("rv_" + v.v))}</span>` : ""}${changed.includes(k) ? ` <span class="badge rv-b-changed">${esc(t("rvChanged"))}</span>` : ""}</td><td>${esc(what)}</td></tr>`;
     };
     return `${reviewCrumbs(t("rvSignCrumb"))}
@@ -2959,7 +3032,7 @@
       const m = D.mapByKey[k], p = D.provById[m.provision_id], src = D.sourceById[p.source_id];
       const c = (D.controlById[m.framework_id] || {})[m.control_id];
       const v = RV.v[k] || {};
-      return [m.provision_id, m.framework_id, m.control_id, rawRef(src), L(p, "ref"), L(p, "summary"), c ? controlName(m.framework_id, c) : "", relWords(m.relationship), L(m, "parameter"), v.v || "", v.p || "", v.c || ""];
+      return [m.provision_id, m.framework_id, m.control_id || NONE_CTL, rawRef(src), L(p, "ref"), L(p, "summary"), c ? controlName(m.framework_id, c) : "", relWords(m.relationship), L(m, "parameter"), v.v || "", v.p || "", v.c || ""];
     });
     const readme = [
       ["github_login", RV.login || "", t("rvWbLogin")],
@@ -2969,9 +3042,7 @@
       ["", "", ""],
       ...(t("rvWbHow") || []).map((x, i) => [i ? "" : "how", "", x]),
     ];
-    const first = D.mapByKey[RV.keys[0]];
-    const act = first ? D.provById[first.provision_id].source_id.replace(/^ua-/, "") : "review";
-    return downloadWorkbook(`kreslenyk-review_${act}_${RV.fw}_${new Date().toISOString().slice(0, 10)}.xlsx`, [
+    return downloadWorkbook(`kreslenyk-review_${batchName()}_${batchScope().fw || "iso-csf"}_${new Date().toISOString().slice(0, 10)}.xlsx`, [
       { name: "Review", header: head, rows, widths: [26, 14, 10, 30, 22, 60, 36, 22, 30, 12, 16, 50], freeze: [3, 1], lists: [{ col: 9, values: ["correct", "wrong", "unsure"] }] },
       { name: "Read me", header: ["field", "value", "help"], rows: readme, widths: [16, 30, 90], noFilter: true, freeze: [0, 0], lists: [{ ref: "B4", values: ["yes", "no"] }] },
     ], { noAbout: true });
