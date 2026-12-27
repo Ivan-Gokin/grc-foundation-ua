@@ -4,7 +4,7 @@
 
 ## Where help is needed most
 
-AI drafted most of the mappings between provisions of acts and controls. Each one becomes reliable only when a second person has checked it against the text of the act.
+AI drafted the mappings between provisions of acts and controls. Each one becomes reliable only when a person has checked it against the text of the act, and there are more than ten thousand of them. No one can do that alone, so your review helps the project most: even ten rows from an act you know.
 
 <div id="contrib-review"></div>
 

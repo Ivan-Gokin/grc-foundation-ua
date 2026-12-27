@@ -6,6 +6,8 @@
 
 ### Data and site
 
+- **Checking the mappings is now a call for help.** More than ten thousand AI-drafted mappings are too many for one person, so the start page, the contribute page, the status line above the controls, the message after a download and the README say so and lead to the review of ten mappings. The start page no longer says «most» in one place and «all» in another.
+- **Fixed:** the button from the controls page to the path kept only the profile, so with NIST CSF chosen a bank got ISO/IEC 27001. The long note on critical infrastructure in the ISMS step is one sentence with the rest behind it: on a phone it filled the screen.
 - **The last acts with an available text.** NATO AC/35-D/2000-REV9 (personnel security): 5 provisions, what concerns an organisation as an employer. ACT DIR 040-13 (personal data): 2 provisions, only what reaches outside organisations through a contract with ACT; its date in the register is corrected to 20.04.2022. Both are summaries in the project's own words, AI drafts. The Defence Forces see them only together with «Інформація НАТО», like the other NATO documents (NATO-1). CMU 180/1998 is now counted among the acts whose text is not available: the Regulation it approves is for official use only. Questions NATO-Q1 and NATO-Q2 are closed.
 - **Order 843 checked against the original PDF** from the owner (its SHA-256 is the one in the ledger): all 171 actions, parameters and NATO measure ids in the data match. In the Word copy the general note stood in row 171 as a parameter of SR-3; it is back below the table.
 - **Energy and healthcare acts** (#131). 14 new register entries, 184 provisions, 588 mappings, all AI drafts.

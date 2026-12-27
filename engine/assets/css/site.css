@@ -1229,6 +1229,10 @@ h1[tabindex="-1"]:focus { outline: none; }
 
 /* the wizard: notices for thin data, the clauses block, Start over, the skip link to the download */
 .craft-notice { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--warn, #b26a00); background: var(--surface-2); font-size: var(--fs-ui); }
+.craft-notice > p { margin: 0; }
+.craft-notice details { margin-top: 6px; }
+.craft-notice summary { cursor: pointer; color: var(--accent); }
+.craft-notice details > p { margin: 8px 0 0; }
 .craft-notice .link-btn { display: inline; padding: 0; text-align: left; }
 h2.craft-answer-label { font-size: var(--fs-sm); }
 

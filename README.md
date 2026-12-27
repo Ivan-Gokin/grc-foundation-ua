@@ -17,6 +17,8 @@
 
 З'єднання: `mappings.provision_id = provisions.id`, наприклад `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Опис полів — [`ua/data/datapackage.json`](https://isms-kreslenyk.github.io/data/datapackage.json); обидва файли збирає `engine/scripts/build.py`, у git їх немає. Без JavaScript: [сторінки актів](https://isms-kreslenyk.github.io/laws/) з постійним посиланням на кожне положення (`laws/<акт>/#<код>`) і [`llms.txt`](https://isms-kreslenyk.github.io/llms.txt) для ШІ-агентів.
 
+**Допоможіть вичитати.** Усі зіставлення підготував ШІ, а їх понад десять тисяч: одній людині стільки не звірити. [Оберіть акт зі своєї галузі](https://isms-kreslenyk.github.io/review#step=pick) й перевірте 10 зіставлень просто в браузері, це 15–20 хвилин.
+
 Цей файл далі — для тих, хто супроводжує репозиторій.
 
 ### Супровід
@@ -69,6 +71,8 @@ An open reference of cybersecurity requirements for organisations operating in U
 - [`data/mappings.csv`](https://isms-kreslenyk.github.io/data/mappings.csv), one row per mapping (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
 
 Join: `mappings.provision_id = provisions.id`, e.g. `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Fields: [`ua/data/datapackage.json`](https://isms-kreslenyk.github.io/data/datapackage.json); `engine/scripts/build.py` writes both files, they are not in git. Without JavaScript: [the acts' pages](https://isms-kreslenyk.github.io/en/laws/) with a permanent link to each provision (`laws/<act>/#<code>`) and [`llms.txt`](https://isms-kreslenyk.github.io/llms.txt) for AI agents.
+
+**Help check the mappings.** AI drafted all of them, and there are more than ten thousand: too many for one person. [Pick an act from your field](https://isms-kreslenyk.github.io/review#step=pick) and check 10 mappings in the browser; it takes 15 to 20 minutes.
 
 The rest of this file is for those who maintain the repository.
 

@@ -57,7 +57,7 @@
 <h2 id="hf-limits">Limitations</h2>
 
 <div class="hf-card hf-lims">
-<div class="hf-lim hf-lim-ai"><h3>Not yet checked by a person</h3><p>Most mappings were prepared and checked by AI. That is good enough to start. Check what you will rely on in front of an auditor against the act.</p></div>
+<div class="hf-lim hf-lim-ai"><h3>Not yet checked by a person</h3><p>AI prepared the mappings. That is good enough to start, but check what you will rely on in front of an auditor against the act. Then <a href="review#step=pick">share what you found</a>: checking everything is beyond one person.</p></div>
 <div class="hf-lim"><h3>Not legal advice</h3><p>Kreslenyk points to where the requirements are written down. The decisions are yours.</p></div>
 <div class="hf-lim"><h3>Publicly available requirements only</h3><p>Only requirements from public acts go into the project.</p></div>
 <div class="hf-lim"><h3>Few scenarios so far</h3><p>Only from public reports of attacks in Ukraine. A starting point for a risk assessment, not the assessment itself.</p></div>

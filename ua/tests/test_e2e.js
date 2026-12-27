@@ -578,6 +578,18 @@ const TESTS = {
     return "the texts come into what is open";
   },
 
+  // the button on the controls page keeps the framework it was pressed under, also where the path would advise another
+  async "build-button"(browser, base, fails) {
+    await withPage(browser, base, fails, "build button", async (page) => {
+      await page.goto(`${base}controls#lang=uk&fw=csf-2.0&s=banks`);
+      await page.locator(".ctl-build a").click();
+      await page.locator("details.topic").first().waitFor();
+      await page.waitForFunction(() => /fw=csf-2\.0/.test(location.hash), null, { timeout: 5000 })
+        .catch(() => fails.push("build button: a bank that chose NIST CSF on the controls page got another framework"));
+    });
+    return "the framework stays";
+  },
+
   async search(browser, base, fails) {
     const want = [["пароль", "A.5.17"], ["резервні копії", "A.8.13"], ["72 години", "A.5.24"], ["фаєрвол", "A.8.22"], ["backup", "A.8.13"], ["A.8.13", "A.8.13"]];
     await withPage(browser, base, fails, "search", async (page) => {
