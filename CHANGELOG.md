@@ -2,6 +2,10 @@
 
 ## Data (unreleased)
 
+- **The site is open to search engines and AI agents.** The yellow banner is gone, `robots.txt` allows everyone and names the sitemap and `llms.txt`. Mappings stay marked «ШІ (не вичитано)» until a person checks them.
+  - Every page has its own title, description and text in the HTML; before, a crawler saw one title and «Завантаження даних…» on all of them.
+  - The guides have pages that need no JavaScript (`read/`, `en/read/`), and there is an English start page (`en/`). A shared link shows a picture.
+  - The first text of the start page appears in about a second on a slow phone instead of twelve, and the page loads about 1.1 MB instead of 1.8: the long texts of provisions load only where they are shown (`data/site/provision_texts.csv` in place of `provision_notes.csv`).
 - **NIST SP 800-53 is a step of its own, after the ISMS** (UC-B10). The path has four steps: who you are, your ISMS, your systems, take it away. It used to be a block below the 16 topics.
   - The step shows the security profile the answers point to, with its values beside each control, by control family. Controls that the cyber protection plan and other acts reach through NIST CSF are listed apart, as candidates.
   - The ISMS can be skipped: a second button after the questions leads straight to the systems, and the Excel and CSV files then hold only NIST SP 800-53, the acts, the bodies and the decisions. The ISMS can be added back at any time.

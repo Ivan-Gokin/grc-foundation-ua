@@ -91,8 +91,8 @@ export async function loadCsv(name) {
 }
 
 // The browser tab names the page; after the reader follows a link, focus moves to the new page's heading
-export const NAV = { focus: false, go: null }; // go: follows an address inside the site (main.js)
-export function setTitle(page) { document.title = page ? `${page} — ${t("siteName")}` : `${t("siteName")}: ${t("siteSub")}`; }
+export const NAV = { focus: false, title: "", go: null }; // go: follows an address inside the site (main.js)
+export function setTitle(page) { document.title = NAV.title || (page ? `${page} — ${t("siteName")}` : `${t("siteName")}: ${t("siteSub")}`); }
 export function focusHeading(root) {
   if (!NAV.focus) return;
   NAV.focus = false;

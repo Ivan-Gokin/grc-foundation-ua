@@ -76,7 +76,8 @@ The core idea is simple. A legal provision becomes a **locked "required by law" 
    - `defaultLang`;
    - `heroExample`: the provision, framework and control shown on the home page;
    - `preview` (the published copy follows the indexing switch, next item).
-4. **Keep preview mode on while the data is unreviewed.** `"indexing": "noindex"` in `ua/data/meta.json` keeps `<meta name="robots" content="noindex, nofollow">` on every page, the banner on, and a `robots.txt` that disallows crawling. Set `"indexing": "index"` only after human review; the build then opens the site to search engines and names `sitemap.xml` in `robots.txt`. Set `site_url` in the same file: the static pages, the sitemap and `llms.txt` use it for canonical addresses (`docs/findability-audit.md`).
+4. **Keep preview mode on while the data is unreviewed.** `"indexing": "noindex"` in `ua/data/meta.json` keeps `<meta name="robots" content="noindex, nofollow">` on every page, the banner on, and a `robots.txt` that disallows crawling. `"indexing": "index"` opens the site when you decide to; until people have checked the mappings, keep them marked as AI drafts. The build then opens the site to search engines and names `sitemap.xml` in `robots.txt`. Set `site_url` in the same file: the static pages, the sitemap and `llms.txt` use it for canonical addresses (`docs/findability-audit.md`).
+   Titles and descriptions of pages and guides for search engines are in `ua/site/pages.json`; the check fails if a page has none. The pictures for shared links are `ua/site/img/share.*.png` (1200×630).
 5. **Run it locally:**
    ```bash
    pip install openpyxl==3.1.5

@@ -96,16 +96,16 @@ export async function loadAll() {
   D.corpus = {};
   cix.forEach((r) => (D.corpus[r.source_id] = D.corpus[r.source_id] || []).push(r));
 }
-// The mappings' texts (parameter set by law, notes) and the provisions' caveats: pages that show or export them wait
+// The mappings' texts (parameter set by law, notes) and the provisions' words and caveats: pages that show or export them wait
 // for them; the rest do not. fetchTexts() starts the download (at boot, for a page that needs them), ensureTexts()
 // puts them into the loaded data.
 let textsFetch = null, textsLoading = null;
-export const fetchTexts = () => (textsFetch = textsFetch || Promise.all([loadCsv("site/mapping_texts.csv"), loadCsv("site/provision_notes.csv")])
+export const fetchTexts = () => (textsFetch = textsFetch || Promise.all([loadCsv("site/mapping_texts.csv"), loadCsv("site/provision_texts.csv")])
   .catch((e) => { textsFetch = null; throw e; }));
 export function ensureTexts() {
   if (!textsLoading) textsLoading = fetchTexts().then(([maps, notes]) => {
     maps.forEach((r) => { const m = D.mapByKey[mKey(r)]; if (m) { m.parameter_uk = r.parameter_uk; m.notes_uk = r.notes_uk; } });
-    notes.forEach((r) => { const pr = D.provById[r.id]; if (pr) pr.notes = r.notes; });
+    notes.forEach((r) => { const pr = D.provById[r.id]; if (pr) Object.assign(pr, r); });
     D.texts = true;
   }).catch((e) => { textsLoading = null; throw e; });
   return textsLoading;

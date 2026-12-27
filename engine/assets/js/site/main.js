@@ -12,7 +12,10 @@ async function boot() {
   readHash();
   if (!S.lang) S.lang = ownLang();
   if (!I18N[S.lang]) S.lang = "uk";
-  app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
+  // the page came with its text (engine/scripts/texts.py): it stays until the site draws it, unless it is in another language
+  // or the address asks for more than the page itself
+  const ready = app.dataset.ready === S.lang && !location.hash;
+  if (ready) NAV.title = document.title; else app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
   if (needsTexts()) fetchTexts().catch(() => {}); // the page will need them: download alongside the rest
   try {
     await loadAll();
@@ -21,7 +24,7 @@ async function boot() {
     return;
   }
   loadScenarios().catch(() => {}); // control details list the scenarios that point to them
-  ensureTexts().catch(() => {}); // in the background: most pages do not need them, the rest wait in render()
+  if (S.view === "craft") ensureTexts().catch(() => {}); // the next step will need them; other pages ask when they do, in render()
   // a remembered profile (the reader ticked «remember») fills in when the address carries none
   const rp = rememberedProfile();
   if (rp && !S.sectors.length && !/[?&#]s=/.test(location.hash)) {
@@ -32,7 +35,7 @@ async function boot() {
   // Moving inside the site. A link to another page of the site, the back button and an address typed by hand all end here;
   // the page itself is not loaded again, so what the reader chose on the way stays.
   let seen = ""; // the address the back button has just brought and drawn: the browser reports it twice
-  const arrive = () => { if (readHash()) { NAV.focus = true; render(); window.scrollTo(0, 0); } else revealAnchor(location.hash.slice(1)); };
+  const arrive = () => { NAV.title = ""; if (readHash()) { NAV.focus = true; render(); window.scrollTo(0, 0); } else revealAnchor(location.hash.slice(1)); };
   NAV.go = (href) => { const to = new URL(href, document.baseURI).href; if (to !== location.href) history.pushState(null, "", to); setTimeout(arrive); };
   window.addEventListener("popstate", () => { if (viewOf(location.pathname) !== S.view) { seen = location.href; arrive(); } });
   window.addEventListener("hashchange", (e) => { if (e.newURL !== seen) arrive(); seen = ""; });

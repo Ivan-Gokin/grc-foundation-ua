@@ -10,9 +10,9 @@ requirements to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 (plus SP 800-53 name
 Applicability for an organisation profile.
 
 - Repo: https://github.com/isms-kreslenyk/isms-kreslenyk.github.io (owner's GitHub account; PRs are opened under it)
-- Site: https://isms-kreslenyk.github.io/ — a GitHub Pages SPA with hash routes
-- State: **pre-release**. `ua/data/meta.json` has `"indexing": "noindex"` and the site shows the banner «Не поширюйте
-  посилання». The owner flips `"indexing": "index"` at launch (planned **31 December 2026**, see §5).
+- Site: https://isms-kreslenyk.github.io/ — a GitHub Pages site; every page has its own address and its text without JavaScript
+- State: **open to search engines since 2026-12-27** (`"indexing": "index"` in `ua/data/meta.json`, the banner is off), at the
+  owner's decision. No release is tagged yet; the public launch is planned for 31 December 2026 (see §5).
 - Data version: `data-2026.12.10` (release not yet tagged, see §4).
 - Size: 348 sources, 2,514 provisions, 9,803 mappings. **All mappings are AI-drafted («ШІ (не вичитано)»); none has
   been checked by a person yet.** Getting human reviewers is the main pre-launch task.
@@ -79,7 +79,7 @@ follows when the gate is met.
 
 | When | What |
 | --- | --- |
-| 14–31 Dec | First reviewers (8–10 personal asks); owner questions on the top 10 acts of «З чого почати вичитку»; launch kit (posts, 60–90 s demo video, screenshots); list of 30–40 reviewers; **flip `indexing` on 31 Dec** and check the live site |
+| 14–31 Dec | First reviewers (8–10 personal asks); owner questions on the top 10 acts of «З чого почати вичитку»; launch kit (posts, 60–90 s demo video, screenshots); list of 30–40 reviewers; `indexing` was switched on 27 Dec; check Search Console |
 | Fri 1 Jan | Short New Year post: an open reference as a gift for 2027, AI-drafted preview, needs reviewers, link |
 | 4–8 Jan | Launch week (Ukrainian): full launch post; demo video; «How to review 10 mappings in 20 minutes»; first-week numbers (errors found and fixed); long article on DOU.ua |
 | 12 Jan – 5 Feb | Concept series, 8 posts, two a week: the problem (140+ acts); integrated management system (ISO Harmonized Structure); mapping a requirement to a control; legal parameters; applicability; GRC engineering; AI drafted, people decide; open and reusable. Carousels for posts 2 and 6 |

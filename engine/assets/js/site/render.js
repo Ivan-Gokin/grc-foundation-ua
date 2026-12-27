@@ -22,7 +22,7 @@ import { renderText } from "./texts.js";
 import { renderTranslations } from "./translations.js";
 import { renderSubscribe } from "./updates.js";
 
-export const needsTexts = () => ["controls", "sources", "review", "mapping", "inbox", "text", "guide"].includes(S.view)
+export const needsTexts = () => ["controls", "sources", "review", "mapping", "inbox", "text", "guide", "checklist"].includes(S.view)
   || (S.view === "craft" && CRAFT_STEPS[S.step - 1] !== "who");
 export function render() {
   renderShell();

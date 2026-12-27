@@ -4,6 +4,8 @@
 .static-brand { color: var(--ink); font-weight: 600; font-size: 1.15rem; text-decoration: none; }
 .static-header nav { display: flex; gap: 18px; font-size: var(--fs-ui); }
 .static-page { max-width: 960px; }
+.static-home .static-page { max-width: 1200px; }
+.static-home .crumbs { display: none; }
 .static-page .lede { font-size: 1.05rem; color: var(--muted); }
 .static-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
 .static-facts { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 6px 18px; margin: 1.2em 0;

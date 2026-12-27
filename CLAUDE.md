@@ -44,7 +44,8 @@ The owner pays per token. Read the issue first, then only what it needs.
   in your own words only), SSSCIP СТД texts, or any text that is not publicly and legally available from a reliable
   source. OpenKRITIS is for cross-checking only.
 - No API tokens in the browser; do not solve CAPTCHAs; ask before downloading files.
-- The site is a pre-release until the owner switches `"indexing"` in `ua/data/meta.json`; do not do it yourself.
+- The site is open to search engines since 2026-12-27 (the owner switched `"indexing"` in `ua/data/meta.json`); do not switch it yourself.
+  A new page or guide needs its title and description in `ua/site/pages.json`.
 - `ua/mappings/*.xlsx` are canonical; `ua/mappings/*.csv` are generated copies. Review edits go through
   `ua/tools/review/apply_ops.py`.
 - Several sessions may work here at once, so rebase on the latest `origin/main` before merging. Git cannot merge

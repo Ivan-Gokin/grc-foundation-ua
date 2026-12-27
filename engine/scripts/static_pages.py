@@ -10,6 +10,7 @@ engine/scripts/build.py calls write_all() after it has written data/provisions.c
   llms.txt                                  for AI agents: what the data is, how it is modelled, where the files are
 Each act page shows how many of its mappings a person has checked (the site's review badge, engine/scripts/review_priority.py)
 and links the act's own Atom feed (feeds/acts/<lang>/<source_id>.xml, engine/scripts/act_feeds.py).
+  <view>.html, read/, en/                    the site's own pages and texts, readable without JavaScript (engine/scripts/texts.py)
   sitemap.xml, robots.txt                   for search engines, following the indexing switch
 and changes index.html and assets/js/config.js in _site/ to follow the switch. Last, it puts the Content-Security-Policy
 (engine/scripts/csp.py) into every HTML page in _site/, these and the others the build wrote (index.html, 404.html, tools/).
@@ -40,6 +41,7 @@ OUT = SITE
 import csp  # noqa: E402
 import review_priority  # noqa: E402
 import reviews  # noqa: E402
+import texts  # noqa: E402
 SWITCH_VALUES = ("noindex", "index")
 NONE_CTL = "—"
 FW_LABEL = {"iso27001-2022": "ISO/IEC 27001:2022", "csf-2.0": "NIST CSF 2.0"}
@@ -310,7 +312,10 @@ def head(cx, lang, title, desc, path, root, alt_paths, ld, og_type="website", fe
 <meta property="og:url" content="{esc(canon)}">
 <meta property="og:locale" content="{T[lang]['locale']}">
 <meta property="og:locale:alternate" content="{T[other]['locale']}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{esc(cx.site)}assets/img/share.{lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 {feed_links}<link rel="alternate" type="application/atom+xml" title="{esc(T[lang]['site'])}: {'зміни в актах' if lang == 'uk' else 'changes in the acts'}" href="{root}feeds/laws/{lang}/all.xml">
 <link rel="stylesheet" href="{root}assets/css/fonts.css">
@@ -331,8 +336,8 @@ def frame(cx, lang, root, other_href, crumbs, body):
                                  maps=f'<a href="{root}data/mappings.csv">mappings.csv</a>',
                                  pkg=f'<a href="{root}data/datapackage.json">datapackage.json</a>',
                                  llms=f'<a href="{root}llms.txt">llms.txt</a>')
-    return f"""{banner}<header class="static-header"><a class="static-brand" href="{root}">{esc(t['site'])}</a>
-<nav aria-label="{esc(t['site_short'])}"><a href="{root}{cx.idx_path(lang)}">{esc(t['acts'])}</a> <a href="{esc(other_href)}" hreflang="{t['other_lang_code']}" lang="{t['other_lang_code']}">{esc(t['other_lang'])}</a></nav></header>
+    return f"""{banner}<header class="static-header"><a class="static-brand" href="{root}{'en/' if lang == 'en' else ''}">{esc(t['site'])}</a>
+<nav aria-label="{esc(t['site_short'])}"><a href="{root}{cx.idx_path(lang)}">{esc(t['acts'])}</a> <a href="{root}{texts.path_of('', lang)}">{esc(texts.WORDS[lang]['guide'])}</a> <a href="{esc(other_href)}" hreflang="{t['other_lang_code']}" lang="{t['other_lang_code']}">{esc(t['other_lang'])}</a></nav></header>
 <main id="main" class="page static-page">
 <p class="crumbs">{crumbs}</p>
 {body}
@@ -517,7 +522,7 @@ def act_page(cx, s, lang):
         body.append(f'<p>{esc(t["no_provisions"])}</p>')
     if retired:
         body.append(f'<h2 id="x-retired">{esc(t["retired"])}</h2><p class="hint">{esc(t["retired_hint"])}</p><ul class="sp-retired">{"".join(retired)}</ul>')
-    crumbs = f'<a href="{root}">{esc(t["site_short"])}</a> › <a href="../">{esc(t["acts"])}</a> › {esc(ref)}'
+    crumbs = f'<a href="{home_of(root, lang)}">{esc(t["site_short"])}</a> › <a href="../">{esc(t["acts"])}</a> › {esc(ref)}'
     other_href = root + cx.act_path(sid, other)
     alt = {"uk": cx.act_path(sid, "uk"), "en": cx.act_path(sid, "en")}
     page = head(cx, lang, t["title_act"].format(ref=ref), meta_desc, path, root, alt, act_ld(cx, s, lang, path), "article",
@@ -562,7 +567,7 @@ def index_page(cx, lang):
          "about": {"@id": cx.site + "#dataset"}, "license": "https://creativecommons.org/licenses/by/4.0/",
          "hasPart": [{"@id": cx.site + cx.act_path(s["id"], lang)} for s in cx.sources]},
     ]}
-    crumbs = f'<a href="{root}">{esc(t["site_short"])}</a> › {esc(t["acts"])}'
+    crumbs = f'<a href="{home_of(root, lang)}">{esc(t["site_short"])}</a> › {esc(t["acts"])}'
     other = "en" if lang == "uk" else "uk"
     other_href = root + cx.idx_path(other)
     alt = {"uk": cx.idx_path("uk"), "en": cx.idx_path("en")}
@@ -632,9 +637,9 @@ def sitemap(cx, pages):
 def robots(cx):
     if not cx.index:
         return ("# Pre-release: the site is closed to crawlers. To open it, set \"indexing\": \"index\" in data/meta.json.\n"
-                "# Note: crawlers read robots.txt only at the root of the host; on a GitHub Pages project site this file is\n"
-                "# informational (see docs/findability-audit.md).\nUser-agent: *\nDisallow: /\n")
-    return f"User-agent: *\nAllow: /\n\nSitemap: {cx.site}sitemap.xml\n"
+                "User-agent: *\nDisallow: /\n")
+    return (f"# Open to everyone, search engines and AI agents alike. For an agent: {cx.site}llms.txt says what is here and\n"
+            f"# where the data is; pages that need no JavaScript are under laws/ and read/ (English: en/).\nUser-agent: *\nAllow: /\n\nSitemap: {cx.site}sitemap.xml\n")
 
 
 # ---------------------------------------------------------------- the switch on the SPA
@@ -648,32 +653,91 @@ NOT_LISTED = {"home", "mapping", "text", "review", "inbox"}
 
 
 def apply_switch(cx):
-    """index.html: canonical, og:url and the Dataset JSON-LD at the marker; the robots meta tag removed when indexing is on.
+    """The site's own pages from the one shell, index.html: each with its address, title, description and text
+    (engine/scripts/texts.py), so a link or a reload opens it at once and a robot has something to read; what the reader
+    chose stays after «#» (engine/assets/js/site/route.js). The robots meta tag goes when indexing is on.
     config.js: preview follows the switch."""
     page = cx.out / "index.html"
-    text = page.read_text(encoding="utf-8")
+    shell = page.read_text(encoding="utf-8")
     ld = json.dumps(dataset_ld(cx), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    tags = (f'<link rel="canonical" href="{esc(cx.site)}">\n  <meta property="og:url" content="{esc(cx.site)}">\n'
-            f'  <script type="application/ld+json">{ld}</script>')
-    if "<!-- build:head -->" not in text:
+    if "<!-- build:head -->" not in shell:
         raise SystemExit("index.html: the <!-- build:head --> marker is missing (engine/scripts/static_pages.py)")
-    text = text.replace("<!-- build:head -->", tags)
     if cx.index:
-        text = re.sub(r'\s*<!--[^>]*robots[^>]*-->', "", text)
-        text = re.sub(r'\s*<meta name="robots"[^>]*>', "", text)
-    page.write_text(text, encoding="utf-8")
-    # every page of the site at an address of its own, /<view>: the same shell, so a link or a reload opens it at once;
-    # what the reader chose stays after «#» (engine/assets/js/site/route.js)
-    text = text.replace(f'\n  <script type="application/ld+json">{ld}</script>', "")
+        shell = re.sub(r'\s*<!--[^>]*robots[^>]*-->', "", shell)
+        shell = re.sub(r'\s*<meta name="robots"[^>]*>', "", shell)
+    html_of = texts.render()
+    if html_of is None:
+        if cx.index:
+            raise SystemExit("node is missing: the pages would have no text for search engines (engine/scripts/texts.py)")
+        print("node is missing: the pages have no text without JavaScript")
+    main = re.compile(r'(<main id="app"[^>]*>).*?(</main>)', re.S)
+
+    def own(view):
+        url = cx.site + ("" if view == "home" else view)
+        tags = f'<link rel="canonical" href="{esc(url)}">\n  <meta property="og:url" content="{esc(url)}">'
+        en = {"home": "en/", **{v: texts.path_of(v, "en") for v in ("method", "about")}, "guide": texts.path_of("", "en")}.get(view)
+        if en and html_of:
+            tags += "".join(f'\n  <link rel="alternate" hreflang="{l}" href="{esc(u)}">' for l, u in (("uk", url), ("en", cx.site + en), ("x-default", url)))
+        if view == "home":
+            tags += f'\n  <script type="application/ld+json">{ld}</script>'
+        if view in NOT_LISTED and view != "home" and cx.index:
+            tags += '\n  <meta name="robots" content="noindex">'  # empty without what stands after «#»
+        text = shell.replace("<!-- build:head -->", tags)
+        if view in texts.PAGES:
+            title, desc = texts.PAGES[view]["uk"]
+            text = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(title)}</title>", text)
+            text = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + esc(desc), text)
+            text = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(title), text)
+        body = texts.shell_body(view, html_of, cx.out) if html_of else None
+        if body:
+            text = main.sub(lambda m: m.group(1).replace("<main ", '<main data-ready="uk" ') + texts.links(body, "uk", "", views()) + m.group(2), text)
+        return text
     for v in views():
-        own = text if v == "home" else text.replace(f'"canonical" href="{esc(cx.site)}"', f'"canonical" href="{esc(cx.site + v)}"').replace(f'"og:url" content="{esc(cx.site)}"', f'"og:url" content="{esc(cx.site + v)}"')
-        (cx.out / f"{v}.html").write_text(own, encoding="utf-8")
+        (cx.out / f"{v}.html").write_text(own(v), encoding="utf-8")
+    page.write_text(own("home"), encoding="utf-8")
+    if html_of:
+        text_pages(cx, html_of)
     cfg = cx.out / "assets" / "js" / "config.js"
     c = cfg.read_text(encoding="utf-8")
     c2 = re.sub(r"\bpreview:\s*(true|false)", f"preview: {'false' if cx.index else 'true'}", c, count=1)
     if c2 == c and f"preview: {'false' if cx.index else 'true'}" not in c:
         raise SystemExit("<country>/site/config.js: no preview setting to follow the indexing switch")
     cfg.write_text(c2, encoding="utf-8")
+
+
+def home_of(root, lang):
+    return root + ("en/" if lang == "en" else "")
+
+
+def text_pages(cx, html_of):
+    """read/ and en/: the guides and articles, and the start page in English."""
+    for path, lang, slug, title, desc, body, alt, day in texts.pages(html_of, views()):
+        t, w = T[lang], texts.WORDS[lang]
+        root = "../" * path.count("/")
+        canon = cx.site + path
+        node = {"@type": "TechArticle" if slug else "CollectionPage", "@id": canon, "url": canon, "headline" if slug else "name": title,
+                "description": desc, "inLanguage": lang, "isPartOf": {"@type": "WebSite", "@id": cx.site + "#website", "name": t["site"], "url": cx.site},
+                "license": "https://creativecommons.org/licenses/by/4.0/"}
+        if slug:
+            node["author"] = texts.creator()
+            node["image"] = f"{cx.site}assets/img/share.{lang}.png"
+            if day:
+                node["dateModified"] = day
+        crumbs = f'<a href="{home_of(root, lang)}">{esc(w["site"])}</a> › ' + (f'<a href="{root}{texts.path_of("", lang)}">{esc(w["index"])}</a> › {esc(title)}' if slug else esc(w["index"]))
+        other = "en" if lang == "uk" else "uk"
+        write_page(cx, path, head(cx, lang, f"{title} — {w['site']}", desc, path, root, alt, {"@context": "https://schema.org", **node}, "article" if slug else "website")
+                   + frame(cx, lang, root, root + alt[other], crumbs, body))
+    title, desc = texts.PAGES["home"]["en"]
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": cx.site + "en/", "url": cx.site + "en/", "name": title, "description": desc, "inLanguage": "en",
+          "isPartOf": {"@type": "WebSite", "@id": cx.site + "#website", "url": cx.site}, "about": {"@id": cx.site + "#dataset"}}
+    body = re.sub(r'<(\w+) id="home-[\w-]+"[^>]*></\1>', "", f'<article class="home">{texts.links(html_of["home.en"], "en", "../", views())}</article>')  # without the figures the site counts itself
+    write_page(cx, "en/", head(cx, "en", title, desc, "en/", "../", {"uk": "", "en": "en/"}, ld).replace('<body class="static">', '<body class="static static-home">')
+               + frame(cx, "en", "../", "../", esc(T["en"]["site"]), body))
+
+
+def write_page(cx, path, text):
+    (cx.out / path).mkdir(parents=True, exist_ok=True)
+    (cx.out / path / "index.html").write_text(text, encoding="utf-8")
 
 
 def write_all(out, meta, provisions, mappings, share=None):
@@ -697,10 +761,13 @@ def write_all(out, meta, provisions, mappings, share=None):
         alts = {"uk": cx.act_path(s["id"], "uk"), "en": cx.act_path(s["id"], "en")}
         for lang in ("uk", "en"):
             entries.append((cx.act_path(s["id"], lang), cx.last_change(s["id"]), alts))
+    apply_switch(cx)
+    for path, lang, alts, day in texts.listed():
+        if (out / path / "index.html").exists():
+            entries.append((path, day or meta.get("date", ""), alts))
     (out / "sitemap.xml").write_text(sitemap(cx, entries), encoding="utf-8")
     (out / "robots.txt").write_text(robots(cx), encoding="utf-8")
     (out / "llms.txt").write_text(llms_txt(cx), encoding="utf-8")
-    apply_switch(cx)
     apply_csp(out)
     return 2 + 2 * len(cx.sources)
 
@@ -765,7 +832,20 @@ def check(out=OUT):
         errors.append("robots.txt: indexing is on, but it does not allow crawling with a Sitemap line")
     if not index and not re.search(r"(?m)^Disallow: /\s*$", rb):
         errors.append("robots.txt: indexing is off, but it does not disallow crawling")
-    for f in [out / "index.html", *(out / f"{v}.html" for v in views()), out / "laws" / "index.html", out / "en" / "laws" / "index.html"]:
+    if index:  # a robot that runs no scripts finds a title of its own and a text on every page it may list
+        titles = {}
+        for v in views():
+            text = (out / f"{v}.html").read_text(encoding="utf-8")
+            if v in NOT_LISTED and v != "home":
+                if 'content="noindex"' not in text:
+                    errors.append(f"{v}.html: nothing to show without an address after #, but not marked noindex")
+                continue
+            titles.setdefault(re.search(r"<title>(.*?)</title>", text).group(1), []).append(v)
+            if len(re.sub(r"<[^>]+>", "", re.search(r"<main.*?</main>", text, re.S).group(0)).split()) < 20:
+                errors.append(f"{v}.html: no text without JavaScript")
+        errors += [f"the same title on {', '.join(vs)}" for vs in titles.values() if len(vs) > 1]
+        errors += [f"{p}index.html: missing" for p, *_ in texts.listed() if not (out / p / "index.html").exists()]
+    for f in [out / "index.html", *(out / f"{v}.html" for v in views() if v == "home" or v not in NOT_LISTED), out / "laws" / "index.html", out / "en" / "laws" / "index.html"]:
         has = 'name="robots"' in f.read_text(encoding="utf-8")
         if has == index:
             errors.append(f"{f.relative_to(out)}: robots meta tag {'present' if has else 'missing'} with indexing {'on' if index else 'off'}")
