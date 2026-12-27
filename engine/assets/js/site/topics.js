@@ -131,7 +131,7 @@ export function drawTopics(box) {
     if (r) { setPicked(r, c.checked); c.closest(".soa-row").classList.toggle("soa-off", !c.checked); sums(); }
   });
   box.querySelectorAll("[data-sf]").forEach((b) => { b.onclick = () => { CR.soaFilter = b.dataset.sf; draw(); }; });
-  const foldAll = (on) => { if (CR.soaFilter === "all") topics.forEach((o) => (on ? OPEN_T.add(o.x.id) : OPEN_T.delete(o.x.id))); list.querySelectorAll("details.topic").forEach((d) => { d.open = on; }); };
+  const foldAll = (on) => { if (CR.soaFilter === "all") topics.forEach((o) => (on ? OPEN_T.add(o.x.id) : OPEN_T.delete(o.x.id))); list.querySelectorAll("details.topic").forEach((d) => { d.open = on; if (on) fill(d); }); };
   // one button for both: it offers to close once any topic is open
   const foldBtn = box.querySelector("#tp-open"), anyOpen = () => !!list.querySelector("details.topic[open]");
   const nameFold = () => { foldBtn.textContent = t(anyOpen() ? "tpCloseAll" : "tpOpenAll"); };
