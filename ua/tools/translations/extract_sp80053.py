@@ -6,7 +6,7 @@ Two editions are extracted; the machine translation (edition ai-mt-sp80053-2026-
                        (US Government work). Get it first, it is not kept in the repository (10 MB):
                          curl -sSfLo /tmp/sp80053.json https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json
   ua-ndtzi-3.6-006-24  Ukrainian names from section 10 «Каталог заходів захисту» of НД ТЗІ 3.6-006-24
-                       (corpus/ua/ndtzi/ua-ndtzi-3.6-006-24.md, a copy of the cip.gov.ua PDF).
+                       (ua/corpus/ua/ndtzi/ua-ndtzi-3.6-006-24.md, a copy of the cip.gov.ua PDF).
 
 usage (from the repository root):
   python3 ua/tools/translations/extract_sp80053.py /tmp/sp80053.json            rewrite the two editions in the CSV

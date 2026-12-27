@@ -242,7 +242,7 @@ def add(a):
                  "format": fmt, "text": text_mode, "note": a.note or METADATA_ONLY_TYPES.get(src["type"], "") if text_mode == "metadata"
                  else a.note or ("скан: текст розпізнано OCR, можливі помилки розпізнавання" if a.ocr else "")})
     write_index(rows)
-    print(f"{a.id}{'/' + part if part else ''}: {text_mode}{' -> corpus/' + rel if rel else ''}")
+    print(f"{a.id}{'/' + part if part else ''}: {text_mode}{' -> ua/corpus/' + rel if rel else ''}")
 
 
 def import_zip(a):
@@ -304,7 +304,7 @@ def import_zip(a):
         add(argparse.Namespace(id=it["source_id"], file=str(path), url=row["url"], from_=row["retrieved_from"],
                                retrieved=it.get("fetched") or dt.date.today().isoformat(), edition=None, part=row["part"],
                                title=row["title"], text=None, note=row["note"] or None, ocr="OCR" in (row["note"] or "")))
-    print(f"updated {len(todo)} texts; review the diff (git diff corpus/) and the mappings of the changed acts")
+    print(f"updated {len(todo)} texts; review the diff (git diff ua/corpus/) and the mappings of the changed acts")
     return 0
 
 

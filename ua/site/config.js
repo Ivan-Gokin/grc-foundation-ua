@@ -7,7 +7,7 @@ window.GRC_CONFIG = {
   folder: "ua",
   // Preview: shows a "data under review, do not share" banner on every page. The published copy follows the switch
   // "indexing" in data/meta.json (engine/scripts/static_pages.py sets false for "index", true for "noindex"); this value is
-  // used only when the site is served from the repository without a build.
+  // what a build starts from.
   preview: true,
   // Language when the reader has not chosen one: "uk" or "en".
   defaultLang: "uk",

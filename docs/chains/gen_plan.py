@@ -1,12 +1,12 @@
-"""docs/chains/plan.md from chains.json, triage.csv, the register and library/. Run from the repo root: python3 gen_plan.py <dir>"""
+"""docs/chains/plan.md from chains.json, triage.csv, the register and ua/library/. Run from the repo root: python3 gen_plan.py <dir>"""
 import json, sys, csv, re, collections
 from pathlib import Path
 D = sys.argv[1]; C = json.load(open(D + '/chains.json'))
-src = {r['id']: r for r in csv.DictReader(open('data/sources.csv', encoding='utf-8'))}
+src = {r['id']: r for r in csv.DictReader(open('ua/data/sources.csv', encoding='utf-8'))}
 tri = {r['id']: r for r in csv.DictReader(open(D + '/triage.csv', encoding='utf-8'))}
-lib = {p.name for p in Path('library').glob('*/*') if p.is_dir()}
-sys.path.insert(0, 'scripts'); import mapdata
-P, _, _ = mapdata.read_all([r['id'] for r in csv.DictReader(open('data/frameworks.csv'))]); mapped = {p['source_id'] for p in P}
+lib = {p.name for p in Path('ua/library').glob('*/*') if p.is_dir()}
+sys.path.insert(0, 'engine/scripts'); import mapdata
+P, _, _ = mapdata.read_all([r['id'] for r in csv.DictReader(open('engine/catalogs/frameworks.csv'))]); mapped = {p['source_id'] for p in P}
 
 # НД ТЗІ on system protection have no links in the register, so each came out as its own chain: one chain for them
 nd = [c for c in C if src[c['root']]['type'] == 'nd_tzi' and len(c['acts']) == 1 and c['topic'] == 'system-protection']

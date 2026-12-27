@@ -496,6 +496,8 @@ def main():
     if a.cmd == "check":
         files = review_files(a.files)
         rows, errors = load_reviews(files, ds, author=a.author)
+        # a page open since before the folders moved, or an old branch, still adds its file at the old address
+        errors += [f"reviews/{p.name}: move it to {REVIEWS.relative_to(ROOT)}/, nothing reads this folder" for p in sorted((ROOT / "reviews").glob("*.csv"))]
         for e in errors:
             print(f"::error::{e}" if a.author else e)
         print(f"{len(files)} review files, {len(rows)} verdicts, {len(errors)} errors")

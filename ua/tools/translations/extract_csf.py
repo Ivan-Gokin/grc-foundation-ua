@@ -1,6 +1,6 @@
-"""Extract the Ukrainian CSF 2.0 texts of an edition for data/translations_csf-2.0.csv.
+"""Extract the Ukrainian CSF 2.0 texts of an edition for ua/data/translations_csf-2.0.csv.
 
-usage: extract_csf.py o75 corpus/ua/ssscip/ua-ssscip-75-2026.73419.md out.json   (the Order 75 catalogue)
+usage: extract_csf.py o75 ua/corpus/ua/ssscip/ua-ssscip-75-2026.73419.md out.json   (the Order 75 catalogue)
        extract_csf.py std <pdftotext -layout of СТД-04-002-2026-В> out.json       (Annex A of the standard)
 The СТД text is not kept in the repository (rights reserved by the state): convert the PDF from csi.cip.gov.ua locally.
 The machine translation (edition ai-mt-2026-12) is written by hand into the CSV, not extracted.

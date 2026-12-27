@@ -6,8 +6,9 @@
   engine/tools      tools for the catalogues            <country>/site      page shell and settings of the site
                                                         <country>/content, reviews, scenarios, library, tests, tools
 
-Every script takes its paths from here. DATA / "x.csv" finds a table in the country's data or in the engine's catalogues:
-together they are the site's data/. KRESLENYK_COUNTRY names another country's folder.
+The Python scripts take their paths from here; the tests in JavaScript name ua/ themselves. DATA / "x.csv" finds a table in the country's data or in the engine's catalogues:
+together they are the site's data/. KRESLENYK_COUNTRY names another country's folder for the checks
+and the build.
 """
 import os
 from pathlib import Path
