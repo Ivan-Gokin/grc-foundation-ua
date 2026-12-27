@@ -14,7 +14,7 @@ Applicability for an organisation profile.
 - State: **open to search engines since 2026-12-27** (`"indexing": "index"` in `ua/data/meta.json`, the banner is off), at the
   owner's decision. No release is tagged yet; the public launch is planned for 31 December 2026 (see §5).
 - Data version: `data-2026.12.27` (the owner makes the release, see §4).
-- Size: 364 sources, 2,737 provisions, 10,663 mappings. **All mappings are AI-drafted («ШІ (не вичитано)»); none has
+- Size: 366 sources, 2,761 provisions, 10,768 mappings. **All mappings are AI-drafted («ШІ (не вичитано)»); none has
   been checked by a person yet.** Getting human reviewers is the main pre-launch task.
 - Licences: code Apache-2.0, data CC BY 4.0 (the СТД-04-002 Annex A text in `ua/data/translations_csf-2.0.csv` is excluded).
 

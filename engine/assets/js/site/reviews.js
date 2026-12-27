@@ -2,11 +2,12 @@
 import { D, ORG_FWS, esc, fmt, linkKey, store, t } from "./core.js";
 import { groundsOf, mKey, verDate } from "./model.js";
 
-// One quiet line instead of the warnings: how much a person has checked, how much rests on an interpretation
+// One quiet line instead of the warnings: how much a person has checked (with a way to help while some is left), how much
+// rests on an interpretation
 export function dataStatus(ms) {
   const checked = ms.filter((m) => m.review_status === "reviewed").length;
   const interp = ms.filter((m) => groundsOf(m)).length;
-  return `<p class="data-status">${esc(fmt(t("dsLine"), checked, ms.length))}${interp ? ` · ${esc(fmt(t("dsInterp"), interp))}` : ""} · <a href="about#${esc(t("dsAnchor"))}">${esc(t("dsWhat"))}</a></p>`;
+  return `<p class="data-status">${esc(fmt(t("dsLine"), checked, ms.length))}${checked < ms.length ? ` · <a href="contribute#review-order">${esc(t("dsHelp"))}</a>` : ""}${interp ? ` · ${esc(fmt(t("dsInterp"), interp))}` : ""} · <a href="about#${esc(t("dsAnchor"))}">${esc(t("dsWhat"))}</a></p>`;
 }
 export const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 export const REVIEW_HEAD = ["provision_id", "framework", "control", "verdict", "proposed_control", "comment", "reviewer", "credit", "data_version", "outcome", "note"];

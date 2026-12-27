@@ -1,6 +1,6 @@
 // The one path: who you are, your ISMS by topic, your systems, take it away. This file holds its frame and the first and
 // last steps; the ISMS is in topics.js, the systems in system.js.
-import { D, L, NAV, ORG_FWS, S, app, esc, fmt, focusHeading, go, mdCache, setTitle, store, t } from "./core.js";
+import { D, L, NAV, ORG_FWS, S, SCEN, app, esc, fmt, focusHeading, go, mdCache, setTitle, store, t } from "./core.js";
 import { bindPanel, parentNoteHtml, sectorChips } from "./filters.js";
 import { craftHref, subHref } from "./links.js";
 import { E, MANDATORY, expandedSectors, fwLabel, fwRow, listedActs, presumed, sParam, secLabel, withS } from "./model.js";
@@ -200,7 +200,7 @@ const profGroupsHtml = () => D.groups.map((g) => {
   if (!items.length) return "";
   return `<div class="prof-group"><p class="prof-group-label">${esc(L(g, "label"))}</p><ul>${items.map((x) => `<li><b>${esc(L(x, "label"))}</b>${L(x, "description") ? `<span>${esc(L(x, "description"))}</span>` : ""}</li>`).join("")}</ul></div>`;
 }).join("");
-let profileOpen = false;
+let profileOpen = false, catOpen = false;
 export function drawProfile(box) {
   const exp = expandedSectors() || new Set(), CI = D.country.critical;
   // CI operator and CII owner brought only by a category code from question 3 (the categories have both as parents):
@@ -210,10 +210,12 @@ export function drawProfile(box) {
   const implied = [...exp].filter((id) => id !== "general" && !S.sectors.includes(id) && D.sectorById[id] && D.sectorById[id].selectable === "yes" && !byCat.includes(id));
   // the owner of critical information infrastructure is a status of its own; a category brings it, «don't know» does not
   const notice = (html) => `<p class="craft-notice">${html}</p>`;
+  // one sentence, the rest behind it: on a phone the whole text would stand between the reader and the topics
+  const folded = (lead, more) => `<div class="craft-notice"><p>${esc(lead)}</p><details id="cat-more"${catOpen ? " open" : ""}><summary>${esc(t("craftCatMore"))}</summary><p>${esc(more)}</p></details></div>`;
   const kiiNote = exp.has(CI.operator) && !exp.has(CI.owner)
     ? notice(`${esc(t("craftKiiMissing"))} <button type="button" class="link-btn" data-add="${esc(CI.owner)}">${esc(t("craftKiiAdd"))}</button>`)
-    : byCat.length === 2 ? notice(esc(fmt(t("craftCatBoth"), secLabel(CI.operator), secLabel(CI.owner), t("appliesOnly"))))
-    : byCat.includes(CI.owner) ? notice(esc(t("craftKiiByCategory"))) : "";
+    : byCat.length === 2 ? folded(t("craftCatBoth"), fmt(t("craftCatBothText"), secLabel(CI.operator), secLabel(CI.owner), t("appliesOnly")))
+    : byCat.includes(CI.owner) ? folded(t("craftKiiByCategory"), t("craftKiiByCategoryText")) : "";
   const parentNote = parentNoteHtml(); // its swap buttons are bound by bindPanel below
   const offers = D.country.offers.filter((o) => exp.has(o.is) && !o.not.some((id) => exp.has(id)) && D.sectorById[o.add])
     .map((o) => notice(`${esc(t(o.text))} <button type="button" class="link-btn" data-add="${esc(o.add)}">${esc(fmt(t("craftAddCode"), secLabel(o.add)))}</button>`)).join("");
@@ -230,6 +232,8 @@ export function drawProfile(box) {
   bindPanel(box, redraw);
   bindTextFolds(box);
   box.querySelectorAll("[data-add]").forEach((b) => { b.onclick = () => { S.sectors = [...S.sectors, b.dataset.add]; redraw(); }; });
+  const cat = box.querySelector("#cat-more");
+  if (cat) cat.addEventListener("toggle", () => { catOpen = cat.open; });
   const det = box.querySelector("#profile-adjust");
   det.addEventListener("toggle", () => { profileOpen = det.open; });
   const rem = box.querySelector("#remember");
@@ -253,7 +257,7 @@ function stepTake(box) {
         ${isms ? "" : line(t("tkIsms"), t("csSkipped"), craftHref("isms"), t("tkIsmsAdd"))}
         ${isms ? line(t("framework"), fwLabel(fwRow(S.fw)), craftHref("isms"), t("tkChange")) : ""}
         ${isms ? line(t("tkControls"), fmt(t("tkPicked"), rows.filter(isPicked).length, rows.length, rows.filter((r) => r.kind === "required").length), craftHref("isms"), t("tkOpen")) : ""}
-        ${isms ? line(t("tkRisks"), risks ? String(SC.reg.ids.length) : t("tkNone"), `risks#step=scenarios&s=${sParam()}`, t(risks ? "tkOpen" : "tpThreatsPick")) : ""}
+        ${isms && SCEN ? line(t("tkRisks"), risks ? String(SC.reg.ids.length) : t("tkNone"), `risks#step=scenarios&s=${sParam()}`, t(risks ? "tkOpen" : "tpThreatsPick")) : ""}
         ${sys ? line(t("tkSystems"), sysText, craftHref("systems"), t("tkOpen")) : ""}</ul></div>
       <div class="craft-card"><h2 class="craft-sub">${esc(t("tkFile"))}</h2><p>${esc(t(!isms ? "tkFileSys" : risks ? "tkFileBoth" : S.fw === "csf-2.0" ? "tkFileCsf" : "tkFileIso"))}${isms && sys ? ` ${esc(t("tkFileSysToo"))}` : ""}</p>
         <p class="tk-buttons"><button type="button" class="btn btn-primary btn-lg" id="soa-xlsx">${esc(t("tkExcel"))}</button>
@@ -261,7 +265,7 @@ function stepTake(box) {
       ${isms ? `<div class="craft-card"><h2 class="craft-sub">CISO Assistant</h2><p>${esc(t(risks ? "caHintRisks" : "caHint"))}</p>
         <p class="tk-buttons">${risks ? `<button type="button" class="btn" id="soa-ca">${esc(t("caBtn"))}</button>` : `<a class="btn" href="data/ciso-assistant-libraries.zip" download id="soa-ca-link">${esc(t("caBtn"))}</a>`}</p></div>` : ""}
       ${isms && docs.length ? `<div class="craft-card"><h2 class="craft-sub">${esc(t("tkDocs"))}</h2><p>${esc(t("tkDocsHint"))}</p><ul class="tp-docs">${docs.map((d) => `<li><a href="checklist#doc=${esc(d.id)}&s=${sParam()}">${esc(L(d, "name"))}</a></li>`).join("")}</ul></div>` : ""}
-      <div class="craft-card soa-after" id="soa-after" role="status" hidden><p>${esc(t("soaAfterText"))}</p><a class="btn btn-primary" href="${subHref()}">${esc(t("navSubscribe"))}</a></div>`;
+      <div class="craft-card soa-after" id="soa-after" role="status" hidden><p>${esc(t("soaAfterText"))} ${esc(t("soaAfterReview"))} <a href="review#step=pick">${esc(t("soaAfterReviewGo"))}</a></p><a class="btn btn-primary" href="${subHref()}">${esc(t("navSubscribe"))}</a></div>`;
   const done = () => { box.querySelector("#soa-after").hidden = false; };
   // «downloaded» only once there is a file; otherwise what went wrong, beside the button
   const run = (btn, make) => { btn.onclick = async () => {

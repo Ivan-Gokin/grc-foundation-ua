@@ -76,7 +76,7 @@ export function actsChartHtml() {
 function homeInvite(st = homeActStats()) {
   const total = D.mappings.length, done = D.mappings.filter(isReviewed).length, once = D.mappings.filter(isChecked).length;
   const status = done ? [fmt(t("inviteDone"), done, total), st.reviewed.length ? fmt(t("inviteActs"), st.reviewed.length) : "", once > done ? fmt(t("homeCheckedOnce"), once) : ""].filter(Boolean).join(" ")
-    : once ? fmt(t("inviteOnce"), once, total) : t("inviteNone");
+    : once ? fmt(t("inviteOnce"), once, total) : fmt(t("inviteNone"), total);
   return `<section class="hf-card hf-invite" aria-labelledby="hf-invite-t"><h3 class="hf-kicker" id="hf-invite-t">${esc(t("inviteKicker"))}</h3>
       <p class="hf-invite-status">${esc(status)}</p><p class="hf-invite-why">${esc(t("inviteWhy"))}</p>
       <p class="hf-invite-cta"><a class="btn btn-primary" href="contribute#review-order">${esc(t("inviteCta"))}</a></p></section>`;

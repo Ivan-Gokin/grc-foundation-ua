@@ -4,7 +4,7 @@
 
 ## Where help is needed most
 
-AI drafted most of the mappings between provisions of acts and controls. Each one becomes reliable only when a second person has checked it against the text of the act.
+AI drafted the mappings between provisions of acts and controls. Each one becomes reliable only when a person has checked it against the text of the act, and there are more than ten thousand of them. No one can do that alone, so your review helps the project most: even ten rows from an act you know.
 
 <div id="contrib-review"></div>
 
@@ -18,7 +18,7 @@ The order in which acts are mapped (laws first, then regulations sector by secto
 <li><a data-ic="review" href="review#step=pick"><b>Know the acts well?</b><span>Review 10 mappings in your sector, in the browser or in Excel. Read the act first, then mark what is right, what is wrong and what is missing. The review comes as a pull request from your GitHub account, and your name appears in the acknowledgements</span></a></li>
 <li><a data-ic="error" href="https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues/new?template=mapping-error.yml" target="_blank" rel="noopener"><b>Found a wrong mapping?</b><span>"Report an error" is next to every mapping and at the bottom of every page: the form opens with the provision and the control filled in. Or fill in the form directly</span></a></li>
 <li><a data-ic="act" href="https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues/new?template=new-or-changed-act.yml" target="_blank" rel="noopener"><b>An act is missing or has changed?</b><span>Tell us through a short GitHub form</span></a></li>
-<li id="way-scenario"><a data-ic="report" href="https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues/new?template=scenario-source.yml" target="_blank" rel="noopener"><b>Know a recent report of an attack in Ukraine?</b><span>Send the link and one sentence on why it matters: a risk scenario will be built from it. Scenarios can also be reviewed on their pages</span></a></li>
+{scen}<li id="way-scenario"><a data-ic="report" href="https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues/new?template=scenario-source.yml" target="_blank" rel="noopener"><b>Know a recent report of an attack in Ukraine?</b><span>Send the link and one sentence on why it matters: a risk scenario will be built from it. Scenarios can also be reviewed on their pages</span></a></li>{/scen}
 <li><a data-ic="idea" href="https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues/new?template=idea.yml" target="_blank" rel="noopener"><b>Missing something for your work?</b><span>Describe the task and what gets in the way in a short form</span></a></li>
 </ul>
 

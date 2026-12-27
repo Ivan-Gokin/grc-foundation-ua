@@ -1,12 +1,14 @@
 {
   "version": "data-2026.12.27",
   "date": "2026-12-27",
-  "note_uk": "Опрацьовано всі 154 чинні акти з вимогами, текст яких доступний. Нове: акти енергетики та охорони здоров’я; СУІБ за 16 темами одним шляхом; окремий крок для систем за NIST SP 800-53 і перенесення вимог із СУІБ; публічні документи НАТО; порівняння українських перекладів; пошук заходів звичайними словами; сайт відкрито для пошукових систем. Усі зіставлення досі чернетка ШІ: людиною їх ще не вичитано.",
-  "note_en": "All 154 acts in force with requirements and an available text are processed. New: acts on energy and healthcare; the ISMS as 16 topics on one path; a step of its own for systems under NIST SP 800-53, with requirements carried over from the ISMS; public NATO documents; a comparison of Ukrainian translations; search for controls in everyday words; the site is open to search engines. All mappings are still AI drafts: no person has checked them yet.",
+  "note_uk": "Опрацьовано всі 156 чинних актів з вимогами, текст яких доступний. Нове: акти енергетики та охорони здоров’я; СУІБ за 16 темами одним шляхом; окремий крок для систем за NIST SP 800-53 і перенесення вимог із СУІБ; публічні документи НАТО; порівняння українських перекладів; пошук заходів звичайними словами; сайт відкрито для пошукових систем. Усі зіставлення — чернетка ШІ: допоможіть їх вичитати, самотужки цього не зробити.",
+  "note_en": "All 156 acts in force with requirements and an available text are processed. New: acts on energy and healthcare; the ISMS as 16 topics on one path; a step of its own for systems under NIST SP 800-53, with requirements carried over from the ISMS; public NATO documents; a comparison of Ukrainian translations; search for controls in everyday words; the site is open to search engines. All mappings are AI drafts: help check them, no one can do it alone.",
   "name": "grc-foundation-ua",
   "maintainers": ["Ivan-Gokin"],
   "repo_url": "https://github.com/isms-kreslenyk/isms-kreslenyk.github.io",
   "site_url": "https://isms-kreslenyk.github.io/",
+  "scenarios": "off",
+  "scenarios_note": "Switch for the risk scenarios: \"on\" or \"off\" (now: they are work in progress). Off: no pages, links, feeds or files of theirs are built; the data in ua/scenarios stays and is still checked. Text between {scen} and {/scen} is dropped, text between {noscen} and {/noscen} is shown instead (engine/scripts/paths.py, trim).",
   "indexing": "index",
   "indexing_note": "Switch for search engines: \"index\" (now, since 2026-12-27) or \"noindex\" (closes the site and puts the banner back). engine/scripts/build.py applies it to every page, robots.txt, the sitemap line and the preview banner; see README."
 }

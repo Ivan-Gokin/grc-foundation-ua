@@ -94,6 +94,9 @@ async function download(page, selector) {
 }
 
 // --- the tests ----------------------------------------------------------------------------------------------------
+// the risk scenarios can be switched off ("scenarios" in data/meta.json): their old addresses then lead to the path
+const SCEN = JSON.parse(fs.readFileSync(path.join(SITE, "data", "meta.json"), "utf8")).scenarios !== "off";
+
 const TESTS = {
   async questionnaire(browser, base, fails) {
     const withAnswers = PERSONAS.filter((x) => x.answers);
@@ -297,10 +300,11 @@ const TESTS = {
     const cases = [
       ["craft?step=1", "/craft", "step=who"], ["craft?step=about", "/craft", "step=who"], ["craft?step=2&s=general", "/craft", "step=isms"],
       ["craft?step=profile", "/craft", "step=who"], [`craft?step=6&${s}`, "/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "/craft", "fw=csf-2.0"],
-      [`craft?step=acts&${s}`, "/craft", "step=isms", "#topic-obligations[open]"], [`craft?step=landscape&${s}`, "/risks", "step=landscape"],
-      [`craft?step=scenarios&${s}`, "/risks", "step=scenarios"], [`risks?step=3&${s}`, "/risks", "step=scenarios"], ["risks?step=1", "/craft", "step=who"], [`risks?step=1&${s}`, "/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/risks", "fw=csf-2.0&fwc=1"],
+      [`craft?step=acts&${s}`, "/craft", "step=isms", "#topic-obligations[open]"], ...(SCEN ? [[`craft?step=landscape&${s}`, "/risks", "step=landscape"], [`craft?step=scenarios&${s}`, "/risks", "step=scenarios"], [`risks?step=3&${s}`, "/risks", "step=scenarios"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/risks", "fw=csf-2.0&fwc=1"], ["scenarios?id=S1", "/scenarios", "id=S1"]]
+        : [[`craft?step=landscape&${s}`, "/craft", "step=isms"], [`risks?step=3&${s}`, "/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/craft", "fw=csf-2.0&fwc=1"], ["scenarios?id=S1", "/craft", "step=who"]]),
+      ["risks?step=1", "/craft", "step=who"], [`risks?step=1&${s}`, "/craft", "step=isms"],
       ["translations?std=csf-2.0&fn=PR", "/translations", "std=csf-2.0", "[data-g=PR][open] .tr-row"], ["scenarios?tab=propose", "/contribute", ""], ["inbox?tab=owner", "/inbox", ""],
-      ["guide?c=requirements", "/craft", "step=isms"], ["scenarios?id=S1", "/scenarios", "id=S1"], ["start", "/craft", "step=who"],
+      ["guide?c=requirements", "/craft", "step=isms"], ["start", "/craft", "step=who"],
       ["craft?step=isms&s=public-sir,state-bodies#isms-sys", "/craft", "step=systems", "#sys-list details.topic"],
     ];
     for (const [from, view, part, sel] of cases) {
@@ -352,7 +356,7 @@ const TESTS = {
       await withPage(browser, base, fails, `addresses/${v}`, async (page) => {
         const r = await page.goto(base + v);
         await page.waitForSelector("#app h1");
-        const want = v === "home" ? "/" : v === "mapping" ? "/controls" : `/${v}`; // a mapping without its key opens the list
+        const want = v === "home" ? "/" : v === "mapping" ? "/controls" : !SCEN && ["risks", "scenarios"].includes(v) ? "/craft" : `/${v}`; // a mapping without its key opens the list
         if (r.status() !== 200 || new URL(page.url()).pathname !== want) bad(`/${v}: ${r.status()}, then ${at(page)}`);
       });
     }
@@ -385,19 +389,24 @@ const TESTS = {
       if ((await focus()) !== fw) bad(`focus after the standard is on ${await focus()}`);
       await page.waitForTimeout(1200);
       if ((await focus()) !== fw) bad(`focus once the scenarios have loaded is on ${await focus()}`);
-      await follow(page, `risks#step=scenarios&s=banks`);
-      await page.waitForSelector("#rk-list");
-      await page.evaluate(() => { window.onbeforeunload = null; });
-      await page.reload();
-      await page.waitForSelector("#rk-list");
-      if (!hash().includes(`fw=${fw}`)) bad(`the threats forgot the standard: ${hash()}`);
-      await page.click(".pager-prev");
-      await page.waitForSelector("#topic-risk[open]");
-      if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`back from the threats: ${hash()}`);
+      if (SCEN) {
+        await follow(page, `risks#step=scenarios&s=banks`);
+        await page.waitForSelector("#rk-list");
+        await page.evaluate(() => { window.onbeforeunload = null; });
+        await page.reload();
+        await page.waitForSelector("#rk-list");
+        if (!hash().includes(`fw=${fw}`)) bad(`the threats forgot the standard: ${hash()}`);
+        await page.click(".pager-prev");
+        await page.waitForSelector("#topic-risk[open]");
+        if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`back from the threats: ${hash()}`);
+      } else {
+        await page.reload();
+        await page.waitForSelector("details.topic");
+        if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`a reload forgot the standard: ${hash()}`);
+      }
       // a filter left on does not hide the topic a link leads to
       await page.click('[data-sf="off"]');
-      await follow(page, `risks#step=landscape&s=banks`);
-      await page.click(".pager-prev");
+      if (SCEN) { await follow(page, `risks#step=landscape&s=banks`); await page.click(".pager-prev"); } else await follow(page, `craft#step=isms&s=banks&topic=risk`);
       await page.waitForSelector("#topic-risk[open]");
       await page.waitForTimeout(400);
       if (!(await page.$eval("#topic-risk", (x) => { const y = x.getBoundingClientRect().top; return y >= 0 && y < window.innerHeight; }))) bad("the linked topic is off the screen");
@@ -423,12 +432,14 @@ const TESTS = {
     });
     // a download that fails says so, and does not say «downloaded»
     await withPage(browser, base, [], "keeps-choices/offline", async (page) => {
-      await page.goto(`${base}risks#lang=uk&step=scenarios&s=banks`);
-      await page.waitForSelector("#rk-list input[type=checkbox]");
-      await page.click("#rk-all");
+      if (SCEN) {
+        await page.goto(`${base}risks#lang=uk&step=scenarios&s=banks`);
+        await page.waitForSelector("#rk-list input[type=checkbox]");
+        await page.click("#rk-all");
+      }
       await page.goto(`${base}craft#lang=uk&s=banks&step=take`);
       await page.route(/ciso-assistant-libraries\.zip|xlsx/, (r) => r.abort());
-      for (const id of ["#soa-ca", "#soa-xlsx"]) {
+      for (const id of SCEN ? ["#soa-ca", "#soa-xlsx"] : ["#soa-xlsx"]) {
         await page.click(id);
         await page.waitForSelector("#err-box", { timeout: 5000 }).catch(() => bad(`${id} failed without a word`));
         if (await page.isVisible("#soa-after")) bad(`${id} failed and the page says it was downloaded`);
@@ -576,6 +587,39 @@ const TESTS = {
       if (!now || Math.abs(now.y - top) > 2) fails.push(`early pages: the open control moved by ${now ? Math.round(now.y - top) : "?"} px when the texts came`);
     });
     return "the texts come into what is open";
+  },
+
+  // switched off, the risk scenarios leave no link, file or word behind; switched on, they are in the menu
+  async "scenarios-switch"(browser, base, fails) {
+    const bad = (x) => fails.push(`scenarios-switch: ${x}`);
+    const files = fs.readdirSync(path.join(SITE, "data")).filter((f) => /risk-scenarios/.test(f)), feeds = fs.existsSync(path.join(SITE, "feeds", "scenarios"));
+    if (SCEN ? !files.length || !feeds : files.length || feeds) bad(`the switch is ${SCEN ? "on" : "off"}, files: ${files.join(", ") || "none"}, feeds: ${feeds}`);
+    await withPage(browser, base, fails, "scenarios-switch", async (page) => {
+      for (const v of ["home", "craft#step=isms&s=banks", "craft#step=take&s=banks", "about", "contribute", "subscribe", "guide#c=risk"]) {
+        const [at, h] = v.split("#");
+        await page.goto(`${base}${at}#lang=uk${h ? `&${h}` : ""}`);
+        await page.reload();
+        await page.locator("#app h1").first().waitFor();
+        await page.waitForLoadState("networkidle");
+        const got = await page.evaluate(() => ({ links: document.querySelectorAll('a[href^="risks"], a[href^="scenarios"]').length, mark: /\{\/?(no)?scen\}/.test(document.body.innerHTML) }));
+        if (got.mark) bad(`${v} shows a mark of the switch`);
+        if (!SCEN && got.links) bad(`${v} links to the scenarios`);
+        if (SCEN && !got.links) bad(`${v} has no link to the scenarios`);
+      }
+    });
+    return SCEN ? "on" : "off: no link, no file, no mark";
+  },
+
+  // the button on the controls page keeps the framework it was pressed under, also where the path would advise another
+  async "build-button"(browser, base, fails) {
+    await withPage(browser, base, fails, "build button", async (page) => {
+      await page.goto(`${base}controls#lang=uk&fw=csf-2.0&s=banks`);
+      await page.locator(".ctl-build a").click();
+      await page.locator("details.topic").first().waitFor();
+      await page.waitForFunction(() => /fw=csf-2\.0/.test(location.hash), null, { timeout: 5000 })
+        .catch(() => fails.push("build button: a bank that chose NIST CSF on the controls page got another framework"));
+    });
+    return "the framework stays";
   },
 
   async search(browser, base, fails) {

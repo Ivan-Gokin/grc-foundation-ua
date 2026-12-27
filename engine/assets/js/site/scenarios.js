@@ -1,5 +1,5 @@
 // Risk scenarios: the library and the page of one scenario.
-import { CFG, D, L, S, app, esc, fmt, focusHeading, linkKey, setTitle, store, t, uniq } from "./core.js";
+import { CFG, D, L, S, SCEN, app, esc, fmt, focusHeading, linkKey, setTitle, store, t, uniq } from "./core.js";
 import { csvCell, download } from "./files.js";
 import { ghProfile, scHref } from "./links.js";
 import { expandedSectors, sParam, selectedDown, sourceVisible, verDate, withS } from "./model.js";
@@ -22,6 +22,7 @@ export const saveSC = () => store.set("grc-scenarios", JSON.stringify(SC));
 export let scData = null;
 let scLoading = null;
 export function loadScenarios() {
+  if (!SCEN) return Promise.reject(new Error("the risk scenarios are switched off"));
   if (!scLoading) scLoading = fetch("data/risk-scenarios.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
     .then((d) => { scData = d; d.byId = Object.fromEntries(d.scenarios.map((s) => [s.id, s])); return d; })

@@ -44,8 +44,8 @@
     "en": ["About Kreslenyk and who is who in Ukrainian cybersecurity", "What Kreslenyk is for, the state of its data, which bodies do what in Ukraine's national cybersecurity system, and what comes next."]
   },
   "contribute": {
-    "uk": ["Як долучитися: вичитати зіставлення актів", "Рецензія десяти зіставлень займає 15–20 хвилин. Оберіть акт, який знаєте, або надішліть помилку, новий акт чи сценарій атаки."],
-    "en": ["How to help: review the mappings", "Checking ten mappings takes 15 to 20 minutes. Pick an act you know, or send an error, a new act or an attack scenario."]
+    "uk": ["Як долучитися: вичитати зіставлення актів", "Рецензія десяти зіставлень займає 15–20 хвилин. Оберіть акт, який знаєте, або надішліть помилку{scen}, новий акт чи сценарій атаки{/scen}{noscen} чи новий акт{/noscen}."],
+    "en": ["How to help: review the mappings", "Checking ten mappings takes 15 to 20 minutes. Pick an act you know, or send an error{scen}, a new act or an attack scenario{/scen}{noscen} or a new act{/noscen}."]
   },
   "roles": {
     "uk": ["Ролі та повноваження в СУІБ: хто вирішує, виконує й перевіряє", "Кого призначити відповідальним за інформаційну безпеку, які ролі потрібні СУІБ і що про них кажуть акти."],

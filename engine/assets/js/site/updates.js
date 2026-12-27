@@ -1,5 +1,5 @@
 // Updates and subscriptions.
-import { CFG, D, L, S, app, esc, fmt, focusHeading, setTitle, siteBase, store, t } from "./core.js";
+import { CFG, D, L, S, SCEN, app, esc, fmt, focusHeading, setTitle, siteBase, store, t } from "./core.js";
 import { download } from "./files.js";
 import { craftHref, scHref } from "./links.js";
 import { expandedSectors, secLabel, shortRef, sourceApplies } from "./model.js";
@@ -13,6 +13,7 @@ import { loadScenarios, scData, scProfileSet, scWhere } from "./scenarios.js";
 const SUB = (() => { try { return JSON.parse(store.get("grc-subscribe") || "{}") || {}; } catch (e) { return {}; } })();
 if (SUB.laws === undefined) SUB.laws = true;
 if (SUB.scen === undefined) SUB.scen = true;
+if (!SCEN) { SUB.scen = false; SUB.laws = true; }
 const saveSUB = () => store.set("grc-subscribe", JSON.stringify(SUB));
 let updData = null, updLoading = null;
 function loadUpdates() {
@@ -77,7 +78,7 @@ function subRecentHtml() {
 }
 export function renderSubscribe() {
   setTitle(t("subTitle"));
-  if (!updData || !scData) {
+  if (!updData || (SCEN && !scData)) {
     app.innerHTML = `<article class="page"><h1>${esc(t("subTitle"))}</h1><p class="muted">${esc(t("loading"))}</p></article>`;
     Promise.allSettled([loadUpdates(), loadScenarios()]).then(() => { if (S.view === "subscribe") { if (!updData) updData = []; renderSubscribeNow(); } });
     return;
@@ -96,8 +97,8 @@ function renderSubscribeNow() {
       ${S.sectors.length ? `<p class="hint">${esc(t("cs_profile"))}: ${esc(S.sectors.filter((id) => D.sectorById[id]).map(secLabel).join(" · "))} · <a href="${craftHref("isms")}">${esc(t("craftAdjust"))}</a></p>` : scProfileChips()}
       ${recentHtml}
       <h2>${esc(t("subSubH"))}</h2>
-      <fieldset class="sub-picks"><legend>${esc(t("subPickLegend"))}</legend>
-        ${pick("laws", "laws", "")}${pick("scen", "scenarios", "")}</fieldset>
+      ${!SCEN ? "" : `<fieldset class="sub-picks"><legend>${esc(t("subPickLegend"))}</legend>
+        ${pick("laws", "laws", "")}${pick("scen", "scenarios", "")}</fieldset>`}
       ${feeds.length ? `<section class="craft-card sub-feeds"><h2>${esc(fmt(t("subYourFeeds"), feeds.length))}</h2>
         <ul>${feeds.map((f) => `<li><span class="sub-feed-label">${esc(f.label)}</span><code class="sc-url">${esc(f.url)}</code>
           <button type="button" class="link-btn" data-copy="${esc(f.url)}">${esc(t("scCopy"))}</button></li>`).join("")}</ul>
@@ -107,9 +108,9 @@ function renderSubscribeNow() {
         <p>${repo ? `<a class="btn" href="${esc(`${repo}/blob/${CFG.branch || "main"}/docs/${S.lang === "uk" ? "CISO_ASSISTANT_SYNC.uk.md" : "CISO_ASSISTANT_SYNC.md"}`)}" target="_blank" rel="noopener">${esc(t("subCaGuide"))}</a> ` : ""}<a class="btn" href="data/ciso-assistant/ciso_assistant_sync.py" download>${esc(t("subCaScript"))}</a></p></section>
       <h2>${esc(t("subOtherH"))}</h2>
       <details class="sub-all"><summary>${esc(t("subAllFeeds"))}</summary><div class="sub-all-cols">
-        <div><h3>${esc(t("subStream_laws"))}</h3><ul>${others("laws")}</ul></div><div><h3>${esc(t("subStream_scenarios"))}</h3><ul>${others("scenarios")}</ul></div></div></details>
+        <div><h3>${esc(t("subStream_laws"))}</h3><ul>${others("laws")}</ul></div>${SCEN ? `<div><h3>${esc(t("subStream_scenarios"))}</h3><ul>${others("scenarios")}</ul></div>` : ""}</div></details>
       <p class="hint">${esc(t("subActFeeds"))} <a href="sources#lang=${S.lang}">${esc(t("navSources"))} →</a></p>
-      ${repo ? `<p>${esc(t("scSubGh"))} <a href="${esc(repo)}/issues?q=is%3Aissue+label%3Ascenarios" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p>` : ""}</article>`;
+      ${repo && SCEN ? `<p>${esc(t("scSubGh"))} <a href="${esc(repo)}/issues?q=is%3Aissue+label%3Ascenarios" target="_blank" rel="noopener">${esc(t("scSubGhLink"))}</a></p>` : ""}</article>`;
   app.querySelectorAll("input[data-sub]").forEach((c) => { c.onchange = () => { SUB[c.dataset.sub] = c.checked; saveSUB(); renderSubscribeNow(); }; });
   const opml = app.querySelector("#sub-opml");
   if (opml) opml.onclick = () => {

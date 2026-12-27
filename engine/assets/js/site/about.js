@@ -1,6 +1,6 @@
 // About, contribute, data quality and the mapping roadmap.
 import { bindMap, mapHtml } from "./bodies.js";
-import { CFG, D, HELP_IC, I18N, L, S, esc, fmt, loadCsv, meterHtml, svgIcon, t } from "./core.js";
+import { CFG, D, HELP_IC, I18N, L, S, SCEN, esc, fmt, loadCsv, meterHtml, svgIcon, t } from "./core.js";
 import { methodAnchor } from "./guide.js";
 import { homeReview } from "./home.js";
 import { ghProfile } from "./links.js";
@@ -101,9 +101,9 @@ function qualityHtml(q) {
       ${row(t("qlInterp"), interp, c.mappings, t("qlInterpHint"), prev && prev.rows_interpretation)}
       ${row(t("qlFresh"), q.freshness.same, c.acts_mapped, fmt(t("qlFreshHint"), q.freshness.differs, q.freshness.unknown), prev && prev.acts_edition_current)}
       ${row(t("qlOwner"), q.owner.decided + q.owner.dropped, q.owner.open + q.owner.decided + q.owner.dropped, t("qlOwnerHint"), prev && prev.owner_open)}
-      ${row(t("qlScen"), sc.complete, sc.total, fmt(t("qlScenHint"), sc.cert_ua, sc.y2026, sc.human_reviewed), prev && prev.scenarios_complete)}
+      ${!SCEN ? "" : row(t("qlScen"), sc.complete, sc.total, fmt(t("qlScenHint"), sc.cert_ua, sc.y2026, sc.human_reviewed), prev && prev.scenarios_complete)}
       </tbody></table></div>
-      ${gapsList.length ? `<p class="hint">${esc(t("qlScenGaps"))} ${esc(gapsList.join("; "))}</p>` : ""}
+      ${SCEN && gapsList.length ? `<p class="hint">${esc(t("qlScenGaps"))} ${esc(gapsList.join("; "))}</p>` : ""}
       <p class="hint">${esc(fmt(t("qlComputed"), q.computed))}</p>`;
 }
 // How to contribute: mappings checked by a person, by area (the roadmap's milestones)

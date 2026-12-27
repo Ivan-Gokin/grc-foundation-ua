@@ -45,6 +45,8 @@ export function themeButton() {
     };
   });
 }
+// the risk scenarios are a part a build can switch off ("scenarios" in data/meta.json): no page, link or file of theirs then
+export const SCEN = CFG.scenarios !== false;
 export const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "parameters", "checklist", "translations"];
 export const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
 export const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"];
@@ -53,6 +55,7 @@ export const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview", "ri
 export const CHAPTERS = [
   ["roles", "before"], ["compliance", "after"], ["risk", "after"], ["grc", "after"], ["ai", "after"], ["scenario", "ref"], ["glossary", "ref"],
 ].map(([id, stage]) => ({ id, stage }));
+if (!SCEN) CHAPTERS.splice(CHAPTERS.findIndex((c) => c.id === "scenario"), 1);
 export const CHAPTER_MOVED = { ims: "grc" }; // old chapter ids that live on under another name
 export const IN_EFFECT = (st) => st === "in_force";
 export const D = {}; // indexes

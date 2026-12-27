@@ -17,6 +17,8 @@
 
 З'єднання: `mappings.provision_id = provisions.id`, наприклад `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Опис полів — [`ua/data/datapackage.json`](https://isms-kreslenyk.github.io/data/datapackage.json); обидва файли збирає `engine/scripts/build.py`, у git їх немає. Без JavaScript: [сторінки актів](https://isms-kreslenyk.github.io/laws/) з постійним посиланням на кожне положення (`laws/<акт>/#<код>`) і [`llms.txt`](https://isms-kreslenyk.github.io/llms.txt) для ШІ-агентів.
 
+**Допоможіть вичитати.** Усі зіставлення підготував ШІ, а їх понад десять тисяч: одній людині стільки не звірити. [Оберіть акт зі своєї галузі](https://isms-kreslenyk.github.io/review#step=pick) й перевірте 10 зіставлень просто в браузері, це 15–20 хвилин.
+
 Цей файл далі — для тих, хто супроводжує репозиторій.
 
 ### Супровід
@@ -28,6 +30,7 @@
 - **Пакети юрисдикцій** — стандартний формат обміну, який збирає збірка (`_site/packs/`, по пакету на юрисдикцію, переклади окремими таблицями): [`engine/spec/pack-v0.md`](engine/spec/pack-v0.md). **Еталонний SoA** (`node engine/scripts/test_soa.js`) перевіряє, що зміна даних чи схеми не змінює положення про застосовність контрольних профілів, якщо цього не задумано.
 - **Публікація.** Кожна зміна в `main` перевіряється і публікується на GitHub Pages автоматично (`.github/workflows/site.yml`, джерело Pages: GitHub Actions); pull request лише перевіряється. Зібраний сайт зберігається з кожним запуском: Actions → запуск → Artifacts → `site`.
 - **Сайт відкрито для пошукових систем (з 27 грудня 2026 року).** Це вмикає одне поле в `ua/data/meta.json`: `"indexing": "index"`. За `noindex` збірка (`engine/scripts/build.py` → `engine/scripts/static_pages.py`) закриває все назад: банер на кожній сторінці, `<meta name="robots">` і `robots.txt`, що забороняє обхід. Зіставлення й далі позначено «ШІ (не вичитано)», доки їх не перевірить людина. Кожна сторінка має власні назву, опис і текст без JavaScript (`ua/site/pages.json`), посібники мають сторінки в `read/`. Що зробити в Search Console — у [`docs/findability-audit.md`](docs/findability-audit.md).
+- **Сценарії ризиків поки вимкнено** (робота триває): `"scenarios": "off"` у `ua/data/meta.json`. `"on"` повертає їхні сторінки, стрічки, файли й згадки в текстах; самі дані лежать в `ua/scenarios`.
 - **Історія даних**, зокрема звідки вони походять і які зіставлення згенерував ШІ: [`CHANGELOG.md`](CHANGELOG.md).
 - **Безпека:** як повідомити про вразливість і як перевірити завантажені файли (`data/SHA256SUMS`, `gh attestation verify`): [`SECURITY.md`](SECURITY.md).
 
@@ -70,6 +73,8 @@ An open reference of cybersecurity requirements for organisations operating in U
 
 Join: `mappings.provision_id = provisions.id`, e.g. `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Fields: [`ua/data/datapackage.json`](https://isms-kreslenyk.github.io/data/datapackage.json); `engine/scripts/build.py` writes both files, they are not in git. Without JavaScript: [the acts' pages](https://isms-kreslenyk.github.io/en/laws/) with a permanent link to each provision (`laws/<act>/#<code>`) and [`llms.txt`](https://isms-kreslenyk.github.io/llms.txt) for AI agents.
 
+**Help check the mappings.** AI drafted all of them, and there are more than ten thousand: too many for one person. [Pick an act from your field](https://isms-kreslenyk.github.io/review#step=pick) and check 10 mappings in the browser; it takes 15 to 20 minutes.
+
 The rest of this file is for those who maintain the repository.
 
 ### Maintenance
@@ -81,6 +86,7 @@ The rest of this file is for those who maintain the repository.
 - **Jurisdiction packs**, the standard exchange format the build writes (`_site/packs/`, one pack per jurisdiction, translations in their own tables): [`engine/spec/pack-v0.md`](engine/spec/pack-v0.md). The **golden SoA** (`node engine/scripts/test_soa.js`) checks that a change to the data or the schema does not change the SoA of the control profiles unless it is meant to.
 - **Publishing.** Every change to `main` is checked and published to GitHub Pages automatically (`.github/workflows/site.yml`, Pages source: GitHub Actions); pull requests are only checked. The built site is kept with every run: Actions → the run → Artifacts → `site`.
 - **The site is open to search engines (since 27 December 2026).** One field in `ua/data/meta.json` does it: `"indexing": "index"`. With `noindex` the build (`engine/scripts/build.py` → `engine/scripts/static_pages.py`) closes everything again: a banner on every page, `<meta name="robots">`, and a `robots.txt` that disallows crawling. Mappings stay marked «ШІ (не вичитано)» (AI, not reviewed) until a person checks them. Every page has a title, a description and text of its own without JavaScript (`ua/site/pages.json`), and the guides have pages under `read/`. What to do in Search Console is in [`docs/findability-audit.md`](docs/findability-audit.md).
+- **The risk scenarios are switched off for now** (work in progress): `"scenarios": "off"` in `ua/data/meta.json`. `"on"` brings back their pages, feeds, files and mentions in the texts; the data itself is in `ua/scenarios`.
 - **Data history**, including where the data came from and which mappings were generated by AI: [`CHANGELOG.md`](CHANGELOG.md).
 - **Security:** how to report a vulnerability and how to verify downloaded files (`data/SHA256SUMS`, `gh attestation verify`): [`SECURITY.md`](SECURITY.md).
 

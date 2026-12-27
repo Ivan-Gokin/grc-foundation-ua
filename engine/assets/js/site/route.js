@@ -1,5 +1,5 @@
 // The address: state from /view#params and back. Addresses from before, #/view?params#anchor, still open the same place.
-import { ARTICLES, CFG, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SYSTEM_FW, VIEWS, ownLang, siteBase, viewOf } from "./core.js";
+import { ARTICLES, CFG, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SCEN, SYSTEM_FW, VIEWS, ownLang, siteBase, viewOf } from "./core.js";
 import { CR, CRAFT_FROM, CRAFT_STEPS, W, oldStep, stepNo } from "./profile.js";
 import { RV } from "./reviews.js";
 import { TOPIC_FILTERS } from "./topics.js";
@@ -42,7 +42,7 @@ export function readHash() {
   if (S.view === "risks" && rtab === "subscribe") S.view = "subscribe";
   if (S.view === "risks" && (p.get("id") || rtab === "library")) S.view = "scenarios";
   if (S.view === "scenarios" && ["landscape", "register", "ciso"].includes(rtab)) S.view = "risks";
-  if (rtab === "propose") { S.view = "contribute"; S.anchor = "way-scenario"; } // a scenario is proposed by a link in an issue now
+  if (rtab === "propose") { S.view = "contribute"; S.anchor = SCEN ? "way-scenario" : "ways"; } // a scenario is proposed by a link in an issue now
   S.topic = p.get("topic") || "";
   S.topicNew = !!S.topic; // open it and go to it once, when the address is followed
   if (S.view === "risks") {
@@ -63,6 +63,7 @@ export function readHash() {
     if (p.has("b")) CR.baseline = p.get("b");
     if (["both", "all"].includes(p.get("carry"))) CR.carry = p.get("carry");
   }
+  if (!SCEN && ["risks", "scenarios"].includes(S.view)) { S.view = "craft"; S.step = stepNo(p.has("s") || (W.sectors && W.sectors.length) ? "isms" : "who"); }
   if (S.view === "craft" || S.view === "risks") { // the threats belong to the path: the same profile and framework
     // a link with s= or fw= sets the wizard's answers; a plain link (the header) resumes them, whatever Explore did
     if (p.has("s")) W.sectors = S.sectors.slice(); else if (W.sectors) S.sectors = W.sectors.slice();
