@@ -6,18 +6,32 @@
 
 ## Українською
 
-Відкритий довідник вимог кібербезпеки для організацій, що працюють в Україні: які акти до вас застосовні, що саме вони вимагають і якими заходами ISO/IEC 27001, NIST CSF 2.0 чи NIST SP 800-53 це виконати.
+Відкритий довідник вимог кібербезпеки для організацій, що працюють в Україні: від «які акти мене стосуються» до заготовки положення про застосовність (SoA).
 
-**Сайт:** https://isms-kreslenyk.github.io/. Що він дає і для кого — на головній сторінці; як побудовано дані — у розділі «Методика»; завантаження даних (Excel, CSV, JSON-LD) і плани — у розділі «Про проєкт».
+**Сайт:** https://isms-kreslenyk.github.io/
 
-**Дані для аналізу** (pandas, SQL, Power Query, імпорт у GRC-системи) — дві нормалізовані таблиці, а не людські `ua/mappings/*.csv`/`.xlsx`, де текст вимоги стоїть лише в першому рядку положення:
+- **Застосовність, а не просто перелік.** Дайте відповіді про організацію, і сайт відбере акти, які для вас обов'язкові, та пояснить чому. У реєстрі 366 записів: закони, постанови, накази, правила НБУ, акти ЄС і публічні документи НАТО.
+- **Вимоги, зіставлені зі стандартами.** 2 761 положення і 10 768 зіставлень з ISO/IEC 27001:2022 та NIST CSF 2.0. Для інформаційних систем є профіль NIST SP 800-53.
+- **Строки поруч.** Строки повідомлення, зберігання й перегляду з різних актів зведено в одну таблицю, тож розбіжності видно одразу.
+- **Документи.** Переліки того, що мають містити план реагування та інші обов'язкові документи.
+- **Відкриті формати.** Excel, CSV, JSON-LD, OSCAL, бібліотеки для CISO Assistant і постійне посилання на кожне положення.
+- **Ваші відповіді лишаються у вас.** Усе рахує браузер: без сервера, реєстрації й аналітики.
+- **Чесно про якість.** Майже всі зіставлення підготував ШІ. Вони мають позначку «ШІ (не вичитано)», доки їх не перевірить людина.
+
+Навіщо це: вимоги законів мають бути даними, які можна перевірити, порівняти й імпортувати, а не файлами, які кожен фахівець перечитує заново.
+
+**Допоможіть вичитати.** Зіставлень понад десять тисяч: одній людині стільки не звірити. [Оберіть акт зі своєї галузі](https://isms-kreslenyk.github.io/review#step=pick) й перевірте 10 зіставлень просто в браузері, це 15–20 хвилин.
+
+Числа — за версією даних `data-2026.12.27`. Як побудовано дані, описано в [методиці](https://isms-kreslenyk.github.io/method). Це довідковий інструмент, а не юридична консультація.
+
+### Дані для аналізу
+
+Для pandas, SQL, Power Query чи імпорту в GRC-системи беріть дві нормалізовані таблиці, а не призначені для людей `ua/mappings/*.csv`/`.xlsx`, де текст вимоги стоїть лише в першому рядку положення:
 
 - [`data/provisions.csv`](https://isms-kreslenyk.github.io/data/provisions.csv) — одне положення — один рядок (`id`, `source_id`, `ref_uk`, `summary_uk`, `provision_type`, `applies_to`, `act_condition_uk`);
 - [`data/mappings.csv`](https://isms-kreslenyk.github.io/data/mappings.csv) — одне зіставлення — один рядок (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
 
 З'єднання: `mappings.provision_id = provisions.id`, наприклад `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Опис полів — [`ua/data/datapackage.json`](https://isms-kreslenyk.github.io/data/datapackage.json); обидва файли збирає `engine/scripts/build.py`, у git їх немає. Без JavaScript: [сторінки актів](https://isms-kreslenyk.github.io/laws/) з постійним посиланням на кожне положення (`laws/<акт>/#<код>`) і [`llms.txt`](https://isms-kreslenyk.github.io/llms.txt) для ШІ-агентів.
-
-**Допоможіть вичитати.** Усі зіставлення підготував ШІ, а їх понад десять тисяч: одній людині стільки не звірити. [Оберіть акт зі своєї галузі](https://isms-kreslenyk.github.io/review#step=pick) й перевірте 10 зіставлень просто в браузері, це 15–20 хвилин.
 
 Цей файл далі — для тих, хто супроводжує репозиторій.
 
@@ -62,18 +76,32 @@
 
 ## English
 
-An open reference of cybersecurity requirements for organisations operating in Ukraine: which acts apply to you, what exactly they require, and which ISO/IEC 27001, NIST CSF 2.0 or NIST SP 800-53 controls meet them.
+An open reference of cybersecurity requirements for organisations operating in Ukraine: from "which acts apply to me?" to a draft Statement of Applicability (SoA).
 
-**Site:** https://isms-kreslenyk.github.io/. What it offers and for whom is on the home page; how the data is built is in "Methodology"; data downloads (Excel, CSV, JSON-LD) and plans are in "About".
+**Site:** https://isms-kreslenyk.github.io/en/
 
-**Data for analysis** (pandas, SQL, Power Query, import into GRC systems): two normalised tables, not the human `ua/mappings/*.csv`/`.xlsx`, where the requirement text is only on the first row of each provision:
+- **Applicability, not just a list.** Answer a few questions about the organisation, and the site picks the acts that bind you and says why. The register has 366 entries: laws, resolutions, orders, National Bank rules, EU acts and public NATO documents.
+- **Requirements mapped to standards.** 2,761 provisions and 10,768 mappings to ISO/IEC 27001:2022 and NIST CSF 2.0. Information systems get a NIST SP 800-53 profile.
+- **Deadlines side by side.** Reporting, retention and review periods from different acts are in one table, so differences show at once.
+- **Documents.** Lists of what an incident response plan and other required documents must contain.
+- **Open formats.** Excel, CSV, JSON-LD, OSCAL, CISO Assistant libraries and a permanent link to each provision.
+- **Your answers stay with you.** The browser does all the work: no server, no sign-up, no analytics.
+- **Honest about quality.** AI drafted almost all the mappings. They are marked «ШІ (не вичитано)» (AI, not reviewed) until a person checks them.
+
+Why: legal requirements should be data that can be checked, compared and imported, not files that every practitioner reads again from scratch.
+
+**Help check the mappings.** There are more than ten thousand: too many for one person. [Pick an act from your field](https://isms-kreslenyk.github.io/review#step=pick) and check 10 mappings in the browser; it takes 15 to 20 minutes.
+
+The numbers are for data version `data-2026.12.27`. How the data is built is in the [methodology](https://isms-kreslenyk.github.io/en/read/method/). This is a reference tool, not legal advice.
+
+### Data for analysis
+
+For pandas, SQL, Power Query or import into GRC systems, take two normalised tables, not the human `ua/mappings/*.csv`/`.xlsx`, where the requirement text is only on the first row of each provision:
 
 - [`data/provisions.csv`](https://isms-kreslenyk.github.io/data/provisions.csv), one row per provision (`id`, `source_id`, `ref_uk`/`ref_en`, `summary_uk`/`summary_en`, `provision_type`, `applies_to`, `act_condition_en`);
 - [`data/mappings.csv`](https://isms-kreslenyk.github.io/data/mappings.csv), one row per mapping (`provision_id`, `framework_id`, `control_id`, `relationship`, `coverage`, `parameter_uk`, `review_status`).
 
 Join: `mappings.provision_id = provisions.id`, e.g. `pd.read_csv(".../mappings.csv").merge(pd.read_csv(".../provisions.csv"), left_on="provision_id", right_on="id")`. Fields: [`ua/data/datapackage.json`](https://isms-kreslenyk.github.io/data/datapackage.json); `engine/scripts/build.py` writes both files, they are not in git. Without JavaScript: [the acts' pages](https://isms-kreslenyk.github.io/en/laws/) with a permanent link to each provision (`laws/<act>/#<code>`) and [`llms.txt`](https://isms-kreslenyk.github.io/llms.txt) for AI agents.
-
-**Help check the mappings.** AI drafted all of them, and there are more than ten thousand: too many for one person. [Pick an act from your field](https://isms-kreslenyk.github.io/review#step=pick) and check 10 mappings in the browser; it takes 15 to 20 minutes.
 
 The rest of this file is for those who maintain the repository.
 
