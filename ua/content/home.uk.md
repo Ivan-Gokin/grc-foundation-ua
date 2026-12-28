@@ -42,8 +42,8 @@
 <p class="hf-ctl"><span class="hf-ctl-id">A.8.19</span> <span class="hf-ctl-name">Контролювати встановлення ПЗ в робочих системах</span></p>
 <p class="hf-tags"><span class="hf-tag hf-tag-yes">Застосовний: так</span><span class="hf-tag hf-tag-ai">ШІ, не вичитано</span></p>
 <dl class="hf-row">
-<dt>Підстава</dt><dd><a href="sources#act=ua-nbu-95-2017">Постанова НБУ № 95</a>, п. 70, 72–74 розділу IV</dd>
-<dt>Вимога акта</dt><dd>працівник без прав адміністратора не встановлює ПЗ сам; лише офіційні версії з підтримкою виробника</dd>
+<dt>Підстава</dt><dd><a href="sources#act=ua-nbu-95-2017">Постанова НБУ № 95</a>, п. 70, 76 розділу IV</dd>
+<dt>Вимога акта</dt><dd>працівник без прав адміністратора не встановлює сам ПЗ поза переліком банку; лише офіційні версії з підтримкою виробника</dd>
 {scen}<dt>Від яких атак</dt><dd><a href="scenarios#id=S7">S7</a>: шкідливе ПЗ, встановлене як «засіб захисту» з листа від імені органу кібербезпеки</dd>{/scen}
 <dt>Куди внести</dt><dd><a href="https://www.cisecurity.org/wp-content/uploads/2020/06/Configuration-Management-Policy.docx" target="_blank" rel="noopener">Політика управління конфігураціями</a> (шаблон CIS)</dd>
 </dl>
