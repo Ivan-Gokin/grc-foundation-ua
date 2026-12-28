@@ -6,6 +6,7 @@
 
 ### Data and site
 
+- **Fixed:** the bank example on the start page (A.8.19) cited items 72–74 of NBU Resolution No. 95; the rule on installing software is item 76, and it covers software outside the bank's list.
 - **The risk scenarios are switched off for now**: they are work in progress. No page, menu entry, feed, file or sentence of theirs is on the site; the data stays in `ua/scenarios` and is still checked. One word brings them back: `"scenarios": "on"` in `ua/data/meta.json`. Old addresses of the scenarios lead to the ISMS path. Texts mark what belongs to them with `{scen}…{/scen}` and `{noscen}…{/noscen}` (`engine/scripts/paths.py`).
 - **The top of the start page follows the theme**: drafting paper by day, indigo by night. The picture with the mincer is drawn for both, and only the one shown is loaded.
 - **Checking the mappings is now a call for help.** More than ten thousand AI-drafted mappings are too many for one person, so the start page, the contribute page, the status line above the controls, the message after a download and the README say so and lead to the review of ten mappings. The start page no longer says «most» in one place and «all» in another.
