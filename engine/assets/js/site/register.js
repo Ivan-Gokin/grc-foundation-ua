@@ -4,7 +4,7 @@ import { D, IN_EFFECT, L, S, app, esc, fmt, isFallback, t } from "./core.js";
 import { downloadCsv, downloadXlsx } from "./files.js";
 import { bindPanel, sectorChips, toggle, workspace } from "./filters.js";
 import { methodAnchor } from "./guide.js";
-import { actsChartHtml } from "./home.js";
+import { actsChartHtml, countersHtml } from "./home.js";
 import { actFeedUrl, discussLinks, staticActUrl } from "./links.js";
 import { bindMore, moreHtml, winReveal, winSig, winTake } from "./lists.js";
 import {
@@ -127,6 +127,7 @@ export function drawSources(main) {
   const head = `
       <div class="results-head">
         <h1>${esc(t(S.scope === "core" ? "navSources" : "tabReference"))}</h1>
+        ${countersHtml()}
         ${sourceTabs()}
         ${S.scope === "reference" ? `<p class="notice">${esc(t("refNote"))}</p>${waysHtml()}` : ""}
       </div>`;

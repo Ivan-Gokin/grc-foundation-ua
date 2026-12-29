@@ -1,5 +1,4 @@
 id,sort,jurisdiction,kind,label_uk,label_en,issuer_uk,issuer_en,actor
-international_agreement,1,INT,treaty,Міжнародний договір,International agreement,,,
 law,2,UA,statute,Закон України,Law of Ukraine,Верховна Рада України,Verkhovna Rada of Ukraine,parliament
 presidential_decree,3,UA,decree,Указ Президента,Presidential Decree,Президент України,President of Ukraine,nsdc
 ua_bill,4,UA,statute,Законопроєкт,Draft law,Верховна Рада України,Verkhovna Rada of Ukraine,parliament
@@ -16,9 +15,6 @@ guidance,14,,guidance,Методичний документ,Guidance,,,
 nd_tzi,15,UA,standard,НД ТЗІ,ND TZI (TZI normative document),Адміністрація Держспецзв’язку,SSSCIP,ssscip
 dstu,16,UA,standard,ДСТУ,DSTU (national standard),Національний орган стандартизації,National standards body,
 vst,17,UA,standard,ВСТ,VST (military standard),Міністерство оборони України,Ministry of Defence of Ukraine,mod
-nato_policy,18,NATO,policy,Політика / директива НАТО,NATO policy / directive,НАТО,NATO,
-eu_act,19,EU,statute,Акт ЄС,EU act,Європейський Союз,European Union,
-eu_proposal,20,EU,statute,Проєкт акта ЄС,EU proposal,Європейська комісія,European Commission,
 other,21,,,Інше,Other,,,
 ssscip_std,15.5,UA,standard,СТД (стандарт Держспецзв’язку),СТД (SSSCIP standard),ДНДІ ТКЗІ — орган стандартизації Держспецзв’язку,"ДНДІ ТКЗІ, the SSSCIP standardisation body",ssscip
 energy_order,11.1,UA,regulation,Наказ Міненерго,Ministry of Energy order,Міністерство енергетики України,Ministry of Energy of Ukraine,sector-reg

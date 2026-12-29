@@ -1,0 +1,9 @@
+source_id,sector_id,requires,basis,verified,except,unless,decisions,confidence
+intl-coe-ets-185,telecom,,"entity tags, register 2026-10",no,,,,
+intl-coe-cets-224,telecom,,"entity tags, register 2026-10",no,,,,
+intl-coe-cets-224,security-services,,"entity tags, register 2026-10",no,,,,
+intl-coe-ets-108,personal-data,,"entity tags, register 2026-10",no,,,,
+intl-coe-ets-108,general,,"entity tags, register 2026-10",no,,,,
+intl-coe-cets-225,ai,,"entity tags, register 2026-10",no,,,,
+intl-coe-cets-225,public-sector,ai-users,review 2026-10-24: public bodies that use AI systems,no,,,,
+intl-coe-cets-225,ai-users,,review 2026-10-24: users of AI systems,no,,,,

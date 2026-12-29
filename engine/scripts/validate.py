@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 import mapdata
-from paths import CORPUS, COUNTRY, DATA, ENGINE, rules
+from paths import CORPUS, COUNTRY, DATA, ENGINE, FOLDERS, KEYS, ROOT, SHARED, home, rules, workbooks
 import scenarios
 
 errors, warnings = [], []
@@ -108,6 +108,17 @@ def load(name):
         if None in r:
             errors.append(f"{name}:{i}: more fields than header columns (unquoted comma?)")
         r["_line"] = i
+    parts, key = DATA.parts(name), KEYS.get(name, ("id",))
+    for part in parts if len(parts) > 1 else []:  # a table joined from several folders: the line in the file the row is in
+        with open(part, encoding="utf-8", newline="") as fh:
+            there = list(csv.DictReader(fh))
+        if there and not set(key) <= set(there[0]):  # no id: the whole row is what it is known by
+            key = tuple(there[0])
+        at = {tuple(r[k] for k in key): i for i, r in enumerate(there, start=2)}
+        for r in rows:
+            i = at.get(tuple(r[k] for k in key))
+            if i:
+                r["_line"] = f"{i} ({part.parent.relative_to(ROOT).as_posix()})"
     return rows
 
 
@@ -167,6 +178,79 @@ PARAM_ENUMS = {
     "unit": {"minute", "hour", "day", "working_day", "week", "month", "year", "character", "percent", "attempt"},
 }
 MEASURE_RE = re.compile(r"^([A-Z]{2}-\d+(?:\(\d+\))?)(?: [a-z](?:\.\d+)?(?:, [a-z])*)?$")
+
+
+def check_folders(src_rows, prov_rows, map_rows):
+    """An act stands in one folder with everything said about it alone: its row, its provisions, its text, its links to
+    other acts, whom it concerns. A shared folder holds one jurisdiction, and the country's folder none of theirs, but
+    for treaties that bind this country alone (paths.py)."""
+    places, treaties = {}, json.loads((DATA / "country.json").read_text(encoding="utf-8"))["treaty_types"]
+    for r in src_rows:
+        if r["type"] in treaties and home(r["id"]) == COUNTRY:
+            continue
+        places.setdefault(r["jurisdiction"], {}).setdefault(home(r["id"]).name, r["id"])
+    for d in SHARED:
+        if not (d / "data" / "sources.csv").is_file():
+            errors.append(f"country.txt: the shared folder {d.name}/ has no data/sources.csv")
+        inside = sorted(j for j, at in places.items() if d.name in at)
+        if len(inside) > 1:
+            errors.append(f"{d.name}/data/sources.csv: acts of several jurisdictions: {', '.join(inside)}")
+    for j, at in places.items():
+        if len(at) > 1:
+            errors.append(f"sources.csv: acts of {j} are in several folders: " + ", ".join(f"{k}/ ({v})" for k, v in at.items()))
+    files = workbooks()
+    for p in prov_rows:
+        d = files[p["_where"].split(" / ")[0]].parent.parent
+        if d != home(p["source_id"]):
+            errors.append(f"{p['_where']}: '{p['source_id']}' belongs in a workbook of {home(p['source_id']).name}/mappings/")
+    for d in FOLDERS:
+        for name in ("data/source_relations.csv", "data/applicability.csv", "corpus/index.csv"):
+            if (d / name).is_file():
+                with open(d / name, encoding="utf-8", newline="") as fh:
+                    for i, r in enumerate(csv.DictReader(fh), start=2):
+                        if home(r["source_id"]) != d:
+                            errors.append(f"{d.name}/{name}:{i}: '{r['source_id']}' belongs in {home(r['source_id']).name}/")
+    check_self_contained(prov_rows, map_rows)
+
+
+def check_self_contained(prov_rows, map_rows):
+    """A shared folder can stand beside any country: what its rows point at (codes of organisations, kinds of acts,
+    decisions, policies, other acts) is in the engine's catalogues or in a shared folder, never in the country's."""
+    def rows_of(folder, name):
+        if not (folder / name).is_file():
+            return []
+        with open(folder / name, encoding="utf-8", newline="") as fh:
+            return list(csv.DictReader(fh))
+    places = [ENGINE / "catalogs", *(d / "data" for d in SHARED)]
+    has = {name: {r["id"] for d in places for r in rows_of(d, name + ".csv")}
+           for name in ("sectors", "sector_groups", "source_types", "source_kinds", "decisions", "policies", "sources", "features")}
+    codes = lambda text: [x.strip() for x in re.split(r"[;+!]", text or "") if x.strip()]
+    refs = {"sources.csv": {"type": "source_types"}, "source_relations.csv": {"source_id": "sources", "related_id": "sources", "decisions": "decisions"},
+            "applicability.csv": {"sector_id": "sectors", "requires": "sectors", "except": "sectors", "unless": "sectors", "decisions": "decisions"},
+            "sectors.csv": {"parent": "sectors", "group": "sector_groups", "implies": "sectors", "only_under": "sectors", "otherwise": "sectors"},
+            "source_types.csv": {"kind": "source_kinds"}}
+
+    def look(where, row, cols):
+        for col, kind in cols.items():
+            for x in codes(row.get(col)):
+                if x not in has[kind]:
+                    errors.append(f"{where}: {col} '{x}' is not in {kind}.csv of the engine or of a shared folder: a shared folder does not rest on {COUNTRY.name}/")
+    for d in places:
+        for name, cols in refs.items():
+            for i, r in enumerate(rows_of(d, name), start=2):
+                look(f"{(d / name).relative_to(ROOT).as_posix()}:{i}", r, cols)
+    own = {r["id"] for r in rows_of(COUNTRY / "data", "decisions.csv")} - has["decisions"]
+    named = re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, sorted(own, key=len, reverse=True))) + r")(?![\w-])") if own else None
+    for d in places:
+        for f in sorted(d.glob("*.csv")):
+            for i, r in enumerate(rows_of(d, f.name), start=2):
+                for m in filter(None, (named and named.search(v or "") for v in r.values())):
+                    errors.append(f"{f.relative_to(ROOT).as_posix()}:{i}: names {m.group(0)}, a decision of {COUNTRY.name}/")
+    src = {p["id"]: p["source_id"] for p in prov_rows}
+    for rows, cols in ((prov_rows, {"applies_to": "sectors", "decisions": "decisions"}), (map_rows, {"decisions": "decisions", "policies": "policies"})):
+        for r in rows:
+            if home(r.get("source_id") or src.get(r["provision_id"], "")) in SHARED:
+                look(r["_where"], r, cols)
 
 
 def check_parameters(prov_rows, map_rows, sectors, b53):
@@ -1045,6 +1129,7 @@ def main():
             if not r["question_uk"].strip():
                 err("owner_questions.csv", r, "empty question_uk")
 
+    check_folders(src_rows, prov_rows, map_rows)
     check_country(sources, sectors, prov_rows)
     check_topics()
 

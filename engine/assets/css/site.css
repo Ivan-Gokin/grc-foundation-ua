@@ -184,6 +184,8 @@ input[type="search"]:focus, select:focus { border-color: var(--seal); }
 .results-head { margin-bottom: 16px; }
 .results-head h1 { margin-bottom: .3em; }
 .summary { font-size: var(--fs-body); }
+.counters { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0 0 16px; padding: 0; list-style: none; font-size: var(--fs-ui); color: var(--muted); }
+.counters b { font: 600 1.25rem/1.2 var(--sans); font-variant-numeric: tabular-nums; color: var(--accent); }
 .lead-sm { max-width: 80ch; }
 .exports { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .exports .hint { flex-basis: 100%; margin: 4px 0 0; max-width: 90ch; }

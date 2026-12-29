@@ -347,6 +347,8 @@ window.GRC_I18N.en = {
   homeMore: "…acts with requirements in force: {0} in all",
   homeActsMapped: "Acts in force with requirements processed",
   acOf: "of {0} with an available text; {1} more: text not available",
+  cntLabel: "How much there is", cntAll: "acts in the register", cntDone: "processed", cntTodo: "waiting to be processed", cntClosed: "with no text available",
+  cntProvisions: "provisions", cntMappings: "mappings", cntChecked: "mappings checked by a person",
   acFold: "How much is done",
   acTitle: "Acts in the register by kind of document",
   acScale: "each row is 100% of the acts of that kind, their number on the right",

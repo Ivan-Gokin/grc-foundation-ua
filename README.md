@@ -10,8 +10,8 @@
 
 **Сайт:** https://isms-kreslenyk.github.io/
 
-- **Застосовність, а не просто перелік.** Дайте відповіді про організацію, і сайт відбере акти, які для вас обов'язкові, та пояснить чому. У реєстрі 366 записів: закони, постанови, накази, правила НБУ, акти ЄС і публічні документи НАТО.
-- **Вимоги, зіставлені зі стандартами.** 2 761 положення і 10 768 зіставлень з ISO/IEC 27001:2022 та NIST CSF 2.0. Для інформаційних систем є профіль NIST SP 800-53.
+- **Застосовність, а не просто перелік.** Дайте відповіді про організацію, і сайт відбере акти, які для вас обов'язкові, та пояснить чому. У реєстрі закони, постанови, накази, правила НБУ, акти ЄС і публічні документи НАТО. Скільки їх і скільки опрацьовано, показують лічильники на [сторінці актів](https://isms-kreslenyk.github.io/sources).
+- **Вимоги, зіставлені зі стандартами.** Положення актів зіставлено з ISO/IEC 27001:2022 та NIST CSF 2.0. Для інформаційних систем є профіль NIST SP 800-53.
 - **Строки поруч.** Строки повідомлення, зберігання й перегляду з різних актів зведено в одну таблицю, тож розбіжності видно одразу.
 - **Документи.** Переліки того, що мають містити план реагування та інші обов'язкові документи.
 - **Відкриті формати.** Excel, CSV, JSON-LD, OSCAL, бібліотеки для CISO Assistant і постійне посилання на кожне положення.
@@ -62,13 +62,14 @@ GRC_FETCH_PUBLISHED=0 python3 engine/scripts/build.py
 Дві ліцензії, обидві дозволяють використовувати, змінювати і поширювати проєкт, зокрема комерційно:
 
 - **код** — [Apache-2.0](LICENSE): `engine/scripts/`, `engine/tools/`, `ua/tools/`, `engine/assets/js/`, `engine/assets/css/`, `ua/site/`, `.github/`;
-- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, якщо вказати джерело: «Кресленик СУІБ, версія даних <версія>, https://isms-kreslenyk.github.io/».
+- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `eu/`, `nato/`, `intl/`, `docs/`, якщо вказати джерело: «Кресленик СУІБ, версія даних <версія>, https://isms-kreslenyk.github.io/».
 
 Код до 2026-12-03 поширювався під CC BY 4.0; ті версії лишаються доступними на тих умовах.
 
 Сторонні матеріали зберігають власний статус:
 
 - тексти офіційних документів України не є об'єктами авторського права; їх копії з офіційних джерел — у `ua/corpus/`, звідки взято кожну — в `ua/corpus/index.csv`; тексти стандартів і документів НАТО там не публікуються (`ua/corpus/README.md`);
+- тексти актів ЄС у `eu/corpus/` взято з EUR-Lex (© Європейський Союз); їх повторне використання дозволено з посиланням на джерело (рішення Комісії 2011/833/EU), автентичний лише текст в Офіційному віснику ЄС;
 - тексти NIST CSF 2.0, SP 800-53 і відповідність CSF 2.0 до SP 800-53 — роботи уряду США;
 - український текст CSF 2.0 взято з наказу Держспецзв'язку № 75 від 30.01.2026;
 - українські назви заходів SP 800-53 у `ua/data/translations_sp800-53.csv` взято з НД ТЗІ 3.6-006-24 (офіційний документ Держспецзв'язку); наведено лише назви, без текстів заходів;
@@ -89,8 +90,8 @@ An open reference of cybersecurity requirements for organisations operating in U
 
 **Site:** https://isms-kreslenyk.github.io/en/
 
-- **Applicability, not just a list.** Answer a few questions about the organisation, and the site picks the acts that bind you and says why. The register has 366 entries: laws, resolutions, orders, National Bank rules, EU acts and public NATO documents.
-- **Requirements mapped to standards.** 2,761 provisions and 10,768 mappings to ISO/IEC 27001:2022 and NIST CSF 2.0. Information systems get a NIST SP 800-53 profile.
+- **Applicability, not just a list.** Answer a few questions about the organisation, and the site picks the acts that bind you and says why. The register holds laws, resolutions, orders, National Bank rules, EU acts and public NATO documents. Counters on the [page of acts](https://isms-kreslenyk.github.io/sources#lang=en) show how many there are and how many are processed.
+- **Requirements mapped to standards.** The provisions of the acts are mapped to ISO/IEC 27001:2022 and NIST CSF 2.0. Information systems get a NIST SP 800-53 profile.
 - **Deadlines side by side.** Reporting, retention and review periods from different acts are in one table, so differences show at once.
 - **Documents.** Lists of what an incident response plan and other required documents must contain.
 - **Open formats.** Excel, CSV, JSON-LD, OSCAL, CISO Assistant libraries and a permanent link to each provision.
@@ -141,13 +142,14 @@ The rest of this file is for those who maintain the repository.
 Two licences, both of which let you use, change and share the project, including commercially:
 
 - **code**: [Apache-2.0](LICENSE): `engine/scripts/`, `engine/tools/`, `ua/tools/`, `engine/assets/js/`, `engine/assets/css/`, `ua/site/`, `.github/`;
-- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, as long as you credit the source: "ISMS Kreslenyk, data version <version>, https://isms-kreslenyk.github.io/".
+- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `eu/`, `nato/`, `intl/`, `docs/`, as long as you credit the source: "ISMS Kreslenyk, data version <version>, https://isms-kreslenyk.github.io/".
 
 Until 2026-12-03 the code was distributed under CC BY 4.0; those versions remain available on those terms.
 
 Third-party material keeps its own status:
 
 - texts of Ukrainian official documents are not subject to copyright; copies from official sources are in `ua/corpus/`, and where each came from in `ua/corpus/index.csv`; standards and NATO documents are not published there (`ua/corpus/README.md`);
+- the texts of EU acts in `eu/corpus/` come from EUR-Lex (© European Union); reuse is allowed with acknowledgement of the source (Commission Decision 2011/833/EU), and only the Official Journal text is authentic;
 - NIST CSF 2.0, SP 800-53 and the CSF 2.0 to SP 800-53 mapping are works of the US government;
 - the Ukrainian CSF 2.0 text comes from SSSCIP Order No. 75 of 30.01.2026;
 - the Ukrainian SP 800-53 control names in `ua/data/translations_sp800-53.csv` come from ND TZI 3.6-006-24 (an official SSSCIP document); only the names are given, not the control texts;

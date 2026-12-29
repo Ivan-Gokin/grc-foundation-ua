@@ -10,8 +10,10 @@
 - `ua/<група>/<id>[.<частина>].md` — тексти українських актів: заголовок YAML з тими самими полями, далі текст.
   Групи: `law` (закони), `president` (укази), `cmu` (постанови й розпорядження КМУ), `nbu` (НБУ), `ssscip` (накази Держспецзв'язку), `ndtzi` (НД ТЗІ), `other` (інші органи), `bills` (законопроєкти).
 - `ua/<група>/<id>.docx` — робочі копії у Word для НД ТЗІ 3.6-006-24 і наказів № 409/2025, № 419/2025 та № 843/2025 (базові профілі). Таблиці, стовпці яких загубилися під час витягування з PDF, у них відновлено, а в НД ТЗІ є й рисунки. НД ТЗІ та накази № 409 і № 419 звірено з оригінальними PDF, sha256 яких записано в обліку; № 843 — лише з витягнутим текстом. Явні описки в шифрах заходів НД ТЗІ виправлено (наприклад, «CM 10» → «CM-10»). Це не офіційне видання: для цитування беріть оригінал за посиланням в обліку. `ua/tools/corpus/corpus.py` їх не створює і не перевіряє, тож після нової редакції документа їх треба оновити окремо.
-- `intl/` — міжнародні договори України в офіційному українському тексті з zakon.rada.gov.ua.
-- `eu/` — акти ЄС і пропозиції Комісії англійською з EUR-Lex: текст, опублікований в Офіційному віснику (`.oj`, або без частини), а для актів зі змінами — ще й поточна зведена редакція (`.consolidated`). Автентичний лише текст Офіційного вісника; зведена редакція — довідкова.
+- `intl/corpus/` у корені репозиторію — міжнародні договори України в офіційному українському тексті з zakon.rada.gov.ua.
+- `eu/corpus/` — акти ЄС і пропозиції Комісії англійською з EUR-Lex: текст, опублікований в Офіційному віснику (`.oj`, або без частини), а для актів зі змінами — ще й поточна зведена редакція (`.consolidated`). Автентичний лише текст Офіційного вісника; зведена редакція — довідкова.
+- `nato/corpus/` — лише облік документів НАТО, без текстів.
+- У кожної з цих трьох папок свій `index.csv`; `corpus.py` і сайт читають їх разом з українським. У стовпці `file` шлях починається з назви папки: `eu/eu-reg-2016-679.md` — це `eu/corpus/eu-reg-2016-679.md`.
 - Таблиця обліку для людей (`sources-ledger.xlsx`, у формі переліку власника) і `corpus-index.csv` генеруються під час збирання сайту і лежать у `_site/data/`. Редагуються лише `ua/data/sources.csv` і `ua/corpus/index.csv`.
 
 ## Що сюди можна класти
@@ -89,7 +91,8 @@ python3 ua/tools/corpus/corpus.py import kreslenyk-refresh-zakon-2026-12-20.zip 
 The texts of the register's documents that the mappings were made from, and a ledger of where each text came from, so that every row in `ua/mappings/*.xlsx` can be traced to the edition that was read and the copy can be checked.
 
 - `index.csv` is the ledger: one row per copy obtained (an order and its annexes are several rows).
-- `ua/<group>/<id>[.<part>].md` holds the Ukrainian texts, with a YAML header carrying the ledger fields; `intl/` holds the official Ukrainian texts of international agreements.
+- `ua/<group>/<id>[.<part>].md` holds the Ukrainian texts, with a YAML header carrying the ledger fields.
+- `eu/corpus/`, `intl/corpus/` and `nato/corpus/` at the top of the repository hold the EU texts, the official Ukrainian texts of international agreements, and the ledger of NATO documents (no texts). Each has its own `index.csv`, read together with this one; a path in `file` starts with the folder: `eu/eu-reg-2016-679.md` is `eu/corpus/eu-reg-2016-679.md`.
 - `ua/<group>/<id>.docx` holds working copies in Word of NDTZI 3.6-006-24 and Orders No. 409/2025, 419/2025 and 843/2025 (the baseline profiles), with the table columns that were lost in the PDF extraction restored and, for the NDTZI, the figures. The NDTZI and Orders 409 and 419 were checked against the original PDFs whose sha256 is in the ledger; Order 843 only against the extracted text. Obvious typos in the NDTZI's control codes are corrected (for example "CM 10" → "CM-10"). They are not an official edition: quote the original linked in the ledger. `ua/tools/corpus/corpus.py` neither makes nor checks them, so a new edition of a document means updating them separately.
 - The build writes a human-readable ledger, `_site/data/sources-ledger.xlsx` (laid out like the owner's list of acts, one sheet per document group), and `_site/data/corpus-index.csv`. Only `ua/data/sources.csv` and `ua/corpus/index.csv` are edited.
 

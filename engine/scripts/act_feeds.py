@@ -35,7 +35,7 @@ from collections import defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from paths import DATA, NAME, ROOT, SITE, once
+from paths import DATA, NAME, ROOT, SITE, kept
 import digest  # noqa: E402
 
 PACKAGER = NAME
@@ -100,7 +100,7 @@ def day_states(warn=print):
         if git("rev-parse", "--is-shallow-repository").strip() == "true":
             warn("act feeds: shallow clone, so no provision and mapping changes (CI needs fetch-depth: 0)")
             return None
-        log = git("log", "--first-parent", "--reverse", "--format=%H %cI", "--", *once("mappings/*.csv")).split("\n")
+        log = git("log", "--first-parent", "--reverse", "--format=%H %cI", "--", *kept("mappings/*.csv")).split("\n")
     except (subprocess.CalledProcessError, FileNotFoundError):
         warn("act feeds: no git history, so no provision and mapping changes")
         return None
@@ -119,9 +119,9 @@ def diff_events(warn=print):
     events, files, prev_sha = [], {}, None
     prev_p, prev_l = {}, {}
     for n, (day, sha) in enumerate(days):
-        names = [f for f in git("ls-tree", "--name-only", sha, *once("mappings/")).split("\n") if f.endswith(".csv")]
+        names = [f for f in git("ls-tree", "--name-only", sha, *kept("mappings/")).split("\n") if f.endswith(".csv")]
         changed = set(names) if prev_sha is None else set(
-            f for f in git("diff", "--name-only", prev_sha, sha, "--", *once("mappings/*.csv")).split("\n") if f)
+            f for f in git("diff", "--name-only", prev_sha, sha, "--", *kept("mappings/*.csv")).split("\n") if f)
         for f in list(files):
             if f not in names:
                 del files[f]

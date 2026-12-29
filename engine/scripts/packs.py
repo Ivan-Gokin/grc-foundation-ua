@@ -50,7 +50,7 @@ TABLES = {
     "source_relations": ("source_relations.csv", ["source_id", "relation", "related_id"], "relation", "source_relations"),
     "applicability": ("applicability.csv", ["source_id", "sector_id", "requires"], "source:source_id", "applicability"),
     "retired_provisions": ("retired_provisions.csv", ["id"], "provision:id", "retired_provisions"),
-    "decisions": ("decisions.csv", ["id"], "self", "decisions"),
+    "decisions": ("decisions.csv", ["id"], "self_or_method", "decisions"),
     "sectors": ("sectors.csv", ["id"], "own", "legal_categories"),
     "sector_groups": ("sector_groups.csv", ["id"], "own", "legal_category_groups"),
     "actors": ("actors.csv", ["id"], "self", "bodies"),
@@ -120,6 +120,8 @@ def emit(data_dir, out_dir, data_version="", base_url=""):
         how = TABLES[table][2]
         if how == "self":
             return row["jurisdiction"]
+        if how == "self_or_method":  # a rule of the method holds for every country
+            return "shared" if row["jurisdiction"] == "method" else row["jurisdiction"]
         if how == "self_or_shared":
             return row.get("jurisdiction") or "shared"
         if how == "own":

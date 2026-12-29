@@ -14,7 +14,8 @@ What goes in (ua/corpus/README.md has the rules):
 ua/corpus/index.csv is the ledger: one row per copy we obtained (a document may have several files: the order
 and its annexes), with the official URL, where the copy actually came from, when, the edition, the sha256 of
 the original file and whether its text is published here. Each published text is corpus/<group>/<id>[.<part>].md:
-a YAML header with the same fields, then the plain text.
+a YAML header with the same fields, then the plain text. The shared folders (eu/, nato/, intl/: country.txt) have a
+ledger of their own beside their texts; the tool finds the right one by the act.
 
   python3 ua/tools/corpus/corpus.py add ID FILE --url URL [--from URL] [--retrieved YYYY-MM-DD] [--edition ...]
                                         [--part NAME] [--title ...] [--text metadata] [--note ...]
@@ -46,8 +47,8 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "engine" / "scripts"))
-from paths import CORPUS, DATA, MAPPINGS  # noqa: E402
-INDEX = CORPUS / "index.csv"
+from paths import CORPUS, DATA, FOLDERS, ROOT, home, workbooks  # noqa: E402
+INDEX = CORPUS / "index.csv"  # to read: the ledgers of this country and the shared folders as one; write_index() writes each
 FIELDS = ["source_id", "part", "file", "title", "url", "retrieved_from", "retrieved", "edition", "sha256", "format",
           "text", "note"]
 # register type -> folder; types that never get text
@@ -75,11 +76,17 @@ def read_index():
 
 
 def write_index(rows):
+    """Every row into the ledger of its act's folder, and into the joined copy this run reads."""
     rows.sort(key=lambda r: (r["source_id"], r["part"]))
-    with INDEX.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
-        w.writeheader()
-        w.writerows({k: r.get(k, "") for k in FIELDS} for r in rows)
+    files = {d / "corpus" / "index.csv": [r for r in rows if home(r["source_id"]) == d] for d in FOLDERS}
+    for path, own in {**files, INDEX: rows if INDEX not in files else files[INDEX]}.items():
+        if not own and not path.exists():
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerows({k: r.get(k, "") for k in FIELDS} for r in own)
 
 
 def register():
@@ -213,7 +220,7 @@ def yaml_str(v):
 def add(a):
     reg = register()
     if a.id not in reg:
-        sys.exit(f"{a.id}: not in ua/data/sources.csv")
+        sys.exit(f"{a.id}: not in data/sources.csv of any folder")
     src = reg[a.id]
     text_mode = a.text or ("metadata" if src["type"] in METADATA_ONLY_TYPES else "published")
     if not a.file and text_mode != "metadata":
@@ -235,7 +242,7 @@ def add(a):
         rel = f"{group}/{a.id}{'.' + part if part else ''}.md"
         head = {"source_id": a.id, "part": part, "title": a.title or src["title_uk"] or src["short_ref_uk"], "url": a.url,
                 "retrieved_from": a.from_ or a.url, "retrieved": a.retrieved, "edition": edition, "sha256": sha, "format": fmt}
-        out = CORPUS / rel
+        out = CORPUS.place(rel, home(a.id))
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("---\n" + "".join(f"{k}: {yaml_str(v)}\n" for k, v in head.items()) + "---\n\n" + text, encoding="utf-8")
     rows = [r for r in read_index() if not (r["source_id"] == a.id and r["part"] == part)]
@@ -244,7 +251,7 @@ def add(a):
                  "format": fmt, "text": text_mode, "note": a.note or METADATA_ONLY_TYPES.get(src["type"], "") if text_mode == "metadata"
                  else a.note or ("скан: текст розпізнано OCR, можливі помилки розпізнавання" if a.ocr else "")})
     write_index(rows)
-    print(f"{a.id}{'/' + part if part else ''}: {text_mode}{' -> ua/corpus/' + rel if rel else ''}")
+    print(f"{a.id}{'/' + part if part else ''}: {text_mode}{' -> ' + (CORPUS / rel).relative_to(ROOT).as_posix() if rel else ''}")
 
 
 def import_zip(a):
@@ -257,7 +264,7 @@ def import_zip(a):
     reg = register()
     # how many provisions of the mapping workbooks rest on each act (their readable copies, mappings/*.csv)
     provs = {}
-    for f in sorted((MAPPINGS).glob("*.csv")):
+    for f in (w.with_suffix(".csv") for w in workbooks().values()):
         with open(f, encoding="utf-8-sig", newline="") as fh:
             for pid in {r.get("id", "") for r in csv.DictReader(fh)} - {""}:
                 provs[pid.split(":")[0]] = provs.get(pid.split(":")[0], 0) + 1
@@ -315,15 +322,15 @@ def check():
     rows = read_index()
     errors = []
     seen = set()
-    for i, r in enumerate(rows, start=2):
+    for r in rows:
         key = (r["source_id"], r["part"])
-        where = f"ua/corpus/index.csv:{i} {r['source_id']}"
+        where = f"{home(r['source_id']).name}/corpus/index.csv {r['source_id']}"
         if key in seen:
             errors.append(f"{where}: duplicate part {r['part']!r}")
         seen.add(key)
         src = reg.get(r["source_id"])
         if not src:
-            errors.append(f"{where}: not in ua/data/sources.csv")
+            errors.append(f"{where}: not in data/sources.csv")
             continue
         if r["text"] not in TEXT_VALUES:
             errors.append(f"{where}: text must be one of {sorted(TEXT_VALUES)}")
@@ -338,7 +345,7 @@ def check():
                 errors.append(f"{where}: {src['type']} texts are not published ({NO_TEXT_TYPES.get(src['type']) or METADATA_ONLY_TYPES[src['type']]})")
             if src["text_access"] != "public":
                 errors.append(f"{where}: text_access is {src['text_access']}, the text must stay out")
-            f = CORPUS / r["file"]
+            f = CORPUS.place(r["file"], home(r["source_id"]))
             if not r["file"] or not f.exists():
                 errors.append(f"{where}: file {r['file']!r} is missing")
             elif f'source_id: "{r["source_id"]}"' not in f.read_text(encoding="utf-8")[:2000]:
@@ -346,10 +353,9 @@ def check():
         elif r["file"]:
             errors.append(f"{where}: a metadata-only row has no file")
     listed = {r["file"] for r in rows if r["file"]}
-    for f in CORPUS.rglob("*.md"):
-        rel = f.relative_to(CORPUS).as_posix()
-        if rel != "README.md" and rel not in listed:
-            errors.append(f"ua/corpus/{rel}: not in ua/corpus/index.csv")
+    for rel, f in CORPUS.texts().items():
+        if rel not in listed:
+            errors.append(f"{f.relative_to(ROOT).as_posix()}: not in the index.csv of its folder")
     for e in errors:
         print("ERROR:", e)
     print(f"corpus: {len(rows)} ledger rows, {len(listed)} texts, {len(errors)} errors")
