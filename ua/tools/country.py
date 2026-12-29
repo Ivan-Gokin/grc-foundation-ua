@@ -84,7 +84,7 @@ def refresh_tool(out, site_url):
     items = []
     for r in csv.DictReader(open(corpus.INDEX, encoding="utf-8")):
         u = r["retrieved_from"]
-        if r["text"] != "published":
+        if r["text"] != "published" or " " in u:  # "<url> (…)": a file the owner supplied, nothing to fetch again
             continue
         if re.match(r"https://zakon\.rada\.gov\.ua/(laws|rada)/show/", u):
             u = u if u.rstrip("/").endswith("/print") else u.rstrip("/") + "/print"

@@ -6,12 +6,13 @@ folder: the one line of country.txt at the top of the repository, or KRESLENYK_C
   engine/catalogs   frameworks, controls, crosswalks    <country>/corpus    texts of acts
   engine/tools      tools for the catalogues            <country>/site      page shell, settings, own strings, pictures
                                                         <country>/tools     its tools; tools/country.py holds its rules
-                                                        <country>/content, reviews, scenarios, library, tests
+                                                        <country>/content, reviews, scenarios, tests
 
 Every script takes its paths from here (the Node ones from paths.js). DATA / "x.csv" finds a table in the country's data
 or in the engine's catalogues: together they are the site's data/. A country adds to a catalogue of the engine without
 copying it: <country>/data/additions/x.csv holds new rows, or more columns of rows that are there (key: id), and
-DATA / "x.csv" is then the two together. engine/scripts/country_free.py checks that the engine names no country.
+DATA / "x.csv" is then the two together. <country>/data/third-party/x.csv holds rows of the country's own table x.csv
+whose text belongs to someone else: joined the same way when they are there. engine/scripts/country_free.py checks that the engine names no country.
 """
 import atexit
 import csv
@@ -51,6 +52,18 @@ def with_additions(catalog, additions, target):
     return target
 
 
+def with_third_party(table, rows, target):
+    """A country's table with the rows of <country>/data/third-party/: texts whose rights belong to someone else. They
+    stand apart so that .gitattributes can keep them out of the archives of releases; without them the table is shorter
+    and everything still builds."""
+    (head, first), (head2, more) = (f.read_bytes().split(b"\n", 1) for f in (table, rows))
+    if head != head2:
+        raise SystemExit(f"{rows}: the columns differ from {table.name}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(head + b"\n" + first + more)
+    return target
+
+
 class Tables:
     """Two folders read as one: a name is looked for in the country's folder, then in the engine's catalogues. A new
     file goes to the country's folder."""
@@ -63,20 +76,23 @@ class Tables:
         own, shared, more = self.country / name, self.catalogs / name, self.country / "additions" / name
         if own.is_dir() and shared.is_dir():
             return Tables(own, shared)
-        if shared.is_file() and more.is_file():
-            if Tables.joined is None:
-                Tables.joined = Path(tempfile.mkdtemp(prefix="kreslenyk-"))
-                atexit.register(shutil.rmtree, Tables.joined, True)
-            target = Tables.joined / name
-            return target if target.exists() else with_additions(shared, more, target)
+        third = self.country / "third-party" / name
+        for base, rows, join in ((shared, more, with_additions), (own, third, with_third_party)):
+            if base.is_file() and rows.is_file():
+                if Tables.joined is None:
+                    Tables.joined = Path(tempfile.mkdtemp(prefix="kreslenyk-"))
+                    atexit.register(shutil.rmtree, Tables.joined, True)
+                target = Tables.joined / name
+                return target if target.exists() else join(base, rows, target)
         return shared if shared.exists() and not own.exists() else own
 
     def additions(self):
-        return sorted(p.name for p in (self.country / "additions").glob("*.csv"))
+        """The tables a build has to join: those with additions and those with rows of third parties."""
+        return sorted(p.name for d in ("additions", "third-party") for p in (self.country / d).glob("*.csv"))
 
 
 DATA = Tables(COUNTRY / "data", ENGINE / "catalogs")
-MAPPINGS, CORPUS, LIBRARY = COUNTRY / "mappings", COUNTRY / "corpus", COUNTRY / "library"
+MAPPINGS, CORPUS = COUNTRY / "mappings", COUNTRY / "corpus"
 REVIEWS, SCENARIOS, CONTENT = COUNTRY / "reviews", COUNTRY / "scenarios", COUNTRY / "content"
 SITE, DOCS = ROOT / "_site", ROOT / "docs"  # the built site; the project's documents
 
@@ -112,18 +128,26 @@ if __name__ == "__main__":  # for shell scripts: python3 engine/scripts/paths.py
     print(COUNTRY.name)
 
 
-def scenarios_on():
-    """The switch for the risk scenarios, a part that may be work in progress: "scenarios" in <country>/data/meta.json."""
+def scenarios_state():
+    """The switch for the risk scenarios, a part that may be work in progress: "scenarios" in <country>/data/meta.json.
+    "on": all of it; "preview": one scenario as an example ("scenarios_example"), the rest as titles in grey, and none
+    of the feeds, files and choices that rest on them; "off": nothing."""
     v = json.loads((DATA / "meta.json").read_text(encoding="utf-8")).get("scenarios", "on")
-    if v not in ("on", "off"):
-        raise SystemExit(f'data/meta.json: "scenarios" must be "on" or "off", not {v!r}')
-    return v == "on"
+    if v not in ("on", "preview", "off"):
+        raise SystemExit(f'data/meta.json: "scenarios" must be "on", "preview" or "off", not {v!r}')
+    return v
 
 
-def trim(text, on=None):
+def scenarios_on():
+    return scenarios_state() == "on"
+
+
+def trim(text, state=None):
     """A text of the site with its marked parts settled: {scen}…{/scen} is for a site with the risk scenarios,
-    {noscen}…{/noscen} for one without. A line that held nothing else goes with its mark."""
-    keep, drop = ("scen", "noscen") if (scenarios_on() if on is None else on) else ("noscen", "scen")
-    text = re.sub(r"(?m)^\{%s\}[^\n]*\{/%s\}\n" % (drop, drop), "", text)
-    text = re.sub(r"\{%s\}.*?\{/%s\}" % (drop, drop), "", text, flags=re.S)
-    return re.sub(r"\{/?%s\}" % keep, "", text)
+    {noscen}…{/noscen} for one without, {wip}…{/wip} for one that shows them as work in progress (with {noscen}).
+    A line that held nothing else goes with its mark."""
+    keep = {"on": ("scen",), "preview": ("noscen", "wip"), "off": ("noscen",)}[state or scenarios_state()]
+    for drop in {"scen", "noscen", "wip"} - set(keep):
+        text = re.sub(r"(?m)^\{%s\}[^\n]*\{/%s\}\n" % (drop, drop), "", text)
+        text = re.sub(r"\{%s\}.*?\{/%s\}" % (drop, drop), "", text, flags=re.S)
+    return re.sub(r"\{/?(%s)\}" % "|".join(keep), "", text)

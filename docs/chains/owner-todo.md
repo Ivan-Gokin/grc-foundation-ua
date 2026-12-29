@@ -4,9 +4,9 @@ Kept up to date by the AI coordinator. Last update: 2026-12-10 (hostile review 2
 
 ## 1. Texts for the library
 
-Received 2026-11-18 and filed in `library/` (ticked below). All texts received. Drafts that lack requisites (date, number) are noted in `library/INDEX.md`.
+Received 2026-11-18 and now in `ua/corpus/` (ticked below). All texts received.
 
-Save each as `library/<type>/<id>/text.txt` with the URL and edition on the first line (or attach it in the chat). Links go to the print view where there is one.
+Add each with `ua/tools/corpus/corpus.py add` (or attach it in the chat). Links go to the print view where there is one.
 
 ### Chains 2, 5, 10, 12 (drafted; the review waits for these)
 

@@ -1,6 +1,7 @@
-# How to cite this project. GitHub shows it as "Cite this repository"; Zenodo reads it when a release is made.
-# The version and the date are left out on purpose: both take them from the release. Zenodo accepts one licence only,
-# so the licence here is that of the data. After the first release: add `doi:` with the DOI of all versions.
+# How to cite this project. GitHub shows it as "Cite this repository". Zenodo reads .zenodo.json instead (only there can
+# a record be marked as a dataset): when the title, the abstract, the authors or the keywords change, change both files.
+# The version and the date are left out on purpose: both take them from the release. Only one licence fits, so the
+# licence here is that of the data. After the first release: add `doi:` with the DOI of all versions.
 cff-version: 1.2.0
 message: "If you use the data or the site, please cite the version you used."
 type: dataset

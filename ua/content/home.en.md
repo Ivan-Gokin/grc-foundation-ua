@@ -44,6 +44,7 @@
 <dl class="hf-row">
 <dt>Legal basis</dt><dd><a href="sources#act=ua-nbu-95-2017">NBU Resolution No. 95</a>, paras 70, 76 of section IV</dd>
 <dt>What the act requires</dt><dd>staff without administrator rights cannot install software outside the bank's list themselves; only official versions supported by the vendor</dd>
+{wip}<dt class="wip">Which attacks</dt><dd class="wip"><em class="wip-badge">in progress</em> malware installed as a "protection tool" from an e-mail posing as a cybersecurity authority: <a href="scenarios">an example scenario</a></dd>{/wip}
 {scen}<dt>Which attacks</dt><dd><a href="scenarios#id=S7">S7</a>: malware installed as a "protection tool" from an e-mail posing as a cybersecurity authority</dd>{/scen}
 <dt>Where it goes</dt><dd><a href="https://www.cisecurity.org/wp-content/uploads/2020/06/Configuration-Management-Policy.docx" target="_blank" rel="noopener">Configuration Management Policy</a> (CIS template)</dd>
 </dl>

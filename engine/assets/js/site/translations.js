@@ -30,9 +30,11 @@ const TR = {}; // framework -> { eds, byEd, groups }
 function load(std) {
   const c = TR_STDS[std];
   if (!TR[std]) TR[std] = Promise.all([loadCsv("translation_editions.csv"), loadCsv(c.file)]).then(([all, rows]) => {
-    const eds = all.filter((e) => e.framework === c.fw).sort((x, y) => +x.sort - +y.sort);
-    const orig = eds.find((e) => e.kind === "original").edition, byEd = {};
+    const byEd = {};
     rows.forEach((r) => { (byEd[r.edition] = byEd[r.edition] || {})[r.id] = r; });
+    // an edition without its text is not offered: a build from the archive of a release has no texts of third parties
+    const eds = all.filter((e) => e.framework === c.fw && (e.kind === "original" || byEd[e.edition])).sort((x, y) => +x.sort - +y.sort);
+    const orig = eds.find((e) => e.kind === "original").edition;
     // the rows in one shape: id, the group, the English text, what to compare (the name, the text or both), whether it counts
     const items = std === SP
       ? Object.values(byEd[orig]).map((r) => ({ id: r.id, g: r.id.slice(0, 2), en: r.name, wd: r.withdrawn === "yes", counted: r.withdrawn !== "yes", part: ["name"] }))

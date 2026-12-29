@@ -13,6 +13,7 @@
 <div class="hf-lanes">
 <section class="hf-card hf-lane here" aria-labelledby="hf-l1"><h3 class="hf-kicker" id="hf-l1">In Kreslenyk</h3><ol class="hf-steps">
 <li><b><a href="craft#step=who">Your acts</a></b><span>Which acts apply to you and who your regulator is.</span></li>
+{wip}<li class="wip"><b><a href="scenarios">Risk scenarios</a> <em class="wip-badge">in progress</em></b><span>Who attacks organisations in Ukraine, what the attacker exploits and which controls stop it. One example so far.</span></li>{/wip}
 {scen}<li><b><a href="risks#step=landscape">Risk scenarios</a></b><span>Attacks on organisations in your sector in Ukraine, from CERT-UA and researchers' reports: what the attacker exploited and which controls stop them.</span></li>{/scen}
 <li><b><a href="craft#step=isms">A draft Statement of Applicability</a></b><span>For each control: whether it is mandatory, under which act{scen}, what exactly the act requires, and which scenarios it protects against{/scen}{noscen} and what exactly the act requires{/noscen}.</span></li>
 <li><b>A list of documents</b><span>Which documents the requirements go into; CIS templates for the basic ones.</span></li>

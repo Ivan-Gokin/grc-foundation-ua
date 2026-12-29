@@ -1,7 +1,7 @@
 // Header, menus, theme and footer.
 import {
   BRAND_MARK, CFG, D, DARK, ICON_BELL, ICON_BOOK, ICON_FLAG, ICON_HAND, ICON_INFO, ICON_MENU, ICON_MOON, ICON_SEARCH,
-  ICON_STEPS, ICON_SUN, S, SCEN, esc, fmt, store, t, themeButton,
+  ICON_STEPS, ICON_SUN, S, SCEN, SCEN_WIP, esc, fmt, store, t, themeButton, wipBadge,
 } from "./core.js";
 import { craftHref } from "./links.js";
 import { sParam } from "./model.js";
@@ -31,7 +31,7 @@ export function renderShell() {
   const dirBody = `<ul class="menu-rich">
         ${rich("sources", S.view === "sources", "navSources", actsMenuLine())}
         ${rich("controls", S.view === "controls", "navControls", t("navControlsD"))}
-        ${SCEN ? rich("scenarios", S.view === "scenarios", "navScenarios", t("navScenariosD")) : ""}
+        ${SCEN ? rich("scenarios", S.view === "scenarios", "navScenarios", t("navScenariosD")) : SCEN_WIP ? `<li class="wip"><a href="scenarios"${cur(S.view === "scenarios")}><b>${esc(t("navScenarios"))} ${wipBadge()}</b><span>${esc(t("scPvMenu"))}</span></a></li>` : ""}
         ${rich("about#about-ncs", false, "navMap", t("navMapD"))}
         ${rich("parameters", S.view === "parameters", "navParams", t("navParamsD"))}
         ${rich(`checklist${S.sectors.length ? `#s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}

@@ -6,7 +6,7 @@ rd = lambda p: list(csv.DictReader(open(p, encoding="utf-8")))
 src = {r["id"]: r for r in rd(REPO / "ua/data/sources.csv")}
 rel = rd(REPO / "ua/data/source_relations.csv")
 tri = {r["id"]: r for r in rd(D / "triage.csv")}
-lib = {p.name for p in (REPO / "ua/library").glob("*/*") if p.is_dir()}
+lib = {r["source_id"] for r in rd(REPO / "ua/corpus/index.csv") if r["text"] == "published"}
 steps = rd(REPO / "ua/data/chain_steps.csv")
 sys.path.insert(0, str(REPO / "engine/scripts")); import mapdata
 P, M, _ = mapdata.read_all([r["id"] for r in rd(REPO / "engine/catalogs/frameworks.csv")]); mapped = {p["source_id"] for p in P}

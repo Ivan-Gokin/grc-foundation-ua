@@ -1493,6 +1493,13 @@ abbr[data-ab] { text-decoration: underline dotted; text-underline-offset: 2px; c
 @media (max-width: 760px) { .ib-nav { max-width: none; } }
 
 /* ---------------------------------------------------------------- risk scenarios (work in progress) */
+/* a part shown as work in progress: grey, with a dashed badge */
+.wip, .wip a, .nav-menu .menu .menu-rich .wip a b { color: var(--muted); }
+.wip-badge { display: inline-block; font: 600 var(--fs-xs)/1.6 var(--sans); padding: 0 7px; border: 1px dashed var(--muted); color: var(--muted); white-space: nowrap; vertical-align: 1px; }
+h1 .wip-badge { font-size: var(--fs-ui); vertical-align: middle; }
+.wip-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 8px 24px; font-size: var(--fs-ui); }
+.wip-list li { padding: 6px 0 6px 10px; border-left: 3px solid var(--rule); }
+.wip-list .is-example { border-left-color: var(--accent); }
 .badge.sc-wip-badge { color: var(--warn); background: var(--warn-tint); border: 1px dashed var(--warn); font-weight: 600; }
 .nav-menu .badge.sc-wip-badge { font-size: var(--fs-xs); margin-left: 4px; vertical-align: 1px; }
 .review h1 .badge.sc-wip-badge { font-family: var(--sans); font-size: .4em; vertical-align: middle; }

@@ -1,5 +1,5 @@
 // The address: state from /view#params and back. Addresses from before, #/view?params#anchor, still open the same place.
-import { ARTICLES, CFG, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SCEN, SYSTEM_FW, VIEWS, ownLang, siteBase, viewOf } from "./core.js";
+import { ARTICLES, CFG, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SCEN, SCEN_WIP, SYSTEM_FW, VIEWS, ownLang, siteBase, viewOf } from "./core.js";
 import { CR, CRAFT_FROM, CRAFT_STEPS, W, oldStep, stepNo } from "./profile.js";
 import { RV } from "./reviews.js";
 import { TOPIC_FILTERS } from "./topics.js";
@@ -63,7 +63,8 @@ export function readHash() {
     if (p.has("b")) CR.baseline = p.get("b");
     if (["both", "all"].includes(p.get("carry"))) CR.carry = p.get("carry");
   }
-  if (!SCEN && ["risks", "scenarios"].includes(S.view)) { S.view = "craft"; S.step = stepNo(p.has("s") || (W.sectors && W.sectors.length) ? "isms" : "who"); }
+  if (SCEN_WIP && S.view === "risks" && !p.has("s")) S.view = "scenarios"; // the page that shows the example; an old link with a profile leads to that reader's ISMS
+  if (!SCEN && (S.view === "risks" || (S.view === "scenarios" && !SCEN_WIP))) { S.view = "craft"; S.step = stepNo(p.has("s") || (W.sectors && W.sectors.length) ? "isms" : "who"); }
   if (S.view === "craft" || S.view === "risks") { // the threats belong to the path: the same profile and framework
     // a link with s= or fw= sets the wizard's answers; a plain link (the header) resumes them, whatever Explore did
     if (p.has("s")) W.sectors = S.sectors.slice(); else if (W.sectors) S.sectors = W.sectors.slice();
@@ -87,7 +88,7 @@ export function readHash() {
   // a mapping address without its key (a cut link, or typed by hand) opens the list of controls, where every mapping is
   if (S.view === "mapping" && !S.mid.id) { S.view = "controls"; S.mid = null; history.replaceState(null, "", siteBase() + "controls" + (p.has("fw") ? `#fw=${encodeURIComponent(p.get("fw"))}` : "")); }
   if (S.view === "scenarios") {
-    S.sid = p.get("id") || "";
+    S.sid = SCEN ? p.get("id") || "" : "";
     S.scClass = p.get("cls") || "";
     S.scGain = p.get("gain") || "";
   }
