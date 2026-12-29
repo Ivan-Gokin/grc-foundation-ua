@@ -1,21 +1,22 @@
-# Handoff — state of the project and remaining work (2026-12-11)
+# Handoff — state of the project and remaining work (2026-12-28)
 
 Read this first when picking the project up in a new session or from another account. It replaces the conversation
 history: everything a new session needs is here or in the files it points to.
 
 ## 1. What the project is
 
-**Кресленик / grc-foundation-ua** — an open reference that maps Ukrainian (and EU, NATO public) information-security
+**Кресленик** (until 27 December 2026 the repository was `Ivan-Gokin/grc-foundation-ua`) — an open reference that maps Ukrainian (and EU, NATO public) information-security
 requirements to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 (plus SP 800-53 names), and builds a Statement of
 Applicability for an organisation profile.
 
-- Repo: https://github.com/isms-kreslenyk/isms-kreslenyk.github.io (owner's GitHub account; PRs are opened under it)
+- Repo: https://github.com/isms-kreslenyk/isms-kreslenyk.github.io (an organisation; PRs are opened under the owner's account)
 - Site: https://isms-kreslenyk.github.io/ — a GitHub Pages site; every page has its own address and its text without JavaScript
 - State: **open to search engines since 2026-12-27** (`"indexing": "index"` in `ua/data/meta.json`, the banner is off), at the
-  owner's decision. No release is tagged yet; the public launch is planned for 31 December 2026 (see §5).
+  owner's decision. No release is tagged yet; the launch posts start on 1 January 2027 (see §5).
+- The risk scenarios are switched off (`"scenarios": "off"` in `ua/data/meta.json`): work in progress.
 - Data version: `data-2026.12.27` (the owner makes the release, see §4).
-- Size: 366 sources, 2,761 provisions, 10,768 mappings. **All mappings are AI-drafted («ШІ (не вичитано)»); none has
-  been checked by a person yet.** Getting human reviewers is the main pre-launch task.
+- Size: 366 sources, 2,761 provisions, 10,768 mappings. **10,730 of the mappings are AI-drafted («ШІ (не вичитано)»), and
+  no person has checked one of them yet; the other 38 come from the owner's older matrix.** Getting human reviewers is the main task.
 - Licences: code Apache-2.0, data CC BY 4.0 (the СТД-04-002 Annex A text in `ua/data/translations_csf-2.0.csv` is excluded).
 
 ## 2. How the repo works
@@ -28,7 +29,7 @@ Applicability for an organisation profile.
 - App: ES modules in `engine/assets/js/site/` (one per page, started by `main.js`, no build step), `engine/assets/js/engine.js`
   (which act and provision reaches whom), `engine/assets/js/safe.js` (sanitiser), `engine/assets/js/theme.js`,
   `engine/assets/js/i18n/{uk,en}.js`, `engine/assets/css/site.css`; page text in `ua/content/*.md`.
-- Owner items: `ua/data/owner_questions.csv` (44 open), `ua/data/decisions.csv` (21 `proposed`), plus
+- Owner items: `ua/data/owner_questions.csv` (55 open), `ua/data/decisions.csv` (21 `proposed`), plus
   `docs/review-2026-12-11/open-issues.md`.
 
 Checks before merging and the owner's rules are in `CLAUDE.md`. One convention is only here:
@@ -36,31 +37,23 @@ Checks before merging and the owner's rules are in `CLAUDE.md`. One convention i
 - Commits end with a `Co-Authored-By:` line for the model and, if used, a session link; PR bodies end with the
   generator note — follow the existing history.
 
-## 3. Done recently (PRs #109–#126)
+## 3. Done recently (December 2026)
 
-- **Launch UX** (#109, #111, #112): register chart (100% scale, counts in segments), «Довідник» menu, shorter home,
-  review invitation, step counter, paging long lists, phone menu with titles only.
-- **Release data-2026.12.10** (#110) — never tagged; `data-2026.12.27` takes its place.
-- **Security** (#113, #114): SHA256SUMS + provenance attestation, CISO Assistant sync verifies sha256 and the
-  attestation, CSV formula-injection guard, CSP meta on all pages, Actions pinned to SHAs, SECURITY.md, Excel cells
-  over 32,767 characters cut with a note.
-- **Coverage** (#115–#118): honest register chart («текст недоступний»), NBU 69/2025, Law 2121-III, Order 509,
-  4670-IX, 1089-IX a33-2-8, 15 public NATO documents (`ua/mappings/nato.xlsx`), remaining EU acts, Order 60/2018, two
-  1995 ТР.
-- **Hostile review of all new mappings, 5 rounds** (#119–#123): valid majors per round 124 → 60 → 45 → 18 → 15;
-  stopped on the round cap; the 15 round-5 fixes were not re-reviewed. Record: `docs/review-2026-12-11/`
-  (majors letter, all 772 rulings, ledger, change record, open issues).
-- **Contributors** (#124): reviewers see what they already checked («Ваші рецензії» panel on the review page, «ваших
-  N» in the act list, new batches skip judged links, a note on cards); fork PRs with stale `ua/mappings/*.csv` get a
-  warning, not an error (CI commits the copies after the merge); CONTRIBUTING and the PR template updated.
-- **Home page** (#125, #126): calmer type (normal-case menu and headings, plain cards, graph paper only inside the
-  hero), and a hero drawing — a machine that takes in ≈200 acts and puts out one SoA
-  (`ua/site/img/hero-machine.{uk,en}.{light,dark}.svg`, switched by theme, hidden under 900 px).
-  Replaced on 2026-12-27: graph paper on every page and a new drawing (`ua/tools/hero.py`).
+What changed in the data and on the site is in `CHANGELOG.md`. In short, by pull request:
+
+- **#201–#203**: the site rebuilt around one path of four steps (who you are, your ISMS, your systems, take the result);
+  `engine/` and `ua/` in separate folders; page addresses without `#`; the owner's visual style.
+- **#204–#205**: open to search engines and AI agents, text without JavaScript, search in everyday words, `CITATION.cff`.
+- **#206–#207**: every act in force with requirements and an available text is processed; energy and healthcare acts;
+  pages open three to four times faster.
+- **#208–#209**: review presented as a call for help; the risk scenarios switched off; day and night pictures.
+
+The rewrite in `docs/BLUEPRINT_V2.md` was not followed. A split into two repositories waits until a second country has
+someone to run it (#165, #190).
 
 ## 4. Waiting on the owner (not code)
 
-- [ ] **Answer owner items**: 21 proposed decisions and 44 open questions (`ua/data/decisions.csv`,
+- [ ] **Answer owner items**: 21 proposed decisions and 55 open questions (`ua/data/decisions.csv`,
   `ua/data/owner_questions.csv`). Quick ones first: ACT-1, ACT-2, ACT-4–6, EU-1–3 (an act's role only); then ACT-3,
   ACT-7, EU-4, NATO-1/2, STD-1/2; leave D1799-PD4, D-836-CH2, D-836-P20, ROLE-1–3 for a calm session. Once marked,
   a session sets them `decided` with the date.
@@ -68,10 +61,14 @@ Checks before merging and the owner's rules are in `CLAUDE.md`. One convention i
   check, block force pushes and deletions. Allow GitHub Actions to push to `main`, or the CSV copies won't be
   committed after fork merges.
 - [ ] **Release**, in this order: (1) turn the repository on in Zenodo, because it archives only releases made after that;
-  (2) merge the pull request that sets the version (`data-2026.12.27`) and wait until the site is published;
+  (2) wait until the site is published from `main`, which carries the version `data-2026.12.27`;
   (3) make a GitHub release with that version
   as its tag, on `main`; (4) put the DOI of all versions into `CITATION.cff`.
 - [ ] **First reviewers**: 3–5 trusted practitioners each check 10 mappings in their field by 28 December (§5).
+- [ ] **Search consoles**: add the site in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`
+  (`docs/findability-audit.md`, top).
+- [ ] **Old branches**: every branch but `main` is finished work. Turn on «Automatically delete head branches»
+  (Settings → General) and delete the old ones; a session's token may not do either.
 
 ## 5. Launch plan (LinkedIn), agreed 2026-12-11
 
@@ -93,64 +90,19 @@ name reviewers only with consent; no NATO or paid-standard text in screenshots. 
 Forum), ISACA Kyiv Chapter, bank and CI compliance, OWASP Kyiv and DOU.ua, international GRC engineering, CISO
 Assistant and OSCAL users. Measure weekly: reviewers, human-checked mappings, outside issues/PRs, GitHub traffic.
 
-## 6. Rewrite and repo split (planned for January–February, after the launch)
+## 6. Smaller open items
 
-The owner wants a **clean, fresh rewrite**: only necessary functions, app separated from data, easy to fork.
-
-**Repo split:**
-- **Engine repo** (e.g. `kreslenyk`): the app, build and validation scripts, review tooling, the data contract as
-  schemas, golden-test machinery, framework catalogues and crosswalks (ISO ids, CSF 2.0, SP 800-53), EU acts,
-  optionally the public NATO documents as a pack, one small example jurisdiction, a forking guide.
-- **Ukrainian repo** (this one): Ukrainian acts, mappings, corpus, reviews, owner decisions, Ukrainian translations
-  (e.g. CSF per SSSCIP Order 75), site content and GitHub Pages (the URL stays).
-- Ukrainian-specific logic (sector codes, the questionnaire, NBU specifics) becomes per-jurisdiction configuration.
-  Move EU mappings with `git filter-repo` to keep their history.
-
-**Engine updates flow into the page repo automatically:** pin the engine (submodule at a commit, or a lock file with
-the release tag and sha256); Dependabot (submodule) or a scheduled workflow opens a PR when the engine changes; CI runs
-the full checks including the golden SoA on the Ukrainian data; **auto-merge when green**. A PR opened with the
-default `GITHUB_TOKEN` does not trigger CI, so a scheduled workflow needs a GitHub App or fine-grained token
-(Dependabot avoids this).
-
-**Order of work** (estimated ~7–14M tokens in total; the owner's calibration: about 60% of a weekly limit):
-1. Inventory of the current app (pages, function groups, data files, scripts; keep / merge / drop).
-2. Technical description: architecture, data contract, repo split, fork guide, build and deploy.
-3. User stories with acceptance criteria (CISO, GRC analyst, auditor, contributor, forker).
-4. Regression suite recorded against today's site (Playwright e2e + data-contract and build checks).
-5. Two first-time-visitor walkthroughs and 1–2 lean hostile-review rounds on the spec (one combined reviewer per
-   segment, a chair only when there are majors).
-6. Rewrite; parity check against the suite; 1–2 lean review rounds on the code.
-
-## 7. Smaller open items
-
-- **Parameter register gap (to investigate):** changing «72 годин» to «48 годин» in a Law 1591-IX parameter
-  (`ua/mappings/nbu.xlsx`, sheet `iso27001-2022`, row 794) and rebuilding left `ua/data/parameters.csv` unchanged and its
-  checks green. Either that wording isn't extracted, or such edits slip past the register.
 - **Hostile review carry-overs:** the 15 round-5 fixes were re-checked in a light round 6 with no major comments
   (`docs/review-2026-12-11/round6.md`), but six of them (AC/35-D/2002-REV5, C-M(2002)49-REV1) only for consistency,
-  because those texts could not be fetched (the nbf.hu link for C-M(2002)49-REV1 no longer serves the PDF);
-  owner question H11-Q24 (NATO RESTRICTED transmission inside Ukraine and to NATO nations); many «[ПЕРЕВІРИТИ]» markers
-  (NBU 69 PDF annexes, EUCC 2024/482, newer EUR-Lex and zakon.rada editions were not checkable).
-- **Hero illustration:** the hero machine is final for now. A later, more playful picture was
-  explored (a hand from a cloud — Kyiv's old heraldic motif — throwing a lifebuoy to a person in a sea of papers, in a
-  Heorhiy Narbut-inspired silhouette style). Hand-drawn SVG could not do the hands well; if wanted, give an
-  illustrator this brief: *line illustration ~460×300, Narbut-inspired flat silhouettes, one accent colour (#2f6db0),
-  ornamental cloud, clean sky; an arm in a sleeve with a white cuff reaches from a cloud and has just tossed a
-  lifebuoy («SoA») to a person chest-deep in a sea of official papers («Закон», «Наказ», «ДСТУ»); he catches it
-  himself (agency, not forced rescue); no rope; SVG plus a dark-background version.*
+  because those texts could not be fetched; owner question H11-Q24 (NATO RESTRICTED transmission inside Ukraine and to
+  NATO nations).
+- **«[ПЕРЕВІРИТИ]» marks** in the notes (#144): NBU 69 PDF annexes, EUCC 2024/482, newer editions of EUR-Lex and
+  zakon.rada texts.
+- **Energy** (#131): the laws on the electricity and gas markets, and whether Regulation (EU) 2024/1366 binds Ukraine
+  through the Energy Community.
+- **zakon.rada.gov.ua blocks automated reading**: the owner saves the pages and attaches them.
 
-## 8. Things that did not carry over
-
-These lived only in the old session's workspace or account:
-
-- **Artifacts on the old account** (not visible from another account unless shared): the owner-questions sheet
-  («Відкриті питання власнику — 2026-12-11») and the LinkedIn plan doc. Their content is in the repo CSVs and in §5.
-  Export or share them from the old account if you want the originals.
-- **Local working files**: the hostile-review workspace, full NATO texts used for checking (public copies:
-  uvns.hr, nbu.cz, bip.abw.gov.pl, nato.int), and the SSSCIP СТД texts. None of these belong in the repo; fetch the
-  public copies again if a check needs them.
-
-## 9. Starting a new session
+## 7. Starting a new session
 
 The backlog is GitHub issues, grouped by milestone; `CLAUDE.md` holds the working rules and is read automatically.
 Suggested first message: *"Work on issue #N in isms-kreslenyk/isms-kreslenyk.github.io."*
