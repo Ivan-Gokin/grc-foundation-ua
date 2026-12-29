@@ -2,10 +2,21 @@
 
 ## Release data-2026.12.29 (2026-12-29)
 
-- All 156 acts in force with requirements and an available text are processed: 145 mapped to controls, 11 with no counterpart; the text of 56 more is not available. 2,761 provisions, 10,768 mappings, 366 register entries. All mappings are AI drafts; no person has reviewed them yet.
+- All 155 acts in force with requirements and an available text are processed: 146 mapped to controls, 9 with no counterpart; the text of 57 more is not available. 2,778 provisions, 10,850 mappings, 369 register entries. All mappings are AI drafts; no person has reviewed them yet.
 
 ### Data and site
 
+- **The owner's decisions are in the data** (decisions of 2026-12-29 in `ua/data/decisions.csv`, answers in `ua/data/owner_questions.csv`). What changes for a reader:
+  - The indicators of Order 17/2025 are recommendations, not duties of a critical infrastructure operator. Internal audit (ISO/IEC 27001, 9.2) is now required of the public sector by the internal control rules (Resolution 1062); a private operator has it as a recommendation only.
+  - NATO documents are shown only with the answer «NATO information», to the Defence Forces too. An insurer, a credit union or a finance company sees the payment acts (NBU 43, 58, 80, Law 1591-IX) only if it is entitled to provide payment services. Order 402 is not shown to entities the NBU supervises.
+  - The ban on processing official information and state secrets in clouds abroad is shown to everyone who processes them.
+  - Mapped now: the requirements of the СТД standards for protection products (as recommendations), the form of the cyber protection plan and Section IV of the recommendations of Order 75, the security duties of the EU Digital Markets Act, the EHDS duties of makers of wellness applications, Art. 18 part 3 of Law 2155-VIII.
+  - Two EU acts added: Delegated Regulation 2024/1772 (when an ICT incident is major under DORA) and Implementing Regulation 2024/482 (the EUCC certification scheme). The criticality formula and the passport form of NBU Resolution 69 are taken from the NBU's PDF.
+  - The page on working with AI says when a plan may hold official information and that a public authority may not entrust personal data to a private processor.
+- **The questions about the organisation go by attributes**: sector, with narrower kinds folded inside; number of employees; whom you supply (the state, critical infrastructure, the EU), with the risk level or the link to the EU asked only when needed; data; critical infrastructure; cloud and AI. Three answers for the financial sector are new. Sectoral and regional response teams are not users of the site, so their answer is gone. Old links with a profile work as before.
+- **EU requirements are told apart by the way they reach an organisation**: the act applies outside the EU, comes through a contract, through an establishment in the EU, or through a Ukrainian act that transposed it or was aligned with it. The EU tab filters by it, every EU act shows it, and the ISMS step lists the EU requirements of the profile this way.
+- **The size of the organisation matters for NIS2** and its implementing regulation: with up to 49 employees they are shown with low confidence, because small entities are mostly outside, but some are covered at any size.
+- **`sitemap.xml` is plainer**: only addresses and dates, so a browser shows it as a list. The other language of a page is named in the page itself.
 - **Ready for a DOI** (#169). `.zenodo.json` describes the archive as a dataset; the README says how to build the tables from an archive, without git or the internet.
 - **One name in files and identifiers.** The Excel workbook is `isms-kreslenyk.xlsx`, and the CISO Assistant libraries have the URN `urn:isms-kreslenyk:…`. CISO Assistant takes them as new libraries: who loaded the earlier ones loads these beside them.
 - **The text of СТД-04-002-2026-В stands apart**, in `ua/data/third-party/`: the rights belong to the state, so the archives of releases leave it out. On the site nothing changes.

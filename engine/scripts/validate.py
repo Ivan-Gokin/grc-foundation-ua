@@ -459,6 +459,10 @@ def main():
             err("questionnaire.csv", r, "label_uk is required")
         if r["default"] == "yes":
             quiz_default[r["question"]] = quiz_default.get(r["question"], 0) + 1
+    for r in quiz_rows:
+        for x in filter(None, (r.get("show_if") or "").split(";")):
+            if tuple(x.split(":")) not in seen_opt or x.startswith(r["question"] + ":"):
+                err("questionnaire.csv", r, f"show_if: no such answer '{x}' in another question")
     for q, m in quiz_multi.items():
         if m == "no" and quiz_default.get(q, 0) != 1:
             errors.append(f"questionnaire.csv: single-answer question {q} needs exactly one default answer")

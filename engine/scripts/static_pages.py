@@ -57,6 +57,9 @@ T = {
         "other_lang": "English", "other_lang_code": "en",
         "type": "Вид", "number": "Номер", "adopted": "Дата ухвалення", "status": "Статус", "binding": "Обов'язковість",
         "concerns": "Кого стосується", "entity_types": "Типи суб'єктів", "act_condition": "Умова для всього акта",
+        "eu_ways": "Як доходить до організації",
+        "eu_way": {"outside": "діє і поза ЄС (екстериторіально)", "contract": "через договір із замовником в ЄС", "establishment": "через установу в ЄС",
+                   "carried": "через національне право: вимоги перенесено в акт країни або враховано в ньому"},
         "mapping_scope": "Обсяг зіставлення", "edition": "Звірено з редакцією", "eli": "ELI", "verified": "Перевірено",
         "mandatory": "обов'язковий", "recommended": "рекомендаційний",
         "status_words": {"in_force": "чинний", "repealed": "втратив чинність", "not_yet_in_force": "ще не набрав чинності",
@@ -105,6 +108,10 @@ T = {
         "other_lang": "Українською", "other_lang_code": "uk",
         "type": "Type", "number": "Number", "adopted": "Adopted", "status": "Status", "binding": "Binding",
         "concerns": "Concerns", "entity_types": "Entity types", "act_condition": "Condition for the whole act",
+        "eu_ways": "How it reaches an organisation",
+        "eu_way": {"outside": "applies outside the EU too (extraterritorially)", "contract": "through a contract with a customer in the EU",
+                   "establishment": "through an establishment in the EU",
+                   "carried": "through national law: the requirements were carried over into the country's act or taken into account in it"},
         "mapping_scope": "What the mapping covers", "edition": "Checked against the edition", "eli": "ELI", "verified": "Verified",
         "mandatory": "mandatory", "recommended": "recommended",
         "status_words": {"in_force": "in force", "repealed": "repealed", "not_yet_in_force": "not yet in force",
@@ -191,6 +198,7 @@ class Ctx:
         self.types = {r["id"]: r for r in read(d / "source_types.csv")}
         self.sectors = {r["id"]: r for r in read(d / "sectors.csv")}
         self.juris = {r["id"]: r for r in read(d / "jurisdictions.csv")}
+        self.country = json.loads((d / "country.json").read_text(encoding="utf-8"))
         self.appl = {}
         for a in read(d / "applicability.csv"):
             self.appl.setdefault(a["source_id"], []).append(a)
@@ -255,6 +263,21 @@ class Ctx:
                 tag += f" ({CONFIDENCE[lang][a['confidence']]})"
             tags.append(tag)
         return tags
+
+    def eu_ways(self, s):
+        """How an EU act reaches the country's organisations: the rule of engine.js (euWays), and «carried» when an act of
+        the country transposes it or was aligned with it."""
+        if s["scope"] != "reference":
+            return []
+        by_code, got = self.country.get("eu_ways", {}), set()
+        for a in self.appl.get(s["id"], []):
+            for x in [a["sector_id"]] + a["requires"].split(";"):
+                if self.sectors.get(x, {}).get("group") == "eu":
+                    got.add(by_code.get(x, "outside"))
+        if any(r["relation"] in ("transposes", "applies") and self.src.get(r["source_id"], {}).get("scope") == "core"
+               and self.src[r["source_id"]]["status"] != "repealed" for r in self.rel_in.get(s["id"], [])):
+            got.add("carried")
+        return [w for w in ("outside", "contract", "establishment", "carried") if w in got]
 
     def control_name(self, fw, c, lang):
         if fw == "csf-2.0" and c.get("level") == "subcategory":
@@ -436,6 +459,7 @@ def act_page(cx, s, lang):
     fact("binding", esc(t.get(s["binding"], s["binding"])))
     fact("concerns", cx.Lh(s, "concerns", lang))
     fact("entity_types", esc("; ".join(cx.appl_tags(sid, lang))))
+    fact("eu_ways", esc("; ".join(t["eu_way"][w] for w in cx.eu_ways(s))))
     fact("act_condition", cx.Lh(s, "act_condition", lang))
     fact("mapping_scope", cx.Lh(s, "mapping_scope", lang))
     fact("edition", uk_text(s.get("checked_edition", "")))
@@ -625,13 +649,12 @@ def llms_txt(cx):
 
 # ---------------------------------------------------------------- sitemap and robots
 def sitemap(cx, pages):
-    """pages: [(path, lastmod, {lang: path})]"""
+    """pages: [(path, lastmod, {lang: path})]. The other language of a page is named in the page's own head (hreflang), not
+    here: with the xhtml links a browser showed the file as one run of text."""
     items = []
-    for path, lastmod, alts in pages:
-        alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{xml_escape(cx.site + p)}"/>' for l, p in alts.items())
-        items.append(f"  <url>\n    <loc>{xml_escape(cx.site + path)}</loc>" + (f"\n    <lastmod>{lastmod}</lastmod>" if lastmod else "") + alt + "\n  </url>")
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(items) + "\n</urlset>\n")
+    for path, lastmod, _ in pages:
+        items.append(f"  <url>\n    <loc>{xml_escape(cx.site + path)}</loc>" + (f"\n    <lastmod>{lastmod}</lastmod>" if lastmod else "") + "\n  </url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(items) + "\n</urlset>\n")
 
 
 def robots(cx):

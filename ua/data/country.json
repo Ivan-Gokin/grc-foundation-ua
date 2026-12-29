@@ -187,6 +187,10 @@
    "text": "craftNbuIsHint"
   }
  ],
+ "eu_ways": {
+  "eu-established": "establishment",
+  "eu-fin-ict": "contract"
+ },
  "questionnaire": {
   "_about": "Reading answers back from a profile. instead: when the category is in the profile, drop this answer, otherwise the other one. holder: a private holder of restricted information.",
   "instead": [

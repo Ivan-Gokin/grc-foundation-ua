@@ -104,15 +104,62 @@ const TESTS = {
       await withPage(browser, base, fails, `questionnaire/${p.id}`, async (page) => {
         await page.goto(`${base}craft#step=who`);
         await page.waitForSelector("#q-go");
-        for (const box of await page.$$("#app input[type=checkbox]:checked")) await box.uncheck(); // clear the defaults
+        await page.$$eval("details.q-group", (ds) => ds.forEach((d) => { d.open = true; }));
+        for (const box of await page.$$("#app input[type=checkbox]:checked")) if (await box.isVisible()) await box.uncheck(); // clear the defaults
         for (const [q, val] of Object.entries(p.answers)) for (const v of [].concat(val)) await page.check(`input[name="${q}"][value="${v}"]`);
         await page.click("#q-go");
         await page.waitForURL(/step=isms/);
         const d = setDiff(p.sectors, sectorsOf(page.url()));
         if (d) fails.push(`questionnaire/${p.id}: the answers give another profile: ${d}`);
+        // the same answers read back from the profile: the questions opened again and sent on give the same sectors
+        await page.goto(`${base}craft#step=who&s=${sectorsOf(page.url()).join(",")}`);
+        await page.waitForSelector("#q-go");
+        await page.click("#q-go");
+        await page.waitForURL(/step=isms/);
+        const e = setDiff(p.sectors, sectorsOf(page.url()));
+        if (e) fails.push(`questionnaire/${p.id}: read back from the profile, the answers give another one: ${e}`);
       });
     }
     return `${withAnswers.length} personas answered`;
+  },
+
+  async "quiz-parts"(browser, base, fails) {
+    const bad = (x) => fails.push(`quiz-parts: ${x}`);
+    await withPage(browser, base, fails, "quiz-parts", async (page) => {
+      await page.goto(`${base}craft#step=who`);
+      await page.waitForSelector("#q-go");
+      const shown = (q) => page.isVisible(`fieldset[data-q="${q}"]`);
+      if (await shown("q9") || await shown("q5")) bad("a question that follows from an answer is asked before it");
+      await page.check('input[name="q7"][value="cii"]');
+      if (!(await shown("q9")) || await shown("q5")) bad("a supplier of critical infrastructure is asked for the risk level only");
+      await page.check('input[name="q7"][value="eu"]');
+      await page.check('input[name="q5"][value="customers"]');
+      await page.uncheck('input[name="q7"][value="eu"]');
+      if (await shown("q5")) bad("the EU question stays after its answer is cleared");
+      await page.click("#q-go");
+      await page.waitForURL(/step=isms/);
+      if (sectorsOf(page.url()).includes("eu-customers")) bad("an answer to a hidden question counts");
+    });
+    return "the parts of the questionnaire follow the answers";
+  },
+
+  async "eu-ways"(browser, base, fails) {
+    const bad = (x) => fails.push(`eu-ways: ${x}`);
+    await withPage(browser, base, fails, "eu-ways", async (page) => {
+      const ids = () => page.$$eval("table.sources tbody tr", (rs) => rs.map((r) => r.id.slice(4)));
+      const open = async (way) => { await page.goto(`${base}sources#scope=reference&s=&way=${way}`); await page.waitForSelector(".ways a[aria-current]"); };
+      await open("carried");
+      const carried = await ids();
+      if (!carried.includes("eu-dir-2022-2555") || carried.includes("eu-reg-2024-2847")) bad(`carried over into national law: ${carried}`);
+      await open("outside");
+      const outside = await ids();
+      if (!outside.includes("eu-reg-2024-2847") || outside.includes("eu-dir-2015-2366")) bad(`applies outside the EU: ${outside}`);
+      await page.goto(`${base}craft#lang=uk&s=banks,personal-data,cloud,eu-customers,eu-digital&step=isms&topic=obligations`);
+      await page.waitForSelector('[data-fold="eu-ways"]', { state: "attached" });
+      const text = await page.$eval('[data-fold="eu-ways"]', (d) => d.textContent);
+      if (!text.includes("2016/679") || !text.includes("178")) bad("the profile's EU requirements miss the GDPR or the NBU act aligned with DORA");
+    });
+    return "EU acts are told apart by the way they reach the reader";
   },
 
   async topics(browser, base, fails) {

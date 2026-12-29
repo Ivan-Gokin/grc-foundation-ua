@@ -26,6 +26,7 @@ export function readHash() {
   ["only", "rec", "drafts", "repealed", "context", "sb", "sp", "sl", "pending", "records"].forEach((k) => { if (p.has(k)) S[k] = p.get(k) === "1"; });
   S.q = p.get("q") || "";
   S.type = p.get("type") || "";
+  S.way = ["outside", "contract", "establishment", "carried"].includes(p.get("way")) ? p.get("way") : "";
   if (p.has("b")) S.baseline = p.get("b");
   if (p.has("gp")) S.sprofile = p.get("gp");
   if (p.has("scope")) S.scope = p.get("scope") === "reference" ? "reference" : "core";
@@ -111,6 +112,7 @@ export function writeHash() {
     p.set("scope", S.scope);
     ["repealed", "context", "pending", "records"].forEach((k) => p.set(k, S[k] ? "1" : "0"));
     if (S.type) p.set("type", S.type);
+    if (S.way && S.scope === "reference") p.set("way", S.way);
   }
   if (S.view === "about" && S.actor) p.set("ac", S.actor);
   if (S.view === "articles" && S.article) p.set("a", S.article);

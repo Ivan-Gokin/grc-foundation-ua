@@ -13,6 +13,8 @@ import { SC, scData } from "./scenarios.js";
 // can add their own. Choices live only for this visit (nothing is stored) and end up in the download.
 // The questions of step 1 come from data/questionnaire.csv: each answer, the sectors it gives, whether it is
 // ticked before the reader answers and whether it clears the others. Only the questions' own wording is in the i18n files.
+// «group»: a heading the answer sits under. «show_if»: the question is asked only after one of these answers
+// («question:option»), as a part of the question it follows from.
 export let QUIZ = {};
 export let QUIZ_EXCLUSIVE = {};
 export const QA = { touched: false };
@@ -20,7 +22,7 @@ let QA_START = { touched: false };
 export function initQuiz(rows) {
   QUIZ = {}; QUIZ_EXCLUSIVE = {};
   rows.slice().sort((a, b) => +a.sort - +b.sort).forEach((r) => {
-    const q = (QUIZ[r.question] = QUIZ[r.question] || { multi: r.multi === "yes", opts: [], labels: {}, defaults: [] });
+    const q = (QUIZ[r.question] = QUIZ[r.question] || { multi: r.multi === "yes", opts: [], labels: {}, defaults: [], showIf: listOf(r.show_if).map((x) => x.split(":")) });
     q.opts.push([r.option, listOf(r.sectors)]);
     q.labels[r.option] = r;
     if (r.exclusive === "yes") QUIZ_EXCLUSIVE[r.question] = r.option;
@@ -31,10 +33,12 @@ export function initQuiz(rows) {
   Object.keys(QA).forEach((k) => delete QA[k]);
   Object.assign(QA, JSON.parse(JSON.stringify(QA_START)));
 }
-export const quizQs = () => Object.keys(QUIZ).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+export const quizQs = () => Object.keys(QUIZ); // in the order of the answers' «sort»
+export const quizShown = (q) => !QUIZ[q].showIf.length || QUIZ[q].showIf.some(([on, id]) => [].concat(QA[on]).includes(id));
+export const quizGroup = (q, id) => { const r = QUIZ[q].labels[id]; return r[`group_${S.lang}`] || r.group_uk || ""; };
 export const quizLabel = (q, id) => { const r = QUIZ[q].labels[id]; return (r && (r[`label_${S.lang}`] || r.label_uk)) || id; };
 export const quizSectors = () => {
-  const ids = new Set(quizQs().flatMap((q) => {
+  const ids = new Set(quizQs().filter(quizShown).flatMap((q) => {
     const sel = [].concat(QA[q]);
     return QUIZ[q].opts.filter(([id]) => sel.includes(id)).flatMap(([, ids]) => ids);
   }));
@@ -56,13 +60,21 @@ export function quizFromSectors() {
     const hit = QUIZ[q].opts.filter(([, ids]) => ids.length && ids.some((id) => S.sectors.includes(id))).map(([id]) => id);
     QA[q] = hit.length || q === "q1" || q === "q2" ? hit : QUIZ[q].defaults.slice();
   });
+  // an answer that only opens another question: ticked when that question has an answer
+  quizQs().filter((q) => QUIZ[q].showIf.length && QUIZ[q].opts.some(([id, ids]) => ids.length && QA[q].includes(id))).forEach((q) => {
+    if (quizShown(q)) return;
+    const [on, id] = QUIZ[q].showIf.find(([o, x]) => !QUIZ[o].opts.find(([y]) => y === x)[1].length) || QUIZ[q].showIf[0];
+    QA[on] = QA[on].filter((x) => x !== QUIZ_EXCLUSIVE[on]).concat(id);
+  });
   // a public authority (state-bodies) reads back as the first answer only; bare public-sector as the enterprise answer
   const back = D.country.questionnaire;
   back.instead.forEach((r) => { QA[r.q] = QA[r.q].filter((x) => x !== (S.sectors.includes(r.sector) ? r.then : r.else)); });
   // a private holder of such information: state-ir without public-sector (quizSectors)
   back.holder.forEach((r) => { if (S.sectors.includes(r.sector) && !S.sectors.includes(r.not) && !QA[r.q].some((x) => r.unless.includes(x))) QA[r.q].push(r.answer); });
-  const c =QUIZ.q3.opts.find(([, ids]) => ids.length && ids.some((id) => S.sectors.includes(id)));
-  QA.q3 = c ? c[0] : "no";
+  quizQs().filter((q) => !QUIZ[q].multi).forEach((q) => {
+    const c = QUIZ[q].opts.find(([, ids]) => ids.length && ids.some((id) => S.sectors.includes(id)));
+    QA[q] = c ? c[0] : QUIZ[q].defaults[0];
+  });
 }
 // One path in four steps: who you are, your ISMS by topic, your information systems, take it away. The reader may skip
 // the ISMS; the systems are a step for those whose answers call for it, and for anyone who chooses it.

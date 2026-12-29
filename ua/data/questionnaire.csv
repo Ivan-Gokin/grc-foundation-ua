@@ -1,55 +1,64 @@
-question,multi,sort,option,sectors,exclusive,default,label_uk,label_en
-q1,yes,0,public,public-sector;state-bodies,,,"Орган державної влади, інший державний орган, орган місцевого самоврядування","Public authority, other state body, local self-government body"
-q1,yes,1,publicEnt,public-sector,,,"Державне чи комунальне підприємство, установа, організація (крім банків і товариств)","State-owned or municipal enterprise, institution or organisation (except banks and companies)"
-q1,yes,3,defence,defence,,,Сили оборони,Defence Forces
-q1,yes,4,defind,defence-industry,,,Оборонна промисловість,Defence industry
-q1,yes,5,bank,banks,,,Банк,Bank
-q1,yes,6,payment,payment-providers,,,"Платіжна установа, установа електронних грошей або оператор поштового зв'язку з правом на платіжні послуги","Payment institution, e-money institution or postal operator entitled to provide payment services"
-q1,yes,7,insurer,insurers,,,Страховик,Insurer
-q1,yes,8,nonbank,nonbank-fi,,,"Кредитна спілка, фінансова компанія або ломбард","Credit union, finance company or pawnshop"
-q1,yes,9,finance,finance,,,"Оператор платіжної системи, технологічний оператор чи інший учасник фінансового ринку","Payment system operator, technology operator or other financial-market participant"
-q1,yes,10,telecom,telecom,,,"Електронні комунікації: зв'язок, інтернет","Electronic communications: telecom, internet"
-q1,yes,15,infra,ics,,,"Транспорт, водопостачання, промисловість","Transport, water supply, industry"
-q1,yes,16,health,health,,,Охорона здоров'я,Healthcare
-q1,yes,18,platforms,platforms,,,Цифрові платформи,Digital platforms
-q1,yes,19,trust,trust,,,"Довірчі послуги, електронна ідентифікація","Trust services, electronic identification"
-q1,yes,20,vendors,vendors,,,Розробка програмного забезпечення чи обладнання,Software or hardware development
-q1,yes,21,suppliers,ict-suppliers;security-services,,,ІТ-послуги або послуги кібербезпеки для інших організацій,IT or cybersecurity services for other organisations
-q1,yes,22,other,,yes,,"Інше: торгівля, послуги, освіта тощо","Other: retail, services, education and so on"
-q2,yes,17,pd,personal-data,,yes,Персональні дані клієнтів або працівників,Personal data of customers or employees
-q2,yes,18,sir,public-sir,,,Державні інформаційні ресурси,State information resources
-q2,yes,19,restricted,public-restricted,,,"Службова інформація (гриф «Для службового користування», ДСК)","Official information (marked “For official use”, DSK)"
-q2,yes,20,secrets,state-secrets,,,Державна таємниця,State secrets
-q2,yes,21,nato,nato-info,,,Інформація НАТО,NATO information
-q3,no,22,no,,,yes,Ні або не знаю,"No, or I don't know"
-q3,no,23,c12,cii-1-2,,,"Так, I або II категорії критичності","Yes, criticality category I or II"
-q3,no,24,c34,cii-3-4,,,"Так, III або IV категорії критичності","Yes, criticality category III or IV"
-q3,no,25,unknown,ki;kii,,,"Так, але категорію не знаю","Yes, but I don't know the category"
-q4,yes,26,cloudProvide,cloud,,,Надаємо хмарні послуги або послуги ЦОД,We provide cloud or data centre services
-q4,yes,27,cloudUse,cloud-users,,,Користуємося хмарними послугами або ЦОД стороннього надавача,We use cloud services or a third-party data centre
-q4,yes,28,aiProvide,ai,,,Розробляємо системи ШІ або постачаємо їх іншим,We develop AI systems or supply them to others
-q4,yes,29,aiUse,ai-users,,,Застосовуємо системи ШІ у своїй роботі,We use AI systems in our work
-q5,yes,30,none,,yes,yes,"Ні, працюємо лише в Україні","No, we work only in Ukraine"
-q5,yes,31,established,eu-established,,,"Маємо філію, дочірню компанію чи представництво в ЄС","We have a branch, subsidiary or office in the EU"
-q5,yes,32,customers,eu-customers,,,Пропонуємо товари чи послуги людям в ЄС або відстежуємо їхню поведінку онлайн,We offer goods or services to people in the EU or monitor their behaviour online
-q5,yes,33,products,eu-products,,,"Наші продукти (обладнання, ПЗ, підключені пристрої) продають в ЄС","Our products (hardware, software, connected devices) are sold in the EU"
-q5,yes,34,digital,eu-digital,,,"Надаємо клієнтам в ЄС хмарні, хостингові, керовані чи платформні послуги","We provide cloud, hosting, managed or platform services to customers in the EU"
-q5,yes,35,ai,eu-ai,,,Результати наших ШІ-систем використовують в ЄС,The output of our AI systems is used in the EU
-q5,yes,36,finict,eu-fin-ict,,,Надаємо ІКТ-послуги фінансовим установам ЄС,We provide ICT services to EU financial entities
-q6,yes,37,none,,yes,yes,Жодна з цих ролей або не знаю,"None of these, or I don't know"
-q6,yes,38,sectoral,csirt-sectoral-regional,,,Галузева чи регіональна команда реагування (CSIRT): утворили її у своєму складі або виконуємо її завдання,Sectoral or regional response team (CSIRT): we have established one or perform its tasks
-q6,yes,39,private,csirt-private,,,Приватна команда реагування: надаємо іншим послуги з реагування на кіберінциденти,Private response team: we provide cyber incident response services to others
-q6,yes,40,platform,platform-users,,,Користувач платформи обміну інформацією про кіберінциденти (наказ № 410): приєдналися або приєднуємося,User of the cyber incident information sharing platform (Order No. 410): we have joined or are joining
-q6,yes,41,ncs,ncs-bodies,,,"Основний суб'єкт національної системи кібербезпеки (Закон № 2163-VIII ст. 8 ч. 2): Держспецзв'язку, Нацполіція, СБУ, Міноборони, Генеральний штаб, розвідувальний орган, НБУ, МЗС","Main subject of the national cybersecurity system (Law No. 2163-VIII Art. 8 part 2): SSSCIP, National Police, SBU, Ministry of Defence, General Staff, an intelligence body, NBU, Ministry of Foreign Affairs"
-q7,yes,42,none,,yes,yes,Ні або не знаю,"No, or I don't know"
-q7,yes,47,kszi,kszi,,,Маємо комплексну систему захисту інформації (КСЗІ) з чинним атестатом або декларацією,We have a comprehensive information protection system (KSZI) with a valid attestation or declaration
-q7,yes,43,supply1,state-suppliers-1,,,"Постачаємо для систем держави чи ОКІІ, наша система не обробляє інформації замовника (I рівень ризику)",We supply state systems or CII; our own system does not process the customer's information (risk level I)
-q7,yes,44,supply2,state-suppliers-2,,,"Постачаємо для систем держави чи ОКІІ, наша система обробляє їхню відкриту або конфіденційну інформацію (II рівень)",We supply state systems or CII; our own system processes their open or confidential information (level II)
-q7,yes,45,supply3,state-suppliers-3,,,"Постачаємо для систем держави чи ОКІІ, наша система обробляє службову інформацію (III рівень)",We supply state systems or CII; our own system processes information for official use (level III)
-q7,yes,46,supply4,state-suppliers-4,,,"Постачаємо для систем держави чи ОКІІ, наша система обробляє державну таємницю (IV рівень)",We supply state systems or CII; our own system processes state secrets (level IV)
-q1,yes,2,stateCo,state-companies,,,"Акціонерне чи інше товариство, що належить державі (крім банків)",Joint-stock or other company owned by the state (except banks)
-q1,yes,11,energy,energy,,,"Енергетика: електроенергія, газ, нафта, вугілля","Energy: electricity, gas, oil, coal"
-q1,yes,12,energyLic,energy-licensees,,,"Маємо ліцензію НКРЕКП на електроенергію: виробництво, передача, розподіл або постачання","We hold a NEURC licence for electricity generation, transmission, distribution or supply"
-q1,yes,14,nuclear,nuclear,,,Атомна електростанція або системи керування для неї,Nuclear power plant or control systems for one
-q1,yes,17,mis,health-mis,,,"Медична інформаційна система (МІС), підключена до ЕСОЗ: ми її оператор або розробник",Medical information system (MIS) connected to the EHS: we operate or develop it
-q1,yes,13,gasLic,gas-licensees,,,"Маємо ліцензію НКРЕКП на природний газ: транспортування, зберігання або розподіл","We hold a NEURC licence for natural gas transmission, storage or distribution"
+question,multi,sort,option,sectors,exclusive,default,show_if,group_uk,group_en,label_uk,label_en
+q1,yes,0,public,public-sector;state-bodies,,,,Держава й оборона,State and defence,"Орган державної влади, інший державний орган, орган місцевого самоврядування","Public authority, other state body, local self-government body"
+q1,yes,1,publicEnt,public-sector,,,,Держава й оборона,State and defence,"Державне чи комунальне підприємство, установа, організація (крім банків і товариств)","State-owned or municipal enterprise, institution or organisation (except banks and companies)"
+q1,yes,2,stateCo,state-companies,,,,Держава й оборона,State and defence,"Акціонерне чи інше товариство, що належить державі (крім банків)",Joint-stock or other company owned by the state (except banks)
+q1,yes,3,defence,defence,,,,Держава й оборона,State and defence,Сили оборони,Defence Forces
+q1,yes,4,defind,defence-industry,,,,Держава й оборона,State and defence,Оборонна промисловість,Defence industry
+q1,yes,5,bank,banks,,,,Фінанси,Finance,Банк,Bank
+q1,yes,6,insurer,insurers,,,,Фінанси,Finance,Страховик,Insurer
+q1,yes,7,nonbank,nonbank-fi,,,,Фінанси,Finance,"Кредитна спілка, фінансова компанія або ломбард","Credit union, finance company or pawnshop"
+q1,yes,8,payment,payment-providers,,,,Фінанси,Finance,"Платіжна установа, установа електронних грошей або оператор поштового зв'язку з правом на платіжні послуги","Payment institution, e-money institution or postal operator entitled to provide payment services"
+q1,yes,9,oversight,nbu-oversight,,,,Фінанси,Finance,Важливий об'єкт оверсайта НБУ (платіжна інфраструктура),Important oversight entity of the NBU (payment infrastructure)
+q1,yes,10,nbuIs,nbu-is-participants,,,,Фінанси,Finance,Небанківський учасник інформаційних систем НБУ,Non-bank participant in NBU information systems
+q1,yes,11,ecbd,nbu-ecbd,,,,Фінанси,Finance,Установа єдиної централізованої бази даних ОСЦПВ (автострахування),Operator of the central motor insurance database (OSCPV)
+q1,yes,12,finance,finance,,,,Фінанси,Finance,"Оператор платіжної системи, технологічний оператор чи інший учасник фінансового ринку","Payment system operator, technology operator or other financial-market participant"
+q1,yes,13,energy,energy,,,,"Енергетика, транспорт, промисловість","Energy, transport, industry","Енергетика: електроенергія, газ, нафта, вугілля","Energy: electricity, gas, oil, coal"
+q1,yes,14,energyLic,energy-licensees,,,,"Енергетика, транспорт, промисловість","Energy, transport, industry","Маємо ліцензію НКРЕКП на електроенергію: виробництво, передача, розподіл або постачання","We hold a NEURC licence for electricity generation, transmission, distribution or supply"
+q1,yes,15,gasLic,gas-licensees,,,,"Енергетика, транспорт, промисловість","Energy, transport, industry","Маємо ліцензію НКРЕКП на природний газ: транспортування, зберігання або розподіл","We hold a NEURC licence for natural gas transmission, storage or distribution"
+q1,yes,16,nuclear,nuclear,,,,"Енергетика, транспорт, промисловість","Energy, transport, industry",Атомна електростанція або системи керування для неї,Nuclear power plant or control systems for one
+q1,yes,17,infra,ics,,,,"Енергетика, транспорт, промисловість","Energy, transport, industry","Транспорт, водопостачання, промисловість","Transport, water supply, industry"
+q1,yes,18,health,health,,,,Охорона здоров'я,Health,"Лікарня, поліклініка, інший надавач медичних послуг","Hospital, clinic or other healthcare provider"
+q1,yes,19,mis,health-mis,,,,Охорона здоров'я,Health,"Медична інформаційна система (МІС), підключена до ЕСОЗ: ми її оператор або розробник",Medical information system (MIS) connected to the EHS: we operate or develop it
+q1,yes,20,telecom,telecom,,,,"Зв'язок, ІТ, цифрові послуги","Telecom, IT, digital services","Електронні комунікації: зв'язок, інтернет","Electronic communications: telecom, internet"
+q1,yes,21,trust,trust,,,,"Зв'язок, ІТ, цифрові послуги","Telecom, IT, digital services","Довірчі послуги, електронна ідентифікація","Trust services, electronic identification"
+q1,yes,22,platforms,platforms,,,,"Зв'язок, ІТ, цифрові послуги","Telecom, IT, digital services",Цифрові платформи,Digital platforms
+q1,yes,23,vendors,vendors,,,,"Зв'язок, ІТ, цифрові послуги","Telecom, IT, digital services",Розробка програмного забезпечення чи обладнання,Software or hardware development
+q1,yes,24,suppliers,ict-suppliers;security-services,,,,"Зв'язок, ІТ, цифрові послуги","Telecom, IT, digital services",ІТ-послуги або послуги кібербезпеки для інших організацій,IT or cybersecurity services for other organisations
+q1,yes,25,private,csirt-private,,,,"Зв'язок, ІТ, цифрові послуги","Telecom, IT, digital services",Приватна команда реагування на кіберінциденти (CSIRT) для інших організацій,Private incident response team (CSIRT) serving other organisations
+q1,yes,26,other,,yes,,,,,"Інше: торгівля, послуги, освіта тощо","Other: retail, services, education and so on"
+q8,no,27,skip,,,yes,,,,Не вказувати,Leave out
+q8,no,28,micro,size-micro,,,,,,До 9 працівників,Up to 9 employees
+q8,no,29,small,size-small,,,,,,Від 10 до 49,10 to 49
+q8,no,30,medium,size-medium,,,,,,Від 50 до 249,50 to 249
+q8,no,31,large,size-large,,,,,,250 і більше,250 or more
+q7,yes,32,none,,yes,yes,,,,Нікому з них або не знаю,"None of these, or I don't know"
+q7,yes,33,state,supplies-state,,,,,,"Органам влади, державним чи комунальним підприємствам, для їхніх систем","Public authorities, state-owned or municipal enterprises, for their systems"
+q7,yes,34,cii,supplies-cii,,,,,,"Операторам критичної інфраструктури, для їхніх об'єктів КІІ","Critical infrastructure operators, for their CII"
+q7,yes,35,eu,,,,,,,"Клієнтам, замовникам чи користувачам в ЄС (або маємо там установу)","Customers, clients or users in the EU (or we have an establishment there)"
+q9,yes,36,unknown,,yes,yes,q7:state;q7:cii,,,Не знаю: замовник ще не назвав рівня,I don't know: the customer has not named the level
+q9,yes,37,supply1,state-suppliers-1,,,q7:state;q7:cii,,,I: наша система не обробляє інформації замовника,I: our system does not process the customer's information
+q9,yes,38,supply2,state-suppliers-2,,,q7:state;q7:cii,,,II: обробляє його відкриту або конфіденційну інформацію,II: it processes the customer's open or confidential information
+q9,yes,39,supply3,state-suppliers-3,,,q7:state;q7:cii,,,III: обробляє його службову інформацію,III: it processes the customer's information for official use
+q9,yes,40,supply4,state-suppliers-4,,,q7:state;q7:cii,,,IV: обробляє державну таємницю,IV: it processes state secrets
+q5,yes,41,established,eu-established,,,q7:eu,,,"Маємо філію, дочірню компанію чи представництво в ЄС","We have a branch, subsidiary or office in the EU"
+q5,yes,42,customers,eu-customers,,,q7:eu,,,Пропонуємо товари чи послуги людям в ЄС або відстежуємо їхню поведінку онлайн,We offer goods or services to people in the EU or monitor their behaviour online
+q5,yes,43,digital,eu-digital,,,q7:eu,,,"Надаємо клієнтам в ЄС хмарні, хостингові, керовані чи платформні послуги","We provide cloud, hosting, managed or platform services to customers in the EU"
+q5,yes,44,products,eu-products,,,q7:eu,,,"Наші продукти (обладнання, ПЗ, підключені пристрої) продають в ЄС","Our products (hardware, software, connected devices) are sold in the EU"
+q5,yes,45,ai,eu-ai,,,q7:eu,,,Результати наших ШІ-систем використовують в ЄС,The output of our AI systems is used in the EU
+q5,yes,46,finict,eu-fin-ict,,,q7:eu,,,Надаємо ІКТ-послуги фінансовим установам ЄС,We provide ICT services to EU financial entities
+q2,yes,47,pd,personal-data,,yes,,,,Персональні дані клієнтів або працівників,Personal data of customers or employees
+q2,yes,48,restricted,public-restricted,,,,,,"Службова інформація (гриф «Для службового користування», ДСК)","Official information (marked “For official use”, DSK)"
+q2,yes,49,secrets,state-secrets,,,,,,Державна таємниця: «Таємно» і вище,State secrets: «Secret» and above
+q2,yes,50,sir,public-sir,,,,,,Державні інформаційні ресурси,State information resources
+q2,yes,51,nato,nato-info,,,,,,Інформація НАТО,NATO information
+q3,no,52,no,,,yes,,,,Ні або не знаю,"No, or I don't know"
+q3,no,53,c12,cii-1-2,,,,,,"Так, I або II категорії критичності","Yes, criticality category I or II"
+q3,no,54,c34,cii-3-4,,,,,,"Так, III або IV категорії критичності","Yes, criticality category III or IV"
+q3,no,55,unknown,ki;kii,,,,,,"Так, але категорію не знаю","Yes, but I don't know the category"
+q4,yes,56,cloudUse,cloud-users,,,,,,Користуємося хмарними послугами або ЦОД стороннього надавача,We use cloud services or a third-party data centre
+q4,yes,57,cloudProvide,cloud,,,,,,Надаємо хмарні послуги або послуги ЦОД,We provide cloud or data centre services
+q4,yes,58,aiUse,ai-users,,,,,,Застосовуємо системи ШІ у своїй роботі,We use AI systems in our work
+q4,yes,59,aiProvide,ai,,,,,,Розробляємо системи ШІ або постачаємо їх іншим,We develop AI systems or supply them to others
+q6,yes,60,none,,yes,yes,,,,Ні або не знаю,"No, or I don't know"
+q6,yes,61,kszi,kszi,,,,,,Маємо комплексну систему захисту інформації (КСЗІ) з чинним атестатом або декларацією,We have a comprehensive information protection system (KSZI) with a valid attestation or declaration
+q6,yes,62,platform,platform-users,,,,,,Приєдналися до платформи обміну інформацією про кіберінциденти (наказ № 410) або приєднуємося,We have joined or are joining the cyber incident information sharing platform (Order No. 410)

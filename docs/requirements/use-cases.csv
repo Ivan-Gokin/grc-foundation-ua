@@ -2,7 +2,9 @@ id,group,title,story,built,agreed,checks,issues,criteria_met,criteria_open
 UC-B1,Build,Find out which requirements apply,"As a security lead, I want to describe my organisation in a few answers and see which acts bind it, so that I start from the law that applies and not from a full list.",yes,2026-12-22,end-to-end;golden-soa;engine-parity,,"The same answers always give the same acts and controls.
 Every act shown says why it applies. An assumption made for the reader is visible and can be changed.
 An act that applies only possibly, or with low confidence, is marked so. A possible one locks nothing.
-No answer leaves the browser.",
+No answer leaves the browser.
+The questions go by attributes: sector, with narrower kinds inside, size, whom the organisation supplies, data it processes. A question that only some need is asked after the answer it follows from.
+A requirement of a foreign or supranational jurisdiction says which way it reaches the reader: directly, through a contract, through an establishment there, or through the national act that carried it over.",
 UC-B2,Build,See the ISMS as a whole,"As someone new to this, I want to see the ISMS as a set of topics, so that I understand what I am building before I read any act.",yes,2026-12-22,end-to-end,149,"Every requirement that applies hangs on one topic or more, and none is left out.
 A topic opens with what to do. The sources are folded below it, with a small ""mandatory"" mark beside it.",
 UC-B3,Build,Know what to do in a topic,"As a security lead, I want each topic to give me the action, the number and the deadline that apply to me, so that I can act without reading the act.",partly,2026-12-22,end-to-end;parameters-extract;parameters-compare,163,"A value set by law stands next to the control it belongs to, with its source.

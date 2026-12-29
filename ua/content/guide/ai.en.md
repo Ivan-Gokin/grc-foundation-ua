@@ -2,7 +2,7 @@
 
 A document's checklist can be turned into a prompt for a language model to get a first draft of a plan or a policy. What you may give the model depends on where it runs and on the information your organisation handles.
 
-**Needs the owner's review.** This section was prepared with AI. Its legal hints rest only on provisions in the reference's corpus, and each is named. What the corpus does not settle is listed as an owner question at the end of the page, not presented as a conclusion.
+**Not legal advice.** This section was prepared with AI. Its legal hints rest only on provisions in the reference, and each is named. What the reference does not settle is stated at the end of the page.
 
 ## What this means for your profile
 
@@ -26,7 +26,8 @@ The model runs in the cloud of a provider you have a contract with. The rules on
 
 - public users choose a cloud service provider from the list of providers ([Law 2075-IX, Art. 11 part 2](en/laws/ua-law-2075-ix/#a11-p2)), and a contract with a public user or a CII owner must contain the essential terms: access to data, their protection, incident notice, return of data ([Art. 10 part 3](en/laws/ua-law-2075-ix/#a10-p3));
 - official information and state secrets may not be processed in cloud resources or data centres located abroad ([Art. 11 part 3](en/laws/ua-law-2075-ix/#a11-p3-2));
-- if the provider processes personal data on your behalf, a written contract setting the purpose and scope of processing is needed ([Law 2297-VI, Art. 4 part 4](en/laws/ua-law-2297-vi/#a4-p4)), and personal data may go abroad only on the terms of [Art. 29](en/laws/ua-law-2297-vi/#a29);
+- a model provider that processes personal data on your behalf is a processor: a written contract setting the purpose and scope of processing is needed ([Law 2297-VI, Art. 4 part 4](en/laws/ua-law-2297-vi/#a4-p4)). A foreign service is a transfer of personal data abroad, possible only on the terms of [Art. 29](en/laws/ua-law-2297-vi/#a29);
+- where the controller is a state or local authority, the processor, apart from such authorities themselves, may only be a state-owned or municipal enterprise ([Law 2297-VI, Art. 4 part 3](en/laws/ua-law-2297-vi/#a4-p3)). Such an authority does not entrust personal data to a private AI provider;
 - banks and other NBU-supervised institutions analyse the risks before choosing a provider ([NBU Resolution 99/2025, items 10, 20–23](en/laws/ua-nbu-99-2025/#el-004)) and put the mandatory terms in the contract ([items 26, 28](en/laws/ua-nbu-99-2025/#el-005)).
 
 ### 3. A public chat
@@ -36,6 +37,10 @@ A free or personal account with a public service, with no contract with the orga
 - official information may not be sent over open channels ([CMU 736, item 11](en/laws/ua-cmu-736-2016/#p11));
 - personal data may be disclosed without the person's consent only where the law provides ([Law 2297-VI, Art. 14](en/laws/ua-law-2297-vi/#a14-p1)).
 
+## Before you give the model a response plan or a cyber protection plan
+
+Such plans often hold official information: system diagrams, weak points, contacts, procedures. The law does not say a plan is always official information; the list kept by your institution decides ([CMU 736](en/laws/ua-cmu-736-2016/), item 4), and the form of the cyber protection plan provides a marking if needed ([Order 75, form](en/laws/ua-ssscip-75-2026/#forma)). Check the list before pasting any part of a plan into a chat, even a draft.
+
 ## Preparing a document with AI
 
 1. Open the [document's checklist](checklist#doc=ir-plan) with your profile: it holds only the elements that apply to you, with their sources and deadlines.
@@ -43,13 +48,7 @@ A free or personal account with a public service, with no contract with the orga
 3. Check the model's draft in «Check a draft» on the same page: it marks which elements are found by their keywords. The check also runs only in your browser.
 4. Check each element against the provision it cites before the document goes for approval. The model may have dropped a condition or invented a deadline.
 
-## Open questions for the owner
+## What the site has not settled yet
 
-The reference's corpus does not answer these, so the site draws no conclusion. They are in the owner's inbox (`data/owner_questions.csv`, AI-Q1–AI-Q6):
-
-- is a language model service (web interface or API) a «software as a service» cloud service under Art. 3 of Law 2075-IX, so that Arts. 10–11 of that law apply to it;
-- is a draft incident response plan or cyber protection plan official information: it depends on the institution's list of such information (CMU 736, item 4), and the form of the cyber protection plan only provides a restriction marking «if needed»;
-- is the model provider a processor of personal data, and is the use of a foreign service a transfer abroad under Art. 29 of Law 2297-VI;
-- what about trade secrets and confidential information of private organisations: the Civil Code is not in the corpus, so for a profile without official information the site relies only on the project's rule;
-- should Section IV of the methodological recommendations and the form of the cyber protection plan of Order 75 be added to the mappings: the cyber protection plan checklist refers to them as text;
-- should the continuity plan checklist get recommended elements for organisations that no act in the reference requires to have such a plan.
+- Whether a language model service (web interface or API) is a «software as a service» cloud service under Art. 3 of Law 2075-IX, so that Arts. 10–11 of that law apply to it. While this is open, a public user is safer acting as if they do.
+- Trade secrets and confidential information of private organisations: the reference does not yet hold the Civil Code articles on them, so for a profile without official information the site relies only on the project's rule.

@@ -38,26 +38,37 @@ personas:
   - id: saas-eu
     about: A Ukrainian SaaS company with customers in the EU (GDPR, NIS2 Art. 26)
     sectors: ["cloud", "personal-data", "eu-customers", "eu-digital"]
-    answers: {"q2": ["pd"], "q3": "no", "q4": ["cloudProvide"], "q5": ["customers", "digital"]}
+    answers: {"q2": ["pd"], "q3": "no", "q4": ["cloudProvide"], "q7": ["eu"], "q5": ["customers", "digital"]}
+  - id: saas-eu-small
+    about: The same SaaS company with 10 to 49 employees (NIS2 with low confidence, decision EU-SIZE)
+    sectors: ["cloud", "personal-data", "eu-customers", "eu-digital", "size-small"]
+    answers: {"q8": "small", "q2": ["pd"], "q3": "no", "q4": ["cloudProvide"], "q7": ["eu"], "q5": ["customers", "digital"]}
+  - id: motor-insurance-bureau
+    about: The institution that runs the central motor insurance database, through the questionnaire
+    sectors: ["nbu-ecbd", "personal-data", "ki"]
+    answers: {"q1": ["ecbd"], "q2": ["pd"], "q3": "no"}
+  - id: gatekeeper
+    about: An undertaking designated as a gatekeeper under the DMA; reached only by the filter (decision EU-2)
+    sectors: ["eu-gatekeeper", "platforms", "personal-data"]
   - id: ict-to-eu-finance
     about: A Ukrainian ICT provider to EU banks (DORA Art. 30 contract terms only)
     sectors: ["ict-suppliers", "eu-fin-ict"]
   - id: ai-provider-eu
     about: A Ukrainian AI developer selling on the EU market, no EU establishment (AI Act provider, Art. 22)
     sectors: ["ai", "eu-products"]
-    answers: {"q3": "no", "q4": ["aiProvide"], "q5": ["products"]}
+    answers: {"q3": "no", "q4": ["aiProvide"], "q7": ["eu"], "q5": ["products"]}
   - id: ai-deployer-eu
     about: A Ukrainian company using AI whose output is used in the EU (AI Act deployer)
     sectors: ["ai-users", "eu-ai"]
-    answers: {"q3": "no", "q4": ["aiUse"], "q5": ["ai"]}
+    answers: {"q3": "no", "q4": ["aiUse"], "q7": ["eu"], "q5": ["ai"]}
   - id: platform-eu
     about: A Ukrainian online platform with users in the EU, no EU establishment (DSA Art. 13)
     sectors: ["platforms", "eu-digital"]
-    answers: {"q1": ["platforms"], "q3": "no", "q5": ["digital"]}
+    answers: {"q1": ["platforms"], "q3": "no", "q7": ["eu"], "q5": ["digital"]}
   - id: iot-vendor-eu
     about: A Ukrainian maker of connected devices sold in the EU (Data Act, CRA)
     sectors: ["vendors", "eu-products"]
-    answers: {"q1": ["vendors"], "q3": "no", "q5": ["products"]}
+    answers: {"q1": ["vendors"], "q3": "no", "q7": ["eu"], "q5": ["products"]}
   - id: defence-industry
     about: A defence-industry company with state secrets and NATO classified information, CII category 1-2
     sectors: ["defence-industry", "state-secrets", "nato-info", "cii-1-2"]
@@ -130,20 +141,20 @@ personas:
     sectors: ["eu-established", "security-services"]
   - id: state-supplier-1
     about: An IT supplier of state systems whose own system does not process the customer's information (Order 836, risk level I; AUTH-64)
-    sectors: ["ict-suppliers", "security-services", "personal-data", "state-suppliers-1"]
-    answers: {"q1": ["suppliers"], "q2": ["pd"], "q3": "no", "q7": ["supply1"]}
+    sectors: ["ict-suppliers", "security-services", "personal-data", "supplies-state", "state-suppliers-1"]
+    answers: {"q1": ["suppliers"], "q2": ["pd"], "q3": "no", "q7": ["state"], "q9": ["supply1"]}
   - id: state-supplier-2
     about: A cloud provider of state systems whose own system processes open or confidential information (risk level II, Order 409)
-    sectors: ["cloud", "personal-data", "state-suppliers-2"]
-    answers: {"q1": ["other"], "q2": ["pd"], "q3": "no", "q4": ["cloudProvide"], "q7": ["supply2"]}
+    sectors: ["cloud", "personal-data", "supplies-state", "state-suppliers-2"]
+    answers: {"q1": ["other"], "q2": ["pd"], "q3": "no", "q4": ["cloudProvide"], "q7": ["state"], "q9": ["supply2"]}
   - id: state-supplier-3
     about: A cloud provider of state systems whose own system processes information for official use (risk level III, Order 419)
-    sectors: ["cloud", "personal-data", "state-ir", "state-suppliers-3"]
-    answers: {"q1": ["other"], "q2": ["pd", "restricted"], "q3": "no", "q4": ["cloudProvide"], "q7": ["supply3"]}
+    sectors: ["cloud", "personal-data", "state-ir", "supplies-state", "state-suppliers-3"]
+    answers: {"q1": ["other"], "q2": ["pd", "restricted"], "q3": "no", "q4": ["cloudProvide"], "q7": ["state"], "q9": ["supply3"]}
   - id: authority-kszi
     about: A public authority that still has a KSZI with a valid attestation (owner decision AUTH-58)
     sectors: ["public-sector", "state-bodies", "personal-data", "public-restricted", "public-sir", "kszi"]
-    answers: {"q1": ["public"], "q2": ["pd"], "q3": "no", "q7": ["kszi"]}
+    answers: {"q1": ["public"], "q2": ["pd"], "q3": "no", "q6": ["kszi"]}
   - id: defence-wizard
     about: The Defence Forces through the questionnaire; the answers on information for official use and state information resources are ticked in advance (AUTH-60, AUTH-41)
     sectors: ["defence", "personal-data", "public-restricted", "public-sir"]
