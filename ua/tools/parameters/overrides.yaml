@@ -26,6 +26,8 @@ scope:
     - ua-cmu-1533-2025:np-20
     - ua-cmu-1471-2025
     - ua-ssscip-410-2026
+    - ua-ssscip-474-2026:r4-5
+    - ua-ssscip-474-2026:r4-6-9
     - ua-ssscip-425-2026        # read: no numeric deadline («строку наказ не встановлює»)
     - eu-reg-2022-2554:a19      # read: it restates the RTS deadlines below; those readings are dropped (see «drop»)
     - eu-reg-del-2025-301:a5    # DORA RTS on incident reporting, Art. 5: the time limits of the Art. 19 reports
@@ -215,6 +217,28 @@ fix:
     set: {subject: оновлення відомостей про користувача Платформи, condition_uk: "з дати зміни відомостей заявки (п. 11)"}
   - provision: "ua-ssscip-410-2026:p14"
     set: {subject: повідомлення адміністратора Платформи про припинення доступу користувача, condition_uk: "звільнення, припинення обов'язків або використання не за призначенням; «невідкладно, але не пізніше» (п. 14)"}
+
+  # ---- SSSCIP Order 474 (response demands)
+  - provision: "ua-ssscip-474-2026:r4-5"
+    value: 4
+    unit: hour
+    set: {subject: заходи за вимогою про реагування, condition_uk: "негайне реагування: кіберінцидент критичного або надзвичайного рівня; діє строк, указаний у вимозі (розд. IV п. 5)"}
+  - provision: "ua-ssscip-474-2026:r4-5"
+    value: 24
+    unit: hour
+    set: {subject: заходи за вимогою про реагування, condition_uk: "прискорене реагування: кіберінцидент високого рівня; діє строк, указаний у вимозі (розд. IV п. 5)"}
+  - provision: "ua-ssscip-474-2026:r4-6-9"
+    value: 3
+    unit: working_day
+    set: {subject: звіт про виконання вимоги про реагування, condition_uk: "після завершення негайного або прискореного реагування, рівні 3–5 (розд. IV п. 9)"}
+  - provision: "ua-ssscip-474-2026:r4-6-9"
+    value: 5
+    unit: working_day
+    set: {subject: звіт про виконання вимоги про реагування, condition_uk: "після завершення заходів, середній або низький рівень (розд. IV п. 9)"}
+  - provision: "ua-ssscip-474-2026:r4-6-9"
+    value: 1
+    unit: month
+    set: {subject: звіт про виконання вимоги про реагування, condition_uk: "найпізніше, якщо строк встановлено у вимозі (розд. IV п. 9)"}
 
   # ---- NIS2 Art. 23
   - provision: "eu-dir-2022-2555:a23"
