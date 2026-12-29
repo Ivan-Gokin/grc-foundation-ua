@@ -4,7 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const { locateIn, lines } = require("../assets/js/locate.js");
-const { ROOT, COUNTRY } = require("./paths.js");
+const { ROOT, corpusLedgers, corpusFile } = require("./paths.js");
 
 function csv(file) {
   const s = fs.readFileSync(file, "utf8");
@@ -26,7 +26,7 @@ const args = process.argv.slice(2);
 const show = args.includes("--show") ? +args[args.indexOf("--show") + 1] : 0;
 const sample = args.includes("--sample") ? +args[args.indexOf("--sample") + 1] : 0;
 const only = args.includes("--source") ? args[args.indexOf("--source") + 1] : "";
-const idx = csv(path.join(COUNTRY, "corpus/index.csv")).filter((r) => r.text === "published" && r.file);
+const idx = corpusLedgers().flatMap((f) => csv(f)).filter((r) => r.text === "published" && r.file);
 const bySrc = {};
 idx.forEach((r) => (bySrc[r.source_id] = bySrc[r.source_id] || []).push(r));
 const prov = csv(path.join(ROOT, "_site/data/provisions.csv"));
@@ -37,7 +37,7 @@ for (const p of prov) {
   const files = bySrc[p.source_id];
   if (!files) continue;
   withText++;
-  const texts = files.map((f) => fs.readFileSync(path.join(COUNTRY, "corpus", f.file), "utf8"));
+  const texts = files.map((f) => fs.readFileSync(corpusFile(f.file), "utf8"));
   const hit = locateIn(texts, p.ref_uk);
   if (hit) { found++; if (sample && Math.random() < sample) console.log(`${p.ref_uk.slice(0, 70)}\n    -> [${hit.how}] ${lines(texts[hit.part])[hit.start].trim().slice(0, 110)}`); }
   else miss.push(`${p.source_id} | ${p.ref_uk}`);

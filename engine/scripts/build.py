@@ -59,7 +59,7 @@ import scenarios
 import static_pages
 import updates
 
-from paths import CONTENT, CORPUS, COUNTRY, DATA, ENGINE, MAPPINGS, NAME, ROOT, SITE, fill, rules, scenarios_on, scenarios_state, trim
+from paths import CONTENT, CORPUS, COUNTRY, DATA, ENGINE, MAPPINGS, NAME, ROOT, SITE, fill, rules, scenarios_on, scenarios_state, trim, workbooks
 OUT = SITE
 # what the site takes as it is; data/ is the country's tables and the engine's catalogues in one folder
 COPY = [(COUNTRY / "site" / "index.html", "index.html"), (COUNTRY / "site" / "404.html", "404.html"), (ENGINE / "assets", "assets"),
@@ -463,12 +463,12 @@ def readable_text(provs, sources, sectors, mappings, frameworks, controls):
 
 
 def readable_copies(sources, sectors, provisions, mappings, frameworks, controls):
-    """{mappings/<workbook>.csv: text} for every workbook."""
-    out = {}
+    """{mappings/<workbook>.csv, beside its workbook: text} for every workbook."""
+    out, files = {}, workbooks()
     for wb in dict.fromkeys(p["_where"].split(" / ")[0] for p in provisions):
         provs = [p for p in provisions if p["_where"].split(" / ")[0] == wb]
         ids = {p["id"] for p in provs}
-        path = MAPPINGS / (Path(wb).stem + ".csv")
+        path = files[wb].with_suffix(".csv")
         out[path] = readable_text(provs, sources, sectors, [m for m in mappings if m["provision_id"] in ids], frameworks, controls)
     return out
 

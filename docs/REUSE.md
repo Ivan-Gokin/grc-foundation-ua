@@ -126,7 +126,9 @@ Each of these rules came from a review defect that kept recurring. Keep them.
 
 **What is generic (keep as is):** everything in `engine/`: the site code, build, validation, the NIST IR 8477 mapping model, the ISO and CSF control lists, SP 800-53 and its official CSF mapping, the topics of an ISMS, the export logic. The engine names no country, act or body: `engine/scripts/country_free.py` fails if it does.
 
-**What is national (replace):** everything in the country's folder. Make a folder beside `ua/` (say `pl/`), write its name in `country.txt` at the top of the repository, and fill it. `KRESLENYK_COUNTRY=pl` builds another country for one run.
+**What is shared (keep):** `eu/`, `nato/` and `intl/`: acts of the EU, NATO documents and treaties, with their provisions, mappings and texts. They are the other lines of `country.txt`; delete the line of a folder your country does not need. Two things still tie them to Ukraine: «Стосується лише» in their workbooks uses the codes of `ua/data/sectors.csv`, and `intl/` holds the treaties that matter for Ukraine, in Ukrainian. No second country has tried them yet.
+
+**What is national (replace):** everything in the country's folder. Make a folder beside `ua/` (say `pl/`), write its name in the first line of `country.txt` at the top of the repository, and fill it. `KRESLENYK_COUNTRY=pl` builds another country for one run.
 
 | Item | File(s) | What to do |
 |---|---|---|

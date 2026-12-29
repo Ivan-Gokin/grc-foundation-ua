@@ -34,7 +34,10 @@ ua/data/*.csv                 everything else about the country: sources, chains
 ua/data/country.json          the country rules the code reads: names of acts, notices, system baselines (checked by validate.py)
 ua/data/additions/*.csv       what this country adds to the engine's shared tables: rows and columns, joined by the build
 ua/data/third-party/*.csv     rows of a table whose text belongs to someone else (СТД-04-002-2026-В); not in release archives (.gitattributes)
-ua/tools/country.py           the country rules in code; country.txt at the top names the folder
+ua/tools/country.py           the country rules in code; country.txt at the top names the folder and, after it, the shared ones
+eu/, nato/, intl/             shared law, the same for every country: data/sources.csv (the acts), data/source_relations.csv (links
+                           between them), data/decisions.csv, mappings/, corpus/. The build reads these tables and ua/'s as one.
+                           Whom an act concerns and how it gets into Ukrainian law stay in ua/data/
 engine/catalogs/              what any country shares: frameworks and their controls, topics.csv and control_topics.csv (the parts of
                            an ISMS and the one each control belongs to), policy templates, NIST's SP 800-53 crosswalks
 ua/data/sp800-53/             system-level data (phase 2)

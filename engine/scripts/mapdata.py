@@ -1,4 +1,4 @@
-"""Read and write the mapping workbooks in mappings/*.xlsx.
+"""Read and write the mapping workbooks: mappings/*.xlsx of the country and of the shared folders (paths.py).
 
 Each workbook holds a group of acts (for example all resolutions of one regulator):
   - sheet "Вимоги": one row per provision (requirement) of an act;
@@ -20,7 +20,7 @@ from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from paths import MAPPINGS, NAME
+from paths import DATA, NAME, workbooks
 PROV_SHEET = "Вимоги"
 NONE_CONTROL = {"—", "–", "-", "немає", "none"}
 
@@ -129,13 +129,12 @@ def _rows(ws, cols, where, errors):
     return out
 
 
-def read_all(frameworks, directory=MAPPINGS):
-    """frameworks: ids of the framework sheets. Returns (provisions, mappings, errors)."""
+def read_all(frameworks, files=None, decisions=None):
+    """frameworks: ids of the framework sheets; files: the workbooks to read (all of them: the country's and those of the
+    shared folders). Returns (provisions, mappings, errors)."""
     provisions, mappings, errors = [], [], []
     seen_ref, seen_id = {}, {}
-    for path in sorted(Path(directory).glob("*.xlsx")):
-        if path.name.startswith("~$"):  # Excel lock file
-            continue
+    for path in sorted(files if files is not None else workbooks().values(), key=lambda f: f.name):
         wb = openpyxl.load_workbook(path, data_only=True)
         name = path.name
         if PROV_SHEET not in wb.sheetnames:
@@ -180,7 +179,7 @@ def read_all(frameworks, directory=MAPPINGS):
                          rationale=r.get("rationale") or "semantic",
                          review_status=r.get("review_status") or "draft", _where=r["_where"])
                 mappings.append(m)
-    kinds = decision_kinds(Path(directory).resolve().parent / "data" / "decisions.csv")
+    kinds = decision_kinds(decisions or DATA / "decisions.csv")
     for r in provisions + mappings:
         r["grounds"] = grounds_of(r.get("decisions", ""), kinds)
     return provisions, mappings, errors

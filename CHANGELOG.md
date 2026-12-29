@@ -2,10 +2,11 @@
 
 ## Release data-2026.12.29 (2026-12-29)
 
-- All 157 acts in force with requirements and an available text are processed: 148 mapped to controls, 9 with no counterpart; the text of 57 more is not available. 2,795 provisions, 10,893 mappings, 371 register entries. By default, mappings are drafted by AI; no person has reviewed them yet.
+- All 157 acts of Ukraine (142) and NATO (15) in force with requirements and an available text are processed: 148 mapped to controls, 9 with no counterpart; the text of 57 more is not available. 25 EU acts that reach Ukrainian organisations are mapped too. In all: 2,795 provisions, 10,893 mappings, 371 register entries. By default, mappings are drafted by AI; no person has reviewed them yet.
 
 ### Data and site
 
+- **EU, NATO and treaty data have folders of their own.** `eu/`, `nato/` and `intl/` hold the acts, provisions, mappings and texts that are the same for every country; `ua/` keeps the Ukrainian acts and whom each act concerns. The site and the published files are the same: ids, addresses and content have not changed, only the order of rows in three tables.
 - **The site says that mappings are drafted by AI by default.** The home page used to say that AI drafted all of them, but 38 come from the author's earlier matrix. The version note now counts 157 acts, not 156.
 - **The most unusual rows of the crosswalk check are reviewed.** 428 rows read, 19 mappings added, 8 removed. Most removals are in Order 403 of the Ministry of Energy, where links had been copied from SSSCIP Order 75 although the text is narrower. The record is in `docs/review-2026-12-29/`; the reader was the same AI, not a person.
 - **Collection of evidence is no longer mandatory for everyone.** Rules 1000/5 ask for it only where documents were in temporarily occupied territory, so ISO/IEC 27001 A.5.28 and NIST CSF RS.AN-07 are a recommendation under this act (decision EVID-1). They stay mandatory where another act requires them, for example SSSCIP Order 474.

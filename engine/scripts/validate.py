@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 import mapdata
-from paths import CORPUS, COUNTRY, DATA, ENGINE, rules
+from paths import CORPUS, COUNTRY, DATA, ENGINE, FOLDERS, SHARED, home, rules, workbooks
 import scenarios
 
 errors, warnings = [], []
@@ -108,6 +108,14 @@ def load(name):
         if None in r:
             errors.append(f"{name}:{i}: more fields than header columns (unquoted comma?)")
         r["_line"] = i
+    parts = DATA.parts(name)
+    for part in parts if len(parts) > 1 else []:  # a table joined from several folders: the line in the file the row is in
+        with open(part, encoding="utf-8", newline="") as fh:
+            at = {tuple(r.values()): i for i, r in enumerate(csv.DictReader(fh), start=2)}
+        for r in rows:
+            i = at.get(tuple(v for k, v in r.items() if k != "_line"))
+            if i:
+                r["_line"] = f"{i} ({part.parent.parent.name}/data)"
     return rows
 
 
@@ -167,6 +175,35 @@ PARAM_ENUMS = {
     "unit": {"minute", "hour", "day", "working_day", "week", "month", "year", "character", "percent", "attempt"},
 }
 MEASURE_RE = re.compile(r"^([A-Z]{2}-\d+(?:\(\d+\))?)(?: [a-z](?:\.\d+)?(?:, [a-z])*)?$")
+
+
+def check_folders(src_rows, prov_rows):
+    """An act stands in one folder with everything said about it alone: its row, its provisions, its text, its links to
+    other acts. A shared folder holds one jurisdiction, and the country's folder none of theirs (paths.py)."""
+    places = {}
+    for r in src_rows:
+        places.setdefault(r["jurisdiction"], {}).setdefault(home(r["id"]).name, r["id"])
+    for d in SHARED:
+        if not (d / "data" / "sources.csv").is_file():
+            errors.append(f"country.txt: the shared folder {d.name}/ has no data/sources.csv")
+        inside = sorted(j for j, at in places.items() if d.name in at)
+        if len(inside) > 1:
+            errors.append(f"{d.name}/data/sources.csv: acts of several jurisdictions: {', '.join(inside)}")
+    for j, at in places.items():
+        if len(at) > 1:
+            errors.append(f"sources.csv: acts of {j} are in several folders: " + ", ".join(f"{k}/ ({v})" for k, v in at.items()))
+    files = workbooks()
+    for p in prov_rows:
+        d = files[p["_where"].split(" / ")[0]].parent.parent
+        if d != home(p["source_id"]):
+            errors.append(f"{p['_where']}: '{p['source_id']}' belongs in a workbook of {home(p['source_id']).name}/mappings/")
+    for d in FOLDERS:
+        for name in ("data/source_relations.csv", "corpus/index.csv"):
+            if (d / name).is_file():
+                with open(d / name, encoding="utf-8", newline="") as fh:
+                    for i, r in enumerate(csv.DictReader(fh), start=2):
+                        if home(r["source_id"]) != d:
+                            errors.append(f"{d.name}/{name}:{i}: '{r['source_id']}' belongs in {home(r['source_id']).name}/")
 
 
 def check_parameters(prov_rows, map_rows, sectors, b53):
@@ -1045,6 +1082,7 @@ def main():
             if not r["question_uk"].strip():
                 err("owner_questions.csv", r, "empty question_uk")
 
+    check_folders(src_rows, prov_rows)
     check_country(sources, sectors, prov_rows)
     check_topics()
 

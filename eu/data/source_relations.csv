@@ -1,0 +1,25 @@
+source_id,relation,related_id,basis_uk,source_url,confidence,verified
+eu-reg-impl-2024-2690,based_on,eu-dir-2022-2555,Імплементаційний регламент Комісії до ст. 21 і 23 NIS2,https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj,high,no
+eu-reg-del-2024-1774,based_on,eu-reg-2022-2554,Регуляторний технічний стандарт до DORA,https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj,high,no
+eu-reg-impl-2024-482,based_on,eu-reg-2019-881,Схема сертифікації за Регламентом 2019/881 (ст. 49 ч. 7),https://eur-lex.europa.eu/eli/reg_impl/2024/482/oj,high,no
+eu-reg-del-2024-1772,based_on,eu-reg-2022-2554,Регуляторний технічний стандарт до DORA (ст. 18 ч. 4),https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj,high,no
+eu-reg-del-2025-301,based_on,eu-reg-2022-2554,"Регуляторний технічний стандарт до DORA (ст. 20 абз. 1 п. a), абз. 3)",https://eur-lex.europa.eu/eli/reg_del/2025/301/oj,high,no
+eu-reg-impl-2025-302,based_on,eu-reg-2022-2554,Імплементаційний технічний стандарт до DORA (ст. 20 абз. 1 п. b)),https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj,high,no
+eu-reg-2025-37,amends,eu-reg-2019-881,Регламент 2025/37 змінює Регламент 2019/881 (ст. 1),https://eur-lex.europa.eu/eli/reg/2025/37/oj,high,yes
+eu-reg-2026-1744,amends,eu-reg-2024-1689,Регламент 2026/1744 змінює Регламент 2024/1689 (ст. 1),https://eur-lex.europa.eu/eli/reg/2026/1744/oj,high,yes
+eu-reg-2024-1183,amends,eu-reg-2014-910,Регламент 2024/1183 змінює Регламент 910/2014 (ст. 1),https://eur-lex.europa.eu/eli/reg/2024/1183/oj,high,yes
+eu-reg-2025-327,amends,eu-reg-2024-2847,Регламент 2025/327 змінює Регламент 2024/2847,https://eur-lex.europa.eu/eli/reg/2025/327/oj,high,no
+eu-reg-2024-2847,repeals,eu-reg-del-2022-30,"Делегованим регламентом 2026/339 вимоги RED скасовуються з 11.12.2027, коли повністю застосовується CRA",https://eur-lex.europa.eu/eli/reg_del/2026/339/oj/eng,high,no
+eu-com-2025-837,amends,eu-reg-2016-679,,https://eur-lex.europa.eu/procedure/EN/2025_360,high,no
+eu-com-2025-837,amends,eu-dir-2002-58,,https://eur-lex.europa.eu/procedure/EN/2025_360,high,no
+eu-com-2025-837,amends,eu-dir-2022-2555,,https://eur-lex.europa.eu/procedure/EN/2025_360,high,no
+eu-com-2025-837,amends,eu-dir-2022-2557,,https://eur-lex.europa.eu/procedure/EN/2025_360,high,no
+eu-com-2025-837,amends,eu-reg-2023-2854,,https://eur-lex.europa.eu/procedure/EN/2025_360,high,no
+eu-com-2025-837,repeals,eu-reg-2022-868,Пропонується скасувати DGA і перенести норми до Data Act,https://eur-lex.europa.eu/procedure/EN/2025_360,high,no
+eu-com-2026-11,repeals,eu-reg-2019-881,,https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0011(COD),high,no
+eu-com-2026-13,amends,eu-dir-2022-2555,,https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0012(COD),high,no
+eu-com-2026-16,repeals,eu-dir-2018-1972,,https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0013(COD),high,no
+eu-com-2026-16,amends,eu-dir-2002-58,,https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0013(COD),high,no
+eu-com-2023-366,repeals,eu-dir-2015-2366,,https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD),high,no
+eu-com-2025-501,amends,eu-reg-2016-679,Ст. 30(5) GDPR,https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0130(COD),high,no
+eu-reg-del-2024-1366,cites,eu-dir-2022-2555,"Arts. 2, 38, 41: NIS2 definitions, CSIRTs and crisis management",https://eur-lex.europa.eu/eli/reg_del/2024/1366/oj,high,yes

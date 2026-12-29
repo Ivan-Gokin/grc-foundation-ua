@@ -1,4 +1,5 @@
-"""Lossless-enough load/save of mappings/*.xlsx via the project's mapdata module.
+"""Lossless-enough load/save of the workbooks (mappings/*.xlsx of this country and of the shared folders in country.txt)
+via the project's mapdata module.
 load(repo) -> {workbook_name: {"provisions":[prov dicts (PROV_COLS fields, codes, derived grounds)], "links":{fw:[link dicts (LINK_COLS fields, codes, derived grounds)]}}}
 save(repo, data) rewrites every workbook with mapdata.write_workbook."""
 import sys, csv
@@ -9,10 +10,24 @@ COUNTRY = Path(__file__).resolve().parents[2].name  # this country's folder
 def country(repo):
     return Path(repo) / COUNTRY
 
+def folders(repo):
+    """This country's folder and those of shared law (the other lines of country.txt)."""
+    listed = Path(repo) / 'country.txt'
+    names = listed.read_text(encoding='utf-8').split()[1:] if listed.exists() else []
+    return [country(repo), *(Path(repo) / n for n in names)]
+
+def workbooks(repo):
+    """{workbook name: its file}: a workbook stands in the folder of its acts."""
+    return {f.name: f for d in folders(repo) for f in (d / 'mappings').glob('*.xlsx') if not f.name.startswith('~$')}
+
 def table(repo, name):
-    """A table of data/: the country's, else the engine's catalogue."""
-    own = country(repo) / 'data' / name
-    return own if own.exists() else Path(repo) / 'engine' / 'catalogs' / name
+    """A table of data/: the country's (with the rows of the shared folders), else the engine's catalogue."""
+    parts = [f for f in (d / 'data' / name for d in folders(repo)) if f.exists()]
+    if len(parts) > 1:
+        _md(repo)
+        import paths
+        return paths.join_folders(parts, name, paths.joined(f'review/{name}'))
+    return parts[0] if parts else Path(repo) / 'engine' / 'catalogs' / name
 
 def _md(repo):
     sys.path.insert(0, str(Path(repo) / 'engine' / 'scripts'))
@@ -24,7 +39,7 @@ def frameworks(repo):
 
 def load(repo):
     md = _md(repo)
-    prov, maps, errs = md.read_all(frameworks(repo), country(repo) / 'mappings')
+    prov, maps, errs = md.read_all(frameworks(repo), list(workbooks(repo).values()))
     if errs: raise SystemExit(errs)
     out, pid2 = {}, {}
     for p in prov:
@@ -52,13 +67,18 @@ def load(repo):
                 r['coverage'] = md.DEFAULT_COVERAGE.get(r.get('relationship') or 'no_relationship', '')  # derived, as in read_all
     # keep framework sheet order as in file
     import openpyxl
+    files = workbooks(repo)
     for wb in out:
-        names = openpyxl.load_workbook(country(repo) / 'mappings' / wb, read_only=True).sheetnames
+        names = openpyxl.load_workbook(files[wb], read_only=True).sheetnames
         out[wb]['sheets'] = [n for n in names if n != md.PROV_SHEET]
     return out
 
 def save(repo, data):
     md = _md(repo)
+    files, homes = workbooks(repo), {}
+    for d in folders(repo):
+        if (d / 'data' / 'sources.csv').exists():
+            homes.update({r['id']: d for r in csv.DictReader(open(d / 'data' / 'sources.csv', encoding='utf-8'))})
     for wb, d in data.items():
         links = {}
         for fw in d.get('sheets') or list(d['links']):
@@ -71,4 +91,6 @@ def save(repo, data):
             links[fw] = rows
         for fw in d['links']:
             if fw not in links: links[fw] = d['links'][fw]
-        md.write_workbook(country(repo) / 'mappings' / wb, d['provisions'], links)
+        # a new workbook goes to the folder of its acts
+        path = files.get(wb) or homes.get(d['provisions'][0]['source_id'], country(repo)) / 'mappings' / wb
+        md.write_workbook(path, d['provisions'], links)

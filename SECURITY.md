@@ -90,4 +90,4 @@ A review in `ua/reviews/` is a file added by a pull request: each row names the 
 
 ### Build supply chain
 
-Every GitHub Action is pinned to a full commit SHA (the tag in a comment). The workflow's default rights are read-only; only the build job may write (to commit `ua/mappings/*.csv`), and only the `attest` job, which runs none of the repository's scripts, and the Pages deploy job may sign (`id-token`).
+Every GitHub Action is pinned to a full commit SHA (the tag in a comment). The workflow's default rights are read-only; only the build job may write (to commit `*/mappings/*.csv`), and only the `attest` job, which runs none of the repository's scripts, and the Pages deploy job may sign (`id-token`).

@@ -36,7 +36,7 @@ from collections import defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from paths import DATA, NAME, ROOT, SITE, once
+from paths import DATA, NAME, ROOT, SITE, kept
 import digest  # noqa: E402
 import reviews  # noqa: E402
 
@@ -65,12 +65,15 @@ def git(*args):
 
 
 def show(sha, rel):
-    """A country's file as it was in a commit, wherever it was kept then."""
-    for path in once(rel):
+    """The texts of a table as it was in a commit, wherever its rows were kept then: one file, or one per folder."""
+    texts = []
+    for path in kept(rel):
         r = subprocess.run(["git", "-C", str(ROOT), "show", f"{sha}:{path}"], capture_output=True, text=True)
         if r.returncode == 0:
-            return r.stdout
-    raise subprocess.CalledProcessError(r.returncode, r.args)
+            texts.append(r.stdout)
+    if not texts:
+        raise subprocess.CalledProcessError(r.returncode, r.args)
+    return texts
 
 
 def read_csv_text(text):
@@ -96,7 +99,7 @@ def git_events(warn):
         if git("rev-parse", "--is-shallow-repository").strip() == "true":
             warn("updates: shallow clone, so no added/edition/repealed events (CI needs fetch-depth: 0)")
             return []
-        log = git("log", "--reverse", "--format=%H %cs", "--", *once("data/sources.csv")).split("\n")
+        log = git("log", "--reverse", "--format=%H %cs", "--", *kept("data/sources.csv")).split("\n")
     except (subprocess.CalledProcessError, FileNotFoundError):
         warn("updates: no git history, so no added/edition/repealed events")
         return []
@@ -104,7 +107,7 @@ def git_events(warn):
     for line in filter(None, log):
         sha, date = line.split()
         try:
-            rows = {r["id"]: r for r in read_csv_text(show(sha, "data/sources.csv")) if r.get("id")}
+            rows = {r["id"]: r for text in show(sha, "data/sources.csv") for r in read_csv_text(text) if r.get("id")}
         except subprocess.CalledProcessError:
             continue
         if prev is None:

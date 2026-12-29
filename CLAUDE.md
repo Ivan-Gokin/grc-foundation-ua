@@ -11,14 +11,16 @@ The owner pays per token. Read the issue first, then only what it needs.
 
 - Never read these whole; use `grep -n`, then read a line range: `engine/assets/js/i18n/*.js`, `engine/assets/css/site.css`,
   `ua/data/sources.csv`, `ua/data/decisions.csv`, `ua/data/translations_*.csv`, `ua/data/owner_questions.csv`, anything in
-  `_site/`, `ua/mappings/*.xlsx` (open with openpyxl and query, do not dump).
-- Leave `docs/review-*/`, `ua/mappings/*.csv` and `ua/data/**/*.csv` out of repo-wide searches unless you need them: their
+  `_site/`, `*/mappings/*.xlsx` (open with openpyxl and query, do not dump).
+- Leave `docs/review-*/`, `*/mappings/*.csv` and `*/data/**/*.csv` out of repo-wide searches unless you need them: their
   lines are long, and one control id can return about 1 MB.
 - `engine/` holds what any country could use (site code, scripts, catalogues of frameworks and topics); `ua/` holds what is
   Ukrainian. `engine/` names no country, act, body or address of the project, not even in comments
   (`engine/scripts/country_free.py` checks). A new rule goes into `ua/data/country.json` or `ua/tools/country.py`, an
   interface text that names a law or a body into `ua/site/i18n/`, a Ukrainian row of a shared table into
-  `ua/data/additions/`. The folder's name is in `country.txt`; the project's addresses are only in `ua/data/meta.json`.
+  `ua/data/additions/`. EU, NATO and treaty acts stand in `eu/`, `nato/` and `intl/`: each act's row, provisions, text and
+  links to acts of its own folder; whom it concerns and how it gets into Ukrainian law stay in `ua/`. The build reads the
+  folders as one (`engine/scripts/paths.py`; `validate.py` checks that an act is in its folder). They are listed in `country.txt`; the project's addresses are only in `ua/data/meta.json`.
 - The site's code is `engine/assets/js/site/*.js`, one module per page; `main.js` starts it, `path.js` and `topics.js` are the
   main path. Views are `render<Name>()`; list them with `grep -rn 'function render' engine/assets/js/site`.
 - Run a single check quietly, e.g. `python3 engine/scripts/validate.py 2>&1 | grep -v WARN | tail -20`.
@@ -46,11 +48,11 @@ The owner pays per token. Read the issue first, then only what it needs.
 - No API tokens in the browser; do not solve CAPTCHAs; ask before downloading files.
 - The site is open to search engines since 2026-12-27 (the owner switched `"indexing"` in `ua/data/meta.json`); do not switch it yourself.
   A new page or guide needs its title and description in `ua/site/pages.json`.
-- `ua/mappings/*.xlsx` are canonical; `ua/mappings/*.csv` are generated copies. Review edits go through
+- `*/mappings/*.xlsx` (`ua/`, `eu/`, `nato/`) are canonical; `*/mappings/*.csv` are generated copies. Review edits go through
   `ua/tools/review/apply_ops.py`.
 - Several sessions may work here at once, so rebase on the latest `origin/main` before merging. Git cannot merge
-  `ua/mappings/*.xlsx`: take main's copy and re-apply your ops file. Then rerun what writes the derived files instead of
-  resolving them by hand: `engine/scripts/build.py` (`ua/mappings/*.csv`), `ua/tools/parameters/extract.py` and `compare.py`,
+  `*/mappings/*.xlsx`: take main's copy and re-apply your ops file. Then rerun what writes the derived files instead of
+  resolving them by hand: `engine/scripts/build.py` (`*/mappings/*.csv`), `ua/tools/parameters/extract.py` and `compare.py`,
   `engine/tools/sp800-53/derive.py`, then `engine/tools/sp800-53/crosscheck.py`. `ua/data/datapackage.json` is written by hand, so merge it as text.
 - Data posts, pages and PRs say plainly that mappings are AI-drafted («ШІ (не вичитано)») until a person reviews them.
 
