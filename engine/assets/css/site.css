@@ -1,4 +1,4 @@
-/* Compliant ISMS Kreslenyk, styled by the design system "Іван Гокін", version 2.
+/* ISMS Kreslenyk, styled by the design system "Іван Гокін", version 2.
  * Look: deco drawing on graph paper. Light theme is drafting paper with a blue grid, dark theme "Midnight" (blue-indigo) with a blue-lavender grid.
  * One accent (steel / ice blue) for labels, step numbers, big numbers and links; text itself is ink or muted.
  * Violet for arrows and connectors, series-* for categories, ramp-* for levels; coral, green, red only for states.
@@ -1785,7 +1785,7 @@ b, strong { font-weight: 600; }
 }
 
 /* the brand in capitals, in the heading font */
-.brand-name { text-transform: uppercase; letter-spacing: .06em; }
+.brand-name { text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
 /* after a download on the last step: subscribe */
 .soa-after { flex: 1 0 100%; order: -1; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; background: var(--accent-tint); padding: 10px 14px; margin: 0 0 4px; }
 .soa-after[hidden] { display: none; }
@@ -1870,7 +1870,13 @@ b, strong { font-weight: 600; }
 @media (min-width: 1181px) {
   .nav { margin-right: 0; flex: none; }
 }
-@media (min-width: 1181px) and (max-width: 1320px) { .hsearch { max-width: 340px; } }
+@media (min-width: 1181px) and (max-width: 1320px) { .brand { flex: none; } .hsearch { max-width: 340px; min-width: 120px; } }
+/* phones: the name, the search and the menu button stay on one row */
+@media (max-width: 440px) {
+  .brand { gap: 8px; }
+  .brand-name { gap: 6px; font-size: var(--fs-ui); letter-spacing: .02em; }
+}
+@media (max-width: 380px) { .brand-name .flag { display: none; } }
 @media (max-width: 1180px) and (min-width: 901px) {
   /* the search, theme and language on the first row; the sections drop to a second row, still on the right */
   .hsearch { order: 1; }

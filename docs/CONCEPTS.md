@@ -1,4 +1,4 @@
-# Concepts: what Kreslenyk is and why it works this way
+# Concepts: what ISMS Kreslenyk is and why it works this way
 
 For anyone who meets the project for the first time, in any country. No law is quoted here: the examples come from an
 invented country. How it is used: [`requirements/use-cases.md`](requirements/use-cases.md). How to build it for your

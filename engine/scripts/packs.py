@@ -194,7 +194,7 @@ def emit(data_dir, out_dir, data_version="", base_url=""):
                                   {"name": "origin", "type": "string", "description": "official (the official text) | project (written or translated by this project).",
                                    "constraints": {"enum": ["official", "project"]}}],
                                   "primaryKey": ["table", "key", "field"]}})
-        dp = {"name": f"kreslenyk-{folder}", "title": f"Compliant ISMS Kreslenyk: pack {folder}",
+        dp = {"name": f"kreslenyk-{folder}", "title": f"ISMS Kreslenyk: pack {folder}",
               "profile": "tabular-data-package", "version": data_version, "kreslenyk_pack_spec": SPEC,
               "jurisdiction": None if j == "shared" else j,
               "licenses": [{"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/"}],

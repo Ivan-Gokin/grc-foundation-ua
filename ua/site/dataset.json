@@ -1,6 +1,6 @@
 {
   "_about": "How search engines are told what the data is (schema.org Dataset on the start page). {sources}, {provisions}, {mappings}: the figures of the build.",
-  "name": "Кресленик відповідності СУІБ / Compliant ISMS Kreslenyk: Ukrainian cybersecurity legal requirements mapped to ISO/IEC 27001:2022 and NIST CSF 2.0",
+  "name": "Кресленик СУІБ / ISMS Kreslenyk: Ukrainian cybersecurity legal requirements mapped to ISO/IEC 27001:2022 and NIST CSF 2.0",
   "description": "An open register of {sources} cybersecurity legal sources that concern organisations in Ukraine (Ukrainian law, with EU and NATO acts for reference), {provisions} provisions written in the project's own words, and {mappings} links from those provisions to ISO/IEC 27001:2022 and NIST CSF 2.0 controls (NIST IR 8477 relationships), with the entity types each act and provision applies to. Most links were drafted by AI and are not yet reviewed by a person (status ai_draft). Відкритий реєстр нормативних вимог з кібербезпеки для організацій в Україні, зіставлених із заходами ISO/IEC 27001:2022 і NIST CSF 2.0.",
   "place": "Ukraine",
   "keywords": [

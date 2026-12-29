@@ -1,6 +1,6 @@
 # Working on this repository
 
-Кресленик: Ukrainian, EU and public NATO information-security requirements mapped to ISO/IEC
+Кресленик СУІБ (ISMS Kreslenyk): Ukrainian, EU and public NATO information-security requirements mapped to ISO/IEC
 27001:2022 and NIST CSF 2.0, with a site that builds a Statement of Applicability. Background is in
 `docs/HANDOFF.md`: read §1–2 only, other sections when the issue needs them. `docs/BLUEPRINT_V2.md` is
 an old plan that was not followed; do not work from it.

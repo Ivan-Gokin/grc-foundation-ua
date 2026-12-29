@@ -383,9 +383,9 @@ def ca_library(d, site):
         "name": "Сценарії ризиків (робота триває)",
         "description": "Робота триває. " + meta["note_uk"] + " Кожен сценарій - загроза (ref_id S1, S2, ...), кожна ціль контролю - "
                        "референтний контроль (S1-CO1, ...). Імовірність і вплив оцінює сама організація.",
-        "copyright": "Кресленик відповідності СУІБ, CC BY 4.0.",
+        "copyright": "Кресленик СУІБ, CC BY 4.0.",
         "version": version, "publication_date": latest.isoformat(),
-        "provider": "Кресленик відповідності СУІБ", "packager": PACKAGER,
+        "provider": "Кресленик СУІБ", "packager": PACKAGER,
         "translations": {"en": {"name": "Risk scenarios (work in progress)",
                                 "description": "Work in progress. " + meta["note_en"] + " Each scenario is a threat (ref_id S1, S2, ...), each "
                                 "control objective a reference control (S1-CO1, ...). Likelihood and impact are yours to rate."}},

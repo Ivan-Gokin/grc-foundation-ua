@@ -2,17 +2,17 @@
 >
 > **Статус:** пропозиція, підготовлена іншим ШІ-інструментом (15.12.2026). Рішення власника за нею — у issue #157; роботу розкладено в issues вех «v2.0» і «v2.1+». Версії сторонніх інструментів (Astro, CISO Assistant) перевірити перед фіксацією в специфікації.
 
-# Compliant ISMS Kreslenyk (v2) — Єдиний архітектурний та продуктовий документ
+# ISMS Kreslenyk (v2) — Єдиний архітектурний та продуктовий документ
 
 **Версія специфікації:** `0.2`  
 **Статус:** Погоджений базовий план перебудови (Pre-Code Master Blueprint)  
-**Канонічна назва:** **Compliant ISMS Kreslenyk** (*Кресленик відповідності СУІБ*)
+**Канонічна назва:** **ISMS Kreslenyk** (*Кресленик СУІБ*)
 
 ---
 
 ## 1. Візія, брендинг та структура репозиторію
 
-Проєкт зберігає канонічну назву **Compliant ISMS Kreslenyk**, візуальну айдентику інженерного креслення (`Tektur` + `IBM Plex Sans` + схема-лійка `hero-machine.svg`) та наступність із рушієм `KrEngine`, розширюючи модель до багатокраїнних компонованих пакетів даних та інтеграції з ШІ через Model Context Protocol (MCP).
+Проєкт зберігає канонічну назву **ISMS Kreslenyk**, візуальну айдентику інженерного креслення (`Tektur` + `IBM Plex Sans` + схема-лійка `hero-machine.svg`) та наступність із рушієм `KrEngine`, розширюючи модель до багатокраїнних компонованих пакетів даних та інтеграції з ШІ через Model Context Protocol (MCP).
 
 * **Монорепозиторій GitHub:** `github.com/kreslenyk/kreslenyk` (за потреби національні пакети можна виділяти в окремі репозиторії без зміни схем).
 * **Пакети та CLI:** `@kreslenyk/engine`, `@kreslenyk/compiler`, `@kreslenyk/gates`, `npx @kreslenyk/mcp`, локальний CLI `kr` (`kr scope`, `kr validate`, `kr sync`).
@@ -231,7 +231,7 @@ value_or_set := token | "(" token ( ";" token )* ")" ;
 ### 6.3. Оновлення метаданих
 * **`packs/{pack}/pack.yaml`** — створюється і підтримується вручну як джерело конфігурації пакету.
 * **`datapackage.json`** — генерується автоматично `@kreslenyk/compiler` для сумісності з Frictionless Data та архівації у Zenodo (відображає нові таблиці `presumptions.csv`, `case_law.csv`, `radar.csv`, `i18n/<lang>.csv`, `scope_unit` та поля провенансу).
-* **`CITATION.cff` та `.zenodo.json`** — оновлюються під назву *Compliant ISMS Kreslenyk* та теги релізів `data-YYYY.MM.DD`.
+* **`CITATION.cff` та `.zenodo.json`** — оновлюються під назву *ISMS Kreslenyk* та теги релізів `data-YYYY.MM.DD`.
 
 ---
 

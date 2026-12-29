@@ -1,6 +1,6 @@
 # Requirements: how they are kept
 
-What Kreslenyk is for, written so that it holds for any country. Two things implement the use cases today: the engine, and
+What ISMS Kreslenyk is for, written so that it holds for any country. Two things implement the use cases today: the engine, and
 the data of Ukraine. The use cases do not depend on either. Three kinds of text, each with its own home and its own
 pace of change:
 

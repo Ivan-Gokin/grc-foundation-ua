@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep a CISO Assistant instance up to date with the Kreslenyk libraries.
+"""Keep a CISO Assistant instance up to date with the ISMS Kreslenyk libraries.
 
 Kreslenyk publishes a CISO Assistant library for each mapped act (a framework), its mapping to ISO/IEC 27001:2022 and
 NIST CSF 2.0, and the risk scenarios (threats and reference controls). Each library has a version that goes up only

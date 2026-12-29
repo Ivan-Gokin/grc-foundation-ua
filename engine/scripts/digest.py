@@ -87,7 +87,7 @@ def atom(*, site, lang, title, feed_path, alternate, packager, stream, days, ent
          f"<title>{escape(title)}</title>", f'<link rel="self" href="{escape(base + "/" + feed_path)}"/>',
          f'<link rel="alternate" href="{escape(alternate)}"/>', f"<id>urn:{packager}:feed:{feed_path}</id>",
          f"<updated>{updated}</updated>",
-         f"<author><name>{'ISMS Compliance Kreslenyk' if lang == 'en' else 'Кресленик відповідності СУІБ'}</name></author>"]
+         f"<author><name>{'ISMS Kreslenyk' if lang == 'en' else 'Кресленик СУІБ'}</name></author>"]
     if subtitle:
         x.append(f"<subtitle>{escape(subtitle)}</subtitle>")
     for day, items in days:
