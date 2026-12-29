@@ -373,7 +373,7 @@ def bust_cache(page):
 SITE_START = ["sources.csv", "source_types.csv", "sectors.csv", "sector_groups.csv", "applicability.csv", "source_relations.csv",
               "provisions.csv", "mappings.csv", "frameworks.csv", "controls_iso27001-2022.csv", "controls_csf-2.0.csv",
               "sp800-53/profiles.csv", "policies.csv", "csf_policies.csv", "questionnaire.csv", "topics.csv", "control_topics.csv",
-              "decisions.csv", "parameters.csv", "documents.csv", "reviews.csv"]
+              "decisions.csv", "parameters.csv", "documents.csv", "reviews.csv", "approximation.csv"]
 SITE_REST = ["sp800-53/baselines_ua.csv", "sp800-53/map_csf-2.0_sp800-53r5.csv", "sp800-53/map_sp800-53r5_iso27001-2022.csv",
              "chains.csv", "chain_steps.csv", "actors.csv", "actor_relations.csv", "actor_acts.csv", "approximation.csv",
              "corpus-index.csv", "review_sample.csv", "doc_checklists.csv"]
@@ -395,7 +395,7 @@ def site_bundles(meta):
             rows = list(csv.DictReader(fh))
         cols = [c for c in (keep or (rows[0] if rows else [])) if c not in drop]
         return {"cols": cols, "rows": [[r[c] for c in cols] for r in rows]}
-    drop = {**SITE_LONG, "mappings.csv": MAP_TEXTS,
+    drop = {**SITE_LONG, "mappings.csv": MAP_TEXTS, "approximation.csv": ["assessment_uk", "assessment_en"],  # whole in rest
             "provisions.csv": [*WORDS, "act_condition_uk", "act_condition_en", "checked_edition"]}  # act-level fields: from sources.csv
     texts, notes = {"": 0}, []
     for pid, fw, ctl, *own in table("mappings.csv", keep=["provision_id", "framework_id", "control_id", *MAP_TEXTS])["rows"]:

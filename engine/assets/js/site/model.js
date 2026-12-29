@@ -1,5 +1,5 @@
 // What applies to the reader, and names of acts, controls and people's decisions. The rules are in engine.js; this passes it the reader's profile.
-import { D, GLYPH, IN_EFFECT, L, S, esc, isFallback, linkKey, t, uniq } from "./core.js";
+import { D, GLYPH, IN_EFFECT, L, S, esc, fmt, isFallback, linkKey, t, uniq } from "./core.js";
 import { isReviewed } from "./reviews.js";
 
 // ------------------------------------------------------------------ selection logic
@@ -37,10 +37,17 @@ export const whyLine = (src, p) => {
 };
 export const sourceApplies = (src, exp) => E.sourceApplies(src, exp);
 // How an EU act reaches a reader: directly (E.euWays) or through the country's own acts that carried it over
-export const EU_WAY_ALL = ["outside", "contract", "establishment", "carried"];
+export const EU_WAY_ALL = ["outside", "contract", "establishment", "carried", "planned"];
 export const carriedInto = (id) => (D.relsIn[id] || []).filter((r) => ["transposes", "applies"].includes(r.relation) && (D.sourceById[r.source_id] || {}).scope === "core"
   && D.sourceById[r.source_id].status !== "repealed");
-export const euWaysOf = (src) => E.euWays(src, null).concat(carriedInto(src.id).length ? ["carried"] : []);
+// an EU act the country has undertaken to implement (data/approximation.csv, plan_*): not a duty yet, but worth preparing for
+export const euPlan = (src) => { const a = D.approxById[src.id]; return a && a.plan_uk && a.status !== "implemented" && IN_EFFECT(src.status) ? a : null; };
+export const planWhen = (a) => {
+  if (!a.plan_by) return "";
+  const when = new Date(`${a.plan_by}-01T12:00:00`).toLocaleDateString(S.lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" });
+  return a.plan_by < new Date().toISOString().slice(0, 7) ? fmt(t("euPlanLate"), when) : when;
+};
+export const euWaysOf = (src) => E.euWays(src, null).concat(carriedInto(src.id).length ? ["carried"] : [], euPlan(src) ? ["planned"] : []);
 // the act's confidence for the reader's profile ("" / low / potential), its badge and its words in a downloaded file
 export const confOf = (src) => (src && S.sectors.length ? E.sourceConfidence(src, expandedSectors()) : "");
 export const confBadgeOf = (c) => (c ? ` <span class="badge conf-${c}" title="${esc(t("conf_" + c + "_hint"))}">${esc(t("conf_" + c))}</span>` : "");

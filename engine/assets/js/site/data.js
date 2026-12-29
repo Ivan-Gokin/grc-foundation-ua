@@ -78,6 +78,7 @@ export async function loadAll() {
   D.paramById = by(T.parameters);
   D.ckDocs = T.documents; // the documents that have a checklist
   D.decById = by(T.decisions);
+  D.approxById = by(T.approximation, "source_id"); // what the country plans to implement; the assessments come with the rest
 }
 // ------------------------------------------------------------------ the rest, when a page needs it (render.js) or in the background
 const join = (table, to) => rowsOf(table).forEach((r) => { if (to[r.id]) Object.assign(to[r.id], r); });
