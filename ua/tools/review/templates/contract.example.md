@@ -1,4 +1,4 @@
-# Review contract: Кресленик відповідності СУІБ mappings (mappings/*.xlsx)
+# Review contract: Кресленик СУІБ mappings (mappings/*.xlsx)
 
 Object under review: the provisions («Вимоги») and provision-to-control mappings in `mappings/*.xlsx` of
 https://github.com/isms-kreslenyk/isms-kreslenyk.github.io (data version at commit 5adf0ca, 2026-11-10).

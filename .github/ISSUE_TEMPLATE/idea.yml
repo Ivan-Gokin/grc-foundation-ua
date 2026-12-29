@@ -1,5 +1,5 @@
 name: Ідея чи побажання / Idea or request
-description: "Чого бракує для вашої роботи з Кресленим / What is missing for your work with Kreslenyk"
+description: "Чого бракує для вашої роботи з Креслеником / What is missing for your work with Kreslenyk"
 labels: [idea]
 body:
   - type: textarea

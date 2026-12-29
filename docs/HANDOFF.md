@@ -5,7 +5,7 @@ history: everything a new session needs is here or in the files it points to.
 
 ## 1. What the project is
 
-**Кресленик** — an open reference that maps Ukrainian (and EU, NATO public) information-security
+**Кресленик СУІБ / ISMS Kreslenyk** — an open reference that maps Ukrainian (and EU, NATO public) information-security
 requirements to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 (plus SP 800-53 names), and builds a Statement of
 Applicability for an organisation profile.
 

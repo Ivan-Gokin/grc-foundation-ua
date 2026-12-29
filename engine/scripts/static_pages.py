@@ -50,7 +50,7 @@ LEGAL_FORCE = {"in_force": "https://schema.org/InForce", "repealed": "https://sc
 
 T = {
     "uk": {
-        "site": "Кресленик відповідності СУІБ", "site_short": "Кресленик",
+        "site": "Кресленик СУІБ", "site_short": "Кресленик",
         "acts": "Акти", "acts_title": "Акти і їхні положення",
         "acts_lede": "Нормативні джерела Кресленика: для кожного акта — опис, кого він стосується, і його положення, зіставлені із заходами ISO/IEC 27001:2022 і NIST CSF 2.0. Ці сторінки працюють без JavaScript; фільтри за типом організації, експорт і Положення про застосовність — в інтерактивному сайті.",
         "interactive": "Відкрити в інтерактивному сайті", "official": "Офіційний текст", "text_here": "Текст акта в Кресленику",
@@ -91,17 +91,17 @@ T = {
         "feed": "Стрічка змін акта (Atom)", "feed_title": "{ref}: зміни",
         "rs": {"reviewed": "перевірено", "checked": "перевірено один раз", "disputed": "обговорюється"},
         "data": "Дані", "data_line": "Для аналізу: {prov} (одне положення — один рядок) і {maps} (зіставлення), з'єднуються за provision_id. Опис полів — у {pkg}; для ШІ-агентів — {llms}.",
-        "licence": "Дані — CC BY 4.0, «Кресленик відповідності СУІБ», версія даних {ver}. Довідковий матеріал, а не юридична консультація.",
+        "licence": "Дані — CC BY 4.0, «Кресленик СУІБ», версія даних {ver}. Довідковий матеріал, а не юридична консультація.",
         "preview": "Попередня версія: дані ще перевіряються. Не поширюйте посилання.",
         "preview_tiny": "Попередня версія · не поширюйте посилання",
         "desc_act": "{ref}. Положень, зіставлених із заходами ISO/IEC 27001:2022 і NIST CSF 2.0: {n}.",
-        "desc_act0": "{ref} у реєстрі Кресленика відповідності СУІБ.",
-        "title_act": "{ref}: положення і заходи ISO/IEC 27001, NIST CSF 2.0 — Кресленик",
-        "title_idx": "Акти і їхні положення — Кресленик відповідності СУІБ",
+        "desc_act0": "{ref} у реєстрі Кресленика СУІБ.",
+        "title_act": "{ref}: положення і заходи ISO/IEC 27001, NIST CSF 2.0 — Кресленик СУІБ",
+        "title_idx": "Акти і їхні положення — Кресленик СУІБ",
         "locale": "uk_UA",
     },
     "en": {
-        "site": "Compliant ISMS Kreslenyk", "site_short": "Kreslenyk",
+        "site": "ISMS Kreslenyk", "site_short": "Kreslenyk",
         "acts": "Acts", "acts_title": "Acts and their provisions",
         "acts_lede": "The legal sources in Kreslenyk: for each act, what it is, whom it concerns, and its provisions mapped to ISO/IEC 27001:2022 and NIST CSF 2.0 controls. These pages work without JavaScript; filters by type of organisation, exports and the Statement of Applicability are on the interactive site.",
         "interactive": "Open on the interactive site", "official": "Official text", "text_here": "Text of the act in Kreslenyk",
@@ -143,13 +143,13 @@ T = {
         "feed": "Feed of this act's changes (Atom)", "feed_title": "{ref}: changes",
         "rs": {"reviewed": "reviewed", "checked": "checked once", "disputed": "under discussion"},
         "data": "Data", "data_line": "For analysis: {prov} (one row per provision) and {maps} (the mappings), joined on provision_id. Fields are described in {pkg}; for AI agents, {llms}.",
-        "licence": "Data: CC BY 4.0, “Compliant ISMS Kreslenyk”, data version {ver}. A reference, not legal advice.",
+        "licence": "Data: CC BY 4.0, “ISMS Kreslenyk”, data version {ver}. A reference, not legal advice.",
         "preview": "Preview: the data is still being reviewed. Please do not share the link.",
         "preview_tiny": "Preview · please do not share the link",
         "desc_act": "{ref}. Provisions mapped to ISO/IEC 27001:2022 and NIST CSF 2.0 controls: {n}.",
-        "desc_act0": "{ref} in the register of Compliant ISMS Kreslenyk.",
-        "title_act": "{ref}: provisions and ISO/IEC 27001, NIST CSF 2.0 controls — Kreslenyk",
-        "title_idx": "Acts and their provisions — Compliant ISMS Kreslenyk",
+        "desc_act0": "{ref} in the register of ISMS Kreslenyk.",
+        "title_act": "{ref}: provisions and ISO/IEC 27001, NIST CSF 2.0 controls — ISMS Kreslenyk",
+        "title_idx": "Acts and their provisions — ISMS Kreslenyk",
         "locale": "en_GB",
     },
 }
@@ -648,6 +648,9 @@ def llms_txt(cx):
 
 
 # ---------------------------------------------------------------- sitemap and robots
+SITEMAPS = ("sitemap.xml", "sitemap-pages.xml")
+
+
 def sitemap(cx, pages):
     """pages: [(path, lastmod, {lang: path})]. The other language of a page is named in the page's own head (hreflang), not
     here: with the xhtml links a browser showed the file as one run of text."""
@@ -662,7 +665,8 @@ def robots(cx):
         return ("# Pre-release: the site is closed to crawlers. To open it, set \"indexing\": \"index\" in data/meta.json.\n"
                 "User-agent: *\nDisallow: /\n")
     return (f"# Open to everyone, search engines and AI agents alike. For an agent: {cx.site}llms.txt says what is here and\n"
-            f"# where the data is; pages that need no JavaScript are under laws/ and read/ (English: en/).\nUser-agent: *\nAllow: /\n\nSitemap: {cx.site}sitemap.xml\n")
+            f"# where the data is; pages that need no JavaScript are under laws/ and read/ (English: en/).\nUser-agent: *\nAllow: /\n\n"
+            + "".join(f"Sitemap: {cx.site}{name}\n" for name in SITEMAPS))
 
 
 # ---------------------------------------------------------------- the switch on the SPA
@@ -748,7 +752,7 @@ def text_pages(cx, html_of):
                 node["dateModified"] = day
         crumbs = f'<a href="{home_of(root, lang)}">{esc(w["site"])}</a> › ' + (f'<a href="{root}{texts.path_of("", lang)}">{esc(w["index"])}</a> › {esc(title)}' if slug else esc(w["index"]))
         other = "en" if lang == "uk" else "uk"
-        write_page(cx, path, head(cx, lang, f"{title} — {w['site']}", desc, path, root, alt, {"@context": "https://schema.org", **node}, "article" if slug else "website")
+        write_page(cx, path, head(cx, lang, f"{title} — {T[lang]['site']}", desc, path, root, alt, {"@context": "https://schema.org", **node}, "article" if slug else "website")
                    + frame(cx, lang, root, root + alt[other], crumbs, body))
     title, desc = texts.PAGES["home"]["en"]
     ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": cx.site + "en/", "url": cx.site + "en/", "name": title, "description": desc, "inLanguage": "en",
@@ -788,7 +792,10 @@ def write_all(out, meta, provisions, mappings, share=None):
     for path, lang, alts, day in texts.listed():
         if (out / path / "index.html").exists():
             entries.append((path, day or meta.get("date", ""), alts))
-    (out / "sitemap.xml").write_text(sitemap(cx, entries), encoding="utf-8")
+    # the same list under a second name: Google Search Console can keep "Couldn't fetch" for sitemap.xml on *.github.io
+    # addresses though the file opens; a name it has not tried yet is the only thing a site can change there
+    for name in SITEMAPS:
+        (out / name).write_text(sitemap(cx, entries), encoding="utf-8")
     (out / "robots.txt").write_text(robots(cx), encoding="utf-8")
     (out / "llms.txt").write_text(llms_txt(cx), encoding="utf-8")
     apply_csp(out)

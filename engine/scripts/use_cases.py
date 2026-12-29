@@ -84,7 +84,7 @@ def check(rows):
 
 def page(rows):
     out = ["<!-- Built from use-cases.csv by engine/scripts/use_cases.py. Do not edit by hand. -->", "", "# Use cases", "",
-           "What users get done with Kreslenyk, in any legal system. Today the engine and the data of one country implement "
+           "What users get done with ISMS Kreslenyk, in any legal system. Today the engine and the data of one country implement "
            "the use cases, and \"Built\" describes that. An **act** is any source of a binding rule, not only a law.", "",
            "To change a use case, edit [`use-cases.csv`](use-cases.csv); see [`README.md`](README.md). The ideas behind the "
            "words are in [`../CONCEPTS.md`](../CONCEPTS.md), and real acts in [`examples/`](examples/).", "",

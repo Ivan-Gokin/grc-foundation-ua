@@ -1,4 +1,4 @@
-/* Compliant ISMS Kreslenyk: the site's guards for what it writes out and what it puts into the page (SECURITY.md).
+/* ISMS Kreslenyk: the site's guards for what it writes out and what it puts into the page (SECURITY.md).
  *   csvCell(v)        one CSV cell, quoted when needed, with a cell a spreadsheet would run as a formula made text
  *   csvPlain(v)       the reverse of that one change, for files the site reads back (review files, outcomes)
  *   sanitizeHtml(el)  strips <script> and other active elements, on*= attributes and javascript: links from HTML

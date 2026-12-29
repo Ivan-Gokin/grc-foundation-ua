@@ -277,7 +277,7 @@ def export(out_dir, meta, sources, types, sectors, provisions, mappings, appl=()
             desc_uk += "\n\nВинятки: " + exc_uk
         if s.get("mapping_scope_uk"):
             desc_uk += "\n\nОбсяг зіставлення: " + s["mapping_scope_uk"]
-        src_uk = f"\n\nДжерело: Кресленик відповідності СУІБ ({meta['site_url']}), дані {{data}}. Офіційний текст: {s.get('url', '')}"
+        src_uk = f"\n\nДжерело: Кресленик СУІБ ({meta['site_url']}), дані {{data}}. Офіційний текст: {s.get('url', '')}"
         desc_en = s.get("description_en", "")
         if s.get("act_condition_en"):
             desc_en += "\n\nCondition for the whole act: " + s["act_condition_en"]
@@ -285,7 +285,7 @@ def export(out_dir, meta, sources, types, sectors, provisions, mappings, appl=()
             desc_en += "\n\nExceptions: " + exc_en
         if s.get("mapping_scope_en"):
             desc_en += "\n\nWhat the mapping covers: " + s["mapping_scope_en"]
-        src_en = f"\n\nSource: Compliant ISMS Kreslenyk ({meta['site_url']}), data {{data}}. Official text: {s.get('url', '')}"
+        src_en = f"\n\nSource: ISMS Kreslenyk ({meta['site_url']}), data {{data}}. Official text: {s.get('url', '')}"
         # CISO Assistant keeps names to 200 characters; the full title stays in the description
         name_uk = short(f"{s['short_ref_uk']}: {s['title_uk']}", 195)
         name_en = short(f"{s.get('short_ref_en') or s['short_ref_uk']}: {s.get('title_en') or s['title_uk']}", 195)
@@ -302,11 +302,11 @@ def export(out_dir, meta, sources, types, sectors, provisions, mappings, appl=()
         provider = issuer.get("issuer_uk") or ""
         lib = {"urn": lib_urn, "locale": "uk", "ref_id": sid, "name": name_uk, "description": desc_uk,
                "copyright": rules().OFFICIAL_TEXTS["uk"] + " Структура, "
-                            "короткі формулювання і зіставлення: Кресленик відповідності СУІБ, CC BY 4.0.",
+                            "короткі формулювання і зіставлення: Кресленик СУІБ, CC BY 4.0.",
                "version": 0, "publication_date": "", "provider": provider, "packager": PACKAGER,
                "translations": {"en": {"name": name_en, "description": desc_en,
                                        "copyright": rules().OFFICIAL_TEXTS["en"] + " Structure, "
-                                                    "short wording and mappings: Compliant ISMS Kreslenyk, CC BY 4.0."}},
+                                                    "short wording and mappings: ISMS Kreslenyk, CC BY 4.0."}},
                "objects": {"framework": framework}}
         code = {n["urn"]: n["urn"].rsplit(":", 1)[1] for n in nodes}
         items = {code[n["urn"]]: digest(n, 10) for n in nodes}
@@ -371,7 +371,7 @@ def export(out_dir, meta, sources, types, sectors, provisions, mappings, appl=()
                     "name": short(f"Зіставлення: {s['short_ref_uk']} ↔ ISO/IEC 27001:2022, NIST CSF 2.0", 195),
                     "description": "Зіставлення положень акта із заходами ISO/IEC 27001:2022 і підкатегоріями NIST CSF 2.0 "
                                    "(NIST IR 8477), в обидва боки.",
-                    "copyright": "Кресленик відповідності СУІБ, CC BY 4.0.",
+                    "copyright": "Кресленик СУІБ, CC BY 4.0.",
                     "version": 0, "publication_date": "", "provider": provider, "packager": PACKAGER,
                     "dependencies": [lib_urn, "urn:intuitem:risk:library:iso27001-2022",
                                      "urn:intuitem:risk:library:nist-csf-2.0"],

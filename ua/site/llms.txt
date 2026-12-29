@@ -1,8 +1,8 @@
-# Кресленик відповідності СУІБ / Compliant ISMS Kreslenyk
+# Кресленик СУІБ / ISMS Kreslenyk
 
 > Open reference of cybersecurity legal requirements for organisations in Ukraine: which acts apply to an organisation, what each provision requires (in the project's own words), and which ISO/IEC 27001:2022 and NIST CSF 2.0 controls meet it. Відкритий довідник вимог кібербезпеки для організацій в Україні: які акти застосовні, що вимагає кожне положення, якими заходами ISO/IEC 27001:2022 і NIST CSF 2.0 це виконати.
 {pre}
-Data version {version} ({date}): {sources} legal sources, {acts} of them with provisions; {provisions} provisions; {mappings} provision-to-control mappings. Data licence: CC BY 4.0, credit "Compliant ISMS Kreslenyk, data version {version}, {site}". Code: Apache-2.0. A reference, not legal advice.
+Data version {version} ({date}): {sources} legal sources, {acts} of them with provisions; {provisions} provisions; {mappings} provision-to-control mappings. Data licence: CC BY 4.0, credit "ISMS Kreslenyk, data version {version}, {site}". Code: Apache-2.0. A reference, not legal advice.
 
 **Status / статус.** {ai} of the {mappings} mappings were drafted by AI and have not been reviewed by a person: `review_status = ai_draft`, shown on the site as «ШІ (не вичитано)» (AI, not reviewed). Cite them as drafts and check against the act's official text. `imported` and `reviewed` rows come from people.
 

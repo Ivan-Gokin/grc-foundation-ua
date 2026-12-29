@@ -1,6 +1,6 @@
 # How to contribute
 
-<p class="chapter-lead">Compliant ISMS Kreslenyk is a non-commercial open project. Its quality depends on other GRC practitioners taking part: people who know the acts, apply the controls in practice and notice what is wrong or missing.</p>
+<p class="chapter-lead">ISMS Kreslenyk is a non-commercial open project. Its quality depends on other GRC practitioners taking part: people who know the acts, apply the controls in practice and notice what is wrong or missing.</p>
 
 ## Where help is needed most
 

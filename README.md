@@ -1,4 +1,4 @@
-# Кресленик відповідності СУІБ / Compliant ISMS Kreslenyk
+# Кресленик СУІБ / ISMS Kreslenyk
 
 «Кресленик» — українською «креслення, blueprint». / *Kreslenyk* is Ukrainian for "blueprint".
 
@@ -62,7 +62,7 @@ GRC_FETCH_PUBLISHED=0 python3 engine/scripts/build.py
 Дві ліцензії, обидві дозволяють використовувати, змінювати і поширювати проєкт, зокрема комерційно:
 
 - **код** — [Apache-2.0](LICENSE): `engine/scripts/`, `engine/tools/`, `ua/tools/`, `engine/assets/js/`, `engine/assets/css/`, `ua/site/`, `.github/`;
-- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, якщо вказати джерело: «Кресленик відповідності СУІБ, версія даних <версія>, https://isms-kreslenyk.github.io/».
+- **дані й тексти** — [CC BY 4.0](LICENSE-DATA): усе інше, зокрема `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, якщо вказати джерело: «Кресленик СУІБ, версія даних <версія>, https://isms-kreslenyk.github.io/».
 
 Код до 2026-12-03 поширювався під CC BY 4.0; ті версії лишаються доступними на тих умовах.
 
@@ -141,7 +141,7 @@ The rest of this file is for those who maintain the repository.
 Two licences, both of which let you use, change and share the project, including commercially:
 
 - **code**: [Apache-2.0](LICENSE): `engine/scripts/`, `engine/tools/`, `ua/tools/`, `engine/assets/js/`, `engine/assets/css/`, `ua/site/`, `.github/`;
-- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, as long as you credit the source: "Compliant ISMS Kreslenyk, data version <version>, https://isms-kreslenyk.github.io/".
+- **data and texts**: [CC BY 4.0](LICENSE-DATA): everything else, including `ua/data/`, `ua/mappings/`, `ua/content/`, `ua/scenarios/`, `docs/`, as long as you credit the source: "ISMS Kreslenyk, data version <version>, https://isms-kreslenyk.github.io/".
 
 Until 2026-12-03 the code was distributed under CC BY 4.0; those versions remain available on those terms.
 

@@ -103,7 +103,7 @@ def requirements_catalog(lang, sources, provisions, version, now):
         link = s["eli"] if s["eli"].startswith("http") else SITE_URL + s["eli"]
         g["links"] = [{"href": link, "rel": "reference"}] + ([{"href": s["url"], "rel": "alternate"}] if s.get("url") else [])
         groups.append(g)
-    title = {"uk": "Кресленик відповідності СУІБ: вимоги актів", "en": "Compliant ISMS Kreslenyk: requirements of the acts"}[lang]
+    title = {"uk": "Кресленик СУІБ: вимоги актів", "en": "ISMS Kreslenyk: requirements of the acts"}[lang]
     return {"catalog": {"uuid": uid("catalog", "requirements", lang), "metadata": metadata(title, version, now,
             "AI drafts, not yet reviewed by a person unless a mapping says so. Data: CC BY 4.0."), "groups": groups}}
 
@@ -159,7 +159,7 @@ def mapping_collection(fw, sources, provisions, mappings, version, now):
                       "target-resource": {"type": "catalog", "href": f"kreslenyk-{fw}.catalog.json"},
                       "props": [prop("source-id", s["id"])], "maps": maps})
     return {"mapping-collection": {
-        "uuid": uid("mapping-collection", fw), "metadata": metadata(f"Compliant ISMS Kreslenyk: requirements mapped to {fw}", version, now),
+        "uuid": uid("mapping-collection", fw), "metadata": metadata(f"ISMS Kreslenyk: requirements mapped to {fw}", version, now),
         "provenance": {"method": "automation", "matching-rationale": "semantic", "status": "draft",
                        "mapping-description": "Requirements of legal acts mapped to framework controls by AI and checked by AI "
                                               "hostile review, with NIST IR 8477 set-theory relationships (the requirement is the "

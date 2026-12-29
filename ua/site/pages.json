@@ -3,7 +3,7 @@
   "texts": {"guide": ["roles", "compliance", "risk", "grc", "ai", "scenario", "glossary"], "articles": ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"]},
   "home": {
     "uk": ["Кресленик СУІБ: вимоги законів України, ISO 27001, NIST CSF", "Дізнайтеся, які закони й нормативні акти з кібербезпеки поширюються на вашу організацію, і заберіть безкоштовну заготовку положення про застосовність за ISO/IEC 27001 чи NIST CSF 2.0."],
-    "en": ["Kreslenyk: Ukrainian cybersecurity law mapped to ISO 27001 and NIST CSF", "See which Ukrainian cybersecurity acts bind your organisation, mapped to ISO/IEC 27001:2022 and NIST CSF 2.0, and take away a free draft Statement of Applicability."]
+    "en": ["ISMS Kreslenyk: Ukrainian cybersecurity law mapped to ISO 27001 and NIST CSF", "See which Ukrainian cybersecurity acts bind your organisation, mapped to ISO/IEC 27001:2022 and NIST CSF 2.0, and take away a free draft Statement of Applicability."]
   },
   "craft": {
     "uk": ["Побудувати СУІБ за вимогами закону: чотири кроки", "Кілька запитань про організацію, і ви бачите свою СУІБ за темами: що робити, у який строк і в якому акті це записано. Результат — в Excel або CISO Assistant. Відповіді не надсилаються."]
@@ -40,8 +40,8 @@
     "en": ["Method: how the acts are mapped to ISO 27001 and NIST CSF", "How to read the mappings, who checked them, how the data is updated, and how to use it for analysis or import it into GRC systems."]
   },
   "about": {
-    "uk": ["Про проєкт Кресленик і мапа органів кібербезпеки", "Для чого Кресленик, у якому стані дані, хто за що відповідає в національній системі кібербезпеки України і що буде далі."],
-    "en": ["About Kreslenyk and who is who in Ukrainian cybersecurity", "What Kreslenyk is for, the state of its data, which bodies do what in Ukraine's national cybersecurity system, and what comes next."]
+    "uk": ["Про Кресленик СУІБ і мапа органів кібербезпеки", "Для чого Кресленик, у якому стані дані, хто за що відповідає в національній системі кібербезпеки України і що буде далі."],
+    "en": ["About ISMS Kreslenyk and who is who in Ukrainian cybersecurity", "What Kreslenyk is for, the state of its data, which bodies do what in Ukraine's national cybersecurity system, and what comes next."]
   },
   "contribute": {
     "uk": ["Як долучитися: вичитати зіставлення актів", "Рецензія десяти зіставлень займає 15–20 хвилин. Оберіть акт, який знаєте, або надішліть помилку{scen}, новий акт чи сценарій атаки{/scen}{noscen} чи новий акт{/noscen}."],

@@ -308,7 +308,7 @@ def export(out, site, sources, provisions, frameworks, law_events, today, warn=p
             ref = w.ref(sid, lang)
             xml = digest.atom(
                 site=site, lang=lang, feed_path=path, alternate=w.page(sid, lang), packager=PACKAGER, stream="act", days=days,
-                title=f"{ref}: {'changes' if lang == 'en' else 'зміни'} — {'Compliant ISMS Kreslenyk' if lang == 'en' else 'Кресленик відповідності СУІБ'}",
+                title=f"{ref}: {'changes' if lang == 'en' else 'зміни'} — {'ISMS Kreslenyk' if lang == 'en' else 'Кресленик СУІБ'}",
                 subtitle=("New wordings, provisions and mappings added, changed and removed, legal parameters changed. One entry a day."
                           if lang == "en" else
                           "Нові редакції, додані, змінені й вилучені положення та відповідності, змінені параметри за законом. Один запис на день."),
