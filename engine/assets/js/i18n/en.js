@@ -360,7 +360,7 @@ window.GRC_I18N.en = {
   acColGroup: "Kind of document", acColAll: "Total",
   tabCountHint: "Acts in the register: {0}; in force with requirements: {1}",
   inviteKicker: "Help check the mappings",
-  inviteNone: "All {0} mappings were drafted by AI. One person cannot check that many: help is needed from those who know the acts.",
+  inviteNone: "By default, AI drafts the mappings. There are {0} of them, too many for one person to check: help is needed from those who know the acts.",
   inviteDone: "Mappings already checked by a person: {0} of {1}.",
   inviteActs: "Acts checked in full: {0}.",
   inviteOnce: "Mappings a person has checked at least once: {0} of {1}; the second check is still to come.",

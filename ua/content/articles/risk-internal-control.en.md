@@ -92,7 +92,7 @@ The real overlap of regimes is in the **public sector**. A budget fund manager r
 ## 8. What is already on the site
 
 - Two chains in the register: ["Cybersecurity risk assessment"](sources#scope=core&at=chain-risk-assessment) and ["Internal control"](sources#scope=core&at=chain-internal-control).
-- Mapped to ISO/IEC 27001 and CSF 2.0: Methodology No. 402 (Sections I–VII, 68 rows), NBU Regulations No. 88 and No. 64, Regulation No. 95, Basic Principles No. 1062, Law No. 2121-III, General Requirements No. 518 and Minimum requirements No. 373. All mappings were drafted by AI and have not yet been reviewed by a person.
+- Mapped to ISO/IEC 27001 and CSF 2.0: Methodology No. 402 (Sections I–VII, 68 rows), NBU Regulations No. 88 and No. 64, Regulation No. 95, Basic Principles No. 1062, Law No. 2121-III, General Requirements No. 518 and Minimum requirements No. 373. By default, AI drafts the mappings, and no person has reviewed them yet.
 - How to assess risk beyond the legal minimum: the [Risk](guide#c=risk) chapter of the guide; how to integrate management systems: [GRC engineering](guide#c=grc).
 
 ## 9. Sources
