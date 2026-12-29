@@ -2578,16 +2578,17 @@
  "urn:isms-kreslenyk:risk:library:mapping-ua-moj-1000-2015": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "01eb0678eec217e27005dad463e9dca36dc7904793868a0a907c6f4806f1735f",
+  "fingerprint": "c514905ecb30710d78685ea09bd221ebc182e4e2868b37b1eeb94b72a5a4e342",
   "items": {
-   "r16": "776daf1fc2 розд. XVI пп. 4–6",
+   "r16": "e76747786c розд. XVI пп. 4–6",
+   "r16-ev": "c2f50613bf розд. XVI пп. 4, 5",
    "r3-p2": "e4d12dae97 розд. II гл. 8 п. 11; розд. III гл. 7 пп. 1, 2",
    "r4-3": "19886b2531 розд. I п. 14; розд. IV гл. 3 пп. 2, 3, 5–8; розд. V гл. 2…",
    "r8": "3a2854137e розд. VIII гл. 1 пп. 8, 9, 11; гл. 2 пп. 2, 3; гл. 3 пп. 1…"
   },
-  "note_en": "Changes in version 2026122901 (data data-2026.12.29): mappings unchanged; the description changed.",
-  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29): зіставлення без змін, змінено опис.",
-  "version": 2026122901
+  "note_en": "Changes in version 2026122902 (data data-2026.12.29), mappings of provisions: 1 added (розд. XVI пп. 4, 5); 1 changed (розд. XVI пп. 4–6).",
+  "note_uk": "Зміни у версії 2026122902 (дані data-2026.12.29), зіставлення положень: додано 1 (розд. XVI пп. 4, 5); змінено 1 (розд. XVI пп. 4–6).",
+  "version": 2026122902
  },
  "urn:isms-kreslenyk:risk:library:mapping-ua-nbu-123-2024": {
   "data": "data-2026.12.29",
@@ -6385,16 +6386,17 @@
  "urn:isms-kreslenyk:risk:library:ua-moj-1000-2015": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "d5123f768201f35e7869d13ef613ac989df7c82709413e3b8ab48348eb3b76c6",
+  "fingerprint": "1718bddb1ff10b898e098e06f4ed824968da25fe33bb190c938a362cdccd610e",
   "items": {
-   "r16": "acb840da17 розд. XVI пп. 4–6",
+   "r16": "f874fbc4c4 розд. XVI пп. 4–6",
+   "r16-ev": "06bc842c76 розд. XVI пп. 4, 5",
    "r3-p2": "64946538a9 розд. II гл. 8 п. 11; розд. III гл. 7 пп. 1, 2",
    "r4-3": "0a92300536 розд. I п. 14; розд. IV гл. 3 пп. 2, 3, 5–8; розд. V гл. 2…",
    "r8": "3cb612c2ff розд. VIII гл. 1 пп. 8, 9, 11; гл. 2 пп. 2, 3; гл. 3 пп. 1…"
   },
-  "note_en": "Changes in version 2026122901 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026122901
+  "note_en": "Changes in version 2026122902 (data data-2026.12.29), requirements: 1 added (розд. XVI пп. 4, 5); 1 changed (розд. XVI пп. 4–6).",
+  "note_uk": "Зміни у версії 2026122902 (дані data-2026.12.29), вимоги: додано 1 (розд. XVI пп. 4, 5); змінено 1 (розд. XVI пп. 4–6).",
+  "version": 2026122902
  },
  "urn:isms-kreslenyk:risk:library:ua-nbu-123-2024": {
   "data": "data-2026.12.29",

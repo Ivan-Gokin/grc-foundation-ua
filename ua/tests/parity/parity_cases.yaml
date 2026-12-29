@@ -54,7 +54,7 @@ cases:
   - id: no-profile/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":[],"st":{"sectors":[],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":2425,"sha256":"4e1d31ce1a269ac40c24d7ce2da6555e70e66a0619e4c7536b09d33e5bbf2da5"}
+    expect: {"count":2426,"sha256":"84674e52b7e57ade4d8a4284a302fd1e167275ff35f29e7c370cfd416a72f7b0"}
   - id: no-profile/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":[],"st":{"sectors":[],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -114,7 +114,7 @@ cases:
   - id: bank/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["banks","personal-data"],"st":{"sectors":["banks","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":557,"sha256":"08801cdc824dfcea52bc2ecd3c7348cbc47f5f71fa51bd6106b32413dab67520"}
+    expect: {"count":558,"sha256":"d7a9e35ea69bd1117bf4f2b2cd95e62e6065ed44f8e386378cf1f8a97b20eb62"}
   - id: bank/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["banks","personal-data"],"st":{"sectors":["banks","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -174,7 +174,7 @@ cases:
   - id: ki-operator/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["ki","cii-1-2","telecom","personal-data"],"st":{"sectors":["ki","cii-1-2","telecom","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":570,"sha256":"a82ab68202c9ae281a158b5fd19d7e29d6d6857a9ca02812099dc825d68561e3"}
+    expect: {"count":571,"sha256":"223828dc00efabceab2e5f4457caf2a368e2a9416ac4a90468d8786301573227"}
   - id: ki-operator/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["ki","cii-1-2","telecom","personal-data"],"st":{"sectors":["ki","cii-1-2","telecom","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -234,7 +234,7 @@ cases:
   - id: authority/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["state-bodies","public-sir","personal-data"],"st":{"sectors":["state-bodies","public-sir","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":951,"sha256":"a443f417c30f2bc485cb86df1253973399272c93357ca191caf687d01820f626"}
+    expect: {"count":952,"sha256":"f69a086da928e2d299e30aca743a67e75e3e543c47e14d460aaee252e07282e3"}
   - id: authority/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["state-bodies","public-sir","personal-data"],"st":{"sectors":["state-bodies","public-sir","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -294,7 +294,7 @@ cases:
   - id: cloud-provider/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cloud","ict-suppliers","personal-data"],"st":{"sectors":["cloud","ict-suppliers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":218,"sha256":"9749ef614ac2452df041c739474b71126b38ee8fc8f941e3187d0b86670e7d5e"}
+    expect: {"count":219,"sha256":"f19aa472070c8df6e83cad72122c06064ee42754dfbd1c95974acaeffab20a68"}
   - id: cloud-provider/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cloud","ict-suppliers","personal-data"],"st":{"sectors":["cloud","ict-suppliers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -354,7 +354,7 @@ cases:
   - id: private-company/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["personal-data","cloud-users"],"st":{"sectors":["personal-data","cloud-users"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":137,"sha256":"44fc373defe63045afc6ec512d673e4c844af7118fe7fd8c45d67c95f05ca646"}
+    expect: {"count":138,"sha256":"26e2f5aac53a714e557b4f1335aa95a2f7d0ed5ce40e4c3e2d97309d8b8ec2f9"}
   - id: private-company/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["personal-data","cloud-users"],"st":{"sectors":["personal-data","cloud-users"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -414,7 +414,7 @@ cases:
   - id: payment-institution/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["payment-providers","personal-data"],"st":{"sectors":["payment-providers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":383,"sha256":"012d66db0757e0422efc6f421664a961e400111b7ad14ef353596c3bf8d10601"}
+    expect: {"count":384,"sha256":"58a2bf9fa16a7fe9c21ecf3ae05b627c6dfc3396b7bca69ebf84fa37889476a7"}
   - id: payment-institution/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["payment-providers","personal-data"],"st":{"sectors":["payment-providers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -474,7 +474,7 @@ cases:
   - id: saas-eu/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cloud","personal-data","eu-customers","eu-digital"],"st":{"sectors":["cloud","personal-data","eu-customers","eu-digital"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":325,"sha256":"39d67e351cd113eb114d4413abd2a33958cfd283b599148cf7f823dd5d87c3b8"}
+    expect: {"count":326,"sha256":"6b67a5b2b7e7d412af19696b0188fd26623b534a65ee700282e7437c61e58c47"}
   - id: saas-eu/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cloud","personal-data","eu-customers","eu-digital"],"st":{"sectors":["cloud","personal-data","eu-customers","eu-digital"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -534,7 +534,7 @@ cases:
   - id: saas-eu-small/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cloud","personal-data","eu-customers","eu-digital","size-small"],"st":{"sectors":["cloud","personal-data","eu-customers","eu-digital","size-small"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":325,"sha256":"39d67e351cd113eb114d4413abd2a33958cfd283b599148cf7f823dd5d87c3b8"}
+    expect: {"count":326,"sha256":"6b67a5b2b7e7d412af19696b0188fd26623b534a65ee700282e7437c61e58c47"}
   - id: saas-eu-small/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cloud","personal-data","eu-customers","eu-digital","size-small"],"st":{"sectors":["cloud","personal-data","eu-customers","eu-digital","size-small"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -594,7 +594,7 @@ cases:
   - id: motor-insurance-bureau/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["nbu-ecbd","personal-data","ki"],"st":{"sectors":["nbu-ecbd","personal-data","ki"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":360,"sha256":"ebec3a8065a36184cf806f4f502b423d41f80b4f67b492eebad87221069ffa23"}
+    expect: {"count":361,"sha256":"a2fd3edf2de197f1d26535bb131986225ac6b11c8f200731b7ccfd742c608fae"}
   - id: motor-insurance-bureau/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["nbu-ecbd","personal-data","ki"],"st":{"sectors":["nbu-ecbd","personal-data","ki"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -654,7 +654,7 @@ cases:
   - id: gatekeeper/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["eu-gatekeeper","platforms","personal-data"],"st":{"sectors":["eu-gatekeeper","platforms","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":140,"sha256":"75f0706e7008c2e3f1142d3f739ec1d8a45e2d74a828f1d36ba2cf2c53fee89e"}
+    expect: {"count":141,"sha256":"146f0f2b750f69df8dc1ab5694fb04b3cc6ac9929ff0ec81d93e25817b8609f8"}
   - id: gatekeeper/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["eu-gatekeeper","platforms","personal-data"],"st":{"sectors":["eu-gatekeeper","platforms","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -714,7 +714,7 @@ cases:
   - id: ict-to-eu-finance/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["ict-suppliers","eu-fin-ict"],"st":{"sectors":["ict-suppliers","eu-fin-ict"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":141,"sha256":"b3dd1b96aecbcb0d1c70abc5e854434614af65975c9b6ab9134fa3d0436ecf2a"}
+    expect: {"count":142,"sha256":"4428caeef3c25e63b5083ad7d0d43d209d14ad9b0bfaca0fad5d5ebcbe717570"}
   - id: ict-to-eu-finance/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["ict-suppliers","eu-fin-ict"],"st":{"sectors":["ict-suppliers","eu-fin-ict"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -774,7 +774,7 @@ cases:
   - id: ai-provider-eu/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["ai","eu-products"],"st":{"sectors":["ai","eu-products"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":165,"sha256":"207b035d8ebf3b380156c6ec2e8163a2b87ae2e6fbeb9fe0b4756c4f10ee7397"}
+    expect: {"count":166,"sha256":"0a28a468dfb54604215069d1378816ff7f48563f612b9321582104eb0255c44e"}
   - id: ai-provider-eu/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["ai","eu-products"],"st":{"sectors":["ai","eu-products"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -834,7 +834,7 @@ cases:
   - id: ai-deployer-eu/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["ai-users","eu-ai"],"st":{"sectors":["ai-users","eu-ai"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":149,"sha256":"a13107ba41a7cf8712efd802d77f8a0ea8df61e44a1b5c5c7f9a14f33850f0e7"}
+    expect: {"count":150,"sha256":"eeda3f0fc7e9221546ff9a8753ef404176a1881c9e99359331ed38d21ee9a5c4"}
   - id: ai-deployer-eu/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["ai-users","eu-ai"],"st":{"sectors":["ai-users","eu-ai"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -894,7 +894,7 @@ cases:
   - id: platform-eu/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["platforms","eu-digital"],"st":{"sectors":["platforms","eu-digital"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":221,"sha256":"bfef6ecd36b4d5597314520ad11a911a05d232d62ac53757e5f1c9cf929a49ba"}
+    expect: {"count":222,"sha256":"46b22d0f47d714c361f66ee52d84aa5e82212abff41017a84f3b58ec6ffff60a"}
   - id: platform-eu/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["platforms","eu-digital"],"st":{"sectors":["platforms","eu-digital"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -954,7 +954,7 @@ cases:
   - id: iot-vendor-eu/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["vendors","eu-products"],"st":{"sectors":["vendors","eu-products"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":204,"sha256":"23f5cb15f5785fe3d267b83693da5d6dcaf416ebe0de33d7a6414107cbe3d13d"}
+    expect: {"count":205,"sha256":"e6e559e51fe06e703cbfcab8b1609a64076d188117d5f2aceb4d1fbbfbb8d85c"}
   - id: iot-vendor-eu/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["vendors","eu-products"],"st":{"sectors":["vendors","eu-products"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1014,7 +1014,7 @@ cases:
   - id: defence-industry/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["defence-industry","state-secrets","nato-info","cii-1-2"],"st":{"sectors":["defence-industry","state-secrets","nato-info","cii-1-2"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":669,"sha256":"d6646dbb599a21112f94f9c33c196e66e97a24e932188591dfc8416ecc5d4bd1"}
+    expect: {"count":670,"sha256":"9dcd8fa31d0e2c977e064e7819ffd7f54bfe78623e98ca86b7d67d67af2f8800"}
   - id: defence-industry/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["defence-industry","state-secrets","nato-info","cii-1-2"],"st":{"sectors":["defence-industry","state-secrets","nato-info","cii-1-2"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1074,7 +1074,7 @@ cases:
   - id: hospital/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["health","personal-data","cii-3-4","cloud-users"],"st":{"sectors":["health","personal-data","cii-3-4","cloud-users"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":557,"sha256":"3e549de285b65f7992696b4958474c99fde72e37e6f5d24167302e2ab06a5d93"}
+    expect: {"count":558,"sha256":"de7c17e859e60e519a4e3cecdf5ac33a03d758922c82d2abcb66591fb52d4750"}
   - id: hospital/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["health","personal-data","cii-3-4","cloud-users"],"st":{"sectors":["health","personal-data","cii-3-4","cloud-users"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1134,7 +1134,7 @@ cases:
   - id: municipal-enterprise/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["public-sector","personal-data","public-restricted","public-sir"],"st":{"sectors":["public-sector","personal-data","public-restricted","public-sir"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":847,"sha256":"e731d188e19b0c99f175ee34a3fce6e6d5ff94041e845850f5f4ebfb404fedb9"}
+    expect: {"count":848,"sha256":"cc3abed5e76f6e824b1771ee7b3f19c9c73ab177a82e6cb51803270d5771e1c9"}
   - id: municipal-enterprise/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["public-sector","personal-data","public-restricted","public-sir"],"st":{"sectors":["public-sector","personal-data","public-restricted","public-sir"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1194,7 +1194,7 @@ cases:
   - id: insurer/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["insurers","personal-data"],"st":{"sectors":["insurers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":233,"sha256":"8a9082c357313d29ef62647b15e4d4db745382c0396c4d71ae34885ead70664b"}
+    expect: {"count":234,"sha256":"3a0594628d6a92fdcd2eefe754a0504d1a0122a25cbf8985857f20b25ca6dc77"}
   - id: insurer/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["insurers","personal-data"],"st":{"sectors":["insurers","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1254,7 +1254,7 @@ cases:
   - id: bank-secrets/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["banks","personal-data","state-secrets"],"st":{"sectors":["banks","personal-data","state-secrets"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":791,"sha256":"4d457b9f849423607b792b4c8e78ed51515610671438f41e299e5feb3209c7dc"}
+    expect: {"count":792,"sha256":"0abebe74361da12ab2baee3a1cdd53427a50ed05f5c476e5cf1d1e11d8a0796a"}
   - id: bank-secrets/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["banks","personal-data","state-secrets"],"st":{"sectors":["banks","personal-data","state-secrets"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1314,7 +1314,7 @@ cases:
   - id: state-railway/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["state-companies","ki","kii","cii-1-2","ics","personal-data"],"st":{"sectors":["state-companies","ki","kii","cii-1-2","ics","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":588,"sha256":"299f25046ede2ee5d9384f5abd20969fa3ae55d459c992eb5dcf94bec2dbff25"}
+    expect: {"count":589,"sha256":"93faaaa0639442f27cf882606970477e6769dd4ec0c2772e0568bbfe4a0b7a2e"}
   - id: state-railway/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["state-companies","ki","kii","cii-1-2","ics","personal-data"],"st":{"sectors":["state-companies","ki","kii","cii-1-2","ics","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1374,7 +1374,7 @@ cases:
   - id: private-railway/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["ki","kii","cii-1-2","ics","personal-data"],"st":{"sectors":["ki","kii","cii-1-2","ics","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":577,"sha256":"fc600fa3cc660ecfa01fe2a33c504fef995049636022142cae1998d7d818a7b7"}
+    expect: {"count":578,"sha256":"b2844197f21284e30ea044ef07665aaf08679b14cac5859021adfa4a52ee9791"}
   - id: private-railway/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["ki","kii","cii-1-2","ics","personal-data"],"st":{"sectors":["ki","kii","cii-1-2","ics","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1434,7 +1434,7 @@ cases:
   - id: bank-ci/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["banks","personal-data","cii-1-2"],"st":{"sectors":["banks","personal-data","cii-1-2"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":820,"sha256":"4014c8e626d51a267f6645d4078075a72267415a06d3155613b17403e3dda294"}
+    expect: {"count":821,"sha256":"2b938d8cf5541f6b61c01f0edf155f9ba43bd4c959193aaccf710ab96eae1320"}
   - id: bank-ci/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["banks","personal-data","cii-1-2"],"st":{"sectors":["banks","personal-data","cii-1-2"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1494,7 +1494,7 @@ cases:
   - id: defence-forces/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["defence","personal-data"],"st":{"sectors":["defence","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":858,"sha256":"37475f2c8fcbb8bf77c1947912b22fbd4aab06fb154f1634079ea592713622e5"}
+    expect: {"count":859,"sha256":"2de5b2a56090b195325ad59bcce4db6036f1f9c38bf372efa130d34d0f34100d"}
   - id: defence-forces/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["defence","personal-data"],"st":{"sectors":["defence","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1554,7 +1554,7 @@ cases:
   - id: secrets-contractor/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["state-secrets","personal-data"],"st":{"sectors":["state-secrets","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":335,"sha256":"d756a57665c256da1fa017dd288227d2dc84cbc7f62b883ebfde18e2c8c106f6"}
+    expect: {"count":336,"sha256":"729b6d3baa1760a9d248aac17d9fb39781f208da6fa57e99442482bbd9d9aaf1"}
   - id: secrets-contractor/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["state-secrets","personal-data"],"st":{"sectors":["state-secrets","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1614,7 +1614,7 @@ cases:
   - id: ci-category-unknown/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["ki","kii","personal-data"],"st":{"sectors":["ki","kii","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":546,"sha256":"8c70f05d7bce4225c4077bcda50c17fb41b353c3a7a6b33c09a18627530b89ef"}
+    expect: {"count":547,"sha256":"5f5f33559f42d0ded5c07055f96c82da8ea46a1c70c0078176be16a1ea11e4f3"}
   - id: ci-category-unknown/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["ki","kii","personal-data"],"st":{"sectors":["ki","kii","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1674,7 +1674,7 @@ cases:
   - id: authority-wizard/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["public-sector","state-bodies","personal-data"],"st":{"sectors":["public-sector","state-bodies","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":951,"sha256":"a443f417c30f2bc485cb86df1253973399272c93357ca191caf687d01820f626"}
+    expect: {"count":952,"sha256":"f69a086da928e2d299e30aca743a67e75e3e543c47e14d460aaee252e07282e3"}
   - id: authority-wizard/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["public-sector","state-bodies","personal-data"],"st":{"sectors":["public-sector","state-bodies","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1734,7 +1734,7 @@ cases:
   - id: telecom-no-ci/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["telecom","personal-data"],"st":{"sectors":["telecom","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":157,"sha256":"3b430c04e8964c565de074af638348f36100de59c481097d9a9ac514564796f8"}
+    expect: {"count":158,"sha256":"847673846448c5375ab040043478259d7e7687edcb739a2178fe7b87d40a6932"}
   - id: telecom-no-ci/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["telecom","personal-data"],"st":{"sectors":["telecom","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1794,7 +1794,7 @@ cases:
   - id: trust-provider/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["trust","personal-data"],"st":{"sectors":["trust","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":164,"sha256":"aca9542bd9b24c74e67019af6c6c6704682db35fdcf45310ff28b9cd294793d0"}
+    expect: {"count":165,"sha256":"365e8bc19482f40f8e7fc5191d8dc26ab3bc3861aa8e81a7e5cc78a3eca549a8"}
   - id: trust-provider/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["trust","personal-data"],"st":{"sectors":["trust","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1854,7 +1854,7 @@ cases:
   - id: municipal-hospital/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["public-sector","health","personal-data","cloud-users"],"st":{"sectors":["public-sector","health","personal-data","cloud-users"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":897,"sha256":"731a44ca9b1f0a123aed38304e18891c78c2eff8d26d7e31b186fcc13847ef16"}
+    expect: {"count":898,"sha256":"7c560984afeb91bc81649139eefb71d80dedab5528d51ff0ed9354ce68e5936a"}
   - id: municipal-hospital/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["public-sector","health","personal-data","cloud-users"],"st":{"sectors":["public-sector","health","personal-data","cloud-users"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1914,7 +1914,7 @@ cases:
   - id: energy-ci-3-4/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cii-3-4","energy","personal-data"],"st":{"sectors":["cii-3-4","energy","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":662,"sha256":"070831a342ea13728c91e7b3eecba90a9956520bdea5bcb66b39130a48eade25"}
+    expect: {"count":663,"sha256":"fbc211a19ae2b75adadd57d27e819500c3821d51f0dd4f38daf6aedb88736ca6"}
   - id: energy-ci-3-4/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cii-3-4","energy","personal-data"],"st":{"sectors":["cii-3-4","energy","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -1974,7 +1974,7 @@ cases:
   - id: water-ci-3-4/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cii-3-4","ics","personal-data"],"st":{"sectors":["cii-3-4","ics","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":546,"sha256":"dccd67dc8df4def5c8cd66919387e0b0381163b485df96d3e826799b1df77382"}
+    expect: {"count":547,"sha256":"5b0acc619fdd50f05369e7ae665e68965a9f027b0cf1135c8a99b2bba9364536"}
   - id: water-ci-3-4/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cii-3-4","ics","personal-data"],"st":{"sectors":["cii-3-4","ics","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2034,7 +2034,7 @@ cases:
   - id: payment-system-operator/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["payment-providers","nbu-oversight","personal-data"],"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":600,"sha256":"756f4d973ab77785f9da3fe1254f1048273d891ecc8cf9b47e37891ac5c35b0f"}
+    expect: {"count":601,"sha256":"f1dece9d3fdae6363325a753d57135f809d3a9f24c1b86532047561d004f351b"}
   - id: payment-system-operator/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["payment-providers","nbu-oversight","personal-data"],"st":{"sectors":["payment-providers","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2094,7 +2094,7 @@ cases:
   - id: mtpl-bureau/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["nbu-ecbd","personal-data"],"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":357,"sha256":"2181860def9780a837207260a3ee69516f324487e7a8a956c71cfb6eaf4d5825"}
+    expect: {"count":358,"sha256":"12a5d9a25e70a0062374caefec2ebfd255640ea4cf8e6f260f10cb1f6f61c25a"}
   - id: mtpl-bureau/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["nbu-ecbd","personal-data"],"st":{"sectors":["nbu-ecbd","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2154,7 +2154,7 @@ cases:
   - id: finance-company-oversight/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["nonbank-fi","nbu-oversight","personal-data"],"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":600,"sha256":"f23a5c6e054609f7187b35c8cc716d00cdb98f2385291a2fafd11f2ffd338e35"}
+    expect: {"count":601,"sha256":"393df460dbbdd290bd81a5fad691881b12f0ec302189ed467520c557db7200d4"}
   - id: finance-company-oversight/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["nonbank-fi","nbu-oversight","personal-data"],"st":{"sectors":["nonbank-fi","nbu-oversight","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2214,7 +2214,7 @@ cases:
   - id: eu-security-services/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["eu-established","security-services"],"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":252,"sha256":"7abd6cb2665f035fec1e4ba999e9b1eaa37f2405f708a12966ae2db4ffe5d952"}
+    expect: {"count":253,"sha256":"0f6f233a738e07be89d4c486c052a89ef3e0015c425f2ea857e3305a82bffdd7"}
   - id: eu-security-services/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["eu-established","security-services"],"st":{"sectors":["eu-established","security-services"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2274,7 +2274,7 @@ cases:
   - id: state-supplier-1/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["ict-suppliers","security-services","personal-data","supplies-state","state-suppliers-1"],"st":{"sectors":["ict-suppliers","security-services","personal-data","supplies-state","state-suppliers-1"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":218,"sha256":"9bf1259dce6f404d6a496f3a2923468a966652dbf2abf4a5736c38b806127ab8"}
+    expect: {"count":219,"sha256":"8e2ac028f7fc4cada2f560bd58b6b5184d1d31955a3e474f9da1f56dec1d84c0"}
   - id: state-supplier-1/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["ict-suppliers","security-services","personal-data","supplies-state","state-suppliers-1"],"st":{"sectors":["ict-suppliers","security-services","personal-data","supplies-state","state-suppliers-1"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2334,7 +2334,7 @@ cases:
   - id: state-supplier-2/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cloud","personal-data","supplies-state","state-suppliers-2"],"st":{"sectors":["cloud","personal-data","supplies-state","state-suppliers-2"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":312,"sha256":"98f733e78588668466774ad3ac48353be082bc1b964a61b9d8aaea34843d968b"}
+    expect: {"count":313,"sha256":"1bf6b7fb8a5c6c1dddd91ec5dd015c6c7044107905499fba8b2377db6ae7e750"}
   - id: state-supplier-2/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cloud","personal-data","supplies-state","state-suppliers-2"],"st":{"sectors":["cloud","personal-data","supplies-state","state-suppliers-2"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2394,7 +2394,7 @@ cases:
   - id: state-supplier-3/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cloud","personal-data","state-ir","supplies-state","state-suppliers-3"],"st":{"sectors":["cloud","personal-data","state-ir","supplies-state","state-suppliers-3"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":569,"sha256":"c6e9695b71d4aefe511c4ce6f0fdcc828b64a914b4218e3ade5680123316e085"}
+    expect: {"count":570,"sha256":"f9ec245ae8198e4db12c19e48673ce1bc3cf48e96f06cba6444ffdcf82b08300"}
   - id: state-supplier-3/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cloud","personal-data","state-ir","supplies-state","state-suppliers-3"],"st":{"sectors":["cloud","personal-data","state-ir","supplies-state","state-suppliers-3"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2454,7 +2454,7 @@ cases:
   - id: authority-kszi/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["public-sector","state-bodies","personal-data","public-restricted","public-sir","kszi"],"st":{"sectors":["public-sector","state-bodies","personal-data","public-restricted","public-sir","kszi"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":956,"sha256":"4338d5e7fb0fdda7d470b2381da1a2f8922f668cff3bcbe240729041e3c31ce4"}
+    expect: {"count":957,"sha256":"045851558f29b77a94e3b5c707357e5d18fc59ee46ba009a38372eaa8e756e54"}
   - id: authority-kszi/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["public-sector","state-bodies","personal-data","public-restricted","public-sir","kszi"],"st":{"sectors":["public-sector","state-bodies","personal-data","public-restricted","public-sir","kszi"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2514,7 +2514,7 @@ cases:
   - id: defence-wizard/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["defence","personal-data","public-restricted","public-sir"],"st":{"sectors":["defence","personal-data","public-restricted","public-sir"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":858,"sha256":"37475f2c8fcbb8bf77c1947912b22fbd4aab06fb154f1634079ea592713622e5"}
+    expect: {"count":859,"sha256":"2de5b2a56090b195325ad59bcce4db6036f1f9c38bf372efa130d34d0f34100d"}
   - id: defence-wizard/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["defence","personal-data","public-restricted","public-sir"],"st":{"sectors":["defence","personal-data","public-restricted","public-sir"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2574,7 +2574,7 @@ cases:
   - id: energy-operator/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cii-1-2","energy","energy-licensees","personal-data"],"st":{"sectors":["cii-1-2","energy","energy-licensees","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":722,"sha256":"b34648ee73c8db03b3e98f1da13e36aa08ed228f5a8e07326fd91b05124b8bb2"}
+    expect: {"count":723,"sha256":"bcfb604b9b96800ad8ebda64b8dac1aae5abca98b283152e29e6d85698485648"}
   - id: energy-operator/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cii-1-2","energy","energy-licensees","personal-data"],"st":{"sectors":["cii-1-2","energy","energy-licensees","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2634,7 +2634,7 @@ cases:
   - id: energy-supplier/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["energy-licensees","personal-data"],"st":{"sectors":["energy-licensees","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":188,"sha256":"6a622ac984755712630bfa0697e1e279b60d6f11a9758f83b92fe4beb9b12735"}
+    expect: {"count":189,"sha256":"13503abedaf52f3cd37fd2a7bec0be808aceed902807c5baf375d1a1cda573fa"}
   - id: energy-supplier/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["energy-licensees","personal-data"],"st":{"sectors":["energy-licensees","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2694,7 +2694,7 @@ cases:
   - id: nuclear-plant/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cii-1-2","nuclear","personal-data"],"st":{"sectors":["cii-1-2","nuclear","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":715,"sha256":"61cd113777941c024b9d844ba21ed005c2980057c585b4ff83578321dec05225"}
+    expect: {"count":716,"sha256":"9a7d6ee716fd30253e291f237d297eb002216e127ea19ed26c4f8155d7672ef1"}
   - id: nuclear-plant/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cii-1-2","nuclear","personal-data"],"st":{"sectors":["cii-1-2","nuclear","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2754,7 +2754,7 @@ cases:
   - id: mis-operator/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["health-mis","personal-data","vendors"],"st":{"sectors":["health-mis","personal-data","vendors"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":167,"sha256":"7a7ae66d7e2e9ddd771d4737b646b72b065d630beca8edc9939fe0eba9d5b69d"}
+    expect: {"count":168,"sha256":"5e4d9eb8a032e18a5a5383e4dfb6eebd81ee890c09f6b69af26d72f640d048db"}
   - id: mis-operator/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["health-mis","personal-data","vendors"],"st":{"sectors":["health-mis","personal-data","vendors"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
@@ -2814,7 +2814,7 @@ cases:
   - id: gas-transmission/provisions/with-recommended
     fn: provisionVisible
     input: {"sectors":["cii-1-2","energy","gas-licensees","personal-data"],"st":{"sectors":["cii-1-2","energy","gas-licensees","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}
-    expect: {"count":709,"sha256":"f881ad69d0cf9baf15b4cb0f5c5362f5972fa7391bd512d1364d9cd56445f0c7"}
+    expect: {"count":710,"sha256":"50cea9ab9ee1f84329456318c2c30bb5b42682296cc210384c9e27fe7e652b97"}
   - id: gas-transmission/reviewed-controls/iso27001-2022
     fn: driversFor
     input: {"fw":"iso27001-2022","includeDrafts":false,"sectors":["cii-1-2","energy","gas-licensees","personal-data"],"st":{"sectors":["cii-1-2","energy","gas-licensees","personal-data"],"scope":"core","rec":true,"repealed":false,"pending":false,"context":false,"records":false}}

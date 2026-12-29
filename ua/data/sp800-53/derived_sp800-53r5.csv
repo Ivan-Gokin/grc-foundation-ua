@@ -19595,13 +19595,16 @@ ua-minenergo-403-2025:p8,RA-7,related_derived,ID.RA-05,6.1.3,yes
 ua-minenergo-403-2025:p9-11,PM-9,related_derived,GV.RM-01,6.2,yes
 ua-minenergo-403-2025:p9-11,RA-7,related_derived,GV.RM-01,,no
 ua-minenergo-403-2025:p9-11,SR-2,related_derived,GV.RM-01,,no
-ua-moj-1000-2015:r16,AU-7,related_derived,RS.AN-03 RS.AN-07,,no
-ua-moj-1000-2015:r16,IR-4,related_derived,RS.AN-03 RS.AN-07 RS.CO-02,A.5.26,yes
-ua-moj-1000-2015:r16,IR-6,related_derived,RS.AN-07 RS.CO-02,,no
+ua-moj-1000-2015:r16,AU-7,related_derived,RS.AN-03,,no
+ua-moj-1000-2015:r16,IR-4,related_derived,RS.AN-03 RS.CO-02,A.5.26,yes
+ua-moj-1000-2015:r16,IR-6,related_derived,RS.CO-02,,no
 ua-moj-1000-2015:r16,IR-7,related_derived,RS.CO-02,,no
 ua-moj-1000-2015:r16,SI-2(7),related_derived,RS.AN-03,,no
 ua-moj-1000-2015:r16,SR-3,related_derived,RS.CO-02,,no
 ua-moj-1000-2015:r16,SR-8,related_derived,RS.CO-02,,no
+ua-moj-1000-2015:r16-ev,AU-7,related_derived,RS.AN-07,,no
+ua-moj-1000-2015:r16-ev,IR-4,related_derived,RS.AN-07,,no
+ua-moj-1000-2015:r16-ev,IR-6,related_derived,RS.AN-07,,no
 ua-moj-1000-2015:r3-p2,AC-2,related_derived,PR.DS-10,,no
 ua-moj-1000-2015:r3-p2,AC-3,related_derived,PR.DS-10,A.5.33,yes
 ua-moj-1000-2015:r3-p2,AC-4,related_derived,PR.DS-10,A.5.14,yes
