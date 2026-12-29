@@ -2,10 +2,13 @@
 
 ## Release data-2026.12.29 (2026-12-29)
 
-- All 155 acts in force with requirements and an available text are processed: 146 mapped to controls, 9 with no counterpart; the text of 57 more is not available. 2,778 provisions, 10,850 mappings, 369 register entries. All mappings are AI drafts; no person has reviewed them yet.
+- All 157 acts in force with requirements and an available text are processed: 148 mapped to controls, 9 with no counterpart; the text of 57 more is not available. 2,794 provisions, 10,882 mappings, 371 register entries. All mappings are AI drafts; no person has reviewed them yet.
 
 ### Data and site
 
+- **SSSCIP Order 351/2026 is in the register**: the procedure for exchanging information on cyber incidents and the criteria for a significant one. 8 provisions, 20 mappings, AI drafts; the text is from the owner's saved copy. A significant cyber incident is one of levels 3–5 of the National Response Plan (CMU Resolution 1533). The rows that said only «the SSSCIP sets the criteria» now give the levels, and so do the items on notification in the response plan checklist. No profile gains or loses a control.
+- **SSSCIP Order 474/2026 is in the register**: binding response demands. 8 provisions, 12 mappings, AI drafts; the edition of 31.07.2026 from the owner's saved copy. Measures take up to 4 hours for an incident of level 4 or 5 and up to 24 hours for level 3, unless the demand sets another deadline; the report follows within 3 working days, or 5 for lower levels. The five deadlines are in the table of legal values and in the response plan checklist.
+- **Order 871 (edge network device) checked again**: the files the SSSCIP has published are the ones already in the corpus, byte for byte. The source is the SSSCIP site (news of 16.12.2026).
 - **A shorter name: «Кресленик СУІБ» / “ISMS Kreslenyk”.** It replaces «Кресленик відповідності СУІБ» / “Compliant ISMS Kreslenyk” everywhere: the header, page titles, files, feeds and the picture of a shared link. After the first mention it is «Кресленик» / “Kreslenyk”. Addresses and identifiers stay. The CISO Assistant libraries name the source in their description, so each of them has a new version; their requirements are the same.
 - **The owner's decisions are in the data** (decisions of 2026-12-29 in `ua/data/decisions.csv`, answers in `ua/data/owner_questions.csv`). What changes for a reader:
   - The indicators of Order 17/2025 are recommendations, not duties of a critical infrastructure operator. Internal audit (ISO/IEC 27001, 9.2) is now required of the public sector by the internal control rules (Resolution 1062); a private operator has it as a recommendation only.
