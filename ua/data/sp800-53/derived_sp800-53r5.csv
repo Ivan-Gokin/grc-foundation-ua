@@ -2058,8 +2058,6 @@ eu-reg-2016-679:a28,SR-3,related_derived,GV.SC-05,A.5.20,yes
 eu-reg-2016-679:a28,SR-5,related_derived,GV.SC-05 GV.SC-06,A.5.20,yes
 eu-reg-2016-679:a28,SR-6,related_derived,GV.SC-05 GV.SC-06,,no
 eu-reg-2016-679:a28,SR-10,related_derived,GV.SC-05,,no
-eu-reg-2016-679:a29,AT-2,related_derived,PR.AT-01,,no
-eu-reg-2016-679:a29,AT-3,related_derived,PR.AT-01,,no
 eu-reg-2016-679:a29,PM-13,related_derived,GV.RR-04,,no
 eu-reg-2016-679:a29,PS-1,related_derived,GV.RR-04,,no
 eu-reg-2016-679:a29,PS-7,related_derived,GV.RR-04,,no
@@ -13567,7 +13565,7 @@ ua-cmu-798-2023:p9,SC-43,related_derived,PR.DS-01,,no
 ua-cmu-798-2023:p9,SI-3,related_derived,PR.DS-01,,no
 ua-cmu-798-2023:p9,SI-4,related_derived,PR.DS-01,,no
 ua-cmu-798-2023:p9,SI-7,related_derived,PR.DS-01,,no
-ua-cmu-818-2023:p1,AC-1,related_derived,GV.OC-03 PR.AA-05,,no
+ua-cmu-818-2023:p1,AC-1,related_derived,GV.OC-03 PR.AA-05,A.5.31,yes
 ua-cmu-818-2023:p1,AC-2,related_derived,PR.AA-05,,no
 ua-cmu-818-2023:p1,AC-3,related_derived,PR.AA-05,A.8.3,yes
 ua-cmu-818-2023:p1,AC-5,related_derived,PR.AA-05,,no
@@ -13578,41 +13576,41 @@ ua-cmu-818-2023:p1,AC-17,related_derived,PR.AA-05,A.5.14,yes
 ua-cmu-818-2023:p1,AC-18,related_derived,PR.AA-05,A.5.14,yes
 ua-cmu-818-2023:p1,AC-19,related_derived,PR.AA-05,A.5.14,yes
 ua-cmu-818-2023:p1,AC-24,related_derived,PR.AA-05,A.8.3,yes
-ua-cmu-818-2023:p1,AT-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p1,AU-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-cmu-818-2023:p1,AU-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,AU-16,related_derived,PR.DS-02,,no
-ua-cmu-818-2023:p1,CA-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,CA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,CA-3,related_derived,PR.DS-01 PR.DS-02,A.5.14,yes
-ua-cmu-818-2023:p1,CM-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,CM-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,CM-9,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p1,CM-13,related_derived,ID.AM-08,,no
-ua-cmu-818-2023:p1,CP-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,CP-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,CP-9,related_derived,PR.DS-01,,no
-ua-cmu-818-2023:p1,IA-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,IA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,IA-13,related_derived,PR.AA-05,,no
-ua-cmu-818-2023:p1,IR-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,MA-1,related_derived,GV.OC-03,,no
 ua-cmu-818-2023:p1,MA-2,related_derived,ID.AM-08,A.7.10,yes
 ua-cmu-818-2023:p1,MA-6,related_derived,ID.AM-08,,no
-ua-cmu-818-2023:p1,MP-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,MP-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,MP-8,related_derived,PR.DS-01,,no
-ua-cmu-818-2023:p1,PE-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p1,PL-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-cmu-818-2023:p1,PL-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,PL-2,related_derived,ID.AM-08,,no
-ua-cmu-818-2023:p1,PM-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,PM-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,PM-22,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p1,PM-23,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p1,PM-28,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p1,PS-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,PT,related_derived,GV.OC-03,,no
 ua-cmu-818-2023:p1,PT-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p1,RA-1,related_derived,GV.OC-03,,no
-ua-cmu-818-2023:p1,SA-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-cmu-818-2023:p1,SA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,SA-3,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p1,SA-4,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p1,SA-8,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p1,SA-22,related_derived,ID.AM-08,,no
-ua-cmu-818-2023:p1,SC-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,SC-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,SC-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-cmu-818-2023:p1,SC-7,related_derived,PR.DS-01 PR.DS-02,A.5.14,yes
 ua-cmu-818-2023:p1,SC-8,related_derived,PR.DS-02,A.5.14,yes
@@ -13625,13 +13623,13 @@ ua-cmu-818-2023:p1,SC-32,related_derived,PR.DS-01,,no
 ua-cmu-818-2023:p1,SC-39,related_derived,PR.DS-01,,no
 ua-cmu-818-2023:p1,SC-40,related_derived,PR.DS-02,,no
 ua-cmu-818-2023:p1,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
-ua-cmu-818-2023:p1,SI-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,SI-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
 ua-cmu-818-2023:p1,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-cmu-818-2023:p1,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
 ua-cmu-818-2023:p1,SI-12,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p1,SI-18,related_derived,ID.AM-08,,no
-ua-cmu-818-2023:p1,SR-1,related_derived,GV.OC-03,,no
+ua-cmu-818-2023:p1,SR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-cmu-818-2023:p1,SR-5,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p1,SR-12,related_derived,ID.AM-08,,no
 ua-cmu-818-2023:p12,AC-1,related_derived,ID.IM-01,,no
@@ -16512,12 +16510,12 @@ ua-law-2163-viii:a6-p1,MP-1,related_derived,GV.OC-03,A.5.31 A.5.36,yes
 ua-law-2163-viii:a6-p1,PE-1,related_derived,GV.OC-03,A.5.31 A.5.36,yes
 ua-law-2163-viii:a6-p1,PL-1,related_derived,GV.OC-03,A.5.31 A.5.36,yes
 ua-law-2163-viii:a6-p1,PM-1,related_derived,GV.OC-03,A.5.31 A.5.36,yes
-ua-law-2163-viii:a6-p1,PM-2,related_derived,GV.RR-01,,no
+ua-law-2163-viii:a6-p1,PM-2,related_derived,GV.RR-01,5.1,yes
 ua-law-2163-viii:a6-p1,PM-19,related_derived,GV.RR-01,,no
 ua-law-2163-viii:a6-p1,PM-23,related_derived,GV.RR-01,,no
 ua-law-2163-viii:a6-p1,PM-24,related_derived,GV.RR-01,,no
 ua-law-2163-viii:a6-p1,PM-28,related_derived,GV.OC-03,,no
-ua-law-2163-viii:a6-p1,PM-29,related_derived,GV.RR-01,,no
+ua-law-2163-viii:a6-p1,PM-29,related_derived,GV.RR-01,5.1,yes
 ua-law-2163-viii:a6-p1,PS-1,related_derived,GV.OC-03,A.5.31 A.5.36,yes
 ua-law-2163-viii:a6-p1,PT,related_derived,GV.OC-03,,no
 ua-law-2163-viii:a6-p1,PT-1,related_derived,GV.OC-03,,no
@@ -18846,7 +18844,7 @@ ua-minenergo-403-2025:GV.OC-03,PM-1,related_derived,GV.OC-03,A.5.31 A.5.4,yes
 ua-minenergo-403-2025:GV.OC-03,PM-28,related_derived,GV.OC-03,,no
 ua-minenergo-403-2025:GV.OC-03,PS-1,related_derived,GV.OC-03,A.5.31 A.5.4,yes
 ua-minenergo-403-2025:GV.OC-03,PT,related_derived,GV.OC-03,,no
-ua-minenergo-403-2025:GV.OC-03,PT-1,related_derived,GV.OC-03,A.5.34,yes
+ua-minenergo-403-2025:GV.OC-03,PT-1,related_derived,GV.OC-03,,no
 ua-minenergo-403-2025:GV.OC-03,RA-1,related_derived,GV.OC-03,A.5.31 A.5.4,yes
 ua-minenergo-403-2025:GV.OC-03,SA-1,related_derived,GV.OC-03,A.5.31 A.5.4,yes
 ua-minenergo-403-2025:GV.OC-03,SC-1,related_derived,GV.OC-03,A.5.31 A.5.4,yes
@@ -18964,11 +18962,11 @@ ua-minenergo-403-2025:GV.RM-07,PM-18,related_derived,GV.RM-07,,no
 ua-minenergo-403-2025:GV.RM-07,PM-28,related_derived,GV.RM-07,,no
 ua-minenergo-403-2025:GV.RM-07,PM-30,related_derived,GV.RM-07,,no
 ua-minenergo-403-2025:GV.RM-07,RA-3,related_derived,GV.RM-07,,no
-ua-minenergo-403-2025:GV.RR-01,PM-2,related_derived,GV.RR-01,5.1 5.3,yes
+ua-minenergo-403-2025:GV.RR-01,PM-2,related_derived,GV.RR-01,5.3,yes
 ua-minenergo-403-2025:GV.RR-01,PM-19,related_derived,GV.RR-01,,no
 ua-minenergo-403-2025:GV.RR-01,PM-23,related_derived,GV.RR-01,,no
 ua-minenergo-403-2025:GV.RR-01,PM-24,related_derived,GV.RR-01,,no
-ua-minenergo-403-2025:GV.RR-01,PM-29,related_derived,GV.RR-01,5.1 5.3,yes
+ua-minenergo-403-2025:GV.RR-01,PM-29,related_derived,GV.RR-01,5.3,yes
 ua-minenergo-403-2025:GV.RR-02,PM-2,related_derived,GV.RR-02,5.3 A.5.2,yes
 ua-minenergo-403-2025:GV.RR-02,PM-13,related_derived,GV.RR-02,,no
 ua-minenergo-403-2025:GV.RR-02,PM-19,related_derived,GV.RR-02,,no
@@ -19086,13 +19084,13 @@ ua-minenergo-403-2025:ID.AM-07,CM-13,related_derived,ID.AM-07,,no
 ua-minenergo-403-2025:ID.AM-07,SI-12,related_derived,ID.AM-07,,no
 ua-minenergo-403-2025:ID.AM-08,CM-9,related_derived,ID.AM-08,,no
 ua-minenergo-403-2025:ID.AM-08,CM-13,related_derived,ID.AM-08,,no
-ua-minenergo-403-2025:ID.AM-08,MA-2,related_derived,ID.AM-08,A.7.10 A.7.13 A.8.10,yes
+ua-minenergo-403-2025:ID.AM-08,MA-2,related_derived,ID.AM-08,A.7.10 A.7.13,yes
 ua-minenergo-403-2025:ID.AM-08,MA-6,related_derived,ID.AM-08,A.7.13,yes
-ua-minenergo-403-2025:ID.AM-08,PL-2,related_derived,ID.AM-08,A.5.8,yes
+ua-minenergo-403-2025:ID.AM-08,PL-2,related_derived,ID.AM-08,,no
 ua-minenergo-403-2025:ID.AM-08,PM-22,related_derived,ID.AM-08,,no
 ua-minenergo-403-2025:ID.AM-08,PM-23,related_derived,ID.AM-08,,no
-ua-minenergo-403-2025:ID.AM-08,SA-3,related_derived,ID.AM-08,A.5.8,yes
-ua-minenergo-403-2025:ID.AM-08,SA-4,related_derived,ID.AM-08,A.5.8,yes
+ua-minenergo-403-2025:ID.AM-08,SA-3,related_derived,ID.AM-08,,no
+ua-minenergo-403-2025:ID.AM-08,SA-4,related_derived,ID.AM-08,,no
 ua-minenergo-403-2025:ID.AM-08,SA-8,related_derived,ID.AM-08,,no
 ua-minenergo-403-2025:ID.AM-08,SA-22,related_derived,ID.AM-08,,no
 ua-minenergo-403-2025:ID.AM-08,SI-12,related_derived,ID.AM-08,,no
@@ -20906,6 +20904,8 @@ ua-nbu-143-2025:p25-2,IA-8,related_derived,PR.AA-01,,no
 ua-nbu-143-2025:p25-2,IA-9,related_derived,PR.AA-01,,no
 ua-nbu-143-2025:p25-2,IA-10,related_derived,PR.AA-01,,no
 ua-nbu-143-2025:p25-2,IA-11,related_derived,PR.AA-01,,no
+ua-nbu-143-2025:p25-3,AC-7,related_derived,PR.AA-03,,no
+ua-nbu-143-2025:p25-3,AC-12,related_derived,PR.AA-03,,no
 ua-nbu-143-2025:p25-3,CM-1,related_derived,PR.PS-01,,no
 ua-nbu-143-2025:p25-3,CM-2,related_derived,PR.PS-01,,no
 ua-nbu-143-2025:p25-3,CM-3,related_derived,PR.PS-01,,no
@@ -20917,6 +20917,14 @@ ua-nbu-143-2025:p25-3,CM-8,related_derived,PR.PS-01,,no
 ua-nbu-143-2025:p25-3,CM-9,related_derived,PR.PS-01,,no
 ua-nbu-143-2025:p25-3,CM-10,related_derived,PR.PS-01,,no
 ua-nbu-143-2025:p25-3,CM-11,related_derived,PR.PS-01,,no
+ua-nbu-143-2025:p25-3,IA-2,related_derived,PR.AA-03,,no
+ua-nbu-143-2025:p25-3,IA-3,related_derived,PR.AA-03,,no
+ua-nbu-143-2025:p25-3,IA-5,related_derived,PR.AA-03,,no
+ua-nbu-143-2025:p25-3,IA-7,related_derived,PR.AA-03,,no
+ua-nbu-143-2025:p25-3,IA-8,related_derived,PR.AA-03,,no
+ua-nbu-143-2025:p25-3,IA-9,related_derived,PR.AA-03,,no
+ua-nbu-143-2025:p25-3,IA-10,related_derived,PR.AA-03,,no
+ua-nbu-143-2025:p25-3,IA-11,related_derived,PR.AA-03,,no
 ua-nbu-143-2025:p25-4,AC-1,related_derived,PR.AA-01,,no
 ua-nbu-143-2025:p25-4,AC-2,related_derived,PR.AA-01,,no
 ua-nbu-143-2025:p25-4,AC-3,related_derived,PR.IR-01,A.8.20,yes
@@ -23836,7 +23844,7 @@ ua-nbu-64-2018:el-025,PE-1,related_derived,ID.IM-01,,no
 ua-nbu-64-2018:el-025,PL-1,related_derived,ID.IM-01,,no
 ua-nbu-64-2018:el-025,PL-2,related_derived,ID.IM-01,10.2,yes
 ua-nbu-64-2018:el-025,PM-1,related_derived,ID.IM-01,,no
-ua-nbu-64-2018:el-025,PM-3,related_derived,GV.RR-03,,no
+ua-nbu-64-2018:el-025,PM-3,related_derived,GV.RR-03,7.1,yes
 ua-nbu-64-2018:el-025,PS-1,related_derived,ID.IM-01,,no
 ua-nbu-64-2018:el-025,PT-1,related_derived,ID.IM-01,,no
 ua-nbu-64-2018:el-025,RA-1,related_derived,ID.IM-01,,no
@@ -23864,7 +23872,7 @@ ua-nbu-64-2018:el-028,CM-3,related_derived,ID.RA-07,,no
 ua-nbu-64-2018:el-028,CM-4,related_derived,ID.RA-07,,no
 ua-nbu-64-2018:el-029,PM-9,related_derived,GV.RM-05,,no
 ua-nbu-64-2018:el-029,PM-30,related_derived,GV.RM-05,,no
-ua-nbu-64-2018:el-030,PM-3,related_derived,GV.RR-03,,no
+ua-nbu-64-2018:el-030,PM-3,related_derived,GV.RR-03,7.1,yes
 ua-nbu-64-2018:el-031,RA-9,related_derived,GV.SC-07,A.5.22,yes
 ua-nbu-64-2018:el-031,SA-4,related_derived,GV.SC-07,,no
 ua-nbu-64-2018:el-031,SA-9,related_derived,GV.SC-07,A.5.22,yes
@@ -28535,28 +28543,28 @@ ua-nerc-1388-2017:conf,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-1388-2017:conf,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-1388-2017:conf,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-1388-2017:conf,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
-ua-nerc-1388-2017:cyber,AC-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,AU-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,CA-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,CP-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,IA-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,AU-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,CA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1388-2017:cyber,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,MP-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,PM-1,related_derived,GV.OC-03,4.4,yes
+ua-nerc-1388-2017:cyber,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,PM-1,related_derived,GV.OC-03,4.4 A.5.31,yes
 ua-nerc-1388-2017:cyber,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1388-2017:cyber,PT,related_derived,GV.OC-03,,no
 ua-nerc-1388-2017:cyber,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,SC-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,SI-1,related_derived,GV.OC-03,,no
-ua-nerc-1388-2017:cyber,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-1388-2017:cyber,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,SC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,SI-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1388-2017:cyber,SR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1388-2017:isms,AC-1,related_derived,ID.IM-01,,no
 ua-nerc-1388-2017:isms,AT-1,related_derived,ID.IM-01,,no
 ua-nerc-1388-2017:isms,AU-1,related_derived,ID.IM-01,,no
@@ -28616,50 +28624,50 @@ ua-nerc-1467-2017:ci,SA-1,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:ci,SC-1,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:ci,SI-1,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:ci,SR-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,AC-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,AU-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,CA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,CP-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,IA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:cyber,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,AU-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,CA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:cyber,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,MP-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,PM-1,related_derived,GV.OC-03,4.4,yes
+ua-nerc-1467-2017:cyber,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,PM-1,related_derived,GV.OC-03,4.4 A.5.31,yes
 ua-nerc-1467-2017:cyber,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:cyber,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:cyber,PT,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:cyber,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,SC-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,SI-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:cyber,SR-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,AC-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:cyber,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,SC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,SI-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:cyber,SR-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,AU-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:info,AU-16,related_derived,PR.DS-02,,no
-ua-nerc-1467-2017:info,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,CA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:info,CA-3,related_derived,PR.DS-02,A.5.14,yes
-ua-nerc-1467-2017:info,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,CP-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,IA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:info,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,MP-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,PM-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,PM-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:info,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:info,PT,related_derived,GV.OC-03,,no
 ua-nerc-1467-2017:info,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-1467-2017:info,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1467-2017:info,SC-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:info,SC-4,related_derived,PR.DS-02,,no
 ua-nerc-1467-2017:info,SC-7,related_derived,PR.DS-02,A.5.14,yes
 ua-nerc-1467-2017:info,SC-8,related_derived,PR.DS-02,A.5.14,yes
@@ -28669,55 +28677,55 @@ ua-nerc-1467-2017:info,SC-13,related_derived,PR.DS-02,,no
 ua-nerc-1467-2017:info,SC-16,related_derived,PR.DS-02,,no
 ua-nerc-1467-2017:info,SC-40,related_derived,PR.DS-02,,no
 ua-nerc-1467-2017:info,SC-43,related_derived,PR.DS-02,,no
-ua-nerc-1467-2017:info,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,SI-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1467-2017:info,SI-3,related_derived,PR.DS-02,,no
 ua-nerc-1467-2017:info,SI-4,related_derived,PR.DS-02,,no
 ua-nerc-1467-2017:info,SI-7,related_derived,PR.DS-02,,no
-ua-nerc-1467-2017:info,SR-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,AC-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,AU-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,CA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,CP-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,IA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1467-2017:info,SR-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,AU-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,CA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:cyber,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,MP-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,PM-1,related_derived,GV.OC-03,4.4,yes
+ua-nerc-1469-2017:cyber,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,PM-1,related_derived,GV.OC-03,4.4 A.5.31,yes
 ua-nerc-1469-2017:cyber,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:cyber,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:cyber,PT,related_derived,GV.OC-03,,no
 ua-nerc-1469-2017:cyber,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,SC-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,SI-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:cyber,SR-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,AC-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:cyber,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,SC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,SI-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:cyber,SR-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,AU-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:info,AU-16,related_derived,PR.DS-02,,no
-ua-nerc-1469-2017:info,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:info,CA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:info,CA-3,related_derived,PR.DS-02,A.5.14,yes
-ua-nerc-1469-2017:info,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,CP-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,IA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:info,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:info,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,MP-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,PM-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:info,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,PM-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:info,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:info,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:info,PT,related_derived,GV.OC-03,,no
 ua-nerc-1469-2017:info,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-1469-2017:info,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:info,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1469-2017:info,SC-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:info,SC-4,related_derived,PR.DS-02,,no
 ua-nerc-1469-2017:info,SC-7,related_derived,PR.DS-02,A.5.14,yes
 ua-nerc-1469-2017:info,SC-8,related_derived,PR.DS-02,A.5.14,yes
@@ -28727,11 +28735,11 @@ ua-nerc-1469-2017:info,SC-13,related_derived,PR.DS-02,,no
 ua-nerc-1469-2017:info,SC-16,related_derived,PR.DS-02,,no
 ua-nerc-1469-2017:info,SC-40,related_derived,PR.DS-02,,no
 ua-nerc-1469-2017:info,SC-43,related_derived,PR.DS-02,,no
-ua-nerc-1469-2017:info,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:info,SI-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1469-2017:info,SI-3,related_derived,PR.DS-02,,no
 ua-nerc-1469-2017:info,SI-4,related_derived,PR.DS-02,,no
 ua-nerc-1469-2017:info,SI-7,related_derived,PR.DS-02,,no
-ua-nerc-1469-2017:info,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-1469-2017:info,SR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:ci,AC-1,related_derived,GV.OC-03,,no
 ua-nerc-1470-2017:ci,AT-1,related_derived,GV.OC-03,,no
 ua-nerc-1470-2017:ci,AU-1,related_derived,GV.OC-03,,no
@@ -28773,50 +28781,50 @@ ua-nerc-1470-2017:conf,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-1470-2017:conf,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-1470-2017:conf,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-1470-2017:conf,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
-ua-nerc-1470-2017:cyber,AC-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,AU-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,CA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,CP-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,IA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:cyber,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,AU-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,CA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:cyber,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,MP-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,PM-1,related_derived,GV.OC-03,4.4,yes
+ua-nerc-1470-2017:cyber,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,PM-1,related_derived,GV.OC-03,4.4 A.5.31,yes
 ua-nerc-1470-2017:cyber,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:cyber,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:cyber,PT,related_derived,GV.OC-03,,no
 ua-nerc-1470-2017:cyber,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,SC-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,SI-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:cyber,SR-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,AC-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:cyber,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,SC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,SI-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:cyber,SR-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,AU-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:info,AU-16,related_derived,PR.DS-02,,no
-ua-nerc-1470-2017:info,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,CA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:info,CA-3,related_derived,PR.DS-02,A.5.14,yes
-ua-nerc-1470-2017:info,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,CP-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,IA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:info,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,MP-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,PM-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,PM-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:info,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:info,PT,related_derived,GV.OC-03,,no
 ua-nerc-1470-2017:info,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-1470-2017:info,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-1470-2017:info,SC-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:info,SC-4,related_derived,PR.DS-02,,no
 ua-nerc-1470-2017:info,SC-7,related_derived,PR.DS-02,A.5.14,yes
 ua-nerc-1470-2017:info,SC-8,related_derived,PR.DS-02,A.5.14,yes
@@ -28826,11 +28834,11 @@ ua-nerc-1470-2017:info,SC-13,related_derived,PR.DS-02,,no
 ua-nerc-1470-2017:info,SC-16,related_derived,PR.DS-02,,no
 ua-nerc-1470-2017:info,SC-40,related_derived,PR.DS-02,,no
 ua-nerc-1470-2017:info,SC-43,related_derived,PR.DS-02,,no
-ua-nerc-1470-2017:info,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,SI-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-1470-2017:info,SI-3,related_derived,PR.DS-02,,no
 ua-nerc-1470-2017:info,SI-4,related_derived,PR.DS-02,,no
 ua-nerc-1470-2017:info,SI-7,related_derived,PR.DS-02,,no
-ua-nerc-1470-2017:info,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-1470-2017:info,SR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-201-2017:ci,AC-1,related_derived,GV.OC-03,,no
 ua-nerc-201-2017:ci,AT-1,related_derived,GV.OC-03,,no
 ua-nerc-201-2017:ci,AU-1,related_derived,GV.OC-03,,no
@@ -29139,7 +29147,7 @@ ua-nerc-2493-2015:platform-keys,SI-4,related_derived,PR.DS-01,,no
 ua-nerc-2493-2015:platform-keys,SI-7,related_derived,PR.DS-01,,no
 ua-nerc-2493-2015:platform-keys,SR-3,related_derived,RS.CO-02,,no
 ua-nerc-2493-2015:platform-keys,SR-8,related_derived,RS.CO-02,,no
-ua-nerc-2493-2015:platform-security,AC-1,related_derived,GV.OC-03 PR.AA-05,,no
+ua-nerc-2493-2015:platform-security,AC-1,related_derived,GV.OC-03 PR.AA-05,A.5.31,yes
 ua-nerc-2493-2015:platform-security,AC-2,related_derived,PR.AA-05,,no
 ua-nerc-2493-2015:platform-security,AC-3,related_derived,PR.AA-05,A.8.26 A.8.3,yes
 ua-nerc-2493-2015:platform-security,AC-5,related_derived,PR.AA-05,,no
@@ -29150,30 +29158,30 @@ ua-nerc-2493-2015:platform-security,AC-17,related_derived,PR.AA-05,,no
 ua-nerc-2493-2015:platform-security,AC-18,related_derived,PR.AA-05,,no
 ua-nerc-2493-2015:platform-security,AC-19,related_derived,PR.AA-05,,no
 ua-nerc-2493-2015:platform-security,AC-24,related_derived,PR.AA-05,A.8.3,yes
-ua-nerc-2493-2015:platform-security,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,AU-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-2493-2015:platform-security,AU-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,AU-16,related_derived,PR.DS-02,,no
-ua-nerc-2493-2015:platform-security,CA-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,CA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,CA-3,related_derived,PR.DS-01 PR.DS-02,,no
-ua-nerc-2493-2015:platform-security,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,CP-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-2493-2015:platform-security,CP-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,CP-9,related_derived,PR.DS-01,,no
-ua-nerc-2493-2015:platform-security,IA-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,IA-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,IA-13,related_derived,PR.AA-05,,no
-ua-nerc-2493-2015:platform-security,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,MP-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,MP-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,MP-8,related_derived,PR.DS-01,,no
-ua-nerc-2493-2015:platform-security,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,PM-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-2493-2015:platform-security,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-2493-2015:platform-security,PM-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,PT,related_derived,GV.OC-03,,no
 ua-nerc-2493-2015:platform-security,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-2493-2015:platform-security,SC-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-2493-2015:platform-security,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-2493-2015:platform-security,SC-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,SC-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-2493-2015:platform-security,SC-7,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-2493-2015:platform-security,SC-8,related_derived,PR.DS-02,A.8.26,yes
@@ -29186,11 +29194,11 @@ ua-nerc-2493-2015:platform-security,SC-32,related_derived,PR.DS-01,,no
 ua-nerc-2493-2015:platform-security,SC-39,related_derived,PR.DS-01,,no
 ua-nerc-2493-2015:platform-security,SC-40,related_derived,PR.DS-02,,no
 ua-nerc-2493-2015:platform-security,SC-43,related_derived,PR.DS-01 PR.DS-02,,no
-ua-nerc-2493-2015:platform-security,SI-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,SI-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-security,SI-3,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-2493-2015:platform-security,SI-4,related_derived,PR.DS-01 PR.DS-02,,no
 ua-nerc-2493-2015:platform-security,SI-7,related_derived,PR.DS-01 PR.DS-02,,no
-ua-nerc-2493-2015:platform-security,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-2493-2015:platform-security,SR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-2493-2015:platform-trace,AU-2,related_derived,PR.PS-04,A.8.15,yes
 ua-nerc-2493-2015:platform-trace,AU-3,related_derived,PR.PS-04,A.8.15,yes
 ua-nerc-2493-2015:platform-trace,AU-6,related_derived,PR.PS-04,A.8.15,yes
@@ -29365,51 +29373,51 @@ ua-nerc-309-2018:x10-levels,CM-12,related_derived,ID.AM-07,,no
 ua-nerc-309-2018:x10-levels,CM-13,related_derived,ID.AM-07,,no
 ua-nerc-309-2018:x10-levels,IA-13,related_derived,PR.AA-05,,no
 ua-nerc-309-2018:x10-levels,SI-12,related_derived,ID.AM-07,,no
-ua-nerc-309-2018:x11-4,AC-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,AT-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,AU-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,CA-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,AC-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,AT-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,AU-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,CA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,CA-2,related_derived,ID.IM-01,A.5.36,yes
 ua-nerc-309-2018:x11-4,CA-5,related_derived,ID.IM-01,,no
 ua-nerc-309-2018:x11-4,CA-7,related_derived,ID.IM-01,A.5.36,yes
 ua-nerc-309-2018:x11-4,CA-8,related_derived,ID.IM-01,,no
-ua-nerc-309-2018:x11-4,CM-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,CP-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,CM-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,CP-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,CP-2,related_derived,ID.IM-01,,no
-ua-nerc-309-2018:x11-4,IA-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,IR-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,IA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,IR-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,IR-4,related_derived,ID.IM-01 RS.CO-02,A.5.26,yes
 ua-nerc-309-2018:x11-4,IR-6,related_derived,RS.CO-02,A.5.5,yes
 ua-nerc-309-2018:x11-4,IR-7,related_derived,RS.CO-02,,no
 ua-nerc-309-2018:x11-4,IR-8,related_derived,ID.IM-01,A.5.24,yes
 ua-nerc-309-2018:x11-4,MA-1,related_derived,GV.OC-03 ID.IM-01,,no
-ua-nerc-309-2018:x11-4,MP-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,PE-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,PL-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,MP-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,PE-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,PL-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,PL-2,related_derived,ID.IM-01,,no
-ua-nerc-309-2018:x11-4,PM-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,PM-2,related_derived,GV.RR-01,,no
+ua-nerc-309-2018:x11-4,PM-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,PM-2,related_derived,GV.RR-01,5.1,yes
 ua-nerc-309-2018:x11-4,PM-19,related_derived,GV.RR-01,,no
 ua-nerc-309-2018:x11-4,PM-23,related_derived,GV.RR-01,,no
 ua-nerc-309-2018:x11-4,PM-24,related_derived,GV.RR-01,,no
 ua-nerc-309-2018:x11-4,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-4,PM-29,related_derived,GV.RR-01,,no
-ua-nerc-309-2018:x11-4,PS-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,PM-29,related_derived,GV.RR-01,5.1,yes
+ua-nerc-309-2018:x11-4,PS-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,PT,related_derived,GV.OC-03,,no
 ua-nerc-309-2018:x11-4,PT-1,related_derived,GV.OC-03 ID.IM-01,,no
-ua-nerc-309-2018:x11-4,RA-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,RA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,RA-3,related_derived,ID.IM-01,,no
 ua-nerc-309-2018:x11-4,RA-5,related_derived,ID.IM-01,,no
 ua-nerc-309-2018:x11-4,RA-7,related_derived,ID.IM-01,,no
-ua-nerc-309-2018:x11-4,SA-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,SA-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,SA-8,related_derived,ID.IM-01,,no
 ua-nerc-309-2018:x11-4,SA-11,related_derived,ID.IM-01,,no
 ua-nerc-309-2018:x11-4,SA-17(6),related_derived,ID.IM-01,,no
-ua-nerc-309-2018:x11-4,SC-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
-ua-nerc-309-2018:x11-4,SI-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,SC-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
+ua-nerc-309-2018:x11-4,SI-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,SI-2,related_derived,ID.IM-01,,no
 ua-nerc-309-2018:x11-4,SI-4,related_derived,ID.IM-01,,no
-ua-nerc-309-2018:x11-4,SR-1,related_derived,GV.OC-03 ID.IM-01,A.5.36,yes
+ua-nerc-309-2018:x11-4,SR-1,related_derived,GV.OC-03 ID.IM-01,A.5.31 A.5.36,yes
 ua-nerc-309-2018:x11-4,SR-3,related_derived,RS.CO-02,,no
 ua-nerc-309-2018:x11-4,SR-5,related_derived,ID.IM-01,,no
 ua-nerc-309-2018:x11-4,SR-8,related_derived,RS.CO-02,,no
@@ -29451,28 +29459,28 @@ ua-nerc-309-2018:x11-6,SA-1,related_derived,GV.OC-03,,no
 ua-nerc-309-2018:x11-6,SC-1,related_derived,GV.OC-03,,no
 ua-nerc-309-2018:x11-6,SI-1,related_derived,GV.OC-03,,no
 ua-nerc-309-2018:x11-6,SR-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,AC-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,AT-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,AU-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,CA-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,CM-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,CP-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,IA-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,IR-1,related_derived,GV.OC-03,,no
+ua-nerc-309-2018:x11-standards,AC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,AT-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,AU-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,CA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,CM-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,CP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,IA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,IR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-309-2018:x11-standards,MA-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,MP-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,PE-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,PL-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,PM-1,related_derived,GV.OC-03,4.4,yes
+ua-nerc-309-2018:x11-standards,MP-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,PE-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,PL-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,PM-1,related_derived,GV.OC-03,4.4 A.5.31,yes
 ua-nerc-309-2018:x11-standards,PM-28,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,PS-1,related_derived,GV.OC-03,,no
+ua-nerc-309-2018:x11-standards,PS-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-309-2018:x11-standards,PT,related_derived,GV.OC-03,,no
 ua-nerc-309-2018:x11-standards,PT-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,RA-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,SA-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,SC-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,SI-1,related_derived,GV.OC-03,,no
-ua-nerc-309-2018:x11-standards,SR-1,related_derived,GV.OC-03,,no
+ua-nerc-309-2018:x11-standards,RA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,SA-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,SC-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,SI-1,related_derived,GV.OC-03,A.5.31,yes
+ua-nerc-309-2018:x11-standards,SR-1,related_derived,GV.OC-03,A.5.31,yes
 ua-nerc-309-2018:x6-1-10,AC-1,related_derived,PR.AA-05,A.5.15,yes
 ua-nerc-309-2018:x6-1-10,AC-2,related_derived,PR.AA-05,,no
 ua-nerc-309-2018:x6-1-10,AC-3,related_derived,PR.AA-05,A.5.15,yes
@@ -31894,12 +31902,12 @@ ua-ssscip-402-2026:ii-1-2,PM-5,related_derived,ID.AM-01 ID.AM-02,,no
 ua-ssscip-402-2026:ii-1-2,SA-5,related_derived,ID.AM-02,,no
 ua-ssscip-402-2026:ii-1-2,SA-9,related_derived,ID.AM-02,,no
 ua-ssscip-402-2026:ii-1-2,SI-12,related_derived,ID.AM-07,,no
-ua-ssscip-402-2026:ii-3,PM-2,related_derived,GV.RR-02,,no
+ua-ssscip-402-2026:ii-3,PM-2,related_derived,GV.RR-02,A.5.2,yes
 ua-ssscip-402-2026:ii-3,PM-13,related_derived,GV.RR-02,,no
 ua-ssscip-402-2026:ii-3,PM-19,related_derived,GV.RR-02,,no
 ua-ssscip-402-2026:ii-3,PM-23,related_derived,GV.RR-02,,no
 ua-ssscip-402-2026:ii-3,PM-24,related_derived,GV.RR-02,,no
-ua-ssscip-402-2026:ii-3,PM-29,related_derived,GV.RR-02,,no
+ua-ssscip-402-2026:ii-3,PM-29,related_derived,GV.RR-02,A.5.2,yes
 ua-ssscip-402-2026:ii-4,RA-2,related_derived,ID.AM-05,A.5.12,yes
 ua-ssscip-402-2026:ii-4,RA-3,related_derived,ID.AM-05,,no
 ua-ssscip-402-2026:ii-4,RA-9,related_derived,ID.AM-05,,no
@@ -33329,6 +33337,17 @@ ua-ssscip-419-2025:bp-13,AC-19,related_derived,PR.AA-05,,no
 ua-ssscip-419-2025:bp-13,AC-24,related_derived,PR.AA-05,,no
 ua-ssscip-419-2025:bp-13,AU-16,related_derived,PR.DS-02,,no
 ua-ssscip-419-2025:bp-13,CA-3,related_derived,PR.DS-02,,no
+ua-ssscip-419-2025:bp-13,CM-1,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-419-2025:bp-13,CM-2,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-419-2025:bp-13,CM-3,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-419-2025:bp-13,CM-4,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-419-2025:bp-13,CM-5,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-419-2025:bp-13,CM-6,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-419-2025:bp-13,CM-7,related_derived,PR.PS-01,,no
+ua-ssscip-419-2025:bp-13,CM-8,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-419-2025:bp-13,CM-9,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-419-2025:bp-13,CM-10,related_derived,PR.PS-01,,no
+ua-ssscip-419-2025:bp-13,CM-11,related_derived,PR.PS-01,,no
 ua-ssscip-419-2025:bp-13,IA-2,related_derived,PR.AA-03,,no
 ua-ssscip-419-2025:bp-13,IA-3,related_derived,PR.AA-03,,no
 ua-ssscip-419-2025:bp-13,IA-5,related_derived,PR.AA-03,,no
@@ -38703,6 +38722,17 @@ ua-ssscip-843-2025:bp-26,SI-4,related_derived,PR.DS-02,,no
 ua-ssscip-843-2025:bp-26,SI-7,related_derived,PR.DS-02,,no
 ua-ssscip-843-2025:bp-27,AC-3,related_derived,PR.IR-01,,no
 ua-ssscip-843-2025:bp-27,AC-4,related_derived,PR.IR-01,,no
+ua-ssscip-843-2025:bp-27,CM-1,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-843-2025:bp-27,CM-2,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-843-2025:bp-27,CM-3,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-843-2025:bp-27,CM-4,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-843-2025:bp-27,CM-5,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-843-2025:bp-27,CM-6,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-843-2025:bp-27,CM-7,related_derived,PR.PS-01,,no
+ua-ssscip-843-2025:bp-27,CM-8,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-843-2025:bp-27,CM-9,related_derived,PR.PS-01,A.8.9,yes
+ua-ssscip-843-2025:bp-27,CM-10,related_derived,PR.PS-01,,no
+ua-ssscip-843-2025:bp-27,CM-11,related_derived,PR.PS-01,,no
 ua-ssscip-843-2025:bp-27,SC-4,related_derived,PR.IR-01,,no
 ua-ssscip-843-2025:bp-27,SC-5,related_derived,PR.IR-01,,no
 ua-ssscip-843-2025:bp-27,SC-7,related_derived,PR.IR-01,,no
