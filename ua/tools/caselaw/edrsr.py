@@ -52,6 +52,8 @@ MAX_TEXT = 20_000_000
 # the chapter's categories, in the classifier before 01.01.2019 («Злочини у сфері …») and after it («Кримінальні
 # правопорушення у сфері …»), and its articles by the words their titles share
 CYBER = re.compile(r"електронно-обчислювальн|комп.ютерн\w* мереж|інформаційн\w* \(автоматизован|шкідлив\w* програмн", re.I)
+# … but not Art. 212-6 of the Code of Administrative Offences, whose title also speaks of automated systems
+NOT_CRIME = re.compile(r"копій баз даних", re.I)
 KEEP = ["why", "year", "doc_id", "cause_num", "adjudication_date", "court", "instance", "form", "category", "status", "doc_url", "text"]
 
 
@@ -108,7 +110,7 @@ def select(zf, year, cases):
     forms = {k: r.get("name", "") for k, r in lookup(zf, "judgment_form", "judgment_code").items()}
     courts = lookup(zf, "courts", "court_code")
     instances = {k: r.get("name", "") for k, r in lookup(zf, "instances", "instance_code").items()}
-    cyber = {k for k, name in categories.items() if CYBER.search(name)}
+    cyber = {k for k, name in categories.items() if CYBER.search(name) and not NOT_CRIME.search(name)}
     if not cyber:
         raise RuntimeError(f"{year}: no category of Chapter XVI found among {len(categories)}")
     total = 0

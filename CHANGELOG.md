@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Court decisions have a table of their own**, `ua/data/case_law.csv` (#168): 13 decisions of the Supreme Court on electronic evidence, trade secrets, monitoring of employees, insiders, force majeure and disputed payments. Each card has the question, a quote, what the losing side lacked and the controls it concerns. It makes no control mandatory and changes no Statement of Applicability; the site has no page for it yet. The cards are AI drafts that no person has reviewed: a script checks that the quote is in the text of the decision, not that the lesson is right, and later practice is not checked. The texts are in `ua/corpus/ua/court/`.
+
 ## Release data-2026.12.29 (2026-12-29)
 
 - All acts of Ukraine, NATO and the EU in force with requirements and an available text are processed. How many there are, how many still wait for a text and how many mappings a person has checked: the counters on the [page of acts](https://isms-kreslenyk.github.io/sources#lang=en). By default, mappings are drafted by AI; no person has reviewed them yet.

@@ -9,7 +9,9 @@ What goes in (ua/corpus/README.md has the rules):
     copy came from (`text=metadata`), the text stays out;
   - not the SSSCIP standards (СТД, type ssscip_std): free on csi.cip.gov.ua, but the state owns them through
     ДНДІ ТКЗІ (CMU Resolution No. 1424, Procedure item 4), so they are ledger-only like NATO documents;
-  - never restricted documents (ДСК, ВСТ, classified).
+  - never restricted documents (ДСК, ВСТ, classified);
+  - court decisions only for the cards in ua/data/case_law.csv, as the court register publishes them, with the names it
+    has already replaced. They are not acts of the register (sources.csv) and set no requirements.
 
 ua/corpus/index.csv is the ledger: one row per copy we obtained (a document may have several files: the order
 and its annexes), with the official URL, where the copy actually came from, when, the edition, the sha256 of
@@ -19,7 +21,7 @@ ledger of their own beside their texts; the tool finds the right one by the act.
 
   python3 ua/tools/corpus/corpus.py add ID FILE --url URL [--from URL] [--retrieved YYYY-MM-DD] [--edition ...]
                                         [--part NAME] [--title ...] [--text metadata] [--note ...]
-      extract the text of FILE (rada print .html, .docx, .pdf with pdftotext, .doc with LibreOffice, .txt)
+      extract the text of FILE (rada print .html, .docx, .pdf with pdftotext, .doc and .rtf with LibreOffice, .txt)
       and record it; with --text metadata only the ledger row is written
   python3 ua/tools/corpus/corpus.py import ZIP [--apply] [--all]
       read the zip saved by the refresh bookmarklet (ua/tools/corpus/refresh.js, installed from
@@ -57,7 +59,7 @@ GROUP = {"law": "ua/law", "presidential_decree": "ua/president", "cmu_resolution
          "energy_order": "ua/other", "nerc_resolution": "ua/other", "nuclear_order": "ua/other", "health_order": "ua/other",
          "moj_order": "ua/other", "other_order": "ua/other", "ombudsman_order": "ua/other", "nccc_decision": "ua/other",
          "guidance": "ua/other", "ua_bill": "ua/bills", "international_agreement": "intl",
-         "nato_policy": "nato", "eu_act": "eu", "eu_proposal": "eu", "ssscip_std": "ua/std"}
+         "nato_policy": "nato", "eu_act": "eu", "eu_proposal": "eu", "ssscip_std": "ua/std", "court_decision": "ua/court"}
 NO_TEXT_TYPES = {"dstu": "стандарт: тексти стандартів продаються, не публікуємо", "vst": "відомчий стандарт з обмеженим доступом"}
 METADATA_ONLY_TYPES = {"nato_policy": "умови повторного поширення документів НАТО не перевірено",
                        "ssscip_std": "стандарт Держспецзв'язку (СТД): права на текст належать державі в особі ДНДІ ТКЗІ — лише облік, текст не публікуємо",
@@ -65,7 +67,7 @@ METADATA_ONLY_TYPES = {"nato_policy": "умови повторного поши�
 TEXT_VALUES = {"published", "metadata"}
 SHEET = {"ua/law": "Закони", "ua/president": "Укази Президента", "ua/cmu": "КМУ", "ua/nbu": "НБУ", "ua/ssscip": "Держспецзв'язку",
          "ua/ndtzi": "НД ТЗІ", "ua/other": "Інші органи", "ua/bills": "Законопроєкти", "intl": "Міжнародні договори",
-         "nato": "НАТО", "eu": "ЄС", "ua/std": "Стандарти", "other": "Інше"}
+         "nato": "НАТО", "eu": "ЄС", "ua/std": "Стандарти", "ua/court": "Рішення судів", "other": "Інше"}
 
 
 def read_index():
@@ -89,9 +91,18 @@ def write_index(rows):
             w.writerows({k: r.get(k, "") for k in FIELDS} for r in own)
 
 
+def court_decisions():
+    """The decisions the cards of case_law.csv rest on, in the shape of the register's rows."""
+    return {r["id"]: {"id": r["id"], "register_no": "", "type": "court_decision", "domain": "", "status": "", "text_access": "public",
+                      "title_uk": f"Постанова {r['court']} від {'.'.join(reversed(r['adjudicated'].split('-')))} у справі № {r['cause_num']}",
+                      "short_ref_uk": f"№ {r['cause_num']}", "adopted": r["adjudicated"], "url": r["url"], "comment_uk": ""}
+            for r in _csv("case_law.csv")}
+
+
 def register():
+    """Every document that may have a row in the ledger: the acts of the register and the court decisions."""
     with (DATA / "sources.csv").open(encoding="utf-8", newline="") as f:
-        return {r["id"]: r for r in csv.DictReader(f)}
+        return {**{r["id"]: r for r in csv.DictReader(f)}, **court_decisions()}
 
 
 # ---- text extraction -------------------------------------------------------------------------------------
@@ -187,7 +198,7 @@ def from_pdf(path, ocr=False):
 def from_doc(path):
     office = shutil.which("soffice") or shutil.which("libreoffice")
     if not office:
-        sys.exit("LibreOffice is needed for .doc files")
+        sys.exit("LibreOffice is needed for .doc and .rtf files")
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([office, "--headless", "--convert-to", "txt:Text (encoded):UTF8", "--outdir", tmp, str(path)],
                        check=True, capture_output=True, timeout=300)
@@ -204,8 +215,8 @@ def extract(path, ocr=False):
         return from_docx(raw), "", "docx"
     if ext == ".pdf":
         return from_pdf(path, ocr), "", "pdf"
-    if ext == ".doc":
-        return from_doc(path), "", "doc"
+    if ext in (".doc", ".rtf"):
+        return from_doc(path), "", ext[1:]
     if ext == ".txt":
         return tidy(raw.decode("utf-8", "replace")), "", "txt"
     sys.exit(f"unsupported file type: {path.name}")
@@ -373,7 +384,7 @@ def ledger(out):
     import openpyxl
     from openpyxl.styles import Alignment, Font, PatternFill
     reg = list(register().values())
-    types = {t["id"]: t for t in _csv("source_types.csv")}
+    types = {"court_decision": {"label_uk": "Рішення суду"}, **{t["id"]: t for t in _csv("source_types.csv")}}
     sectors = {t["id"]: t["label_uk"] for t in _csv("sectors.csv")}
     applies = {}
     for a in _csv("applicability.csv"):

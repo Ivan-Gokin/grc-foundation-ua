@@ -2857,6 +2857,147 @@
       "description": "CISO Assistant libraries (YAML, library format v2): each act as a requirements framework, plus its mapping to ISO/IEC 27001:2022 and NIST CSF 2.0. Built from the workbooks; import one file at a time, the act before its mapping."
     },
     {
+      "name": "case-law",
+      "path": "case_law.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "title": "Court decisions",
+      "description": "Decisions of the Supreme Court that show what an organisation has to prove in a dispute about information security (issue #168). A layer of its own: it makes no control mandatory and changes no Statement of Applicability. The cards are AI drafts; a script checks only that each quote is in the text of the decision.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "ua-court- and the number of the decision in the court register (ЄДРСР). The text is ua/corpus/ua/court/<id>.md."
+          },
+          {
+            "name": "cause_num",
+            "type": "string",
+            "description": "Case number."
+          },
+          {
+            "name": "court",
+            "type": "string",
+            "description": "Court: ВП ВС (Grand Chamber of the Supreme Court), a cassation court of the Supreme Court (КГС, ККС, КЦС), ОП (its joint chamber)."
+          },
+          {
+            "name": "adjudicated",
+            "type": "date",
+            "description": "Date of the decision (YYYY-MM-DD)."
+          },
+          {
+            "name": "scenario",
+            "type": "string",
+            "description": "';'-separated numbers of the legal scenarios of issue #168: 1 electronic evidence, 2 dismissal and discipline, 3 trade secrets, 4 monitoring of employees, 5 an insider's crime (Arts. 361-363 of the Criminal Code), 6 a personal data leak, 7 liability under a contract after an attack, 8 disputed payments."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The decision in the court register."
+          },
+          {
+            "name": "outcome_uk",
+            "type": "string",
+            "description": "How the case ended."
+          },
+          {
+            "name": "question_uk",
+            "type": "string",
+            "description": "The question before the court."
+          },
+          {
+            "name": "quote",
+            "type": "string",
+            "description": "The passage the card rests on, word for word; ua/tools/caselaw/cards.py finds it in the text."
+          },
+          {
+            "name": "quote_place",
+            "type": "string",
+            "description": "The numbered point, or that the reasoning has no numbers."
+          },
+          {
+            "name": "quote_by",
+            "type": "string",
+            "description": "Whose words: supreme_court, its own reasoning; lower_courts, a finding of the lower courts that the Supreme Court retells and upholds.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "supreme_court",
+                "lower_courts"
+              ]
+            }
+          },
+          {
+            "name": "missing_uk",
+            "type": "string",
+            "description": "What the side that lost had not proved or done."
+          },
+          {
+            "name": "lesson_uk",
+            "type": "string",
+            "description": "What an organisation may take from it. The project's own wording, not the court's."
+          },
+          {
+            "name": "controls",
+            "type": "string",
+            "description": "';'-separated ids of ISO/IEC 27001:2022 controls it concerns. The decision does not make them mandatory."
+          },
+          {
+            "name": "effect",
+            "type": "string",
+            "description": "What it changes: confirms, narrows (what an organisation may do), evidence (adds something to prove), open (not decided).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "confirms",
+                "narrows",
+                "evidence",
+                "open"
+              ]
+            }
+          },
+          {
+            "name": "weight",
+            "type": "string",
+            "description": "considered: a view of the Supreme Court that other courts take into account; parties: it settles this dispute only.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "considered",
+                "parties"
+              ]
+            }
+          },
+          {
+            "name": "later_practice",
+            "type": "string",
+            "description": "Whether the Supreme Court has since departed from it: not_checked, stands, departed.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "not_checked",
+                "stands",
+                "departed"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "ai_draft, or reviewed by a person.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "ai_draft",
+                "reviewed"
+              ]
+            }
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
       "name": "retired-provisions",
       "path": "retired_provisions.csv",
       "format": "csv",
