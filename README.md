@@ -10,8 +10,8 @@
 
 **Сайт:** https://isms-kreslenyk.github.io/
 
-- **Застосовність, а не просто перелік.** Дайте відповіді про організацію, і сайт відбере акти, які для вас обов'язкові, та пояснить чому. У реєстрі 366 записів: закони, постанови, накази, правила НБУ, акти ЄС і публічні документи НАТО.
-- **Вимоги, зіставлені зі стандартами.** 2 761 положення і 10 768 зіставлень з ISO/IEC 27001:2022 та NIST CSF 2.0. Для інформаційних систем є профіль NIST SP 800-53.
+- **Застосовність, а не просто перелік.** Дайте відповіді про організацію, і сайт відбере акти, які для вас обов'язкові, та пояснить чому. У реєстрі закони, постанови, накази, правила НБУ, акти ЄС і публічні документи НАТО. Скільки їх і скільки опрацьовано, показують лічильники на [сторінці актів](https://isms-kreslenyk.github.io/sources).
+- **Вимоги, зіставлені зі стандартами.** Положення актів зіставлено з ISO/IEC 27001:2022 та NIST CSF 2.0. Для інформаційних систем є профіль NIST SP 800-53.
 - **Строки поруч.** Строки повідомлення, зберігання й перегляду з різних актів зведено в одну таблицю, тож розбіжності видно одразу.
 - **Документи.** Переліки того, що мають містити план реагування та інші обов'язкові документи.
 - **Відкриті формати.** Excel, CSV, JSON-LD, OSCAL, бібліотеки для CISO Assistant і постійне посилання на кожне положення.
@@ -90,8 +90,8 @@ An open reference of cybersecurity requirements for organisations operating in U
 
 **Site:** https://isms-kreslenyk.github.io/en/
 
-- **Applicability, not just a list.** Answer a few questions about the organisation, and the site picks the acts that bind you and says why. The register has 366 entries: laws, resolutions, orders, National Bank rules, EU acts and public NATO documents.
-- **Requirements mapped to standards.** 2,761 provisions and 10,768 mappings to ISO/IEC 27001:2022 and NIST CSF 2.0. Information systems get a NIST SP 800-53 profile.
+- **Applicability, not just a list.** Answer a few questions about the organisation, and the site picks the acts that bind you and says why. The register holds laws, resolutions, orders, National Bank rules, EU acts and public NATO documents. Counters on the [page of acts](https://isms-kreslenyk.github.io/sources#lang=en) show how many there are and how many are processed.
+- **Requirements mapped to standards.** The provisions of the acts are mapped to ISO/IEC 27001:2022 and NIST CSF 2.0. Information systems get a NIST SP 800-53 profile.
 - **Deadlines side by side.** Reporting, retention and review periods from different acts are in one table, so differences show at once.
 - **Documents.** Lists of what an incident response plan and other required documents must contain.
 - **Open formats.** Excel, CSV, JSON-LD, OSCAL, CISO Assistant libraries and a permanent link to each provision.

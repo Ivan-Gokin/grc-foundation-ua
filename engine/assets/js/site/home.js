@@ -71,6 +71,17 @@ export function actsChartHtml() {
       <ul class="ac-legend" aria-hidden="true">${legend}</ul>
       <div class="ac-rows" role="img" aria-label="${esc(aria)}">${rows.map(([label, n, cls]) => acRow(label, n, cls)).join("")}</div>${table}</figure>`;
 }
+// The counters over the register: how much there is and how much of it is done, counted from the data. The only place
+// with these numbers in words: descriptions of the project elsewhere point here instead of repeating them.
+export function countersHtml() {
+  const { ua, eu } = actsChartStats();
+  const both = (p) => ua[p] + eu[p];
+  const items = [["All", both("all")], ["Done", both("done")], ["Todo", both("todo")], ["Closed", both("closed")],
+    ["Provisions", Object.keys(D.provById).length], ["Mappings", D.mappings.length], ["Checked", D.mappings.filter(isReviewed).length]]
+    .filter(([k, n]) => n || k !== "Todo");
+  const num = (n) => n.toLocaleString(S.lang === "uk" ? "uk-UA" : "en-GB");
+  return `<ul class="counters" aria-label="${esc(t("cntLabel"))}">${items.map(([k, n]) => `<li><b>${num(n)}</b> <span>${esc(t("cnt" + k))}</span></li>`).join("")}</ul>`;
+}
 // The invitation to review on the start page: the honest state of the mappings, why a person's check matters, and the
 // way to the review order on /contribute. Once a person has checked some, the tile counts them as progress.
 function homeInvite(st = homeActStats()) {
