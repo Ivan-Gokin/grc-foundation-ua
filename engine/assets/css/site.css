@@ -614,6 +614,8 @@ a.card h3 { color: var(--seal); }
 .kc-steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 32px; bottom: 2px; width: 2px; }
 
 .kc-act { font-weight: 600; }
+.kc-steps li.kc-empty::before { content: "?"; background: repeating-linear-gradient(45deg, var(--violet) 0 1.5px, transparent 1.5px 5px); color: var(--ink); }
+.kc-empty .kc-act { color: var(--muted); }
 .kc-title { font-size: var(--fs-ui); color: var(--muted); display: block; max-width: 90ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kc-role { max-width: 80ch; }
 .kc-badges:empty { display: none; }

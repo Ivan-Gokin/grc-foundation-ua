@@ -298,7 +298,7 @@ window.GRC_I18N.en = {
   chainsFold: "how requirements pass from level to level",
   chainsMine: "Chains that concern you: {0} of {1}. Click a chain to open its steps.",
   chainsMore: "Show the other chains ({0})",
-  chainSteps: "{0} steps",
+  chainSteps: "{0} steps", chainEmpty: "not in the register yet",
   actsAll: "All acts",
   mapPick: "Pick a body to see whom it is linked to and which acts it issues. Most acts about the system itself address bodies; the list of acts with filters shows what concerns your organisation.",
   chainYours: "applies to you",

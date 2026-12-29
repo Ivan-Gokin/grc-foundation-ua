@@ -952,7 +952,7 @@
           {
             "name": "source_id",
             "type": "string",
-            "description": "sources.id"
+            "description": "sources.id; blank for a place kept for an act that does not exist yet (ref_uk and ref_en then name the act expected)"
           },
           {
             "name": "ref_uk",

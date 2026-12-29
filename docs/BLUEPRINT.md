@@ -218,7 +218,7 @@ Requirements often sit several levels deep: a law delegates to the Cabinet of Mi
 
 **Machine-readable chains.** On publication, `engine/scripts/build.py` turns `sources.csv` and `source_relations.csv` into `data/eli.jsonld`: every act as an `eli:LegalResource` (bills and proposals as `eli:Work`) with its ELI, type, date, force, issuer, official-language title and the chain links as ELI properties (pillar II). The file is not kept in the repository.
 
-**Key chains.** `chains.csv` (a chain's title and short description) and `chain_steps.csv` (the steps in order: act, provision, what it does in the chain) narrate a path through the register; the site shows them folded at the top of the Acts page, above the list; with a profile, those that concern the reader come first. The links between the acts are still recorded in `source_relations.csv`: a key chain explains them, it does not replace them.
+**Key chains.** `chains.csv` (a chain's title and short description) and `chain_steps.csv` (the steps in order: act, provision, what it does in the chain) narrate a path through the register; the site shows them folded at the top of the Acts page, above the list; with a profile, those that concern the reader come first. The links between the acts are still recorded in `source_relations.csv`: a key chain explains them, it does not replace them. A step with a blank `source_id` keeps a place for an act that does not exist yet; `ref_uk` and `ref_en` name it.
 
 ### 3.5 Mapping methodology
 

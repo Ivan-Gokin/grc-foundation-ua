@@ -230,7 +230,8 @@ export function chainWeight(x) {
   if (x.role === "context") return `<span class="badge">${esc(t("weightFrame"))}</span>`;
   return "";
 }
-// Key chains: a narrated path through the register, step by step (chains.csv + chain_steps.csv)
+// Key chains: a narrated path through the register, step by step (chains.csv + chain_steps.csv). A chain concerns the reader
+// when an act of it does, or when it starts from an EU act the country is to implement for the reader's sector
 // The first sentence of a text, and the rest (split after a full stop followed by a capital letter)
 function splitLead(text) {
   const m = (text || "").match(/^(.+?[.!?])\s+(?=[A-ZА-ЯІЇЄҐ«])/u);
@@ -246,13 +247,15 @@ const chartFold = () => `<details class="chains-fold" id="acts-chart"${CH.chart 
 function keyChainsHtml() {
   if (!D.chains.length) return "";
   const exp = expandedSectors();
-  const concerns = (c) => !exp || (D.chainSteps[c.id] || []).some((st) => { const x = D.sourceById[st.source_id]; return x && sourceApplies(x, exp); });
+  const concerns = (c) => !exp || (D.chainSteps[c.id] || []).some((st) => { const x = D.sourceById[st.source_id]; return x && (sourceApplies(x, exp) || (euPlan(x) && E.sourceAppliesLoose(x, exp))); });
   const mine = D.chains.filter(concerns);
   const open = /^chain-/.test(S.anchor || "") ? S.anchor.replace(/^chain-/, "") : "";
   if (open || S.anchor === "key-chains") CH.open = true;
   const shown = CH.all || !exp || (open && !mine.some((c) => c.id === open)) ? D.chains : mine;
   const items = shown.map((c) => {
     const steps = (D.chainSteps[c.id] || []).map((st) => {
+      if (!st.source_id) return `<li class="kc-empty"><span class="kc-act">${esc(L(st, "ref"))}</span><span class="kc-role">${esc(L(st, "role"))}</span>
+          <span class="kc-badges"><span class="badge badge-approx">${esc(t("chainEmpty"))}</span></span></li>`; // the country's act is still to come
       const x = D.sourceById[st.source_id];
       if (!x) return "";
       const yours = exp && sourceApplies(x, exp) ? ` <span class="badge cov-full">${esc(t("chainYours"))}</span>` : "";
