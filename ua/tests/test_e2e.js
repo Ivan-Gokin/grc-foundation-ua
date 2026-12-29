@@ -95,7 +95,7 @@ async function download(page, selector) {
 
 // --- the tests ----------------------------------------------------------------------------------------------------
 // the risk scenarios can be switched off ("scenarios" in data/meta.json): their old addresses then lead to the path
-const SCEN = JSON.parse(fs.readFileSync(path.join(SITE, "data", "meta.json"), "utf8")).scenarios !== "off";
+const SCEN_STATE = JSON.parse(fs.readFileSync(path.join(SITE, "data", "meta.json"), "utf8")).scenarios, SCEN = SCEN_STATE === "on";
 
 const TESTS = {
   async questionnaire(browser, base, fails) {
@@ -301,7 +301,7 @@ const TESTS = {
       ["craft?step=1", "/craft", "step=who"], ["craft?step=about", "/craft", "step=who"], ["craft?step=2&s=general", "/craft", "step=isms"],
       ["craft?step=profile", "/craft", "step=who"], [`craft?step=6&${s}`, "/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "/craft", "fw=csf-2.0"],
       [`craft?step=acts&${s}`, "/craft", "step=isms", "#topic-obligations[open]"], ...(SCEN ? [[`craft?step=landscape&${s}`, "/risks", "step=landscape"], [`craft?step=scenarios&${s}`, "/risks", "step=scenarios"], [`risks?step=3&${s}`, "/risks", "step=scenarios"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/risks", "fw=csf-2.0&fwc=1"], ["scenarios?id=S1", "/scenarios", "id=S1"]]
-        : [[`craft?step=landscape&${s}`, "/craft", "step=isms"], [`risks?step=3&${s}`, "/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/craft", "fw=csf-2.0&fwc=1"], ["scenarios?id=S1", "/craft", "step=who"]]),
+        : [[`craft?step=landscape&${s}`, "/craft", "step=isms"], [`risks?step=3&${s}`, "/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/craft", "fw=csf-2.0&fwc=1"], SCEN_STATE === "preview" ? ["scenarios?id=S1", "/scenarios", ""] : ["scenarios?id=S1", "/craft", "step=who"]]),
       ["risks?step=1", "/craft", "step=who"], [`risks?step=1&${s}`, "/craft", "step=isms"],
       ["translations?std=csf-2.0&fn=PR", "/translations", "std=csf-2.0", "[data-g=PR][open] .tr-row"], ["scenarios?tab=propose", "/contribute", ""], ["inbox?tab=owner", "/inbox", ""],
       ["guide?c=requirements", "/craft", "step=isms"], ["start", "/craft", "step=who"],
@@ -356,7 +356,7 @@ const TESTS = {
       await withPage(browser, base, fails, `addresses/${v}`, async (page) => {
         const r = await page.goto(base + v);
         await page.waitForSelector("#app h1");
-        const want = v === "home" ? "/" : v === "mapping" ? "/controls" : !SCEN && ["risks", "scenarios"].includes(v) ? "/craft" : `/${v}`; // a mapping without its key opens the list
+        const want = v === "home" ? "/" : v === "mapping" ? "/controls" : !SCEN && ["risks", "scenarios"].includes(v) ? (SCEN_STATE === "preview" ? "/scenarios" : "/craft") : `/${v}`; // a mapping without its key opens the list
         if (r.status() !== 200 || new URL(page.url()).pathname !== want) bad(`/${v}: ${r.status()}, then ${at(page)}`);
       });
     }
@@ -589,11 +589,12 @@ const TESTS = {
     return "the texts come into what is open";
   },
 
-  // switched off, the risk scenarios leave no link, file or word behind; switched on, they are in the menu
+  // switched off, the risk scenarios leave no link, file or word behind; as a preview, they lead only to the page with
+  // one example, the others are grey titles; switched on, they are in the menu
   async "scenarios-switch"(browser, base, fails) {
     const bad = (x) => fails.push(`scenarios-switch: ${x}`);
     const files = fs.readdirSync(path.join(SITE, "data")).filter((f) => /risk-scenarios/.test(f)), feeds = fs.existsSync(path.join(SITE, "feeds", "scenarios"));
-    if (SCEN ? !files.length || !feeds : files.length || feeds) bad(`the switch is ${SCEN ? "on" : "off"}, files: ${files.join(", ") || "none"}, feeds: ${feeds}`);
+    if (SCEN ? !files.length || !feeds : files.length || feeds) bad(`the switch is ${SCEN_STATE}, files: ${files.join(", ") || "none"}, feeds: ${feeds}`);
     await withPage(browser, base, fails, "scenarios-switch", async (page) => {
       for (const v of ["home", "craft#step=isms&s=banks", "craft#step=take&s=banks", "about", "contribute", "subscribe", "guide#c=risk"]) {
         const [at, h] = v.split("#");
@@ -601,13 +602,27 @@ const TESTS = {
         await page.reload();
         await page.locator("#app h1").first().waitFor();
         await page.waitForLoadState("networkidle");
-        const got = await page.evaluate(() => ({ links: document.querySelectorAll('a[href^="risks"], a[href^="scenarios"]').length, mark: /\{\/?(no)?scen\}/.test(document.body.innerHTML) }));
+        const got = await page.evaluate(() => ({ links: document.querySelectorAll('a[href^="risks"], a[href^="scenarios"]').length, deep: document.querySelectorAll('a[href^="risks"], a[href^="scenarios#"], a[href*="c=scenario"]').length, wip: document.querySelectorAll("#dir-menu .wip a[href=scenarios]").length, mark: /\{\/?(noscen|scen|wip)\}/.test(document.body.innerHTML) }));
         if (got.mark) bad(`${v} shows a mark of the switch`);
-        if (!SCEN && got.links) bad(`${v} links to the scenarios`);
+        if (SCEN_STATE === "off" && got.links) bad(`${v} links to the scenarios`);
+        if (SCEN_STATE === "preview" && (got.deep || !got.wip)) bad(`${v}: ${got.deep} links past the example, ${got.wip} grey entries in the menu`);
         if (SCEN && !got.links) bad(`${v} has no link to the scenarios`);
       }
+      if (SCEN_STATE === "preview") {
+        const d = JSON.parse(fs.readFileSync(path.join(SITE, "data", "scenario-preview.json"), "utf8"));
+        for (const [at, lang] of [["scenarios", "uk"], ["scenarios", "en"], ["risks#step=landscape", "uk"], ["scenarios#id=S1", "uk"]]) {
+          const [v, h] = at.split("#");
+          await page.goto(`${base}${v}#lang=${lang}${h ? `&${h}` : ""}`);
+          await page.reload();
+          await page.locator(".sc-obj tbody tr").first().waitFor();
+          const got = await page.evaluate(() => ({ rows: document.querySelectorAll(".sc-obj tbody tr").length, grey: document.querySelectorAll(".wip-list .wip").length, links: document.querySelectorAll('.wip-list a, #app a[href^="scenarios"], #app a[href^="risks"]').length, text: document.querySelector("#app").textContent }));
+          if (got.rows !== d.example.objectives.length || !got.text.includes(d.example[`statement_${lang}`])) bad(`${at} (${lang}): the example is not whole`);
+          if (got.grey !== d.titles.length - 1 || got.links) bad(`${at} (${lang}): ${got.grey} grey titles of ${d.titles.length - 1}, ${got.links} links to what is not there`);
+          if (/undefined|\bsc[A-Z]\w+/.test(got.text)) bad(`${at} (${lang}): a missing string`);
+        }
+      }
     });
-    return SCEN ? "on" : "off: no link, no file, no mark";
+    return { on: "on", preview: "in progress: one example, the rest in grey", off: "off: no link, no file, no mark" }[SCEN_STATE];
   },
 
   // the button on the controls page keeps the framework it was pressed under, also where the path would advise another

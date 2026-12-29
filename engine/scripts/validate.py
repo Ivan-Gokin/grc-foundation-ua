@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 import mapdata
-from paths import COUNTRY, DATA, ENGINE, LIBRARY, rules
+from paths import CORPUS, COUNTRY, DATA, ENGINE, rules
 import scenarios
 
 errors, warnings = [], []
@@ -144,8 +144,9 @@ HOMOGLYPHS = str.maketrans("АВСЕНІКМОРТХ", "ABCEHIKMOPTX")
 
 
 def check_profile_text(prof, b53_rows, b53):
-    """Every control id printed in a baseline profile's library text has 'yes' in its column, and no other row does."""
-    files = sorted(LIBRARY.glob(f"*/{prof['source_id']}/*.txt"))
+    """Every control id printed in the published text of a baseline profile's act has 'yes' in its column, and no other row does."""
+    files = sorted(CORPUS / r["file"] for r in csv.DictReader(open(CORPUS / "index.csv", encoding="utf-8", newline=""))
+                   if r["source_id"] == prof["source_id"] and r["file"])
     if not files:
         return
     text = "".join(f.read_text(encoding="utf-8") for f in files)
@@ -954,8 +955,8 @@ def main():
             err("sp800-53/profiles.csv", r, f"unknown source '{r['source_id']}'")
         if r["kind"] in ("baseline", "sector") and not {r["id"], r["id"] + "_params_uk"} <= b53_cols:
             err("sp800-53/profiles.csv", r, f"baselines_ua.csv needs the columns '{r['id']}' and '{r['id']}_params_uk'")
-        elif r["kind"] == "baseline":
-            check_profile_text(r, b53_rows, b53)
+        elif r["kind"] == "baseline" and sum(x["source_id"] == r["source_id"] for x in load("sp800-53/profiles.csv") if x["kind"] == "baseline") == 1:
+            check_profile_text(r, b53_rows, b53)  # an act that prints several profiles in one table cannot be read this way
     csf = controls.get("csf-2.0", {})
     for r in load("sp800-53/map_csf-2.0_sp800-53r5.csv"):
         if r["csf_id"] not in csf:

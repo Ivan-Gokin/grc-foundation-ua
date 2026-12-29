@@ -13,6 +13,7 @@
 <div class="hf-lanes">
 <section class="hf-card hf-lane here" aria-labelledby="hf-l1"><h3 class="hf-kicker" id="hf-l1">У Кресленику</h3><ol class="hf-steps">
 <li><b><a href="craft#step=who">Ваші акти</a></b><span>Які акти вас стосуються і хто ваш регулятор.</span></li>
+{wip}<li class="wip"><b><a href="scenarios">Сценарії ризиків</a> <em class="wip-badge">у роботі</em></b><span>Хто атакує організації в Україні, чим користується зловмисник і які заходи його зупиняють. Поки що один приклад.</span></li>{/wip}
 {scen}<li><b><a href="risks#step=landscape">Сценарії ризиків</a></b><span>Атаки на організації вашої галузі в Україні за звітами CERT-UA та дослідників: чим скористався зловмисник і які заходи його зупиняють.</span></li>{/scen}
 <li><b><a href="craft#step=isms">Заготовка положення про застосовність</a></b><span>Для кожного заходу: чи він обов’язковий, за яким актом{scen}, що саме вимагає акт і від яких сценаріїв він захищає{/scen}{noscen} і що саме вимагає акт{/noscen}.</span></li>
 <li><b>Перелік документів</b><span>У які документи внести вимоги; для базових — шаблони CIS.</span></li>

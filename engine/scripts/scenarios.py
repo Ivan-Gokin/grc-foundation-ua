@@ -244,6 +244,15 @@ def site_data(d):
     return out
 
 
+def preview(d, example):
+    """The JSON of a site that shows the scenarios as work in progress: one of them whole, the rest as titles."""
+    data = site_data(d)
+    one = next((s for s in data["scenarios"] if s["id"] == example), None)
+    if not one:
+        raise SystemExit(f'data/meta.json: "scenarios_example" must be the id of a scenario, not {example!r}')
+    return {"lists": data["lists"], "example": one, "titles": [{k: s[k] for k in ("id", "title_uk", "title_en")} for s in data["scenarios"]]}
+
+
 # ---------- Atom feeds ----------
 
 def page_url(site, sid=None):

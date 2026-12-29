@@ -1,13 +1,17 @@
 # Changelog
 
-## Release data-2026.12.27 (2026-12-27)
+## Release data-2026.12.29 (2026-12-29)
 
 - All 156 acts in force with requirements and an available text are processed: 145 mapped to controls, 11 with no counterpart; the text of 56 more is not available. 2,761 provisions, 10,768 mappings, 366 register entries. All mappings are AI drafts; no person has reviewed them yet.
 
 ### Data and site
 
+- **Ready for a DOI** (#169). `.zenodo.json` describes the archive as a dataset; the README says how to build the tables from an archive, without git or the internet.
+- **One name in files and identifiers.** The Excel workbook is `isms-kreslenyk.xlsx`, and the CISO Assistant libraries have the URN `urn:isms-kreslenyk:…`. CISO Assistant takes them as new libraries: who loaded the earlier ones loads these beside them.
+- **The text of СТД-04-002-2026-В stands apart**, in `ua/data/third-party/`: the rights belong to the state, so the archives of releases leave it out. On the site nothing changes.
+- **`ua/library` is gone**: a second copy of texts that are in `ua/corpus`. Twenty annexes and orders that only it had are in the corpus now, among them the model contract of Resolution 154, Order 534 with its requirements and the annexes of Orders 402, 410 and 836. The notes of 111 rows no longer name folders of the working machine.
 - **Fixed:** the bank example on the start page (A.8.19) cited items 72–74 of NBU Resolution No. 95; the rule on installing software is item 76, and it covers software outside the bank's list.
-- **The risk scenarios are switched off for now**: they are work in progress. No page, menu entry, feed, file or sentence of theirs is on the site; the data stays in `ua/scenarios` and is still checked. One word brings them back: `"scenarios": "on"` in `ua/data/meta.json`. Old addresses of the scenarios lead to the ISMS path. Texts mark what belongs to them with `{scen}…{/scen}` and `{noscen}…{/noscen}` (`engine/scripts/paths.py`).
+- **The risk scenarios are shown in grey, as work in progress.** The menu, the start page, the page about the project and the topic of risks name them in grey; their page lists all 13 by title and shows one (S7) whole as an example. There are no feeds, files or choices of theirs yet. The switch in `ua/data/meta.json` has three states now: `"on"`, `"preview"`, `"off"`.
 - **The top of the start page follows the theme**: drafting paper by day, indigo by night. The picture with the mincer is drawn for both, and only the one shown is loaded.
 - **Checking the mappings is now a call for help.** More than ten thousand AI-drafted mappings are too many for one person, so the start page, the contribute page, the status line above the controls, the message after a download and the README say so and lead to the review of ten mappings. The start page no longer says «most» in one place and «all» in another.
 - **Fixed:** the button from the controls page to the path kept only the profile, so with NIST CSF chosen a bank got ISO/IEC 27001. The long note on critical infrastructure in the ISMS step is one sentence with the rest behind it: on a phone it filled the screen.

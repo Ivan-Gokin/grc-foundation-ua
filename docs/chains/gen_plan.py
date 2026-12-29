@@ -1,10 +1,10 @@
-"""docs/chains/plan.md from chains.json, triage.csv, the register and ua/library/. Run from the repo root: python3 gen_plan.py <dir>"""
+"""docs/chains/plan.md from chains.json, triage.csv, the register and ua/corpus/. Run from the repo root: python3 gen_plan.py <dir>"""
 import json, sys, csv, re, collections
 from pathlib import Path
 D = sys.argv[1]; C = json.load(open(D + '/chains.json'))
 src = {r['id']: r for r in csv.DictReader(open('ua/data/sources.csv', encoding='utf-8'))}
 tri = {r['id']: r for r in csv.DictReader(open(D + '/triage.csv', encoding='utf-8'))}
-lib = {p.name for p in Path('ua/library').glob('*/*') if p.is_dir()}
+lib = {r['source_id'] for r in csv.DictReader(open('ua/corpus/index.csv', encoding='utf-8')) if r['text'] == 'published'}
 sys.path.insert(0, 'engine/scripts'); import mapdata
 P, _, _ = mapdata.read_all([r['id'] for r in csv.DictReader(open('engine/catalogs/frameworks.csv'))]); mapped = {p['source_id'] for p in P}
 
@@ -27,7 +27,7 @@ def purl(r):
 def name(a): return src[a]['short_ref_uk']
 def text(a):
     r = src[a]
-    if a in lib: return '✓ library'
+    if a in lib: return '✓ corpus'
     if r['type'] in ('nd_tzi', 'dstu', 'vst'): return 'private (publisher forbids reproduction)'
     if r['text_access'] != 'public': return 'restricted'
     u = purl(r); return f"[fetch]({u})" if u else 'fetch (no link in register)'
@@ -37,12 +37,12 @@ L = ["# Chain plan for the AI review / План ланцюгів для ШІ-р�
      "Generated 2026-11-16 from `docs/chains/triage.csv` (a triage of all 250 in-force acts in the register, from the register alone) and the links in `data/source_relations.csv`. Not reviewed by a person yet.\n",
      "## How to use\n\n- **One chat per chain**, in the order below. A chain runs from the law down to the most specific acts; the reviewer reads them together.\n"
      "- **▶ map here**: the act is drafted and reviewed in this chain. **context (chain N)**: read here, mapped in chain N. **basis**: legal basis only, not mapped. **✔ mapped**: already in the workbooks; re-reviewed where it is mapped.\n"
-     "- **Texts**: `✓ library` is in `library/`. `fetch` links go to the zakon.rada.gov.ua print view (or the issuer's page): save it as `library/<type>/<id>/text.txt` with the URL and edition on the first line. `private` texts (НД ТЗІ, standards) go to the private library, not this repository.\n"
+     "- **Texts**: `✓ corpus` is in `ua/corpus/`. `fetch` links go to the zakon.rada.gov.ua print view (or the issuer's page): add it with `ua/tools/corpus/corpus.py add`. `private` texts (НД ТЗІ, standards) go to the private library, not this repository.\n"
      "- Acts with verdict `check`, and fixes to the register, are listed at the end. Dropped acts and the reasons are in `triage.csv`.\n"]
 cnt = collections.Counter(t['verdict'] for t in tri.values())
 allfetch = {a for c in rest for a in c['acts'] if fetch(a)}; allpriv = {a for c in rest for a in c['acts'] if text(a).startswith('private')}
 L.append(f"**Triage:** {cnt['map']} acts to map, {cnt['basis']} legal basis only, {cnt['check']} to check, {cnt['drop']} dropped. "
-         f"**Chains:** {len(rest)}. **Texts:** {len(allfetch)} to fetch, {len(allpriv)} for the private library, the rest already in `library/`.\n")
+         f"**Chains:** {len(rest)}. **Texts:** {len(allfetch)} to fetch, {len(allpriv)} for the private library, the rest already in `ua/corpus/`.\n")
 L.append("## Chains in priority order\n\n| # | Priority | Topic | From | Acts to map here | Of them already mapped | Texts to fetch |\n|---|---|---|---|---|---|---|")
 for n, c in enumerate(rest, 1):
     here = [a for a in c['acts'] if home.get(a) == n]
@@ -59,7 +59,7 @@ for n, c in enumerate(rest, 1):
 chk = [t for t in tri.values() if t['verdict'] == 'check']
 L.append(f"## To check before the chains start ({len(chk)})\n\n| Act | What to check |\n|---|---|")
 for t in sorted(chk, key=lambda t: t['id']): L.append(f"| {name(t['id'])} (`{t['id']}`) | {t['reason']} |")
-L.append("\n## Register fixes and notes from the triage\n\n- ПКМУ № 1009/2026 and № 1500/2022 are missing from the register; their texts are in `library/cmu/`.\n")
+L.append("\n## Register fixes and notes from the triage\n\n- ПКМУ № 1009/2026 is missing from the register.\n")
 L.append(open(D + '/triage_notes.md', encoding='utf-8').read())
 open('docs/chains/plan.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print(len(rest), 'chains;', len(home), 'acts placed; without a home:', [a for a, t in tri.items() if t['verdict'] == 'map' and a not in home],

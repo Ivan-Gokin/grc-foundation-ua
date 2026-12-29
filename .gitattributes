@@ -1,0 +1,3 @@
+# Archives of releases (GitHub, and Zenodo takes the same one) leave these out: texts whose rights belong to someone
+# else. The build works without them. To put them back into the archives, delete the line.
+ua/data/third-party export-ignore

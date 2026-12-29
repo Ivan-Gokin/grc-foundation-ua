@@ -16,13 +16,13 @@ import re
 import shutil
 import subprocess
 
-from paths import COUNTRY, ENGINE, scenarios_on, trim
+from paths import COUNTRY, ENGINE, scenarios_state, trim
 
 esc = lambda s: html.escape(str(s or ""), quote=True)
 PAGES = json.loads(trim((COUNTRY / "site" / "pages.json").read_text(encoding="utf-8")))
 SCENARIO_VIEWS = ("risks", "scenarios")
-if not scenarios_on():  # switched off: their pages have no text and the guide to them is not listed
-    PAGES = {k: v for k, v in PAGES.items() if k not in SCENARIO_VIEWS}
+if scenarios_state() != "on":  # the pages that are not there have no text, and the guide to the scenarios is not listed
+    PAGES = {k: v for k, v in PAGES.items() if k not in SCENARIO_VIEWS or (k == "scenarios" and scenarios_state() == "preview")}
     PAGES["texts"]["guide"] = [s for s in PAGES["texts"]["guide"] if s != "scenario"]
 CONTENT = COUNTRY / "content"
 PROSE = ("method", "about", "contribute")  # pages that are one text
@@ -125,6 +125,9 @@ def shell_body(view, texts, out, root=""):
         for d in sorted(read(out / "data" / "documents.csv"), key=lambda d: int(d["sort"])):
             own = sorted((i for i in items if i["doc_id"] == d["id"]), key=lambda i: int(i["sort"]))
             more += f'<h2>{esc(d["name_uk"])}</h2><p>{esc(d["description_uk"])}</p><ul>' + "".join(f'<li>{esc(i["element_uk"])}</li>' for i in own) + "</ul>"
+    elif view in SCENARIO_VIEWS and scenarios_state() == "preview":
+        d = json.loads((out / "data" / "scenario-preview.json").read_text(encoding="utf-8"))
+        more = f'<h2>{esc(d["example"]["title_uk"])}</h2><p>{esc(d["example"]["statement_uk"])}</p><ul class="wip">' + "".join(f'<li>{esc(s["title_uk"])}</li>' for s in d["titles"] if s["id"] != d["example"]["id"]) + "</ul>"
     elif view in SCENARIO_VIEWS:
         d = json.loads((out / "data" / "risk-scenarios.json").read_text(encoding="utf-8"))
         more = "<ul>" + "".join(f'<li><a href="scenarios#id={esc(s["id"])}"><b>{esc(s["title_uk"])}</b></a>. {esc(s["statement_uk"])}</li>' for s in d["scenarios"]) + "</ul>"

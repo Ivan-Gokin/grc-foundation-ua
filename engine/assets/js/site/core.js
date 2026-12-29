@@ -45,8 +45,11 @@ export function themeButton() {
     };
   });
 }
-// the risk scenarios are a part a build can switch off ("scenarios" in data/meta.json): no page, link or file of theirs then
-export const SCEN = CFG.scenarios !== false;
+// the risk scenarios are a part a build can switch off ("scenarios" in data/meta.json): no page, link or file of theirs
+// then; or show as work in progress: one of them as an example, the rest in grey
+export const SCEN_WIP = CFG.scenarios === "preview";
+export const SCEN = CFG.scenarios !== false && !SCEN_WIP;
+export const wipBadge = () => `<em class="wip-badge">${esc(t("scWipBadge"))}</em>`;
 export const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "parameters", "checklist", "translations"];
 export const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
 export const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"];

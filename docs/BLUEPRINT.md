@@ -33,6 +33,7 @@ ua/mappings/ciso-assistant-versions.json  versions of the CISO Assistant librari
 ua/data/*.csv                 everything else about the country: sources, chains, entity types, decisions
 ua/data/country.json          the country rules the code reads: names of acts, notices, system baselines (checked by validate.py)
 ua/data/additions/*.csv       what this country adds to the engine's shared tables: rows and columns, joined by the build
+ua/data/third-party/*.csv     rows of a table whose text belongs to someone else (СТД-04-002-2026-В); not in release archives (.gitattributes)
 ua/tools/country.py           the country rules in code; country.txt at the top names the folder
 engine/catalogs/              what any country shares: frameworks and their controls, topics.csv and control_topics.csv (the parts of
                            an ISMS and the one each control belongs to), policy templates, NIST's SP 800-53 crosswalks
@@ -56,7 +57,7 @@ Nothing generated is kept in git, so every fact lives in one place. On every pus
 |---|---|---|
 | `data/provisions.csv`, `data/mappings.csv` | `ua/mappings/*.xlsx` | the site and software |
 | `data/eli.jsonld` | `sources.csv`, `source_relations.csv` | ELI metadata (3.4) |
-| `data/grc-foundation-ua.xlsx` | all of the above, joined | people: register, chains and mappings with names and texts |
+| `data/isms-kreslenyk.xlsx` | all of the above, joined | people: register, chains and mappings with names and texts |
 | `ua/mappings/<workbook>.csv` (kept in the repository) | the workbook of the same name | reviewers: a row per provision, then a row per link, with act and control names, so a pull request shows which rows changed. `validate.py` warns when a copy is out of date; CI commits fresh copies on branches of this repository |
 
 How to check and build the site locally: [`CONTRIBUTING.md`](../CONTRIBUTING.md).

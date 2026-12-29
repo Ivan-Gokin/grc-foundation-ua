@@ -44,6 +44,7 @@
 <dl class="hf-row">
 <dt>Підстава</dt><dd><a href="sources#act=ua-nbu-95-2017">Постанова НБУ № 95</a>, п. 70, 76 розділу IV</dd>
 <dt>Вимога акта</dt><dd>працівник без прав адміністратора не встановлює сам ПЗ поза переліком банку; лише офіційні версії з підтримкою виробника</dd>
+{wip}<dt class="wip">Від яких атак</dt><dd class="wip"><em class="wip-badge">у роботі</em> шкідливе ПЗ, встановлене як «засіб захисту» з листа від імені органу кібербезпеки: <a href="scenarios">приклад сценарію</a></dd>{/wip}
 {scen}<dt>Від яких атак</dt><dd><a href="scenarios#id=S7">S7</a>: шкідливе ПЗ, встановлене як «засіб захисту» з листа від імені органу кібербезпеки</dd>{/scen}
 <dt>Куди внести</dt><dd><a href="https://www.cisecurity.org/wp-content/uploads/2020/06/Configuration-Management-Policy.docx" target="_blank" rel="noopener">Політика управління конфігураціями</a> (шаблон CIS)</dd>
 </dl>

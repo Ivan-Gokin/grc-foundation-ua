@@ -114,7 +114,7 @@ scenario from it under the rules above and gives it the next id.
 
 ## Outputs
 
-- **Atom**: one entry per scenario, `id` stable (`urn:grc-foundation-ua:scenario:S1`), `updated` = `changed`, so a
+- **Atom**: one entry per scenario, `id` stable (`urn:isms-kreslenyk:scenario:S1`), `updated` = `changed`, so a
   new version shows as an update. One feed for all, and one per questionnaire sector: the scenarios seen against it
   (or a broader or narrower sector) and those seen against any organisation.
 - **CISO Assistant**: a threat per scenario (`ref_id` S1, ...) and a reference control per objective (S1-CO1, ...).

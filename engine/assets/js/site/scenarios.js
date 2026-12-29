@@ -1,5 +1,5 @@
 // Risk scenarios: the library and the page of one scenario.
-import { CFG, D, L, S, SCEN, app, esc, fmt, focusHeading, linkKey, setTitle, store, t, uniq } from "./core.js";
+import { CFG, D, L, S, SCEN, SCEN_WIP, app, esc, fmt, focusHeading, linkKey, setTitle, store, t, uniq, wipBadge } from "./core.js";
 import { csvCell, download } from "./files.js";
 import { ghProfile, scHref } from "./links.js";
 import { expandedSectors, sParam, selectedDown, sourceVisible, verDate, withS } from "./model.js";
@@ -29,7 +29,8 @@ export function loadScenarios() {
     .catch((e) => { scLoading = null; throw e; });
   return scLoading;
 }
-export const scList = (name, key) => (scData.lists[name][key] || {})[S.lang] || key;
+let pvData = null; // the site shows them as work in progress: { lists, example, titles }, data/scenario-preview.json
+export const scList = (name, key) => ((scData || pvData).lists[name][key] || {})[S.lang] || key;
 // the version a reviewer saw: the scenario's own date (the data version of the acts says nothing about it)
 const scVersion = (s) => `data-${s.changed.replace(/-/g, ".")}`;
 // review state of one part of a scenario, as for mappings: two confirmations make it reviewed, an open
@@ -44,6 +45,7 @@ export function scState(s, part) {
 const scBadge = (st) => `<span class="badge ${st ? "rs-" + st : "sc-ai"}">${esc(st ? t("rs_" + st) : t("scAiDraft"))}</span>`;
 // The library of scenarios (Explore), one scenario with its review form, and the proposal form (Contribute)
 export function renderScenarios() {
+  if (SCEN_WIP) { renderPreview(); return; }
   const head = S.sid ? t("scLibTitle") : t("scLibTitle");
   if (!scData) {
     app.innerHTML = `<article class="page review scenarios"><h1>${esc(head)}</h1><p class="muted">${esc(t("loading"))}</p></article>`;
@@ -62,6 +64,25 @@ export function renderScenarios() {
     setTitle(head);
     bindScLibrary();
   }
+  focusHeading();
+}
+// work in progress: what a scenario is, all of them by title in grey, and one whole as an example
+function renderPreview() {
+  const page = (body) => { app.innerHTML = `<article class="page review scenarios"><h1>${esc(t("navScenarios"))} ${wipBadge()}</h1>${body}</article>`; };
+  setTitle(t("navScenarios"));
+  if (!pvData) {
+    page(`<p class="muted">${esc(t("loading"))}</p>`);
+    fetch("data/scenario-preview.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then((d) => { pvData = d; if (S.view === "scenarios") renderPreview(); })
+      .catch((e) => { if (S.view === "scenarios") page(`<p class="notice">${esc(t("scLoadErr"))} ${esc(e.message)}</p>`); });
+    return;
+  }
+  const s = pvData.example, title = (x) => `<span class="mp-id">${esc(x.id)}</span> ${esc(x["title_" + S.lang])}`;
+  page(`<p class="lead">${esc(t("scPvLead"))}</p>
+      <h2>${esc(fmt(t("scPvAll"), pvData.titles.length))}</h2>
+      <ul class="wip-list">${pvData.titles.map((x) => (x.id === s.id ? `<li class="is-example">${title(x)} <span class="badge">${esc(t("scPvExample"))}</span></li>` : `<li class="wip">${title(x)}</li>`)).join("")}</ul>
+      <h2>${esc(t("scPvExampleH"))} ${title(s)} ${scBadge("")}</h2>
+      ${scenarioBody(s).replace(/<(\/?)h3/g, "<$1h4").replace(/<(\/?)h2/g, "<$1h3")}`);
   focusHeading();
 }
 function scFiltered() {
@@ -102,7 +123,7 @@ function scLibraryHtml() {
       ${paths ? `<h2>${esc(t("scPathsH"))}</h2><p class="hint">${esc(t("scPathsHint"))}</p><ul class="sc-paths">${paths}</ul>` : ""}
       <p class="hint">${esc(t("scLibToWizard"))} <a href="risks#step=landscape${S.sectors.length ? `&s=${sParam()}` : ""}">${esc(t("cs_landscape"))}</a> · <a href="contribute">${esc(t("navContribute"))}</a></p>`;
 }
-const scLinkIds = (text) => esc(text).replace(/\bS(\d+)\b/g, (m) => (scData.byId[m] ? `<a href="${scHref({ id: m })}">${m}</a>` : m));
+const scLinkIds = (text) => esc(text).replace(/\bS(\d+)\b/g, (m) => (scData && scData.byId[m] ? `<a href="${scHref({ id: m })}">${m}</a>` : m));
 function bindScLibrary() {
   const cls = app.querySelector("#sc-class"), q = app.querySelector("#sc-q");
   cls.onchange = () => { S.scClass = cls.value; render(); };
@@ -113,7 +134,7 @@ function bindScLibrary() {
 
 // one scenario: the statement taken apart, how it unfolded, the weaknesses, the objectives with their crosswalks,
 // where it was seen, sources and history, and a review form attributed to a GitHub login
-function scenarioHtml(s) {
+function scenarioBody(s) {
   const lang = S.lang, iso = D.controlById ? D.controlById["iso27001-2022"] || {} : {};
   const parts = [["scWho", scList("actors", s.actor)], ["scExploits", s["exploits_" + lang]], ["scWhere", s["in_" + lang]],
     ["scToGain", `${s["gain_" + lang]} (${scList("gains", s.gain)})`], ["scAffects", s.affects.map((a) => scList("affects", a)).join(", ")]];
@@ -121,17 +142,14 @@ function scenarioHtml(s) {
   const objRows = s.objectives.map((o) => `<tr><th scope="row">${esc(o.id)}</th><td><b>${esc(o[lang])}</b><br><span class="hint">${esc(t("scGapPrefix"))} ${esc(o["gap_" + lang])}</span></td>
       <td>${isoCell(o.iso)}</td><td>${esc((o.nist || []).join(", ") || "—")}</td><td>${esc((o.cis || []).join(", ") || "—")}</td>
       <td>${esc(t("scCsf_" + o.csf))}</td><td>${scBadge(scState(s, o.id).state)}</td></tr>`).join("");
+  const chip = (c) => (SCEN ? `<a class="sc-chip" href="${scHref({ cls: c })}">${esc(scList("system_classes", c))}</a>` : `<span class="sc-chip">${esc(scList("system_classes", c))}</span>`);
   const attack = (s.attack || []).map((x) => `<a href="https://attack.mitre.org/techniques/${esc(x.replace(".", "/"))}/" target="_blank" rel="noopener">${esc(x)}</a>`).join(", ");
-  const profiles = (scData.profiles || []).filter((p) => (p.scenarios || []).includes(s.id));
-  const paths = (scData.paths || []).filter((p) => new RegExp(`\\b${s.id}\\b`).test(p.steps_en));
-  const ids = scData.scenarios.map((x) => x.id), i = ids.indexOf(s.id);
-  const nav = (j, k) => (ids[j] ? `<a href="${scHref({ id: ids[j] })}">${esc(t(k))} ${ids[j]}</a>` : "<span></span>");
-  return `<p class="crumbs">${esc(t("navExplore"))} › <a href="${scHref()}">${esc(t("scLibTitle"))}</a> › ${esc(s.id)}</p>
-      <h1><span class="mp-id sc-id">${esc(s.id)}</span> ${esc(s["title_" + lang])} <span class="badge">v${s.version}</span> ${scBadge(scState(s, "statement").state)}</h1>
-      <section class="sc-statement" aria-labelledby="sc-st-h"><h2 id="sc-st-h">${esc(t("scStatementH"))}</h2>
+  const profiles = ((scData || {}).profiles || []).filter((p) => (p.scenarios || []).includes(s.id));
+  const paths = ((scData || {}).paths || []).filter((p) => new RegExp(`\\b${s.id}\\b`).test(p.steps_en));
+  return `<section class="sc-statement" aria-labelledby="sc-st-h"><h2 id="sc-st-h">${esc(t("scStatementH"))}</h2>
         <p class="sc-sentence">${esc(s["statement_" + lang])}</p>
         <dl class="sc-parts">${parts.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-        <p class="sc-meta">${s.system_classes.map((c) => `<a class="sc-chip" href="${scHref({ cls: c })}">${esc(scList("system_classes", c))}</a>`).join("")}
+        <p class="sc-meta">${s.system_classes.map(chip).join("")}
           <span class="sc-chip sc-chip-plain">${esc(scList("threat_actions", s.threat_action))}</span>
           ${(s.sectors || []).length ? `<span class="muted">${esc(t("scSectors"))} ${esc(s.sectors.join(", "))}</span>` : ""}</p></section>
       <h2>${esc(t("scEventH"))}</h2><p>${esc(s["event_" + lang])}</p>
@@ -144,7 +162,14 @@ function scenarioHtml(s) {
       ${profiles.length ? `<h2>${esc(t("scSeenH"))}</h2><ul>${profiles.map((p) => `<li><b>${esc(p.id)}</b>: ${esc(p["confidence_" + lang])}. ${esc(t("scAlso"))} ${scLinkIds(p.scenarios.filter((x) => x !== s.id).join(", ") || "—")}</li>`).join("")}</ul>` : ""}
       ${paths.length ? `<ul class="sc-paths">${paths.map((p) => `<li>${esc(t("scPath"))} ${esc(scList("gains", p.objective))}: ${scLinkIds(p["steps_" + lang])}<br><span class="hint">${esc(p["note_" + lang])}</span></li>`).join("")}</ul>` : ""}
       <h2>${esc(t("scSourcesH"))}</h2><ul>${s.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref)}</a> <span class="muted">(${esc(x.date)}, ${esc(t("scVia"))} ${esc(x.via)})</span></li>`).join("")}</ul>
-      <h2>${esc(t("scHistoryH"))}</h2><ul>${s.history.slice().reverse().map((h) => `<li>v${h.version}, ${esc(h.date)}: ${esc(h[lang])}</li>`).join("")}</ul>
+      <h2>${esc(t("scHistoryH"))}</h2><ul>${s.history.slice().reverse().map((h) => `<li>v${h.version}, ${esc(h.date)}: ${esc(h[lang])}</li>`).join("")}</ul>`;
+}
+function scenarioHtml(s) {
+  const ids = scData.scenarios.map((x) => x.id), i = ids.indexOf(s.id);
+  const nav = (j, k) => (ids[j] ? `<a href="${scHref({ id: ids[j] })}">${esc(t(k))} ${ids[j]}</a>` : "<span></span>");
+  return `<p class="crumbs">${esc(t("navExplore"))} › <a href="${scHref()}">${esc(t("scLibTitle"))}</a> › ${esc(s.id)}</p>
+      <h1><span class="mp-id sc-id">${esc(s.id)}</span> ${esc(s["title_" + S.lang])} <span class="badge">v${s.version}</span> ${scBadge(scState(s, "statement").state)}</h1>
+      ${scenarioBody(s)}
       ${scReviewHtml(s)}
       <p class="sc-prevnext">${nav(i - 1, "scPrev")}${nav(i + 1, "scNext")}</p>`;
 }
@@ -156,7 +181,7 @@ function scExplainHtml(s) {
   if (!ex) return "";
   const li = (xs) => (xs || []).map((x) => `<li>${scLinkIds(x)}</li>`).join("");
   return `<details class="sc-explain"><summary>${esc(t("scExplainH"))} <span class="badge">${esc(t("scExplainAi"))}</span></summary>
-      <p class="hint">${esc(t("scExplainHint"))} <a href="guide#c=scenario">${esc(t("ch_scenario"))}</a></p>
+      <p class="hint">${esc(t(SCEN ? "scExplainHint" : "scPvExplainHint"))}${SCEN ? ` <a href="guide#c=scenario">${esc(t("ch_scenario"))}</a>` : ""}</p>
       <h3>${esc(t("scExSteps"))}</h3><ol>${li(ex["steps_" + lang])}</ol>
       <h3>${esc(t("scExWhy"))}</h3><p>${scLinkIds(ex["why_" + lang])}</p>
       <ul>${s.objectives.map((o) => `<li><b>${esc(o.id)}</b> ${esc(o[lang])}. <span class="hint">${esc(t("scExWithout"))} ${esc(o["gap_" + lang])}.</span></li>`).join("")}</ul>

@@ -6,10 +6,10 @@ Generated 2026-11-16 from `docs/chains/triage.csv` (a triage of all 250 in-force
 
 - **One chat per chain**, in the order below. A chain runs from the law down to the most specific acts; the reviewer reads them together.
 - **▶ map here**: the act is drafted and reviewed in this chain. **context (chain N)**: read here, mapped in chain N. **basis**: legal basis only, not mapped. **✔ mapped**: already in the workbooks; re-reviewed where it is mapped.
-- **Texts**: `✓ library` is in `library/`. `fetch` links go to the zakon.rada.gov.ua print view (or the issuer's page): save it as `library/<type>/<id>/text.txt` with the URL and edition on the first line. `private` texts (НД ТЗІ, standards) go to the private library, not this repository.
+- **Texts**: `✓ library` is in `ua/corpus/` (until 29 December 2026 these texts were in a folder of their own, `ua/library/`). `fetch` links go to the zakon.rada.gov.ua print view (or the issuer's page): add it with `ua/tools/corpus/corpus.py add`. `private` texts (НД ТЗІ, standards) go to the private library, not this repository.
 - Acts with verdict `check`, and fixes to the register, are listed at the end. Dropped acts and the reasons are in `triage.csv`.
 
-**Triage:** 89 acts to map, 18 legal basis only, 30 to check, 113 dropped. **Chains:** 42. **Texts:** 57 to fetch, 18 for the private library, the rest already in `library/`.
+**Triage:** 89 acts to map, 18 legal basis only, 30 to check, 113 dropped. **Chains:** 42. **Texts:** 57 to fetch, 18 for the private library, the rest already in `ua/corpus/`.
 
 ## Chains in priority order
 
@@ -428,7 +428,7 @@ Generated 2026-11-16 from `docs/chains/triage.csv` (a triage of all 250 in-force
 
 ## Register fixes and notes from the triage
 
-- ПКМУ № 1009/2026 and № 1500/2022 are missing from the register; their texts are in `library/cmu/`.
+- ПКМУ № 1009/2026 is missing from the register (№ 1500/2022 was added later).
 
 # Triage notes
 

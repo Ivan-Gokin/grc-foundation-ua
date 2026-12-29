@@ -1,5 +1,5 @@
 {
-  "name": "grc-foundation-ua",
+  "name": "isms-kreslenyk",
   "title": "Compliant ISMS Kreslenyk: Ukrainian legal sources and ISMS mappings",
   "licenses": [
     {
@@ -10,7 +10,7 @@
   "resources": [
     {
       "name": "readable",
-      "path": "grc-foundation-ua.xlsx",
+      "path": "isms-kreslenyk.xlsx",
       "format": "xlsx",
       "mediatype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "title": "Everything in one readable workbook",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect the questions a hostile review left to the owner into data/owner_questions.csv.
 
-Reads a review workspace (env REVIEW_WS, default /home/claude/rws12):
+Reads a review workspace (env REVIEW_WS, default ./review-workspace):
   u/uf_items_*.jsonl  issues of the unfreeze pass; class OWNER is a question for the owner
   <last>/ac_*.jsonl   the area-chair rulings of the control round after the pass (env REVIEW_LAST, default r11);
                       AUTHOR items that raise a question not yet among the issues (no U-… id in their action, or
@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "engine" / "scripts"))
 from paths import DATA, ROOT  # noqa: E402
 OUT = DATA / "owner_questions.csv"
-WS = Path(os.environ.get("REVIEW_WS", "/home/claude/rws12"))
+WS = Path(os.environ.get("REVIEW_WS", "review-workspace"))
 PERIOD = os.environ.get("REVIEW_PERIOD", "2026-12")
 LAST = os.environ.get("REVIEW_LAST", "r11")
 FIELDS = ["id", "review", "act", "provisions", "kind", "question_uk", "basis_uk", "refs", "status", "decision_uk", "decided"]

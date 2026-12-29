@@ -14,7 +14,7 @@ UC-B5,Build,Write the documents and check a draft,"As a security lead, I want to
 The draft is read in the browser and is not sent anywhere.
 The result says it is a keyword search, not an assessment.",Every document an act requires has a checklist.
 UC-B6,Build,Choose risks and link them to measures,"As a security lead, I want ready risk scenarios with the measures that interrupt them, so that my choice of controls rests on threats as well as on law.",partly,2026-12-22,by hand,,"Each scenario names the public reports it rests on.
-A measure that a scenario relies on and the reader has excluded is pointed out.",The scenarios are switched off on the site while they are work in progress.
+A measure that a scenario relies on and the reader has excluded is pointed out.",The site shows the scenarios as work in progress: one example, the rest as titles in grey.
 UC-B7,Build,Take the result away,"As a security lead or adviser, I want the result in a spreadsheet or my GRC tool, so that the work goes on where I do it.",yes,2026-12-22,end-to-end;ciso-assistant-sync;oscal;export-guards,,"The result downloads as a workbook in the form the chosen framework uses (a Statement of Applicability, a target profile), with blank columns for the organisation's own decisions.
 Libraries load into the GRC tool as they are, with no conversion by hand.
 An update never silently deletes a requirement the user has already assessed.",

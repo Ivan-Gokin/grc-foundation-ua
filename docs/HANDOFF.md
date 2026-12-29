@@ -5,7 +5,7 @@ history: everything a new session needs is here or in the files it points to.
 
 ## 1. What the project is
 
-**Кресленик** (until 27 December 2026 the repository was `Ivan-Gokin/grc-foundation-ua`) — an open reference that maps Ukrainian (and EU, NATO public) information-security
+**Кресленик** — an open reference that maps Ukrainian (and EU, NATO public) information-security
 requirements to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 (plus SP 800-53 names), and builds a Statement of
 Applicability for an organisation profile.
 
@@ -13,11 +13,11 @@ Applicability for an organisation profile.
 - Site: https://isms-kreslenyk.github.io/ — a GitHub Pages site; every page has its own address and its text without JavaScript
 - State: **open to search engines since 2026-12-27** (`"indexing": "index"` in `ua/data/meta.json`, the banner is off), at the
   owner's decision. No release is tagged yet; the launch posts start on 1 January 2027 (see §5).
-- The risk scenarios are switched off (`"scenarios": "off"` in `ua/data/meta.json`): work in progress.
-- Data version: `data-2026.12.27` (the owner makes the release, see §4).
+- The risk scenarios are work in progress: shown in grey with one example (`"scenarios": "preview"` in `ua/data/meta.json`; `"on"`, `"off"`).
+- Data version: `data-2026.12.29` (the owner makes the release, see §4).
 - Size: 366 sources, 2,761 provisions, 10,768 mappings. **10,730 of the mappings are AI-drafted («ШІ (не вичитано)»), and
   no person has checked one of them yet; the other 38 come from the owner's older matrix.** Getting human reviewers is the main task.
-- Licences: code Apache-2.0, data CC BY 4.0 (the СТД-04-002 Annex A text in `ua/data/translations_csf-2.0.csv` is excluded).
+- Licences: code Apache-2.0, data CC BY 4.0 (the СТД-04-002 Annex A text in `ua/data/third-party/` is excluded, and left out of release archives).
 
 ## 2. How the repo works
 
@@ -61,7 +61,7 @@ someone to run it (#165, #190).
   check, block force pushes and deletions. Allow GitHub Actions to push to `main`, or the CSV copies won't be
   committed after fork merges.
 - [ ] **Release**, in this order: (1) turn the repository on in Zenodo, because it archives only releases made after that;
-  (2) wait until the site is published from `main`, which carries the version `data-2026.12.27`;
+  (2) wait until the site is published from `main`, which carries the version `data-2026.12.29`;
   (3) make a GitHub release with that version
   as its tag, on `main`; (4) put the DOI of all versions into `CITATION.cff`.
 - [ ] **First reviewers**: 3–5 trusted practitioners each check 10 mappings in their field by 28 December (§5).

@@ -1,4 +1,4 @@
-# Reuse blueprint: building a legal GRC foundation for your country
+# Reuse blueprint: a register of requirements for your country
 
 This document is for anyone who wants to build the same thing for another jurisdiction. That means a register of the acts that bind organisations, a mapping of their provisions to ISO/IEC 27001:2022 and NIST CSF 2.0, and a site that turns a reader's profile into a draft Statement of Applicability (SoA) and target profile, with the legal minimum next to each control.
 
