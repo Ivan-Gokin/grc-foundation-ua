@@ -8,7 +8,7 @@ import { actsChartHtml } from "./home.js";
 import { actFeedUrl, discussLinks, staticActUrl } from "./links.js";
 import { bindMore, moreHtml, winReveal, winSig, winTake } from "./lists.js";
 import {
-  E, applLabel, decisionText, expandedSectors, hasReqs, idsOf, roleLabel, shortRef, sourceApplies, sourceRef,
+  E, EU_WAY_ALL, applLabel, carriedInto, decisionText, euWaysOf, expandedSectors, hasReqs, idsOf, roleLabel, shortRef, sourceApplies, sourceRef,
   sourceTitle, sourceVisible, statusLabel, typeLabel, whyAct,
 } from "./model.js";
 import { render } from "./render.js";
@@ -21,7 +21,7 @@ import { flashTo } from "./ui.js";
 export function renderSources() {
   const act = S.act && (D.sourceByEli[S.act] || D.sourceById[S.act]);
   S.act = "";
-  if (act) Object.assign(S, { scope: act.scope, mode: "list", repealed: true, context: true, pending: true, records: true, rec: true, type: "", sectors: [], q: act.eli });
+  if (act) Object.assign(S, { scope: act.scope, mode: "list", repealed: true, context: true, pending: true, records: true, rec: true, type: "", way: "", sectors: [], q: act.eli });
   const typeOpts = D.typeOrder.filter((id) => D.sources.some((s) => s.type === id && s.scope === S.scope))
     .map((id) => `<option value="${esc(id)}" ${S.type === id ? "selected" : ""}>${esc(typeLabel(id))}</option>`).join("");
   const opts = [toggle("pending", t(S.scope === "core" ? "optPending" : "optProposals")), toggle("context", t("optContext")),
@@ -43,6 +43,7 @@ function sourceRows() {
   return D.sources.filter((s) => {
     if (!sourceVisible(s, exp, true)) return false;
     if (S.type && s.type !== S.type) return false;
+    if (S.scope === "reference" && S.way && !euWaysOf(s).includes(S.way)) return false;
     if (q && D.sourceByEli[S.q.trim()]) return s.eli === S.q.trim();
     if (q && ![s.id, s.eli, s.register_no, s.short_ref_uk, s.short_ref_en, s.title_uk, s.title_en, s.description_uk, s.description_en,
       s.concerns_uk, s.concerns_en, s.comment_uk, s.number].join(" ").toLowerCase().includes(q)) return false;
@@ -89,9 +90,23 @@ function sourceBadges(s) {
     s.role !== "requirements" ? `<span class="badge">${esc(roleLabel(s.role))}</span>` : "",
     s.text_access === "restricted" ? `<span class="badge">${esc(t("restricted"))}</span>` : "",
     s.domain === "records" ? `<span class="badge">${esc(t("domainRecords"))}</span>` : "",
-    s.scope === "reference" && E.euDirect(s, expandedSectors()) ? `<span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>` : "",
+    s.scope === "reference" && E.euDirect(s, expandedSectors()) ? `<span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}: ${esc(E.euWays(s, expandedSectors()).map((w) => t("euWay")[w]).join(", "))}</span>` : "",
     (D.approxById[s.id] || {}).status ? `<span class="badge badge-approx">${esc(t("approxBadge")[D.approxById[s.id].status] || D.approxById[s.id].status)}</span>` : "",
   ].join("");
+}
+// The ways an EU act reaches the country's organisations: a filter over the EU tab, each way with what it means
+function waysHtml() {
+  const all = D.sources.filter((x) => x.scope === "reference" && IN_EFFECT(x.status));
+  const item = (w) => `<li><a href="#" class="pill" data-way="${w}"${S.way === w ? ' aria-current="true"' : ""}>${esc(t("euWay")[w])} <span class="muted">${all.filter((x) => euWaysOf(x).includes(w)).length}</span></a> <span class="way-text">${esc(t("euWayText")[w])}</span></li>`;
+  return `<div class="ways"><p>${esc(t("euWaysLead"))}</p><ul>${EU_WAY_ALL.map(item).join("")}</ul>${S.way ? `<p><a href="#" data-way="">${esc(t("euWaysAll"))}</a></p>` : ""}</div>`;
+}
+// which ways an EU act has, and the country's own acts that carry its requirements over
+function wayLine(s) {
+  if (s.scope !== "reference") return "";
+  const ways = E.euWays(s, null), into = carriedInto(s.id);
+  if (!ways.length && !into.length) return "";
+  const links = into.map((r) => `<a href="#src-${esc(r.source_id)}" data-jump="${esc(r.source_id)}">${esc(shortRef(D.sourceById[r.source_id]))}</a> <span class="muted">(${esc(t("rel_" + r.relation))})</span>${esc(pendingMark(r.source_id))}`).join(", ");
+  return `<p class="way-line">${ways.map((w) => `<span class="tag tag-way" title="${esc(t("euWayText")[w])}">${esc(t("euWay")[w])}</span>`).join("")}${into.length ? `<span class="tag tag-way" title="${esc(t("euWayText").carried)}">${esc(t("euWay").carried)}</span> ${links}` : ""}</p>`;
 }
 function sourceTabs() {
   // the count beside a tab is every act of the tab in the register; the tooltip says so, with how many set requirements in force
@@ -107,13 +122,13 @@ export function drawSources(main) {
   const total = D.sources.filter((x) => x.scope === S.scope).length;
   const chains = S.scope === "core" ? keyChainsHtml() : "";
   // the list in batches; an address with #src-<id> widens it to that act
-  const sig = winSig(S.scope, S.sectors, S.q.trim(), S.type, S.rec, S.repealed, S.context, S.pending, S.records);
+  const sig = winSig(S.scope, S.sectors, S.q.trim(), S.type, S.rec, S.repealed, S.context, S.pending, S.records, S.way);
   const n = winTake("sources", sig, rows.length, /^src-/.test(S.anchor || "") ? rows.findIndex((s) => `src-${s.id}` === S.anchor) : -1);
   const head = `
       <div class="results-head">
         <h1>${esc(t(S.scope === "core" ? "navSources" : "tabReference"))}</h1>
         ${sourceTabs()}
-        ${S.scope === "reference" ? `<p class="notice">${esc(t("refNote"))}</p>` : ""}
+        ${S.scope === "reference" ? `<p class="notice">${esc(t("refNote"))}</p>${waysHtml()}` : ""}
       </div>`;
   const list = `<section class="acts-list" id="acts-list" aria-labelledby="acts-list-h">
         <h2 class="sr-only" id="acts-list-h">${esc(t("actsAll"))}</h2>
@@ -150,13 +165,14 @@ export function drawSources(main) {
       if (row) flashTo(row);
     } else {
       const x = D.sourceById[id];
-      Object.assign(S, { scope: x ? x.scope : S.scope, repealed: true, context: true, pending: true, records: true, type: "", q: x ? x.eli : id });
+      Object.assign(S, { scope: x ? x.scope : S.scope, repealed: true, context: true, pending: true, records: true, type: "", way: "", q: x ? x.eli : id });
       render();
     }
   }));
 }
 function bindSourceTabs(main) {
-  main.querySelectorAll("a[data-scope]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); S.scope = a.dataset.scope; S.type = ""; render(); }));
+  main.querySelectorAll("a[data-scope]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); S.scope = a.dataset.scope; S.type = ""; S.way = ""; render(); }));
+  main.querySelectorAll("a[data-way]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); S.way = S.way === a.dataset.way ? "" : a.dataset.way; render(); }));
 }
 function sourcesTable(rows) {
   if (!rows.length) return `<p class="empty">${esc(t("srcNone"))}</p>`;
@@ -193,7 +209,7 @@ function sourcesTable(rows) {
           ${actReview(s.id).n ? `<p class="small src-share">${esc(actReviewLine(s.id))}</p>` : ""}
           <p class="small src-review"><a href="review#lang=${S.lang}&step=pick&act=${encodeURIComponent(s.id)}">${esc(t("mpReviewIt"))}</a>${discussLinks(s, "<br>")}</p>` : ""}</td>
         <td data-label="${esc(t("srcColDesc"))}"><p${isFallback(s, "description") ? ' lang="uk"' : ""}>${esc(L(s, "description"))}</p>
-          ${sectors ? `<p class="tags">${sectors}</p>` : ""}
+          ${wayLine(s)}${sectors ? `<p class="tags">${sectors}</p>` : ""}
           ${more ? `<details class="more"><summary>${esc(t("provMore"))}</summary>${more}</details>` : ""}</td>
         <td data-label="${esc(t("srcColChain"))}">${relLinks(s)}</td></tr>`;
   }).join("");

@@ -36,6 +36,11 @@ export const whyLine = (src, p) => {
   return `<p class="why"><b>${esc(t("whyYou"))}:</b> ${esc(acts.join("; "))}${term ? `; ${esc(t("whyProvision"))}: ${esc(term)}` : ""}</p>`;
 };
 export const sourceApplies = (src, exp) => E.sourceApplies(src, exp);
+// How an EU act reaches a reader: directly (E.euWays) or through the country's own acts that carried it over
+export const EU_WAY_ALL = ["outside", "contract", "establishment", "carried"];
+export const carriedInto = (id) => (D.relsIn[id] || []).filter((r) => ["transposes", "applies"].includes(r.relation) && (D.sourceById[r.source_id] || {}).scope === "core"
+  && D.sourceById[r.source_id].status !== "repealed");
+export const euWaysOf = (src) => E.euWays(src, null).concat(carriedInto(src.id).length ? ["carried"] : []);
 // the act's confidence for the reader's profile ("" / low / potential), its badge and its words in a downloaded file
 export const confOf = (src) => (src && S.sectors.length ? E.sourceConfidence(src, expandedSectors()) : "");
 export const confBadgeOf = (c) => (c ? ` <span class="badge conf-${c}" title="${esc(t("conf_" + c + "_hint"))}">${esc(t("conf_" + c))}</span>` : "");

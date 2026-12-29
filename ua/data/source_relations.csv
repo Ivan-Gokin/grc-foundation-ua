@@ -13,6 +13,8 @@ ua-bill-12207,applies,eu-reg-2019-881,Запровадження європей�
 ua-ssscip-843-2025,ensures_implementation_of,intl-ua-nato-security-agreement,Базовий профіль для систем з інформацією NATO RESTRICTED ґрунтується на зобов'язаннях щодо захисту інформації НАТО,https://zakon.rada.gov.ua/laws/show/950_002,medium,no
 eu-reg-impl-2024-2690,based_on,eu-dir-2022-2555,Імплементаційний регламент Комісії до ст. 21 і 23 NIS2,https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj,high,no
 eu-reg-del-2024-1774,based_on,eu-reg-2022-2554,Регуляторний технічний стандарт до DORA,https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj,high,no
+eu-reg-impl-2024-482,based_on,eu-reg-2019-881,Схема сертифікації за Регламентом 2019/881 (ст. 49 ч. 7),https://eur-lex.europa.eu/eli/reg_impl/2024/482/oj,high,no
+eu-reg-del-2024-1772,based_on,eu-reg-2022-2554,Регуляторний технічний стандарт до DORA (ст. 18 ч. 4),https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj,high,no
 eu-reg-del-2025-301,based_on,eu-reg-2022-2554,"Регуляторний технічний стандарт до DORA (ст. 20 абз. 1 п. a), абз. 3)",https://eur-lex.europa.eu/eli/reg_del/2025/301/oj,high,no
 eu-reg-impl-2025-302,based_on,eu-reg-2022-2554,Імплементаційний технічний стандарт до DORA (ст. 20 абз. 1 п. b)),https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj,high,no
 eu-reg-2025-37,amends,eu-reg-2019-881,Регламент 2025/37 змінює Регламент 2019/881 (ст. 1),https://eur-lex.europa.eu/eli/reg/2025/37/oj,high,yes
@@ -341,3 +343,4 @@ ua-nerc-309-2018,related_to,ua-cmu-1799-2025,Розд. X п. 11.3–11.4: нез
 ua-nerc-1388-2017,related_to,ua-nerc-309-2018,"Ліцензійна вимога кібербезпеки (п. 2.4 пп. 4) загальна; зміст для оператора системи передачі дає Кодекс, розд. V гл. 7 і розд. X",https://zakon.rada.gov.ua/rada/show/v0309874-18#Text,medium,no
 ua-nerc-2493-2015,related_to,ua-law-80-94-vr,Розд. IV гл. 3 п. 1: платформа відповідає нормам технічного та програмного захисту інформації; актів Кодекс не називає,https://zakon.rada.gov.ua/laws/show/z1378-15#Text,medium,no
 ua-nerc-201-2017,related_to,ua-nerc-2493-2015,Ліцензійні умови транспортування газу загальні щодо конфіденційності; вимоги до інформаційної платформи оператора — у Кодексі,https://zakon.rada.gov.ua/laws/show/z1378-15#Text,medium,no
+ua-std-02-003-2026-r,based_on,ua-cmu-1424-2025,Стандарт прийнято органом стандартизації (ДНДІ ТКЗІ) за Порядком ПКМУ № 1424,https://csi.cip.gov.ua/uk/pages/standards-catalog,medium,no

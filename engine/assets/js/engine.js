@@ -21,6 +21,7 @@
       D.parents[x.id] = listOf(x.parent);
       D.parents[x.id].forEach((pid) => (D.children[pid] = D.children[pid] || []).push(x.id));
     });
+    D.euWays = (country && country.eu_ways) || {}; // the EU-market codes that mean a contract or an establishment (euWays)
     // categories that are closed lists: a broader category never brings them, only a tick of their own (country.json)
     D.closedLists = new Set((country && country.closed_lists) || []);
     D.applBySource = {};
@@ -99,6 +100,15 @@
     const isEu = (id) => !!D.sectorById[id] && D.sectorById[id].group === "eu";
     // an EU act that binds the reader directly: one of its rows holds with the reader's EU-market codes
     const euDirect = (src, exp) => !!exp && !!src && src.scope === "reference" && sourceApplies(src, exp);
+    // How an EU act reaches the reader, or, without a profile, any reader: «outside» (it applies outside the EU), «contract»,
+    // «establishment». The country says which EU-market codes mean the last two (country.json, «eu_ways»); the rest are «outside».
+    const EU_WAYS = ["outside", "contract", "establishment"];
+    function euWays(src, exp) {
+      const got = new Set();
+      if (src && src.scope === "reference") (D.applBySource[src.id] || []).filter((a) => !exp || rowApplies(a, exp))
+        .forEach((a) => [a.sector_id, ...rowRequires(a)].filter(isEu).forEach((id) => got.add(D.euWays[id] || "outside")));
+      return EU_WAYS.filter((w) => got.has(w));
+    }
     // for orientation (the EU tab of a reader who named no link to the EU market): a row holds if its own sector
     // or requirements, leaving the EU-market codes out, fit the reader; a row that names only EU-market codes does not
     function sourceAppliesLoose(src, exp) {
@@ -172,7 +182,7 @@
       });
       return out;
     }
-    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, sourceConfidence, isEu, euDirect, sourceAppliesLoose, ancestorsOf, sourceVisible, termsFor, provisionVisible, driversFor, isDraft };
+    return { expandedSectors, selectedDown, rowRequires, rowApplies, sourceApplies, sourceConfidence, isEu, euDirect, euWays, sourceAppliesLoose, ancestorsOf, sourceVisible, termsFor, provisionVisible, driversFor, isDraft };
   }
 
   const api = { indexCore, create, listOf, IN_EFFECT };

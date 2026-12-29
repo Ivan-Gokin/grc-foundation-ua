@@ -65,7 +65,7 @@ export const D = {}; // indexes
 export const S = {   // state (mirrored in the URL hash)
   lang: null, view: "home", chapter: "roles", step: 1, anchor: "", sectors: [], fw: "iso27001-2022", only: true, rec: true, drafts: true,
   repealed: false, context: false, q: "", type: "", baseline: "open", sprofile: "none", sb: true, sp: true, sl: true,
-  scope: "core", mode: "list", pending: false, records: false, article: "",
+  scope: "core", way: "", mode: "list", pending: false, records: false, article: "",
   all: false, by: "control", chains: false, // controls: ignore the profile, group by act, show the legal basis
 };
 export const mdCache = {};

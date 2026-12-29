@@ -54,6 +54,8 @@ As a security lead, I want to describe my organisation in a few answers and see 
 - [x] Every act shown says why it applies. An assumption made for the reader is visible and can be changed.
 - [x] An act that applies only possibly, or with low confidence, is marked so. A possible one locks nothing.
 - [x] No answer leaves the browser.
+- [x] The questions go by attributes: sector, with narrower kinds inside, size, whom the organisation supplies, data it processes. A question that only some need is asked after the answer it follows from.
+- [x] A requirement of a foreign or supranational jurisdiction says which way it reaches the reader: directly, through a contract, through an establishment there, or through the national act that carried it over.
 
 <a id="uc-b2"></a>
 

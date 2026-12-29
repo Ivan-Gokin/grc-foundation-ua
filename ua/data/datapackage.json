@@ -566,13 +566,13 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The six questions of step 1: each answer and the sectors it gives. The site builds the questionnaire from this file.",
+      "description": "The questions of step 1: each answer and the sectors it gives. The site builds the questionnaire from this file.",
       "schema": {
         "fields": [
           {
             "name": "question",
             "type": "string",
-            "description": "q1 activity, q2 information, q3 critical infrastructure, q4 technologies, q5 link to the EU market, q6 role in the national cyber incident response system."
+            "description": "In order: q1 sector, q8 size, q7 whom the organisation supplies (q9 risk level and q5 link to the EU follow from it), q2 data, q3 critical infrastructure, q4 technologies, q6 the rest."
           },
           {
             "name": "multi",
@@ -603,6 +603,21 @@
             "name": "default",
             "type": "string",
             "description": "yes: ticked before the reader answers."
+          },
+          {
+            "name": "show_if",
+            "type": "string",
+            "description": "The question is asked only after one of these answers: question:option, «;» between them."
+          },
+          {
+            "name": "group_uk",
+            "type": "string",
+            "description": "Heading the answer folds under, in Ukrainian."
+          },
+          {
+            "name": "group_en",
+            "type": "string",
+            "description": "The same heading in English."
           },
           {
             "name": "label_uk",

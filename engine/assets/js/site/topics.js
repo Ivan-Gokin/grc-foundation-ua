@@ -7,7 +7,7 @@ import { driversBody, gapRows, gapsHtml } from "./controls.js";
 import { ensureTexts } from "./data.js";
 import { actHref, craftHref, mappingHref } from "./links.js";
 import {
-  MANDATORY, WITH_REC, confBadge, confBadgeOf, confOf, controlName, driversFor, expandedSectors, fwLabel, fwRow,
+  E, MANDATORY, WITH_REC, confBadge, confBadgeOf, confOf, controlName, driversFor, expandedSectors, fwLabel, fwRow,
   groundsBadge, groundsOf, hasReq, issuerOf, listedActs, provisionVisible, sParam, shortRef, sourceRef, termHit,
   withS,
 } from "./model.js";
@@ -223,6 +223,14 @@ function actsHtml(gaps, fw) {
   const fold = (id, title, html) => `<details class="tp-acts" data-fold="${id}"${OPEN_F.has(id) ? " open" : ""}><summary>${esc(title)}</summary>${html}</details>`;
   const euItem = (x) => `<li><a href="sources#scope=reference&act=${esc(x.id)}">${esc(sourceRef(x))}</a> <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>
       ${L(x, "act_condition") ? `<span class="aa-desc block">${esc(L(x, "act_condition"))}</span>` : ""}</li>`;
+  // how the EU's requirements reach this reader: acts that bind them outside the EU, by contract or through an establishment,
+  // and the country's own acts that carried EU requirements over, which the reader follows instead of the EU act
+  const wayOf = (w) => mandatory.filter((x) => x.scope === "reference" && E.euWays(x, expandedSectors()).includes(w))
+    .map((x) => `<li><a href="sources#scope=reference&act=${esc(x.id)}">${esc(sourceRef(x))}</a>${confBadge(x)}</li>`);
+  const carried = mandatory.filter((x) => x.scope === "core").map((x) => [x, (D.relsOut[x.id] || []).filter((r) => ["transposes", "applies"].includes(r.relation) && (D.sourceById[r.related_id] || {}).scope === "reference")])
+    .filter(([, rs]) => rs.length).map(([x, rs]) => `<li><a href="sources#act=${esc(x.id)}">${esc(sourceRef(x))}</a>: ${rs.map((r) => `${esc(t("rel_" + r.relation))} <a href="sources#scope=reference&act=${esc(r.related_id)}">${esc(sourceRef(D.sourceById[r.related_id]))}</a>`).join("; ")}</li>`);
+  const waysOn = [["outside", wayOf("outside")], ["contract", wayOf("contract")], ["establishment", wayOf("establishment")], ["carried", carried]].filter(([, xs]) => xs.length);
+  const waysOut = waysOn.map(([w, xs]) => `<h4 class="aa-way">${esc(t("euWay")[w])}</h4><p class="hint">${esc(t("euWayText")[w])}</p><ul class="aa-list">${xs.join("")}</ul>`).join("");
   const check = (set, x) => `<li><label class="craft-check"><input type="checkbox" data-set="${set}" value="${esc(x.id)}"${(set === "rec" ? CR.recActs : CR.euActs).has(x.id) ? " checked" : ""}>
       <span><a href="sources#act=${esc(x.id)}">${esc(sourceRef(x))}</a>${set === "rec" ? confBadge(x) : ""}${L(x, "description") ? `<span class="aa-desc block">${esc(L(x, "description"))}</span>` : ""}</span></label></li>`;
   // who issued them; an operator of critical infrastructure also answers to a sectoral body whose acts are not in the register
@@ -236,6 +244,7 @@ function actsHtml(gaps, fw) {
   }).join("");
   const sect = (expandedSectors() || new Set()).has(D.country.critical.operator) ? `<p class="craft-notice">${esc(t("craftSectoralBody"))}</p>` : "";
   return `${fold("mandatory", fmt(t("tpActs"), mandatory.length), `<div id="craft-mandatory"></div>${textFold("acts", t("craftWhy"))}`)}
+      ${waysOn.length ? fold("eu-ways", t("aaEuWays"), waysOut) : ""}
       ${euOwn.length ? fold("eu-direct", fmt(t("aaEuDirect"), euOwn.length), `<p class="hint">${esc(t("aaEuDirectHint"))}</p><ul class="aa-list">${euOwn.map(euItem).join("")}</ul>`) : ""}
       ${bodies ? fold("bodies", fmt(t("tpBodies"), by.size), `<ul class="actor-list">${bodies}</ul>${sect}${textFold("actors", t("craftWhy"))}`) : ""}
       ${rec.length ? fold("rec", fmt(t("craftRecActs"), rec.length), `<ul class="aa-list">${rec.map((x) => check("rec", x)).join("")}</ul>`) : ""}

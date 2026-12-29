@@ -2238,3 +2238,34 @@ h2.ck-sec { margin-top: 28px; font-size: var(--fs-h3); }
   .tr-en { grid-column: auto; }
   .tr-page .topic-sum { white-space: normal; }
 }
+
+/* ============================================================ step 1 by attributes, the ways of EU acts (2026-12-29) */
+/* answers that share a heading fold under it */
+.q-group { border-top: 1px solid var(--rule); }
+.q-group:last-of-type { border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
+.q-group > summary { display: flex; align-items: center; gap: 8px; padding: 9px 2px; cursor: pointer; font: 600 var(--fs-ui) var(--sans); }
+.q-group > summary::before { content: "▶"; font-size: .7em; color: var(--accent); transition: transform .15s; }
+.q-group[open] > summary::before { transform: rotate(90deg); }
+.q-opts-row { display: flex; flex-wrap: wrap; }
+.q-group > summary:hover { color: var(--accent); }
+.q-group > .q-opts { padding: 0 2px 10px 20px; }
+.q-group-n { min-width: 20px; padding: 0 6px; background: var(--seal); color: var(--on-seal); font-size: var(--fs-xs); line-height: 20px; text-align: center; }
+.q-group-n:empty { display: none; }
+/* a question that follows from an answer stands inside the one it follows from */
+.q-sub { margin: 10px 0 6px; padding: 4px 0 2px 16px; border: 0; border-left: 3px solid var(--seal); }
+.q-sub[hidden] { display: none; }
+.q .q-sub legend { font: 600 var(--fs-ui) var(--sans); margin: 0; padding: 0 0 4px; float: left; width: 100%; }
+.q-sub legend + * { clear: both; }
+/* how an EU act reaches the reader */
+.ways { margin: 0 0 14px; }
+.ways > p { margin: 0 0 6px; }
+.ways ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ways li { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+.ways .pill { justify-self: start; }
+.ways .pill[aria-current="true"] { background: var(--seal); color: var(--on-seal); border-color: var(--seal); }
+.ways .pill[aria-current="true"] .muted { color: inherit; }
+.way-text { color: var(--muted); font-size: var(--fs-ui); }
+.way-line { margin: 6px 0 0; font-size: var(--fs-ui); }
+.tag-way { background: none; border: 1px solid var(--accent); color: var(--accent); }
+.aa-way { margin: 14px 0 2px; font: 600 var(--fs-ui) var(--sans); }
+@media (max-width: 700px) { .ways li { grid-template-columns: minmax(0, 1fr); } }

@@ -7,7 +7,7 @@ import { E, MANDATORY, expandedSectors, fwLabel, fwRow, listedActs, presumed, sP
 import { loadMd, renderMarkdown, scrollToAnchor } from "./pages.js";
 import {
   CR, CRAFT_STEPS, LAST_STEP_KEY, PROFILE_KEY, QA, QUIZ, QUIZ_EXCLUSIVE, W, craftReset, quizFromSectors, quizLabel,
-  quizQs, quizSectors, recFw, rememberedProfile, saveProfile,
+  quizGroup, quizQs, quizSectors, quizShown, recFw, rememberedProfile, saveProfile,
 } from "./profile.js";
 import { render } from "./render.js";
 import { rkCaZip } from "./risks.js";
@@ -113,7 +113,7 @@ function bindReset(to) {
 // offered too: acts addressed only to them apply only when they are picked
 function noProfile() {
   const subIndustry = (x) => x.group === "industry" && D.parents[x.id].length && D.parents[x.id].every((p) => D.sectorById[p] && D.sectorById[p].group === "industry");
-  const items = D.sectors.filter((x) => x.selectable === "yes" && (!D.parents[x.id].length || subIndustry(x)));
+  const items = D.sectors.filter((x) => x.selectable === "yes" && !["eu", "size", "supply"].includes(x.group) && (!D.parents[x.id].length || subIndustry(x)));
   return `<div class="craft-card side-pick"><p>${esc(t("craftPickText"))}</p>
       <p><a class="btn btn-primary" href="craft#step=who">${esc(t("craftStart"))}</a></p>
       <p class="hint">${esc(t("sidePickOr"))}</p>
@@ -130,11 +130,22 @@ function stepWho(box) {
     const on = multi ? QA[q].includes(id) : QA[q] === id;
     return `<label class="q-opt"><input type="${multi ? "checkbox" : "radio"}" name="${q}" value="${esc(id)}" ${on ? "checked" : ""}><span>${esc(quizLabel(q, id))}</span></label>`;
   };
+  // answers that share a heading fold under it; a fold with a tick in it is open, and says how many
+  const options = (q) => {
+    const groups = [...new Set(QUIZ[q].opts.map(([id]) => quizGroup(q, id)))];
+    const list = (os) => `<div class="q-opts${groups.length > 1 || os.length > 6 ? " q-opts-wide" : os.every(([id]) => quizLabel(q, id).length < 22) ? " q-opts-row" : ""}">${os.map((o) => opt(q, o)).join("")}</div>`;
+    return groups.map((g) => {
+      const os = QUIZ[q].opts.filter(([id]) => quizGroup(q, id) === g), n = os.filter(([id]) => [].concat(QA[q]).includes(id)).length;
+      return g ? `<details class="q-group"${n ? " open" : ""}><summary><span>${esc(g)}</span> <span class="q-group-n" aria-live="polite">${n || ""}</span></summary>${list(os)}</details>` : list(os);
+    }).join("");
+  };
   // the explanation of each question folds behind «?»: the options come first, the help is one click away
-  const question = (q, i) => `<fieldset class="q" id="q-${i}"><legend><span class="q-num">${i}</span>${esc(t(q))}</legend>
-      ${t(q + "Hint") !== q + "Hint" ? `<details class="q-help"><summary><span aria-hidden="true">?</span><span class="sr-only">${esc(t("qHelp"))}</span><span class="q-help-label">${esc(t("qHelp"))}</span></summary><p class="hint">${esc(t(q + "Hint"))}</p></details>` : ""}
-      <div class="q-opts${QUIZ[q].opts.length > 6 ? " q-opts-wide" : ""}">${QUIZ[q].opts.map((o) => opt(q, o)).join("")}</div></fieldset>`;
-  box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz">${quizQs().map((q, i) => question(q, i + 1)).join("")}
+  const help = (q) => (t(q + "Hint") !== q + "Hint" ? `<details class="q-help"><summary><span aria-hidden="true">?</span><span class="sr-only">${esc(t("qHelp"))}</span><span class="q-help-label">${esc(t("qHelp"))}</span></summary><p class="hint">${esc(t(q + "Hint"))}</p></details>` : "");
+  const followUp = (q) => `<fieldset class="q-sub" data-q="${esc(q)}"${quizShown(q) ? "" : " hidden"}><legend>${esc(t(q))}</legend>${help(q)}${options(q)}</fieldset>`;
+  const question = (q, i) => `<fieldset class="q" id="q-${i}" data-q="${esc(q)}"><legend><span class="q-num">${i}</span>${esc(t(q))}</legend>
+      ${help(q)}
+      ${options(q)}${quizQs().filter((x) => QUIZ[x].showIf.length && QUIZ[x].showIf[0][0] === q).map(followUp).join("")}</fieldset>`;
+  box.innerHTML = `${quizSkip()}<form id="quiz" class="quiz">${quizQs().filter((q) => !QUIZ[q].showIf.length).map((q, i) => question(q, i + 1)).join("")}
       <p class="craft-notice" id="q-sys" aria-live="polite" hidden></p>
       <div class="q-actions"><button type="submit" class="btn btn-primary btn-lg" id="q-go">${esc(t("craftToIsms"))}</button>
         <button type="submit" class="btn btn-lg" id="q-sys-go" value="systems">${esc(t("craftToSystems"))}</button></div></form>`;
@@ -157,6 +168,10 @@ function stepWho(box) {
       else if (e.target.checked && ex) { const x = form.querySelector(`input[name="${q}"][value="${ex}"]`); if (x) x.checked = false; }
       QA[q] = [...form.querySelectorAll(`input[name="${q}"]:checked`)].map((x) => x.value);
     } else QA[q] = e.target.value;
+    form.querySelectorAll("fieldset.q-sub").forEach((x) => { x.hidden = !quizShown(x.dataset.q); });
+    const fold = e.target.closest("details.q-group"); // «other» clears ticks in every fold
+    if (fold) form.querySelectorAll("details.q-group").forEach((d) => { d.querySelector(".q-group-n").textContent = d.querySelectorAll("input:checked").length || ""; });
+    else form.querySelectorAll(`fieldset[data-q="${q}"] .q-group-n`).forEach((x) => { x.textContent = ""; });
     presetQ2();
     sysLine();
   });
@@ -184,7 +199,7 @@ function stepWho(box) {
     QA.q2 = [...form.querySelectorAll('input[name="q2"]:checked')].map((x) => x.value);
     const names = QUIZ.q2.opts.filter(([, ids]) => ids.some((x) => want.includes(x))).map(([id]) => quizLabel("q2", id));
     let note = form.querySelector("#q2-preset");
-    if (!note) { form.querySelector("#q-2").insertAdjacentHTML("beforeend", '<p class="hint" id="q2-preset" aria-live="polite"></p>'); note = form.querySelector("#q2-preset"); }
+    if (!note) { form.querySelector('fieldset[data-q="q2"]').insertAdjacentHTML("beforeend", '<p class="hint" id="q2-preset" aria-live="polite"></p>'); note = form.querySelector("#q2-preset"); }
     note.textContent = names.length ? fmt(t("q2Preset"), names.join("; ")) : "";
     note.hidden = !names.length;
   };
