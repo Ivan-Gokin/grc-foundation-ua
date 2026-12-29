@@ -11,3 +11,5 @@ parameters-restated|-|python3 ua/tests/test_parameters.py
 corpus|-|python3 ua/tools/corpus/corpus.py check
 # ua/tools/caselaw/: which court decisions are taken from the open data, and that the first refusal ends the run (issue #168)
 caselaw|-|python3 ua/tests/test_caselaw.py
+# ua/data/case_law.csv: every quote is in the text of its decision, word for word (issue #168)
+case-cards|-|python3 ua/tools/caselaw/cards.py
