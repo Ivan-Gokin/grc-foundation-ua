@@ -114,7 +114,7 @@ A pack writes every v0.2 column, empty where it has nothing to say. This registe
 
 ## Where each row goes
 
-- `sources`, `decisions` and `bodies` go to the pack of their own `jurisdiction`.
+- `sources`, `decisions` and `bodies` go to the pack of their own `jurisdiction`; a decision that is a rule of the method (`method`) goes to `shared/`.
 - `provisions`, `requirement_links`, `applicability` and `retired_provisions` go to the pack of their source.
 - A relation between two acts of one jurisdiction goes to that jurisdiction's pack; a relation between two jurisdictions goes to `shared/`.
 - Legal categories, bodies and chains are Ukrainian for now, so they go to `ua/`.

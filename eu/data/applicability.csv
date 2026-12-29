@@ -1,0 +1,109 @@
+source_id,sector_id,requires,basis,verified,except,unless,decisions,confidence
+eu-reg-2016-679,eu-established,personal-data,Art. 3(1): processing in the context of an EU establishment,yes,,,,
+eu-reg-2016-679,eu-customers,personal-data,"Art. 3(2): offering goods or services to data subjects in the EU, or monitoring their behaviour there; Art. 27: EU representative",yes,,,,
+eu-dir-2022-2555,eu-established,ki,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,,,,
+eu-dir-2022-2555,eu-established,public-sector,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,,,,
+eu-dir-2022-2555,eu-established,finance,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,size-micro;size-small,,EU-SIZE,
+eu-dir-2022-2555,eu-established,health,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,size-micro;size-small,,EU-SIZE,
+eu-dir-2022-2555,eu-established,telecom,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,,,,
+eu-dir-2022-2555,eu-established,cloud,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,size-micro;size-small,,EU-SIZE,
+eu-dir-2022-2555,eu-established,trust,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,,,,
+eu-dir-2022-2555,eu-established,platforms,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,size-micro;size-small,,EU-SIZE,
+eu-dir-2022-2555,eu-established,ict-suppliers,"Art. 2, 26(1): entities established in the EU, under the jurisdiction of their Member State (review 2026-12-08)",yes,size-micro;size-small,,EU-SIZE,
+eu-dir-2022-2555,eu-digital,,"Art. 26(1)(b), 26(3): DNS, TLD, cloud, data centre, CDN, managed and managed security services, online marketplaces, search engines and social networks not established in the EU but offering services there must designate a representative; a website merely accessible from the EU is not enough (recital 116)",yes,size-micro;size-small,,EU-SIZE,
+eu-reg-impl-2024-2690,eu-established,cloud,Art. 1: the same digital providers as NIS2 Art. 26(1)(b) (review 2026-12-08),yes,size-micro;size-small,,EU-SIZE,
+eu-reg-impl-2024-2690,eu-established,security-services,Art. 1: the same digital providers as NIS2 Art. 26(1)(b) (review 2026-12-08),yes,size-micro;size-small,,EU-SIZE,
+eu-reg-impl-2024-2690,eu-established,ict-suppliers,Art. 1: the same digital providers as NIS2 Art. 26(1)(b) (review 2026-12-08),yes,size-micro;size-small,,EU-SIZE,
+eu-reg-impl-2024-2690,eu-established,platforms,Art. 1: the same digital providers as NIS2 Art. 26(1)(b) (review 2026-12-08),yes,size-micro;size-small,,EU-SIZE,
+eu-reg-impl-2024-2690,eu-established,trust,Art. 1: the same digital providers as NIS2 Art. 26(1)(b) (review 2026-12-08),yes,,,,
+eu-reg-impl-2024-2690,eu-digital,,"Art. 1: implementing rules for the digital providers of NIS2 Art. 26(1)(b), which includes those that offer services in the EU through a representative (review 2026-12-08)",yes,size-micro;size-small,,EU-SIZE,
+eu-reg-impl-2024-2690,eu-established,cloud;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-established,cloud;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-established,security-services;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-established,security-services;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-established,ict-suppliers;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-established,ict-suppliers;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-established,platforms;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-established,platforms;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-digital,size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-impl-2024-2690,eu-digital,size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-2022-2554,eu-established,finance,Art. 2: financial entities established in the EU (review 2026-12-08),yes,,,,
+eu-reg-2022-2554,eu-established,ict-suppliers,Art. 2: financial entities established in the EU (review 2026-12-08),yes,,,,
+eu-reg-2022-2554,eu-fin-ict,,Art. 28–30: EU financial entities must put DORA's contractual terms into ICT service contracts; Art. 31(12): a critical ICT third-party provider from a third country must set up an EU subsidiary. The provider is bound through the contract (review 2026-12-08),yes,,,,
+eu-reg-del-2024-1774,eu-established,finance,Art. 1: ICT risk management of financial entities established in the EU (review 2026-12-08),no,,,,
+eu-reg-del-2024-1774,eu-established,ict-suppliers,Art. 1: ICT risk management of financial entities established in the EU (review 2026-12-08),no,,,,
+eu-reg-del-2024-1774,eu-fin-ict,,ICT risk management requirements that EU financial entities pass on to ICT providers through contracts (review 2026-12-08),no,,,,
+eu-reg-del-2025-301,eu-established,finance,"DORA Art. 19, 20: incident reporting of financial entities established in the EU; an ICT provider reports for them only under an outsourcing contract (Art. 19(5)), so the act is not listed for eu-fin-ict (review 2026-12-10)",yes,,,,
+eu-reg-impl-2025-302,eu-established,finance,"DORA Art. 19, 20: incident reporting of financial entities established in the EU; an ICT provider reports for them only under an outsourcing contract (Art. 19(5)), so the act is not listed for eu-fin-ict (review 2026-12-10)",yes,,,,
+eu-reg-2024-2847,eu-products,vendors,"Art. 2(1), 13: products with digital elements made available on the EU market, whoever the manufacturer is; without an EU establishment the importer takes on duties and the manufacturer may appoint an authorised representative",yes,,,,
+eu-reg-del-2022-30,eu-products,vendors,"Radio equipment placed on the EU market under Directive 2014/53/EU, wherever the manufacturer is established (review 2026-12-08)",yes,,,,
+eu-dir-2024-2853,eu-products,vendors,"Art. 8: liability of manufacturers of products placed on the EU market; if the manufacturer is outside the EU, the importer and authorised representative are liable too (review 2026-12-08)",no,,,,
+eu-reg-2024-1689,eu-products,ai,"Art. 2(1)(a): providers placing AI systems or general-purpose models on the EU market, wherever established; Art. 22: authorised representative",yes,,,,
+eu-reg-2024-1689,eu-ai,ai,Art. 2(1)(c): providers in a third country where the output of the AI system is used in the EU,yes,,,,
+eu-reg-2024-1689,eu-ai,ai-users,Art. 2(1)(c): deployers in a third country where the output of the AI system is used in the EU,yes,,,,
+eu-reg-2024-1689,eu-established,ai-users,Art. 2(1)(b): deployers established or located in the EU,yes,,,,
+eu-reg-2026-1744,eu-products,ai,Amends the AI Act; same scope as Art. 2 of the AI Act (review 2026-12-08),no,,,,
+eu-reg-2026-1744,eu-ai,ai,Amends the AI Act; same scope as Art. 2 of the AI Act (review 2026-12-08),no,,,,
+eu-reg-2026-1744,eu-ai,ai-users,Amends the AI Act; same scope as Art. 2 of the AI Act (review 2026-12-08),no,,,,
+eu-reg-2026-1744,eu-established,ai-users,Amends the AI Act; same scope as Art. 2 of the AI Act (review 2026-12-08),no,,,,
+eu-reg-2022-2065,eu-digital,platforms,"Art. 2(1): intermediary services offered to recipients in the EU, wherever the provider is established; Art. 13: legal representative (review 2026-12-08)",yes,,,,
+eu-reg-2022-2065,eu-digital,cloud,"Art. 2(1), 3(g): hosting services offered to recipients in the EU; Art. 13: legal representative (review 2026-12-08)",yes,,,,
+eu-reg-2022-1925,eu-gatekeeper,,"Art. 1(2), 3: undertakings the Commission has designated as gatekeepers for core platform services offered to users in the EU, wherever established",yes,,,EU-2,
+eu-reg-2022-868,eu-digital,platforms,"Arts. 10, 11(3), 12, 31: data intermediation services not established in the EU that offer services there designate a legal representative and meet the Art. 12 conditions",yes,,,,
+eu-reg-2022-868,eu-established,platforms,"Arts. 10–12, 31: data intermediation services providers established in the EU",yes,,,,
+eu-reg-2023-2854,eu-products,vendors,"Art. 1(3)(a): manufacturers of connected products placed on the EU market and providers of related services, wherever established",yes,,,,
+eu-reg-2023-2854,eu-digital,cloud,"Art. 1(3)(e): providers of data processing services to customers in the EU, wherever established",yes,,,,
+eu-reg-2023-2854,eu-established,platforms,Art. 1(3): data holders and recipients in the EU (review 2026-12-08),yes,,,,
+eu-reg-2019-881,eu-products,vendors,"Arts. 53, 55, 56(2), (7), (8): manufacturers of certified ICT products or of those with an EU statement of conformity; certification is voluntary unless Union or national law makes it mandatory (AUTH-07)",yes,,,,
+eu-reg-2019-881,eu-established,security-services,"Conformity assessment bodies accredited in the EU (Art. 60); providers of managed security services established in the EU that certify them (Arts. 53, 56 as amended by Regulation 2025/37)",yes,,,,
+eu-reg-2019-881,eu-digital,security-services,"Arts. 46(1), 51a, 53, 56 as amended by Regulation 2025/37: managed security services provided in the EU may be certified under a European scheme; voluntary unless Union or national law makes it mandatory (Art. 56(2)); no scheme adopted as of 2026-12",yes,,,,
+eu-reg-2025-327,eu-established,health,"Arts. 11, 13: healthcare providers in the EU; Art. 105: dates of application",yes,,,,
+eu-reg-2025-327,eu-products,vendors,"Arts. 26, 30, 44, 47, 48: manufacturers of EHR systems (and of wellness applications that claim interoperability with them) placed on the EU market or put into service there; Art. 105: dates of application",yes,,,,
+eu-dir-2002-58,eu-established,telecom,Art. 3(1): publicly available electronic communications services (EU establishment),yes,,,,
+eu-dir-2002-58,eu-established,,"Art. 5(3): anyone who stores information on a user's terminal equipment or reads it from there, e.g. the owner of a website or application (EU establishment)",yes,,,,
+eu-reg-2024-1183,eu-established,trust,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-dir-2022-2557,eu-established,ki,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-reg-2025-38,eu-established,security-services,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-reg-2025-37,eu-established,security-services,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-dir-2018-1972,eu-established,telecom,Art. 108: only providers of voice communications services must take all necessary measures for uninterrupted access to emergency services; on internet access the article addresses Member States; the Directive applies through national law (EU establishment),yes,,,,
+eu-reg-2014-910,eu-established,trust,Art. 2(1): trust service providers established in the Union (EU establishment),yes,,,,
+eu-dir-2016-680,eu-established,ict-suppliers,"Arts. 22, 23, 24(2), 25, 26, 28(1), 29, 30(2): processors acting on behalf of competent authorities; the controllers are Member State competent authorities (Art. 3(7)), so only the processor's duties are given (EU-4)",yes,,,EU-4,
+eu-dir-2015-2366,eu-established,finance,Art. 2(1): payment services provided within the Union (EU establishment),yes,,,,
+eu-reg-2024-903,eu-established,public-sector,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-com-2026-16,eu-established,telecom,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-com-2025-838,eu-established,trust,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-com-2023-366,eu-established,finance,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-com-2026-13,eu-established,ki,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-com-2026-13,eu-established,public-sector,EU establishment: the act binds organisations established in the EU; for an organisation outside the EU only through its EU establishment (review 2026-12-08),no,,,,
+eu-com-2025-837,eu-customers,personal-data,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2025-837,eu-established,personal-data,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2025-837,eu-digital,cloud,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2025-837,eu-digital,platforms,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2025-837,eu-established,ki,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2025-501,eu-customers,personal-data,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2025-501,eu-established,personal-data,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2026-11,eu-products,vendors,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2026-11,eu-digital,ict-suppliers,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2026-11,eu-established,security-services,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-com-2026-13,eu-digital,,Draft: same reach as the act it changes (review 2026-12-08),no,,,,
+eu-dir-2022-2555,eu-established,security-services,"Annex I(9): managed security service providers; Art. 2(1), 26(1)(b): entities established in the EU (H23 round 6); the code is wider than the Annex, see the act condition",yes,size-micro;size-small,,EU-SIZE,
+eu-dir-2022-2555,eu-established,ics,"Annex I(1), (2), (6), (7): energy, transport, drinking water, waste water; Annex II(5): manufacturing; Art. 2(1), 26(1): entities established in the EU (H23 round 6); the code is wider than the Annexes, see the act condition",yes,size-micro;size-small,,EU-SIZE,
+eu-dir-2022-2555,eu-established,finance;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,finance;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,health;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,health;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,cloud;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,cloud;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,platforms;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,platforms;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,ict-suppliers;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,ict-suppliers;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-digital,size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-digital,size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,security-services;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,security-services;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,ics;size-micro,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-dir-2022-2555,eu-established,ics;size-small,"NIS2 Art. 2(1), (2): small and micro entities are outside unless named regardless of size (DNS, TLD, sole provider and others) or their turnover and balance sheet exceed EUR 10 million",yes,,,EU-SIZE,low
+eu-reg-del-2024-1366,eu-established,energy,"Arts. 2(1), 24: electricity entities in the EU identified as high-impact or critical-impact",yes,,,,
+eu-reg-del-2024-1772,eu-established,finance,DORA Art. 18: classification of ICT-related incidents by financial entities established in the EU,yes,,,,
+eu-reg-impl-2024-482,eu-products,vendors,"Arts. 8, 27, 33–36, 41: applicants for and holders of EUCC certificates for ICT products, wherever established",yes,,,AUTH-07,

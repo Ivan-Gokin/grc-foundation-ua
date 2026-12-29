@@ -9,7 +9,7 @@ const SHARED = others.map((d) => path.join(ROOT, d));
 // the ledgers of the texts, and the file of a text from its path in the ledger (paths.py, Corpus)
 const corpusLedgers = () => [COUNTRY, ...SHARED].map((d) => path.join(d, "corpus/index.csv")).filter((f) => fs.existsSync(f));
 const corpusFile = (rel) => {
-  const own = SHARED.find((d) => rel.startsWith(path.basename(d) + "/"));
-  return own ? path.join(own, "corpus", rel.slice(path.basename(own).length + 1)) : path.join(COUNTRY, "corpus", rel);
+  const mine = path.join(COUNTRY, "corpus", rel), shared = SHARED.find((d) => rel.startsWith(path.basename(d) + "/"));
+  return shared && !fs.existsSync(mine) ? path.join(shared, "corpus", rel.slice(path.basename(shared).length + 1)) : mine;
 };
 module.exports = { ROOT, COUNTRY, SHARED, SITE: path.join(ROOT, "_site"), corpusLedgers, corpusFile };

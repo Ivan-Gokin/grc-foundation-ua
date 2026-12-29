@@ -17,10 +17,11 @@ The owner pays per token. Read the issue first, then only what it needs.
 - `engine/` holds what any country could use (site code, scripts, catalogues of frameworks and topics); `ua/` holds what is
   Ukrainian. `engine/` names no country, act, body or address of the project, not even in comments
   (`engine/scripts/country_free.py` checks). A new rule goes into `ua/data/country.json` or `ua/tools/country.py`, an
-  interface text that names a law or a body into `ua/site/i18n/`, a Ukrainian row of a shared table into
-  `ua/data/additions/`. EU, NATO and treaty acts stand in `eu/`, `nato/` and `intl/`: each act's row, provisions, text and
-  links to acts of its own folder; whom it concerns and how it gets into Ukrainian law stay in `ua/`. The build reads the
-  folders as one (`engine/scripts/paths.py`; `validate.py` checks that an act is in its folder). They are listed in `country.txt`; the project's addresses are only in `ua/data/meta.json`.
+  interface text that names a law or a body into `ua/site/i18n/`, a Ukrainian row, or Ukrainian words
+  in place of a neutral cell, of a shared table into `ua/data/additions/`. EU, NATO and treaty acts stand in `eu/`, `nato/`
+  and `intl/`: each act's row, provisions, text, links to acts of its own folder and whom it concerns. These folders rest on
+  nothing in `ua/` and are written for any country; what an act means for Ukraine is in `ua/data/additions/`, how it gets into
+  Ukrainian law in `ua/data/`. The build reads the folders as one (`engine/scripts/paths.py`; `validate.py` checks both rules). They are listed in `country.txt`; the project's addresses are only in `ua/data/meta.json`.
 - The site's code is `engine/assets/js/site/*.js`, one module per page; `main.js` starts it, `path.js` and `topics.js` are the
   main path. Views are `render<Name>()`; list them with `grep -rn 'function render' engine/assets/js/site`.
 - Run a single check quietly, e.g. `python3 engine/scripts/validate.py 2>&1 | grep -v WARN | tail -20`.

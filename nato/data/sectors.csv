@@ -1,0 +1,2 @@
+id,parent,group,sort,selectable,label_uk,label_en,description_uk,description_en,implies,only_under,otherwise,features
+nato-info,,info,44,yes,Інформація НАТО,NATO information,"Організації, що обробляють інформацію НАТО з обмеженим доступом",Organisations processing NATO classified information,,,,

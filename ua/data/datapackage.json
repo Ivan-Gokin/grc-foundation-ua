@@ -753,16 +753,7 @@
             "type": "string"
           }
         ],
-        "primaryKey": "id",
-        "foreignKeys": [
-          {
-            "fields": "jurisdiction",
-            "reference": {
-              "resource": "jurisdictions",
-              "fields": "id"
-            }
-          }
-        ]
+        "primaryKey": "id"
       }
     },
     {

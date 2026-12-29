@@ -1363,11 +1363,11 @@
  "urn:isms-kreslenyk:risk:library:mapping-nato-c-m-2002-49-rev1": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "428a849929a88c689e013d1412ad0b38e4db701a54d02e0bf9650dab475f4f6a",
+  "fingerprint": "7e8d7c4aa27e8dbbe823dbc0ecfe6099519c4f40a3018beb2e73fd59a53ebcae",
   "items": {
    "a1-4-6": "99da1817af дод. 1, пп. 4–6",
    "eb-1": "61ae3d4d1c дод. B, п. 1",
-   "ec-2-14": "2438215f02 дод. C, пп. 2–8",
+   "ec-2-14": "7918a98a95 дод. C, пп. 2–8",
    "ec-9-16": "890a8ed19b дод. C, пп. 9, 14–16",
    "ed-1-9": "9c668a803a дод. D, пп. 1–9",
    "ed-10-24": "d246d53ac9 дод. D, пп. 10–24",
@@ -1380,9 +1380,9 @@
    "eh-34-35": "f61b909d29 дод. H, пп. 34–35",
    "eh-4-9": "5c126808c3 дод. H, пп. 4–9"
   },
-  "note_en": "Changes in version 2026122900 (data data-2026.12.29): mappings unchanged; the description changed.",
-  "note_uk": "Зміни у версії 2026122900 (дані data-2026.12.29): зіставлення без змін, змінено опис.",
-  "version": 2026122900
+  "note_en": "Changes in version 2026122901 (data data-2026.12.29), mappings of provisions: 1 changed (дод. C, пп. 2–8).",
+  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29), зіставлення положень: змінено 1 (дод. C, пп. 2–8).",
+  "version": 2026122901
  },
  "urn:isms-kreslenyk:risk:library:mapping-nato-c-m-2002-60": {
   "data": "data-2026.12.29",

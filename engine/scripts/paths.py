@@ -9,15 +9,16 @@ folder: the first line of country.txt at the top of the repository, or KRESLENYK
                                                         <country>/content, reviews, scenarios, tests
 
 The other lines of country.txt name the shared folders: law that is the same for every country (of a union, an alliance,
-treaties). A shared folder holds only <folder>/data (its acts in sources.csv, the links between them in
-source_relations.csv, decisions on how to read them), <folder>/mappings and <folder>/corpus, and is read as if it were
-part of the country's: DATA / "sources.csv" is the country's rows and theirs in one table. What depends on the country
-stays with it: which of these acts concern whom, how they get into its law, the generated tables.
+treaties). A shared folder holds <folder>/data (its acts in sources.csv, the links between them, whom they concern, its
+own codes of organisations, kinds of acts and decisions), <folder>/mappings and <folder>/corpus. It rests on nothing but
+itself, the engine's catalogues and the other shared folders (validate.py checks it), so it can stand beside any country.
+Every table is read as one: DATA / "sources.csv" is the rows of the catalogue, the country and the shared folders
+together. What depends on the country stays with it: how these acts get into its law, the generated tables.
 
 Every script takes its paths from here (the Node ones from paths.js). DATA / "x.csv" finds a table in the country's data
-or in the engine's catalogues: together they are the site's data/. A country adds to a catalogue of the engine without
-copying it: <country>/data/additions/x.csv holds new rows, or more columns of rows that are there (key: id), and
-DATA / "x.csv" is then the two together. <country>/data/third-party/x.csv holds rows of the country's own table x.csv
+or in the engine's catalogues: together they are the site's data/. A country adds to a table of the engine or of a
+shared folder without copying it: <country>/data/additions/x.csv holds new rows, more columns of rows that are there, or
+the country's own words in their place (a filled cell wins; the key is KEYS), and DATA / "x.csv" is then all together. <country>/data/third-party/x.csv holds rows of the country's own table x.csv
 whose text belongs to someone else: joined the same way when they are there. engine/scripts/country_free.py checks that the engine names no country.
 """
 import atexit
@@ -39,20 +40,28 @@ SHARED = [ROOT / name for name in _FOLDERS[1:]]  # the folders of shared law
 FOLDERS = [COUNTRY, *SHARED]
 
 
-def with_additions(catalog, additions, target):
-    """The engine's table with the country's additions, written to target: more columns at the end, more rows after."""
-    with open(catalog, encoding="utf-8", newline="") as fh:
+KEYS = {"applicability.csv": ("source_id", "sector_id", "requires")}  # what a row is known by, where it is not its id
+
+
+def with_additions(table, additions, name, target):
+    """A table with the country's additions, written to target: more columns at the end, more rows after, and a filled
+    cell of an addition in place of the one that is there."""
+    key = KEYS.get(name, ("id",))
+    with open(table, encoding="utf-8", newline="") as fh:
         base = csv.DictReader(fh)
         rows, fields = list(base), list(base.fieldnames)
     with open(additions, encoding="utf-8", newline="") as fh:
         more = csv.DictReader(fh)
         fields += [f for f in more.fieldnames if f not in fields]
-        by_id = {r["id"]: r for r in rows}
+        known = {tuple(r[k] for k in key): r for r in rows}
         for r in more:
-            if r["id"] in by_id:
-                by_id[r["id"]].update({k: v for k, v in r.items() if v})
+            old = known.get(tuple(r[k] for k in key))
+            if old:
+                old.update({k: v for k, v in r.items() if v})
             else:
                 rows.append(r)
+    if name in ORDER:
+        rows.sort(key=ORDER[name])
     target.parent.mkdir(parents=True, exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fields, restval="", lineterminator="\n")
@@ -87,6 +96,7 @@ def joined(name):
 
 # a joined table keeps the order the one table had; the others are the country's rows and then those of the shared folders
 ORDER = {"sources.csv": lambda r: int(r["register_no"]) if r["register_no"].isdigit() else 0,
+         **{t: lambda r: (float(r["sort"]), r["id"]) for t in ("sectors.csv", "sector_groups.csv", "source_types.csv")},
          "corpus/index.csv": lambda r: (r["source_id"], r["part"])}
 
 
@@ -111,38 +121,49 @@ def join_folders(parts, name, target):
 
 
 class Tables:
-    """Two folders read as one: a name is looked for in the country's folder, then in the engine's catalogues. A new
-    file goes to the country's folder. A table that shared folders have too is all of theirs together."""
+    """The data of the engine, the country and the shared folders read as one: a table that several of them hold is all
+    of their rows together, with the country's additions and then its rows of third parties. A new file goes to the
+    country's folder."""
 
     def __init__(self, country, catalogs, shared=()):
         self.country, self.catalogs, self.shared = country, catalogs, list(shared)
 
     def parts(self, name):
-        """The files of a table that is kept in several folders: the country's first."""
-        return [f for f in (d / name for d in [self.country, *self.shared]) if f.is_file()]
+        """The files a table is kept in: the engine's first, then the country's, then those of the shared folders."""
+        return [f for f in (d / name for d in [self.catalogs, self.country, *self.shared]) if f.is_file()]
 
     def __truediv__(self, name):
-        own, shared, more = self.country / name, self.catalogs / name, self.country / "additions" / name
+        own, shared = self.country / name, self.catalogs / name
         if own.is_dir() and shared.is_dir():
             return Tables(own, shared)
-        if any((d / name).is_file() for d in self.shared):
-            target = joined(name)
-            return target if target.exists() else join_folders(self.parts(name), name, target)
-        third = self.country / "third-party" / name
-        for base, rows, join in ((shared, more, with_additions), (own, third, with_third_party)):
-            if base.is_file() and rows.is_file():
-                target = joined(name)
-                return target if target.exists() else join(base, rows, target)
-        return shared if shared.exists() and not own.exists() else own
+        parts, more, third = self.parts(name), self.country / "additions" / name, self.country / "third-party" / name
+        if not parts or (len(parts) == 1 and not more.is_file() and not third.is_file()):
+            return parts[0] if parts else shared if shared.exists() and not own.exists() else own
+        target = joined(name)
+        if not target.exists():
+            step = target.with_name(target.name + ".part")  # a table is there once it is whole
+            table = join_folders(parts, name, step) if len(parts) > 1 else parts[0]
+            if more.is_file():
+                table = with_additions(table, more, name, step)
+            if third.is_file():
+                table = with_third_party(table, third, step)
+            table.rename(target)
+        return target
 
     def additions(self):
-        """The tables a build has to join: those with additions, with rows of third parties, or with shared folders' rows."""
-        return sorted({p.name for d in (self.country / "additions", self.country / "third-party", *self.shared) for p in d.glob("*.csv")})
+        """The tables a build has to join: every one that is kept in more than one place."""
+        apart = {p.name for d in (self.country / "additions", self.country / "third-party", *self.shared) for p in d.glob("*.csv")}
+        return sorted(apart | {p.name for p in self.catalogs.glob("*.csv") if (self.country / p.name).is_file()})
 
 
 class Corpus:
     """The texts of acts. The ledger (index.csv) and the site give a text's path with its folder first: in the ledger
-    of a shared folder "x/act.md" is x/corpus/act.md; every other path is as it stands in the country's corpus/."""
+    of a shared folder "x/act.md" is x/corpus/act.md; every other path is as it stands in the country's corpus/ (which
+    may have a folder x/ too, for treaties of its own)."""
+
+    def place(self, rel, folder):
+        """The file of a text from its path in the ledger of a folder."""
+        return folder / "corpus" / (str(rel).partition("/")[2] if folder in SHARED else rel)
 
     def __truediv__(self, rel):
         if str(rel) == "index.csv":
@@ -152,8 +173,8 @@ class Corpus:
             target = joined("corpus/index.csv")
             return target if target.exists() else join_folders(parts, "corpus/index.csv", target)
         first, _, rest = str(rel).partition("/")
-        own = next((d for d in SHARED if d.name == first and rest), None)
-        return own / "corpus" / rest if own else COUNTRY / "corpus" / rel
+        mine, shared = COUNTRY / "corpus" / rel, next((d for d in SHARED if d.name == first and rest), None)
+        return self.place(rel, shared) if shared and not mine.exists() else mine
 
     def texts(self):
         """{path as the ledger gives it: file} of every text there is."""

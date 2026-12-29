@@ -23,8 +23,9 @@ Applicability for an organisation profile.
 
 - `engine/` is the part any country could use, `ua/` the Ukrainian part; the rules the code needs from a country are in
   `ua/data/country.json`. They become two repositories only when a second country has someone to run it.
-- `eu/`, `nato/` and `intl/` hold law that is the same for every country (acts, provisions, mappings, texts). Whom it concerns
-  in Ukraine is in `ua/data/`. The folders are listed in `country.txt` and read as one.
+- `eu/`, `nato/` and `intl/` hold law that is the same for every country (acts, provisions, mappings, texts, whom
+  each act concerns) and rest on nothing in `ua/`; Ukrainian wording for them is in `ua/data/additions/`. The folders are
+  listed in `country.txt` and read as one.
 - `*/mappings/*.xlsx` are canonical; `*/mappings/*.csv` are readable copies built from them (`engine/scripts/build.py`).
   Review edits go through `ua/tools/review/apply_ops.py` (env `REVIEW_DATE`, `REVIEW_BY`).
 - Published data: `_site/data/provisions.csv`, `mappings.csv`, `SHA256SUMS` (+ build provenance attestation in CI).

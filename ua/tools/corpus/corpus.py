@@ -242,7 +242,7 @@ def add(a):
         rel = f"{group}/{a.id}{'.' + part if part else ''}.md"
         head = {"source_id": a.id, "part": part, "title": a.title or src["title_uk"] or src["short_ref_uk"], "url": a.url,
                 "retrieved_from": a.from_ or a.url, "retrieved": a.retrieved, "edition": edition, "sha256": sha, "format": fmt}
-        out = CORPUS / rel
+        out = CORPUS.place(rel, home(a.id))
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("---\n" + "".join(f"{k}: {yaml_str(v)}\n" for k, v in head.items()) + "---\n\n" + text, encoding="utf-8")
     rows = [r for r in read_index() if not (r["source_id"] == a.id and r["part"] == part)]
@@ -345,7 +345,7 @@ def check():
                 errors.append(f"{where}: {src['type']} texts are not published ({NO_TEXT_TYPES.get(src['type']) or METADATA_ONLY_TYPES[src['type']]})")
             if src["text_access"] != "public":
                 errors.append(f"{where}: text_access is {src['text_access']}, the text must stay out")
-            f = CORPUS / r["file"]
+            f = CORPUS.place(r["file"], home(r["source_id"]))
             if not r["file"] or not f.exists():
                 errors.append(f"{where}: file {r['file']!r} is missing")
             elif f'source_id: "{r["source_id"]}"' not in f.read_text(encoding="utf-8")[:2000]:

@@ -62,7 +62,7 @@ About → Data status.
 | `gain`, `gain_*` | what the attacker gains: a category from `lists.gains` and the words |
 | `affects` | confidentiality, integrity, availability |
 | `threat_action`, `system_classes`, `sectors` | closed lists; sectors are NACE section letters, optional |
-| `seen_against`, `seen_*` | questionnaire sector ids (`ua/data/sectors.csv`) the advisory names, `[any]` when it names none or the lure targets a role every organisation has (an accountant), `[]` when it names a sector the questionnaire lacks; and the words shown ("state bodies") |
+| `seen_against`, `seen_*` | questionnaire sector ids (`data/sectors.csv` of the built site) the advisory names, `[any]` when it names none or the lure targets a role every organisation has (an accountant), `[]` when it names a sector the questionnaire lacks; and the words shown ("state bodies") |
 | `event_*` | how it unfolded, anonymised |
 | `vulnerabilities` | the conditions that made it possible |
 | `objectives` | up to 8, each one passes the test "would it have prevented or detected this event?"; with the gap it closes, ISO/IEC 27001 Annex A (required), NIST SP 800-53, CIS Controls v8.1, CISO Assistant category and CSF function |

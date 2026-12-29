@@ -32,13 +32,16 @@ ua/mappings/*.csv             readable copies of the workbooks, written by build
 ua/mappings/ciso-assistant-versions.json  versions of the CISO Assistant libraries, written by build.py (and by CI): do not edit
 ua/data/*.csv                 everything else about the country: sources, chains, entity types, decisions
 ua/data/country.json          the country rules the code reads: names of acts, notices, system baselines (checked by validate.py)
-ua/data/additions/*.csv       what this country adds to the engine's shared tables: rows and columns, joined by the build
+ua/data/additions/*.csv       what this country adds to the tables of the engine and the shared folders: rows, columns, its own
+                           words in place of a neutral cell; joined by the build
 ua/data/third-party/*.csv     rows of a table whose text belongs to someone else (СТД-04-002-2026-В); not in release archives (.gitattributes)
 ua/tools/country.py           the country rules in code; country.txt at the top names the folder and, after it, the shared ones
-eu/, nato/, intl/             shared law, the same for every country: data/sources.csv (the acts), data/source_relations.csv (links
-                           between them), data/decisions.csv, mappings/, corpus/. The build reads these tables and ua/'s as one.
-                           Whom an act concerns and how it gets into Ukrainian law stay in ua/data/
-engine/catalogs/              what any country shares: frameworks and their controls, topics.csv and control_topics.csv (the parts of
+eu/, nato/, intl/             shared law, the same for every country: data/ (the acts, links between them, whom they concern, own codes
+                           of entity types, kinds of acts, decisions), mappings/, corpus/. They rest only on engine/ and each
+                           other. The build reads these tables and ua/'s as one. What an act means for Ukraine is in
+                           ua/data/additions/, how it gets into Ukrainian law in ua/data/
+engine/catalogs/              what any country shares: frameworks and their controls, entity types (sectors.csv), rules of the
+                           method (decisions.csv), topics.csv and control_topics.csv (the parts of
                            an ISMS and the one each control belongs to), policy templates, NIST's SP 800-53 crosswalks
 ua/data/sp800-53/             system-level data (phase 2)
 ua/corpus/                    texts of the register's acts and the source ledger ua/corpus/index.csv (ua/corpus/README.md)

@@ -21,13 +21,14 @@ def workbooks(repo):
     return {f.name: f for d in folders(repo) for f in (d / 'mappings').glob('*.xlsx') if not f.name.startswith('~$')}
 
 def table(repo, name):
-    """A table of data/: the country's (with the rows of the shared folders), else the engine's catalogue."""
-    parts = [f for f in (d / 'data' / name for d in folders(repo)) if f.exists()]
-    if len(parts) > 1:
-        _md(repo)
-        import paths
-        return paths.join_folders(parts, name, paths.joined(f'review/{name}'))
-    return parts[0] if parts else Path(repo) / 'engine' / 'catalogs' / name
+    """A table of data/ as the build reads it: the rows of the engine, this country and the shared folders together."""
+    _md(repo)
+    import paths
+    root = Path(repo).resolve()
+    if paths.ROOT == root:
+        return paths.DATA / name
+    # another checkout than the one whose modules are loaded: its own folders
+    return paths.Tables(root / COUNTRY / 'data', root / 'engine' / 'catalogs', [d.resolve() / 'data' for d in folders(repo)[1:]]) / name
 
 def _md(repo):
     sys.path.insert(0, str(Path(repo) / 'engine' / 'scripts'))
