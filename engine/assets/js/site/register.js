@@ -214,7 +214,7 @@ function sourcesTable(rows) {
           ${more ? `<details class="more"><summary>${esc(t("provMore"))}</summary>${more}</details>` : ""}</td>
         <td data-label="${esc(t("srcColChain"))}">${relLinks(s)}</td></tr>`;
   }).join("");
-  return `<div class="table-wrap"><table class="sources">
+  return `<div class="table-wrap sources-wrap"><table class="sources">
         <thead><tr><th scope="col">${esc(t("srcColRef"))}</th><th scope="col">${esc(t("srcColStatus"))}</th><th scope="col">${esc(t("srcColDesc"))}</th><th scope="col">${esc(t("srcColChain"))}</th></tr></thead>
         <tbody>${body}</tbody></table></div>`;
 }

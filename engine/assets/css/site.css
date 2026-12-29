@@ -221,6 +221,18 @@ table.controls td:nth-child(3) { width: 20%; min-width: 160px; }
 table.sources th.src { width: 34%; min-width: 240px; }
 table.sources td:nth-child(2) { width: 14%; min-width: 130px; }
 table.sources td:nth-child(4) { width: 22%; min-width: 180px; }
+/* beside the filters on a narrow window four columns leave the description a few letters: the description takes its own half */
+.sources-wrap { container-type: inline-size; }
+@media (min-width: 701px) {
+  @container (max-width: 1000px) {
+    table.sources, table.sources tbody { display: block; }
+    table.sources thead { display: none; }
+    table.sources tr { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; border-bottom: 1px solid var(--rule); }
+    table.sources tr > * { grid-column: 1; border-bottom: 0; }
+    table.sources tr > th.src, table.sources tr > td:nth-child(n) { width: auto; min-width: 0; }
+    table.sources tr > td:nth-child(3) { grid-column: 2; grid-row: 1 / span 3; }
+  }
+}
 .src-type { display: block; color: var(--muted); font-size: var(--fs-sm); }
 .src-title { display: block; margin-top: 2px; }
 .src-eli { display: block; margin-top: 4px; font-size: var(--fs-xs); color: var(--muted); overflow-wrap: anywhere; }
@@ -325,7 +337,7 @@ table.prm-table th[scope=row] { width: 26%; min-width: 180px; }
   table.controls thead, table.sources thead, table.system thead { display: none; }
   table.controls tr, table.sources tr, table.system tr { display: block; border-bottom: 1px solid var(--rule); padding: 6px 0; }
   table.controls tr > *, table.sources tr > *, table.system tr > * {
-    display: block; width: auto !important; min-width: 0 !important; border-bottom: 0; padding: 6px 14px;
+    display: block; border-bottom: 0; padding: 6px 14px;
   }
   table td[data-label]::before { content: attr(data-label); display: block; font-size: var(--fs-xs); color: var(--muted); margin-bottom: 2px; }
   table td:empty { display: none; }
