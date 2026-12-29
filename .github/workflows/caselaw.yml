@@ -1,0 +1,53 @@
+# Court decisions from the open data of the court register (issues #167, #168). Started by hand only: Actions -> Court
+# decisions from open data -> Run workflow. Changes nothing in the repository: the result is the run's summary and an
+# artifact kept for 7 days. What is taken and where it stops: ua/tools/caselaw/edrsr.py.
+name: Court decisions from open data
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe: a few texts, to see whether the open data answers; collect: every decision we need"
+        type: choice
+        options: [probe, collect]
+        default: probe
+      years:
+        description: "Years of the register, e.g. 2026 or 2019-2026"
+        default: "2026"
+      texts:
+        description: "How many texts to ask for (probe: at most 5)"
+        default: "3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: caselaw
+
+jobs:
+  edrsr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Read the archives and ask for the texts
+        env:
+          MODE: ${{ inputs.mode }}
+          YEARS: ${{ inputs.years }}
+          TEXTS: ${{ inputs.texts }}
+        run: python3 ua/tools/caselaw/edrsr.py "$MODE" /tmp/caselaw --years "$YEARS" --texts "$TEXTS"
+      - name: Show the summary
+        if: always()
+        run: if [ -f /tmp/caselaw/summary.md ]; then cat /tmp/caselaw/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: caselaw
+          path: /tmp/caselaw
+          retention-days: 7
+          if-no-files-found: ignore

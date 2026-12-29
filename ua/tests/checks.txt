@@ -9,3 +9,5 @@ parameters-compare|-|python3 ua/tools/parameters/compare.py --check
 parameters-restated|-|python3 ua/tests/test_parameters.py
 # ua/corpus/: only public texts that may be republished, each with its source (ua/corpus/README.md)
 corpus|-|python3 ua/tools/corpus/corpus.py check
+# ua/tools/caselaw/: which court decisions are taken from the open data, and that the first refusal ends the run (issue #168)
+caselaw|-|python3 ua/tests/test_caselaw.py
