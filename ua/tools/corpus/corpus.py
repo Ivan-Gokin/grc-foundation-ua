@@ -10,8 +10,10 @@ What goes in (ua/corpus/README.md has the rules):
   - not the SSSCIP standards (СТД, type ssscip_std): free on csi.cip.gov.ua, but the state owns them through
     ДНДІ ТКЗІ (CMU Resolution No. 1424, Procedure item 4), so they are ledger-only like NATO documents;
   - never restricted documents (ДСК, ВСТ, classified);
-  - court decisions only for the cards in ua/data/case_law.csv, as the court register publishes them, with the names it
-    has already replaced. They are not acts of the register (sources.csv) and set no requirements.
+  - court decisions only for the cards in ua/data/case_law.csv, with people's names replaced («ОСОБА_n»): the court
+    register replaces most of them, the rest by hand after `add` (parties, directors, investigators; judges and
+    representatives stay), with a line at the head of the text and a note in the ledger. They are not acts of the
+    register (sources.csv) and set no requirements.
 
 ua/corpus/index.csv is the ledger: one row per copy we obtained (a document may have several files: the order
 and its annexes), with the official URL, where the copy actually came from, when, the edition, the sha256 of
