@@ -32,7 +32,7 @@ Applicability for an organisation profile.
 - App: ES modules in `engine/assets/js/site/` (one per page, started by `main.js`, no build step), `engine/assets/js/engine.js`
   (which act and provision reaches whom), `engine/assets/js/safe.js` (sanitiser), `engine/assets/js/theme.js`,
   `engine/assets/js/i18n/{uk,en}.js`, `engine/assets/css/site.css`; page text in `ua/content/*.md`.
-- Owner items: `ua/data/owner_questions.csv` (55 open), `ua/data/decisions.csv` (21 `proposed`), plus
+- Owner items: `ua/data/owner_questions.csv` and `ua/data/decisions.csv` (none open as of 2026-12-29), plus
   `docs/review-2026-12-11/open-issues.md`.
 
 Checks before merging and the owner's rules are in `CLAUDE.md`. One convention is only here:
@@ -56,10 +56,8 @@ someone to run it (#165, #190).
 
 ## 4. Waiting on the owner (not code)
 
-- [ ] **Answer owner items**: 21 proposed decisions and 55 open questions (`ua/data/decisions.csv`,
-  `ua/data/owner_questions.csv`). Quick ones first: ACT-1, ACT-2, ACT-4–6, EU-1–3 (an act's role only); then ACT-3,
-  ACT-7, EU-4, NATO-1/2, STD-1/2; leave D1799-PD4, D-836-CH2, D-836-P20, ROLE-1–3 for a calm session. Once marked,
-  a session sets them `decided` with the date.
+- [x] **Answer owner items**: done 2026-12-29; new questions go to `ua/data/owner_questions.csv`, new interpretations to
+  `ua/data/decisions.csv` as `proposed`.
 - [ ] **Branch protection** on `main` (Settings → Rules → Rulesets): require a PR (0 approvals), require the `build`
   check, block force pushes and deletions. Allow GitHub Actions to push to `main`, or the CSV copies won't be
   committed after fork merges.

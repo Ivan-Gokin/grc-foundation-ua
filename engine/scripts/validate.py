@@ -801,7 +801,10 @@ def main():
     for r in load("chain_steps.csv"):
         if r["chain_id"] not in chains:
             err("chain_steps.csv", r, f"unknown chain_id '{r['chain_id']}'")
-        if r["source_id"] not in sources:
+        if not r["source_id"]:  # a place kept for an act that does not exist yet: named in «ref» instead
+            if not r["ref_uk"].strip():
+                err("chain_steps.csv", r, "a step without an act needs ref_uk: what act is expected")
+        elif r["source_id"] not in sources:
             err("chain_steps.csv", r, f"unknown source_id '{r['source_id']}'")
         if not r["step"].isdigit():
             err("chain_steps.csv", r, "step must be a whole number")

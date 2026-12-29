@@ -3483,6 +3483,157 @@ eu-reg-2022-868:a12-o,AU-7,related_derived,PR.PS-04,,no
 eu-reg-2022-868:a12-o,AU-11,related_derived,PR.PS-04,A.8.15,yes
 eu-reg-2022-868:a12-o,AU-12,related_derived,PR.PS-04,A.8.15,yes
 eu-reg-2022-868:a12-o,SA-15(13),related_derived,PR.PS-04,,no
+eu-reg-2022-868:a21,AC-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,AC-2,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,AC-3,related_derived,PR.DS-10,A.8.3,yes
+eu-reg-2022-868:a21,AC-4,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,AT-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,AU-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,AU-9,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,AU-13,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,CA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,CA-3,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,CM-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,CP-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,CP-9,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,IA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,IR-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,MA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,MP-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,MP-8,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a21,PE-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,PL-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,PM-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,PM-28,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,PS-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,PT,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,PT-1,related_derived,GV.OC-03,A.5.34,yes
+eu-reg-2022-868:a21,RA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,SA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,SA-8,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,SC-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,SC-4,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,SC-7,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,SC-11,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,SC-12,related_derived,PR.DS-01,A.8.24,yes
+eu-reg-2022-868:a21,SC-13,related_derived,PR.DS-01 PR.DS-10,A.8.24,yes
+eu-reg-2022-868:a21,SC-24,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,SC-28,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a21,SC-32,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,SC-39,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,SC-40,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,SC-43,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,SI-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21,SI-3,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,SI-4,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,SI-7,related_derived,PR.DS-01 PR.DS-10,,no
+eu-reg-2022-868:a21,SI-10,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,SI-16,related_derived,PR.DS-10,,no
+eu-reg-2022-868:a21,SR-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a21-5,IR-4,related_derived,RS.CO-02,A.5.26,yes
+eu-reg-2022-868:a21-5,IR-6,related_derived,RS.CO-02,,no
+eu-reg-2022-868:a21-5,IR-7,related_derived,RS.CO-02,,no
+eu-reg-2022-868:a21-5,SR-3,related_derived,RS.CO-02,,no
+eu-reg-2022-868:a21-5,SR-8,related_derived,RS.CO-02,,no
+eu-reg-2022-868:a31,AC-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,AT-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,AU-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,AU-16,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,CA-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,CA-3,related_derived,PR.DS-02,A.5.14,yes
+eu-reg-2022-868:a31,CM-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,CP-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,IA-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,IR-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,MA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a31,MP-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,PE-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,PL-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,PM-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,PM-28,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a31,PS-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,PT,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a31,PT-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a31,RA-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,SA-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,SC-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,SC-4,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SC-7,related_derived,PR.DS-02,A.5.14,yes
+eu-reg-2022-868:a31,SC-8,related_derived,PR.DS-02,A.5.14,yes
+eu-reg-2022-868:a31,SC-11,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SC-12,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SC-13,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SC-16,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SC-40,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SC-43,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SI-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a31,SI-3,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SI-4,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SI-7,related_derived,PR.DS-02,,no
+eu-reg-2022-868:a31,SR-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-5,AC-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,AT-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,AU-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,CA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,CA-3,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,CM-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,CP-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,CP-9,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,IA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,IR-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,IR-4,related_derived,RS.CO-02,A.5.26,yes
+eu-reg-2022-868:a5-5,IR-6,related_derived,RS.CO-02,,no
+eu-reg-2022-868:a5-5,IR-7,related_derived,RS.CO-02,,no
+eu-reg-2022-868:a5-5,MA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,MP-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,MP-8,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,PE-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,PL-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,PM-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,PM-28,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,PS-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,PT,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,PT-1,related_derived,GV.OC-03,A.5.34,yes
+eu-reg-2022-868:a5-5,RA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,SA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,SC-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,SC-4,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SC-7,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SC-12,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SC-13,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SC-28,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SC-32,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SC-39,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SC-43,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SI-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,SI-3,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SI-4,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SI-7,related_derived,PR.DS-01,,no
+eu-reg-2022-868:a5-5,SR-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-5,SR-3,related_derived,RS.CO-02,,no
+eu-reg-2022-868:a5-5,SR-8,related_derived,RS.CO-02,,no
+eu-reg-2022-868:a5-9,AC-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,AT-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,AU-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,CA-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,CM-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,CP-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,IA-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,IR-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,MA-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-9,MP-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,PE-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,PL-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,PM-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,PM-28,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-9,PS-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,PT,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-9,PT-1,related_derived,GV.OC-03,,no
+eu-reg-2022-868:a5-9,RA-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,SA-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,SC-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,SI-1,related_derived,GV.OC-03,A.5.31,yes
+eu-reg-2022-868:a5-9,SR-1,related_derived,GV.OC-03,A.5.31,yes
 eu-reg-2023-2854:a14,AU-16,related_derived,PR.DS-02,,no
 eu-reg-2023-2854:a14,CA-3,related_derived,PR.DS-02,,no
 eu-reg-2023-2854:a14,SC-4,related_derived,PR.DS-02,,no
@@ -4681,6 +4832,42 @@ eu-reg-2025-327:a47-48,SA-15,related_derived,PR.PS-06,,no
 eu-reg-2025-327:a47-48,SA-15(13),related_derived,PR.PS-04 PR.PS-06,,no
 eu-reg-2025-327:a47-48,SA-17,related_derived,PR.PS-06,,no
 eu-reg-2025-327:a47-48,SA-24,related_derived,PR.PS-06,,no
+eu-reg-2025-327:a60,CM-12,related_derived,ID.AM-07,,no
+eu-reg-2025-327:a60,CM-13,related_derived,ID.AM-07,,no
+eu-reg-2025-327:a60,SI-12,related_derived,ID.AM-07,,no
+eu-reg-2025-327:a61,AC-1,related_derived,GV.OC-03 PR.AA-05,,no
+eu-reg-2025-327:a61,AC-2,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,AC-3,related_derived,PR.AA-05,A.8.3,yes
+eu-reg-2025-327:a61,AC-5,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,AC-6,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,AC-10,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,AC-16,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,AC-17,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,AC-18,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,AC-19,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,AC-24,related_derived,PR.AA-05,A.8.3,yes
+eu-reg-2025-327:a61,AT-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,AU-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,CA-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,CM-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,CP-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,IA-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,IA-13,related_derived,PR.AA-05,,no
+eu-reg-2025-327:a61,IR-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,MA-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,MP-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,PE-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,PL-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,PM-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,PM-28,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,PS-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,PT,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,PT-1,related_derived,GV.OC-03,A.5.34,yes
+eu-reg-2025-327:a61,RA-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,SA-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,SC-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,SI-1,related_derived,GV.OC-03,,no
+eu-reg-2025-327:a61,SR-1,related_derived,GV.OC-03,,no
 eu-reg-del-2022-30:a1-1,SA-3,related_derived,PR.PS-06,A.8.25,yes
 eu-reg-del-2022-30:a1-1,SA-8,related_derived,PR.PS-06,,no
 eu-reg-del-2022-30:a1-1,SA-10,related_derived,PR.PS-06,,no
@@ -10035,16 +10222,50 @@ ua-cmu-1298-2023:c7,IA-8,related_derived,PR.AA-01,,no
 ua-cmu-1298-2023:c7,IA-9,related_derived,PR.AA-01,,no
 ua-cmu-1298-2023:c7,IA-10,related_derived,PR.AA-01,,no
 ua-cmu-1298-2023:c7,IA-11,related_derived,PR.AA-01,,no
-ua-cmu-1298-2023:c8,AC-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,AC-1,related_derived,GV.OC-03 PR.AA-05,A.5.36,yes
+ua-cmu-1298-2023:c8,AC-2,related_derived,PR.AA-05,,no
+ua-cmu-1298-2023:c8,AC-3,related_derived,PR.AA-05 PR.IR-01,A.8.20 A.8.3,yes
+ua-cmu-1298-2023:c8,AC-4,related_derived,DE.CM-09 PR.IR-01,A.8.22,yes
+ua-cmu-1298-2023:c8,AC-5,related_derived,PR.AA-05,,no
+ua-cmu-1298-2023:c8,AC-6,related_derived,PR.AA-05,,no
+ua-cmu-1298-2023:c8,AC-9,related_derived,DE.CM-09,,no
+ua-cmu-1298-2023:c8,AC-10,related_derived,PR.AA-05,,no
+ua-cmu-1298-2023:c8,AC-16,related_derived,PR.AA-05,,no
+ua-cmu-1298-2023:c8,AC-17,related_derived,PR.AA-05,,no
+ua-cmu-1298-2023:c8,AC-18,related_derived,PR.AA-05,A.8.20,yes
+ua-cmu-1298-2023:c8,AC-19,related_derived,PR.AA-05,,no
+ua-cmu-1298-2023:c8,AC-24,related_derived,PR.AA-05,A.8.3,yes
 ua-cmu-1298-2023:c8,AT-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-1298-2023:c8,AU-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,AU-2,related_derived,PR.PS-04,A.8.15,yes
+ua-cmu-1298-2023:c8,AU-3,related_derived,PR.PS-04,A.8.15,yes
+ua-cmu-1298-2023:c8,AU-6,related_derived,PR.PS-04,A.8.15,yes
+ua-cmu-1298-2023:c8,AU-7,related_derived,PR.PS-04,,no
+ua-cmu-1298-2023:c8,AU-11,related_derived,PR.PS-04,A.8.15,yes
+ua-cmu-1298-2023:c8,AU-12,related_derived,DE.CM-09 PR.PS-04,A.8.15,yes
 ua-cmu-1298-2023:c8,CA-1,related_derived,GV.OC-03,A.5.36,yes
-ua-cmu-1298-2023:c8,CM-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,CA-3,related_derived,PR.DS-01,,no
+ua-cmu-1298-2023:c8,CA-7,related_derived,DE.CM-09,A.5.36,yes
+ua-cmu-1298-2023:c8,CM-1,related_derived,GV.OC-03 PR.PS-01,A.5.36 A.8.9,yes
+ua-cmu-1298-2023:c8,CM-2,related_derived,PR.PS-01,A.8.9,yes
+ua-cmu-1298-2023:c8,CM-3,related_derived,DE.CM-09 PR.PS-01,A.8.9,yes
+ua-cmu-1298-2023:c8,CM-4,related_derived,PR.PS-01,A.8.9,yes
+ua-cmu-1298-2023:c8,CM-5,related_derived,PR.PS-01,A.8.9,yes
+ua-cmu-1298-2023:c8,CM-6,related_derived,DE.CM-09 PR.PS-01,A.8.9,yes
+ua-cmu-1298-2023:c8,CM-7,related_derived,PR.PS-01,,no
+ua-cmu-1298-2023:c8,CM-8,related_derived,PR.PS-01,A.8.9,yes
+ua-cmu-1298-2023:c8,CM-9,related_derived,PR.PS-01,A.8.9,yes
+ua-cmu-1298-2023:c8,CM-10,related_derived,DE.CM-09 PR.PS-01,,no
+ua-cmu-1298-2023:c8,CM-11,related_derived,DE.CM-09 PR.PS-01 PR.PS-02,,no
 ua-cmu-1298-2023:c8,CP-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,CP-9,related_derived,PR.DS-01,,no
 ua-cmu-1298-2023:c8,IA-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,IA-13,related_derived,PR.AA-05,,no
 ua-cmu-1298-2023:c8,IR-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-1298-2023:c8,MA-1,related_derived,GV.OC-03,,no
+ua-cmu-1298-2023:c8,MA-3(6),related_derived,PR.PS-02,,no
 ua-cmu-1298-2023:c8,MP-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,MP-8,related_derived,PR.DS-01,,no
 ua-cmu-1298-2023:c8,PE-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-1298-2023:c8,PL-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-1298-2023:c8,PM-1,related_derived,GV.OC-03,A.5.36,yes
@@ -10054,8 +10275,25 @@ ua-cmu-1298-2023:c8,PT,related_derived,GV.OC-03,,no
 ua-cmu-1298-2023:c8,PT-1,related_derived,GV.OC-03,,no
 ua-cmu-1298-2023:c8,RA-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-1298-2023:c8,SA-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,SA-10(1),related_derived,PR.PS-02,,no
+ua-cmu-1298-2023:c8,SA-15(13),related_derived,PR.PS-04,,no
 ua-cmu-1298-2023:c8,SC-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,SC-4,related_derived,PR.DS-01 PR.IR-01,,no
+ua-cmu-1298-2023:c8,SC-5,related_derived,PR.IR-01,,no
+ua-cmu-1298-2023:c8,SC-7,related_derived,PR.DS-01 PR.IR-01,A.8.20 A.8.22,yes
+ua-cmu-1298-2023:c8,SC-12,related_derived,PR.DS-01,,no
+ua-cmu-1298-2023:c8,SC-13,related_derived,PR.DS-01,,no
+ua-cmu-1298-2023:c8,SC-28,related_derived,PR.DS-01,,no
+ua-cmu-1298-2023:c8,SC-32,related_derived,PR.DS-01,,no
+ua-cmu-1298-2023:c8,SC-34,related_derived,DE.CM-09,,no
+ua-cmu-1298-2023:c8,SC-35,related_derived,DE.CM-09,,no
+ua-cmu-1298-2023:c8,SC-39,related_derived,PR.DS-01,,no
+ua-cmu-1298-2023:c8,SC-43,related_derived,PR.DS-01,,no
 ua-cmu-1298-2023:c8,SI-1,related_derived,GV.OC-03,A.5.36,yes
+ua-cmu-1298-2023:c8,SI-2,related_derived,PR.PS-02,A.8.8,yes
+ua-cmu-1298-2023:c8,SI-3,related_derived,PR.DS-01,A.8.7,yes
+ua-cmu-1298-2023:c8,SI-4,related_derived,DE.CM-09 PR.DS-01,,no
+ua-cmu-1298-2023:c8,SI-7,related_derived,DE.CM-09 PR.DS-01 PR.PS-02,,no
 ua-cmu-1298-2023:c8,SR-1,related_derived,GV.OC-03,A.5.36,yes
 ua-cmu-1298-2023:f3,CA-3,related_derived,PR.DS-01,,no
 ua-cmu-1298-2023:f3,CP-9,related_derived,PR.DS-01,,no

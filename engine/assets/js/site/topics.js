@@ -7,8 +7,8 @@ import { driversBody, gapRows, gapsHtml } from "./controls.js";
 import { ensureTexts } from "./data.js";
 import { actHref, craftHref, mappingHref } from "./links.js";
 import {
-  E, MANDATORY, WITH_REC, confBadge, confBadgeOf, confOf, controlName, driversFor, expandedSectors, fwLabel, fwRow,
-  groundsBadge, groundsOf, hasReq, issuerOf, listedActs, provisionVisible, sParam, shortRef, sourceRef, termHit,
+  E, MANDATORY, WITH_REC, confBadge, confBadgeOf, confOf, controlName, driversFor, euPlan, expandedSectors, fwLabel, fwRow,
+  groundsBadge, groundsOf, hasReq, issuerOf, listedActs, planWhen, provisionVisible, sParam, shortRef, sourceRef, termHit,
   withS,
 } from "./model.js";
 import { prmAct, prmSize, prmVal } from "./parameters.js";
@@ -219,6 +219,9 @@ function actsHtml(gaps, fw) {
   // EU acts that bind the reader directly (a link to the EU market) are among the mandatory ones; the rest are to follow
   const direct = new Set(mandatory.filter((x) => x.scope === "reference").map((x) => x.id));
   const eu = withS(WITH_REC, () => listedActs("reference")).filter((x) => !direct.has(x.id));
+  // of those, the acts the country has undertaken to implement: recommended to this reader for the future, the nearest deadline first
+  const planned = eu.filter(euPlan).sort((a, b) => (euPlan(a).plan_by || "9999").localeCompare(euPlan(b).plan_by || "9999"));
+  const euRest = eu.filter((x) => !euPlan(x));
   const euOwn = [...direct].map((id) => D.sourceById[id]).filter((x) => !hasReq(x.id));
   const fold = (id, title, html) => `<details class="tp-acts" data-fold="${id}"${OPEN_F.has(id) ? " open" : ""}><summary>${esc(title)}</summary>${html}</details>`;
   const euItem = (x) => `<li><a href="sources#scope=reference&act=${esc(x.id)}">${esc(sourceRef(x))}</a> <span class="badge badge-eu-direct">${esc(t("badgeEuDirect"))}</span>
@@ -232,7 +235,7 @@ function actsHtml(gaps, fw) {
   const waysOn = [["outside", wayOf("outside")], ["contract", wayOf("contract")], ["establishment", wayOf("establishment")], ["carried", carried]].filter(([, xs]) => xs.length);
   const waysOut = waysOn.map(([w, xs]) => `<h4 class="aa-way">${esc(t("euWay")[w])}</h4><p class="hint">${esc(t("euWayText")[w])}</p><ul class="aa-list">${xs.join("")}</ul>`).join("");
   const check = (set, x) => `<li><label class="craft-check"><input type="checkbox" data-set="${set}" value="${esc(x.id)}"${(set === "rec" ? CR.recActs : CR.euActs).has(x.id) ? " checked" : ""}>
-      <span><a href="sources#act=${esc(x.id)}">${esc(sourceRef(x))}</a>${set === "rec" ? confBadge(x) : ""}${L(x, "description") ? `<span class="aa-desc block">${esc(L(x, "description"))}</span>` : ""}</span></label></li>`;
+      <span><a href="sources#act=${esc(x.id)}">${esc(sourceRef(x))}</a>${set === "rec" ? confBadge(x) : ""}${set === "eu" && euPlan(x) ? ` <span class="badge badge-approx">${esc(planWhen(euPlan(x)) || t("euPlanNoDate"))}</span><span class="aa-desc block">${esc(L(euPlan(x), "plan"))}</span>` : L(x, "description") ? `<span class="aa-desc block">${esc(L(x, "description"))}</span>` : ""}</span></label></li>`;
   // who issued them; an operator of critical infrastructure also answers to a sectoral body whose acts are not in the register
   const by = new Map();
   mandatory.forEach((x) => { const who = issuerOf(x); if (!by.has(who)) by.set(who, []); by.get(who).push(x); });
@@ -248,7 +251,8 @@ function actsHtml(gaps, fw) {
       ${euOwn.length ? fold("eu-direct", fmt(t("aaEuDirect"), euOwn.length), `<p class="hint">${esc(t("aaEuDirectHint"))}</p><ul class="aa-list">${euOwn.map(euItem).join("")}</ul>`) : ""}
       ${bodies ? fold("bodies", fmt(t("tpBodies"), by.size), `<ul class="actor-list">${bodies}</ul>${sect}${textFold("actors", t("craftWhy"))}`) : ""}
       ${rec.length ? fold("rec", fmt(t("craftRecActs"), rec.length), `<ul class="aa-list">${rec.map((x) => check("rec", x)).join("")}</ul>`) : ""}
-      ${eu.length ? fold("eu", fmt(t("aaEu"), eu.length), `<ul class="aa-list">${eu.map((x) => check("eu", x)).join("")}</ul>`) : ""}
+      ${planned.length ? fold("eu-plan", fmt(t("aaEuPlan"), planned.length), `<p class="hint">${esc(t("aaEuPlanHint"))}</p><ul class="aa-list">${planned.map((x) => check("eu", x)).join("")}</ul>`) : ""}
+      ${euRest.length ? fold("eu", fmt(t("aaEu"), euRest.length), `<ul class="aa-list">${euRest.map((x) => check("eu", x)).join("")}</ul>`) : ""}
       ${gapsHtml(gaps, fw)}`;
 }
 function bindActs(b) {

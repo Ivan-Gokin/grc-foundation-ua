@@ -48,7 +48,7 @@
  "urn:isms-kreslenyk:risk:library:eu-dir-2016-680": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "a0e59d3d4aadd1020b8e70ca91e7f20e068ccfdcb63729bc5cb910cf553b9ab9",
+  "fingerprint": "30fbd6dd649d0a28c7daf9891ce78625d7948b448883ea03c632a5f177132a42",
   "items": {
    "a22": "83b6ee2b6f ст. 22 ч. 2–4, ст. 23",
    "a24-2": "26021a3014 ст. 24 ч. 2, 3, ст. 26",
@@ -58,9 +58,9 @@
    "a29-2": "78d810fe29 ст. 29 ч. 2 пп. a)–j)",
    "a30-2": "641efc6d00 ст. 30 ч. 2"
   },
-  "note_en": "Changes in version 2026122901 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026122901
+  "note_en": "Changes in version 2026122902 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026122902 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026122902
  },
  "urn:isms-kreslenyk:risk:library:eu-dir-2018-1972": {
   "data": "data-2026.12.29",
@@ -183,7 +183,7 @@
  "urn:isms-kreslenyk:risk:library:eu-reg-2019-881": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "1877484d0000b7df6a5f296ace072fc189e4816af6e4677aa8d301f3f2a04433",
+  "fingerprint": "f9414052716dfe5b66b4f5ec9f7e6bed3475aa3ea69057afe05418d7699c576e",
   "items": {
    "a53": "bf3ae1be99 ст. 53 ч. 1–4",
    "a55": "ca374c111b ст. 55",
@@ -191,9 +191,9 @@
    "a56-8-cab": "1b1af7ec0d ст. 56 ч. 8 речення 2",
    "an-9-16": "e48252e346 дод. пп. 7, 9, 16; ст. 60 ч. 1, 4"
   },
-  "note_en": "Changes in version 2026122900 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026122900 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026122900
+  "note_en": "Changes in version 2026122901 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026122901
  },
  "urn:isms-kreslenyk:risk:library:eu-reg-2022-1925": {
   "data": "data-2026.12.29",
@@ -290,19 +290,25 @@
  "urn:isms-kreslenyk:risk:library:eu-reg-2022-868": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "696cebd080c569959d9fa808a61a117ae58664f671553859b998ab0bf9c0d7dc",
+  "fingerprint": "bf276e7c20252d6fdbf850fdda16b93a817ad838248ec25a2358c19f92a65605",
   "items": {
-   "a11": "b26ccc713a ст. 11 ч. 1, 3, 4, 6, 12, 13",
-   "a12-g": "05657e555e ст. 12 п. g)",
-   "a12-h": "d64d711f54 ст. 12 п. h)",
-   "a12-j": "3d61d42ff9 ст. 12 п. j), ст. 31 ч. 1–5",
-   "a12-k": "4b1aef2d29 ст. 12 п. k)",
-   "a12-l": "74a676da75 ст. 12 п. l)",
-   "a12-o": "6411e0c8d7 ст. 12 п. o)"
+   "a11": "32dfe0ec10 ст. 11 ч. 1, 3, 4, 6, 12, 13",
+   "a12-g": "17a1d5f153 ст. 12 п. g)",
+   "a12-h": "e1c4154a48 ст. 12 п. h)",
+   "a12-j": "f0065e0e52 ст. 12 п. j), ст. 31 ч. 1–5",
+   "a12-k": "e7bacdd8a5 ст. 12 п. k)",
+   "a12-l": "056b2344f1 ст. 12 п. l)",
+   "a12-o": "a5b2b30036 ст. 12 п. o)",
+   "a18-20": "0a3cb962ab ст. 18–20",
+   "a21": "085e8bc870 ст. 21 ч. 1–4",
+   "a21-5": "709a6720e0 ст. 21 ч. 5",
+   "a31": "0176e07a9f ст. 31 ч. 1–5",
+   "a5-5": "212e271986 ст. 5 ч. 5",
+   "a5-9": "61b08765d1 ст. 5 ч. 9, 10, 14"
   },
-  "note_en": "Changes in version 2026122900 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026122900 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026122900
+  "note_en": "Changes in version 2026122901 (data data-2026.12.29), requirements: 6 added (ст. 5 ч. 5; ст. 5 ч. 9, 10, 14; ст. 18–20; ст. 21 ч. 1–4; ст. 21 ч. 5; ст. 31 ч. 1–5); 7 changed (ст. 12 п. g); ст. 12 п. h); ст. 12 п. j), ст. 31 ч. 1–5; ст. 12 п. k); ст. 12 п. l); ст. 12 п. o); ст. 11 ч. 1, 3, 4, 6, 12, 13).",
+  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29), вимоги: додано 6 (ст. 5 ч. 5; ст. 5 ч. 9, 10, 14; ст. 18–20; ст. 21 ч. 1–4; ст. 21 ч. 5; ст. 31 ч. 1–5); змінено 7 (ст. 12 п. g); ст. 12 п. h); ст. 12 п. j), ст. 31 ч. 1–5; ст. 12 п. k); ст. 12 п. l); ст. 12 п. o); ст. 11 ч. 1, 3, 4, 6, 12, 13).",
+  "version": 2026122901
  },
  "urn:isms-kreslenyk:risk:library:eu-reg-2023-2854": {
   "data": "data-2026.12.29",
@@ -410,7 +416,7 @@
  "urn:isms-kreslenyk:risk:library:eu-reg-2025-327": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "2ca9fb72915679ad638b1020c78cc36e0a1a5c1f5b21174344e3026514a5bcfc",
+  "fingerprint": "a23e576051d3308250c1fc777d2635b06abff9824db304924edb0630dc4b28ba",
   "items": {
    "a11-5": "5c8697fc93 ст. 11 ч. 5",
    "a13": "5b44799701 ст. 13 ч. 4 абз. 2",
@@ -420,11 +426,13 @@
    "a31-49": "5d131733c8 ст. 30 ч. 1 п. h), ч. 4; ст. 31 ч. 1–3; ст. 49 ч. 2",
    "a40-3": "05a32a92e5 ст. 40 ч. 3; ст. 37 ч. 1, 2",
    "a44-7": "bd581ba07e ст. 44 ч. 7",
-   "a47-48": "ad1250b508 ст. 47 ч. 1, 5; ст. 48 ч. 1, 2; дод. II (вступ, п. 3)"
+   "a47-48": "ad1250b508 ст. 47 ч. 1, 5; ст. 48 ч. 1, 2; дод. II (вступ, п. 3)",
+   "a60": "06b9c58b16 ст. 60 ч. 1–4",
+   "a61": "7587b03425 ст. 61 ч. 1–4"
   },
-  "note_en": "Changes in version 2026122901 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026122901
+  "note_en": "Changes in version 2026122902 (data data-2026.12.29), requirements: 2 added (ст. 60 ч. 1–4; ст. 61 ч. 1–4).",
+  "note_uk": "Зміни у версії 2026122902 (дані data-2026.12.29), вимоги: додано 2 (ст. 60 ч. 1–4; ст. 61 ч. 1–4).",
+  "version": 2026122902
  },
  "urn:isms-kreslenyk:risk:library:eu-reg-del-2022-30": {
   "data": "data-2026.12.29",
@@ -896,7 +904,7 @@
  "urn:isms-kreslenyk:risk:library:mapping-eu-reg-2022-868": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "f07317a6387260c79fd14789ceb6c7aee0363c7536b9249c148adcee887d0c80",
+  "fingerprint": "496c0179764d9b7e8f52de3a55a9f6f9c7a7ccdbcb3ee3fcb3a1f167c0d5c0d4",
   "items": {
    "a11": "ca2f08ce54 ст. 11 ч. 1, 3, 4, 6, 12, 13",
    "a12-g": "4732acb68f ст. 12 п. g)",
@@ -904,11 +912,17 @@
    "a12-j": "6e5ff5ac20 ст. 12 п. j), ст. 31 ч. 1–5",
    "a12-k": "ac631f9d38 ст. 12 п. k)",
    "a12-l": "624e9037b6 ст. 12 п. l)",
-   "a12-o": "e2a0c1bb3d ст. 12 п. o)"
+   "a12-o": "e2a0c1bb3d ст. 12 п. o)",
+   "a18-20": "74a268f02a ст. 18–20",
+   "a21": "0b714ae250 ст. 21 ч. 1–4",
+   "a21-5": "f904da9245 ст. 21 ч. 5",
+   "a31": "9b638b8bfa ст. 31 ч. 1–5",
+   "a5-5": "280d403d1d ст. 5 ч. 5",
+   "a5-9": "09c7399058 ст. 5 ч. 9, 10, 14"
   },
-  "note_en": "Changes in version 2026122900 (data data-2026.12.29): mappings unchanged; the description changed.",
-  "note_uk": "Зміни у версії 2026122900 (дані data-2026.12.29): зіставлення без змін, змінено опис.",
-  "version": 2026122900
+  "note_en": "Changes in version 2026122901 (data data-2026.12.29), mappings of provisions: 6 added (ст. 5 ч. 5; ст. 5 ч. 9, 10, 14; ст. 18–20; ст. 21 ч. 1–4; ст. 21 ч. 5; ст. 31 ч. 1–5).",
+  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29), зіставлення положень: додано 6 (ст. 5 ч. 5; ст. 5 ч. 9, 10, 14; ст. 18–20; ст. 21 ч. 1–4; ст. 21 ч. 5; ст. 31 ч. 1–5).",
+  "version": 2026122901
  },
  "urn:isms-kreslenyk:risk:library:mapping-eu-reg-2023-2854": {
   "data": "data-2026.12.29",
@@ -1007,7 +1021,7 @@
  "urn:isms-kreslenyk:risk:library:mapping-eu-reg-2025-327": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "227aa4fe0d62fe0edc9194ae78c4b2e372914013c672caae31cf9b12d903899b",
+  "fingerprint": "b591719a655fa38333d86ae5adca6fe2ec8f1538120d3cac0d5eb53e133e4646",
   "items": {
    "a11-5": "1926ac7900 ст. 11 ч. 5",
    "a13": "0908775f72 ст. 13 ч. 4 абз. 2",
@@ -1017,11 +1031,13 @@
    "a31-49": "d1d3ea1cd1 ст. 30 ч. 1 п. h), ч. 4; ст. 31 ч. 1–3; ст. 49 ч. 2",
    "a40-3": "a92b3a6275 ст. 40 ч. 3; ст. 37 ч. 1, 2",
    "a44-7": "3dbb189071 ст. 44 ч. 7",
-   "a47-48": "d899328611 ст. 47 ч. 1, 5; ст. 48 ч. 1, 2; дод. II (вступ, п. 3)"
+   "a47-48": "d899328611 ст. 47 ч. 1, 5; ст. 48 ч. 1, 2; дод. II (вступ, п. 3)",
+   "a60": "8ac523774f ст. 60 ч. 1–4",
+   "a61": "799f88a98f ст. 61 ч. 1–4"
   },
-  "note_en": "Changes in version 2026122901 (data data-2026.12.29): mappings unchanged; the description changed.",
-  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29): зіставлення без змін, змінено опис.",
-  "version": 2026122901
+  "note_en": "Changes in version 2026122902 (data data-2026.12.29), mappings of provisions: 2 added (ст. 60 ч. 1–4; ст. 61 ч. 1–4).",
+  "note_uk": "Зміни у версії 2026122902 (дані data-2026.12.29), зіставлення положень: додано 2 (ст. 60 ч. 1–4; ст. 61 ч. 1–4).",
+  "version": 2026122902
  },
  "urn:isms-kreslenyk:risk:library:mapping-eu-reg-del-2022-30": {
   "data": "data-2026.12.29",
@@ -1520,17 +1536,17 @@
  "urn:isms-kreslenyk:risk:library:mapping-ua-cmu-1298-2023": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "35b1a8ccb59a27f205b84b0fab21b7328264d8078d0fceab34d695e7a029af02",
+  "fingerprint": "aa9c5a04b25cd2d5289555770805387fe49856452639bbc6dfd6863926f922f2",
   "items": {
    "c3": "afe2d06338 пп. 3, 4 Вимог до створення та перевірки",
    "c5": "b97c561bd4 пп. 5, 6 Вимог до створення та перевірки",
    "c7": "83551b3702 п. 7 Вимог до створення та перевірки",
-   "c8": "9e8f126e76 п. 8 Вимог до створення та перевірки",
+   "c8": "50748f7f6d п. 8 Вимог до створення та перевірки",
    "f3": "cf883e4816 пп. 3, 5 Вимог до форматів"
   },
-  "note_en": "Changes in version 2026122900 (data data-2026.12.29): mappings unchanged; the description changed.",
-  "note_uk": "Зміни у версії 2026122900 (дані data-2026.12.29): зіставлення без змін, змінено опис.",
-  "version": 2026122900
+  "note_en": "Changes in version 2026122901 (data data-2026.12.29), mappings of provisions: 1 changed (п. 8 Вимог до створення та перевірки).",
+  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29), зіставлення положень: змінено 1 (п. 8 Вимог до створення та перевірки).",
+  "version": 2026122901
  },
  "urn:isms-kreslenyk:risk:library:mapping-ua-cmu-1471-2025": {
   "data": "data-2026.12.29",
@@ -5157,17 +5173,17 @@
  "urn:isms-kreslenyk:risk:library:ua-cmu-1298-2023": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "19df4f8109c3e9e2903e28ae0280b6bcf899dcfd753db8183b98bcd5b0332d5c",
+  "fingerprint": "99d91000190ec88c6cd9edb615eff2d24dbefe1a8d319112ec4c86609205df22",
   "items": {
    "c3": "2926c6a66e пп. 3, 4 Вимог до створення та перевірки",
    "c5": "84c062f417 пп. 5, 6 Вимог до створення та перевірки",
    "c7": "8b02ec169c п. 7 Вимог до створення та перевірки",
-   "c8": "9cff9bcef0 п. 8 Вимог до створення та перевірки",
+   "c8": "408e85f3ac п. 8 Вимог до створення та перевірки",
    "f3": "116e3bf43e пп. 3, 5 Вимог до форматів"
   },
-  "note_en": "Changes in version 2026122900 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026122900 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026122900
+  "note_en": "Changes in version 2026122901 (data data-2026.12.29), requirements: 1 changed (п. 8 Вимог до створення та перевірки).",
+  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29), вимоги: змінено 1 (п. 8 Вимог до створення та перевірки).",
+  "version": 2026122901
  },
  "urn:isms-kreslenyk:risk:library:ua-cmu-1335-2025": {
   "data": "data-2026.12.29",
@@ -7660,7 +7676,7 @@
  "urn:isms-kreslenyk:risk:library:ua-ssscip-143-2026": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "5f1fa4dbfe0a944ffcd7ede69f91c09af4785d7ca1c7f34cc0ec530a15d12a6d",
+  "fingerprint": "80e5fc5be13c6343c3b340410d1bdbbf98ecad226897161b936ee6afd0f7ad83",
   "items": {
    "form": "9fb1bfea5f Форма повідомлення про кіберінцидент, кібератаку…",
    "mr-1-1-3": "561160aebe розд. I пп. 1–3 Методичних рекомендацій щодо реагування на…",
@@ -7712,9 +7728,9 @@
    "tlp-5-2": "a4458b2063 п. 5 абз. другий, п. 6 (таблиця 1 — межі поширення для…",
    "tlp-9": "3a908b585a п. 9 Загальних правил обміну інформацією про…"
   },
-  "note_en": "Changes in version 2026122901 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026122901
+  "note_en": "Changes in version 2026122902 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026122902 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026122902
  },
  "urn:isms-kreslenyk:risk:library:ua-ssscip-154-2026": {
   "data": "data-2026.12.29",
@@ -7960,7 +7976,7 @@
  "urn:isms-kreslenyk:risk:library:ua-ssscip-410-2026": {
   "data": "data-2026.12.29",
   "date": "2026-12-29",
-  "fingerprint": "2b25b2d5ff81853efc138aa32438e917712ad150417a8f40d6d50d26c85b2462",
+  "fingerprint": "6fd5f82895503f165af2a485728880acf426a2e811f4b81b195f17fc5a6baccb",
   "items": {
    "p1": "fd6d929a6e п. 1 Порядку приєднання суб’єктів забезпечення кібербезпеки…",
    "p11": "b036e32c05 п. 11 Порядку приєднання суб’єктів забезпечення…",
@@ -7975,9 +7991,9 @@
    "p7": "d8c67c2ab3 п. 7 Порядку приєднання суб’єктів забезпечення кібербезпеки…",
    "p9": "4753e718db п. 9 Порядку приєднання суб’єктів забезпечення кібербезпеки…"
   },
-  "note_en": "Changes in version 2026122901 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
-  "note_uk": "Зміни у версії 2026122901 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
-  "version": 2026122901
+  "note_en": "Changes in version 2026122902 (data data-2026.12.29): requirements unchanged; the act's description or implementation groups changed.",
+  "note_uk": "Зміни у версії 2026122902 (дані data-2026.12.29): вимоги без змін, змінено опис акта або групи впровадження.",
+  "version": 2026122902
  },
  "urn:isms-kreslenyk:risk:library:ua-ssscip-419-2025": {
   "data": "data-2026.12.29",

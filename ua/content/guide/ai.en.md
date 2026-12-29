@@ -22,7 +22,7 @@ For systems that use AI, SSSCIP recommends first setting the purpose and the ris
 
 ### 2. A corporate cloud model under contract
 
-The model runs in the cloud of a provider you have a contract with. The rules on cloud services and on data transfers apply:
+The model runs in the cloud of a provider you have a contract with. We treat such a service (web interface or API) as a «software as a service» cloud service under Art. 3 of Law 2075-IX; there is no regulator's position. The rules on cloud services and on data transfers apply:
 
 - public users choose a cloud service provider from the list of providers ([Law 2075-IX, Art. 11 part 2](en/laws/ua-law-2075-ix/#a11-p2)), and a contract with a public user or a CII owner must contain the essential terms: access to data, their protection, incident notice, return of data ([Art. 10 part 3](en/laws/ua-law-2075-ix/#a10-p3));
 - official information and state secrets may not be processed in cloud resources or data centres located abroad ([Art. 11 part 3](en/laws/ua-law-2075-ix/#a11-p3-2));
@@ -50,5 +50,4 @@ Such plans often hold official information: system diagrams, weak points, contac
 
 ## What the site has not settled yet
 
-- Whether a language model service (web interface or API) is a «software as a service» cloud service under Art. 3 of Law 2075-IX, so that Arts. 10–11 of that law apply to it. While this is open, a public user is safer acting as if they do.
 - Trade secrets and confidential information of private organisations: the reference does not yet hold the Civil Code articles on them, so for a profile without official information the site relies only on the project's rule.

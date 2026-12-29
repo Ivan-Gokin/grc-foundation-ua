@@ -952,7 +952,7 @@
           {
             "name": "source_id",
             "type": "string",
-            "description": "sources.id"
+            "description": "sources.id; blank for a place kept for an act that does not exist yet (ref_uk and ref_en then name the act expected)"
           },
           {
             "name": "ref_uk",
@@ -1028,6 +1028,21 @@
           },
           {
             "name": "assessment_en",
+            "type": "string",
+            "description": "The same in English."
+          },
+          {
+            "name": "plan_by",
+            "type": "string",
+            "description": "The month (YYYY-MM) by which the country plans to implement the act; the earliest if there are several. Blank when there is no plan or its deadline has not been checked."
+          },
+          {
+            "name": "plan_uk",
+            "type": "string",
+            "description": "What is planned, by whom, and where the plan says so, in Ukrainian."
+          },
+          {
+            "name": "plan_en",
             "type": "string",
             "description": "The same in English."
           }

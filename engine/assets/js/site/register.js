@@ -8,8 +8,8 @@ import { actsChartHtml, countersHtml } from "./home.js";
 import { actFeedUrl, discussLinks, staticActUrl } from "./links.js";
 import { bindMore, moreHtml, winReveal, winSig, winTake } from "./lists.js";
 import {
-  E, EU_WAY_ALL, applLabel, carriedInto, decisionText, euWaysOf, expandedSectors, hasReqs, idsOf, roleLabel, shortRef, sourceApplies, sourceRef,
-  sourceTitle, sourceVisible, statusLabel, typeLabel, whyAct,
+  E, EU_WAY_ALL, applLabel, carriedInto, decisionText, euPlan, euWaysOf, expandedSectors, hasReqs, idsOf, roleLabel, shortRef, sourceApplies, sourceRef,
+  planWhen, sourceTitle, sourceVisible, statusLabel, typeLabel, whyAct,
 } from "./model.js";
 import { render } from "./render.js";
 import { actReview, actReviewLine } from "./reviews.js";
@@ -81,7 +81,7 @@ function relLinks(src) {
 function approxLine(a) {
   if (!a) return "";
   const st = a.status ? `${esc(t("approxBadge")[a.status] || a.status)}. ` : "";
-  return `<p><b>${esc(t("approx"))}:</b> ${st}${esc(L(a, "assessment"))}</p>`;
+  return `<p><b>${esc(t("approx"))}:</b> ${st}${esc(L(a, "assessment"))}</p>${a.plan_uk ? `<p><b>${esc(t("euPlan"))}:</b> ${esc(L(a, "plan"))}</p>` : ""}`;
 }
 function sourceBadges(s) {
   return [
@@ -103,10 +103,10 @@ function waysHtml() {
 // which ways an EU act has, and the country's own acts that carry its requirements over
 function wayLine(s) {
   if (s.scope !== "reference") return "";
-  const ways = E.euWays(s, null), into = carriedInto(s.id);
-  if (!ways.length && !into.length) return "";
+  const ways = E.euWays(s, null), into = carriedInto(s.id), plan = euPlan(s);
+  if (!ways.length && !into.length && !plan) return "";
   const links = into.map((r) => `<a href="#src-${esc(r.source_id)}" data-jump="${esc(r.source_id)}">${esc(shortRef(D.sourceById[r.source_id]))}</a> <span class="muted">(${esc(t("rel_" + r.relation))})</span>${esc(pendingMark(r.source_id))}`).join(", ");
-  return `<p class="way-line">${ways.map((w) => `<span class="tag tag-way" title="${esc(t("euWayText")[w])}">${esc(t("euWay")[w])}</span>`).join("")}${into.length ? `<span class="tag tag-way" title="${esc(t("euWayText").carried)}">${esc(t("euWay").carried)}</span> ${links}` : ""}</p>`;
+  return `<p class="way-line">${ways.map((w) => `<span class="tag tag-way" title="${esc(t("euWayText")[w])}">${esc(t("euWay")[w])}</span>`).join("")}${into.length ? `<span class="tag tag-way" title="${esc(t("euWayText").carried)}">${esc(t("euWay").carried)}</span> ${links}` : ""}${plan ? ` <span class="tag tag-way" title="${esc(L(plan, "plan"))}">${esc(t("euWay").planned)}${plan.plan_by ? `: ${esc(planWhen(plan))}` : ""}</span>` : ""}</p>`;
 }
 function sourceTabs() {
   // the count beside a tab is every act of the tab in the register; the tooltip says so, with how many set requirements in force
@@ -230,7 +230,8 @@ export function chainWeight(x) {
   if (x.role === "context") return `<span class="badge">${esc(t("weightFrame"))}</span>`;
   return "";
 }
-// Key chains: a narrated path through the register, step by step (chains.csv + chain_steps.csv)
+// Key chains: a narrated path through the register, step by step (chains.csv + chain_steps.csv). A chain concerns the reader
+// when an act of it does, or when it starts from an EU act the country is to implement for the reader's sector
 // The first sentence of a text, and the rest (split after a full stop followed by a capital letter)
 function splitLead(text) {
   const m = (text || "").match(/^(.+?[.!?])\s+(?=[A-ZА-ЯІЇЄҐ«])/u);
@@ -246,13 +247,15 @@ const chartFold = () => `<details class="chains-fold" id="acts-chart"${CH.chart 
 function keyChainsHtml() {
   if (!D.chains.length) return "";
   const exp = expandedSectors();
-  const concerns = (c) => !exp || (D.chainSteps[c.id] || []).some((st) => { const x = D.sourceById[st.source_id]; return x && sourceApplies(x, exp); });
+  const concerns = (c) => !exp || (D.chainSteps[c.id] || []).some((st) => { const x = D.sourceById[st.source_id]; return x && (sourceApplies(x, exp) || (euPlan(x) && E.sourceAppliesLoose(x, exp))); });
   const mine = D.chains.filter(concerns);
   const open = /^chain-/.test(S.anchor || "") ? S.anchor.replace(/^chain-/, "") : "";
   if (open || S.anchor === "key-chains") CH.open = true;
   const shown = CH.all || !exp || (open && !mine.some((c) => c.id === open)) ? D.chains : mine;
   const items = shown.map((c) => {
     const steps = (D.chainSteps[c.id] || []).map((st) => {
+      if (!st.source_id) return `<li class="kc-empty"><span class="kc-act">${esc(L(st, "ref"))}</span><span class="kc-role">${esc(L(st, "role"))}</span>
+          <span class="kc-badges"><span class="badge badge-approx">${esc(t("chainEmpty"))}</span></span></li>`; // the country's act is still to come
       const x = D.sourceById[st.source_id];
       if (!x) return "";
       const yours = exp && sourceApplies(x, exp) ? ` <span class="badge cov-full">${esc(t("chainYours"))}</span>` : "";
