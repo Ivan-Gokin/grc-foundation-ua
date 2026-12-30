@@ -13,7 +13,7 @@
 <div class="hf-lanes">
 <section class="hf-card hf-lane here" aria-labelledby="hf-l1"><h3 class="hf-kicker" id="hf-l1">In Kreslenyk</h3><ol class="hf-steps">
 <li><b><a href="craft#step=who">Your acts</a></b><span>Which acts apply to you and who your regulator is.</span></li>
-{scen}<li><b><a href="scenarios">Threats</a> {wip}<em class="wip-badge">in progress</em>{/wip}</b><span>Who attacks organisations like yours, with which techniques, and whether you are protected from the most common ones. Rows for a risk register can be copied.</span></li>{/scen}
+{scen}<li><b><a href="scenarios">Threats</a> {wip}<em class="wip-badge">in progress</em>{/wip}</b><span>Who attacks organisations like yours, with which techniques, and which controls against them the law already requires. Rows for a risk register can be copied.</span></li>{/scen}
 <li><b><a href="craft#step=isms">A draft Statement of Applicability</a></b><span>For each control: whether it is mandatory, under which act and what exactly the act requires.</span></li>
 <li><b>A list of documents</b><span>Which documents the requirements go into; CIS templates for the basic ones.</span></li>
 <li><b><a href="data/ciso-assistant-libraries.zip" download>Libraries for the CISO Assistant GRC platform</a></b><span>Each mapped act as its own framework, already linked to the standards.</span></li>

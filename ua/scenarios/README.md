@@ -37,16 +37,17 @@ through a pull request.
   what the source says of its own certainty (2 none or high, 3 medium, 4 low). No person has reviewed them.
 - The page sorts the groups by who stands behind them. Where no source names anyone, neither does the page.
 
-## How common a scenario is
+## How many signals a scenario has
 
 - The groups counted are those that attack anyone and those whose known victims are like the reader. A group whose victims no
   report names counts as attacking anyone.
 - A group active within the last year has weight 1, then ½, ¼ and 1⁄10 with every further year. The month of last activity is the
   later of two: the latest report, or the state's half-year review of the groups' activity.
-- **Often**: at least 40% of the weight of the groups whose ways are known. **Sometimes**: at least 20%. **Rarely**: less.
+- **Many signals**: at least 40% of the weight of the groups whose ways are known. **Some**: at least 20%. **Few**: less.
   **Possible**: no report shows it, but a tool of theirs, or one open to everyone (ARTEX, Flipper Zero), can do it.
 
-These are shares of the groups described in public reports, not probabilities.
+Public reports are signals, not exhaustive data. These are shares of the groups they describe, not probabilities, and few signals
+do not mean that such attacks are rare. For the same reason the register gives no frequency for its rows.
 
 ## Rules
 

@@ -688,6 +688,11 @@ const TESTS = {
       await follow(page, "scenarios#tab=register&s=banks");
       await page.waitForSelector(".th-reg");
       await page.evaluate(() => { navigator.clipboard.writeText = (x) => { window.copied = x; return Promise.resolve(); }; });
+      if (!(await page.locator(".th-reg .th-ctl.law").count())) bad("the register marks no control as required by law");
+      const first = () => page.$eval(".th-reg button[data-ctl]", (e) => `${e.dataset.ctl} ${e.getAttribute("aria-pressed")}`), was = await first();
+      if (was !== `${id} true`) bad(`the register shows ${was}, though ${id} was added among the scenarios`);
+      await page.locator(".th-reg button[data-ctl]").first().click();
+      if ((await first()) !== `${id} false`) bad(`the register does not take ${id} back: ${await first()}`);
       const rows = await page.locator(".th-reg tbody tr").count();
       await page.uncheck(".th-reg [data-risk]");
       await page.click("#th-copy");
