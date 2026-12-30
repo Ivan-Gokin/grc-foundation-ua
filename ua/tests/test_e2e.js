@@ -94,8 +94,8 @@ async function download(page, selector) {
 }
 
 // --- the tests ----------------------------------------------------------------------------------------------------
-// the risk scenarios can be switched off ("scenarios" in data/meta.json): their old addresses then lead to the path
-const SCEN_STATE = JSON.parse(fs.readFileSync(path.join(SITE, "data", "meta.json"), "utf8")).scenarios, SCEN = SCEN_STATE === "on";
+// the threats can be switched off ("scenarios" in data/meta.json): their addresses then lead to the path
+const SCEN_STATE = JSON.parse(fs.readFileSync(path.join(SITE, "data", "meta.json"), "utf8")).scenarios, SCEN = SCEN_STATE !== "off";
 
 const TESTS = {
   async questionnaire(browser, base, fails) {
@@ -347,8 +347,8 @@ const TESTS = {
     const cases = [
       ["craft?step=1", "/craft", "step=who"], ["craft?step=about", "/craft", "step=who"], ["craft?step=2&s=general", "/craft", "step=isms"],
       ["craft?step=profile", "/craft", "step=who"], [`craft?step=6&${s}`, "/craft", "step=isms"], [`craft?step=soa&${s}&fw=csf-2.0&fwc=1`, "/craft", "fw=csf-2.0"],
-      [`craft?step=acts&${s}`, "/craft", "step=isms", "#topic-obligations[open]"], ...(SCEN ? [[`craft?step=landscape&${s}`, "/risks", "step=landscape"], [`craft?step=scenarios&${s}`, "/risks", "step=scenarios"], [`risks?step=3&${s}`, "/risks", "step=scenarios"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/risks", "fw=csf-2.0&fwc=1"], ["scenarios?id=S1", "/scenarios", "id=S1"]]
-        : [[`craft?step=landscape&${s}`, "/craft", "step=isms"], [`risks?step=3&${s}`, "/craft", "step=isms"], [`craft?step=scenarios&${s}&fw=csf-2.0&fwc=1`, "/craft", "fw=csf-2.0&fwc=1"], SCEN_STATE === "preview" ? ["scenarios?id=S1", "/scenarios", ""] : ["scenarios?id=S1", "/craft", "step=who"]]),
+      [`craft?step=acts&${s}`, "/craft", "step=isms", "#topic-obligations[open]"], ...(SCEN ? [[`craft?step=landscape&${s}`, "/scenarios", s], [`craft?step=scenarios&${s}`, "/scenarios", s], [`risks?step=3&${s}`, "/scenarios", "tab=register"], [`risks?step=landscape&${s}`, "/scenarios", "tab=groups"], ["scenarios?id=protection-tool", "/scenarios", "id=protection-tool", ".th-path"], ["scenarios?id=S1", "/scenarios", "id=S1", ".th-group"]]
+        : [[`craft?step=landscape&${s}`, "/craft", "step=isms"], [`risks?step=3&${s}`, "/craft", "step=isms"], ["scenarios?id=S1", "/craft", "step=who"]]),
       ["risks?step=1", "/craft", "step=who"], [`risks?step=1&${s}`, "/craft", "step=isms"],
       ["translations?std=csf-2.0&fn=PR", "/translations", "std=csf-2.0", "[data-g=PR][open] .tr-row"], ["scenarios?tab=propose", "/contribute", ""], ["inbox?tab=owner", "/inbox", ""],
       ["guide?c=requirements", "/craft", "step=isms"], ["start", "/craft", "step=who"],
@@ -403,7 +403,7 @@ const TESTS = {
       await withPage(browser, base, fails, `addresses/${v}`, async (page) => {
         const r = await page.goto(base + v);
         await page.waitForSelector("#app h1");
-        const want = v === "home" ? "/" : v === "mapping" ? "/controls" : !SCEN && ["risks", "scenarios"].includes(v) ? (SCEN_STATE === "preview" ? "/scenarios" : "/craft") : `/${v}`; // a mapping without its key opens the list
+        const want = v === "home" ? "/" : v === "mapping" ? "/controls" : ["risks", "scenarios"].includes(v) ? (SCEN ? "/scenarios" : "/craft") : `/${v}`; // a mapping without its key opens the list
         if (r.status() !== 200 || new URL(page.url()).pathname !== want) bad(`/${v}: ${r.status()}, then ${at(page)}`);
       });
     }
@@ -424,8 +424,8 @@ const TESTS = {
     await withPage(browser, base, fails, "keeps-choices", async (page) => {
       const focus = () => page.evaluate(() => document.activeElement.value || document.activeElement.tagName);
       const hash = () => new URL(page.url()).hash;
-      // the scenarios arrive late and draw the page again: that must not move the reader either
-      await page.route("**/risk-scenarios.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
+      // the threats arrive late: that must not move the reader
+      await page.route("**/threats.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
       // the standard the reader picked: the same through the threats, a reload and back; the focus stays on it
       await page.goto(`${base}craft#lang=uk&s=banks&step=isms`);
       await page.click(".fw-fold > summary");
@@ -435,25 +435,13 @@ const TESTS = {
       const fw = await page.$eval('input[name="craft-fw"]:checked', (x) => x.value);
       if ((await focus()) !== fw) bad(`focus after the standard is on ${await focus()}`);
       await page.waitForTimeout(1200);
-      if ((await focus()) !== fw) bad(`focus once the scenarios have loaded is on ${await focus()}`);
-      if (SCEN) {
-        await follow(page, `risks#step=scenarios&s=banks`);
-        await page.waitForSelector("#rk-list");
-        await page.evaluate(() => { window.onbeforeunload = null; });
-        await page.reload();
-        await page.waitForSelector("#rk-list");
-        if (!hash().includes(`fw=${fw}`)) bad(`the threats forgot the standard: ${hash()}`);
-        await page.click(".pager-prev");
-        await page.waitForSelector("#topic-risk[open]");
-        if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`back from the threats: ${hash()}`);
-      } else {
-        await page.reload();
-        await page.waitForSelector("details.topic");
-        if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`a reload forgot the standard: ${hash()}`);
-      }
+      if ((await focus()) !== fw) bad(`focus once the threats have loaded is on ${await focus()}`);
+      await page.reload();
+      await page.waitForSelector("details.topic");
+      if (!hash().includes(`fw=${fw}&fwc=1`)) bad(`a reload forgot the standard: ${hash()}`);
       // a filter left on does not hide the topic a link leads to
       await page.click('[data-sf="off"]');
-      if (SCEN) { await follow(page, `risks#step=landscape&s=banks`); await page.click(".pager-prev"); } else await follow(page, `craft#step=isms&s=banks&topic=risk`);
+      await follow(page, `craft#step=isms&s=banks&topic=risk`);
       await page.waitForSelector("#topic-risk[open]");
       await page.waitForTimeout(400);
       if (!(await page.$eval("#topic-risk", (x) => { const y = x.getBoundingClientRect().top; return y >= 0 && y < window.innerHeight; }))) bad("the linked topic is off the screen");
@@ -470,23 +458,18 @@ const TESTS = {
       if ((await focus()) !== rec) bad(`focus after a recommended act is on ${await focus()}`);
     });
     await withPage(browser, base, fails, "keeps-choices/late", async (page) => {
-      await page.route("**/risk-scenarios.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
+      await page.route("**/threats.json*", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
       await page.goto(`${base}craft#lang=uk&s=banks&step=isms&topic=incidents`);
       await page.waitForSelector("#topic-incidents[open]");
       await page.waitForTimeout(1300);
       const y = await page.$eval("#topic-incidents", (x) => x.getBoundingClientRect().top);
-      if (y < 0 || y > 300) bad(`a linked topic is at ${Math.round(y)} px once the scenarios have loaded`);
+      if (y < 0 || y > 300) bad(`a linked topic is at ${Math.round(y)} px once the threats have loaded`);
     });
     // a download that fails says so, and does not say «downloaded»
     await withPage(browser, base, [], "keeps-choices/offline", async (page) => {
-      if (SCEN) {
-        await page.goto(`${base}risks#lang=uk&step=scenarios&s=banks`);
-        await page.waitForSelector("#rk-list input[type=checkbox]");
-        await page.click("#rk-all");
-      }
       await page.goto(`${base}craft#lang=uk&s=banks&step=take`);
       await page.route(/ciso-assistant-libraries\.zip|xlsx/, (r) => r.abort());
-      for (const id of SCEN ? ["#soa-ca", "#soa-xlsx"] : ["#soa-xlsx"]) {
+      for (const id of ["#soa-xlsx"]) {
         await page.click(id);
         await page.waitForSelector("#err-box", { timeout: 5000 }).catch(() => bad(`${id} failed without a word`));
         if (await page.isVisible("#soa-after")) bad(`${id} failed and the page says it was downloaded`);
@@ -636,40 +619,79 @@ const TESTS = {
     return "the texts come into what is open";
   },
 
-  // switched off, the risk scenarios leave no link, file or word behind; as a preview, they lead only to the page with
-  // one example, the others are grey titles; switched on, they are in the menu
-  async "scenarios-switch"(browser, base, fails) {
-    const bad = (x) => fails.push(`scenarios-switch: ${x}`);
-    const files = fs.readdirSync(path.join(SITE, "data")).filter((f) => /risk-scenarios/.test(f)), feeds = fs.existsSync(path.join(SITE, "feeds", "scenarios"));
-    if (SCEN ? !files.length || !feeds : files.length || feeds) bad(`the switch is ${SCEN_STATE}, files: ${files.join(", ") || "none"}, feeds: ${feeds}`);
-    await withPage(browser, base, fails, "scenarios-switch", async (page) => {
-      for (const v of ["home", "craft#step=isms&s=banks", "craft#step=take&s=banks", "about", "contribute", "subscribe", "guide#c=risk"]) {
+  // switched off, the threats leave no link, file or word behind; as a preview, they carry the mark «у роботі» in the menu
+  // and on their page
+  async "threats-switch"(browser, base, fails) {
+    const bad = (x) => fails.push(`threats-switch: ${x}`);
+    const files = fs.readdirSync(path.join(SITE, "data")).filter((f) => /threat/.test(f));
+    if (files.join() !== (SCEN ? "threats.json" : "")) bad(`the switch is ${SCEN_STATE}, files: ${files.join(", ") || "none"}`);
+    await withPage(browser, base, fails, "threats-switch", async (page) => {
+      for (const v of ["home", "craft#step=isms&s=banks", "craft#step=take&s=banks", "about", "contribute", "subscribe", "guide#c=risk", "scenarios"]) {
         const [at, h] = v.split("#");
         await page.goto(`${base}${at}#lang=uk${h ? `&${h}` : ""}`);
         await page.reload();
         await page.locator("#app h1").first().waitFor();
         await page.waitForLoadState("networkidle");
-        const got = await page.evaluate(() => ({ links: document.querySelectorAll('a[href^="risks"], a[href^="scenarios"]').length, deep: document.querySelectorAll('a[href^="risks"], a[href^="scenarios#"], a[href*="c=scenario"]').length, wip: document.querySelectorAll("#dir-menu .wip a[href=scenarios]").length, mark: /\{\/?(noscen|scen|wip)\}/.test(document.body.innerHTML) }));
+        const got = await page.evaluate(() => ({ links: document.querySelectorAll('a[href^="risks"], a[href^="scenarios"]').length, wip: document.querySelectorAll("#dir-menu .wip a[href=scenarios]").length, mark: /\{\/?(noscen|scen|wip)\}/.test(document.body.innerHTML) }));
         if (got.mark) bad(`${v} shows a mark of the switch`);
-        if (SCEN_STATE === "off" && got.links) bad(`${v} links to the scenarios`);
-        if (SCEN_STATE === "preview" && (got.deep || !got.wip)) bad(`${v}: ${got.deep} links past the example, ${got.wip} grey entries in the menu`);
-        if (SCEN && !got.links) bad(`${v} has no link to the scenarios`);
-      }
-      if (SCEN_STATE === "preview") {
-        const d = JSON.parse(fs.readFileSync(path.join(SITE, "data", "scenario-preview.json"), "utf8"));
-        for (const [at, lang] of [["scenarios", "uk"], ["scenarios", "en"], ["risks#step=landscape", "uk"], ["scenarios#id=S1", "uk"]]) {
-          const [v, h] = at.split("#");
-          await page.goto(`${base}${v}#lang=${lang}${h ? `&${h}` : ""}`);
-          await page.reload();
-          await page.locator(".sc-obj tbody tr").first().waitFor();
-          const got = await page.evaluate(() => ({ rows: document.querySelectorAll(".sc-obj tbody tr").length, grey: document.querySelectorAll(".wip-list .wip").length, links: document.querySelectorAll('.wip-list a, #app a[href^="scenarios"], #app a[href^="risks"]').length, text: document.querySelector("#app").textContent }));
-          if (got.rows !== d.example.objectives.length || !got.text.includes(d.example[`statement_${lang}`])) bad(`${at} (${lang}): the example is not whole`);
-          if (got.grey !== d.titles.length - 1 || got.links) bad(`${at} (${lang}): ${got.grey} grey titles of ${d.titles.length - 1}, ${got.links} links to what is not there`);
-          if (/undefined|\bsc[A-Z]\w+/.test(got.text)) bad(`${at} (${lang}): a missing string`);
-        }
+        if (SCEN ? !got.links : got.links) bad(`${v}: ${got.links} links to the threats`);
+        if ((SCEN_STATE === "preview") !== !!got.wip) bad(`${v}: the menu ${got.wip ? "marks" : "does not mark"} the threats as work in progress`);
       }
     });
-    return { on: "on", preview: "in progress: one example, the rest in grey", off: "off: no link, no file, no mark" }[SCEN_STATE];
+    return { on: "on", preview: "on, marked as work in progress", off: "off: no link, no file, no mark" }[SCEN_STATE];
+  },
+
+  // the threats: every tab and every scenario, risk and attack in both languages; a control added there is in the ISMS;
+  // a look at another kind of organisation leaves the reader's own profile as it is; the rows for a register paste as a table
+  async threats(browser, base, fails) {
+    if (!SCEN) return "switched off";
+    const bad = (x) => fails.push(`threats: ${x}`);
+    const d = JSON.parse(fs.readFileSync(path.join(SITE, "data", "threats.json"), "utf8")), all = [...d.scenarios, ...d.risks, ...d.attacks];
+    const open = async (page, h) => { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(30); };
+    const missing = (page) => page.evaluate(() => (document.querySelector("#app").innerText.match(/undefined|\bnull\b|NaN|\bth[A-Z]\w+/g) || []).join());
+    for (const lang of ["uk", "en"]) {
+      await withPage(browser, base, fails, `threats/${lang}`, async (page) => {
+        await page.goto(`${base}scenarios#lang=${lang}`);
+        await page.waitForSelector(".th-group");
+        for (const x of all) {
+          await open(page, `lang=${lang}&id=${x.id}`);
+          const h = await page.$eval("#app h1", (e) => e.textContent);
+          if (!h.startsWith(x.name[lang])) bad(`${x.id} (${lang}) opens «${h}»`);
+          if (await missing(page)) bad(`${x.id} (${lang}) shows ${await missing(page)}`);
+        }
+        for (const o of [{ id: "nobody", sectors: [] }, ...d.organisations]) for (const tab of ["groups", "heat", "protect", "register", "attacks"]) {
+          await open(page, `lang=${lang}&tab=${tab}&s=${o.sectors.join()}`);
+          if (await missing(page)) bad(`${tab} for ${o.id} (${lang}) shows ${await missing(page)}`);
+          if (!(await page.$("#th-body > *"))) bad(`${tab} for ${o.id} (${lang}) is empty`);
+        }
+      });
+    }
+    await withPage(browser, base, fails, "threats/isms", async (page) => {
+      await page.goto(`${base}craft#lang=uk&s=banks&step=isms&fw=iso27001-2022&fwc=1`);
+      await page.waitForSelector("details.topic");
+      const picked = () => page.$eval("#bar-count", (e) => +e.textContent.match(/\d+/)[0]), before = await picked();
+      await follow(page, "scenarios#tab=protect&s=banks");
+      await page.waitForSelector(".th-matrix");
+      const id = await page.$eval('.th-matrix [data-ctl][aria-pressed="false"]', (e) => { e.click(); return e.dataset.ctl; });
+      if (await page.getAttribute(`.th-matrix [data-ctl="${id}"]`, "aria-pressed") !== "true") bad(`${id} is not added`);
+      await follow(page, "craft#step=isms");
+      await page.waitForSelector("details.topic");
+      if ((await picked()) !== before + 1) bad(`the ISMS has ${await picked()} controls picked after ${id}, not ${before + 1}`);
+      await follow(page, "scenarios#tab=groups&s=defence,personal-data");
+      await page.waitForSelector(".th-group");
+      await follow(page, "craft#step=isms");
+      await page.waitForSelector("details.topic");
+      if (!new URL(page.url()).hash.includes("s=banks&")) bad(`the reader's profile became ${new URL(page.url()).hash}`);
+      await follow(page, "scenarios#tab=register&s=banks");
+      await page.waitForSelector(".th-reg");
+      await page.evaluate(() => { navigator.clipboard.writeText = (x) => { window.copied = x; return Promise.resolve(); }; });
+      const rows = await page.locator(".th-reg tbody tr").count();
+      await page.uncheck(".th-reg [data-risk]");
+      await page.click("#th-copy");
+      const lines = (await page.evaluate(() => window.copied)).split("\n").map((x) => x.split("\t").length);
+      if (lines.length !== rows || new Set(lines).size !== 1) bad(`the register copies ${lines.length} lines of ${[...new Set(lines)].join()} cells for ${rows} risks, one left out`);
+    });
+    return `${all.length} pages and 5 tabs for ${d.organisations.length + 1} readers, in two languages`;
   },
 
   // the button on the controls page keeps the framework it was pressed under, also where the path would advise another
@@ -705,7 +727,7 @@ const TESTS = {
   },
 
   async "no-egress"(browser, base, fails) {
-    const craft = ["who", "isms", "systems", "take"].map((s) => `craft?step=${s}&s=banks,personal-data`).concat(["landscape", "scenarios"].map((s) => `risks?step=${s}&s=banks,personal-data`));
+    const craft = ["who", "isms", "systems", "take"].map((s) => `craft?step=${s}&s=banks,personal-data`).concat(["groups", "heat", "protect", "register", "attacks"].map((s) => `scenarios?tab=${s}&s=banks,personal-data`));
     const views = ["home", ...craft, "controls?s=banks,personal-data", "sources", "method", "articles", "about", "contribute", "review",
       "mapping", "inbox", "scenarios", "subscribe", "parameters", "checklist", "translations?std=csf-2.0", "translations?std=sp800-53", "guide"];
     let n = 0;

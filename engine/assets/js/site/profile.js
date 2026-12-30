@@ -3,7 +3,6 @@ import { D, S, go, store } from "./core.js";
 import {
   MANDATORY, ancestorsOf, driversFor, expandedSectors, fwLabel, fwRow, listOf, presumed, sourceApplies, withS,
 } from "./model.js";
-import { SC, scData } from "./scenarios.js";
 
 // ------------------------------------------------------------------ Craft your baseline
 // Four steps. Each has short guidance (content/craft/<step>.<lang>.md) and then the answer for this reader:
@@ -82,7 +81,7 @@ export const CRAFT_STEPS = ["who", "isms", "systems", "take"];
 export const stepNo = (key) => CRAFT_STEPS.indexOf(key) + 1;
 // Addresses from before: the wizard had six steps (numbered), then eight (named). Each now has a place on the path; the
 // acts and their issuers are in the topic of obligations.
-const OLD_STEPS = { about: "who", profile: "isms", actors: "isms", framework: "isms", acts: "isms", soa: "isms", landscape: "risks", scenarios: "risks" };
+const OLD_STEPS = { about: "who", profile: "isms", actors: "isms", framework: "isms", acts: "isms", soa: "isms", landscape: "threats", scenarios: "threats" };
 const OLD_NUMBERS = ["about", "profile", "actors", "framework", "acts", "soa"];
 export function oldStep(v) {
   const name = OLD_STEPS[v] ? v : OLD_NUMBERS[Math.min(Math.max(parseInt(v, 10) || 1, 1), OLD_NUMBERS.length) - 1];
@@ -108,7 +107,6 @@ export function craftReset(to) {
   Object.assign(CR, { fwChosen: false, dirty: false, soaFilter: "all", noIsms: false, sysOwn: false, baseline: "", carry: "" });
   Object.assign(W, { sectors: null, fw: null });
   S.sectors = [];
-  if (scData) SC.reg = null;
   go(to || "craft#step=who");
 }
 // How many controls of a framework have legal drivers for this profile (mandatory acts only)

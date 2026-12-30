@@ -1,5 +1,5 @@
 // The address: state from /view#params and back. Addresses from before, #/view?params#anchor, still open the same place.
-import { ARTICLES, CFG, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SCEN, SCEN_WIP, SYSTEM_FW, VIEWS, ownLang, siteBase, viewOf } from "./core.js";
+import { ARTICLES, CFG, CHAPTERS, CHAPTER_MOVED, I18N, ORG_FWS, S, SCEN, SYSTEM_FW, VIEWS, ownLang, siteBase, viewOf } from "./core.js";
 import { CR, CRAFT_FROM, CRAFT_STEPS, W, oldStep, stepNo } from "./profile.js";
 import { RV } from "./reviews.js";
 import { TOPIC_FILTERS } from "./topics.js";
@@ -37,23 +37,22 @@ export function readHash() {
   const ch = CHAPTER_MOVED[p.get("c")] || p.get("c");
   S.chapter = CHAPTERS.some((c) => c.id === ch) ? ch : CHAPTERS[0].id;
   let moved = S.view === "guide" && CRAFT_FROM[ch] ? CRAFT_FROM[ch] : ""; // chapters that became steps
-  // the tabs and steps the cyber risks had before; the library and a scenario's page are #/scenarios
+  // the pages the cyber risks had before (risks, a step, a tab) lead to the tabs of the threats
   const rtab = p.get("tab"), step = p.get("step") || "";
   if (S.view === "translations") S.tr = trFromHash(p);
   if (S.view === "risks" && rtab === "subscribe") S.view = "subscribe";
-  if (S.view === "risks" && (p.get("id") || rtab === "library")) S.view = "scenarios";
-  if (S.view === "scenarios" && ["landscape", "register", "ciso"].includes(rtab)) S.view = "risks";
-  if (rtab === "propose") { S.view = "contribute"; S.anchor = SCEN ? "way-scenario" : "ways"; } // a scenario is proposed by a link in an issue now
+  if (rtab === "propose") { S.view = "contribute"; S.anchor = "ways"; }
   S.topic = p.get("topic") || "";
   S.topicNew = !!S.topic; // open it and go to it once, when the address is followed
+  S.thTab = rtab || "";
   if (S.view === "risks") {
     if (step === "1") moved = "profile";
-    else S.rkStep = ["register", "ciso"].includes(rtab) || step === "3" || step === "scenarios" ? "scenarios" : "landscape";
+    else { S.view = "scenarios"; S.thTab = ["register", "ciso"].includes(rtab) || step === "3" || step === "scenarios" ? "register" : "groups"; }
   } else if (S.view === "craft" && step && !CRAFT_STEPS.includes(step)) moved = step;
   if (moved) {
     const o = oldStep(moved);
-    S.view = o.step === "risks" ? "risks" : "craft";
-    if (o.step === "risks") S.rkStep = o.name; else S.step = stepNo(o.step === "isms" && moved === "profile" && !p.has("s") && !(W.sectors && W.sectors.length) ? "who" : o.step);
+    S.view = o.step === "threats" ? "scenarios" : "craft";
+    if (o.step !== "threats") S.step = stepNo(o.step === "isms" && moved === "profile" && !p.has("s") && !(W.sectors && W.sectors.length) ? "who" : o.step);
     if (o.topic && !S.topic) { S.topic = o.topic; S.topicNew = true; }
   } else if (S.view === "craft" && step) S.step = stepNo(step);
   if (S.view === "craft") {
@@ -64,9 +63,9 @@ export function readHash() {
     if (p.has("b")) CR.baseline = p.get("b");
     if (["both", "all"].includes(p.get("carry"))) CR.carry = p.get("carry");
   }
-  if (SCEN_WIP && S.view === "risks" && !p.has("s")) S.view = "scenarios"; // the page that shows the example; an old link with a profile leads to that reader's ISMS
-  if (!SCEN && (S.view === "risks" || (S.view === "scenarios" && !SCEN_WIP))) { S.view = "craft"; S.step = stepNo(p.has("s") || (W.sectors && W.sectors.length) ? "isms" : "who"); }
-  if (S.view === "craft" || S.view === "risks") { // the threats belong to the path: the same profile and framework
+  if (!SCEN && S.view === "scenarios") { S.view = "craft"; S.step = stepNo(p.has("s") || (W.sectors && W.sectors.length) ? "isms" : "who"); }
+  if (S.view === "scenarios" && !p.has("s") && W.sectors) S.sectors = W.sectors.slice(); // the reader's own profile; a look at another kind of organisation leaves it as it is
+  if (S.view === "craft") {
     // a link with s= or fw= sets the wizard's answers; a plain link (the header) resumes them, whatever Explore did
     if (p.has("s")) W.sectors = S.sectors.slice(); else if (W.sectors) S.sectors = W.sectors.slice();
     if (ORG_FWS.includes(p.get("fw"))) W.fw = p.get("fw"); else if (W.fw) S.fw = W.fw;
@@ -89,9 +88,7 @@ export function readHash() {
   // a mapping address without its key (a cut link, or typed by hand) opens the list of controls, where every mapping is
   if (S.view === "mapping" && !S.mid.id) { S.view = "controls"; S.mid = null; history.replaceState(null, "", siteBase() + "controls" + (p.has("fw") ? `#fw=${encodeURIComponent(p.get("fw"))}` : "")); }
   if (S.view === "scenarios") {
-    S.sid = SCEN ? p.get("id") || "" : "";
-    S.scClass = p.get("cls") || "";
-    S.scGain = p.get("gain") || "";
+    S.sid = p.get("id") || "";
   }
   if (S.view === "craft" && TOPIC_FILTERS.includes(p.get("sf"))) CR.soaFilter = p.get("sf");
   return true;
@@ -127,15 +124,7 @@ export function writeHash() {
   if (S.view === "review") { p.set("step", S.rstep || "pick"); p.delete("s"); }
   if (S.view === "inbox") { p.delete("s"); }
   if (S.view === "translations" && S.tr) { p.delete("s"); trToHash(p); }
-  if (S.view === "risks") { p.set("step", S.rkStep || "landscape"); if (CR.fwChosen) { p.set("fw", S.fw); p.set("fwc", "1"); } }
-  if (S.view === "scenarios") {
-    p.delete("s");
-    if (S.sid) p.set("id", S.sid);
-    else {
-      if (S.scClass) p.set("cls", S.scClass);
-      if (S.scGain) p.set("gain", S.scGain);
-    }
-  }
+  if (S.view === "scenarios") { if (S.sid) p.set("id", S.sid); else if (S.thTab) p.set("tab", S.thTab); }
   if (S.view === "checklist" && S.doc) p.set("doc", S.doc);
   if (S.view === "text" && S.text) { p.delete("s"); p.set("id", S.text.id); if (S.text.part) p.set("part", S.text.part); if (S.text.ref) p.set("ref", S.text.ref); }
   if (S.view === "mapping" && S.mid) { p.delete("s"); p.set("id", S.mid.id); p.set("fw", S.mid.fw); p.set("c", S.mid.c); }

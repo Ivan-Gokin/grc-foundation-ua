@@ -1,6 +1,6 @@
 """Daily digests: the register's updates gathered by the day they were published, for the site and the Atom feeds.
 
-Every update (a new act, a new wording, a repeal, new or reviewed mappings, a new scenario or a new version of one)
+Every update (a new act, a new wording, a repeal, new or reviewed mappings)
 gets the date it was first PUBLISHED, in Kyiv time, not the date written in the data: rows mapped on 3 December and
 merged on 5 December are news of 5 December. The site keeps that date in data/updates-published.json (event key ->
 date). Each build reads the file from the live site, carries every known date forward and gives new events today's

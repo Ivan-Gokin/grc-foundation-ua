@@ -1,0 +1,790 @@
+# Threats: attack scenarios, the risks they lead to and examples of real attacks. WORK IN PROGRESS, drafted by AI and not
+# proofread by a person. Format and rules: ua/scenarios/README.md. Checked and built by engine/scripts/threats.py.
+#
+# The groups and their techniques are not here: they come from Beket into threat-groups.json (ua/tools/threats/update.py).
+# Texts of scenarios and risks say what happens, never who did it. Attacks name the group, because their source does.
+
+# Kinds of organisation offered on the page to a reader without a profile. sectors: the reader's profile (sectors.csv);
+# seen: which victims named in the reports are like this organisation (the sectors of threat-groups.json).
+organisations:
+  - {id: company, uk: "Приватна компанія", en: "A private company", sectors: [personal-data], seen: []}
+  - {id: state, uk: "Орган влади або громада", en: "A state body or a community", sectors: [state-bodies, public-sir, personal-data], seen: [state, local]}
+  - {id: health, uk: "Комунальна лікарня", en: "A municipal hospital", sectors: [public-sector, health, personal-data], seen: [health, local]}
+  - {id: defence, uk: "Сили оборони", en: "Defence Forces", sectors: [defence, personal-data], seen: [defence]}
+  - {id: telecom, uk: "Оператор зв’язку", en: "A telecom operator", sectors: [telecom, personal-data], seen: [telecom]}
+  - {id: education, uk: "Державний заклад освіти", en: "A state educational institution", sectors: [public-sector, personal-data], seen: [education]}
+  - {id: bank, uk: "Банк", en: "A bank", sectors: [banks, personal-data], seen: [finance]}
+  - {id: energy, uk: "Енергетика", en: "Energy", sectors: [cii-3-4, energy, personal-data], seen: [critical]}
+
+# The same for a profile the reader made in the questionnaire: a sector of sectors.csv (or a broader one) -> seen
+seen_by_sector:
+  public-sector: [state]
+  state-bodies: [state, local]
+  state-companies: [state]
+  defence: [defence]
+  defence-industry: [arms]
+  health: [health]
+  finance: [finance]
+  telecom: [telecom]
+  ki: [critical]
+  kii: [critical]
+  energy: [critical]
+  ics: [critical]
+  cloud: [it]
+  platforms: [it]
+  vendors: [it]
+  ict-suppliers: [it]
+  security-services: [it]
+
+# Stages of an attack, in order
+stages:
+  - {id: entry, uk: "Вхід", en: "Entry"}
+  - {id: launch, uk: "Запуск", en: "Launch"}
+  - {id: foothold, uk: "Закріплення", en: "Foothold"}
+  - {id: control, uk: "Керування й рух", en: "Control and movement"}
+  - {id: result, uk: "Наслідок", en: "Result"}
+
+# How a group gets in, as Beket names it -> the scenario it means
+ways:
+  mail_file: spoofed-email
+  mail_link: spoofed-email
+  messenger: messenger-chat
+  talk: messenger-chat
+  webmail: exposed-service
+  edge: exposed-service
+  old_app: document-exploit
+  macro: disguised-file
+  fake_check: pasted-command
+  fake_app: fake-program
+  supplier: supplier
+  passwords: stolen-passwords
+  phone: phone-app
+  remote_tool: remote-tool
+  files: files-out
+  wipe: systems-destroyed
+  flood: site-overload
+
+# weak: what makes it possible. stop: what breaks it. notice: what reveals it. iso: ISO/IEC 27001 Annex A.
+# attack: the ATT&CK techniques it stands for; a sub-technique not listed anywhere belongs to its parent's scenario.
+scenarios:
+  - id: spoofed-email
+    stage: entry
+    name: {uk: "Лист від чужого імені", en: "Email under someone else's name"}
+    weak: {uk: "Лист, що видає себе за державний орган чи партнера, доходить до людини, і підробку ніщо не видає", en: "An email posing as a state body or a partner reaches a person, and nothing gives the forgery away"}
+    stop:
+      - {uk: "Перевіряти відправника (SPF, DKIM, DMARC) і затримувати архіви з паролем", en: "Check the sender (SPF, DKIM, DMARC) and hold password-protected archives"}
+      - {uk: "Навчити перевіряти несподівані листи іншим каналом", en: "Teach people to confirm unexpected emails through another channel"}
+    notice:
+      - {uk: "Проста кнопка «повідомити про лист» і людина, яка на неї відповідає", en: "A simple “report this email” button and a person who answers it"}
+    iso: [A.5.14, A.6.3, A.6.8, A.8.7, A.8.23]
+    nist: [SI-8, SI-3, AT-2(3), IR-6]
+    attack: [T1566.001, T1566.002, T1684.001, T1684.002, T1566, T1583.001]
+  - id: hacked-mailbox
+    stage: entry
+    name: {uk: "Лист зі зламаної скриньки", en: "Email from a hacked mailbox"}
+    weak: {uk: "Лист іде зі справжньої адреси знайомої організації, тому перевірка відправника його пропускає", en: "The email comes from the real address of an organisation you know, so sender checks let it through"}
+    stop:
+      - {uk: "Перевіряти вкладення й посилання незалежно від відправника", en: "Check attachments and links whoever the sender is"}
+      - {uk: "Другий чинник для кожної скриньки, щоб не стати джерелом таких листів", en: "A second factor for every mailbox, so that yours does not become the source of such emails"}
+    notice:
+      - {uk: "Стежити за незвичними розсилками й входами", en: "Watch for unusual mass mailings and sign-ins"}
+    iso: [A.8.5, A.8.7, A.8.16]
+    nist: [IA-2(2), SI-3, SI-4, AC-2(12)]
+    attack: [T1586.002, T1586, T1534]
+  - id: messenger-chat
+    stage: entry
+    name: {uk: "Розмова в месенджері", en: "Conversation in a messenger"}
+    weak: {uk: "Робочі файли й посилання приймають у месенджері, де немає ні фільтра, ні перевірки співрозмовника", en: "Work files and links are accepted in a messenger, where nothing filters them and nobody verifies who is writing"}
+    stop:
+      - {uk: "Правило: робочі файли – лише узгодженими каналами", en: "A rule: work files only through agreed channels"}
+      - {uk: "Перевіряти нового співрозмовника іншим каналом, перш ніж щось відкрити", en: "Verify a new contact through another channel before opening anything"}
+    notice:
+      - {uk: "Людина знає, кому повідомити про дивну розмову", en: "People know whom to tell about a strange conversation"}
+    iso: [A.5.10, A.5.14, A.6.3, A.6.8]
+    nist: [AT-2(3), AC-20, PL-4, IR-6]
+    attack: [T1566.003]
+  - id: hacked-website
+    stage: entry
+    name: {uk: "Зламаний або вразливий законний сайт", en: "Hacked or vulnerable legitimate website"}
+    weak: {uk: "Людина довіряє відомому сайту, а його власник не бачить чужого коду на сторінках", en: "People trust a well-known site, and its owner does not see someone else's code on the pages"}
+    stop:
+      - {uk: "Фільтрувати вебтрафік і завантаження", en: "Filter web traffic and downloads"}
+      - {uk: "Власникам сайтів: оновлення, захист входу, перевірка чужих скриптів", en: "For site owners: updates, protected sign-in, review of third-party scripts"}
+    notice:
+      - {uk: "Стежити за змінами сторінок власного сайту", en: "Watch for changes to the pages of your own site"}
+    iso: [A.8.8, A.8.16, A.8.23, A.8.26]
+    nist: [SC-7(8), SI-2, SI-7, RA-5]
+    attack: [T1189, T1584.004]
+  - id: exposed-service
+    stage: entry
+    name: {uk: "Вразливий сервіс, видимий з інтернету", en: "Vulnerable service visible from the internet"}
+    weak: {uk: "Сервер, пошта чи мережеве обладнання з відомою вразливістю відкриті в інтернет", en: "A server, mail system or network device with a known vulnerability is open to the internet"}
+    stop:
+      - {uk: "Оновлення того, що видно з інтернету, за дні, а не місяці", en: "Update what is visible from the internet within days, not months"}
+      - {uk: "Закрити з інтернету панелі керування й зайві служби", en: "Close admin panels and unneeded services to the internet"}
+    notice:
+      - {uk: "Журнали зовнішніх сервісів зберігати окремо й переглядати", en: "Keep the logs of external services separately and review them"}
+    iso: [A.8.8, A.8.20, A.8.21, A.8.22]
+    nist: [SI-2, RA-5, SC-7, CM-7]
+    attack: [T1190, T1505.003, T1595.001, T1595.002, T1595.003]
+  - id: supplier
+    stage: entry
+    name: {uk: "Вхід через постачальника", en: "Entry through a supplier"}
+    weak: {uk: "Постачальник має постійний доступ або надсилає оновлення, яких ніхто не перевіряє", en: "A supplier has standing access or sends updates that nobody checks"}
+    stop:
+      - {uk: "Доступ постачальника на запит, на час і під наглядом", en: "Supplier access on request, for a limited time and supervised"}
+      - {uk: "Вимоги безпеки в договорі", en: "Security requirements in the contract"}
+    notice:
+      - {uk: "Стежити за діями постачальника в системах", en: "Watch what the supplier does in your systems"}
+    iso: [A.5.19, A.5.20, A.5.21, A.5.22]
+    nist: [SA-9, SR-3, AC-17]
+    attack: [T1195, T1199]
+  - id: fake-sign-in
+    stage: entry
+    name: {uk: "Фальшива сторінка входу", en: "Fake sign-in page"}
+    weak: {uk: "Людина вводить пароль на підробленій сторінці, і цього пароля досить для входу", en: "A person types a password into a forged page, and that password alone is enough to sign in"}
+    stop:
+      - {uk: "Другий чинник, стійкий до фішингу", en: "A phishing-resistant second factor"}
+      - {uk: "Менеджер паролів, який не підставить пароль на чужий сайт", en: "A password manager that will not fill a password into the wrong site"}
+    notice:
+      - {uk: "Стежити за входами з незвичних місць", en: "Watch for sign-ins from unusual places"}
+    iso: [A.5.17, A.6.3, A.8.5, A.8.23]
+    nist: [IA-2(1), IA-2(2), AT-2(3), IA-5]
+    attack: [T1598.003, T1598.002]
+  - id: usb-drive
+    stage: entry
+    name: {uk: "Заражений носій", en: "Infected removable drive"}
+    weak: {uk: "Будь-яку флешку можна підключити до робочого комп’ютера", en: "Any USB drive can be connected to a work computer"}
+    stop:
+      - {uk: "Дозволити лише облікові носії", en: "Allow only registered drives"}
+      - {uk: "Заборонити автозапуск із носіїв", en: "Turn off autorun from drives"}
+    notice:
+      - {uk: "Перевірка носіїв на шкідливий код", en: "Scan drives for malicious code"}
+    iso: [A.7.10, A.8.1, A.8.7]
+    nist: [MP-7, SI-3, CM-6]
+    attack: [T1091]
+  - id: physical-access
+    stage: entry
+    name: {uk: "Фізичний доступ до обладнання", en: "Physical access to equipment"}
+    weak: {uk: "Перепустку можна скопіювати, а до порту, мережі чи незаблокованого комп’ютера може підійти сторонній", en: "A pass can be copied, and an outsider can reach a port, the network or an unlocked computer"}
+    stop:
+      - {uk: "Захищені перепустки й супровід відвідувачів", en: "Protected passes and escorted visitors"}
+      - {uk: "Вимкнути вільні порти, блокувати екран, дозволити лише облікові пристрої", en: "Disable free ports, lock screens, allow only registered devices"}
+    notice:
+      - {uk: "Журнал входів і сповіщення про невідомі пристрої в мережі", en: "Entry logs and alerts about unknown devices on the network"}
+    iso: [A.7.1, A.7.2, A.7.7, A.7.8, A.8.1, A.8.20]
+    nist: [PE-3, PE-6, IA-3, AC-11, AC-18]
+    attack: [T1200]
+  - id: real-account
+    stage: entry
+    name: {uk: "Вхід зі справжнім обліковим записом", en: "Sign-in with a real account"}
+    weak: {uk: "Пароль підібрано, викрадено або знайдено у відкритому коді, і для входу більше нічого не треба", en: "The password was guessed, stolen or found in open code, and nothing else is needed to sign in"}
+    stop:
+      - {uk: "Другий чинник скрізь, де можна зайти ззовні", en: "A second factor wherever sign-in is possible from outside"}
+      - {uk: "Не зберігати паролі й ключі в коді та файлах", en: "Keep passwords and keys out of code and files"}
+    notice:
+      - {uk: "Сповіщення про підбирання паролів і незвичні входи", en: "Alerts about password guessing and unusual sign-ins"}
+    iso: [A.5.17, A.8.4, A.8.5, A.8.16]
+    nist: [IA-2(1), IA-5, AC-7, SI-4]
+    attack: [T1078, T1078.003, T1078.004, T1110.001, T1110.002, T1110.003, T1110, T1552.001, T1552.004, T1555.006, T1133, T1556.003]
+  - id: disguised-file
+    stage: launch
+    name: {uk: "Замаскований файл", en: "Disguised file"}
+    weak: {uk: "Користувач може запустити програму чи скрипт, які видають себе за документ", en: "A user can run a program or script that poses as a document"}
+    stop:
+      - {uk: "Дозволити запуск лише відомих програм", en: "Allow only known programs to run"}
+      - {uk: "Показувати розширення файлів, не пропускати LNK, PIF, VBS, JS, HTA", en: "Show file extensions; block LNK, PIF, VBS, JS, HTA"}
+    notice:
+      - {uk: "Антивірус або EDR на кожному комп’ютері", en: "Antivirus or EDR on every computer"}
+    iso: [A.8.1, A.8.7, A.8.9, A.6.3]
+    nist: [CM-7(5), SI-3, CM-6, AT-2(3)]
+    attack: [T1204.002, T1036.007, T1204.001, T1036, T1036.001, T1036.002, T1036.008, T1027, T1027.001, T1027.002, T1027.003, T1027.006, T1027.009, T1027.013, T1140, T1553.005]
+  - id: fake-program
+    stage: launch
+    name: {uk: "Фальшива або заражена програма", en: "Fake or infected program"}
+    weak: {uk: "Користувач сам встановлює програми з листа, торента чи невідомого сайту", en: "Users install programs from an email, a torrent or an unknown site themselves"}
+    stop:
+      - {uk: "Програми встановлює лише ІТ, з переліку й перевіреного джерела", en: "Only IT installs programs, from a list and a verified source"}
+      - {uk: "Немає прав адміністратора в щоденному обліковому записі", en: "No administrator rights in the everyday account"}
+    notice:
+      - {uk: "Звіряти встановлене з переліком", en: "Compare what is installed with the list"}
+    iso: [A.5.32, A.8.2, A.8.19]
+    nist: [CM-11, CM-7(5), AC-6, CM-8, CM-10]
+    attack: [T1195.002, T1036.005, T1553.002]
+  - id: pasted-command
+    stage: launch
+    name: {uk: "Команда, яку людина вставляє сама", en: "A command people paste themselves"}
+    weak: {uk: "Звичайний користувач може відкрити «Виконати» чи термінал і запустити чужу команду", en: "An ordinary user can open “Run” or a terminal and launch someone else's command"}
+    stop:
+      - {uk: "Закрити «Виконати» й термінал тим, кому вони не потрібні", en: "Close “Run” and the terminal to those who do not need them"}
+      - {uk: "Одне правило для всіх: перевірка «я не робот» ніколи не просить вставити команду", en: "One rule for all: an “I am not a robot” check never asks you to paste a command"}
+    notice:
+      - {uk: "Журнал запуску PowerShell і msiexec з адресою в команді", en: "Log launches of PowerShell and msiexec with an address in the command"}
+    iso: [A.6.3, A.8.9, A.8.15, A.8.18]
+    nist: [CM-7(2), AT-2(3), AU-12, SI-4]
+    attack: [T1204.004]
+  - id: document-exploit
+    stage: launch
+    name: {uk: "Документ, що використовує вразливість", en: "Document that exploits a vulnerability"}
+    weak: {uk: "Офісний пакет ще не оновлено, і досить відкрити файл", en: "The office suite is not updated yet, and opening the file is enough"}
+    stop:
+      - {uk: "Термінові оновлення офісних програм і архіваторів, тимчасові заходи виробника до оновлення", en: "Urgent updates of office programs and archivers; the vendor's workaround until then"}
+      - {uk: "Захищений перегляд для файлів ззовні", en: "Protected view for files from outside"}
+    notice:
+      - {uk: "Стежити за з’єднаннями офісних програм з інтернетом", en: "Watch for connections from office programs to the internet"}
+    iso: [A.8.7, A.8.8, A.8.9, A.8.16]
+    nist: [SI-2, RA-5, CM-6, SI-4]
+    attack: [T1203, T1221, T1187]
+  - id: system-tools
+    stage: launch
+    name: {uk: "Код через засоби самої системи", en: "Code run by the system's own tools"}
+    weak: {uk: "PowerShell, mshta, wscript доступні кожному й завантажують код з інтернету", en: "PowerShell, mshta and wscript are open to everyone and load code from the internet"}
+    stop:
+      - {uk: "Обмежити ці засоби для звичайних користувачів", en: "Restrict these tools for ordinary users"}
+      - {uk: "Дозволяти лише підписані скрипти", en: "Allow only signed scripts"}
+    notice:
+      - {uk: "Журнал команд і сповіщення про запуск із поштового клієнта чи браузера", en: "Log commands and alert on launches from a mail client or a browser"}
+    iso: [A.8.9, A.8.15, A.8.16, A.8.18]
+    nist: [CM-7, CM-7(5), SI-4, AU-12]
+    attack: [T1059.001, T1059.003, T1059.005, T1059.007, T1218.005, T1218.007, T1218.010, T1218.011, T1047, T1059.004, T1059.006, T1059.010, T1059.011, T1218.001, T1218.009, T1220, T1027.010, T1564.003, T1105, T1197, T1036.003, T1027.004]
+  - id: phone-app
+    stage: launch
+    name: {uk: "Шкідливий застосунок на телефоні", en: "Malicious app on a phone"}
+    weak: {uk: "На телефон можна встановити застосунок із чату, а не з магазину", en: "A phone accepts an app from a chat, not only from the store"}
+    stop:
+      - {uk: "Заборонити встановлення з невідомих джерел", en: "Block installation from unknown sources"}
+      - {uk: "Окремі правила для телефонів, на яких є робочі дані", en: "Separate rules for phones that hold work data"}
+    notice:
+      - {uk: "Перелік застосунків на робочих телефонах", en: "A list of the apps on work phones"}
+    iso: [A.5.10, A.8.1, A.8.19]
+    nist: [AC-19, CM-11, CM-7(5)]
+    attack: []
+  - id: autostart
+    stage: foothold
+    name: {uk: "Автозапуск", en: "Autostart"}
+    weak: {uk: "Програма може додати себе в планувальник, реєстр чи автозавантаження, і цього ніхто не помічає", en: "A program can add itself to the scheduler, the registry or startup, and nobody notices"}
+    stop:
+      - {uk: "Працювати без прав адміністратора", en: "Work without administrator rights"}
+      - {uk: "Обмежити створення завдань", en: "Restrict who can create tasks"}
+    notice:
+      - {uk: "Стежити за новими завданнями й записами автозапуску", en: "Watch for new tasks and startup entries"}
+    iso: [A.8.2, A.8.9, A.8.16]
+    nist: [AC-6, CM-6, SI-4, SI-7]
+    attack: [T1547.001, T1053.005, T1543.003, T1137.001, T1112, T1027.011, T1036.004, T1053, T1098.004, T1554]
+  - id: inside-program
+    stage: foothold
+    name: {uk: "Схованка в законній програмі", en: "Hiding inside a legitimate program"}
+    weak: {uk: "Законна програма завантажує чужу бібліотеку з папки, куди може писати користувач", en: "A legitimate program loads someone else's library from a folder the user can write to"}
+    stop:
+      - {uk: "Дозволяти запуск лише з папок, куди користувач не пише", en: "Allow programs to run only from folders users cannot write to"}
+      - {uk: "Контролювати й бібліотеки, а не лише програми", en: "Control libraries too, not only programs"}
+    notice:
+      - {uk: "EDR, що бачить підміну бібліотек і запуск у чужому процесі", en: "EDR that sees swapped libraries and code running in another process"}
+    iso: [A.8.7, A.8.9, A.8.16]
+    nist: [CM-7(5), SI-3, SI-7, SI-4]
+    attack: [T1574.001, T1546.015, T1055, T1137.006, T1620, T1055.008]
+  - id: protection-off
+    stage: foothold
+    name: {uk: "Вимкнення захисту", en: "Switching protection off"}
+    weak: {uk: "Захист можна вимкнути або обійти через старий драйвер чи виняток", en: "Protection can be turned off or bypassed through an old driver or an exclusion"}
+    stop:
+      - {uk: "Заблокувати відомі вразливі драйвери", en: "Block known vulnerable drivers"}
+      - {uk: "Захистити налаштування антивіруса від змін", en: "Protect the antivirus settings from changes"}
+    notice:
+      - {uk: "Сповіщення, коли захист замовк або з’явився виняток", en: "Alerts when protection goes silent or an exclusion appears"}
+    iso: [A.8.2, A.8.7, A.8.9, A.8.16]
+    nist: [AC-6, CM-6, SI-3, SI-4]
+    attack: [T1685, T1068, T1548.002, T1685.001, T1497, T1497.001, T1497.003, T1622, T1518.001, T1014, T1070, T1070.004, T1686.002, T1134.001]
+  - id: browser-extension
+    stage: foothold
+    name: {uk: "Шкідливе розширення браузера", en: "Malicious browser extension"}
+    weak: {uk: "Розширення встановлюється без дозволу й бачить усе, що людина вводить", en: "An extension installs without permission and sees everything a person types"}
+    stop:
+      - {uk: "Дозволити лише розширення з переліку", en: "Allow only extensions from a list"}
+    notice:
+      - {uk: "Перелік розширень на всіх комп’ютерах", en: "A list of the extensions on all computers"}
+    iso: [A.8.9, A.8.19]
+    nist: [CM-7(5), CM-11, CM-6]
+    attack: [T1176.001]
+  - id: hidden-control
+    stage: control
+    name: {uk: "Керування під виглядом звичайного трафіку", en: "Control disguised as ordinary traffic"}
+    weak: {uk: "Комп’ютер може звернутися до будь-якого сервера чи хмари, і на це ніхто не дивиться", en: "A computer can contact any server or cloud, and nobody looks at that"}
+    stop:
+      - {uk: "Дозволити вихідні з’єднання лише туди, куди потрібно", en: "Allow outgoing connections only where they are needed"}
+      - {uk: "Закрити хмарні сервіси, яких організація не використовує", en: "Block cloud services the organisation does not use"}
+    notice:
+      - {uk: "Журнал вихідного трафіку й пошук регулярних звернень", en: "Log outgoing traffic and look for regular calls"}
+    iso: [A.8.16, A.8.20, A.8.23]
+    nist: [SC-7(5), SC-7(8), SI-4(4), AU-6]
+    attack: [T1071.001, T1102.001, T1095, T1102, T1102.002, T1071.003, T1071.004, T1071.005, T1573, T1573.001, T1573.002, T1008, T1568, T1571, T1205.001, T1132.001, T1090.002]
+  - id: tunnel
+    stage: control
+    name: {uk: "Тунель усередину мережі", en: "Tunnel into the network"}
+    weak: {uk: "З комп’ютера можна прокласти тунель назовні й відкрити через нього внутрішні служби", en: "A computer can open a tunnel to the outside and expose internal services through it"}
+    stop:
+      - {uk: "Заборонити тунелі й Tor", en: "Block tunnels and Tor"}
+      - {uk: "Не відкривати RDP, SMB і SSH між робочими місцями", en: "Keep RDP, SMB and SSH closed between workstations"}
+    notice:
+      - {uk: "Стежити за довгими вихідними з’єднаннями", en: "Watch for long outgoing connections"}
+    iso: [A.8.16, A.8.20, A.8.22]
+    nist: [SC-7(5), AC-17, AC-4, SI-4(4)]
+    attack: [T1572, T1090.003, T1090]
+  - id: lateral-movement
+    stage: control
+    name: {uk: "Рух до інших систем", en: "Moving to other systems"}
+    weak: {uk: "З одного комп’ютера видно решту мережі, а паролі адміністраторів працюють усюди", en: "One computer sees the rest of the network, and administrator passwords work everywhere"}
+    stop:
+      - {uk: "Поділити мережу", en: "Segment the network"}
+      - {uk: "Окремі облікові записи адміністраторів, другий чинник", en: "Separate administrator accounts with a second factor"}
+    notice:
+      - {uk: "Сповіщення про сканування й незвичні входи", en: "Alerts about scanning and unusual sign-ins"}
+    iso: [A.8.2, A.8.5, A.8.16, A.8.22]
+    nist: [AC-4, AC-6, IA-2(1), SI-4]
+    attack: [T1021.001, T1021.002, T1046, T1484.001, T1018, T1021, T1021.004, T1210, T1482, T1080, T1016, T1049]
+  - id: remote-tool
+    stage: control
+    name: {uk: "Чужий засіб віддаленого керування", en: "Someone else's remote access tool"}
+    weak: {uk: "Звичайну програму для віддаленої допомоги може поставити будь-хто, і захист її не блокує", en: "Anyone can install an ordinary remote support program, and protection does not block it"}
+    stop:
+      - {uk: "Дозволити лише один затверджений засіб", en: "Allow only one approved tool"}
+      - {uk: "Немає прав адміністратора в щоденному обліковому записі", en: "No administrator rights in the everyday account"}
+    notice:
+      - {uk: "Сповіщення про будь-який інший такий засіб", en: "Alerts about any other tool of this kind"}
+    iso: [A.8.2, A.8.16, A.8.19]
+    nist: [CM-7(5), CM-11, AC-6, SI-4]
+    attack: [T1219, T1219.002]
+  - id: stolen-passwords
+    stage: result
+    name: {uk: "Викрадено паролі й сесії", en: "Passwords and sessions stolen"}
+    weak: {uk: "Паролі й активні сесії зберігаються в браузері", en: "Passwords and active sessions are stored in the browser"}
+    stop:
+      - {uk: "Менеджер паролів замість браузера", en: "A password manager instead of the browser"}
+      - {uk: "Другий чинник, стійкий до фішингу, і короткі сесії", en: "A phishing-resistant second factor and short sessions"}
+    notice:
+      - {uk: "Скинути всі сесії й паролі після зараження, а не лише очистити комп’ютер", en: "After an infection, reset all sessions and passwords, not only clean the computer"}
+    iso: [A.5.17, A.5.26, A.8.5]
+    nist: [IA-5, IA-2(1), AC-12, IR-4]
+    attack: [T1555.003, T1539, T1003.001, T1056.001, T1555, T1555.005, T1056.003, T1115, T1557, T1552, T1552.008, T1003.003]
+  - id: stolen-chats
+    stage: result
+    name: {uk: "Викрадено листування з месенджера", en: "Messenger conversations stolen"}
+    weak: {uk: "Робоче листування лежить у настільному месенджері без окремого захисту", en: "Work conversations sit in a desktop messenger with no protection of their own"}
+    stop:
+      - {uk: "Вирішити, що можна обговорювати в месенджері", en: "Decide what may be discussed in a messenger"}
+      - {uk: "Не ставити настільний месенджер на комп’ютери з важливими даними", en: "No desktop messenger on computers with important data"}
+    notice:
+      - {uk: "Перевіряти прив’язані пристрої", en: "Check the linked devices"}
+    iso: [A.5.10, A.5.14, A.8.1, A.8.12]
+    nist: [AC-20, PL-4, CM-7, SC-28]
+    attack: []
+  - id: files-out
+    stage: result
+    name: {uk: "Винесено файли", en: "Files taken out"}
+    weak: {uk: "Файли можна вивантажити назовні, і обсяг ніхто не бачить", en: "Files can be uploaded outside, and nobody sees how much"}
+    stop:
+      - {uk: "Доступ лише до потрібних файлів", en: "Access only to the files people need"}
+      - {uk: "Обмежити вивантаження назовні", en: "Limit uploads to the outside"}
+    notice:
+      - {uk: "Сповіщення про великі вивантаження", en: "Alerts about large uploads"}
+    iso: [A.5.15, A.8.3, A.8.12, A.8.16]
+    nist: [AC-3, AC-6, SC-7(10), SI-4]
+    attack: [T1005, T1567, T1114, T1113, T1041, T1083, T1119, T1048, T1048.001, T1048.003, T1567.002, T1560, T1560.001, T1074.001, T1025, T1114.002, T1114.003, T1530, T1039, T1213.006]
+  - id: systems-destroyed
+    stage: result
+    name: {uk: "Знищено системи", en: "Systems destroyed"}
+    weak: {uk: "Копії доступні з тієї самої мережі, а відновлення не перевіряли", en: "Backups are reachable from the same network, and restoring was never tested"}
+    stop:
+      - {uk: "Копія поза мережею, яку зловмисник не може видалити", en: "A copy off the network that an attacker cannot delete"}
+      - {uk: "Перевірене відновлення й план роботи без систем", en: "Tested recovery and a plan for working without the systems"}
+    notice:
+      - {uk: "Сповіщення про масові зміни", en: "Alerts about mass changes"}
+    iso: [A.5.29, A.5.30, A.8.13]
+    nist: [CP-9, CP-10, CP-4, CP-2]
+    attack: [T1486, T1485, T1529, T1561, T1561.001, T1561.002, T1495]
+  - id: crypto-mining
+    stage: result
+    name: {uk: "Чужий видобуток криптовалюти", en: "Cryptocurrency mined on your computers"}
+    weak: {uk: "Навантаження на комп’ютери ніхто не відстежує", en: "Nobody tracks the load on the computers"}
+    stop:
+      - {uk: "Дозволити запуск лише відомих програм", en: "Allow only known programs to run"}
+    notice:
+      - {uk: "Стежити за незвичним навантаженням", en: "Watch for unusual load"}
+    iso: [A.8.6, A.8.7, A.8.16]
+    nist: [CM-7(5), SI-4, AU-6]
+    attack: [T1496.001]
+  - id: site-overload
+    stage: result
+    name: {uk: "Перевантаження сайту", en: "Website overloaded"}
+    weak: {uk: "Сайт чи послуга не витримує навмисного напливу запитів", en: "A site or service cannot take a deliberate flood of requests"}
+    stop:
+      - {uk: "Захист від перевантаження в провайдера", en: "Overload protection from the provider"}
+      - {uk: "Запасна сторінка й порядок роботи без сайту", en: "A fallback page and a way to work without the site"}
+    notice:
+      - {uk: "Стежити за доступністю ззовні", en: "Watch availability from outside"}
+    iso: [A.5.30, A.8.6, A.8.14, A.8.20]
+    nist: [SC-5, CP-2, SI-4]
+    attack: [T1498, T1499]
+
+# Rows for a risk register. causes: the weaknesses and the scenarios that use them. measures: what lowers the risk.
+# examples: older attacks of this kind. only: shown only to organisations with these victims in "seen".
+risks:
+  - id: outside-control
+    name: {uk: "Сторонній керує робочим комп’ютером", en: "An outsider controls a work computer"}
+    short: {uk: "Чуже керування", en: "Outside control"}
+    text: {uk: "Через обман або заражену програму зловмисник отримує віддалене керування комп’ютером працівника і доступ до всього, що доступно працівникові.", en: "Through deception or an infected program an attacker gains remote control of an employee's computer and access to everything the employee can reach."}
+    assets: {uk: "Робочі комп’ютери, облікові записи", en: "Work computers, accounts"}
+    causes:
+      - {uk: "Користувач може запустити або встановити невідому програму", en: "Users can run or install an unknown program", scenarios: [disguised-file, fake-program, pasted-command, system-tools, phone-app, inside-program, crypto-mining, usb-drive, remote-tool, physical-access]}
+      - {uk: "Підробленого листа чи співрозмовника не розпізнають", en: "People do not recognise a forged email or a false contact", scenarios: [spoofed-email, hacked-mailbox, messenger-chat, hacked-website]}
+      - {uk: "Вихідні з’єднання комп’ютерів не обмежено", en: "Outgoing connections of computers are not limited", scenarios: [hidden-control, autostart]}
+      - {uk: "Програми не оновлено, захист можна вимкнути", en: "Programs are out of date, protection can be switched off", scenarios: [document-exploit, protection-off, exposed-service]}
+    measures:
+      - {uk: "Запуск лише дозволених програм", en: "Only allowed programs run", iso: [A.8.7, A.8.19]}
+      - {uk: "Навчання й перевірка через інший канал", en: "Training, and checking through another channel", iso: [A.6.3, A.6.8]}
+      - {uk: "Обмеження й нагляд за вихідним трафіком", en: "Outgoing traffic limited and watched", iso: [A.8.16, A.8.20, A.8.23]}
+      - {uk: "Вчасні оновлення", en: "Timely updates", iso: [A.8.8]}
+    attacks: [fake-charity, fresh-vulnerability, protection-tool, humanitarian-aid, course-certificate, five-entries, order-with-attachments, fake-check]
+  - id: stolen-sign-in
+    name: {uk: "Чужий вхід у пошту й системи з викраденим паролем", en: "Someone signs in to mail and systems with a stolen password"}
+    short: {uk: "Чужий вхід", en: "Someone else's sign-in"}
+    text: {uk: "Зловмисник викрадає паролі й відкриті сесії з браузера і заходить у пошту та системи від імені працівника.", en: "An attacker steals passwords and open sessions from a browser and enters mail and systems as the employee."}
+    assets: {uk: "Облікові записи, пошта, хмарні сервіси", en: "Accounts, mail, cloud services"}
+    causes:
+      - {uk: "Паролі й сесії зберігаються в браузері", en: "Passwords and sessions are stored in the browser", scenarios: [stolen-passwords, browser-extension]}
+      - {uk: "Вхід не захищено другим чинником", en: "Sign-in is not protected by a second factor", scenarios: [hacked-mailbox, fake-sign-in, real-account]}
+      - {uk: "Після зараження сесії не скидають", en: "Sessions are not reset after an infection", scenarios: [stolen-passwords]}
+    measures:
+      - {uk: "Другий чинник, стійкий до фішингу", en: "A phishing-resistant second factor", iso: [A.8.5]}
+      - {uk: "Менеджер паролів і перелік дозволених розширень", en: "A password manager and a list of allowed extensions", iso: [A.5.17, A.8.9]}
+      - {uk: "Скидання паролів і сесій під час реагування", en: "Passwords and sessions reset during response", iso: [A.5.26]}
+    attacks: [update-the-app, humanitarian-aid, fake-check]
+  - id: leak
+    name: {uk: "Витік документів і службового листування", en: "Documents and work conversations leak"}
+    short: {uk: "Витік", en: "Leak"}
+    text: {uk: "Із зараженого комп’ютера чи телефона зловмисник виносить файли та листування з месенджера.", en: "From an infected computer or phone an attacker takes files and messenger conversations."}
+    assets: {uk: "Документи, персональні дані, месенджери, телефони", en: "Documents, personal data, messengers, phones"}
+    causes:
+      - {uk: "Працівник бачить більше файлів, ніж потрібно", en: "Employees see more files than they need", scenarios: [files-out, lateral-movement]}
+      - {uk: "Робоче листування ведуть у месенджері без правил", en: "Work is discussed in a messenger without rules", scenarios: [stolen-chats, phone-app]}
+      - {uk: "Великі вивантаження ніхто не помічає", en: "Nobody notices large uploads", scenarios: [files-out, tunnel]}
+    measures:
+      - {uk: "Доступ лише до потрібного", en: "Access only to what is needed", iso: [A.5.15, A.8.3]}
+      - {uk: "Правила для месенджерів і телефонів", en: "Rules for messengers and phones", iso: [A.5.10, A.5.14, A.8.1]}
+      - {uk: "Нагляд за вивантаженням даних", en: "Uploads of data watched", iso: [A.8.12, A.8.16]}
+    attacks: [humanitarian-aid, five-entries, fake-check]
+  - id: work-stops
+    name: {uk: "Зупинка роботи через знищення систем", en: "Work stops because systems are destroyed"}
+    short: {uk: "Зупинка роботи", en: "Work stops"}
+    text: {uk: "Зловмисник рухається мережею від одного комп’ютера і знищує системи та дані, після чого організація не може працювати.", en: "An attacker moves through the network from one computer and destroys systems and data, after which the organisation cannot work."}
+    assets: {uk: "Сервери, каталог користувачів, резервні копії", en: "Servers, user directory, backups"}
+    causes:
+      - {uk: "З одного комп’ютера видно всю мережу", en: "One computer sees the whole network", scenarios: [tunnel, lateral-movement]}
+      - {uk: "Облікові записи адміністраторів доступні зі звичайних комп’ютерів", en: "Administrator accounts are reachable from ordinary computers", scenarios: [lateral-movement]}
+      - {uk: "Немає копії поза мережею або відновлення не перевіряли", en: "No copies off the network, or recovery was never tested", scenarios: [systems-destroyed]}
+      - {uk: "Постачальник заходить у мережу без нагляду", en: "A supplier enters the network unsupervised", scenarios: [supplier]}
+    measures:
+      - {uk: "Поділ мережі", en: "A segmented network", iso: [A.8.22]}
+      - {uk: "Доступ постачальника на запит і під наглядом", en: "Supplier access on request and supervised", iso: [A.5.21]}
+      - {uk: "Окремі захищені записи адміністраторів", en: "Separate protected administrator accounts", iso: [A.8.2, A.8.5]}
+      - {uk: "Копія поза мережею і перевірене відновлення", en: "A copy off the network and tested recovery", iso: [A.8.13, A.5.30]}
+    attacks: [five-entries]
+    examples:
+      - {uk: "Атаки на операторів зв’язку, 2023", en: "Attacks on telecom operators, 2023", url: "https://cert.gov.ua/article/6123309"}
+  - id: through-us
+    name: {uk: "Через нас атакують інших", en: "Others are attacked through us"}
+    short: {uk: "Атака через нас", en: "Attack through us"}
+    text: {uk: "Наша скринька або сайт стає джерелом атаки на партнерів і відвідувачів, і ми втрачаємо їхню довіру.", en: "Our mailbox or site becomes the source of an attack on partners and visitors, and we lose their trust."}
+    assets: {uk: "Пошта, публічний сайт, репутація", en: "Mail, public website, reputation"}
+    causes:
+      - {uk: "Скриньку захищено лише паролем", en: "The mailbox is protected only by a password", scenarios: [hacked-mailbox]}
+      - {uk: "Сайт не оновлюють, чужого коду на ньому не помічають", en: "The site is not updated, and foreign code on it goes unnoticed", scenarios: [hacked-website]}
+    measures:
+      - {uk: "Другий чинник для кожної скриньки", en: "A second factor for every mailbox", iso: [A.8.5]}
+      - {uk: "Оновлення сайту й перевірка змін", en: "Site updates and review of changes", iso: [A.8.8, A.8.16, A.8.26]}
+    attacks: [update-the-app, humanitarian-aid, course-certificate, five-entries, fake-check]
+  - id: payment
+    name: {uk: "Несанкціонований платіж", en: "Unauthorised payment"}
+    short: {uk: "Чужий платіж", en: "Someone else's payment"}
+    text: {uk: "Зловмисник, який керує комп’ютером бухгалтера, надсилає платіж з рахунку організації.", en: "An attacker who controls an accountant's computer sends a payment from the organisation's account."}
+    assets: {uk: "Рахунки, ключі підпису, комп’ютер бухгалтера", en: "Accounts, signature keys, the accountant's computer"}
+    causes:
+      - {uk: "Платіж можна надіслати без другого підтвердження", en: "A payment can be sent without a second confirmation", scenarios: []}
+      - {uk: "Ключ підпису постійно під’єднано", en: "The signature key stays connected all the time", scenarios: []}
+      - {uk: "З того самого комп’ютера читають пошту", en: "The same computer is used to read mail", scenarios: [spoofed-email, fake-program, remote-tool]}
+    measures:
+      - {uk: "Підтвердження другою особою або іншим каналом", en: "Confirmation by a second person or another channel", iso: [A.5.3]}
+      - {uk: "Ключ на окремому носії, лише на час підпису", en: "The key on a separate device, only while signing", iso: [A.5.17]}
+      - {uk: "Окремий пристрій для платежів", en: "A separate device for payments", iso: [A.8.1]}
+    attacks: []
+    examples:
+      - {uk: "Лист «від податкової», 2024", en: "Email “from the tax office”, 2024", url: "https://cert.gov.ua/article/6281202"}
+      - {uk: "Атаки на бухгалтерів, 2024", en: "Attacks on accountants, 2024", url: "https://cert.gov.ua/article/6279366"}
+  - id: site-down
+    name: {uk: "Недоступність сайту й онлайн-послуг", en: "Website and online services unavailable"}
+    short: {uk: "Сайт недоступний", en: "Site unavailable"}
+    text: {uk: "Зловмисник навмисно перевантажує сайт чи послугу, і нею не можна користуватися.", en: "An attacker deliberately overloads a site or service so that nobody can use it."}
+    assets: {uk: "Публічний сайт, онлайн-послуги", en: "Public website, online services"}
+    causes:
+      - {uk: "Сайт не витримує навмисного напливу запитів", en: "The site cannot take a deliberate flood of requests", scenarios: [site-overload]}
+    measures:
+      - {uk: "Захист від перевантаження і запасна сторінка", en: "Overload protection and a fallback page", iso: [A.8.14, A.8.20]}
+      - {uk: "Порядок роботи без сайту", en: "A way to work without the site", iso: [A.5.30]}
+    attacks: []
+    examples:
+      - {uk: "Атаки на сайти банків і держорганів, 2022", en: "Attacks on the sites of banks and state bodies, 2022", url: "https://cert.gov.ua/article/37139"}
+  - id: supply-stops
+    name: {uk: "Зупинка постачання енергії, води чи тепла", en: "Supply of energy, water or heat stops"}
+    short: {uk: "Зупинка постачання", en: "Supply stops"}
+    text: {uk: "Через постачальника або офісну мережу зловмисник дістається систем керування і зупиняє постачання.", en: "Through a supplier or the office network an attacker reaches the control systems and stops the supply."}
+    assets: {uk: "Системи керування процесом, підключення постачальників", en: "Process control systems, supplier connections"}
+    only: [critical]
+    causes:
+      - {uk: "Постачальник має постійний віддалений доступ", en: "The supplier has standing remote access", scenarios: [supplier]}
+      - {uk: "Мережу керування видно з офісної", en: "The control network is visible from the office network", scenarios: [lateral-movement]}
+      - {uk: "Ручну роботу не відпрацьовано", en: "Manual operation has not been practised", scenarios: [systems-destroyed]}
+    measures:
+      - {uk: "Доступ постачальника на запит і під наглядом", en: "Supplier access on request and supervised", iso: [A.5.21, A.8.2]}
+      - {uk: "Окрема мережа керування", en: "A separate control network", iso: [A.8.22]}
+      - {uk: "Ручні процедури й копії поза мережею", en: "Manual procedures and copies off the network", iso: [A.5.30, A.8.13]}
+    attacks: []
+    examples:
+      - {uk: "План диверсії на підприємствах, 2024", en: "Planned sabotage of utilities, 2024", url: "https://cert.gov.ua/article/6278706"}
+      - {uk: "Атака на енергетиків, 2022", en: "Attack on an energy company, 2022", url: "https://cert.gov.ua/article/39518"}
+
+# Attacks described step by step in one report. seen: whom it hit, or any. paths: one per way in, with the scenario of each step.
+attacks:
+  - id: fake-charity
+    name: {uk: "Фальшивий благодійний фонд", en: "Fake charity"}
+    text: {uk: "Зловмисник, що видає себе за благодійний фонд, довго листується з людиною в месенджері, переконує її відкрити «документи» й отримує віддалений доступ до комп’ютера.", en: "An attacker posing as a charity talks with a person in a messenger for a long time, persuades them to open “documents” and gains remote access to the computer."}
+    group: "UAC-0190"
+    who: {uk: "CERT-UA із середньою впевненістю пов’язує з Void Blizzard", en: "Void Blizzard, says CERT-UA with medium confidence"}
+    when: {uk: "жовтень 2025 – січень 2026", en: "October 2025 – January 2026"}
+    target: {uk: "Сили оборони", en: "Defence Forces"}
+    unknown: {uk: "що зловмисники робили після зараження й що здобули", en: "what the attackers did after the infection and what they obtained"}
+    seen: [defence]
+    sources: ["https://cert.gov.ua/article/6286942"]
+    paths:
+      - name: null
+        steps:
+          - {scenario: messenger-chat, uk: "Пишуть від імені фонду, з українського номера, українською, зокрема голосом і відео", en: "They write as a charity, from a Ukrainian number, in Ukrainian, also by voice and video"}
+          - {scenario: disguised-file, uk: "Архів із паролем, а в ньому програма, названа як документ", en: "A password-protected archive with a program named like a document"}
+          - {scenario: autostart, uk: "Запис автозапуску в реєстрі", en: "A startup entry in the registry"}
+          - {scenario: hidden-control, uk: "Керування через WebSocket і MQTT, адреса сервера – на публічному сайті для нотаток", en: "Control over WebSocket and MQTT, with the server address on a public notes site"}
+  - id: fresh-vulnerability
+    name: {uk: "Свіжа вразливість у листі від відомства", en: "Fresh vulnerability in an email from a state agency"}
+    text: {uk: "Зловмисник надсилає органам влади документ, що використовує щойно оприлюднену вразливість офісного пакета, закріплюється на комп’ютері й керує ним через законне хмарне сховище.", en: "An attacker sends state bodies a document that exploits a newly disclosed office suite vulnerability, stays on the computer and controls it through a legitimate cloud storage."}
+    group: "UAC-0001"
+    who: {uk: "APT28", en: "APT28"}
+    when: {uk: "січень – лютий 2026", en: "January – February 2026"}
+    target: {uk: "Центральні органи влади; окремо – організації в країнах ЄС", en: "Central state bodies; separately, organisations in EU countries"}
+    unknown: {uk: "чи були успішні зараження і якою була мета", en: "whether any infection succeeded and what the goal was"}
+    seen: [state]
+    sources: ["https://cert.gov.ua/article/6287250"]
+    paths:
+      - name: null
+        steps:
+          - {scenario: spoofed-email, uk: "Лист від імені метеослужби більш ніж на 60 адрес", en: "An email in the name of the weather service to more than 60 addresses"}
+          - {scenario: document-exploit, uk: "Документ використовує вразливість офісного пакета, оприлюднену за кілька днів до того", en: "The document exploits an office suite vulnerability disclosed a few days earlier"}
+          - {scenario: inside-program, uk: "Підміна системного компонента: провідник сам завантажує чужу бібліотеку", en: "A system component is swapped, so the file manager itself loads someone else's library"}
+          - {scenario: autostart, uk: "Заплановане завдання", en: "A scheduled task"}
+          - {scenario: hidden-control, uk: "Керування через законне хмарне сховище", en: "Control through a legitimate cloud storage"}
+  - id: update-the-app
+    name: {uk: "«Оновіть застосунок» від органу влади", en: "“Update the app” from a state body"}
+    text: {uk: "Зловмисник від імені органу влади просить оновити відомий застосунок, а замість нього людина запускає програму, що викрадає паролі й дані.", en: "An attacker posing as a state body asks people to update a well-known app; they launch a program that steals passwords and data instead."}
+    group: "UAC-0252"
+    who: {uk: "пов’язують з учасниками каналу PalachPro", en: "linked to members of the PalachPro channel"}
+    when: {uk: "з січня 2026", en: "since January 2026"}
+    target: {uk: "Користувачі цивільних і військових застосунків", en: "Users of civilian and military apps"}
+    unknown: {uk: "що саме викрали і скільки постраждалих", en: "what exactly was stolen and how many were affected"}
+    seen: [any]
+    sources: ["https://cert.gov.ua/article/6287707"]
+    paths:
+      - name: {uk: "Архів у листі", en: "Archive in the email"}
+        steps:
+          - {scenario: spoofed-email, uk: "Лист від імені центрального органу чи обладміністрації: оновіть застосунок", en: "An email in the name of a central body or a regional administration: update the app"}
+          - {scenario: disguised-file, uk: "В архіві програма", en: "A program in the archive"}
+      - name: {uk: "Вразливий сайт", en: "Vulnerable website"}
+        steps:
+          - {scenario: spoofed-email, uk: "Лист із посиланням", en: "An email with a link"}
+          - {scenario: hacked-website, uk: "Посилання веде на законний сайт із вразливістю, через яку виконується чужий скрипт", en: "The link leads to a legitimate site with a vulnerability that runs someone else's script"}
+          - {scenario: disguised-file, uk: "Скрипт завантажує програму", en: "The script downloads the program"}
+      - name: {uk: "Далі", en: "Then"}
+        steps:
+          - {scenario: stolen-passwords, uk: "Програма для викрадення паролів і даних", en: "A program that steals passwords and data"}
+  - id: protection-tool
+    name: {uk: "«Засіб захисту» від імені CERT-UA", en: "“Protection tool” in the name of CERT-UA"}
+    text: {uk: "Зловмисник від імені органу кібербезпеки пропонує встановити засіб захисту, який насправді дає йому повне керування комп’ютером.", en: "An attacker posing as the cybersecurity authority offers a protection tool that in fact gives full control of the computer."}
+    group: "UAC-0255"
+    who: {uk: "відповідальність узяв канал CyberSerp", en: "the CyberSerp channel claimed responsibility"}
+    when: {uk: "26–27 березня 2026", en: "26–27 March 2026"}
+    target: {uk: "Органи влади, медичні центри, освіта, фінанси, розробники", en: "State bodies, medical centres, education, finance, developers"}
+    unknown: {uk: "що планували робити далі: CERT-UA вважає атаку невдалою, заражено кілька особистих пристроїв", en: "what was planned next: CERT-UA considers the attack unsuccessful, a few personal devices were infected"}
+    seen: [state, health, local, education, finance, it, telecom]
+    sources: ["https://cert.gov.ua/article/6288047"]
+    paths:
+      - name: null
+        steps:
+          - {scenario: spoofed-email, uk: "Лист від імені CERT-UA і сайт-двійник", en: "An email in the name of CERT-UA and a look-alike site"}
+          - {scenario: fake-program, uk: "Архів із паролем, у ньому «засіб захисту»", en: "A password-protected archive with a “protection tool”"}
+          - {scenario: autostart, uk: "Автозапуск, реєстр або заплановане завдання", en: "Startup, the registry or a scheduled task"}
+          - {scenario: hidden-control, uk: "Повне віддалене керування комп’ютером через WebSocket", en: "Full remote control of the computer over WebSocket"}
+  - id: humanitarian-aid
+    name: {uk: "Гуманітарна допомога для лікарень і громад", en: "Humanitarian aid for hospitals and communities"}
+    text: {uk: "Зловмисник листом про гуманітарну допомогу заражає комп’ютер лікарні чи громади, через тунель оглядає мережу й викрадає паролі з браузера та листування з месенджера.", en: "With an email about humanitarian aid an attacker infects a computer of a hospital or a community, looks around the network through a tunnel and steals browser passwords and messenger conversations."}
+    group: "UAC-0244"
+    who: {uk: "походження не названо", en: "origin not named"}
+    when: {uk: "березень – квітень 2026", en: "March – April 2026"}
+    target: {uk: "Лікарні, екстрена допомога, місцеве самоврядування; оператори дронів", en: "Hospitals, emergency care, local authorities; drone operators"}
+    unknown: {uk: "куди передали дані й скільки постраждалих", en: "where the data went and how many were affected"}
+    seen: [health, local, state, defence]
+    sources: ["https://cert.gov.ua/article/6288271"]
+    paths:
+      - name: {uk: "Лікарні й громади", en: "Hospitals and communities"}
+        steps:
+          - {scenario: spoofed-email, uk: "Лист про гуманітарну допомогу", en: "An email about humanitarian aid"}
+          - {scenario: hacked-website, uk: "Сторінка неіснуючої організації або законний вразливий сайт", en: "A page of an organisation that does not exist, or a legitimate vulnerable site"}
+          - {scenario: disguised-file, uk: "Ярлик в архіві", en: "A shortcut in an archive"}
+          - {scenario: system-tools, uk: "Системний засіб відкриває віддалену сторінку й завантажує програму", en: "A system tool opens a remote page and downloads a program"}
+          - {scenario: autostart, uk: "Заплановане завдання", en: "A scheduled task"}
+      - name: {uk: "Оператори дронів", en: "Drone operators"}
+        steps:
+          - {scenario: messenger-chat, uk: "«Оновлення» робочої програми в Signal", en: "An “update” of a work program in Signal"}
+          - {scenario: inside-program, uk: "Поруч із програмою – чужа бібліотека", en: "Someone else's library next to the program"}
+      - name: {uk: "Далі", en: "Then"}
+        steps:
+          - {scenario: inside-program, uk: "Код усередині законного процесу", en: "Code inside a legitimate process"}
+          - {scenario: hidden-control, uk: "Адресу сервера беруть з каналу в Telegram", en: "The server address is taken from a Telegram channel"}
+          - {scenario: lateral-movement, uk: "Сканування мережі", en: "Network scanning"}
+          - {scenario: tunnel, uk: "Тунелі всередину мережі", en: "Tunnels into the network"}
+          - {scenario: stolen-passwords, uk: "Паролі з браузера", en: "Browser passwords"}
+          - {scenario: stolen-chats, uk: "Дані WhatsApp", en: "WhatsApp data"}
+          - {scenario: crypto-mining, uk: "В одному випадку – видобуток криптовалюти", en: "In one case, cryptocurrency mining"}
+  - id: course-certificate
+    name: {uk: "Сертифікат з онлайн-курсу", en: "Certificate from an online course"}
+    text: {uk: "Зловмисник зі зламаної скриньки надсилає державній організації сертифікат, скрипт з якого збирає відомості про комп’ютер і чекає на команди.", en: "From a hacked mailbox an attacker sends a state organisation a certificate; its script gathers details about the computer and waits for commands."}
+    group: "UAC-0057"
+    who: {uk: "UNC1151", en: "UNC1151"}
+    when: {uk: "з весни 2026", en: "since spring 2026"}
+    target: {uk: "Державні організації", en: "State organisations"}
+    unknown: {uk: "як зламали скриньки і якою була кінцева мета", en: "how the mailboxes were hacked and what the final goal was"}
+    seen: [state]
+    sources: ["https://cert.gov.ua/article/6315762"]
+    paths:
+      - name: null
+        steps:
+          - {scenario: hacked-mailbox, uk: "Лист зі справжньої, але зламаної скриньки: сертифікат навчальної платформи", en: "An email from a real but hacked mailbox: a certificate of a learning platform"}
+          - {scenario: disguised-file, uk: "PDF із посиланням, далі архів зі скриптом", en: "A PDF with a link, then an archive with a script"}
+          - {scenario: system-tools, uk: "Системний засіб виконує скрипт, код ховається в реєстрі", en: "A system tool runs the script, the code hides in the registry"}
+          - {scenario: hidden-control, uk: "Відомості про комп’ютер ідуть на сервер, назад приходить новий код", en: "Details of the computer go to the server, new code comes back"}
+  - id: five-entries
+    name: {uk: "П’ять входів однієї групи", en: "Five entries of one group"}
+    text: {uk: "Зловмисник заходить через заражену програму, месенджер, сайт або фальшиву співбесіду, відкриває собі внутрішні служби через тунель і рухається мережею аж до знищення систем.", en: "An attacker enters through an infected program, a messenger, a website or a fake job interview, opens internal services through a tunnel and moves through the network up to destroying systems."}
+    group: "UAC-0145"
+    who: {uk: "підкластер Sandworm", en: "a Sandworm subcluster"}
+    when: {uk: "травень – серпень 2026", en: "May – August 2026"}
+    target: {uk: "Військові, центральний орган влади, ІТ-фахівці, оператори зв’язку", en: "The military, a central state body, IT specialists, telecom operators"}
+    unknown: {uk: "чим закінчилася руйнівна атака і що було після фальшивої співбесіди", en: "how the destructive attack ended and what followed the fake interview"}
+    seen: [defence, state, it, telecom]
+    sources: ["https://cert.gov.ua/article/6318437", "https://cert.gov.ua/article/6318863"]
+    paths:
+      - name: {uk: "Торенти", en: "Torrents"}
+        steps:
+          - {scenario: fake-program, uk: "Windows і Office з торентів уже з прихованим доступом", en: "Windows and Office from torrents with hidden access already inside"}
+      - name: {uk: "Signal", en: "Signal"}
+        steps:
+          - {scenario: messenger-chat, uk: "Довге листування, «обов’язковий антивірус», гроші за виконання вказівок", en: "A long conversation, a “mandatory antivirus”, money for following instructions"}
+          - {scenario: fake-program, uk: "Людина встановлює програму", en: "The person installs the program"}
+      - name: {uk: "Зламані сайти", en: "Hacked websites"}
+        steps:
+          - {scenario: hacked-website, uk: "Фальшива перевірка «я не робот»", en: "A fake “I am not a robot” check"}
+          - {scenario: pasted-command, uk: "Людина вставляє команду", en: "The person pastes a command"}
+          - {scenario: system-tools, uk: "Скрипти збирають відомості й вирішують, чи цікава жертва", en: "Scripts gather details and decide whether the victim is of interest"}
+          - {scenario: autostart, uk: "Файл в автозавантаженні", en: "A file in startup"}
+      - name: {uk: "Телефон", en: "Phone"}
+        steps:
+          - {scenario: messenger-chat, uk: "«Захисний застосунок» у чаті", en: "A “protective app” in a chat"}
+          - {scenario: phone-app, uk: "Збирає контакти, файли й місце перебування", en: "It collects contacts, files and location"}
+          - {scenario: hidden-control, uk: "Обмін через звичайні хмарні сервіси", en: "Exchange through ordinary cloud services"}
+          - {scenario: files-out, uk: "Файли з телефона вивантажено", en: "Files uploaded from the phone"}
+      - name: {uk: "Фальшива робота", en: "Fake job"}
+        steps:
+          - {scenario: messenger-chat, uk: "Вакансія, чат, співбесіда у відео", en: "A vacancy, a chat, a video interview"}
+          - {scenario: spoofed-email, uk: "Лист із «корпоративним VPN» від адреси-двійника", en: "An email with a “corporate VPN” from a look-alike address"}
+          - {scenario: fake-program, uk: "Підроблений VPN-клієнт", en: "A forged VPN client"}
+          - {scenario: system-tools, uk: "Прихована команда під час підключення", en: "A hidden command during the connection"}
+          - {scenario: autostart, uk: "Заплановане завдання", en: "A scheduled task"}
+      - name: {uk: "Далі (торенти й Signal)", en: "Then (torrents and Signal)"}
+        steps:
+          - {scenario: tunnel, uk: "Законні SSH і Tor відкривають внутрішні служби назовні", en: "Legitimate SSH and Tor expose internal services to the outside"}
+          - {scenario: stolen-chats, uk: "Ключі й дані Signal і WhatsApp", en: "Keys and data of Signal and WhatsApp"}
+          - {scenario: files-out, uk: "Файли вивантажено", en: "Files uploaded"}
+          - {scenario: lateral-movement, uk: "Щонайменше раз – рух мережею установи", en: "At least once, movement through the institution's network"}
+          - {scenario: systems-destroyed, uk: "І руйнівна атака на її системи", en: "And a destructive attack on its systems"}
+  - id: order-with-attachments
+    name: {uk: "Розпорядження з вкладеннями", en: "Order with attachments"}
+    text: {uk: "Зловмисник надсилає «розпорядження», скрипт з якого ховається в модулі звичайного текстового редактора й довантажує нові засоби.", en: "An attacker sends an “order”; its script hides in a module of an ordinary text editor and downloads new tools."}
+    group: "UAC-0099"
+    who: {uk: "походження не названо", en: "origin not named"}
+    when: {uk: "липень 2026", en: "July 2026"}
+    target: {uk: "Не названо", en: "Not named"}
+    unknown: {uk: "кого атакували і навіщо", en: "who was attacked and why"}
+    seen: [any]
+    sources: ["https://cert.gov.ua/article/6318634"]
+    paths:
+      - name: null
+        steps:
+          - {scenario: spoofed-email, uk: "Лист із зображенням, за яким – скорочене посилання", en: "An email with a picture that hides a shortened link"}
+          - {scenario: disguised-file, uk: "Скрипт у вигляді PDF: перед розширенням багато пробілів", en: "A script that looks like a PDF, with many spaces before the extension"}
+          - {scenario: system-tools, uk: "Системний засіб виконує скрипт", en: "A system tool runs the script"}
+          - {scenario: inside-program, uk: "Текстовий редактор завантажує чужий модуль", en: "The text editor loads someone else's module"}
+          - {scenario: autostart, uk: "Завдання запускається кожні три хвилини", en: "The task runs every three minutes"}
+          - {scenario: hidden-control, uk: "Нова адреса сервера й нові засоби завантажуються ззовні", en: "A new server address and new tools are loaded from outside"}
+  - id: fake-check
+    name: {uk: "Фальшива перевірка «я не робот»", en: "Fake “I am not a robot” check"}
+    text: {uk: "Зловмисник показує на зламаному сайті фальшиву перевірку, людина сама вставляє команду, а встановлена програма викрадає паролі й відкриті сесії.", en: "On a hacked website an attacker shows a fake check, the person pastes a command themselves, and the installed program steals passwords and open sessions."}
+    group: "UAC-0277"
+    who: {uk: "походження не названо", en: "origin not named"}
+    when: {uk: "вересень 2026", en: "September 2026"}
+    target: {uk: "Відвідувачі понад ста зламаних сайтів", en: "Visitors of more than a hundred hacked websites"}
+    unknown: {uk: "хто стоїть за атакою і скільки постраждалих", en: "who is behind the attack and how many were affected"}
+    seen: [any]
+    sources: ["https://cert.gov.ua/article/6319983"]
+    paths:
+      - name: null
+        steps:
+          - {scenario: hacked-website, uk: "Сторінка перевірки на зламаному сайті, лише для Windows і переходів з пошуку", en: "A check page on a hacked site, only for Windows and for visits from a search engine"}
+          - {scenario: pasted-command, uk: "Людина вставляє команду", en: "The person pastes a command"}
+          - {scenario: system-tools, uk: "Встановлення пакета з віддаленого сервера", en: "A package is installed from a remote server"}
+          - {scenario: protection-off, uk: "Обхід захисту через вразливий драйвер і винятки", en: "Protection is bypassed through a vulnerable driver and exclusions"}
+          - {scenario: inside-program, uk: "Чужа бібліотека поруч із законною програмою", en: "Someone else's library next to a legitimate program"}
+          - {scenario: autostart, uk: "Заплановане завдання", en: "A scheduled task"}
+          - {scenario: browser-extension, uk: "Розширення, що видає себе за редактор документів", en: "An extension posing as a document editor"}
+          - {scenario: hidden-control, uk: "Керування через HTTP і браузер", en: "Control over HTTP and through the browser"}
+          - {scenario: stolen-passwords, uk: "Паролі, сесії, криптогаманці", en: "Passwords, sessions, crypto wallets"}
+          - {scenario: files-out, uk: "Доступ до файлів комп’ютера", en: "Access to the files of the computer"}
+
+# Tools open to anyone, so every reader gets what they can do. attack_id: its techniques come from threat-groups.json.
+free_tools:
+  - name: ARTEX
+    attack_id: S9069
+    text: {uk: "Платформа, у якій ШІ-агенти самі шукають вхід, викрадають облікові дані й рухаються мережею. Техніки відомі, але все йде швидко й кількома шляхами одразу.", en: "A platform where AI agents look for an entry, steal credentials and move through the network by themselves. The techniques are known, but everything goes fast and several ways at once."}
+  - name: Flipper Zero
+    attack: [T1200]
+    text: {uk: "Кишеньковий пристрій: копіює перепустки й радіосигнали, вдає з себе клавіатуру. Потребує бути поруч.", en: "A pocket device that copies passes and radio signals and poses as a keyboard. Someone has to be nearby."}
+
+# Groups that Beket only names, described here from the state's half-year review (second half of 2025,
+# https://cip.gov.ua/services/cm/api/attachment/download?id=74645), and the way in where Beket's record has none. The last
+# month of activity comes from threat-groups.json ("activity"). scenarios adds to those that follow from the techniques.
+groups:
+  - {name: UAC-0232, sectors: [state], scenarios: [spoofed-email, disguised-file, files-out, hidden-control], path: {uk: "Лист із посиланням на фальшивий сайт обласної адміністрації; далі краде дані й лишає прихований доступ", en: "Email with a link to a fake site of a regional administration; then steals data and leaves hidden access"}}
+  - {name: UAC-0233, sectors: [], scenarios: [exposed-service], path: {uk: "Вразливості вебпошти: досить отримати лист, нічого не відкриваючи", en: "Webmail vulnerabilities: receiving the email is enough, nothing has to be opened"}}
+  - {name: UAC-0250, sectors: [], scenarios: [exposed-service, stolen-passwords, files-out], path: {uk: "Вразливості поштового сервера: забирає листи, резервні коди другого чинника й паролі застосунків", en: "Mail server vulnerabilities: takes emails, backup codes of the second factor and app passwords"}}
+  - {name: UAC-0238, sectors: [local], scenarios: [exposed-service, systems-destroyed], path: {uk: "Віддалений доступ, відкритий в інтернет; шифрує комп’ютери й видаляє копії", en: "Remote access open to the internet; encrypts computers and deletes backups"}}
+  - {name: UAC-0243, sectors: [], scenarios: [exposed-service, systems-destroyed, tunnel, files-out], path: {uk: "Вразливий сервер спільної роботи; шифрує дані, виносить файли через хмарні тунелі", en: "A vulnerable collaboration server; encrypts data and takes files out through cloud tunnels"}}
+  - {name: UAC-0194}
+  - {name: UAC-0020, scenarios: [], path: {uk: "Лист з архівом під паролем або файлом довідки; далі краде документи, паролі браузерів і дані месенджерів", en: "Email with a password-protected archive or a help file; then steals documents, browser passwords and messenger data"}}
+  - {name: Winter Vivern, scenarios: [], path: {uk: "Сайт, схожий на сайт відомства, пропонує «сканер вірусів»; далі краде файли й робить знімки екрана", en: "A site that looks like that of a state agency offers a “virus scanner”; then steals files and takes screenshots"}}
+
+# Named by MITRE ATT&CK as active against this country, but no report about an attack here was read; not on the heat map
+not_read: [RedCurl, Silence]

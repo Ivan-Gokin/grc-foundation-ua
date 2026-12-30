@@ -40,8 +40,8 @@ export function discussLinks(src, lead) {
   const start = `${repo}/discussions/new?category=${encodeURIComponent(CFG.discussions)}&title=${encodeURIComponent(`${src.id}: ${rawRef(src)}`)}&body=${encodeURIComponent(fmt(t("discussBody"), sourceRef(src), page))}`;
   return `${lead || ""}<span class="discuss">${esc(t("discussAct"))}: <a href="${esc(find)}" target="_blank" rel="noopener">${esc(t("discussFind"))}</a> · <a href="${esc(start)}" target="_blank" rel="noopener">${esc(t("discussStart"))}</a></span>`;
 }
-export const scHref = (o = {}) => {
-  const p = new URLSearchParams({ lang: S.lang });
-  Object.entries(o).forEach(([k, v]) => { if (v) p.set(k, v); });
-  return `scenarios#${p}`;
+// the page of threats: a tab, or one scenario, risk or attack (id), for the reader's profile or another one (s)
+export const thHref = (o = {}) => {
+  const s = o.s || S.sectors.join(","), p = new URLSearchParams({ ...(o.tab ? { tab: o.tab } : {}), ...(o.id ? { id: o.id } : {}), ...(s ? { s } : {}) });
+  return `scenarios#${p.toString().replace(/%2C/g, ",")}`;
 };

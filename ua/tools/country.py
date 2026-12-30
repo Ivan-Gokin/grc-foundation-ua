@@ -61,7 +61,6 @@ WORDS = (r"\bUkraine\b|Україн[аиіуо]|Держспецзв|\bSSSCIP\b|
          r"|\bДСТУ\b|\bСТД\b|\bДСК\b|\bДІР\b|CERT-UA|zakon\.rada|cip\.gov\.ua|\bnd_tzi\b|\bdstu\b|\bssscip|\bcmu_|\bnbu_")
 
 
-CSIRT = "CERT-UA"  # whose advisories the risk scenarios are counted by
 
 
 def own_copy(url):

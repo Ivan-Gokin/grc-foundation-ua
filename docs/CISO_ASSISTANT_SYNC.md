@@ -2,7 +2,7 @@
 
 [Українською](CISO_ASSISTANT_SYNC.uk.md)
 
-ISMS Kreslenyk publishes a [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) library for each mapped act, its mapping to ISO/IEC 27001:2022 and NIST CSF 2.0, and the cyber risk scenarios. When an act is amended, a mapping reviewed or a scenario added, the library's version goes up. CISO Assistant does not check our site by itself, so `ciso_assistant_sync.py` does it for you: it compares the versions on the site with those in your instance, uploads the newer ones and applies the update, as the **Update** button in CISO Assistant's library catalog does.
+ISMS Kreslenyk publishes a [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) library for each mapped act, and its mapping to ISO/IEC 27001:2022 and NIST CSF 2.0. When an act is amended or a mapping reviewed, the library's version goes up. CISO Assistant does not check our site by itself, so `ciso_assistant_sync.py` does it for you: it compares the versions on the site with those in your instance, uploads the newer ones and applies the update, as the **Update** button in CISO Assistant's library catalog does.
 
 The script runs on your side, on a schedule. The site never reaches your instance and never sees your token.
 
@@ -49,7 +49,7 @@ What these checks guarantee and what they do not: [SECURITY.md](../SECURITY.md).
 4. **Run it.** `python3 ciso_assistant_sync.py` updates what you have loaded. To load more:
 
    ```sh
-   python3 ciso_assistant_sync.py --add ua-nbu-95-2017 risk-scenarios   # an act brings its mapping
+   python3 ciso_assistant_sync.py --add ua-nbu-95-2017   # an act brings its mapping
    python3 ciso_assistant_sync.py --add all                             # every Kreslenyk library
    ```
 
@@ -112,6 +112,6 @@ To review changes before they land, run with `--dry-run` on the schedule and app
 
 ## How it works
 
-The build publishes `data/ciso-assistant/index.json`: every library with its file, URN, version, kind, dependencies, change note and sha256; the release workflow attests the index, the libraries and this script (`.github/workflows/site.yml`). The script reads the index, lists the loaded libraries from `GET /api/loaded-libraries/`, uploads each newer file to `POST /api/stored-libraries/upload/` and applies it with `GET /api/loaded-libraries/<urn>/update/`. Acts go first, then the risk scenarios, then the mappings, because a mapping library depends on its act (and on CISO Assistant's own ISO/IEC 27001 and CSF 2.0 libraries, which ship with it). `engine/scripts/test_ciso_assistant_sync.py` runs it against a stand-in instance in CI.
+The build publishes `data/ciso-assistant/index.json`: every library with its file, URN, version, kind, dependencies, change note and sha256; the release workflow attests the index, the libraries and this script (`.github/workflows/site.yml`). The script reads the index, lists the loaded libraries from `GET /api/loaded-libraries/`, uploads each newer file to `POST /api/stored-libraries/upload/` and applies it with `GET /api/loaded-libraries/<urn>/update/`. Acts go first, then the mappings, because a mapping library depends on its act (and on CISO Assistant's own ISO/IEC 27001 and CSF 2.0 libraries, which ship with it). `engine/scripts/test_ciso_assistant_sync.py` runs it against a stand-in instance in CI.
 
 It has been checked against CISO Assistant's source, not yet against a live instance: if a call fails on yours, [open an issue](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues) with the report.

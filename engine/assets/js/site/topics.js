@@ -5,7 +5,7 @@ import { drawApplicable } from "./chains.js";
 import { D, ICON_LOCK, L, ORG_FWS, S, SCEN, SCEN_WIP, esc, fmt, t, uniq, wipBadge } from "./core.js";
 import { driversBody, gapRows, gapsHtml } from "./controls.js";
 import { ensureTexts } from "./data.js";
-import { actHref, craftHref, mappingHref } from "./links.js";
+import { actHref, craftHref, mappingHref, thHref } from "./links.js";
 import {
   E, MANDATORY, WITH_REC, confBadge, confBadgeOf, confOf, controlName, driversFor, euPlan, expandedSectors, fwLabel, fwRow,
   groundsBadge, groundsOf, hasReq, issuerOf, listedActs, planWhen, provisionVisible, sParam, shortRef, sourceRef, termHit,
@@ -16,22 +16,19 @@ import { bindTextFolds, drawProfile, textFold } from "./path.js";
 import { CR, CRAFT_STEPS, W, lawCount, markDirty, recFw } from "./profile.js";
 import { render } from "./render.js";
 import { dataStatus } from "./reviews.js";
-import { SC, loadScenarios, rkIso, scData, scLegalActs, scRegPicked } from "./scenarios.js";
-import { craftRows, isLocked, isPicked, rkChosen, setPicked, withSystems } from "./soa.js";
+import { craftRows, isLocked, isPicked, setPicked, withSystems } from "./soa.js";
 import { levelTitle } from "./ui.js";
 
 const TOPIC_ACTS = "obligations", TOPIC_RISK = "risk"; // the topics that hold the acts and the threats
-export const TOPIC_FILTERS = ["all", "required", "recommended", "off", "risks"];
+export const TOPIC_FILTERS = ["all", "required", "recommended", "off"];
 const OPEN_T = new Set(); // topics the reader opened, kept while the page is used
 const topicOf = (fw, id) => D.topicOf[`${fw}|${id}`];
 
 export function drawTopics(box) {
   const redraw = () => { if (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "isms") redrawHere(); };
-  if (!scData) loadScenarios().then(redraw).catch(() => {});
   if (!D.texts) ensureTexts().then(() => { if (list.isConnected && list.querySelector("details.topic[open]")) redraw(); }).catch(() => {}); // what is open is drawn again with its texts
-  const rows = craftRows(), risks = riskMap(), fw = fwRow(S.fw);
+  const rows = craftRows(), fw = fwRow(S.fw);
   if (S.topicNew) { OPEN_T.add(S.topic); S.anchor = S.anchor || `topic-${S.topic}`; S.topicNew = false; CR.soaFilter = "all"; } // a link to one topic; no filter may hide it
-  if (CR.soaFilter === "risks" && !(risks && risks.size)) CR.soaFilter = "all";
   const ds = rows.flatMap((r) => r.ds);
   const byLaw = rows.filter((r) => r.kind === "required").length;
   const otherFw = ORG_FWS.find((x) => x !== S.fw), otherN = byLaw ? 0 : lawCount(otherFw);
@@ -40,10 +37,9 @@ export function drawTopics(box) {
       ${ds.length ? dataStatus(ds) : ""}
       ${byLaw ? "" : `<p class="craft-notice">${esc(fmt(t("soaNoLaw"), fwLabel(fw)))}${otherN ? ` <button type="button" class="link-btn" id="soa-switch">${esc(fmt(t("soaSwitch"), fwLabel(fwRow(otherFw)), otherN))}</button>` : ""}</p>`}
       <div class="craft-card level-pane level-org">${levelTitle(t("levelOrg"), fwLabel(fw), t(S.fw === "csf-2.0" ? "levelProfile" : "levelSoa"), "")}
-      <div class="soa-tools"><span class="soa-filter" role="group" aria-label="${esc(t("soaShow"))}"><span class="muted">${esc(t("soaShow"))}:</span>${TOPIC_FILTERS.filter((f) => f !== "risks" || (risks && risks.size)).map((f) =>
+      <div class="soa-tools"><span class="soa-filter" role="group" aria-label="${esc(t("soaShow"))}"><span class="muted">${esc(t("soaShow"))}:</span>${TOPIC_FILTERS.map((f) =>
     `<button type="button" class="rv-pill" data-sf="${f}">${esc(t("soaF_" + f))} <span class="soa-fn" data-fn="${f}"></span></button>`).join("")}</span>
         <span class="soa-fold"><button type="button" class="link-btn" id="tp-open"></button><button type="button" class="link-btn" id="pick-all">${esc(t("soaPickAll"))}</button><button type="button" class="link-btn" id="pick-none">${esc(t("soaPickNone"))}</button></span></div>
-      ${risks && risks.size ? `<div class="soa-risk" id="soa-risk-line"></div>` : ""}
       <div class="topics" id="topics"></div></div>
       <div class="soa-bar" role="region" aria-label="${esc(t(withSystems() ? "ps_systems" : "ps_take"))}"><span class="soa-bar-count"><span class="level-count" id="bar-count"></span></span>
         <a class="btn btn-primary" id="to-next" href="${craftHref(withSystems() ? "systems" : "take")}">${esc(t(withSystems() ? "tpToSystems" : "tpToTake"))}</a></div>`;
@@ -52,10 +48,10 @@ export function drawTopics(box) {
   const sw = box.querySelector("#soa-switch");
   if (sw) sw.onclick = () => { S.fw = otherFw; CR.fwChosen = true; markDirty(); render(); };
 
-  const inFilter = (r) => { const f = CR.soaFilter; return f === "all" || (f === "off" ? !isPicked(r) : f === "risks" ? risks.has(r.c.id) : r.kind === f); };
+  const inFilter = (r) => { const f = CR.soaFilter; return f === "all" || (f === "off" ? !isPicked(r) : r.kind === f); };
   const values = topicValues();
   const topics = D.topics.map((x) => ({ x, rows: rows.filter((r) => topicOf(S.fw, r.c.id) === x.id) })).filter((o) => o.rows.length);
-  const extra = { [TOPIC_ACTS]: (o) => actsHtml(gaps, fw), [TOPIC_RISK]: () => (SCEN ? threatsHtml() : SCEN_WIP ? `<div class="tp-threats wip"><p>${wipBadge()} ${esc(t("scPvTopic"))} <a href="scenarios">${esc(t("scPvSee"))}</a></p></div>` : "") };
+  const extra = { [TOPIC_ACTS]: (o) => actsHtml(gaps, fw), [TOPIC_RISK]: () => (SCEN ? `<div class="tp-threats${SCEN_WIP ? " wip" : ""}"><p>${SCEN_WIP ? `${wipBadge()} ` : ""}${esc(t("tpThreats"))} <a href="${esc(thHref())}">${esc(t("tpThreatsGo"))}</a></p></div>` : "") };
   const sum = (o) => {
     const law = o.rows.filter((r) => r.kind === "required").length, std = o.rows.filter((r) => r.kind === "standard").length;
     return `${law ? `<span class="tp-must">${ICON_LOCK} ${esc(fmt(t("tpMust"), law))}</span>` : std ? `<span class="tp-std">${esc(fmt(t("tpStd"), std))}</span>` : ""}
@@ -69,7 +65,7 @@ export function drawTopics(box) {
     const acts = uniq(o.rows.flatMap((r) => r.ds.map((m) => D.provById[m.provision_id].source_id)).concat(vs.map(prmAct)));
     return `${all && extra[o.x.id] ? extra[o.x.id](o) : ""}
       ${all && vs.length ? `<h3 class="craft-sub">${esc(t("tpValues"))}</h3>${valuesHtml(vs)}` : ""}
-      <h3 class="craft-sub">${esc(t("tpControls"))}</h3><div class="soa-list ctl-list">${shown.map((r) => rowHtml(r, risks)).join("")}</div>
+      <h3 class="craft-sub">${esc(t("tpControls"))}</h3><div class="soa-list ctl-list">${shown.map((r) => rowHtml(r)).join("")}</div>
       ${all ? docsHtml(o.x.id) : ""}
       ${all && acts.length ? `<details class="tp-src"><summary>${esc(fmt(t("tpSources"), acts.length))}</summary><ul>${acts.map((id) => D.sourceById[id]).map((src) => `<li><a href="${actHref(src)}">${esc(sourceRef(src))}</a>${confBadge(src)}</li>`).join("")}</ul></details>` : ""}`;
   };
@@ -108,19 +104,6 @@ export function drawTopics(box) {
     box.querySelectorAll("[data-sf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sf === CR.soaFilter)));
     list.querySelectorAll("[data-ts]").forEach((el) => { el.innerHTML = sum(topics.find((o) => o.x.id === el.dataset.ts)); });
     box.querySelector("#bar-count").textContent = fmt(t("tpBar"), rows.filter(isPicked).length, rows.length, byLaw);
-    riskLine();
-  };
-  // what the chosen scenarios ask for: the controls they name, how many are not picked, and one click to add them
-  const riskLine = () => {
-    const el = box.querySelector("#soa-risk-line");
-    if (!el) return;
-    const xs = rows.filter((r) => risks.has(r.c.id)), off = xs.filter((r) => !isPicked(r));
-    el.innerHTML = `<p>${esc(off.length ? fmt(t("soaRiskLine"), xs.length, off.length) : fmt(t("soaRiskLineAll"), xs.length))}</p>
-        ${off.length ? `<button type="button" class="btn" id="soa-risk-add">${esc(fmt(t("soaRiskAdd"), off.length))}</button>` : ""}
-        <button type="button" class="link-btn" id="soa-risk-show">${esc(t("soaRiskShow"))}</button>`;
-    el.querySelector("#soa-risk-show").onclick = () => { CR.soaFilter = "risks"; draw(); };
-    const add = el.querySelector("#soa-risk-add");
-    if (add) add.onclick = () => { off.forEach((r) => setPicked(r, true)); draw(); };
   };
   list.addEventListener("toggle", (e) => {
     const d = e.target;
@@ -149,13 +132,12 @@ export function drawTopics(box) {
 }
 
 // one control: the lock or the box, its name, marks; the provisions behind it open in place
-function rowHtml(r, risks) {
+function rowHtml(r) {
   const on = isPicked(r), why = r.kind === "standard" ? "soaStandard" : "soaRequired";
   const sel = isLocked(r) ? `<span class="soa-req" title="${esc(t(why))}">${ICON_LOCK}<span class="sr-only">${esc(t(why))}</span></span>`
     : `<input type="checkbox" data-pick="${esc(r.c.id)}"${on ? " checked" : ""} aria-label="${esc(fmt(t("soaPickLabel"), r.c.id))}">`;
-  const acts = uniq(r.ds.map((m) => D.provById[m.provision_id].source_id)), risk = risks && risks.get(r.c.id);
+  const acts = uniq(r.ds.map((m) => D.provById[m.provision_id].source_id));
   const mark = (r.kind === "recommended" ? `<span class="badge">${esc(t("soaRecommended"))}</span>` : "")
-    + (risk ? `<span class="badge rk-risk" title="${esc(fmt(t("soaRiskTitle"), risk.join(", ")))}">${esc(t("soaRiskBadge"))}</span>` : "")
     + uniq(r.ds.map(groundsOf).filter(Boolean)).map(groundsBadge).join("")
     // every act behind the control is of low confidence: the lock rests on them alone
     + (r.ds.length && acts.every((id) => confOf(D.sourceById[id])) ? confBadgeOf(acts.some((id) => confOf(D.sourceById[id]) === "low") ? "low" : "potential") : "");
@@ -166,15 +148,6 @@ function rowHtml(r, risks) {
     : `<div class="ctl-head soa-flat">${head}<span></span></div>`;
   return `<div class="soa-row soa-${r.kind}${on ? "" : " soa-off"}"><div class="soa-sel">${sel}</div>${main}</div>`;
 }
-// The controls the chosen scenarios name, control -> scenario ids. The scenarios name ISO/IEC 27001 controls, so only an
-// ISO SoA gets them; null until the scenarios have loaded.
-function riskMap() {
-  if (!scData || S.fw !== "iso27001-2022" || !S.sectors.length) return null;
-  const ids = scRegPicked(), m = new Map();
-  scData.scenarios.filter((x) => ids.has(x.id)).forEach((x) => rkIso(x).forEach((c) => { if (!m.has(c)) m.set(c, []); m.get(c).push(x.id); }));
-  return m;
-}
-
 // ------------------------------------------------------------------ the values the law sets, by topic
 // data/parameters.csv: a value belongs to the topic of the control its mapping points to, in either framework. It reaches
 // the reader when its provision does and its addressee, if it has one, is the reader.
@@ -266,7 +239,7 @@ function bindActs(b) {
   }));
 }
 const OPEN_F = new Set(), OPEN_C = new Set(); // folds of the acts and controls the reader has open, kept across a redraw
-// The page drawn again, after a choice or once the scenarios have loaded, with the reader where they were: the same
+// The page drawn again, after a choice, with the reader where they were: the same
 // scroll, and the same control in focus
 function redrawHere() {
   const a = document.activeElement, y = window.scrollY, top = a ? a.getBoundingClientRect().top : 0;
@@ -284,15 +257,6 @@ function redrawHere() {
   window.scrollTo(0, y);
   const el = sel && document.querySelector(sel);
   if (el) { el.focus({ preventScroll: true }); window.scrollBy(0, el.getBoundingClientRect().top - top); }
-}
-
-// ------------------------------------------------------------------ the topic of risks: who attacks organisations like the reader's
-function threatsHtml() {
-  const n = rkChosen() ? SC.reg.ids.length : 0, legal = scData ? scLegalActs() : [];
-  return `<div class="tp-threats"><p>${esc(n ? fmt(t("tpThreatsOn"), n) : t("tpThreats"))}</p>
-      <p class="tk-buttons"><a class="btn${n ? "" : " btn-primary"}" href="risks#step=scenarios&s=${sParam()}">${esc(t(n ? "tpThreatsChange" : "tpThreatsPick"))}</a>
-        <a class="btn" href="risks#step=landscape&s=${sParam()}">${esc(t("cs_landscape"))}</a></p>
-      ${legal.length ? `<p class="hint">${esc(t("rkLegalLine"))} ${legal.map((x) => `<a href="sources#act=${esc(x.id)}">${esc(shortRef(x))}</a>`).join(", ")}.</p>` : ""}</div>`;
 }
 
 // ------------------------------------------------------------------ the standard: the one that fits the profile, why, and the choice

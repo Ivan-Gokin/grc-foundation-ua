@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Data quality: how complete, how checked and how current the data is, from the repository alone.
 
-No reader's data goes into these numbers: they describe the register, the mappings, the corpus and the risk
-scenario library. build.py writes them to _site/data/quality.json for the site's «Стан даних» section;
+No reader's data goes into these numbers: they describe the register, the mappings and the corpus. build.py writes them to _site/data/quality.json for the site's «Стан даних» section;
 data/quality_history.csv keeps one row per data release, so the trend shows.
 
   python3 engine/scripts/quality.py              the current figures
@@ -27,9 +26,6 @@ What is counted:
              (data/decisions.csv) count; one written only into a caveat is not seen here
   freshness  acts whose checked edition (data/sources.csv) is the edition of the copy in corpus/
   owner      questions the reviews left to the owner (data/owner_questions.csv), open and decided
-  scenarios  the risk scenario library against its completeness rule (<country>/scenarios/README.md): an actor or a
-             confirmed lack of attribution, victimology, the attack vector, the goal, and controls derived from
-             them; scenarios from the national CSIRT's reports, from 2026, the sectors they were seen against
 """
 import csv
 import datetime as dt
@@ -40,12 +36,10 @@ from pathlib import Path
 
 from paths import CORPUS, DATA, ROOT, rules
 import mapdata  # noqa: E402
-import scenarios as sclib  # noqa: E402
 
 HISTORY = DATA / "quality_history.csv"
 HISTORY_FIELDS = ["version", "date", "beta_scope", "beta_done", "acts_in_scope", "acts_mapped", "acts_done", "acts_with_text", "mappings", "mappings_human",
-                  "acts_ai_reviewed", "acts_converged", "rows_interpretation", "acts_edition_current", "owner_open", "scenarios",
-                  "scenarios_complete", "scenarios_2026"]
+                  "acts_ai_reviewed", "acts_converged", "rows_interpretation", "acts_edition_current", "owner_open"]
 BETA_OPTIONAL_TYPES = rules().BETA_OPTIONAL_TYPES  # kinds of acts the beta target does not count
 # provisions that get mapped (BLUEPRINT 3.4); delegating and definitional ones are not
 MAPPABLE_TYPES = {"substantive", "recommendation"}
@@ -57,27 +51,6 @@ def _csv(path):
         return []
     with open(path, encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))
-
-
-def scenario_gaps(s, profiled):
-    """What a scenario still lacks under the completeness rule; an empty list means complete."""
-    gaps = []
-    if not s.get("actor"):
-        gaps.append("actor")
-    elif s["actor"] != "unattributed" and s["id"] not in profiled:
-        gaps.append("actor_profile")  # a category without the group and its attribution
-    if not (s.get("seen_uk") or s.get("seen_en")):
-        gaps.append("victimology")
-    if not (s.get("threat_action") and s.get("exploits_uk") and s.get("in_uk") and s.get("vulnerabilities") and s.get("event_uk")):
-        gaps.append("vector")
-    if not (s.get("gain") and s.get("affects")):
-        gaps.append("goal")
-    objs = s.get("objectives") or []
-    if not objs or not all(o.get("iso") and o.get("nist") for o in objs):
-        gaps.append("controls")
-    if not any(x.get("ref") and x.get("url") for x in s.get("sources") or []):
-        gaps.append("source")
-    return gaps
 
 
 def edition_state(src, rows):
@@ -152,18 +125,6 @@ def compute():
 
     owner = _csv(DATA / "owner_questions.csv")
 
-    # scenarios
-    lib = sclib.load()
-    profiled = {sid for p in lib.get("profiles", []) for sid in p.get("scenarios", [])}
-    items = []
-    for s in lib["scenarios"]:
-        srcs = s.get("sources") or []
-        items.append({"id": s["id"], "gaps": scenario_gaps(s, profiled),
-                      "cert_ua": any(str(x.get("ref", "")).startswith(rules().CSIRT) for x in srcs),
-                      "y2026": any(str(x.get("date", "")).startswith("2026") or "2026" in str(x.get("ref", "")) for x in srcs),
-                      "seen": [x for x in s.get("seen_against") or []]})
-    sc_reviews = [r for r in _csv(DATA / "reviews.csv") if r.get("framework") == "scenario"] if (DATA / "reviews.csv").exists() else []
-
     return {
         "version": meta["version"], "date": meta["date"], "computed": dt.date.today().isoformat(),
         "coverage": {"acts_in_force": len(acts), "acts_restricted": len(closed), "acts_in_scope": len(open_acts),
@@ -182,21 +143,15 @@ def compute():
         "freshness": {k: len(v) for k, v in fresh.items()},
         "owner": {"open": sum(r["status"] == "open" for r in owner), "decided": sum(r["status"] == "decided" for r in owner),
                   "dropped": sum(r["status"] == "dropped" for r in owner)},
-        "scenarios": {"total": len(items), "complete": sum(not i["gaps"] for i in items),
-                      "cert_ua": sum(i["cert_ua"] for i in items), "y2026": sum(i["y2026"] for i in items),
-                      "human_reviewed": len({r["provision_id"] for r in sc_reviews}),
-                      "sectors_seen": sorted({x for i in items for x in i["seen"] if x != "any"}),
-                      "items": items},
     }
 
 
 def history_row(q):
-    c, r, sc = q["coverage"], q["review"], q["scenarios"]
+    c, r = q["coverage"], q["review"]
     return {"version": q["version"], "date": q["date"], "beta_scope": r["beta_scope"], "beta_done": r["beta_done"], "acts_in_scope": c["acts_in_scope"], "acts_mapped": c["acts_mapped"], "acts_done": c["acts_done"],
             "acts_with_text": c["acts_with_text"], "mappings": c["mappings"], "mappings_human": r["mappings_human"],
             "acts_ai_reviewed": r["acts_ai_reviewed"], "acts_converged": r["acts_converged"], "rows_interpretation": sum(v for k, v in q["grounds"].items() if k != "text"),
-            "acts_edition_current": q["freshness"]["same"], "owner_open": q["owner"]["open"], "scenarios": sc["total"],
-            "scenarios_complete": sc["complete"], "scenarios_2026": sc["y2026"]}
+            "acts_edition_current": q["freshness"]["same"], "owner_open": q["owner"]["open"]}
 
 
 def history():
@@ -214,7 +169,7 @@ def record(q):
 
 def main():
     q = compute()
-    c, r, sc = q["coverage"], q["review"], q["scenarios"]
+    c, r = q["coverage"], q["review"]
     pct = lambda a, b: f"{a}/{b} ({round(100 * a / b) if b else 0}%)"  # noqa: E731
     print(f"{q['version']}:")
     print(f"  acts processed           {pct(c['acts_done'], c['acts_open'])} of the acts with an available text: mapped to controls "
@@ -229,11 +184,6 @@ def main():
     print(f"  on an interpretation     {pct(sum(v for k, v in q['grounds'].items() if k != 'text'), c['mappings'])} rows {q['grounds']}")
     print(f"  edition current          {pct(q['freshness']['same'], c['acts_mapped'])}; differs {q['freshness']['differs']}, unknown {q['freshness']['unknown']}")
     print(f"  owner questions          open {q['owner']['open']}, decided {q['owner']['decided']}")
-    print(f"  risk scenarios           {sc['total']}: complete {sc['complete']}, from {rules().CSIRT} {sc['cert_ua']}, from 2026 {sc['y2026']}, "
-          f"checked by a person {sc['human_reviewed']}")
-    for i in sc["items"]:
-        if i["gaps"]:
-            print(f"    {i['id']}: lacks {', '.join(i['gaps'])}")
     if "--record" in sys.argv:
         record(q)
         print(f"recorded {q['version']} in {HISTORY.relative_to(ROOT)}")

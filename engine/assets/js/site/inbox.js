@@ -3,7 +3,6 @@ import { CFG, D, L, S, app, esc, fmt, focusHeading, setTitle, store, t, uniq } f
 import { csvCell, download } from "./files.js";
 import { actHref, discussLinks, ghProfile, mappingHref } from "./links.js";
 import { controlName, fwLabel, fwRow, sourceRef, verDate } from "./model.js";
-import { SC_FW } from "./scenarios.js";
 
 // ------------------------------------------------------------------ review inbox (the maintainer's)
 // Open verdicts from reviews/, grouped for a ruling, as engine/scripts/reviews.py inbox does. The maintainer records an
@@ -32,7 +31,6 @@ function inboxData() {
   let closed = 0;
   const reviewers = new Set();
   Object.entries(D.revByLink || {}).forEach(([k, per]) => {
-    if (k.split("|")[1] === SC_FW) return; // risk scenario verdicts are shown on the scenario pages
     const all = Object.values(per);
     all.forEach((r) => reviewers.add((r.reviewer || "").toLowerCase()));
     closed += all.filter((r) => r.outcome).length;

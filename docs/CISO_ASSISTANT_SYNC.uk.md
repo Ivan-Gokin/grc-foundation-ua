@@ -2,7 +2,7 @@
 
 [English](CISO_ASSISTANT_SYNC.md)
 
-Кресленик СУІБ публікує бібліотеку [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) для кожного зіставленого акта, його зіставлення з ISO/IEC 27001:2022 і NIST CSF 2.0, а також сценарії кіберризиків. Коли до акта вносять зміни, хтось вичитує зіставлення або з'являється новий сценарій, версія бібліотеки зростає. Сам CISO Assistant наш сайт не перевіряє, тому це робить `ciso_assistant_sync.py`: він порівнює версії на сайті з тими, що є у вашому екземплярі, завантажує новіші й застосовує оновлення так само, як кнопка **Update** у каталозі бібліотек CISO Assistant.
+Кресленик СУІБ публікує бібліотеку [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) для кожного зіставленого акта, і його зіставлення з ISO/IEC 27001:2022 і NIST CSF 2.0. Коли до акта вносять зміни, або хтось вичитує зіставлення, версія бібліотеки зростає. Сам CISO Assistant наш сайт не перевіряє, тому це робить `ciso_assistant_sync.py`: він порівнює версії на сайті з тими, що є у вашому екземплярі, завантажує новіші й застосовує оновлення так само, як кнопка **Update** у каталозі бібліотек CISO Assistant.
 
 Скрипт працює на вашому боці за розкладом. Сайт не має доступу до вашого екземпляра і не бачить вашого токена.
 
@@ -49,7 +49,7 @@ gh attestation verify ciso_assistant_sync.py --repo isms-kreslenyk/isms-kresleny
 4. **Запустіть.** `python3 ciso_assistant_sync.py` оновлює те, що ви вже завантажили. Щоб додати ще:
 
    ```sh
-   python3 ciso_assistant_sync.py --add ua-nbu-95-2017 risk-scenarios   # акт підтягує своє зіставлення
+   python3 ciso_assistant_sync.py --add ua-nbu-95-2017   # акт підтягує своє зіставлення
    python3 ciso_assistant_sync.py --add all                             # усі бібліотеки Кресленика
    ```
 
@@ -112,6 +112,6 @@ jobs:
 
 ## Як це працює
 
-Під час збирання сайт публікує `data/ciso-assistant/index.json`: кожну бібліотеку з файлом, URN, версією, типом, залежностями, приміткою про зміни і sha256; робочий процес публікації атестує індекс, бібліотеки і цей скрипт (`.github/workflows/site.yml`). Скрипт читає індекс, отримує перелік завантажених бібліотек через `GET /api/loaded-libraries/`, надсилає кожен новіший файл на `POST /api/stored-libraries/upload/` і застосовує його через `GET /api/loaded-libraries/<urn>/update/`. Спершу йдуть акти, потім сценарії ризиків, потім зіставлення, бо бібліотека зіставлень залежить від свого акта (і від власних бібліотек ISO/IEC 27001 і CSF 2.0, що постачаються з CISO Assistant). У CI `engine/scripts/test_ciso_assistant_sync.py` запускає скрипт на імітації екземпляра.
+Під час збирання сайт публікує `data/ciso-assistant/index.json`: кожну бібліотеку з файлом, URN, версією, типом, залежностями, приміткою про зміни і sha256; робочий процес публікації атестує індекс, бібліотеки і цей скрипт (`.github/workflows/site.yml`). Скрипт читає індекс, отримує перелік завантажених бібліотек через `GET /api/loaded-libraries/`, надсилає кожен новіший файл на `POST /api/stored-libraries/upload/` і застосовує його через `GET /api/loaded-libraries/<urn>/update/`. Спершу йдуть акти, потім зіставлення, бо бібліотека зіставлень залежить від свого акта (і від власних бібліотек ISO/IEC 27001 і CSF 2.0, що постачаються з CISO Assistant). У CI `engine/scripts/test_ciso_assistant_sync.py` запускає скрипт на імітації екземпляра.
 
 Скрипт звірено з вихідним кодом CISO Assistant, але ще не з живим екземпляром: якщо якийсь виклик у вас не спрацює, [створіть issue](https://github.com/isms-kreslenyk/isms-kreslenyk.github.io/issues) і додайте звіт.

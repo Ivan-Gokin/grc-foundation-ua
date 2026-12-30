@@ -676,7 +676,7 @@ def views():
 
 
 # pages that show nothing without what stands after «#», and the page of the home address: not in the sitemap
-NOT_LISTED = {"home", "mapping", "text", "review", "inbox"} | (set() if scenarios_on() else set(texts.SCENARIO_VIEWS))  # an old address of a part switched off still opens the site
+NOT_LISTED = {"home", "mapping", "text", "review", "inbox"} | ({"risks"} if scenarios_on() else set(texts.SCENARIO_VIEWS))  # an old address of a part switched off still opens the site
 
 
 def apply_switch(cx):

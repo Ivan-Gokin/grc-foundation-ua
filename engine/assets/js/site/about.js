@@ -1,6 +1,6 @@
 // About, contribute, data quality and the mapping roadmap.
 import { bindMap, mapHtml } from "./bodies.js";
-import { CFG, D, HELP_IC, I18N, L, S, SCEN, esc, fmt, loadCsv, meterHtml, svgIcon, t } from "./core.js";
+import { CFG, D, HELP_IC, I18N, L, S, esc, fmt, loadCsv, meterHtml, svgIcon, t } from "./core.js";
 import { methodAnchor } from "./guide.js";
 import { homeReview } from "./home.js";
 import { ghProfile } from "./links.js";
@@ -83,14 +83,13 @@ export async function renderAbout() {
 }
 // «Стан даних»: engine/scripts/quality.py's figures for this release, with the previous release beside them
 function qualityHtml(q) {
-  const c = q.coverage, r = q.review, sc = q.scenarios;
+  const c = q.coverage, r = q.review;
   const prev = (q.history || []).filter((h) => h.version !== q.version).slice(-1)[0];
   const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : "—");
   const interp = Object.entries(q.grounds).filter(([k]) => k !== "text").reduce((n, [, v]) => n + v, 0);
   const row = (label, value, of, hint, prevVal) => `<tr><th scope="row">${esc(label)}${hint ? `<span class="hint">${esc(hint)}</span>` : ""}</th>
       <td class="ql-v"><span class="ql-bar" aria-hidden="true"><i data-width="${of ? Math.round((100 * value) / of) : 0}"></i></span><b>${esc(value)}</b> / ${esc(of)} <span class="muted">${of ? pct(value, of) : ""}</span></td>
       ${prev ? `<td class="ql-prev" data-label="${esc(prev.version)}">${prevVal !== undefined && prevVal !== "" ? esc(prevVal) : "—"}</td>` : ""}</tr>`;
-  const gapsList = sc.items.filter((i) => i.gaps.length).map((i) => `${i.id}: ${i.gaps.map((g) => t("qlGap_" + g)).join(", ")}`);
   return `<div class="table-wrap"><table class="ql-table"><thead><tr><th scope="col">${esc(t("qlMetric"))}</th><th scope="col">${esc(fmt(t("qlNow"), q.version))}</th>${prev ? `<th scope="col">${esc(fmt(t("qlPrev"), prev.version))}</th>` : ""}</tr></thead><tbody>
       ${r.beta_scope ? row(t("qlConverged"), r.beta_done, r.beta_scope, fmt(t("qlConvergedHint"), (r.acts_pending_confirmation || []).length, r.beta_todo), prev && prev.beta_done) : ""}
       ${row(t("qlConvergedAll"), r.acts_converged, c.acts_in_force, t("qlConvergedAllHint"), prev && prev.acts_converged)}
@@ -101,9 +100,7 @@ function qualityHtml(q) {
       ${row(t("qlInterp"), interp, c.mappings, t("qlInterpHint"), prev && prev.rows_interpretation)}
       ${row(t("qlFresh"), q.freshness.same, c.acts_mapped, fmt(t("qlFreshHint"), q.freshness.differs, q.freshness.unknown), prev && prev.acts_edition_current)}
       ${row(t("qlOwner"), q.owner.decided + q.owner.dropped, q.owner.open + q.owner.decided + q.owner.dropped, t("qlOwnerHint"), prev && prev.owner_open)}
-      ${!SCEN ? "" : row(t("qlScen"), sc.complete, sc.total, fmt(t("qlScenHint"), sc.cert_ua, sc.y2026, sc.human_reviewed), prev && prev.scenarios_complete)}
       </tbody></table></div>
-      ${SCEN && gapsList.length ? `<p class="hint">${esc(t("qlScenGaps"))} ${esc(gapsList.join("; "))}</p>` : ""}
       <p class="hint">${esc(fmt(t("qlComputed"), q.computed))}</p>`;
 }
 // How to contribute: mappings checked by a person, by area (the roadmap's milestones)

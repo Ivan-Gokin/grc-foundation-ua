@@ -2,7 +2,7 @@
 """Keep a CISO Assistant instance up to date with the ISMS Kreslenyk libraries.
 
 Kreslenyk publishes a CISO Assistant library for each mapped act (a framework), its mapping to ISO/IEC 27001:2022 and
-NIST CSF 2.0, and the risk scenarios (threats and reference controls). Each library has a version that goes up only
+NIST CSF 2.0. Each library has a version that goes up only
 when its content changes. This script compares the versions on the site with those loaded in your instance, uploads
 the newer ones and applies the update, as the "Update" button in CISO Assistant's library catalog does. It runs on
 your side (cron, a scheduled CI job): the site cannot reach your instance and never sees your token.
@@ -23,7 +23,7 @@ workflow. --expect-index-sha256 (env CA_INDEX_SHA256) pins the exact index you r
   export CA_TOKEN=...                             # a personal access token: My Profile > Settings
   python3 ciso_assistant_sync.py --dry-run        # what would change
   python3 ciso_assistant_sync.py                  # update the libraries you have loaded
-  python3 ciso_assistant_sync.py --add <act id> risk-scenarios   # also load these (an act brings its mapping)
+  python3 ciso_assistant_sync.py --add <act id> <act id>   # also load these (an act brings its mapping)
   python3 ciso_assistant_sync.py --add all        # load every Kreslenyk library
   python3 ciso_assistant_sync.py --verify-attestation --strict   # only files GitHub attests this repository built
 
@@ -179,7 +179,7 @@ def main(argv=None):
     ap.add_argument("--url", default=os.getenv("CA_URL", ""), help="your CISO Assistant (env CA_URL); /api is added if missing")
     ap.add_argument("--token", default=os.getenv("CA_TOKEN", ""), help="a personal access token (env CA_TOKEN); prefer the env variable")
     ap.add_argument("--site", default=os.getenv("KRESLENYK_SITE", SITE), help=f"where the libraries are published (default {SITE})")
-    ap.add_argument("--add", nargs="*", default=[], metavar="LIB", help="also load these libraries: an act id (from the index), risk-scenarios, a urn, or all")
+    ap.add_argument("--add", nargs="*", default=[], metavar="LIB", help="also load these libraries: an act id (from the index), a urn, or all")
     ap.add_argument("--allow-removals", action="store_true",
                     help="apply updates that remove requirements, threats or controls (held by default: CISO Assistant deletes their assessments)")
     ap.add_argument("--dry-run", action="store_true", help="show what would change, after downloading and checking those files; write nothing")

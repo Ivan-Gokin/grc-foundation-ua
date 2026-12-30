@@ -120,8 +120,8 @@ def main():
     mapping = next(lib for lib in index["libraries"] if lib["kind"] == "mapping")
     act = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib["urn"] in mapping["dependencies"])
     other = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act)
-    # the risk library; with the risk scenarios switched off (data/meta.json) there is none, and a third act stands in
-    risk = next((lib for lib in index["libraries"] if lib["kind"] == "risk"), None) or next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act and lib is not other)
+    # a third library, added on request
+    risk = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act and lib is not other)
 
     class Site(SimpleHTTPRequestHandler):
         def __init__(self, *a, **k):
@@ -185,7 +185,7 @@ def main():
     kinds = {lib["urn"].lower(): lib["kind"] for lib in index["libraries"]}
     seq = [kinds[u] for k, u in ca3.calls if k == "upload"]
     check(code == 0 and len(seq) == len(index["libraries"]), f"--add all: {code} {len(seq)} {out[-300:]}")
-    check(seq == sorted(seq, key=["framework", "risk", "mapping"].index), "--add all order is not frameworks, risk, mappings")
+    check(seq == sorted(seq, key=["framework", "mapping"].index), "--add all order is not frameworks, mappings")
 
     # an update that crosses a version which removed requirements is held until --allow-removals
     with tempfile.TemporaryDirectory() as tmp:
