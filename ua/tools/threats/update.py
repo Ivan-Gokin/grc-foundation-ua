@@ -55,6 +55,12 @@ def typo(s):
     return re.sub(r"(?<=\w)'(?=\w)", "’", re.sub(r'[“"]([^“”"]*)[”"]', r"«\1»", s or ""))
 
 
+def source(x, uk):
+    """Who says it, where, and how far to trust it: a mark on the Admiralty scale, such as A2."""
+    by = x["by"]
+    return {"rating": x["rating"], "by_en": by, "by_uk": typo(words(uk, by) or by.replace(", through ", ", за ")), "date": x.get("date", ""), "url": x["url"], **({"second": x["confirmed"]} if x.get("confirmed") else {})}
+
+
 def attack(bundle):
     ok = lambda o: not o.get("revoked") and not o.get("x_mitre_deprecated")
     ext = lambda o: next((r["external_id"] for r in o.get("external_references", []) if r.get("source_name") == "mitre-attack"), None)
@@ -101,11 +107,14 @@ def build(files, bundle):
                 tools[sid] = {"name": name, "techniques": sorted(does[sid])}
         month = max([facts["activity"][c]["month"] for c in g["clusters"] if c in facts["activity"]] or [""])
         last = max(g["seen"] or "", r.get("last_report") or "")[:7]
-        who = (g.get("attribution") or {}).get("who") or ""
+        by = g.get("attribution")
+        who = by["who"] if by else ""
+        first = lambda c: (g["ties"].get(c, {}).get("link") != "known as", c)  # the number that stands for the whole group, then its parts
         path = r.get("path") or ""
         groups.append({
-            "name": g["name"], "clusters": [c for c in g["clusters"] if c != g["name"]],
-            "who_en": who, "who_uk": typo(words(uk, who)) if who else "",
+            "name": g["name"], "clusters": [{"id": c, **(source(g["ties"][c], uk) if c in g["ties"] else {})} for c in sorted(g["clusters"], key=first) if c != g["name"]],
+            "family": g["family"],
+            "who_en": who, "who_uk": typo(words(uk, who)) if who else "", **({"who_source": source(by, uk)} if by else {}),
             "path_en": path, "path_uk": typo(r.get("path_uk")), "aim": g["aim"], "sectors": sorted(g["sectors"]), "ways": sorted(g["ways"]),
             "seen": max(month, last), "seen_by": "activity" if month >= last and month else "report", "most_active": r.get("most_active") == "yes",
             "did": sorted(did), "read": sorted(read), "can": sorted(can - did), "tools": sorted(uses)})
@@ -121,6 +130,7 @@ def build(files, bundle):
                  "(c) The MITRE Corporation, reproduced and distributed with its permission.",
         "made": facts["made"], "attack": version,
         "sectors": facts["sectors"],
+        "families": {k: [v, typo(words(uk, v))] for k, v in facts["families"].items()},
         "activity": {k: v["month"] for k, v in sorted(facts["activity"].items())},
         "techniques": {t: names.get(t) or seen_techs[t] for t in sorted(used)},
         "tools": dict(sorted(tools.items())), "groups": sorted(groups, key=lambda x: x["name"].lower())}

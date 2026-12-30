@@ -28,6 +28,15 @@ The facts about groups come from [Beket](https://github.com/Ivan-Gokin/beket) (M
 the tools can do comes from MITRE ATT&CK. The site is built from the copy in this repository, so new facts reach it only
 through a pull request.
 
+## Who stands behind a group
+
+- That a cluster number belongs to a name, or that a state stands behind a group, is somebody's claim. Each carries its source
+  and a mark on the Admiralty scale, `[A2]`: the letter rates the source (A to F), the digit the claim (1 to 6). The check
+  refuses a claim without them.
+- The marks are set in Beket by fixed rules: the letter is the grade of the source; the digit is 1 with a second source, else
+  what the source says of its own certainty (2 none or high, 3 medium, 4 low). No person has reviewed them.
+- The page sorts the groups by who stands behind them. Where no source names anyone, neither does the page.
+
 ## How common a scenario is
 
 - The groups counted are those that attack anyone and those whose known victims are like the reader. A group whose victims no

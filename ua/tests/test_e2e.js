@@ -653,6 +653,9 @@ const TESTS = {
       await withPage(browser, base, fails, `threats/${lang}`, async (page) => {
         await page.goto(`${base}scenarios#lang=${lang}`);
         await page.waitForSelector(".th-group");
+        const marks = await page.$$eval(".th-group summary .th-mark", (xs) => xs.map((a) => [a.textContent, a.href, a.title]));
+        const odd = marks.filter(([m, href, title]) => !/^\[[A-F][1-6]\]$/.test(m) || !href.startsWith("https://") || /\{\d\}|undefined/.test(title));
+        if (!marks.length || odd.length) bad(`${marks.length} marks beside the groups (${lang}), wrong: ${odd[0] || "none"}`);
         for (const x of all) {
           await open(page, `lang=${lang}&id=${x.id}`);
           const h = await page.$eval("#app h1", (e) => e.textContent);

@@ -783,7 +783,7 @@ groups:
   - {name: UAC-0238, sectors: [local], scenarios: [exposed-service, systems-destroyed], path: {uk: "Віддалений доступ, відкритий в інтернет; шифрує комп’ютери й видаляє копії", en: "Remote access open to the internet; encrypts computers and deletes backups"}}
   - {name: UAC-0243, sectors: [], scenarios: [exposed-service, systems-destroyed, tunnel, files-out], path: {uk: "Вразливий сервер спільної роботи; шифрує дані, виносить файли через хмарні тунелі", en: "A vulnerable collaboration server; encrypts data and takes files out through cloud tunnels"}}
   - {name: UAC-0194}
-  - {name: UAC-0020, scenarios: [], path: {uk: "Лист з архівом під паролем або файлом довідки; далі краде документи, паролі браузерів і дані месенджерів", en: "Email with a password-protected archive or a help file; then steals documents, browser passwords and messenger data"}}
+  - {name: Vermin, scenarios: [], path: {uk: "Лист з архівом під паролем або файлом довідки; далі краде документи, паролі браузерів і дані месенджерів", en: "Email with a password-protected archive or a help file; then steals documents, browser passwords and messenger data"}}
   - {name: Winter Vivern, scenarios: [], path: {uk: "Сайт, схожий на сайт відомства, пропонує «сканер вірусів»; далі краде файли й робить знімки екрана", en: "A site that looks like that of a state agency offers a “virus scanner”; then steals files and takes screenshots"}}
 
 # Named by MITRE ATT&CK as active against this country, but no report about an attack here was read; not on the heat map

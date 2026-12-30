@@ -1529,6 +1529,10 @@ h1 .wip-badge { font-size: var(--fs-ui); vertical-align: middle; }
 .th-group > summary:hover, .th-group[open] > summary { background: var(--accent-tint); }
 .th-group > div { padding: 4px 16px 12px; border-top: 1px solid var(--rule); }
 .th-group p { margin: 8px 0 0; }
+.th-mark { white-space: nowrap; font-size: .85em; }
+.th-num { white-space: nowrap; }
+.th-by { display: block; margin-top: 2px; font-size: .92em; }
+.threats h3 { margin: 18px 0 8px; font-size: 1rem; }
 .th-fold { margin-top: 18px; }
 .th-fold > summary { cursor: pointer; padding: 10px 0; color: var(--accent); }
 .th-heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 10px; margin: 18px 0; }
