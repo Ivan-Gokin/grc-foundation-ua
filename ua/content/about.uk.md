@@ -13,7 +13,7 @@
 <div class="hf-lanes">
 <section class="hf-card hf-lane here" aria-labelledby="hf-l1"><h3 class="hf-kicker" id="hf-l1">У Кресленику</h3><ol class="hf-steps">
 <li><b><a href="craft#step=who">Ваші акти</a></b><span>Які акти вас стосуються і хто ваш регулятор.</span></li>
-{scen}<li><b><a href="scenarios">Загрози</a> {wip}<em class="wip-badge">у роботі</em>{/wip}</b><span>Хто атакує організації, як ваша, якими техніками і чи є захист від найпоширеніших. Рядки для реєстру ризиків можна скопіювати.</span></li>{/scen}
+{scen}<li><b><a href="scenarios">Загрози</a> {wip}<em class="wip-badge">у роботі</em>{/wip}</b><span>Хто атакує організації, як ваша, якими техніками і які заходи проти цього вже вимагає закон. Рядки для реєстру ризиків можна скопіювати.</span></li>{/scen}
 <li><b><a href="craft#step=isms">Заготовка положення про застосовність</a></b><span>Для кожного заходу: чи він обов’язковий, за яким актом і що саме вимагає акт.</span></li>
 <li><b>Перелік документів</b><span>У які документи внести вимоги; для базових — шаблони CIS.</span></li>
 <li><b><a href="data/ciso-assistant-libraries.zip" download>Бібліотеки для GRC-платформи CISO Assistant</a></b><span>Кожен зіставлений акт — окремий фреймворк, уже пов’язаний зі стандартами.</span></li>

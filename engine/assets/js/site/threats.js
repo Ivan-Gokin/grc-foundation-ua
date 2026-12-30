@@ -125,14 +125,20 @@ function heatHtml() {
 // controls, so a reader whose ISMS follows the other framework sees the controls and has nothing to add them to.
 const soa = () => new Map(withS({ fw: ISO }, () => craftRows()).map((r) => [r.c.id, r]));
 const ownFw = () => W.fw || recFw()[0];
-function protectHtml() {
-  const share = common(), can = possible(), rows = soa(), risks = risksHere(), add = ownFw() === ISO;
+// what the law requires, what is picked, and the chip that shows it: the same in the scenarios and in the register
+function controls() {
+  const rows = soa(), add = ownFw() === ISO;
   const law = (c) => (rows.get(c) || {}).kind === "required", on = (c) => rows.has(c) && isPicked(rows.get(c));
-  const shown = thData.scenarios.map((s) => ({ s, f: share[s.id], n: level(share[s.id]) })).filter((x) => x.n || can.has(x.s.id)).sort((a, b) => b.f - a.f);
-  const need = uniq(shown.filter((x) => x.n === 3).flatMap((x) => x.s.iso)).filter((c) => !law(c)).sort((a, b) => a.localeCompare(b, "en", { numeric: true })), left = need.filter((c) => !on(c));
   const chip = (c) => (law(c) ? `<span class="th-ctl law" title="${esc(`${ctlName(c)}: ${t("thByLaw")}`)}">${esc(c)}</span>`
     : add ? `<button type="button" class="th-ctl" data-ctl="${esc(c)}" aria-pressed="${on(c)}" title="${esc(ctlName(c))}">${on(c) ? "✓" : "+"} ${esc(c)}</button>`
       : `<span class="th-ctl" title="${esc(ctlName(c))}">${esc(c)}</span>`);
+  const key = `<p class="th-key"><span><span class="th-ctl law">A.0.0</span> ${esc(t("thByLaw"))}</span>${add ? `<span><span class="th-ctl add">+ A.0.0</span> ${esc(t("thCanAdd"))}</span><span><span class="th-ctl on">✓ A.0.0</span> ${esc(t("thAdded"))}</span>` : `<span><span class="th-ctl">A.0.0</span> ${esc(t("thNotByLaw"))}</span>`}</p>`;
+  return { add, law, on, chip, key };
+}
+function protectHtml() {
+  const share = common(), can = possible(), risks = risksHere(), { add, law, on, chip, key } = controls();
+  const shown = thData.scenarios.map((s) => ({ s, f: share[s.id], n: level(share[s.id]) })).filter((x) => x.n || can.has(x.s.id)).sort((a, b) => b.f - a.f);
+  const need = uniq(shown.filter((x) => x.n === 3).flatMap((x) => x.s.iso)).filter((c) => !law(c)).sort((a, b) => a.localeCompare(b, "en", { numeric: true })), left = need.filter((c) => !on(c));
   const box = !need.length ? `<div class="th-gap ok"><h2>${esc(t("thGapNone"))}</h2><p>${esc(t("thGapNoneText"))}</p></div>`
     : left.length || !add ? `<div class="th-gap"><h2>${esc(t("thGap"))}</h2><ul>${(add ? left : need).map((c) => `<li>${chip(c)} ${esc(ctlName(c))}</li>`).join("")}</ul>${add ? `<button type="button" class="btn btn-primary" id="th-add">${esc(t("thAdd"))}</button>` : `<p class="hint">${esc(fmt(t("thOtherFw"), fwLabel(fwRow(ownFw()))))} <a href="${craftHref("isms")}">${esc(t("thOpenIsms"))}</a></p>`}</div>`
       : `<div class="th-gap ok"><h2>${esc(t("thGapDone"))}</h2><p>${esc(fmt(t("thGapDoneText"), list(need)))} <a href="${craftHref("isms")}">${esc(t("thOpenIsms"))}</a></p></div>`;
@@ -145,7 +151,7 @@ function protectHtml() {
   const groups = [3, 2, 1, 0].map((n) => [n, shown.filter((x) => x.n === n)]).filter(([, xs]) => xs.length);
   return `${box}<table class="th-matrix"><thead><tr><th scope="col">${esc(t("thScenario"))}</th>${risks.map((r) => `<th scope="col" class="th-hit">${w(r.short)}</th>`).join("")}<th scope="col">${esc(t("thControls"))}</th></tr></thead>
       <tbody>${groups.map(([n, xs]) => `<tr class="th-level"><th colspan="${risks.length + 2}" scope="colgroup">${esc(t("thLevel_" + n))} <small>${esc(t("thLevelHint_" + n))}</small></th></tr>${xs.map(row).join("")}`).join("")}</tbody></table>
-      <p class="th-key"><span><span class="th-ctl law">A.0.0</span> ${esc(t("thByLaw"))}</span>${add ? `<span><span class="th-ctl add">+ A.0.0</span> ${esc(t("thCanAdd"))}</span><span><span class="th-ctl on">✓ A.0.0</span> ${esc(t("thAdded"))}</span>` : `<span><span class="th-ctl">A.0.0</span> ${esc(t("thNotByLaw"))}</span>`}</p>
+      ${key}
       <p class="hint">${esc(t("thProtectHint"))}</p>`;
 }
 
@@ -153,20 +159,23 @@ function protectHtml() {
 const here = (a) => { const v = victims(); return a.seen.some((x) => v.includes(x)); };
 const basis = (r) => { const xs = r.attacks.map((id) => thData.att[id]); return [...xs.filter(here), ...xs.filter((a) => !here(a))]; };
 function registerRows() {
-  const plain = (x) => x[S.lang];
+  const plain = (x) => x[S.lang], { add, law, on } = controls(), own = (c) => add && on(c) && !law(c);
   return [t("thRegHead").split("|"), ...risksHere().filter((r) => !TH.off.has(r.id)).map((r, i) => [i + 1, plain(r.name), plain(r.text), plain(r.assets), list(r.causes.map(plain), "; "), list(r.measures.map(plain), "; "),
-    list(uniq(r.measures.flatMap((m) => m.iso))), list([...basis(r).map((a) => plain(a.name)), ...(r.examples || []).map(plain)], "; "), "", "", "", "", "", ""])];
+    ...[() => true, law, own].map((f) => list(uniq(r.measures.flatMap((m) => m.iso)).filter(f))), list([...basis(r).map((a) => plain(a.name)), ...(r.examples || []).map(plain)], "; "), "", "", "", "", "", ""])];
 }
 function registerHtml() {
+  const { chip, key } = controls();
   const row = (r) => {
     const xs = basis(r), like = xs.filter(here), other = xs.filter((a) => !here(a));
     return `<tr><td><input type="checkbox" data-risk="${esc(r.id)}"${TH.off.has(r.id) ? "" : " checked"} aria-label="${esc(t("thTake"))} ${w(r.name)}"></td><th scope="row"><b>${link(r)}</b>${w(r.text)}</th>
         <td data-l="${esc(t("thAssets"))}">${w(r.assets)}</td><td data-l="${esc(t("thCauses"))}"><ul>${r.causes.map((c) => `<li>${w(c)}</li>`).join("")}</ul></td>
-        <td data-l="${esc(t("thControls"))}"><ul>${r.measures.map((m) => `<li>${w(m)} <span class="muted">${esc(list(m.iso))}</span></li>`).join("")}</ul></td>
+        <td data-l="${esc(t("thControls"))}"><ul>${r.measures.map((m) => `<li>${w(m)}<br>${m.iso.map(chip).join("")}</li>`).join("")}</ul></td>
         <td data-l="${esc(t("thBasis"))}">${like.length ? `<p><b>${esc(t("thBasisLike"))}</b> ${list(like.map(link), "; ")}</p>` : ""}${other.length ? `<p>${like.length ? `${esc(t("thBasisAlso"))} ` : ""}${list(other.slice(0, 2).map(link), "; ")}${other.length > 2 ? ` ${esc(t("thMore"))}` : ""}</p>` : ""}${(r.examples || []).map(source).join("")}</td></tr>`;
   };
   return `<div class="th-bar"><button type="button" class="btn btn-primary" id="th-copy">${esc(t("thCopy"))}</button><p class="hint" id="th-msg" role="status">${esc(t("thCopyHint"))}</p></div>
-      <table class="th-reg"><thead><tr><th><span class="sr-only">${esc(t("thTake"))}</span></th>${["thRisk", "thAssets", "thCauses", "thControls", "thBasis"].map((k) => `<th scope="col">${esc(t(k))}</th>`).join("")}</tr></thead><tbody>${risksHere().map(row).join("")}</tbody></table>`;
+      <table class="th-reg"><thead><tr><th><span class="sr-only">${esc(t("thTake"))}</span></th>${["thRisk", "thAssets", "thCauses", "thControls", "thBasis"].map((k) => `<th scope="col">${esc(t(k))}</th>`).join("")}</tr></thead><tbody>${risksHere().map(row).join("")}</tbody></table>
+      ${key}
+      <p class="hint">${esc(t("thProtectHint"))}</p>`;
 }
 const source = (x) => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${w(x)}</a></p>`;
 
@@ -243,8 +252,15 @@ function bind() {
   app.querySelectorAll("[data-years]").forEach((b) => { b.onclick = () => { TH.years = +b.dataset.years; again(`[data-years="${TH.years}"]`); }; });
   app.querySelectorAll("[data-able]").forEach((b) => { b.onclick = () => { TH.able = b.dataset.able === "1"; again(`[data-able="${b.dataset.able}"]`); }; });
   app.querySelectorAll("[data-risk]").forEach((b) => { b.onchange = () => { if (b.checked) TH.off.delete(b.dataset.risk); else TH.off.add(b.dataset.risk); }; });
-  const rows = S.thTab === "protect" ? soa() : null;
-  app.querySelectorAll("button[data-ctl]").forEach((b) => { b.onclick = () => { const x = rows.get(b.dataset.ctl); setPicked(x, !isPicked(x)); again(`.th-matrix [data-ctl="${b.dataset.ctl}"]`); }; });
+  const rows = ["protect", "register"].includes(S.thTab) ? soa() : null, table = "#th-body table [data-ctl]";
+  app.querySelectorAll("button[data-ctl]").forEach((b) => {
+    b.onclick = () => {
+      const x = rows.get(b.dataset.ctl), i = [...app.querySelectorAll(table)].indexOf(b);
+      setPicked(x, !isPicked(x));
+      again(`${table}[data-ctl="${b.dataset.ctl}"]`);
+      if (i >= 0) app.querySelectorAll(table)[i].focus({ preventScroll: true }); // the same control stands in several rows: stay in this one
+    };
+  });
   const add = app.querySelector("#th-add");
   if (add) add.onclick = () => { app.querySelectorAll(".th-gap [data-ctl]").forEach((b) => setPicked(rows.get(b.dataset.ctl), true)); again(".th-gap a"); };
   const copy = app.querySelector("#th-copy");
