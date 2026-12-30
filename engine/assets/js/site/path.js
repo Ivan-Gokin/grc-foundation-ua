@@ -1,6 +1,6 @@
 // The one path: who you are, your ISMS by topic, your systems, take it away. This file holds its frame and the first and
 // last steps; the ISMS is in topics.js, the systems in system.js.
-import { D, L, NAV, ORG_FWS, S, SCEN, app, esc, fmt, focusHeading, go, mdCache, setTitle, store, t } from "./core.js";
+import { D, L, NAV, ORG_FWS, S, app, esc, fmt, focusHeading, go, mdCache, setTitle, store, t } from "./core.js";
 import { bindPanel, parentNoteHtml, sectorChips } from "./filters.js";
 import { craftHref, subHref } from "./links.js";
 import { E, MANDATORY, expandedSectors, fwLabel, fwRow, listedActs, presumed, sParam, secLabel, withS } from "./model.js";
@@ -10,10 +10,8 @@ import {
   quizGroup, quizQs, quizSectors, quizShown, recFw, rememberedProfile, saveProfile,
 } from "./profile.js";
 import { render } from "./render.js";
-import { rkCaZip } from "./risks.js";
 import { writeHash } from "./route.js";
-import { SC, loadScenarios, scData, scRegPicked } from "./scenarios.js";
-import { craftRows, exportCraft, isPicked, needsSystems, noCategory, rkChosen, withSystems } from "./soa.js";
+import { craftRows, exportCraft, isPicked, needsSystems, noCategory, withSystems } from "./soa.js";
 import { drawSystems, guessBaseline, isIn, systemProfile } from "./system.js";
 import { drawTopics } from "./topics.js";
 import { alertBox } from "./ui.js";
@@ -259,10 +257,6 @@ export function drawProfile(box) {
 // ------------------------------------------------------------------ 4. take it away
 function stepTake(box) {
   const isms = !CR.noIsms, rows = isms ? craftRows() : [], sys = withSystems() && systemProfile();
-  const redraw = () => { if (S.view === "craft" && CRAFT_STEPS[S.step - 1] === "take") stepTake(box); };
-  if (!scData) loadScenarios().then(redraw).catch(() => {}); // the chosen scenarios go into the file
-  else scRegPicked();
-  const risks = isms && rkChosen();
   const line = (label, value, href, go) => `<li><span class="tk-l">${esc(label)}</span><b>${esc(value)}</b>${href ? `<a href="${href}">${esc(go)}</a>` : ""}</li>`;
   const inProfile = sys ? sys.rows.filter(isIn).length : 0, own = sys ? sys.rows.filter((c) => c._carried).length : 0;
   const sysText = !sys ? "" : sys.base ? fmt(t(own ? "tkSysPickedOwn" : "tkSysPicked"), L(sys.base, "label"), inProfile, sys.rows.length - inProfile, own) : fmt(t(own ? "tkSysOwn" : "tkSysNone"), sys.rows.length - inProfile, own);
@@ -272,13 +266,12 @@ function stepTake(box) {
         ${isms ? "" : line(t("tkIsms"), t("csSkipped"), craftHref("isms"), t("tkIsmsAdd"))}
         ${isms ? line(t("framework"), fwLabel(fwRow(S.fw)), craftHref("isms"), t("tkChange")) : ""}
         ${isms ? line(t("tkControls"), fmt(t("tkPicked"), rows.filter(isPicked).length, rows.length, rows.filter((r) => r.kind === "required").length), craftHref("isms"), t("tkOpen")) : ""}
-        ${isms && SCEN ? line(t("tkRisks"), risks ? String(SC.reg.ids.length) : t("tkNone"), `risks#step=scenarios&s=${sParam()}`, t(risks ? "tkOpen" : "tpThreatsPick")) : ""}
         ${sys ? line(t("tkSystems"), sysText, craftHref("systems"), t("tkOpen")) : ""}</ul></div>
-      <div class="craft-card"><h2 class="craft-sub">${esc(t("tkFile"))}</h2><p>${esc(t(!isms ? "tkFileSys" : risks ? "tkFileBoth" : S.fw === "csf-2.0" ? "tkFileCsf" : "tkFileIso"))}${isms && sys ? ` ${esc(t("tkFileSysToo"))}` : ""}</p>
+      <div class="craft-card"><h2 class="craft-sub">${esc(t("tkFile"))}</h2><p>${esc(t(!isms ? "tkFileSys" : S.fw === "csf-2.0" ? "tkFileCsf" : "tkFileIso"))}${isms && sys ? ` ${esc(t("tkFileSysToo"))}` : ""}</p>
         <p class="tk-buttons"><button type="button" class="btn btn-primary btn-lg" id="soa-xlsx">${esc(t("tkExcel"))}</button>
           <button type="button" class="btn btn-lg" id="soa-csv" title="${esc(t(isms ? "csvPartial" : "csvSys"))}">CSV</button></p></div>
-      ${isms ? `<div class="craft-card"><h2 class="craft-sub">CISO Assistant</h2><p>${esc(t(risks ? "caHintRisks" : "caHint"))}</p>
-        <p class="tk-buttons">${risks ? `<button type="button" class="btn" id="soa-ca">${esc(t("caBtn"))}</button>` : `<a class="btn" href="data/ciso-assistant-libraries.zip" download id="soa-ca-link">${esc(t("caBtn"))}</a>`}</p></div>` : ""}
+      ${isms ? `<div class="craft-card"><h2 class="craft-sub">CISO Assistant</h2><p>${esc(t("caHint"))}</p>
+        <p class="tk-buttons"><a class="btn" href="data/ciso-assistant-libraries.zip" download id="soa-ca-link">${esc(t("caBtn"))}</a></p></div>` : ""}
       ${isms && docs.length ? `<div class="craft-card"><h2 class="craft-sub">${esc(t("tkDocs"))}</h2><p>${esc(t("tkDocsHint"))}</p><ul class="tp-docs">${docs.map((d) => `<li><a href="checklist#doc=${esc(d.id)}&s=${sParam()}">${esc(L(d, "name"))}</a></li>`).join("")}</ul></div>` : ""}
       <div class="craft-card soa-after" id="soa-after" role="status" hidden><p>${esc(t("soaAfterText"))} ${esc(t("soaAfterReview"))} <a href="review#step=pick">${esc(t("soaAfterReviewGo"))}</a></p><a class="btn btn-primary" href="${subHref()}">${esc(t("navSubscribe"))}</a></div>`;
   const done = () => { box.querySelector("#soa-after").hidden = false; };
@@ -291,7 +284,6 @@ function stepTake(box) {
   }; };
   run(box.querySelector("#soa-xlsx"), () => exportCraft("xlsx"));
   run(box.querySelector("#soa-csv"), () => exportCraft("csv"));
-  const ca = box.querySelector("#soa-ca"), link = box.querySelector("#soa-ca-link");
-  if (ca) run(ca, () => rkCaZip(ca));
+  const link = box.querySelector("#soa-ca-link");
   if (link) link.addEventListener("click", done);
 }

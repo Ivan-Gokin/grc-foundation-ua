@@ -22,7 +22,6 @@ export const HELP_IC = {
   error: '<path d="M8 1.8l6.5 11.7h-13z"/><path d="M8 6.3v3.4M8 11.6v.1"/>',
   act: '<path d="M9.5 1.5h-6v13h9v-10z"/><path d="M9.5 1.5v3h3"/><path d="M8 7.5v4M6 9.5h4"/>',
   report: '<path d="M6.5 9.5l3-3"/><path d="M7 4.5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L10.5 8"/><path d="M9 11.5l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L5.5 8"/>',
-  scenario: '<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><path d="M8 8h.01"/>',
   idea: '<path d="M5.8 11.5h4.4"/><path d="M6.5 14h3"/><path d="M5.8 11.5c0-1.7-2.3-2.7-2.3-5.2a4.5 4.5 0 0 1 9 0c0 2.5-2.3 3.5-2.3 5.2"/>',
 };
 export const ICON_FLAG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>`;
@@ -45,10 +44,10 @@ export function themeButton() {
     };
   });
 }
-// the risk scenarios are a part a build can switch off ("scenarios" in data/meta.json): no page, link or file of theirs
-// then; or show as work in progress: one of them as an example, the rest in grey
+// the threats are a part a build can switch off ("scenarios" in data/meta.json): no page, link or file of theirs then;
+// or show marked as work in progress
+export const SCEN = CFG.scenarios !== false;
 export const SCEN_WIP = CFG.scenarios === "preview";
-export const SCEN = CFG.scenarios !== false && !SCEN_WIP;
 export const wipBadge = () => `<em class="wip-badge">${esc(t("scWipBadge"))}</em>`;
 export const VIEWS = ["home", "craft", "guide", "controls", "sources", "method", "articles", "about", "contribute", "review", "mapping", "inbox", "risks", "subscribe", "scenarios", "text", "parameters", "checklist", "translations"];
 export const SYSTEM_FW = "sp800-53r5"; // the system-level framework, shown inside Controls
@@ -56,10 +55,9 @@ export const ARTICLES = ["isms-policy-case-studies", "grc-systems-overview", "ri
 // "Guides" chapters: content/guide/<id>.<lang>.md, grouped in the menu and the side panel: what to settle before
 // crafting the baseline, what comes after it, and reference. The baseline itself is "Craft your baseline".
 export const CHAPTERS = [
-  ["roles", "before"], ["compliance", "after"], ["risk", "after"], ["grc", "after"], ["ai", "after"], ["scenario", "ref"], ["glossary", "ref"],
+  ["roles", "before"], ["compliance", "after"], ["risk", "after"], ["grc", "after"], ["ai", "after"], ["glossary", "ref"],
 ].map(([id, stage]) => ({ id, stage }));
-if (!SCEN) CHAPTERS.splice(CHAPTERS.findIndex((c) => c.id === "scenario"), 1);
-export const CHAPTER_MOVED = { ims: "grc" }; // old chapter ids that live on under another name
+export const CHAPTER_MOVED = { ims: "grc", scenario: "risk" }; // old chapter ids that live on under another name
 export const IN_EFFECT = (st) => st === "in_force";
 export const D = {}; // indexes
 export const S = {   // state (mirrored in the URL hash)

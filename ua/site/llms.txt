@@ -53,7 +53,7 @@ SQL: `SELECT p.source_id, p.ref_uk, p.summary_uk, m.framework_id, m.control_id, 
 - [OSCAL 1.2.3]({site}oscal/kreslenyk-oscal.zip): catalogs and mapping collections ([requirements catalog, uk]({site}oscal/kreslenyk-requirements.catalog.uk.json)).
 - [Jurisdiction packs]({site}packs/index.json) ([zip]({site}packs/kreslenyk-packs.zip)): the exchange format, spec at __REPO__/blob/main/engine/spec/pack-v0.md
 - [CISO Assistant libraries]({site}data/ciso-assistant-libraries.zip) (YAML).
-- Atom feeds of changes: [laws, uk]({site}feeds/laws/uk/all.xml), [laws, en]({site}feeds/laws/en/all.xml), one per entity type under `feeds/laws/<lang>/<sector_id>.xml`{scen}; risk scenarios under `feeds/scenarios/<lang>/`{/scen}.
+- Atom feeds of changes: [laws, uk]({site}feeds/laws/uk/all.xml), [laws, en]({site}feeds/laws/en/all.xml), one per entity type under `feeds/laws/<lang>/<sector_id>.xml`.
 - One Atom feed per act: `{site}feeds/acts/<lang>/<source_id>.xml` (e.g. [ПКМУ № 1533, uk]({site}feeds/acts/uk/ua-cmu-1533-2025.xml)), one entry per day with what changed in that act: a new wording checked, provisions added, changed (which fields) and retired, mappings added, changed and removed, legal parameters changed (old → new), each linked to the provision's permanent anchor. Each act page names its feed in `<link rel="alternate" type="application/atom+xml">`.
 
 ## Optional

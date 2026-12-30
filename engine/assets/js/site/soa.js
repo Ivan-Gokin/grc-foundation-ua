@@ -8,8 +8,6 @@ import {
   relWords, reviewMark, shortRef, sourceRef, sourceTitle, typeLabel, withS,
 } from "./model.js";
 import { CR, markDirty } from "./profile.js";
-import { rkSheet } from "./risks.js";
-import { SC, scData, scRegKey } from "./scenarios.js";
 import { carriedLines, isIn, sysActRef, sysBaseDecIds, sysBaseText, systemProfile } from "./system.js";
 
 // 6. The SoA (or the CSF target profile) for the organisation, and the NIST SP 800-53 target profile for its
@@ -45,8 +43,6 @@ export const withSystems = () => needsSystems() || CR.sysOwn || CR.noIsms;
 // a CI profile without a criticality category holds the measures of both category groups of Order 75 (the profile card, README)
 export const noCategory = () => { const e = expandedSectors() || new Set(); return e.has(D.country.critical.operator) && !D.country.critical.categories.some((id) => e.has(id)); };
 export const SYS_STATE = { drafts: true, sb: true, sp: true, sl: true, sprofile: "none" };
-// risk scenarios the reader chose for this profile (step «Your scenarios»): they go into the download as a sheet
-export const rkChosen = () => !!scData && !!SC.reg && SC.reg.key === scRegKey() && SC.reg.ids.length > 0;
 // The download. README first (what each sheet is, the columns, the symbols, the profile and the data version),
 // then the SoA or target profile, ISO clauses 4-10, the provisions no control covers, the acts, the bodies that set
 // the rules and, when needed, NIST SP 800-53. Blank columns are for the organisation's own work; its own controls
@@ -165,7 +161,6 @@ export function exportCraft(kind) {
     rows: decIds.map((id) => { const d = D.decById[id]; return [id, groundsLabel(d.kind), d.status === "proposed" ? t("decProposed") : d.status ? t("decDecided") : "", d.date, L(d, "statement")]; }),
     widths: [14, 20, 22, 12, 100], freeze: [1, 1] });
   if (sysSheet) sheets.push(sysSheet);
-  if (isms && rkChosen()) sheets.push(rkSheet(S.fw === "iso27001-2022" ? new Set(rows.filter(isPicked).map((r) => r.c.id)) : null));
   // README: the profile, the data version, the sheets, the columns and the symbols
   const ai = rows.flatMap((r) => r.ds).filter((m) => m.review_status === "ai_draft").length;
   const prof = S.sectors.map((id) => L(D.sectorById[id], "label")).filter(Boolean).join("; ");
@@ -181,7 +176,7 @@ export function exportCraft(kind) {
     [t("colGrounds"), rows.flatMap((r) => r.ds).some((m) => groundsOf(m)) ? t("groundsFileNote") : ""],
     ["", ""],
     [t("xRmSheets"), ""],
-    ...sheets.map((sh) => [sh.name, t(sh.name === soaName ? (S.fw === "csf-2.0" ? "xRmSheetProfile" : "xRmSheetSoa") : sh.name === "NIST SP 800-53" ? "xRmSheet53" : ({ [t("xSheetClauses")]: "xRmSheetClauses", [t("xSheetGaps")]: "xRmSheetGaps", [t("xSheetDocs")]: "xRmSheetDocs", [t("xSheetActs")]: "xRmSheetActs", [t("xSheetRegulators")]: "xRmSheetRegulators", [t("xSheetDecisions")]: "xRmSheetDecisions", [t("xSheetRisks")]: "xRmSheetRisks" }[sh.name])) + (sh.name === "NIST SP 800-53" && sysNote ? ` (${sysNote})` : "")]),
+    ...sheets.map((sh) => [sh.name, t(sh.name === soaName ? (S.fw === "csf-2.0" ? "xRmSheetProfile" : "xRmSheetSoa") : sh.name === "NIST SP 800-53" ? "xRmSheet53" : ({ [t("xSheetClauses")]: "xRmSheetClauses", [t("xSheetGaps")]: "xRmSheetGaps", [t("xSheetDocs")]: "xRmSheetDocs", [t("xSheetActs")]: "xRmSheetActs", [t("xSheetRegulators")]: "xRmSheetRegulators", [t("xSheetDecisions")]: "xRmSheetDecisions" }[sh.name])) + (sh.name === "NIST SP 800-53" && sysNote ? ` (${sysNote})` : "")]),
     ["", ""],
     [t("xRmColumns"), ""],
     ...(isms ? [[t("xReqBy"), t("xRmReqBy")]] : []),

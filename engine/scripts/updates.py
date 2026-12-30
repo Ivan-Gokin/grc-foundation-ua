@@ -15,7 +15,7 @@ Every event also gets the date it was first published (engine/scripts/digest.py)
 that day, one digest per day.
 
 Outputs (under <out>, normally _site/):
-  data/updates.json                    every event (and the scenario events of engine/scripts/scenarios.py), newest first,
+  data/updates.json                    every event, newest first,
                                        with its publication date, for the site's «Оновлення» page
   feeds/laws/<lang>/all.xml            Atom: one entry per completed day with every event of that day
   feeds/laws/<lang>/<sector>.xml       the same for the acts that apply to that sector (data/applicability.csv; a
@@ -138,7 +138,7 @@ def data_events(ds):
     by_day = defaultdict(set)
     for (pid, fw, ctl), link in ds["links"].items():
         p = ds["provisions"].get(pid)
-        if not p or fw == reviews.SCENARIO or not link.get("date"):
+        if not p or not link.get("date"):
             continue
         by_day[(p["source_id"], str(link["date"])[:10])].add(pid)
     for (sid, date), pids in by_day.items():
@@ -148,8 +148,6 @@ def data_events(ds):
         per_act = defaultdict(int)
         login = ""
         for r in reviews.read_csv(path):
-            if r.get("framework") == reviews.SCENARIO:
-                continue
             p = ds["provisions"].get(r.get("provision_id"))
             if p:
                 per_act[p["source_id"]] += 1
@@ -233,18 +231,16 @@ def day_html(day, items, lang, site, sources):
     return "".join(rows)
 
 
-def export(out, site, warn=print, pub=None, extra_events=()):
-    """Write updates.json and the laws feeds. pub: digest.Published (publication dates); extra_events: the scenario
-    events of engine/scripts/scenarios.py, already stamped, to list on the site beside these."""
+def export(out, site, warn=print, pub=None):
+    """Write updates.json and the laws feeds. pub: digest.Published (publication dates)."""
     out = Path(out)
     events, ds = events_all(warn)
     pub = pub or digest.Published(site, warn, fetch=False)
     for e in events:
         e["published"] = pub.stamp(event_key(e), e["date"])
     events.sort(key=lambda e: (e["published"], e["date"], e["kind"], e["source_id"]), reverse=True)
-    listed = sorted([*events, *extra_events], key=lambda e: (e["published"], e["date"]), reverse=True)
     (out / "data").mkdir(parents=True, exist_ok=True)
-    (out / "data" / "updates.json").write_text(json.dumps(listed, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    (out / "data" / "updates.json").write_text(json.dumps(events, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     tree, sector_rows = sector_tree()
     acts = applies(ds["sources"])
     files = ["data/updates.json"]

@@ -3,7 +3,7 @@ import { D, GLYPH, L, S, SYSTEM_FW, app, esc, fmt, isFallback, t, uniq } from ".
 import { ensureTexts } from "./data.js";
 import { bindPanel, parentNoteHtml, sectorChips, toggle } from "./filters.js";
 import { methodAnchor } from "./guide.js";
-import { actHref, copyBtn, mappingHref, reportLink, scHref } from "./links.js";
+import { actHref, copyBtn, mappingHref, reportLink } from "./links.js";
 import { bindMore, moreHtml, winBatch, winReveal, winSig, winTake } from "./lists.js";
 import {
   actsInline, addrLine, amendedBy, basisOf, confBadge, controlName, covLabel, decisionsHtml, decisionsOf, driversFor,
@@ -14,7 +14,7 @@ import {
 import { render } from "./render.js";
 import { dataStatus, statusBadge } from "./reviews.js";
 import { writeHash } from "./route.js";
-import { scData } from "./scenarios.js";
+import { threatsFor } from "./threats.js";
 import { renderSystem } from "./system.js";
 
 // ------------------------------------------------------------------ controls
@@ -286,15 +286,7 @@ function actHead(src, extra) {
 export function driversBody(ctlId, ds) {
   const cis = S.fw === "csf-2.0" && D.cisBySub[ctlId]
     ? `<p class="muted cis-base"><b>${esc(t("cisBase"))}:</b> ${policyLinks(D.cisBySub[ctlId])}</p>` : "";
-  return cis + driversActs(ctlId, ds) + scenariosFor(ctlId);
-}
-// threat scenarios whose control objectives point to this ISO/IEC 27001 control (work in progress; loaded at start)
-function scenariosFor(ctlId) {
-  if (S.fw !== "iso27001-2022" || !scData) return "";
-  const hits = scData.scenarios.flatMap((s) => s.objectives.filter((o) => o.iso.includes(ctlId)).map((o) => ({ s, o })));
-  if (!hits.length) return "";
-  return `<div class="act-block ctl-scen"><p class="ctl-scen-head"><b>${esc(fmt(t("ctlScenH"), uniq(hits.map((h) => h.s.id)).length))}</b> <span class="badge sc-wip-badge">${esc(t("scWip"))}</span></p>
-      <ul>${hits.map(({ s, o }) => `<li><a href="${scHref({ id: s.id })}">${esc(s.id)}</a> ${esc(s["title_" + S.lang])}<br><span class="hint">${esc(o.id)}: ${esc(o[S.lang])}</span></li>`).join("")}</ul></div>`;
+  return cis + driversActs(ctlId, ds) + threatsFor(ctlId);
 }
 function driversActs(ctlId, ds) {
   const bySrc = new Map();

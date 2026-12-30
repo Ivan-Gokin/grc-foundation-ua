@@ -252,9 +252,8 @@ if __name__ == "__main__":  # for shell scripts: python3 engine/scripts/paths.py
 
 
 def scenarios_state():
-    """The switch for the risk scenarios, a part that may be work in progress: "scenarios" in <country>/data/meta.json.
-    "on": all of it; "preview": one scenario as an example ("scenarios_example"), the rest as titles in grey, and none
-    of the feeds, files and choices that rest on them; "off": nothing."""
+    """The switch for the threats, a part that may be work in progress: "scenarios" in <country>/data/meta.json.
+    "on"; "preview": the same, marked as work in progress and kept out of the sitemap; "off": nothing of theirs."""
     v = json.loads((DATA / "meta.json").read_text(encoding="utf-8")).get("scenarios", "on")
     if v not in ("on", "preview", "off"):
         raise SystemExit(f'data/meta.json: "scenarios" must be "on", "preview" or "off", not {v!r}')
@@ -266,10 +265,10 @@ def scenarios_on():
 
 
 def trim(text, state=None):
-    """A text of the site with its marked parts settled: {scen}…{/scen} is for a site with the risk scenarios,
-    {noscen}…{/noscen} for one without, {wip}…{/wip} for one that shows them as work in progress (with {noscen}).
-    A line that held nothing else goes with its mark."""
-    keep = {"on": ("scen",), "preview": ("noscen", "wip"), "off": ("noscen",)}[state or scenarios_state()]
+    """A text of the site with its marked parts settled: {scen}…{/scen} is for a site with the threats, {noscen}…{/noscen}
+    for one without, {wip}…{/wip} for one that marks them as work in progress (with {scen}). A line that held nothing
+    else goes with its mark."""
+    keep = {"on": ("scen",), "preview": ("scen", "wip"), "off": ("noscen",)}[state or scenarios_state()]
     for drop in {"scen", "noscen", "wip"} - set(keep):
         text = re.sub(r"(?m)^\{%s\}[^\n]*\{/%s\}\n" % (drop, drop), "", text)
         text = re.sub(r"\{%s\}.*?\{/%s\}" % (drop, drop), "", text, flags=re.S)

@@ -8,8 +8,7 @@
   "repo_url": "https://github.com/isms-kreslenyk/isms-kreslenyk.github.io",
   "site_url": "https://isms-kreslenyk.github.io/",
   "scenarios": "preview",
-  "scenarios_example": "S7",
-  "scenarios_note": "Switch for the risk scenarios: \"on\", \"preview\" (now: they are work in progress) or \"off\". Preview: one scenario, scenarios_example, is shown whole as an example; the rest are titles in grey, and there are no feeds, files, choices or other pages of theirs. Off: nothing of theirs is built. The data (risk-scenarios.yaml) stays and is checked in every state. Text between {scen} and {/scen} is for \"on\", {noscen} for the other two, {wip} for \"preview\" only (engine/scripts/paths.py, trim).",
+  "scenarios_note": "Switch for the threats (/scenarios): \"on\", \"preview\" (now: the same, marked «у роботі» and kept out of the sitemap, because no person has proofread them) or \"off\" (nothing of theirs is built). The data (threats.yaml, threat-groups.json) stays and is checked in every state. Text between {scen} and {/scen} is for \"on\" and \"preview\", {noscen} for \"off\", {wip} for \"preview\" only (engine/scripts/paths.py, trim).",
   "indexing": "index",
   "indexing_note": "Switch for search engines: \"index\" (now, since 2026-12-27) or \"noindex\" (closes the site and puts the banner back). engine/scripts/build.py applies it to every page, robots.txt, the sitemap line and the preview banner; see README."
 }

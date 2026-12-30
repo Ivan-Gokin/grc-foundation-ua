@@ -2,7 +2,7 @@
 import { renderAbout, renderContribute } from "./about.js";
 import { renderChecklist } from "./checklist.js";
 import { renderControls } from "./controls.js";
-import { D, S, SYSTEM_FW, app, esc, fmt, focusHeading, setTitle, t } from "./core.js";
+import { D, S, SCEN, SYSTEM_FW, app, esc, fmt, focusHeading, setTitle, t } from "./core.js";
 import { ensureRest, ensureTexts, prefetch } from "./data.js";
 import { renderGuide, renderMethod } from "./guide.js";
 import { renderHome } from "./home.js";
@@ -14,11 +14,10 @@ import { guideOf, renderCraft } from "./path.js";
 import { CRAFT_STEPS } from "./profile.js";
 import { renderSources } from "./register.js";
 import { renderMapping, renderReview } from "./review.js";
-import { renderRisks } from "./risks.js";
 import { writeHash } from "./route.js";
-import { renderScenarios } from "./scenarios.js";
 import { renderShell } from "./shell.js";
 import { renderText } from "./texts.js";
+import { loadThreats, renderThreats } from "./threats.js";
 import { renderTranslations } from "./translations.js";
 import { renderSubscribe } from "./updates.js";
 
@@ -34,7 +33,10 @@ function waitsFor() {
 // asked for together with the first file, so that a page that needs more does not wait for it one step longer
 export const askAhead = () => { const need = waitsFor(); if (need) prefetch(need.files); if (S.view === "craft") loadMd(guideOf(CRAFT_STEPS[S.step - 1])); };
 // once a page is drawn, what the next one will need: the texts on the path and in the controls, the rest elsewhere
-const ahead = () => (S.view === "craft" || S.view === "controls" ? ensureTexts : ensureRest)().catch(() => {});
+const ahead = () => {
+  (S.view === "craft" || S.view === "controls" ? ensureTexts : ensureRest)().catch(() => {});
+  if (SCEN && S.view !== "home") loadThreats().catch(() => {}); // a control's details name the scenarios it stands against
+};
 export function render() {
   renderShell();
   writeHash();
@@ -47,7 +49,7 @@ export function render() {
       .catch((e) => { app.innerHTML = `<p class="notice">${esc(fmt(t("loadError"), e.message))}</p>`; });
     return;
   }
-  ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, risks: renderRisks, parameters: renderParameters, checklist: renderChecklist, inbox: renderInbox, scenarios: renderScenarios, translations: renderTranslations, subscribe: renderSubscribe })[S.view]();
+  ({ home: renderHome, craft: renderCraft, guide: renderGuide, controls: renderControls, sources: renderSources, method: renderMethod, articles: renderArticles, about: renderAbout, contribute: renderContribute, review: renderReview, mapping: renderMapping, text: renderText, parameters: renderParameters, checklist: renderChecklist, inbox: renderInbox, scenarios: renderThreats, translations: renderTranslations, subscribe: renderSubscribe })[S.view]();
   if (S.view === "controls" || S.view === "sources") { setTitle(t(S.view === "controls" ? "navControls" : "navSources")); focusHeading(); }
   setTimeout(ahead, 300);
 }

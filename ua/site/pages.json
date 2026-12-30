@@ -1,6 +1,6 @@
 {
   "_about": "What search engines and AI agents are told about each page of the site (engine/scripts/texts.py): its title and one sentence. «texts»: the guides and articles that also get a page of their own in read/, in this order; a text not named below takes its title and description from its own heading and first paragraph.",
-  "texts": {"guide": ["roles", "compliance", "risk", "grc", "ai", "scenario", "glossary"], "articles": ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"]},
+  "texts": {"guide": ["roles", "compliance", "risk", "grc", "ai", "glossary"], "articles": ["isms-policy-case-studies", "grc-systems-overview", "risk-internal-control"]},
   "home": {
     "uk": ["Кресленик СУІБ: вимоги законів України, ISO 27001, NIST CSF", "Дізнайтеся, які закони й нормативні акти з кібербезпеки поширюються на вашу організацію, і заберіть безкоштовну заготовку положення про застосовність за ISO/IEC 27001 чи NIST CSF 2.0."],
     "en": ["ISMS Kreslenyk: Ukrainian cybersecurity law mapped to ISO 27001 and NIST CSF", "See which Ukrainian cybersecurity acts bind your organisation, mapped to ISO/IEC 27001:2022 and NIST CSF 2.0, and take away a free draft Statement of Applicability."]
@@ -24,7 +24,7 @@
     "uk": ["Хто атакує вашу галузь: кіберзагрози для організацій України", "Угруповання та їхні цілі за публічними звітами, і сценарії ризиків із заходами, які переривають атаку."]
   },
   "scenarios": {
-    "uk": ["Сценарії кіберризиків з публічних звітів про атаки в Україні", "{scen}Готові сценарії для оцінки ризиків: хто атакує, як, на що впливає і які заходи ISO/IEC 27001 це переривають.{/scen}{wip}Робота триває: один сценарій як приклад, хто атакує, як і які заходи ISO/IEC 27001 це переривають.{/wip}"]
+    "uk": ["Загрози: хто атакує організації в Україні і як захиститися", "Хто атакує організації, як ваша, якими техніками MITRE ATT&CK, які заходи ISO/IEC 27001 цьому протидіють, і рядки для реєстру ризиків. Чернетка ШІ, розділ у роботі."]
   },
   "translations": {
     "uk": ["Українські переклади NIST CSF 2.0 і NIST SP 800-53: порівняння", "Дві українські редакції стандарту поруч з англійським оригіналом, відмінні слова позначено. Для дослідників і перекладачів."]
@@ -44,8 +44,8 @@
     "en": ["About ISMS Kreslenyk and who is who in Ukrainian cybersecurity", "What Kreslenyk is for, the state of its data, which bodies do what in Ukraine's national cybersecurity system, and what comes next."]
   },
   "contribute": {
-    "uk": ["Як долучитися: вичитати зіставлення актів", "Рецензія десяти зіставлень займає 15–20 хвилин. Оберіть акт, який знаєте, або надішліть помилку{scen}, новий акт чи сценарій атаки{/scen}{noscen} чи новий акт{/noscen}."],
-    "en": ["How to help: review the mappings", "Checking ten mappings takes 15 to 20 minutes. Pick an act you know, or send an error{scen}, a new act or an attack scenario{/scen}{noscen} or a new act{/noscen}."]
+    "uk": ["Як долучитися: вичитати зіставлення актів", "Рецензія десяти зіставлень займає 15–20 хвилин. Оберіть акт, який знаєте, або надішліть помилку{scen}, новий акт чи звіт про атаку{/scen}{noscen} чи новий акт{/noscen}."],
+    "en": ["How to help: review the mappings", "Checking ten mappings takes 15 to 20 minutes. Pick an act you know, or send an error{scen}, a new act or a report of an attack{/scen}{noscen} or a new act{/noscen}."]
   },
   "roles": {
     "uk": ["Ролі та повноваження в СУІБ: хто вирішує, виконує й перевіряє", "Кого призначити відповідальним за інформаційну безпеку, які ролі потрібні СУІБ і що про них кажуть акти."],
@@ -62,10 +62,6 @@
   "grc": {
     "uk": ["GRC-інженерія: як автоматизувати перевірку заходів", "Як перетворити вимоги, заходи й докази на дані та код: безпечні конфігурації, автоматичні перевірки, безперервний моніторинг."],
     "en": ["GRC engineering: how to automate control checks", "How to turn requirements, controls and evidence into data and code: secure configurations, automatic checks, continuous monitoring."]
-  },
-  "scenario": {
-    "uk": ["Як читати сценарій кіберризику", "З чого складається сценарій ризику в бібліотеці Кресленика і як узяти його для власної оцінки ризиків за ISO/IEC 27001."],
-    "en": ["How to read a cyber risk scenario", "What a risk scenario in Kreslenyk's library consists of and how to use it in your own ISO/IEC 27001 risk assessment."]
   },
   "glossary": {
     "uk": ["Глосарій СУІБ і GRC українською", "Терміни інформаційної безпеки, ризиків і відповідності простими словами: СУІБ, положення про застосовність, захід, ризик, GRC."],

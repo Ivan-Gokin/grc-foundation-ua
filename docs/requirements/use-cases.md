@@ -115,7 +115,7 @@ As a security lead, I want ready risk scenarios with the measures that interrupt
 
 - [x] Each scenario names the public reports it rests on.
 - [x] A measure that a scenario relies on and the reader has excluded is pointed out.
-- [ ] The site shows the scenarios as work in progress: one example
+- [ ] The site has scenarios
 
 <a id="uc-b7"></a>
 

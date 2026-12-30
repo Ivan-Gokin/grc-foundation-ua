@@ -1,8 +1,9 @@
 // The search field in the header.
 import { D, L, S, SCEN, esc, fmt, go, t } from "./core.js";
 import { ensureWords } from "./data.js";
+import { thHref } from "./links.js";
 import { controlName, reqStats, shortRef } from "./model.js";
-import { scData } from "./scenarios.js";
+import { thData } from "./threats.js";
 
 // ------------------------------------------------------------------ search in the header
 // One field for the reference: acts, ISO/IEC 27001 and NIST CSF 2.0 controls, risk scenarios. Empty, it offers the four
@@ -13,7 +14,7 @@ export const actsMenuLine = () => { const s = reqStats(); return fmt(t("navSourc
 export const normQ = (x) => String(x || "").toLowerCase().replace(/[’'ʼ`]/g, "'").replace(/\s+/g, " ").trim();
 const ctlRow = (fw, g, c) => ({ g, id: c.id, name: controlName(fw, c), href: `controls#fw=${fw}&all=1&drafts=1&only=0&q=${encodeURIComponent(c.id)}` });
 function searchIndex() {
-  if (searchIx && searchLang === S.lang && (searchIx.sc || !scData)) return searchIx;
+  if (searchIx && searchLang === S.lang && (searchIx.sc || !thData)) return searchIx;
   searchLang = S.lang;
   // an act shows what it is about: its title, or the first sentence of its description when the title is only the formal
   // «Постанова … № 95»; both are searched
@@ -21,10 +22,10 @@ function searchIndex() {
     return /№|No\./.test(ti) && de ? de.replace(/\.$/, "") : ti; };
   const acts = D.sources.map((x) => ({ g: "acts", id: shortRef(x), name: about(x), extra: `${L(x, "title")} ${L(x, "description")}`, href: `sources#act=${encodeURIComponent(x.id)}` }));
   const ctl = (fw, g) => (D.controls[fw] || []).filter((c) => ["control", "subcategory", "requirement"].includes(c.level)).map((c) => ctlRow(fw, g, c));
-  const sc = scData ? scData.scenarios.map((x) => ({ g: "sc", id: x.id, name: x["title_" + S.lang] || x.title_uk, href: `scenarios#id=${encodeURIComponent(x.id)}` })) : [];
+  const sc = thData ? [...thData.scenarios, ...thData.risks, ...thData.attacks].map((x) => ({ g: "sc", id: "", name: x.name[S.lang], href: thHref({ id: x.id }) })) : [];
   const all = [...acts, ...ctl("iso27001-2022", "iso"), ...ctl("csf-2.0", "csf"), ...sc];
   all.forEach((r) => { r.key = normQ(`${r.id} ${r.name} ${r.extra || ""}`); r.idk = normQ(r.id); });
-  searchIx = { all, sc: !!scData };
+  searchIx = { all, sc: !!thData };
   return searchIx;
 }
 const SEARCH_GROUPS = ["acts", "iso", "csf", "sc"];
@@ -97,7 +98,7 @@ export function bindHeaderSearch() {
       const card = (href, k, d) => `<a class="hs-card" href="${href}"><b>${esc(t(k))}</b><span>${esc(d)}</span></a>`;
       pop.innerHTML = `<p class="hs-head">${esc(t("searchBrowse"))}</p><div class="hs-cards">
             ${card("sources", "navSources", actsMenuLine())}${card("controls", "navControls", t("navControlsD"))}
-            ${SCEN ? card("scenarios", "navScenarios", t("navScenariosD")) : ""}${card("about#about-ncs", "navMap", t("navMapD"))}</div>
+            ${SCEN ? card("scenarios", "navThreats", t("navThreatsD")) : ""}${card("about#about-ncs", "navMap", t("navMapD"))}</div>
           <p class="hs-head">${esc(t("searchTry"))}</p><p class="hs-try">${t("searchExamples").split("|").map((x) => `<button type="button" class="link-btn" data-try="${esc(x)}">${esc(x)}</button>`).join(" · ")}</p>`;
       pop.querySelectorAll("[data-try]").forEach((b) => b.addEventListener("mousedown", (e) => { e.preventDefault(); q.value = b.dataset.try; draw(); }));
       open(true);

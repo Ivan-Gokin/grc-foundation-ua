@@ -1,12 +1,12 @@
-name: Звіт для сценарію ризику / A report for a risk scenario
-description: "Свіжий звіт про атаку на організації в Україні, з якого варто скласти сценарій / A recent report of an attack on organisations in Ukraine that a scenario should be built from"
+name: Звіт про атаку / A report of an attack
+description: "Свіжий звіт про атаку на організації в Україні, який варто врахувати в розділі «Загрози» / A recent report of an attack on organisations in Ukraine that the threats section should take into account"
 labels: [scenarios]
 body:
   - type: markdown
     attributes:
       value: |
-        Достатньо посилання й одного речення. Сценарій за правилами бібліотеки (ua/scenarios/README.md) складе супровідник, а виконавця, жертв, вектор атаки й мету звірить із джерелом.
-        A link and one sentence are enough. The maintainer builds the scenario under the library's rules (ua/scenarios/README.md) and checks the actor, the victims, the attack vector and the goal against the source.
+        Достатньо посилання й одного речення. Супровідник врахує звіт за правилами розділу (ua/scenarios/README.md) і звірить виконавця, жертв, вектор атаки й мету з джерелом.
+        A link and one sentence are enough. The maintainer adds the report under the section's rules (ua/scenarios/README.md) and checks the actor, the victims, the attack vector and the goal against the source.
   - type: input
     id: url
     attributes:

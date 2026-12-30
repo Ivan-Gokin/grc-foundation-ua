@@ -13,7 +13,7 @@ Applicability for an organisation profile.
 - Site: https://isms-kreslenyk.github.io/ — a GitHub Pages site; every page has its own address and its text without JavaScript
 - State: **open to search engines since 2026-12-27** (`"indexing": "index"` in `ua/data/meta.json`, the banner is off), at the
   owner's decision. No release is tagged yet; the launch posts start on 1 January 2027 (see §5).
-- The risk scenarios are work in progress: shown in grey with one example (`"scenarios": "preview"` in `ua/data/meta.json`; `"on"`, `"off"`).
+- The threats (`/scenarios`) are work in progress and marked so (`"scenarios": "preview"` in `ua/data/meta.json`; `"on"`, `"off"`). Rules: `ua/scenarios/README.md`.
 - Data version: `data-2026.12.29` (the owner makes the release, see §4).
 - Size: 366 sources, 2,761 provisions, 10,768 mappings. **10,730 of the mappings are AI-drafted («ШІ (не вичитано)»), and
   no person has checked one of them yet; the other 38 come from the owner's older matrix.** Getting human reviewers is the main task.

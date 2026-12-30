@@ -2,7 +2,7 @@
 
 [English](CISO_ASSISTANT_SYNC.md)
 
-Кресленик СУІБ публікує бібліотеку [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) для кожного зіставленого акта, його зіставлення з ISO/IEC 27001:2022 і NIST CSF 2.0, а також сценарії кіберризиків. Коли до акта вносять зміни, хтось вичитує зіставлення або з'являється новий сценарій, версія бібліотеки зростає. Сам CISO Assistant наш сайт не перевіряє, тому це робить `ciso_assistant_sync.py`: він порівнює версії на сайті з тими, що є у вашому екземплярі, завантажує новіші й застосовує оновлення так само, як кнопка **Update** у каталозі бібліотек CISO Assistant.
+Кресленик СУІБ публікує бібліотеку [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) для кожного зіставленого акта, і його зіставлення з ISO/IEC 27001:2022 і NIST CSF 2.0. Коли до акта вносять зміни, хтось вичитує зіставлення або з'являється новий сценарій, версія бібліотеки зростає. Сам CISO Assistant наш сайт не перевіряє, тому це робить `ciso_assistant_sync.py`: він порівнює версії на сайті з тими, що є у вашому екземплярі, завантажує новіші й застосовує оновлення так само, як кнопка **Update** у каталозі бібліотек CISO Assistant.
 
 Скрипт працює на вашому боці за розкладом. Сайт не має доступу до вашого екземпляра і не бачить вашого токена.
 
@@ -49,7 +49,7 @@ gh attestation verify ciso_assistant_sync.py --repo isms-kreslenyk/isms-kresleny
 4. **Запустіть.** `python3 ciso_assistant_sync.py` оновлює те, що ви вже завантажили. Щоб додати ще:
 
    ```sh
-   python3 ciso_assistant_sync.py --add ua-nbu-95-2017 risk-scenarios   # акт підтягує своє зіставлення
+   python3 ciso_assistant_sync.py --add ua-nbu-95-2017   # акт підтягує своє зіставлення
    python3 ciso_assistant_sync.py --add all                             # усі бібліотеки Кресленика
    ```
 

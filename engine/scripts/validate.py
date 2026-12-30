@@ -17,7 +17,7 @@ from pathlib import Path
 
 import mapdata
 from paths import CORPUS, COUNTRY, DATA, ENGINE, FOLDERS, KEYS, ROOT, SHARED, home, rules, workbooks
-import scenarios
+import threats
 
 errors, warnings = [], []
 
@@ -1094,13 +1094,11 @@ def main():
         warnings.append("rows that rest on an interpretation, not the act text: "
                         + ", ".join(f"{mapdata.GROUNDS.get(k, k)} {n}" for k, n in sorted(grounds.items())))
 
-    # risk scenarios (work in progress): data/risk-scenarios.yaml
-    sc = scenarios.load()
+    # threats (work in progress): data/threats.yaml with data/threat-groups.json
+    th = threats.load()
     iso = {k for k, r in controls.get("iso27001-2022", {}).items() if r.get("level") == "control"}
-    sc_err, sc_warn = scenarios.check(sc, iso)
-    errors.extend(sc_err)
-    warnings.extend(sc_warn)
-    warnings.append(f"risk-scenarios.yaml: {len(sc.get('scenarios') or [])} scenarios, all AI drafts (work in progress)")
+    errors.extend(threats.check(*th, iso))
+    warnings.append(f"threats.yaml: {len(th[0]['scenarios'])} scenarios, {len(th[0]['risks'])} risks, {len(th[0]['attacks'])} attacks, all AI drafts (work in progress)")
 
     if not errors:
         # mappings/<workbook>.csv: the readable copies that make pull requests reviewable; build.py writes them

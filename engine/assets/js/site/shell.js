@@ -22,16 +22,16 @@ export function renderShell() {
   // The path, the register to explore freely, and the help chapters; Methodology is also in the footer
   // the reader's path: the SoA, then the risks that go with it, then the register to explore freely
   // the path (who you are … where to start) is the strip under the header; the header holds the rest
-  // the Reference menu (acts, controls, scenarios, map and the tools), Updates, Contribute (the call to action) and
+  // the Reference menu (acts, controls, threats, map and the tools), Updates, Contribute (the call to action) and
   // About; the reference also opens from the search field. Guides and articles live in the footer and in links from the steps.
   const repoUrl = (CFG.repoUrl || "").replace(/\/$/, "");
   const rich = (href, on, k, d, ext) => `<li><a href="${href}"${cur(on)}${ext ? ' target="_blank" rel="noopener"' : ""}><b>${esc(t(k))}</b><span>${esc(d)}</span></a></li>`;
-  // two menus: «Довідник» (the reference: acts, controls, scenarios and the tools built on them) and «Про проєкт»
+  // two menus: «Довідник» (the reference: acts, controls, threats and the tools built on them) and «Про проєкт»
   const dirOn = ["sources", "controls", "parameters", "checklist", "scenarios", "translations"].includes(S.view);
   const dirBody = `<ul class="menu-rich">
         ${rich("sources", S.view === "sources", "navSources", actsMenuLine())}
         ${rich("controls", S.view === "controls", "navControls", t("navControlsD"))}
-        ${SCEN ? rich("scenarios", S.view === "scenarios", "navScenarios", t("navScenariosD")) : SCEN_WIP ? `<li class="wip"><a href="scenarios"${cur(S.view === "scenarios")}><b>${esc(t("navScenarios"))} ${wipBadge()}</b><span>${esc(t("scPvMenu"))}</span></a></li>` : ""}
+        ${SCEN ? `<li${SCEN_WIP ? ' class="wip"' : ""}><a href="scenarios"${cur(S.view === "scenarios")}><b>${esc(t("navThreats"))}${SCEN_WIP ? ` ${wipBadge()}` : ""}</b><span>${esc(t("navThreatsD"))}</span></a></li>` : ""}
         ${rich("about#about-ncs", false, "navMap", t("navMapD"))}
         ${rich("parameters", S.view === "parameters", "navParams", t("navParamsD"))}
         ${rich(`checklist${S.sectors.length ? `#s=${sParam()}` : ""}`, S.view === "checklist", "navChecklist", t("navChecklistD"))}
@@ -43,7 +43,7 @@ export function renderShell() {
   // the way into the path: «Почати»; once there is a profile, «Продовжити · N/3» to the step last seen
   const onCraft = S.view === "craft", was = store.get(LAST_STEP_KEY);
   // a step remembered before there were three of them
-  const now = was && !CRAFT_STEPS.includes(was) ? oldStep(was).step : was, last = now === "risks" ? "isms" : now;
+  const now = was && !CRAFT_STEPS.includes(was) ? oldStep(was).step : was, last = now === "threats" ? "isms" : now;
   const goStep = onCraft ? CRAFT_STEPS[S.step - 1] : S.sectors.length && last ? last : "";
   const goLabel = goStep ? fmt(t(onCraft ? "navStepShort" : "navContinue"), stepNo(goStep), CRAFT_STEPS.length) : t("navStart");
   const go = `<a href="${goStep ? craftHref(goStep) : "craft#step=who"}" data-view="craft" class="nav-go nav-cta"${cur(onCraft)}>${ICON_STEPS}<span>${esc(goLabel)}</span></a>`;

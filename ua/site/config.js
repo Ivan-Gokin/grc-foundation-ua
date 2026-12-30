@@ -10,7 +10,7 @@ window.GRC_CONFIG = {
   // "indexing" in data/meta.json (engine/scripts/static_pages.py sets false for "index", true for "noindex"); this value is
   // what a build starts from.
   preview: true,
-  // The risk scenarios: a build takes this from "scenarios" in data/meta.json.
+  // The threats: a build takes this from "scenarios" in data/meta.json.
   scenarios: true,
   // Language when the reader has not chosen one: "uk" or "en".
   defaultLang: "uk",

@@ -5,7 +5,6 @@ import { revealAnchor } from "./pages.js";
 import { CR, W, rememberedProfile } from "./profile.js";
 import { askAhead, render } from "./render.js";
 import { readHash } from "./route.js";
-import { loadScenarios } from "./scenarios.js";
 
 // ------------------------------------------------------------------ boot
 async function boot() {
@@ -23,7 +22,6 @@ async function boot() {
     app.innerHTML = `<p class="notice">${esc(fmt(t("loadError"), e.message))}</p>`;
     return;
   }
-  loadScenarios().catch(() => {}); // control details list the scenarios that point to them
   // a remembered profile (the reader ticked «remember») fills in when the address carries none
   const rp = rememberedProfile();
   if (rp && !S.sectors.length && !/[?&#]s=/.test(location.hash)) {

@@ -55,11 +55,11 @@ import packs
 import quality
 import review_priority
 import reviews
-import scenarios
+import threats
 import static_pages
 import updates
 
-from paths import CONTENT, CORPUS, COUNTRY, DATA, ENGINE, MAPPINGS, NAME, ROOT, SITE, fill, rules, scenarios_on, scenarios_state, trim, workbooks
+from paths import CONTENT, CORPUS, COUNTRY, DATA, ENGINE, MAPPINGS, NAME, ROOT, SITE, fill, rules, scenarios_state, trim, workbooks
 OUT = SITE
 # what the site takes as it is; data/ is the country's tables and the engine's catalogues in one folder
 COPY = [(COUNTRY / "site" / "index.html", "index.html"), (COUNTRY / "site" / "404.html", "404.html"), (ENGINE / "assets", "assets"),
@@ -586,40 +586,30 @@ def main():
     with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(OUT / "data" / "ciso-assistant" / f, f)
-    # risk scenarios (work in progress): site JSON, Atom feeds, a static MISP feed and a CISO Assistant library
     # data quality figures for the site's «Стан даних» (engine/scripts/quality.py), with one row per release
     q = quality.compute()
     q["history"] = quality.history()
     (OUT / "data" / "quality.json").write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
-    sc = scenarios.load()
-    sc_err, _ = scenarios.check(sc)
-    if sc_err:
-        raise SystemExit("data/risk-scenarios.yaml has errors, run engine/scripts/validate.py:\n" + "\n".join(sc_err[:20]))
+    # threats (work in progress): one file for the page; the two it is built from stay out of the site
+    th = threats.load()
+    if th_err := threats.check(*th):
+        raise SystemExit("data/threats.yaml has errors, run engine/scripts/validate.py:\n" + "\n".join(th_err[:20]))
+    for name in (threats.TEXTS, threats.GROUPS):
+        (OUT / "data" / name).unlink(missing_ok=True)
+    if scenarios_state() != "off":
+        (OUT / "data" / "threats.json").write_text(json.dumps(threats.site_data(*th), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     # publication dates of every update, carried from the live site: the feeds and the «Оновлення» page group by them
     pub = digest.Published(meta["site_url"], warn=lambda m: print("warning:", m), fetch=os.environ.get("GRC_FETCH_PUBLISHED", "1") != "0")
-    # switched off, they are checked and keep their publication dates, and nothing of theirs is published
-    sc_events = scenarios.scenario_events(sc, pub)
-    if scenarios_on():
-        scenarios.export(OUT, sc, meta["site_url"], pub)
-    else:
-        for f in [OUT / "data" / "risk-scenarios.yaml", *(OUT / "content").glob("craft/scenarios.*.md"), *(OUT / "content").glob("craft/landscape.*.md"), *(OUT / "content").glob("guide/scenario.*.md")]:
-            f.unlink(missing_ok=True)
-        if scenarios_state() == "preview":
-            (OUT / "data" / "scenario-preview.json").write_text(json.dumps(scenarios.preview(sc, meta.get("scenarios_example")), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     # the manifest the CISO Assistant sync script reads (engine/scripts/ciso_assistant_sync.py, docs/CISO_ASSISTANT_SYNC.md)
     ca_index = write_ca_index(OUT / "data" / "ciso-assistant")
     sync = (ENGINE / "scripts" / "ciso_assistant_sync.py").read_text(encoding="utf-8")
     (OUT / "data" / "ciso-assistant" / "ciso_assistant_sync.py").write_text(fill(sync), encoding="utf-8")
     # what changed in the register and the mappings: data/updates.json and the laws feeds (git history: fetch-depth 0)
-    up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m), pub=pub,
-                                         extra_events=sc_events if scenarios_on() else [])
+    up_files, up_events = updates.export(OUT, meta["site_url"], warn=lambda m: print("warning:", m), pub=pub)
     up_files.append(pub.save(OUT))
     # one feed per act: new wordings, provisions and mappings added, changed and removed, parameters changed
     act_files, act_entries = act_feeds.export(OUT, meta["site_url"], sources, provisions, frameworks, up_events, pub.today,
                                               warn=lambda m: print("warning:", m))
-    if scenarios_on():
-        with zipfile.ZipFile(OUT / "data" / "ciso-assistant-libraries.zip", "a", zipfile.ZIP_DEFLATED) as z:
-            z.write(OUT / "data" / "ciso-assistant" / "risk-scenarios.yaml", "risk-scenarios.yaml")
     # jurisdiction packs in the exchange format (engine/spec/pack-v0.md), checked to rebuild the working tables exactly
     pk = packs.emit(OUT / "data", OUT / "packs", meta.get("version", ""), meta["site_url"])
     pk_err = packs.check(OUT / "data", OUT / "packs")
@@ -650,7 +640,7 @@ def main():
                          "comment with '):\n" + "\n".join(formulas[:20]))
     n_sums = write_sums(OUT)
     print(f"data/SHA256SUMS: {n_sums} files")
-    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(sc['scenarios'])} risk scenarios ({scenarios_state()}), {len(up_events)} register updates, {len(act_files)} act feeds ({act_entries} entries)")
+    print(f"built {OUT.relative_to(ROOT)}/: {len(provisions)} provisions, {len(mappings)} mappings, {len(sources)} sources ({ledger_rows} ledger rows, {published} texts), {len(th[0]['scenarios'])} threat scenarios ({scenarios_state()}), {len(up_events)} register updates, {len(act_files)} act feeds ({act_entries} entries)")
 
 
 if __name__ == "__main__":

@@ -120,8 +120,8 @@ def main():
     mapping = next(lib for lib in index["libraries"] if lib["kind"] == "mapping")
     act = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib["urn"] in mapping["dependencies"])
     other = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act)
-    # the risk library; with the risk scenarios switched off (data/meta.json) there is none, and a third act stands in
-    risk = next((lib for lib in index["libraries"] if lib["kind"] == "risk"), None) or next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act and lib is not other)
+    # a third library, added on request
+    risk = next(lib for lib in index["libraries"] if lib["kind"] == "framework" and lib is not act and lib is not other)
 
     class Site(SimpleHTTPRequestHandler):
         def __init__(self, *a, **k):
