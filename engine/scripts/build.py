@@ -502,12 +502,12 @@ def write_ca_index(folder):
     """data/ciso-assistant/index.json: every library with its urn, version, kind, dependencies and the note on what
     changed in that version (<country>/mappings/ciso-assistant-versions.json), for engine/scripts/ciso_assistant_sync.py."""
     state = json.loads((MAPPINGS / "ciso-assistant-versions.json").read_text(encoding="utf-8"))
-    order = {"framework": 0, "risk": 1, "mapping": 2}
+    order = {"framework": 0, "mapping": 1}
     libs = []
     for f in sorted(folder.glob("*.yaml")):
         y = yaml.safe_load(f.read_text(encoding="utf-8"))
         objs = y.get("objects") or {}
-        kind = "framework" if "framework" in objs else "mapping" if "requirement_mapping_sets" in objs or "requirement_mapping_set" in objs else "risk"
+        kind = "framework" if "framework" in objs else "mapping"
         st = state.get(y["urn"], {})
         libs.append({"file": f.name, "urn": y["urn"], "version": int(y["version"]), "locale": y.get("locale", "uk"),
                      "kind": kind, "ref_id": y.get("ref_id", ""), "name": y.get("name", ""),

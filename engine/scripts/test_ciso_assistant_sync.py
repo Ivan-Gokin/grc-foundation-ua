@@ -185,7 +185,7 @@ def main():
     kinds = {lib["urn"].lower(): lib["kind"] for lib in index["libraries"]}
     seq = [kinds[u] for k, u in ca3.calls if k == "upload"]
     check(code == 0 and len(seq) == len(index["libraries"]), f"--add all: {code} {len(seq)} {out[-300:]}")
-    check(seq == sorted(seq, key=["framework", "risk", "mapping"].index), "--add all order is not frameworks, risk, mappings")
+    check(seq == sorted(seq, key=["framework", "mapping"].index), "--add all order is not frameworks, mappings")
 
     # an update that crosses a version which removed requirements is held until --allow-removals
     with tempfile.TemporaryDirectory() as tmp:
