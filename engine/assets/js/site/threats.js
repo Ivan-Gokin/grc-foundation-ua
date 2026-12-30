@@ -27,7 +27,7 @@ export function loadThreats() {
 
 // ------------------------------------------------------------------ words and links
 const w = (x) => esc((x || {})[S.lang] || "");
-const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const low = (s) => s.charAt(0).toLowerCase() + s.slice(1), up = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const at = (id) => esc(thHref({ id }));
 const link = (x) => `<a href="${at(x.id)}">${w(x.name)}</a>`;
 const scen = (id) => link(thData.scen[id]);
@@ -68,25 +68,33 @@ const risksHere = () => { const v = victims(); return thData.risks.filter((r) =>
 const risksOf = (id) => thData.risks.filter((r) => r.causes.some((c) => c.scenarios.includes(id)));
 
 // ------------------------------------------------------------------ tab 1: who attacks
+// Whose claim it is that a number belongs to a name, or that a state stands behind a group: a mark on the Admiralty scale
+// (the letter rates the source, the digit the claim) that opens the source
+const markMeans = (m) => fmt(t("thMarkMeans"), t("thMark_" + m.rating[0]), t("thMark_" + m.rating[1]), m.by[S.lang]);
+const mark = (m) => (m ? ` <a class="th-mark" href="${esc(m.url)}" target="_blank" rel="noopener" title="${esc(markMeans(m))}" aria-label="${esc(`${m.rating}. ${markMeans(m)}`)}">[${esc(m.rating)}]</a>` : "");
+const claim = (what, m) => `<li>${what}: ${w(m.by)}${m.date ? `, ${esc(m.date.length > 6 ? month(m.date.slice(0, 7)) : m.date)}` : ""}${mark(m)}${m.second ? ` <a href="${esc(m.second)}" target="_blank" rel="noopener">${esc(t("thSecond"))}</a>` : ""}</li>`;
 function groupHtml(g) {
   const tools = g.tools.map((id) => `<a href="https://attack.mitre.org/software/${esc(id)}/" target="_blank" rel="noopener">${esc(thData.tools[id].name)}</a>`);
-  return `<details class="th-group"><summary><span><b>${esc(g.name)}</b>${g.clusters.length ? ` <span class="muted">${esc(list(g.clusters.slice(0, 3)))}${g.clusters.length > 3 ? ` ${esc(t("thMore"))}` : ""}</span>` : ""}${g.top ? ` <span class="badge">${esc(t("thTop"))}</span>` : ""}</span>
+  return `<details class="th-group"><summary><span><b>${esc(g.name)}</b>${g.clusters.length ? ` <span class="muted">${list(g.clusters.slice(0, 3).map((c) => `<span class="th-num">${esc(c.id)}${mark(c.mark)}</span>`))}${g.clusters.length > 3 ? ` ${esc(t("thMore"))}` : ""}</span>` : ""}${g.top ? ` <span class="badge">${esc(t("thTop"))}</span>` : ""}${g.who ? `<span class="th-by">${up(w(g.who))}${mark(g.who.mark)}</span>` : ""}</span>
       <span>${w(g.path) || esc(t("thNoPath"))}</span><span class="muted">${esc(month(g.seen))}</span></summary><div>
       <p>${esc(fmt(t(g.by === "activity" ? "thSeenActivity" : "thSeenReport"), month(g.seen)))}</p>
       ${g.sectors.length ? "" : `<p>${esc(t("thVictimsUnknown"))}</p>`}
-      ${w(g.who) ? `<p>${esc(t("thWho"))}: ${w(g.who)}</p>` : ""}
       <p>${g.scenarios.length ? `${esc(t("thScenarios"))} ${list(g.scenarios.map(scen), " · ")}` : esc(t("thNoTechniques"))}</p>
-      ${tools.length ? `<p>${esc(t("thTools"))} ${list(tools)}</p>` : ""}</div></details>`;
+      ${tools.length ? `<p>${esc(t("thTools"))} ${list(tools)}</p>` : ""}
+      ${g.who || g.clusters.length ? `<p>${esc(t("thClaims"))}</p><ul>${g.who ? claim(esc(t("thBehind")), g.who.mark) : ""}${g.clusters.map((c) => claim(esc(fmt(t("thBelongs"), c.id, g.name)), c.mark)).join("")}</ul>` : ""}</div></details>`;
 }
+// the groups of one list, by who stands behind them
+const byFamily = (gs) => thData.families.map((f) => [f, gs.filter((g) => g.family === f.id)]).filter(([, xs]) => xs.length).map(([f, xs]) => `<h3>${w(f)}</h3>${xs.map(groupHtml).join("")}`).join("");
 function groupsHtml() {
   const a = sorted(aimed().filter(recent)), o = sorted(anyone().filter(recent)), old = sorted([...aimed(), ...anyone()].filter((g) => !recent(g)));
   const free = thData.free.map((x) => `<details class="th-group"><summary><span><b>${esc(x.name)}</b></span><span>${w(x.text)}</span><span></span></summary><div>
       <p>${esc(t("thScenarios"))} ${list(x.scenarios.map(scen), " · ")}</p>${x.id ? `<p><a href="https://attack.mitre.org/software/${esc(x.id)}/" target="_blank" rel="noopener">MITRE ATT&amp;CK ${esc(x.id)}</a></p>` : ""}</div></details>`).join("");
   return `<div class="th-bar"><span class="muted" id="th-years">${esc(t("thYears"))}</span><div class="th-switch" role="group" aria-labelledby="th-years">${YEARS.map((y) => `<button type="button" data-years="${y}" aria-pressed="${TH.years === y}">${esc(t("thYears_" + y))}</button>`).join("")}</div><p class="hint">${esc(t("thWeight"))}</p></div>
-      ${S.sectors.length ? `<h2>${esc(t("thAimed"))}</h2>${a.map(groupHtml).join("") || `<p class="hint">${esc(t("thAimedNone"))}</p>`}` : ""}
-      <h2>${esc(t("thAnyone"))}</h2>${o.map(groupHtml).join("")}
+      <p class="hint">${esc(t("thMarks"))}</p>
+      ${S.sectors.length ? `<h2>${esc(t("thAimed"))}</h2>${byFamily(a) || `<p class="hint">${esc(t("thAimedNone"))}</p>`}` : ""}
+      <h2>${esc(t("thAnyone"))}</h2>${byFamily(o)}
       <h2>${esc(t("thFree"))}</h2><p class="hint">${esc(t("thFreeHint"))}</p>${free}
-      ${old.length ? `<details class="th-fold"><summary>${esc(t("thOld"))}</summary>${old.map(groupHtml).join("")}</details>` : ""}
+      ${old.length ? `<details class="th-fold"><summary>${esc(t("thOld"))}</summary>${byFamily(old)}</details>` : ""}
       ${thData.not_read.length ? `<details class="th-fold"><summary>${esc(t("thNotRead"))}</summary><p>${esc(list(thData.not_read))}</p><p class="hint">${esc(t("thNotReadHint"))}</p></details>` : ""}`;
 }
 

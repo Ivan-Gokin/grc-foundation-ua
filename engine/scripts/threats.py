@@ -24,6 +24,7 @@ LANGS = ("uk", "en")
 TACTICS = ("reconnaissance", "resource-development", "initial-access", "execution", "persistence", "privilege-escalation", "stealth",
            "defense-evasion", "defense-impairment", "credential-access", "discovery", "lateral-movement", "collection", "command-and-control",
            "exfiltration", "impact")
+RATING = re.compile(r"[A-F][1-6]")  # the Admiralty scale: how reliable the source is, how credible the claim
 MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 
 
@@ -38,7 +39,7 @@ def _ids(name, level=None):
 
 def named(g):
     """Names of groups and tools, and cluster numbers: they belong to the groups and the attacks, not to a scenario or a risk."""
-    names = {n for x in g["groups"] for n in [x["name"], *x["clusters"]]} | {x["name"] for x in g["tools"].values()}
+    names = {n for x in g["groups"] for n in [x["name"], *(c["id"] for c in x["clusters"])]} | {x["name"] for x in g["tools"].values()}
     return re.compile(r"\b(?:" + "|".join(sorted(map(re.escape, names), key=len, reverse=True)) + r"|UAC-\d+|APT ?\d+)\b")
 
 
@@ -163,6 +164,11 @@ def check(d, g, iso=None):
             E(w, f"{GROUPS} knows neither the group nor its last month of activity")
     for x in g["groups"]:
         known(f"{GROUPS} {x['name']}", x["ways"], set(d["ways"]) | {"money", "other_group"}, "a way in that threats.yaml ties to a scenario")
+        known(f"{GROUPS} {x['name']}", [x["family"]], set(g["families"]), "in its families")
+        claims = [(c["id"], c) for c in x["clusters"]] + ([("who is behind it", x.get("who_source") or {})] if x["who_en"] else [])
+        for what, s in claims:  # a number beside a name, or a state behind a group, is somebody's claim: say whose
+            if not RATING.fullmatch(s.get("rating", "")) or not s.get("by_en") or not all(u.startswith("https://") for u in (s.get("url", ""), s.get("second", "https://"))):
+                E(f"{GROUPS} {x['name']}", f"{what}: needs a source with an https address and a mark like A2")
         if not MONTH.fullmatch(x["seen"]):
             E(f"{GROUPS} {x['name']}", f"seen is '{x['seen']}', not a month")
     for t, (_, tactic) in g["techniques"].items():
@@ -177,16 +183,18 @@ def site_data(d, g):
     order = {s["id"]: i for i, s in enumerate(d["scenarios"])}
     own = {x["name"]: x for x in d["groups"]}
     texts = lambda x, k: {lang: x[f"{k}_{lang}"] for lang in LANGS}  # noqa: E731
+    mark = lambda x: {"rating": x["rating"], "url": x["url"], "second": x.get("second", ""), "date": x["date"], "by": texts(x, "by")}  # noqa: E731
     groups = []
     for x in g["groups"]:
         mine = own.pop(x["name"], {})
         found = {to[t] for t in x["did"] if t in to} | {d["ways"][w] for w in x["ways"] if w in d["ways"]} | set(mine.get("scenarios") or [])
-        groups.append({"name": x["name"], "clusters": x["clusters"], "who": texts(x, "who"), "path": texts(x, "path") if x["path_uk"] else mine.get("path"),
+        groups.append({"name": x["name"], "clusters": [{"id": c["id"], "mark": mark(c)} for c in x["clusters"]], "family": x["family"],
+                       "who": {**texts(x, "who"), "mark": mark(x["who_source"])} if x["who_en"] else None, "path": texts(x, "path") if x["path_uk"] else mine.get("path"),
                        "sectors": x["sectors"], "open": not x["sectors"] or (x["aim"] in ("mass", "both") and "any" in x["sectors"]),
                        "seen": x["seen"], "by": x["seen_by"], "top": x["most_active"], "did": x["did"], "can": x["can"], "tools": x["tools"],
                        "scenarios": sorted(found, key=order.get)})
     for x in own.values():
-        groups.append({"name": x["name"], "clusters": [], "who": {lang: "" for lang in LANGS}, "path": x.get("path"), "sectors": x.get("sectors") or [],
+        groups.append({"name": x["name"], "clusters": [], "family": "none", "who": None, "path": x.get("path"), "sectors": x.get("sectors") or [],
                        "open": not x.get("sectors"), "seen": g["activity"][x["name"]], "by": "activity", "top": False, "did": [], "can": [], "tools": [],
                        "scenarios": sorted(x.get("scenarios") or [], key=order.get)})
     free = []
@@ -197,6 +205,7 @@ def site_data(d, g):
     keep = {t for x in groups for k in ("did", "can") for t in x[k]} | {t for x in free for t in x["techniques"]} \
         | {t for x in g["tools"].values() for t in x["techniques"]} | {t for s in d["scenarios"] for t in s["attack"]}
     return {"made": g["made"], "attack": g["attack"], "stages": d["stages"], "organisations": d["organisations"], "seen_by_sector": d["seen_by_sector"],
+            "families": [{"id": k, "en": en, "uk": uk} for k, (en, uk) in g["families"].items()],
             "tactics": list(TACTICS), "scenarios": d["scenarios"], "risks": d["risks"], "attacks": d["attacks"], "groups": groups, "tools": g["tools"],
             "free": free, "not_read": d["not_read"], "techniques": {t: [*g["techniques"][t], to.get(t, "")] for t in sorted(keep) if t in g["techniques"]}}
 
